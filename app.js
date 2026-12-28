@@ -748,7 +748,7 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:teammate,line:"Ça aide quand quelqu'un connaît déjà les exercices et les déplacements."}
       ]});
       if ((previous.appearances || 0) >= 8 && (previous.goals || 0) === 0 && (previous.assists || 0) === 0) scenes.push({id:"quiet-contribution-"+career.seasonNumber,lines:[
-        {speaker:teammate,line:"Les statistiques ne racontent pas tout. Tu as fait plusieurs retours défensifs importants."},
+        {speaker:teammate,line:"Les buts et les passes ne racontent pas toute une saison. Ton rôle, c'est aussi de faire le travail demandé."},
         {speaker:playerName,line:"Je veux quand même être plus utile près des deux surfaces."},
         {speaker:"Entraîneur",line:"Garde ton travail pour l'équipe, puis ajoute progressivement de l'influence avec le ballon."}
       ]});
