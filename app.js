@@ -649,15 +649,24 @@ function simulateSeasonScreen(careerId) {
   const goals = Math.max(0, Math.round(starts * (goalRate + traitGoalBonus + footBonus) + Math.random() * 2 + effect("training") * 0.25));
   const assists = Math.max(0, Math.round(starts * (career.player.position === "Milieu" ? 0.15 : 0.07) + effect("awareness") * 0.2 + (traits.includes("Ambidextre") ? 0.4 : 0)));
   const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
+  // Développement volontairement lent : le potentiel n'est pas le niveau actuel.
+  // La progression ralentit à mesure que le joueur approche de son plafond individuel.
+  const potentialCeiling = clamp(28 + career.talent * 0.68, 32, 96);
+  const remainingPotential = clamp((potentialCeiling - ratingBefore) / Math.max(12, potentialCeiling - 20), 0, 1);
+  const ageDevelopment = age <= 12 ? 0.72 : age <= 17 ? 1 : age <= 23 ? 0.72 : age <= 28 ? 0.38 : 0.12;
+  const trainingContribution = clamp(effect("training"), -3, 3) * 0.16;
+  const learningContribution =
+    (traits.includes("Intelligent") ? 0.08 : 0) +
+    (traits.includes("Vif d'esprit") ? 0.06 : 0) +
+    (traits.includes("Observateur") ? 0.06 : 0);
   const growth = clamp(
-    0.3 + career.talent / 55 + effect("training") * 0.48 + effect("awareness") * 0.18 + effect("recovery") * 0.12 +
-      effect("strength") * 0.22 +
-      (traits.includes("Intelligent") ? 0.3 : 0) + (traits.includes("Vif d'esprit") ? 0.2 : 0) +
-      (traits.includes("Observateur") ? 0.2 : 0) + (traits.includes("Calme") ? 0.15 : 0) + Math.random() * 1.4 - fatiguePenalty * 0.35,
-    0,
-    6
+    (0.12 + career.talent / 180 + trainingContribution + learningContribution +
+      effect("awareness") * 0.035 + effect("recovery") * 0.025 + effect("strength") * 0.04 -
+      fatiguePenalty * 0.12) * remainingPotential * ageDevelopment + (Math.random() - 0.5) * 0.42,
+    -0.65,
+    1.05
   );
-  const rating = clamp(Math.round(ratingBefore + growth), 1, 99);
+  const rating = clamp(Math.round(ratingBefore + growth), 1, potentialCeiling);
   const contribution = goals * 2 + assists + Math.round(starts / 5) + effect("exposure");
   career.stats.appearances += appearances;
   career.stats.starts += starts;
