@@ -326,7 +326,10 @@ function createScreen() {
       positionAssignedByCoach
     };
     const talent = 1 + Math.floor(Math.random() * 100);
-    const clubPool = getAmateurClubPool(location);
+    const clubPool = getAmateurClubPool(location).filter(name => {
+      const details = location.clubDetails?.[name] || {};
+      return age >= (details.minAge ?? 5) && age <= (details.maxAge ?? 18);
+    });
     const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, {
       locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
       ...(location.clubDetails?.[name] || {})
@@ -339,7 +342,8 @@ function createScreen() {
         clubCity: club.city,
         address: club.address,
         distanceKm: club.distanceKm,
-        youthCompetition: club.youthCompetition
+        youthCompetition: club.youthCompetition,
+        source: club.source
       }));
     clubs.push(...nearbyClubs);
     if (!clubs.length) {
@@ -506,13 +510,31 @@ function getNextClubOptions(career) {
   });
 
   const localClubs = getAmateurClubPool(location)
-    .filter(name => name !== career.currentClub.name)
+    .filter(name => {
+      const details = location.clubDetails?.[name] || {};
+      return name !== career.currentClub.name &&
+        career.age >= (details.minAge ?? 5) &&
+        career.age <= (details.maxAge ?? 18);
+    })
     .slice(0, 2)
     .map((name, index) => makeClub(name, location, career.age, index + 1, {
       locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
       ...(location.clubDetails?.[name] || {})
     }));
-  options.push(...localClubs);
+  const nearbyClubs = (location.nearbyClubs || [])
+    .filter(club => club.name !== career.currentClub.name &&
+      career.age >= (club.minAge ?? 5) &&
+      career.age <= (club.maxAge ?? 18))
+    .slice(0, 2)
+    .map((club, index) => makeClub(club.name, location, career.age, localClubs.length + index + 1, {
+      locationPrecision: "nearby",
+      clubCity: club.city,
+      address: club.address,
+      distanceKm: club.distanceKm,
+      youthCompetition: club.youthCompetition,
+      source: club.source
+    }));
+  options.push(...localClubs, ...nearbyClubs);
 
   career.interests.forEach(club => {
     if (!options.some(option => option.id === club.id)) options.push(club);
