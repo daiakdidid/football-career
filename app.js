@@ -437,7 +437,8 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     seniorCompetition: extras.seniorCompetition || null,
     youthCompetition: extras.youthCompetition || null,
     contact: Boolean(extras.contact),
-    contactAge: extras.contactAge ?? null
+    contactAge: extras.contactAge ?? null,
+    trialChance: extras.trialChance ?? null
   };
 }
 
@@ -471,21 +472,31 @@ function clubSelectionScreen(careerId, firstClub = false) {
   document.querySelectorAll("[data-club]").forEach(button => {
     button.addEventListener("click", () => {
       const club = options.find(item => item.id === button.dataset.club);
-      // Une détection est un essai, pas une admission automatique au centre.
-      if (club.type === "academy" && club.contact) {
+      // Toute sollicitation extérieure est d'abord un essai.
+      // Un essai réussi ne vaut jamais signature : le joueur décide ensuite.
+      if (club.contact) {
         const lastSeason = career.seasons[career.seasons.length - 1];
         const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, lastSeason.appearances) : 0;
-        const trialChance = clamp(
-          0.18 + (career.stats.rating - 50) * 0.012 +
+        const trialChance = club.trialChance ?? clamp(
+          0.28 + (career.stats.rating - 50) * 0.012 +
           (career.talent - 50) * 0.004 + playingTimeRate * 0.12,
           0.12,
-          0.75
+          0.78
         );
         if (Math.random() >= trialChance) {
           career.interests = [];
           career.updatedAt = new Date().toISOString();
           saveState();
-          showToast("La détection n'aboutit pas. Tu restes dans ton club actuel.");
+          showToast("Essai non concluant. Tu restes dans ton club actuel.");
+          clubSelectionScreen(careerId, false);
+          return;
+        }
+        const wantsToSign = confirm(`Essai réussi avec ${club.name}. Le club souhaite t'accueillir. Veux-tu signer avec lui ?`);
+        if (!wantsToSign) {
+          career.interests = [];
+          career.updatedAt = new Date().toISOString();
+          saveState();
+          showToast("Tu refuses la proposition et restes dans ton club actuel.");
           clubSelectionScreen(careerId, false);
           return;
         }
@@ -522,33 +533,8 @@ function getNextClubOptions(career) {
     contact: false
   });
 
-  const localClubs = getAmateurClubPool(location)
-    .filter(name => {
-      const details = location.clubDetails?.[name] || {};
-      return name !== career.currentClub.name &&
-        career.age >= (details.minAge ?? 5) &&
-        career.age <= (details.maxAge ?? 18);
-    })
-    .slice(0, 2)
-    .map((name, index) => makeClub(name, location, career.age, index + 1, {
-      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
-      ...(location.clubDetails?.[name] || {})
-    }));
-  const nearbyClubs = (location.nearbyClubs || [])
-    .filter(club => club.name !== career.currentClub.name &&
-      career.age >= (club.minAge ?? 5) &&
-      career.age <= (club.maxAge ?? 18))
-    .slice(0, 2)
-    .map((club, index) => makeClub(club.name, location, career.age, localClubs.length + index + 1, {
-      locationPrecision: "nearby",
-      clubCity: club.city,
-      address: club.address,
-      distanceKm: club.distanceKm,
-      youthCompetition: club.youthCompetition,
-      source: club.source
-    }));
-  options.push(...localClubs, ...nearbyClubs);
-
+  // Aucun club n'est proposé spontanément : seules les sollicitations réelles
+  // générées après une saison peuvent ouvrir une possibilité de changement.
   career.interests.forEach(club => {
     if (!options.some(option => option.id === club.id)) options.push(club);
   });
@@ -825,35 +811,66 @@ function simulateSeasonScreen(careerId) {
   career.stats.assists += assists;
   career.stats.rating = rating;
 
-  // Détection en centre : niveau, âge, temps de jeu et production comptent ensemble.
-  // Une prise de contact reste rare et ne garantit jamais une place en formation.
-  if (!career.academy && age >= 10 && age <= 17 &&
-      age - career.lastAcademyContactAge >= 2 && !career.interests.length) {
-    const threshold = 42 + (age - 10) * 2.8;
+  // Les essais peuvent être proposés dès le plus jeune âge, mais uniquement
+  // si les performances observées justifient l'intérêt d'un autre club.
+  // Sans niveau suffisant, aucun autre club n'apparaît dans les choix.
+  if (!career.academy && age >= 5 && age <= 17 &&
+      age - (career.lastAcademyContactAge ?? -10) >= 1 && !career.interests.length) {
     const playingTimeRate = starts / Math.max(1, appearances);
     const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.15);
-    const playingTimeFactor = clamp(0.45 + playingTimeRate * 0.7, 0.45, 1.1);
-    const productionFactor = clamp(0.7 + (contribution / Math.max(1, starts)) * 0.06, 0.65, 1.15);
-    const levelFactor = clamp(0.65 + (rating - threshold) / 22, 0.5, 1.15);
-    const detectionChance = clamp(
-      0.012 * exposure * (career.talent / 60) * playingTimeFactor * productionFactor * levelFactor,
-      0,
-      0.022
+    const localCandidates = [];
+    const localNames = getAmateurClubPool(career.location).filter(name => name !== career.currentClub.name);
+    localNames.forEach((name, index) => {
+      const details = career.location.clubDetails?.[name] || {};
+      if (age < (details.minAge ?? 5) || age > (details.maxAge ?? 18)) return;
+      const requiredRating = 38 + Math.max(0, (details.reputation ?? 15) - 20) * 0.35;
+      if (rating < requiredRating || starts < 3) return;
+      localCandidates.push(makeClub(name, career.location, age, index, {
+        locationPrecision: career.location.clubsPrecision === "city" ? "city" : "regional",
+        ...details,
+        contact: true,
+        contactAge: age,
+        trialChance: clamp(0.3 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12, 0.2, 0.78)
+      }));
+    });
+    (career.location.nearbyClubs || []).forEach((details, index) => {
+      if (details.name === career.currentClub.name ||
+          age < (details.minAge ?? 5) || age > (details.maxAge ?? 18)) return;
+      const requiredRating = 40 + Math.max(0, (details.reputation ?? 20) - 20) * 0.35;
+      if (rating < requiredRating || starts < 3) return;
+      localCandidates.push(makeClub(details.name, career.location, age, index, {
+        locationPrecision: "nearby",
+        clubCity: details.city,
+        address: details.address,
+        distanceKm: details.distanceKm,
+        youthCompetition: details.youthCompetition,
+        source: details.source,
+        contact: true,
+        contactAge: age,
+        trialChance: clamp(0.28 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12, 0.18, 0.75)
+      }));
+    });
+    const eligibleAcademies = (career.location.academies || []).filter(item =>
+      age >= (item.minContactAge ?? 10) && age <= (item.maxContactAge ?? 17)
     );
-    if (rating >= threshold && playingTimeRate >= 0.4 && starts >= 8 &&
-        Math.random() < detectionChance) {
-      const eligibleAcademies = (career.location.academies || []).filter(item =>
-        age >= (item.minContactAge ?? 10) && age <= (item.maxContactAge ?? 17)
-      );
-      const academy = randomItem(eligibleAcademies);
-      if (academy) {
-        const offer = makeClub(academy.name, career.location, age, 0, {
-          type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
-          reputation: 75, contact: true, contactAge: age
-        });
+    eligibleAcademies.forEach((academy, index) => {
+      const requiredRating = age < 10 ? 48 : 44 + (age - 10) * 1.6;
+      if (rating < requiredRating || starts < 5) return;
+      localCandidates.push(makeClub(academy.name, career.location, age, index, {
+        type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
+        reputation: 75, contact: true, contactAge: age,
+        trialChance: clamp(0.2 + (rating - requiredRating) * 0.02 + playingTimeRate * 0.12, 0.12, 0.72)
+      }));
+    });
+    if (localCandidates.length) {
+      const candidate = randomItem(localCandidates);
+      const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
+        clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
+        clamp(0.65 + (rating - 38) / 30, 0.35, 1.2), 0.002, 0.035);
+      if (Math.random() < contactChance) {
         career.lastAcademyContactAge = age;
-        career.interests.push(offer);
-        eventParts.push(`${offer.name} souhaite t'observer lors d'une détection. Aucune place en centre n'est garantie.`);
+        career.interests.push(candidate);
+        eventParts.push(`${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
       }
     }
   }
@@ -911,7 +928,7 @@ function simulateSeasonScreen(careerId) {
   }
 
   if (!eventParts.length) {
-    eventParts.push(age < 16 ? "Pas de contact extérieur cette saison. Le travail continue." : "Aucun contrat ne vient cette saison. Tu restes maître de la suite.");
+    eventParts.push("Aucune proposition d'essai cette saison. Sans intérêt sportif concret d'un autre club, tu continues dans ton club actuel.");
   }
   const season = {
     seasonNumber: career.seasonNumber,
