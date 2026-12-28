@@ -836,19 +836,48 @@ function simulateSeasonScreen(careerId) {
   });
   const ratingBefore = career.stats.rating;
   const baseMatches = age <= 7 ? 9 : age <= 10 ? 14 : age <= 14 ? 20 : 26;
-  const appearances = Math.max(2, Math.round(baseMatches * clamp(0.7 + ratingBefore / 180 + effect("confidence") / 30, 0.45, 1.15)));
-  const starts = Math.round(appearances * clamp(0.28 + ratingBefore / 150 + effect("playingTime") / 20 - effect("fatigue") / 30, 0.2, 0.95));
-  const goalRate = career.player.position === "Attaquant" ? 0.22 : career.player.position === "Milieu" ? 0.09 : career.player.position === "Défenseur" ? 0.035 : 0.01;
-  const traits = career.player.qualities;
-  const traitGoalBonus = traits.includes("Rapide") ? 0.025 : 0;
-  const footBonus = career.player.foot === "Gauche" ? 0.015 : 0;
+  const traits = career.player.qualities || [];
   const attributes = career.player.attributes;
-  const finishingBonus = (attributes.finishing - 35) * 0.0009;
-  const paceBonus = (attributes.pace - 35) * 0.00045;
-  const goals = Math.max(0, Math.round(starts * (goalRate + traitGoalBonus + footBonus + finishingBonus + (career.player.position === "Attaquant" ? paceBonus : 0)) + Math.random() * 2 + effect("training") * 0.25));
-  const passingBonus = (attributes.passing - 35) * 0.0008;
-  const visionBonus = (attributes.vision - 35) * 0.0007;
-  const assists = Math.max(0, Math.round(starts * (career.player.position === "Milieu" ? 0.15 : 0.07) + effect("awareness") * 0.2 + passingBonus * starts + visionBonus * starts + (traits.includes("Ambidextre") ? 0.4 : 0)));
+  const clubReputation = Number(career.currentClub.reputation || 15);
+  const teamChanceFactor = clamp(0.78 + (clubReputation - 20) / 140, 0.62, 1.28);
+  const fatigueAvailability = clamp(1 - Math.max(0, effect("fatigue") - effect("recovery")) * 0.035, 0.55, 1);
+  const selectionRate = clamp(
+    0.42 + (ratingBefore - 35) / 150 + (clubReputation - 20) / 260 + effect("confidence") / 45,
+    0.12,
+    0.96
+  );
+  const appearances = Math.max(0, Math.min(baseMatches, Math.round(baseMatches * selectionRate * fatigueAvailability)));
+  const startingRate = clamp(
+    0.22 + (ratingBefore - 30) / 135 + effect("playingTime") / 24 - effect("fatigue") / 38,
+    0.05,
+    0.88
+  );
+  const starts = Math.min(appearances, Math.round(appearances * startingRate));
+  const substitutes = Math.max(0, appearances - starts);
+  const position = career.player.position;
+  const goalBaseRate = position === "Attaquant" ? 0.135
+    : position === "Milieu" ? 0.045
+      : position === "Défenseur" ? 0.014 : 0.002;
+  const assistBaseRate = position === "Attaquant" ? 0.035
+    : position === "Milieu" ? 0.065
+      : position === "Défenseur" ? 0.018 : 0.003;
+  const finishingFactor = clamp(0.78 + (attributes.finishing - 35) / 115, 0.45, 1.55);
+  const paceFactor = clamp(0.88 + (attributes.pace - 35) / 180, 0.65, 1.25);
+  const passingFactor = clamp(0.78 + (attributes.passing - 35) / 115, 0.45, 1.55);
+  const visionFactor = clamp(0.82 + (attributes.vision - 35) / 140, 0.5, 1.4);
+  const goalChance = clamp(goalBaseRate * teamChanceFactor * finishingFactor *
+    (position === "Attaquant" ? paceFactor : 1) * (traits.includes("Rapide") ? 1.08 : 1), 0.001, 0.32);
+  const assistChance = clamp(assistBaseRate * teamChanceFactor * passingFactor * visionFactor *
+    (traits.includes("Ambidextre") ? 1.05 : 1), 0.001, 0.22);
+  let goals = 0;
+  let assists = 0;
+  // Chaque apparition est simulée individuellement : une entrée en jeu pèse
+  // moins qu'une titularisation et une occasion n'est jamais garantie.
+  for (let match = 0; match < appearances; match += 1) {
+    const involvement = match < starts ? 1 : 0.38;
+    if (Math.random() < goalChance * involvement) goals += 1;
+    if (Math.random() < assistChance * involvement) assists += 1;
+  }
   const seasonTarget = career.pendingSeasonTarget;
   if (seasonTarget) {
     let achieved = false;
