@@ -45,6 +45,13 @@ function ensureCareerShape(career) {
   career.player ||= {};
   career.player.qualities ||= [];
   career.player.position ||= "Milieu";
+  // Migration des anciennes sauvegardes : un statut pro non confirmé par le club choisi est annulé.
+  if (career.currentClub?.type === "professional") {
+    career.professional = true;
+    career.academy = false;
+  } else if (career.professional) {
+    career.professional = false;
+  }
   career.decisions = career.decisions.map((decision, index) => ({
     ...decision,
     seasonNumber: decision.seasonNumber ?? 1,
