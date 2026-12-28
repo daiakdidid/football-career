@@ -1,6 +1,7 @@
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
-const locations = window.FOOTBALL_GAME_DATA.locations;
+const gameData = window.FOOTBALL_GAME_DATA;
+const locations = gameData.locations;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
 const qualities = ["Rapide", "Vif d'esprit", "Intelligent", "Puissant", "Ambidextre", "Calme", "Observateur"];
 const bigFive = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
@@ -415,58 +416,13 @@ function firstSeasonIntroScreen(careerId) {
 }
 
 function decisionTemplates(age) {
-  if (age <= 10) {
-    return [
-      {
-        title: "L'entraînement de la semaine",
-        choices: [
-          { id: "technique", title: "Travailler le ballon", detail: "Développement technique régulier, peu de temps libre.", impact: { training: 2, confidence: 1, fatigue: 1 } },
-          { id: "coordination", title: "Développer coordination et observation", detail: "Progression plus lente, meilleure lecture du jeu.", impact: { training: 1, awareness: 2, fatigue: -1 } }
-        ]
-      },
-      {
-        title: "L'équilibre de l'année",
-        choices: [
-          { id: "extra-session", title: "Ajouter une séance", detail: "Plus d'expérience, risque de fatigue.", impact: { playingTime: 2, training: 1, fatigue: 2 } },
-          { id: "keep-balance", title: "Garder du temps pour l'école et la famille", detail: "Moins de volume, meilleure récupération.", impact: { recovery: 2, confidence: 1 } }
-        ]
-      }
-    ];
-  }
-  if (age <= 15) {
-    return [
-      {
-        title: "Ta priorité de progression",
-        choices: [
-          { id: "intense-training", title: "S'entraîner plus intensément", detail: "Progression accélérée, fatigue et pression en hausse.", impact: { training: 3, fatigue: 2, confidence: -1 } },
-          { id: "match-focus", title: "Miser sur les matchs", detail: "Plus de temps de jeu, progression technique mesurée.", impact: { playingTime: 3, confidence: 1, training: 1 } }
-        ]
-      },
-      {
-        title: "Une opportunité se présente",
-        choices: [
-          { id: "trial", title: "Passer une détection régionale", detail: "Chance de contact avec un centre, sans garantie.", impact: { exposure: 2, fatigue: 1 } },
-          { id: "stay", title: "Rester dans ton environnement", detail: "Stabilité et confiance du staff actuel.", impact: { confidence: 2, playingTime: 1 } }
-        ]
-      }
-    ];
-  }
-  return [
-    {
-      title: "Préparer ta saison",
-      choices: [
-        { id: "specialist-training", title: "Travailler un point faible", detail: "Gain technique potentiel, charge physique élevée.", impact: { training: 3, fatigue: 2 } },
-        { id: "recovery-plan", title: "Prioriser la récupération", detail: "Moins de charge, davantage de régularité.", impact: { recovery: 3, confidence: 1 } }
-      ]
-    },
-    {
-      title: "Gérer les sollicitations",
-      choices: [
-        { id: "agent-trial", title: "Accepter une détection", detail: "Plus de visibilité, résultat incertain.", impact: { exposure: 3, fatigue: 1 } },
-        { id: "team-focus", title: "Rester concentré sur ton club", detail: "Confiance du coach et minutes de jeu possibles.", impact: { confidence: 2, playingTime: 2 } }
-      ]
-    }
-  ];
+  const pool = age <= 10
+    ? gameData.decisions.child
+    : age <= 15
+      ? gameData.decisions.youth
+      : gameData.decisions.senior;
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, 2);
 }
 
 function seasonDecisionScreen(careerId, decisionIndex) {
@@ -525,7 +481,8 @@ function formatImpact(impact) {
     awareness: "lecture du jeu",
     playingTime: "temps de jeu",
     recovery: "récupération",
-    exposure: "visibilité"
+    exposure: "visibilité",
+    strength: "puissance"
   };
   return Object.entries(impact).map(([key, value]) =>
     `${value > 0 ? "+" : ""}${value} ${descriptions[key] || key}`
@@ -579,6 +536,19 @@ function simulateSeasonScreen(careerId) {
   }
 
   const age = career.age;
+  const eventParts = [];
+  if (Math.random() < 0.18) {
+    const eligibleEvents = (gameData.events || []).filter(event =>
+      !event.minAge || age >= event.minAge
+    );
+    const randomEvent = eligibleEvents.length ? randomItem(eligibleEvents) : null;
+    if (randomEvent) {
+      Object.entries(randomEvent.impact || {}).forEach(([key, value]) => {
+        career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
+      });
+      eventParts.push(`${randomEvent.title} : ${randomEvent.text}`);
+    }
+  }
   const effects = career.pendingEffects;
   const effect = key => Number(effects[key] || 0);
   const ratingBefore = career.stats.rating;
@@ -594,6 +564,7 @@ function simulateSeasonScreen(careerId) {
   const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
   const growth = clamp(
     0.3 + career.talent / 55 + effect("training") * 0.48 + effect("awareness") * 0.18 + effect("recovery") * 0.12 +
+      effect("strength") * 0.22 +
       (traits.includes("Intelligent") ? 0.3 : 0) + (traits.includes("Vif d'esprit") ? 0.2 : 0) +
       (traits.includes("Observateur") ? 0.2 : 0) + (traits.includes("Calme") ? 0.15 : 0) + Math.random() * 1.4 - fatiguePenalty * 0.35,
     0,
@@ -601,7 +572,6 @@ function simulateSeasonScreen(careerId) {
   );
   const rating = clamp(Math.round(ratingBefore + growth), 1, 99);
   const contribution = goals * 2 + assists + Math.round(starts / 5) + effect("exposure");
-  const eventParts = [];
   career.stats.appearances += appearances;
   career.stats.starts += starts;
   career.stats.goals += goals;

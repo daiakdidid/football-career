@@ -1,34 +1,185 @@
 window.FOOTBALL_GAME_DATA = {
   locations: [
-    { city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cagnes", "Nice Est", "FC Gairaut"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
-    { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes Jeunes", "FC Mandelieu", "US Cannes Bocca"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
-    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubs: ["AS Monts", "FC Caluire", "Oullins FC"], academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
-    { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["FC Roubaix", "Lille Sud", "Métropole Juniors"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
-    { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["AS Rezé", "FC Bouguenais", "Nantes Atlantique"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
-    { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["Pessac FC", "Talence Sport", "AS Mérignac"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
-    { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Marseille Nord", "AS Prado", "FC L'Estaque"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
-    { city: "Paris", region: "Île-de-France", country: "France", clubs: ["Paris Est FC", "AS Montreuil", "FC Saint-Denis"], academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
-    { city: "Manchester", region: "Greater Manchester", country: "Angleterre", clubs: ["Longsight FC", "Manchester Juniors", "United Borough"], academies: [{ name: "Manchester City", level: "Premier League · academy", stadium: "Etihad Stadium" }, { name: "Manchester United", level: "Premier League · academy", stadium: "Old Trafford" }] },
-    { city: "Birmingham", region: "West Midlands", country: "Angleterre", clubs: ["Selly Park", "Birmingham Celtic", "Kings Heath FC"], academies: [{ name: "Aston Villa", level: "Premier League · academy", stadium: "Villa Park" }] },
-    { city: "Bristol", region: "South West", country: "Angleterre", clubs: ["Easton Athletic", "Bristol County", "Redfield United"], academies: [{ name: "Bristol City", level: "Championship · academy", stadium: "Ashton Gate" }] },
-    { city: "London", region: "Greater London", country: "Angleterre", clubs: ["Enfield Borough", "Hackney FC", "South London United"], academies: [{ name: "Arsenal", level: "Premier League · academy", stadium: "Emirates Stadium" }, { name: "Chelsea", level: "Premier League · academy", stadium: "Stamford Bridge" }] },
-    { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Bootle Juniors", "Mersey Athletic", "Liverpool South"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
-    { city: "Madrid", region: "Communauté de Madrid", country: "Espagne", clubs: ["Rayo Sur", "Madrid Vallecas", "Atlético Norte"], academies: [{ name: "Real Madrid", level: "La Liga · cantera", stadium: "Santiago Bernabéu" }, { name: "Atlético de Madrid", level: "La Liga · cantera", stadium: "Riyadh Air Metropolitano" }] },
-    { city: "Barcelona", region: "Catalogne", country: "Espagne", clubs: ["Barcelona Nord", "Sant Andreu FC", "Badalona Juniors"], academies: [{ name: "FC Barcelona", level: "La Liga · cantera", stadium: "Spotify Camp Nou" }] },
-    { city: "Turin", region: "Piémont", country: "Italie", clubs: ["Torino Don Bosco", "Mirafiori FC", "San Paolo Athletic"], academies: [{ name: "Juventus", level: "Serie A · settore giovanile", stadium: "Allianz Stadium" }] },
-    { city: "Milan", region: "Lombardie", country: "Italie", clubs: ["Milano Est", "Navigli Calcio", "FC Sesto"], academies: [{ name: "AC Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }, { name: "Inter Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }] },
-    { city: "Dortmund", region: "Rhénanie-du-Nord-Westphalie", country: "Allemagne", clubs: ["Westfalen Juniors", "Dortmund Nord", "Borussia Holzwickede"], academies: [{ name: "Borussia Dortmund", level: "Bundesliga · Nachwuchs", stadium: "Signal Iduna Park" }] },
-    { city: "Munich", region: "Bavière", country: "Allemagne", clubs: ["München West", "Isar Juniors", "FC Schwabing"], academies: [{ name: "Bayern Munich", level: "Bundesliga · Nachwuchs", stadium: "Allianz Arena" }] },
-    { city: "New York", region: "New York", country: "États-Unis", clubs: ["Queens Borough FC", "Bronx Juniors", "Brooklyn Athletic"], academies: [{ name: "New York City FC", level: "MLS · academy", stadium: "Yankee Stadium" }] },
-    { city: "Mexico City", region: "Mexico", country: "Mexique", clubs: ["Capital Juvenil", "Club Azteca", "Iztacalco FC"], academies: [{ name: "Club América", level: "Liga MX · fuerzas básicas", stadium: "Estadio Azteca" }] },
-    { city: "Tokyo", region: "Tokyo", country: "Japon", clubs: ["Tokyo Bay FC", "Shinjuku Juniors", "Setagaya United"], academies: [{ name: "FC Tokyo", level: "J1 League · academy", stadium: "Ajinomoto Stadium" }] },
-    { city: "Séoul", region: "Séoul", country: "Corée du Sud", clubs: ["Seoul Youth FC", "Han River Juniors", "Mapo Athletic"], academies: [{ name: "FC Seoul", level: "K League 1 · academy", stadium: "Seoul World Cup Stadium" }] },
-    { city: "Casablanca", region: "Casablanca-Settat", country: "Maroc", clubs: ["Casa Juniors", "Maarif FC", "Anfa Athletic"], academies: [{ name: "Wydad Casablanca", level: "Botola · jeunes", stadium: "Stade Mohammed V" }] },
-    { city: "Lagos", region: "Lagos", country: "Nigeria", clubs: ["Lagos Island FC", "Surulere Juniors", "Victoria Athletic"], academies: [{ name: "Ikorodu City FC", level: "Nigeria Premier Football League", stadium: "Mobolaji Johnson Arena" }] },
-    { city: "Sydney", region: "Nouvelle-Galles du Sud", country: "Australie", clubs: ["Harbour Juniors", "Western Sydney Youth", "Coastal FC"], academies: [{ name: "Sydney FC", level: "A-League · academy", stadium: "Allianz Stadium" }] },
-    { city: "Lisbonne", region: "Région de Lisbonne", country: "Portugal", clubs: ["Lisboa Norte", "Sporting Bairro", "Tejo Juniors"], academies: [{ name: "Benfica", level: "Primeira Liga · formação", stadium: "Estádio da Luz" }] },
-    { city: "São Paulo", region: "São Paulo", country: "Brésil", clubs: ["Jardins FC", "Paulista Suburbano", "São Paulo B"], academies: [{ name: "São Paulo FC", level: "Série A · base", stadium: "MorumBIS" }] },
-    { city: "Buenos Aires", region: "Buenos Aires", country: "Argentine", clubs: ["Barrio Norte", "La Plata Central", "Buenos Aires Club"], academies: [{ name: "River Plate", level: "Primera División · inferiores", stadium: "Estadio Monumental" }] },
-    { city: "Dakar", region: "Dakar", country: "Sénégal", clubs: ["Ngor FC", "Dakar Atlantique", "Mermoz United"], academies: [{ name: "ASC Diaraf", level: "Ligue 1 sénégalaise", stadium: "Stade Demba Diop" }] }
+    { city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["OGC Nice", "AS Cannes", "AS Saint-Étienne de Nice"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes", "AS Monaco", "RC Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubs: ["Olympique Lyonnais", "FC Lyon", "GOAL FC"], academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
+    { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["LOSC Lille", "Iris Club de Croix", "Wasquehal Football"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
+    { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
+    { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
+    { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Olympique de Marseille", "US Marseille Endoume", "FC Martigues"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
+    { city: "Paris", region: "Île-de-France", country: "France", clubs: ["Paris Saint-Germain", "Red Star FC", "US Créteil-Lusitanos"], academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
+    { city: "Manchester", region: "Greater Manchester", country: "Angleterre", clubs: ["Manchester United", "Manchester City", "Stockport County"], academies: [{ name: "Manchester City", level: "Premier League · academy", stadium: "Etihad Stadium" }, { name: "Manchester United", level: "Premier League · academy", stadium: "Old Trafford" }] },
+    { city: "Birmingham", region: "West Midlands", country: "Angleterre", clubs: ["Aston Villa", "Birmingham City", "Solihull Moors"], academies: [{ name: "Aston Villa", level: "Premier League · academy", stadium: "Villa Park" }] },
+    { city: "Bristol", region: "South West", country: "Angleterre", clubs: ["Bristol City", "Bristol Rovers", "Bath City"], academies: [{ name: "Bristol City", level: "Championship · academy", stadium: "Ashton Gate" }] },
+    { city: "London", region: "Greater London", country: "Angleterre", clubs: ["Arsenal", "Chelsea", "West Ham United"], academies: [{ name: "Arsenal", level: "Premier League · academy", stadium: "Emirates Stadium" }, { name: "Chelsea", level: "Premier League · academy", stadium: "Stamford Bridge" }] },
+    { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Liverpool FC", "Everton", "Tranmere Rovers"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
+    { city: "Madrid", region: "Communauté de Madrid", country: "Espagne", clubs: ["Real Madrid", "Atlético de Madrid", "Rayo Vallecano"], academies: [{ name: "Real Madrid", level: "La Liga · cantera", stadium: "Santiago Bernabéu" }, { name: "Atlético de Madrid", level: "La Liga · cantera", stadium: "Riyadh Air Metropolitano" }] },
+    { city: "Barcelona", region: "Catalogne", country: "Espagne", clubs: ["FC Barcelona", "RCD Espanyol", "CE Sabadell"], academies: [{ name: "FC Barcelona", level: "La Liga · cantera", stadium: "Spotify Camp Nou" }] },
+    { city: "Turin", region: "Piémont", country: "Italie", clubs: ["Juventus", "Torino FC", "Novara FC"], academies: [{ name: "Juventus", level: "Serie A · settore giovanile", stadium: "Allianz Stadium" }] },
+    { city: "Milan", region: "Lombardie", country: "Italie", clubs: ["AC Milan", "Inter Milan", "Como 1907"], academies: [{ name: "AC Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }, { name: "Inter Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }] },
+    { city: "Dortmund", region: "Rhénanie-du-Nord-Westphalie", country: "Allemagne", clubs: ["Borussia Dortmund", "FC Schalke 04", "SC Preußen Münster"], academies: [{ name: "Borussia Dortmund", level: "Bundesliga · Nachwuchs", stadium: "Signal Iduna Park" }] },
+    { city: "Munich", region: "Bavière", country: "Allemagne", clubs: ["Bayern Munich", "TSV 1860 München", "SpVgg Unterhaching"], academies: [{ name: "Bayern Munich", level: "Bundesliga · Nachwuchs", stadium: "Allianz Arena" }] },
+    { city: "New York", region: "New York", country: "États-Unis", clubs: ["New York City FC", "New York Red Bulls", "Brooklyn FC"], academies: [{ name: "New York City FC", level: "MLS · academy", stadium: "Yankee Stadium" }] },
+    { city: "Mexico City", region: "Mexico", country: "Mexique", clubs: ["Club América", "Cruz Azul", "Pumas UNAM"], academies: [{ name: "Club América", level: "Liga MX · fuerzas básicas", stadium: "Estadio Azteca" }] },
+    { city: "Tokyo", region: "Tokyo", country: "Japon", clubs: ["FC Tokyo", "Tokyo Verdy", "FC Machida Zelvia"], academies: [{ name: "FC Tokyo", level: "J1 League · academy", stadium: "Ajinomoto Stadium" }] },
+    { city: "Séoul", region: "Séoul", country: "Corée du Sud", clubs: ["FC Seoul", "FC Anyang", "Seoul E-Land FC"], academies: [{ name: "FC Seoul", level: "K League 1 · academy", stadium: "Seoul World Cup Stadium" }] },
+    { city: "Casablanca", region: "Casablanca-Settat", country: "Maroc", clubs: ["Wydad AC", "Raja CA", "SCC Mohammédia"], academies: [{ name: "Wydad Casablanca", level: "Botola · jeunes", stadium: "Stade Mohammed V" }] },
+    { city: "Lagos", region: "Lagos", country: "Nigeria", clubs: ["Ikorodu City FC", "Enyimba FC", "Remo Stars"], academies: [{ name: "Ikorodu City FC", level: "Nigeria Premier Football League", stadium: "Mobolaji Johnson Arena" }] },
+    { city: "Sydney", region: "Nouvelle-Galles du Sud", country: "Australie", clubs: ["Sydney FC", "Western Sydney Wanderers", "Macarthur FC"], academies: [{ name: "Sydney FC", level: "A-League · academy", stadium: "Allianz Stadium" }] },
+    { city: "Lisbonne", region: "Région de Lisbonne", country: "Portugal", clubs: ["Sport Lisboa e Benfica", "Sporting CP", "Casa Pia AC"], academies: [{ name: "Benfica", level: "Primeira Liga · formação", stadium: "Estádio da Luz" }] },
+    { city: "São Paulo", region: "São Paulo", country: "Brésil", clubs: ["São Paulo FC", "SE Palmeiras", "SC Corinthians"], academies: [{ name: "São Paulo FC", level: "Série A · base", stadium: "MorumBIS" }] },
+    { city: "Buenos Aires", region: "Buenos Aires", country: "Argentine", clubs: ["CA River Plate", "CA Boca Juniors", "Racing Club"], academies: [{ name: "River Plate", level: "Primera División · inferiores", stadium: "Estadio Monumental" }] },
+    { city: "Dakar", region: "Dakar", country: "Sénégal", clubs: ["ASC Jaraaf", "Teungueth FC", "US Gorée"], academies: [{ name: "ASC Diaraf", level: "Ligue 1 sénégalaise", stadium: "Stade Demba Diop" }] },
+    { city: "Accra", region: "Greater Accra", country: "Ghana", clubs: ["Accra Hearts of Oak", "Accra Great Olympics", "Legon Cities FC"], academies: [{ name: "Accra Hearts of Oak", level: "Ghana Premier League · academy", stadium: "Accra Sports Stadium" }] },
+    { city: "Abidjan", region: "Lagunes", country: "Côte d'Ivoire", clubs: ["ASEC Mimosas", "Africa Sports", "Stade d’Abidjan"], academies: [{ name: "ASEC Mimosas", level: "Ligue 1 ivoirienne · academy", stadium: "Stade Félix Houphouët-Boigny" }] },
+    { city: "Cape Town", region: "Western Cape", country: "Afrique du Sud", clubs: ["Cape Town City", "Cape Town Spurs", "Stellenbosch FC"], academies: [{ name: "Cape Town City", level: "Premier Division · academy", stadium: "Cape Town Stadium" }] },
+    { city: "Nairobi", region: "Nairobi", country: "Kenya", clubs: ["Gor Mahia", "Tusker FC", "Nairobi City Stars"], academies: [{ name: "Tusker FC", level: "Kenyan Premier League · academy", stadium: "Nyayo National Stadium" }] },
+    { city: "Cairo", region: "Le Grand Caire", country: "Égypte", clubs: ["Al Ahly", "Zamalek SC", "Al Ittihad Al Sakandary"], academies: [{ name: "Al Ahly", level: "Egyptian Premier League · academy", stadium: "Cairo International Stadium" }] },
+    { city: "Amsterdam", region: "Hollande-Septentrionale", country: "Pays-Bas", clubs: ["Ajax", "AZ Alkmaar", "FC Volendam"], academies: [{ name: "Ajax", level: "Eredivisie · jeugdopleiding", stadium: "Johan Cruyff Arena" }] },
+    { city: "Porto", region: "Nord", country: "Portugal", clubs: ["FC Porto", "Boavista FC", "Leixões SC"], academies: [{ name: "FC Porto", level: "Primeira Liga · formação", stadium: "Estádio do Dragão" }] },
+    { city: "Bruxelles", region: "Région de Bruxelles", country: "Belgique", clubs: ["RSC Anderlecht", "Royale Union Saint-Gilloise", "RWDM Brussels"], academies: [{ name: "Anderlecht", level: "Jupiler Pro League · academy", stadium: "Lotto Park" }] },
+    { city: "Belgrade", region: "Belgrade", country: "Serbie", clubs: ["Red Star Belgrade", "FK Partizan", "FK Čukarički"], academies: [{ name: "Red Star Belgrade", level: "SuperLiga · omladinska škola", stadium: "Stadion Rajko Mitic" }] },
+    { city: "Istanbul", region: "Istanbul", country: "Turquie", clubs: ["Galatasaray", "Fenerbahçe", "Beşiktaş"], academies: [{ name: "Galatasaray", level: "Süper Lig · academy", stadium: "Rams Park" }] },
+    { city: "Seville", region: "Andalousie", country: "Espagne", clubs: ["Sevilla FC", "Real Betis", "Club Atlético Antoniano"], academies: [{ name: "Sevilla FC", level: "La Liga · cantera", stadium: "Estadio Ramón Sánchez-Pizjuán" }] },
+    { city: "Frankfurt", region: "Hesse", country: "Allemagne", clubs: ["Eintracht Frankfurt", "FSV Frankfurt", "Kickers Offenbach"], academies: [{ name: "Eintracht Frankfurt", level: "Bundesliga · Nachwuchs", stadium: "Deutsche Bank Park" }] },
+    { city: "Budapest", region: "Budapest", country: "Hongrie", clubs: ["Ferencvárosi TC", "MTK Budapest", "Újpest FC"], academies: [{ name: "Ferencváros", level: "NB I · academy", stadium: "Groupama Arena" }] },
+    { city: "Melbourne", region: "Victoria", country: "Australie", clubs: ["Melbourne City", "Melbourne Victory", "South Melbourne FC"], academies: [{ name: "Melbourne City", level: "A-League · academy", stadium: "AAMI Park" }] },
+    { city: "Toronto", region: "Ontario", country: "Canada", clubs: ["Toronto FC", "York United FC", "CF Montréal"], academies: [{ name: "Toronto FC", level: "MLS · academy", stadium: "BMO Field" }] }
+  ],
+  decisions: {
+    child: [
+      {
+        title: "L'entraînement de la semaine",
+        choices: [
+          { id: "ball-work", title: "Travailler le ballon", detail: "Développement technique régulier, peu de temps libre.", impact: { training: 2, confidence: 1, fatigue: 1 } },
+          { id: "game-reading", title: "Développer coordination et observation", detail: "Progression plus lente, meilleure lecture du jeu.", impact: { training: 1, awareness: 2, fatigue: -1 } }
+        ]
+      },
+      {
+        title: "L'équilibre de l'année",
+        choices: [
+          { id: "extra-session", title: "Ajouter une séance", detail: "Plus d'expérience, risque de fatigue.", impact: { playingTime: 2, training: 1, fatigue: 2 } },
+          { id: "family-balance", title: "Garder du temps pour l'école et la famille", detail: "Moins de volume, meilleure récupération.", impact: { recovery: 2, confidence: 1 } }
+        ]
+      },
+      {
+        title: "Le petit tournoi",
+        choices: [
+          { id: "play-own-role", title: "Écouter le coach et respecter le rôle", detail: "Confiance collective et discipline.", impact: { confidence: 2, playingTime: 1 } },
+          { id: "take-initiative", title: "Prendre plus d'initiative", detail: "Visibilité individuelle, risque de désorganisation.", impact: { exposure: 2, confidence: -1, fatigue: 1 } }
+        ]
+      }
+    ],
+    youth: [
+      {
+        title: "Ta priorité de progression",
+        choices: [
+          { id: "intense-training", title: "S'entraîner plus intensément", detail: "Progression accélérée, fatigue et pression en hausse.", impact: { training: 3, fatigue: 2, confidence: -1 } },
+          { id: "match-focus", title: "Miser sur les matchs", detail: "Plus de temps de jeu, progression technique mesurée.", impact: { playingTime: 3, confidence: 1, training: 1 } }
+        ]
+      },
+      {
+        title: "Une opportunité se présente",
+        choices: [
+          { id: "trial", title: "Passer une détection régionale", detail: "Chance de contact avec un centre, sans garantie.", impact: { exposure: 2, fatigue: 1 } },
+          { id: "stay", title: "Rester dans ton environnement", detail: "Stabilité et confiance du staff actuel.", impact: { confidence: 2, playingTime: 1 } }
+        ]
+      },
+      {
+        title: "Ton rapport au physique",
+        choices: [
+          { id: "strength", title: "Ajouter du travail physique", detail: "Gagne en puissance, prend plus d'énergie.", impact: { strength: 3, fatigue: 2 } },
+          { id: "mobility", title: "Privilégier mobilité et vitesse", detail: "Progrès technique plus progressif.", impact: { awareness: 1, training: 2, recovery: 1 } }
+        ]
+      }
+    ],
+    senior: [
+      {
+        title: "Préparer ta saison",
+        choices: [
+          { id: "specialist-training", title: "Travailler un point faible", detail: "Gain technique potentiel, charge physique élevée.", impact: { training: 3, fatigue: 2 } },
+          { id: "recovery-plan", title: "Prioriser la récupération", detail: "Moins de charge, davantage de régularité.", impact: { recovery: 3, confidence: 1 } }
+        ]
+      },
+      {
+        title: "Gérer les sollicitations",
+        choices: [
+          { id: "agent-trial", title: "Accepter une détection", detail: "Plus de visibilité, résultat incertain.", impact: { exposure: 3, fatigue: 1 } },
+          { id: "team-focus", title: "Rester concentré sur ton club", detail: "Confiance du coach et minutes de jeu possibles.", impact: { confidence: 2, playingTime: 2 } }
+        ]
+      },
+      {
+        title: "Choisir ton statut",
+        choices: [
+          { id: "study-tactics", title: "Étudier les systèmes tactiques", detail: "Lecture du jeu plus forte, progression plus lente.", impact: { awareness: 3, confidence: 1 } },
+          { id: "attack-leadership", title: "Devenir leader sur le terrain", detail: "Crédit du vestiaire, responsabilités supplémentaires.", impact: { confidence: 3, playingTime: 1, fatigue: 1 } }
+        ]
+      }
+    ]
+  },
+  events: [
+    {
+      id: "family-work",
+      title: "Le travail des parents",
+      text: "Un déménagement professionnel éloigne la famille du club actuel.",
+      impact: { confidence: -1, exposure: -1 },
+      minAge: 5
+    },
+    {
+      id: "injury",
+      title: "Blessure musculaire",
+      text: "Une période d'arrêt ralentit la progression.",
+      impact: { fatigue: 2, playingTime: -3 },
+      minAge: 8
+    },
+    {
+      id: "coach-change",
+      title: "Nouveau coach",
+      text: "Le nouveau staff veut tester le joueur à un poste différent.",
+      impact: { confidence: 1, awareness: 1 },
+      minAge: 10
+    },
+    {
+      id: "regional-cup",
+      title: "Tournoi régional",
+      text: "Une bonne série attire plusieurs observateurs.",
+      impact: { exposure: 2, confidence: 1 },
+      minAge: 11
+    },
+    {
+      id: "school-load",
+      title: "Surcharge scolaire",
+      text: "Les examens réduisent le temps disponible pour le football.",
+      impact: { recovery: 1, playingTime: -2, training: -1 },
+      minAge: 12
+    },
+    {
+      id: "training-injury",
+      title: "Bonne récupération",
+      text: "Une préparation adaptée améliore la disponibilité.",
+      impact: { recovery: 2, confidence: 1 },
+      minAge: 13
+    },
+    {
+      id: "professional-trial",
+      title: "Détection professionnelle",
+      text: "Un club demande une séance d'observation avant une éventuelle offre.",
+      impact: { exposure: 3, fatigue: 1 },
+      minAge: 15
+    },
+    {
+      id: "contract-pressure",
+      title: "Pression contractuelle",
+      text: "Ton entourage discute du choix entre sécurité et ambition.",
+      impact: { confidence: -1, awareness: 1 },
+      minAge: 16
+    },
+    {
+      id: "foreign-scout",
+      title: "Observateur étranger",
+      text: "Un recruteur suit plusieurs matchs à distance.",
+      impact: { exposure: 2 },
+      minAge: 17
+    }
   ]
 };
