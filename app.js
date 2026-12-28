@@ -552,6 +552,61 @@ function getNextClubOptions(career) {
   return options;
 }
 
+function dialogueInterludeScreen(careerId, decisionIndex) {
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  if (!career) return homeScreen();
+  activeCareerId = careerId;
+  career.dialogueScenes ||= {};
+  const sceneKey = `${career.seasonNumber}-${decisionIndex}`;
+  if (!career.dialogueScenes[sceneKey]) {
+    const age = career.age;
+    const playerName = career.player.firstName;
+    const teammate = age <= 10 ? "Un coéquipier" : age <= 15 ? "Un partenaire de l'équipe" : "Un coéquipier";
+    const scenes = age <= 10 ? [
+      [{speaker:"Éducateur",line:"Aujourd'hui, on va surtout essayer de jouer ensemble. Le résultat viendra après."},{speaker:teammate,line:"Tu me fais la passe si je suis démarqué ?"},{speaker:playerName,line:"Oui, je regarderai avant de recevoir le ballon."}],
+      [{speaker:"Parent",line:"Tu as hâte d'aller à l'entraînement ?"},{speaker:playerName,line:"Oui. J'aimerais réussir quelque chose de nouveau aujourd'hui."}],
+      [{speaker:"Éducateur",line:"Une erreur, ça arrive. Ce qui compte, c'est ce que tu fais juste après."},{speaker:teammate,line:"Allez, on recommence !"}],
+      [{speaker:teammate,line:"Tu joues avec nous dans mon équipe ?"},{speaker:playerName,line:"D'accord, mais on essaie de faire des passes."}]
+    ] : age <= 15 ? [
+      [{speaker:"Entraîneur",line:"Je veux te voir prendre tes informations avant de recevoir. Ne joue pas seulement avec tes pieds."},{speaker:playerName,line:"Je vais essayer de lever davantage la tête."}],
+      [{speaker:teammate,line:"Le match était compliqué samedi."},{speaker:playerName,line:"Oui. On a perdu des ballons trop facilement. Il faut mieux ressortir."}],
+      [{speaker:"Entraîneur",line:"Tu progresses, mais tu dois rester régulier. Une bonne séance ne suffit pas."},{speaker:playerName,line:"Je sais. Je veux le montrer sur plusieurs semaines."}],
+      [{speaker:"Parent",line:"Tu sembles déçu de ne pas avoir beaucoup joué."},{speaker:playerName,line:"Un peu, mais je dois gagner ma place à l'entraînement."}],
+      [{speaker:teammate,line:"Le coach t'a demandé de jouer plus simple."},{speaker:playerName,line:"Je vais choisir le bon moment pour tenter quelque chose."}]
+    ] : age <= 18 ? [
+      [{speaker:"Entraîneur",line:"Les places se gagnent sur la durée. Continue à travailler, même quand tu ne démarres pas."},{speaker:playerName,line:"Je veux être prêt quand l'occasion se présentera."}],
+      [{speaker:teammate,line:"Il y avait un recruteur dans les tribunes samedi, tu l'as vu ?"},{speaker:playerName,line:"Non. Je dois surtout me concentrer sur mon match."}],
+      [{speaker:"Entraîneur",line:"Ton volume de jeu est intéressant, mais tes décisions doivent être plus propres."},{speaker:playerName,line:"Je vais travailler là-dessus."}],
+      [{speaker:"Parent",line:"Tu as beaucoup de choses en tête avec le football et les études."},{speaker:playerName,line:"Je vais essayer de garder un bon équilibre."}],
+      [{speaker:teammate,line:"La concurrence est forte cette saison."},{speaker:playerName,line:"Tant mieux. Il faut que je mérite ma place."}]
+    ] : [
+      [{speaker:"Entraîneur",line:"À ce niveau, la régularité et la disponibilité comptent autant que le talent."},{speaker:playerName,line:"Je vais faire attention à ma récupération et à mes performances."}],
+      [{speaker:teammate,line:"On a besoin de points. Le prochain match va compter."},{speaker:playerName,line:"Alors préparons-le sérieusement."}],
+      [{speaker:"Responsable sportif",line:"Nous regardons les performances sur plusieurs matchs, pas sur une seule action."},{speaker:playerName,line:"C'est normal. Je dois confirmer."}],
+      [{speaker:"Entraîneur",line:"Tu dois être honnête avec toi-même sur ton rôle dans l'équipe."},{speaker:playerName,line:"Je préfère progresser à mon poste plutôt que courir après les statistiques."}]
+    ];
+    const pool = scenes;
+    const previousScene = career.dialogueScenes[`${career.seasonNumber}-${decisionIndex-1}`];
+    let candidates = pool.filter(scene => JSON.stringify(scene) !== JSON.stringify(previousScene));
+    if (!candidates.length) candidates = pool;
+    career.dialogueScenes[sceneKey] = randomItem(candidates);
+    saveState();
+  }
+  const lines = career.dialogueScenes[sceneKey];
+  app.innerHTML = `
+    <section class="screen">
+      ${topbar("Dans les coulisses")}
+      <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)} · avant le choix ${decisionIndex + 1}/2</p>
+      <h2 class="section-title">${decisionIndex === 0 ? "Avant la séance" : "Une conversation après le premier choix"}</h2>
+      <div class="event-card dialogue-scene">
+        ${lines.map((line,index) => `<p style="margin:0 0 10px"><strong>${escapeHtml(line.speaker)} :</strong> « ${escapeHtml(line.line)} »</p>`).join("")}
+      </div>
+      <p class="subtitle">La vie du club continue. À toi de faire tes choix.</p>
+      <button class="primary-button" data-action="decision" data-index="${decisionIndex}">${decisionIndex === 0 ? "Faire mon premier choix" : "Faire mon deuxième choix"}</button>
+    </section>
+  `;
+}
+
 function firstSeasonIntroScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -569,7 +624,7 @@ function firstSeasonIntroScreen(careerId) {
         <h3>Deux choix cette saison</h3>
         <p>La progression est lente et aucun parcours professionnel n'est garanti.</p>
       </div>
-      <button class="primary-button" data-action="decision" data-index="0">Jouer la saison</button>
+      <button class="primary-button" data-action="dialogue" data-index="0">Entrer dans le vestiaire</button>
     </section>
   `;
 }
@@ -709,7 +764,7 @@ function seasonResultScreen(careerId, decisionIndex) {
       ${completedBoth && !hasSeason
         ? `<button class="primary-button" data-action="simulate-season">Simuler la saison</button>`
         : decisionIndex === 0
-          ? `<button class="primary-button" data-action="decision" data-index="1">Deuxième choix</button>`
+          ? `<button class="primary-button" data-action="dialogue" data-index="1">Continuer</button>`
           : hasSeason
             ? `<button class="primary-button" data-action="next-clubs">Choisir mon prochain club</button>`
             : `<button class="primary-button" data-action="decision" data-index="1">Voir le deuxième choix</button>`}
@@ -1103,7 +1158,8 @@ function openCareer(careerId) {
   if (!career.currentClub) return clubSelectionScreen(careerId, true);
   if (career.status === "decision") {
     const count = career.decisions.filter(item => item.seasonNumber === career.seasonNumber).length;
-    return seasonDecisionScreen(careerId, Math.min(count, 1));
+    if (count < 2) return dialogueInterludeScreen(careerId, count);
+    return seasonResultScreen(careerId, 1);
   }
   if (career.status === "saison-terminee") {
     if (career.seasons.length) return seasonResultScreen(careerId, 1);
@@ -1155,6 +1211,7 @@ app.addEventListener("click", event => {
   if (target.dataset.action === "saved") savedScreen();
   if (target.dataset.action === "settings") settingsScreen();
   if (target.dataset.action === "decision") seasonDecisionScreen(careerId, Number(target.dataset.index));
+  if (target.dataset.action === "dialogue") dialogueInterludeScreen(careerId, Number(target.dataset.index));
   if (target.dataset.action === "simulate-season") simulateSeasonScreen(careerId);
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
 });
