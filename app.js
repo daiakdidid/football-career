@@ -129,17 +129,23 @@ function createScreen() {
         <div class="field"><label for="nationality">Nationalité</label><input id="nationality" name="nationality" value="Française" required maxlength="50" /></div>
         <fieldset class="field">
           <legend>Lieu de départ</legend>
-          <select name="locationMode" id="location-mode">
-            <option value="random-france-england" selected>Au hasard en France ou en Angleterre</option>
-            <option value="city">Ville précise</option>
+          <div class="segmented">
+            <button type="button" class="chip" data-location-kind="city">Ville choisie</button>
+            <button type="button" class="chip selected" data-location-kind="random">Ville au hasard</button>
+          </div>
+        </fieldset>
+        <div class="field" id="random-field">
+          <label for="random-scope">Zone du tirage au sort</label>
+          <select id="random-scope">
+            <option value="random-france-england" selected>France ou Angleterre</option>
+            <option value="random-france">France</option>
+            <option value="random-england">Angleterre</option>
+            <option value="random-big-five">Cinq grands championnats</option>
+            <option value="random-world">Monde entier</option>
             <option value="region">Région précise</option>
             <option value="country">Pays précis</option>
-            <option value="random-france">Au hasard en France</option>
-            <option value="random-england">Au hasard en Angleterre</option>
-            <option value="random-big-five">Au hasard dans les cinq grands championnats</option>
-            <option value="random-world">Au hasard dans le monde</option>
           </select>
-        </fieldset>
+        </div>
         <div class="field hidden" id="city-field"><label for="start-city">Ville</label><select id="start-city">${cityOptions}</select></div>
         <div class="field hidden" id="region-field"><label for="start-region">Région</label><select id="start-region">${regionOptions}</select></div>
         <div class="field hidden" id="country-field"><label for="start-country">Pays</label><select id="start-country">${countryOptions}</select></div>
@@ -174,17 +180,30 @@ function createScreen() {
 
   const selectedQualities = ["Vif d'esprit", "Observateur"];
   let foot = "Droit";
-  const modeSelect = document.querySelector("#location-mode");
+  let locationKind = "random";
+  const randomField = document.querySelector("#random-field");
+  const randomScope = document.querySelector("#random-scope");
   const cityField = document.querySelector("#city-field");
   const regionField = document.querySelector("#region-field");
   const countryField = document.querySelector("#country-field");
 
   function updateLocationFields() {
-    cityField.classList.toggle("hidden", modeSelect.value !== "city");
-    regionField.classList.toggle("hidden", modeSelect.value !== "region");
-    countryField.classList.toggle("hidden", modeSelect.value !== "country");
+    const scope = randomScope.value;
+    cityField.classList.toggle("hidden", locationKind !== "city");
+    randomField.classList.toggle("hidden", locationKind !== "random");
+    regionField.classList.toggle("hidden", locationKind !== "random" || scope !== "region");
+    countryField.classList.toggle("hidden", locationKind !== "random" || scope !== "country");
   }
-  modeSelect.addEventListener("change", updateLocationFields);
+  document.querySelectorAll("[data-location-kind]").forEach(button => {
+    button.addEventListener("click", () => {
+      locationKind = button.dataset.locationKind;
+      document.querySelectorAll("[data-location-kind]").forEach(item =>
+        item.classList.toggle("selected", item === button)
+      );
+      updateLocationFields();
+    });
+  });
+  randomScope.addEventListener("change", updateLocationFields);
   updateLocationFields();
 
   document.querySelectorAll("[data-quality]").forEach(button => {
@@ -213,7 +232,7 @@ function createScreen() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const age = Number(form.get("startAge"));
-    const mode = form.get("locationMode");
+    const mode = locationKind === "city" ? "city" : randomScope.value;
     let candidates = locations;
     if (mode === "random-france") candidates = locations.filter(location => location.country === "France");
     if (mode === "random-england") candidates = locations.filter(location => location.country === "Angleterre");
