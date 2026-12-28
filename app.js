@@ -166,11 +166,11 @@ function homeScreen() {
         <div class="field" style="max-width:420px;margin:0 auto 18px">
           <label for="home-country-choice">Pays de départ</label>
           <select id="home-country-choice">
-            <option value="France" ${homeCountryChoice === "France" ? "selected" : ""}>France (${playableCounts["France"]} villes)</option>
-            <option value="Angleterre" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre (${playableCounts["Angleterre"]} villes)</option>
-            <option value="Italie" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie (${playableCounts["Italie"]} villes)</option>
-            <option value="Espagne" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne (${playableCounts["Espagne"]} villes)</option>
-            <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne (${playableCounts["Allemagne"]} villes)</option>
+            <option value="France" ${homeCountryChoice === "France" ? "selected" : ""}>France — Ligue 1 (${playableCounts["France"]} villes)</option>
+            <option value="Angleterre" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre — Premier League (${playableCounts["Angleterre"]} villes)</option>
+            <option value="Italie" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie — Serie A (${playableCounts["Italie"]} villes)</option>
+            <option value="Espagne" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne — Liga (${playableCounts["Espagne"]} villes)</option>
+            <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne — Bundesliga (${playableCounts["Allemagne"]} villes)</option>
             <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats (${playableTotal} villes)</option>
           </select>
           <p class="field-hint">${directoryTotal} villes et communes sont répertoriées ; ${playableTotal} disposent actuellement d'une fiche de clubs exploitable. La base sera élargie à mesure que les clubs locaux seront vérifiés.</p>
