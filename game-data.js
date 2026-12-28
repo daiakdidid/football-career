@@ -5,6 +5,28 @@ window.FOOTBALL_GAME_DATA = {
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
       clubsPrecision: "city",
+      // Clubs voisins réellement situés hors de Nice. Distances à vol d'oiseau
+      // depuis la place Masséna (centre de référence), calculées à partir des coordonnées des stades.
+      nearbyClubs: [
+        {
+          name: "Stade Laurentin Football",
+          city: "Saint-Laurent-du-Var",
+          address: "Stade Léon Bérenger, 212 avenue du 11 novembre, 06700 Saint-Laurent-du-Var",
+          distanceKm: 6.8,
+          minAge: 5,
+          youthCompetition: "U6-U9 · football d'animation ; U13 D1 · U15 D1/D3 · U17 D1",
+          source: "https://stadelaurentin-football.fr/contact/"
+        },
+        {
+          name: "AS Cagnes Le Cros Football",
+          city: "Cagnes-sur-Mer",
+          address: "Stade Pierre Sauvaigo, 20 avenue Marcel Pagnol, 06800 Cagnes-sur-Mer",
+          distanceKm: 10.2,
+          minAge: 5,
+          youthCompetition: "Accueil dès 5 ans ; U13 · U14/U15 · U17 · U18/U19, niveaux District et Régionaux",
+          source: "https://www.sportcorico.com/clubs/as-cagnes-le-cros-football"
+        }
+      ],
       clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice"],
       // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
       // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
