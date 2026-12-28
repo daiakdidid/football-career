@@ -173,7 +173,7 @@ function homeScreen() {
             <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne — Bundesliga (${playableCounts["Allemagne"]} villes)</option>
             <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats (${playableTotal} villes)</option>
           </select>
-          <p class="field-hint">${directoryTotal} villes et communes sont répertoriées ; ${playableTotal} disposent actuellement d'une fiche de clubs exploitable. La base sera élargie à mesure que les clubs locaux seront vérifiés.</p>
+          <p class="field-hint">${directoryTotal} villes et communes sont répertoriées ; ${playableTotal} disposent actuellement d'une fiche de clubs exploitable. La base sera élargie à mesure que les clubs locaux seront vérifiés. Choisir un pays ne garantit pas de commencer dans sa première division.</p>
         </div>
         <nav class="menu" aria-label="Menu principal">
           <button class="menu-button" data-action="create">Nouvelle carrière</button>
