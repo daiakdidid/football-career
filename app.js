@@ -83,8 +83,10 @@ function getAmateurClubPool(location) {
   if (countryClubs.regions && countryClubs.regions[region]?.length === 10) {
     return countryClubs.regions[region];
   }
-  if (countryClubs.all?.length === 10) return countryClubs.all;
-  return location.clubs;
+  // Ne jamais proposer une liste nationale comme si elle était locale.
+  // En l'absence de liste régionale vérifiée, on conserve uniquement les clubs
+  // explicitement associés à cette fiche de ville.
+  return location.clubs || [];
 }
 
 function cityToLocation(city) {
@@ -98,7 +100,8 @@ function cityToLocation(city) {
     city: city.city,
     region: city.region,
     country: city.country,
-    clubs: countryClubs?.all || locations.find(location => location.country === city.country)?.clubs || [],
+    // Aucune liste nationale ou autre ville n'est utilisée comme substitut local.
+    clubs: [],
     academies: []
   };
 }
@@ -322,6 +325,10 @@ function createScreen() {
     const talent = 1 + Math.floor(Math.random() * 100);
     const clubPool = getAmateurClubPool(location);
     const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, { locationPrecision: "regional" }));
+    if (!clubs.length) {
+      showToast("Aucun club local ou régional n'est encore référencé de façon fiable pour cette ville. Choisis une autre ville pour éviter un club fictivement proche.");
+      return;
+    }
     const career = {
       id: crypto.randomUUID(),
       createdAt: new Date().toISOString(),
