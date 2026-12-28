@@ -2,6 +2,7 @@ const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
 const locations = gameData.locations;
+const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
 const qualities = ["Rapide", "Vif d'esprit", "Intelligent", "Puissant", "Ambidextre", "Calme", "Observateur"];
 const bigFive = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
@@ -69,11 +70,28 @@ function getAmateurClubPool(location) {
   const amateurClubs = gameData.amateurClubs || {};
   const countryClubs = amateurClubs[location.country];
   if (!countryClubs) return location.clubs;
-  if (countryClubs.regions && countryClubs.regions[location.region]?.length === 10) {
-    return countryClubs.regions[location.region];
+  const region = location.amateurRegion || location.region;
+  if (countryClubs.regions && countryClubs.regions[region]?.length === 10) {
+    return countryClubs.regions[region];
   }
   if (countryClubs.all?.length === 10) return countryClubs.all;
   return location.clubs;
+}
+
+function cityToLocation(city) {
+  const existing = locations.find(location =>
+    location.city.toLocaleLowerCase() === city.city.toLocaleLowerCase() &&
+    location.country === city.country
+  );
+  if (existing) return { ...existing, region: city.region, amateurRegion: existing.region };
+  const countryClubs = gameData.amateurClubs?.[city.country];
+  return {
+    city: city.city,
+    region: city.region,
+    country: city.country,
+    clubs: countryClubs?.all || locations.find(location => location.country === city.country)?.clubs || [],
+    academies: []
+  };
 }
 
 function topbar(title = "Football Career") {
@@ -104,9 +122,9 @@ function homeScreen() {
 }
 
 function createScreen() {
-  const cityOptions = locations.map(location =>
-    `<option value="${escapeHtml(location.city)}|${escapeHtml(location.country)}">${escapeHtml(location.city)}, ${escapeHtml(location.country)}</option>`
-  ).join("");
+  const cityCountries = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
+  const cityCountryOptions = cityCountries
+    .map(country => `<option value="${escapeHtml(country)}">${escapeHtml(country)}</option>`).join("");
   const regionOptions = [...new Set(locations.map(location => `${location.region}|${location.country}`))]
     .map(value => {
       const [region, country] = value.split("|");
@@ -146,7 +164,12 @@ function createScreen() {
             <option value="country">Pays précis</option>
           </select>
         </div>
-        <div class="field hidden" id="city-field"><label for="start-city">Ville</label><select id="start-city">${cityOptions}</select></div>
+        <div class="field hidden" id="city-field">
+          <label for="city-country">Pays</label>
+          <select id="city-country">${cityCountryOptions}</select>
+          <label for="start-city">Ville (100 villes et communes)</label>
+          <select id="start-city" required></select>
+        </div>
         <div class="field hidden" id="region-field"><label for="start-region">Région</label><select id="start-region">${regionOptions}</select></div>
         <div class="field hidden" id="country-field"><label for="start-country">Pays</label><select id="start-country">${countryOptions}</select></div>
         <fieldset class="field">
@@ -184,8 +207,17 @@ function createScreen() {
   const randomField = document.querySelector("#random-field");
   const randomScope = document.querySelector("#random-scope");
   const cityField = document.querySelector("#city-field");
+  const cityCountry = document.querySelector("#city-country");
+  const startCity = document.querySelector("#start-city");
   const regionField = document.querySelector("#region-field");
   const countryField = document.querySelector("#country-field");
+
+  function updateCityOptions() {
+    const cities = cityDirectory[cityCountry.value] || [];
+    startCity.innerHTML = cities.map(city =>
+      `<option value="${escapeHtml(city.city)}">${escapeHtml(city.city)} — ${escapeHtml(city.region)}</option>`
+    ).join("");
+  }
 
   function updateLocationFields() {
     const scope = randomScope.value;
@@ -194,6 +226,8 @@ function createScreen() {
     regionField.classList.toggle("hidden", locationKind !== "random" || scope !== "region");
     countryField.classList.toggle("hidden", locationKind !== "random" || scope !== "country");
   }
+  cityCountry.addEventListener("change", updateCityOptions);
+  updateCityOptions();
   document.querySelectorAll("[data-location-kind]").forEach(button => {
     button.addEventListener("click", () => {
       locationKind = button.dataset.locationKind;
@@ -234,25 +268,28 @@ function createScreen() {
     const age = Number(form.get("startAge"));
     const mode = locationKind === "city" ? "city" : randomScope.value;
     let candidates = locations;
-    if (mode === "random-france") candidates = locations.filter(location => location.country === "France");
-    if (mode === "random-england") candidates = locations.filter(location => location.country === "Angleterre");
-    if (mode === "random-france-england") candidates = locations.filter(location => ["France", "Angleterre"].includes(location.country));
-    if (mode === "random-big-five") candidates = locations.filter(location => bigFive.includes(location.country));
+    if (mode === "random-france") candidates = cityDirectory.France;
+    if (mode === "random-england") candidates = cityDirectory.Angleterre;
+    if (mode === "random-france-england") candidates = [...cityDirectory.France, ...cityDirectory.Angleterre];
+    if (mode === "random-big-five") candidates = Object.values(cityDirectory).flat();
     if (mode === "city") {
-      const [city, country] = document.querySelector("#start-city").value.split("|");
-      candidates = locations.filter(location => location.city === city && location.country === country);
+      candidates = (cityDirectory[cityCountry.value] || []).filter(city => city.city === startCity.value);
     }
     if (mode === "region") {
       const [region, country] = document.querySelector("#start-region").value.split("|");
       candidates = locations.filter(location => location.region === region && location.country === country);
     }
-    if (mode === "country") candidates = locations.filter(location => location.country === document.querySelector("#start-country").value);
+    if (mode === "country") {
+      const country = document.querySelector("#start-country").value;
+      candidates = cityDirectory[country] || locations.filter(location => location.country === country);
+    }
     if (!candidates.length) {
       showToast("Aucune ville disponible pour ce choix.");
       return;
     }
 
-    const location = randomItem(candidates);
+    const chosenPlace = randomItem(candidates);
+    const location = cityToLocation(chosenPlace);
     const selectedPosition = form.get("position");
     const positionAssignedByCoach = selectedPosition === "coach";
     const position = positionAssignedByCoach ? randomItem(positions) : selectedPosition;

@@ -33,3 +33,6 @@ Les villes, les clubs locaux et les centres de formation sont dans [`game-data.j
 - Les données de stade ne sont affichées que si un nom de stade vérifiable est associé au club.
 - Les clubs professionnels et les centres de formation utilisent des noms réels. Les clubs d’amateurs proposés sont aussi nommés comme des clubs existants lorsque les données locales sont disponibles ; ils peuvent être limités selon les divisions et la saison.
 - Dix clubs amateurs réels sont disponibles par région française prise en charge et dix clubs amateurs réels sont proposés comme réserve dans chaque pays des cinq grands championnats.
+- Le choix de ville contient 100 villes ou communes réelles par pays en France, en Angleterre, en Espagne, en Italie et en Allemagne. Les capitales et grandes agglomérations sont incluses avec des villes et communes plus petites.
+
+Les données de villes de [`city-directory.js`](./city-directory.js) sont extraites de [Countries States Cities Database](https://github.com/dr5hn/countries-states-cities-database), base publiée sous licence Open Database License (ODbL) 1.0. Voir [`CITY-DATA-LICENSE.md`](./CITY-DATA-LICENSE.md) pour l'attribution et la licence.

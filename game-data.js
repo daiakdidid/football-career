@@ -48,6 +48,10 @@ window.FOOTBALL_GAME_DATA = {
   ],
   amateurClubs: {
     France: {
+      all: [
+        "AS Cagnes", "ES Cannet-Rocheville", "FC Lyon", "USSA Vertou", "Stade Bordelais",
+        "Red Star FC", "RC Pays de Grasse", "FC Bourgoin-Jallieu", "Iris Club de Croix", "Aubagne FC"
+      ],
       regions: {
         "Provence-Alpes-Côte d'Azur": [
           "AS Cagnes", "ES Cannet-Rocheville", "RC Pays de Grasse", "Hyères FC",
