@@ -435,7 +435,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Clubs de la commune et clubs voisins vérifiés. Distances à vol d’oiseau depuis la place Masséna, utilisée comme point de référence du centre de Nice." : "Tu gardes toujours le choix de ton futur club."}</p>
+      <p class="subtitle">${firstClub ? "Clubs de la commune et clubs voisins vérifiés. Lorsqu’une distance est indiquée, elle est calculée à vol d’oiseau depuis la place Masséna ; aucune distance n’est inventée." : "Tu gardes toujours le choix de ton futur club."}</p>
       ${career.interests.length ? `<div class="consequence"><strong>Contact reçu :</strong> ${career.interests.map(club => `${escapeHtml(club.name)} à ${club.contactAge ?? career.age} ans (${escapeHtml(club.level)})`).join(" · ")}</div>` : ""}
       <div class="club-list">
         ${options.map(club => `
