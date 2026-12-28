@@ -6,11 +6,29 @@ window.FOOTBALL_GAME_DATA = {
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
       clubsPrecision: "city",
       clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice"],
-      // L'OGC Nice est référencé comme structure de formation, pas comme club amateur local.
+      // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
+      // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
+      clubDetails: {
+        "Cavigal Nice Sports Football": {
+          seniorCompetition: null,
+          youthCompetition: "U17 National · U19 National · U15 Régional"
+        },
+        "ASPTT Nice": {
+          seniorCompetition: "Seniors D5 District",
+          youthCompetition: "U12 · U13 · U14 · U15, niveaux District"
+        },
+        "Gazelec Sports Nice": {
+          seniorCompetition: "Seniors D3 District",
+          youthCompetition: "U12 · U13 · U15, niveaux District"
+        }
+      },
+      // L'OGC Nice est une structure de formation distincte des clubs amateurs.
       academies: [{
         name: "OGC Nice",
         level: "École de football U5-U11 · préformation U12-U15",
-        stadium: "Complexe André Donati / Centre d'entraînement et de formation"
+        minContactAge: 12,
+        maxContactAge: 15,
+        stadium: "Centre d'entraînement et de formation · complexe André Donati"
       }]
     },
     { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes", "AS Monaco", "RC Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
