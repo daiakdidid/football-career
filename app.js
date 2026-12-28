@@ -27,6 +27,19 @@ function ensureCareerShape(career) {
   career.decisions ||= [];
   career.decisionSets ||= {};
   career.pendingEffects ||= {};
+  career.pendingSkillGains ||= {};
+  career.player ||= {};
+  career.player.attributes ||= {
+    control: 25 + Math.round((career.talent ?? 45) * 0.22),
+    technique: 25 + Math.round((career.talent ?? 45) * 0.22),
+    passing: 25 + Math.round((career.talent ?? 45) * 0.22),
+    pace: 25 + Math.round((career.talent ?? 45) * 0.22),
+    power: 25 + Math.round((career.talent ?? 45) * 0.22),
+    stamina: 25 + Math.round((career.talent ?? 45) * 0.22),
+    finishing: 25 + Math.round((career.talent ?? 45) * 0.22),
+    defending: 25 + Math.round((career.talent ?? 45) * 0.22),
+    vision: 25 + Math.round((career.talent ?? 45) * 0.22)
+  };
   career.interests ||= [];
   career.clubHistory ||= [];
   career.seasons.forEach((season, index) => {
@@ -581,12 +594,23 @@ function decisionTemplates(age) {
     : age <= 15
       ? gameData.decisions.youth
       : gameData.decisions.senior;
+  const trainingDecision = {
+    title: "Ton axe d'entraînement",
+    choices: [
+      { id: "train-control", title: "Travailler les contrôles de balle", detail: "Premier contrôle et maîtrise sous pression.", skills: { control: 1.0 }, impact: { training: 1, fatigue: 0.5 } },
+      { id: "train-technique", title: "Développer la technique et le dribble", detail: "Conduite, gestes techniques et un contre un.", skills: { technique: 1.0, control: 0.35 }, impact: { training: 1, fatigue: 1 } },
+      { id: "train-pace", title: "Travailler la vitesse", detail: "Accélération et vitesse maximale, avec une charge musculaire.", skills: { pace: 1.0 }, impact: { training: 1, fatigue: 1.5 } },
+      { id: "train-power", title: "Développer la puissance", detail: "Duels et protection du ballon. Travail physique progressif.", skills: { power: 1.0 }, impact: { strength: 1, fatigue: 1.5 } },
+      { id: "train-game", title: "Travailler les passes et la vision du jeu", detail: "Qualité de passe, prise d'information et choix.", skills: { passing: 0.7, vision: 0.7 }, impact: { awareness: 1, training: 1 } },
+      { id: "train-recovery", title: "Privilégier endurance et récupération", detail: "Capacité à répéter les efforts et à mieux récupérer.", skills: { stamina: 0.8 }, impact: { recovery: 2, fatigue: -1 } }
+    ]
+  };
   const shuffled = [...pool];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
     [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
   }
-  return shuffled.slice(0, 2);
+  return [trainingDecision, shuffled[0]];
 }
 
 function getSeasonDecisionSet(career) {
@@ -626,8 +650,11 @@ function seasonDecisionScreen(careerId, decisionIndex) {
   document.querySelectorAll("[data-choice]").forEach(button => {
     button.addEventListener("click", () => {
       const choice = decision.choices.find(item => item.id === button.dataset.choice);
-      Object.entries(choice.impact).forEach(([key, value]) => {
+      Object.entries(choice.impact || {}).forEach(([key, value]) => {
         career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
+      });
+      Object.entries(choice.skills || {}).forEach(([key, value]) => {
+        career.pendingSkillGains[key] = (career.pendingSkillGains[key] || 0) + value;
       });
       career.decisions.push({
         seasonNumber: career.seasonNumber,
@@ -681,6 +708,7 @@ function seasonResultScreen(careerId, decisionIndex) {
         <div class="event-card">
           <h3>Bilan de la saison · ${escapeHtml(lastSeason.clubName)}</h3>
           <p>${lastSeason.appearances} matchs · ${lastSeason.goals} buts · ${lastSeason.assists} passes · note ${lastSeason.rating}/99</p>
+          ${lastSeason.skillGains?.length ? `<p>Progression individuelle : ${escapeHtml(lastSeason.skillGains.join(" · "))}</p>` : ""}
           <p>${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
         </div>
       ` : ""}
@@ -724,6 +752,22 @@ function simulateSeasonScreen(careerId) {
   }
   const effects = career.pendingEffects;
   const effect = key => Number(effects[key] || 0);
+  const skillGains = career.pendingSkillGains || {};
+  const skillNames = {
+    control: "contrôle", technique: "technique", passing: "passes",
+    pace: "vitesse", power: "puissance", stamina: "endurance",
+    finishing: "finition", defending: "défense", vision: "vision du jeu"
+  };
+  const skillGainSummary = [];
+  Object.entries(skillGains).forEach(([key, amount]) => {
+    if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
+    const ageFactor = age <= 15 ? 0.7 : age <= 21 ? 0.55 : age <= 28 ? 0.3 : 0.12;
+    const gain = Math.max(0, Math.min(1.2, Number(amount) * ageFactor));
+    const before = career.player.attributes[key];
+    career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, 99);
+    const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
+    if (actualGain > 0) skillGainSummary.push(`+${actualGain} ${skillNames[key] || key}`);
+  });
   const ratingBefore = career.stats.rating;
   const baseMatches = age <= 7 ? 9 : age <= 10 ? 14 : age <= 14 ? 20 : 26;
   const appearances = Math.max(2, Math.round(baseMatches * clamp(0.7 + ratingBefore / 180 + effect("confidence") / 30, 0.45, 1.15)));
@@ -745,8 +789,11 @@ function simulateSeasonScreen(careerId) {
     (traits.includes("Intelligent") ? 0.08 : 0) +
     (traits.includes("Vif d'esprit") ? 0.06 : 0) +
     (traits.includes("Observateur") ? 0.06 : 0);
+  const attributeAverage = Object.values(career.player.attributes).reduce((sum, value) => sum + value, 0) /
+    Math.max(1, Object.keys(career.player.attributes).length);
+  const attributeContribution = (attributeAverage - 35) * 0.002;
   const growth = clamp(
-    (0.12 + career.talent / 180 + trainingContribution + learningContribution +
+    (0.12 + career.talent / 180 + trainingContribution + learningContribution + attributeContribution +
       effect("awareness") * 0.035 + effect("recovery") * 0.025 + effect("strength") * 0.04 -
       fatiguePenalty * 0.12) * remainingPotential * ageDevelopment + (Math.random() - 0.5) * 0.42,
     -0.65,
@@ -860,6 +907,8 @@ function simulateSeasonScreen(careerId) {
     goals,
     assists,
     rating,
+    skillGains: skillGainSummary,
+    attributes: { ...career.player.attributes },
     event: eventParts.join(" "),
     decisions: decisions.map(item => item.choice)
   };
@@ -867,6 +916,7 @@ function simulateSeasonScreen(careerId) {
   career.age += 1;
   career.year += 1;
   career.pendingEffects = {};
+  career.pendingSkillGains = {};
   career.status = "saison-terminee";
   career.updatedAt = new Date().toISOString();
   saveState();
