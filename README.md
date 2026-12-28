@@ -6,13 +6,15 @@ Tes choix influencent ton destin : tu peux devenir une star, signer professionne
 
 ## Fonctionnalités
 
-- Création de joueur
-- Départ aléatoire dans plusieurs régions
-- Sélection du premier club amateur
-- Première saison simulée
-- Deux décisions importantes avec conséquences persistantes
-- Sélection du club suivant
+- Création du joueur avec âge de départ, poste choisi ou confié au coach, pied fort et deux atouts maximum
+- Départ par ville, région, pays ou tirage au sort en France, en Angleterre, dans les cinq grands championnats ou dans le monde
+- Clubs locaux proposés au début et possibilité de choisir le club à chaque saison
+- Deux décisions déterminantes par saison, avec progression lente, sollicitations rares et possibilité de ne jamais devenir professionnel
+- Parcours en centre de formation et contrat professionnel simulés séparément
+- Photos de stades recherchées sur Wikimedia Commons à partir de 16 ans, avec attribution et licence lorsqu'une photo est trouvée
 - Plusieurs carrières indépendantes sauvegardées avec `localStorage`
+
+Les taux affichés sont des repères indicatifs fournis pour le jeu ; la simulation ne constitue pas une prédiction statistique individuelle.
 
 ## Lancement
 
@@ -24,8 +26,8 @@ python3 -m http.server 4173
 
 ## Modifier les villes et les clubs
 
-Les villes et les clubs de départ sont dans [`game-data.js`](./game-data.js). Modifie ce fichier dans GitHub, puis valide la modification sur la branche `main`. GitHub Actions republiera le jeu ; les nouveaux joueurs verront les changements après le déploiement.
+Les villes, les clubs locaux et les centres de formation sont dans [`game-data.js`](./game-data.js). Modifie ce fichier dans GitHub, puis valide la modification sur la branche `main`. GitHub Actions republiera le jeu ; les nouveaux joueurs verront les changements après le déploiement.
 
-- Dans `regions`, chaque ville est une liste `[ville, région, pays]`.
-- Dans `clubs`, la clé est le nom de la ville et la liste contient les clubs proposés.
-- Le nom de la ville doit correspondre exactement dans les deux sections pour afficher ses clubs.
+- Chaque entrée de `locations` contient le nom de la ville, sa région, son pays, les clubs locaux et les centres de formation proches.
+- Un centre de formation peut préciser son niveau et le nom de son stade pour les photos affichées à partir de 16 ans.
+- Les données de stade ne sont affichées que si un nom de stade vérifiable est associé au club.

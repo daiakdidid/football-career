@@ -1,51 +1,34 @@
 window.FOOTBALL_GAME_DATA = {
-  regions: {
-    France: [
-      ["Lyon", "Auvergne-Rhône-Alpes", "France"],
-      ["Lille", "Hauts-de-France", "France"],
-      ["Nantes", "Pays de la Loire", "France"],
-      ["Bordeaux", "Nouvelle-Aquitaine", "France"],
-      ["Nice", "Provence-Alpes-Côte d'Azur", "France"]
-    ],
-    Angleterre: [
-      ["Manchester", "Greater Manchester", "Angleterre"],
-      ["Birmingham", "West Midlands", "Angleterre"],
-      ["Bristol", "South West", "Angleterre"],
-      ["London", "Greater London", "Angleterre"]
-    ],
-    "5 grands championnats": [
-      ["Lyon", "Auvergne-Rhône-Alpes", "France"],
-      ["Manchester", "Greater Manchester", "Angleterre"],
-      ["Madrid", "Communauté de Madrid", "Espagne"],
-      ["Turin", "Piémont", "Italie"],
-      ["Dortmund", "Rhénanie-du-Nord-Westphalie", "Allemagne"]
-    ],
-    Monde: [
-      ["Lyon", "Auvergne-Rhône-Alpes", "France"],
-      ["Manchester", "Greater Manchester", "Angleterre"],
-      ["Madrid", "Communauté de Madrid", "Espagne"],
-      ["Turin", "Piémont", "Italie"],
-      ["Dortmund", "Rhénanie-du-Nord-Westphalie", "Allemagne"],
-      ["São Paulo", "São Paulo", "Brésil"],
-      ["Buenos Aires", "Buenos Aires", "Argentine"],
-      ["Dakar", "Dakar", "Sénégal"]
-    ]
-  },
-  clubs: {
-    Lyon: ["AS Monts", "FC Caluire", "Oullins FC"],
-    Lille: ["OSC Mouscron", "FC Roubaix", "Lille Sud"],
-    Nantes: ["AS Rezé", "FC Bouguenais", "Nantes Atlantique"],
-    Bordeaux: ["Pessac FC", "Talence Sport", "AS Mérignac"],
-    Nice: ["AS Cagnes", "OGC Azur", "Nice Est"],
-    Manchester: ["Longsight FC", "Manchester Juniors", "United Borough"],
-    Birmingham: ["Selly Park", "Birmingham Celtic", "Kings Heath FC"],
-    Bristol: ["Easton Athletic", "Bristol County", "Redfield United"],
-    London: ["Enfield Borough", "Hackney FC", "South London United"],
-    Madrid: ["Rayo Sur", "Madrid Vallecas", "Atlético Norte"],
-    Turin: ["Torino Don Bosco", "Mirafiori FC", "San Paolo Athletic"],
-    Dortmund: ["Westfalen Juniors", "Borussia Holzwickede", "Dortmund Nord"],
-    "São Paulo": ["Jardins FC", "Paulista Suburbano", "São Paulo B"],
-    "Buenos Aires": ["Barrio Norte", "La Plata Central", "Buenos Aires Club"],
-    Dakar: ["Ngor FC", "Dakar Atlantique", "Mermoz United"]
-  }
+  locations: [
+    { city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cagnes", "Nice Est", "FC Gairaut"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes Jeunes", "FC Mandelieu", "US Cannes Bocca"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubs: ["AS Monts", "FC Caluire", "Oullins FC"], academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
+    { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["FC Roubaix", "Lille Sud", "Métropole Juniors"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
+    { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["AS Rezé", "FC Bouguenais", "Nantes Atlantique"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
+    { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["Pessac FC", "Talence Sport", "AS Mérignac"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
+    { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Marseille Nord", "AS Prado", "FC L'Estaque"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
+    { city: "Paris", region: "Île-de-France", country: "France", clubs: ["Paris Est FC", "AS Montreuil", "FC Saint-Denis"], academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
+    { city: "Manchester", region: "Greater Manchester", country: "Angleterre", clubs: ["Longsight FC", "Manchester Juniors", "United Borough"], academies: [{ name: "Manchester City", level: "Premier League · academy", stadium: "Etihad Stadium" }, { name: "Manchester United", level: "Premier League · academy", stadium: "Old Trafford" }] },
+    { city: "Birmingham", region: "West Midlands", country: "Angleterre", clubs: ["Selly Park", "Birmingham Celtic", "Kings Heath FC"], academies: [{ name: "Aston Villa", level: "Premier League · academy", stadium: "Villa Park" }] },
+    { city: "Bristol", region: "South West", country: "Angleterre", clubs: ["Easton Athletic", "Bristol County", "Redfield United"], academies: [{ name: "Bristol City", level: "Championship · academy", stadium: "Ashton Gate" }] },
+    { city: "London", region: "Greater London", country: "Angleterre", clubs: ["Enfield Borough", "Hackney FC", "South London United"], academies: [{ name: "Arsenal", level: "Premier League · academy", stadium: "Emirates Stadium" }, { name: "Chelsea", level: "Premier League · academy", stadium: "Stamford Bridge" }] },
+    { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Bootle Juniors", "Mersey Athletic", "Liverpool South"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
+    { city: "Madrid", region: "Communauté de Madrid", country: "Espagne", clubs: ["Rayo Sur", "Madrid Vallecas", "Atlético Norte"], academies: [{ name: "Real Madrid", level: "La Liga · cantera", stadium: "Santiago Bernabéu" }, { name: "Atlético de Madrid", level: "La Liga · cantera", stadium: "Riyadh Air Metropolitano" }] },
+    { city: "Barcelona", region: "Catalogne", country: "Espagne", clubs: ["Barcelona Nord", "Sant Andreu FC", "Badalona Juniors"], academies: [{ name: "FC Barcelona", level: "La Liga · cantera", stadium: "Spotify Camp Nou" }] },
+    { city: "Turin", region: "Piémont", country: "Italie", clubs: ["Torino Don Bosco", "Mirafiori FC", "San Paolo Athletic"], academies: [{ name: "Juventus", level: "Serie A · settore giovanile", stadium: "Allianz Stadium" }] },
+    { city: "Milan", region: "Lombardie", country: "Italie", clubs: ["Milano Est", "Navigli Calcio", "FC Sesto"], academies: [{ name: "AC Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }, { name: "Inter Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }] },
+    { city: "Dortmund", region: "Rhénanie-du-Nord-Westphalie", country: "Allemagne", clubs: ["Westfalen Juniors", "Dortmund Nord", "Borussia Holzwickede"], academies: [{ name: "Borussia Dortmund", level: "Bundesliga · Nachwuchs", stadium: "Signal Iduna Park" }] },
+    { city: "Munich", region: "Bavière", country: "Allemagne", clubs: ["München West", "Isar Juniors", "FC Schwabing"], academies: [{ name: "Bayern Munich", level: "Bundesliga · Nachwuchs", stadium: "Allianz Arena" }] },
+    { city: "New York", region: "New York", country: "États-Unis", clubs: ["Queens Borough FC", "Bronx Juniors", "Brooklyn Athletic"], academies: [{ name: "New York City FC", level: "MLS · academy", stadium: "Yankee Stadium" }] },
+    { city: "Mexico City", region: "Mexico", country: "Mexique", clubs: ["Capital Juvenil", "Club Azteca", "Iztacalco FC"], academies: [{ name: "Club América", level: "Liga MX · fuerzas básicas", stadium: "Estadio Azteca" }] },
+    { city: "Tokyo", region: "Tokyo", country: "Japon", clubs: ["Tokyo Bay FC", "Shinjuku Juniors", "Setagaya United"], academies: [{ name: "FC Tokyo", level: "J1 League · academy", stadium: "Ajinomoto Stadium" }] },
+    { city: "Séoul", region: "Séoul", country: "Corée du Sud", clubs: ["Seoul Youth FC", "Han River Juniors", "Mapo Athletic"], academies: [{ name: "FC Seoul", level: "K League 1 · academy", stadium: "Seoul World Cup Stadium" }] },
+    { city: "Casablanca", region: "Casablanca-Settat", country: "Maroc", clubs: ["Casa Juniors", "Maarif FC", "Anfa Athletic"], academies: [{ name: "Wydad Casablanca", level: "Botola · jeunes", stadium: "Stade Mohammed V" }] },
+    { city: "Lagos", region: "Lagos", country: "Nigeria", clubs: ["Lagos Island FC", "Surulere Juniors", "Victoria Athletic"], academies: [{ name: "Ikorodu City FC", level: "Nigeria Premier Football League", stadium: "Mobolaji Johnson Arena" }] },
+    { city: "Sydney", region: "Nouvelle-Galles du Sud", country: "Australie", clubs: ["Harbour Juniors", "Western Sydney Youth", "Coastal FC"], academies: [{ name: "Sydney FC", level: "A-League · academy", stadium: "Allianz Stadium" }] },
+    { city: "Lisbonne", region: "Région de Lisbonne", country: "Portugal", clubs: ["Lisboa Norte", "Sporting Bairro", "Tejo Juniors"], academies: [{ name: "Benfica", level: "Primeira Liga · formação", stadium: "Estádio da Luz" }] },
+    { city: "São Paulo", region: "São Paulo", country: "Brésil", clubs: ["Jardins FC", "Paulista Suburbano", "São Paulo B"], academies: [{ name: "São Paulo FC", level: "Série A · base", stadium: "MorumBIS" }] },
+    { city: "Buenos Aires", region: "Buenos Aires", country: "Argentine", clubs: ["Barrio Norte", "La Plata Central", "Buenos Aires Club"], academies: [{ name: "River Plate", level: "Primera División · inferiores", stadium: "Estadio Monumental" }] },
+    { city: "Dakar", region: "Dakar", country: "Sénégal", clubs: ["Ngor FC", "Dakar Atlantique", "Mermoz United"], academies: [{ name: "ASC Diaraf", level: "Ligue 1 sénégalaise", stadium: "Stade Demba Diop" }] }
+  ]
 };

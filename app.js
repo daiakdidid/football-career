@@ -1,18 +1,17 @@
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
-
-const qualities = ["Rapide", "Vif d'esprit", "Intelligent", "Puissant", "Ambidextre", "Calme"];
+const locations = window.FOOTBALL_GAME_DATA.locations;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
-const { regions, clubs: clubNames } = window.FOOTBALL_GAME_DATA;
-
+const qualities = ["Rapide", "Vif d'esprit", "Intelligent", "Puissant", "Ambidextre", "Calme", "Observateur"];
+const bigFive = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
 let state = loadState();
 let activeCareerId = null;
 
 function loadState() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { careers: [], settings: { reducedMotion: false } };
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { careers: [] };
   } catch {
-    return { careers: [], settings: { reducedMotion: false } };
+    return { careers: [] };
   }
 }
 
@@ -20,14 +19,49 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
+function ensureCareerShape(career) {
+  if (!career) return null;
+  career.seasons ||= [];
+  career.decisions ||= [];
+  career.pendingEffects ||= {};
+  career.interests ||= [];
+  career.clubHistory ||= [];
+  career.seasons.forEach((season, index) => {
+    season.seasonNumber ??= index + 1;
+  });
+  career.age ??= career.player?.startAge ?? 16;
+  career.startYear ??= new Date().getFullYear() - career.seasons.length;
+  career.year ??= career.startYear + career.seasons.length;
+  career.seasonNumber ??= career.status === "saison-terminee" ? Math.max(1, career.seasons.length) : career.seasons.length + 1;
+  career.talent ??= 45;
+  career.proRoll ??= Math.random();
+  career.academyProRoll ??= Math.random();
+  career.location ||= locations.find(location => location.city === career.currentClub?.city && location.country === career.currentClub?.country) || locations[0];
+  career.stats ||= { appearances: 0, starts: 0, goals: 0, assists: 0, rating: 30 };
+  career.stats.rating ??= 30;
+  career.player ||= {};
+  career.player.qualities ||= [];
+  career.player.position ||= "Milieu";
+  career.decisions = career.decisions.map((decision, index) => ({
+    ...decision,
+    seasonNumber: decision.seasonNumber ?? 1,
+    index: decision.index ?? index % 2
+  }));
+  return career;
+}
+
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
   })[char]);
 }
 
 function randomItem(items) {
   return items[Math.floor(Math.random() * items.length)];
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
 }
 
 function topbar(title = "Football Career") {
@@ -58,48 +92,49 @@ function homeScreen() {
 }
 
 function createScreen() {
+  const cityOptions = locations.map(location =>
+    `<option value="${escapeHtml(location.city)}|${escapeHtml(location.country)}">${escapeHtml(location.city)}, ${escapeHtml(location.country)}</option>`
+  ).join("");
+  const regionOptions = [...new Set(locations.map(location => `${location.region}|${location.country}`))]
+    .map(value => {
+      const [region, country] = value.split("|");
+      return `<option value="${escapeHtml(value)}">${escapeHtml(region)}, ${escapeHtml(country)}</option>`;
+    }).join("");
+  const countryOptions = [...new Set(locations.map(location => location.country))]
+    .map(country => `<option value="${escapeHtml(country)}">${escapeHtml(country)}</option>`).join("");
+
   app.innerHTML = `
     <section class="screen">
       ${topbar("Création")}
-      <div>
-        <p class="eyebrow">Nouveau joueur</p>
-        <h2 class="section-title">Ton identité</h2>
-      </div>
+      <p class="eyebrow">Nouveau joueur</p>
+      <h2 class="section-title">Ton identité</h2>
       <div class="progress"><div style="width:50%"></div></div>
       <form id="create-form" class="form-grid">
-        <div class="field">
-          <label for="firstName">Prénom</label>
-          <input id="firstName" name="firstName" required maxlength="30" autocomplete="given-name" />
-        </div>
-        <div class="field">
-          <label for="lastName">Nom</label>
-          <input id="lastName" name="lastName" required maxlength="30" autocomplete="family-name" />
-        </div>
-        <div class="field">
-          <label for="birthDate">Date de naissance</label>
-          <input id="birthDate" name="birthDate" type="date" value="2008-06-15" required />
-        </div>
-        <div class="field">
-          <label for="birthCity">Ville de naissance</label>
-          <input id="birthCity" name="birthCity" required maxlength="50" placeholder="Ex. Lyon" />
-        </div>
-        <div class="field">
-          <label for="nationality">Nationalité</label>
-          <input id="nationality" name="nationality" required maxlength="50" placeholder="Ex. Française" />
-        </div>
+        <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" value="Mathis" required maxlength="30" autocomplete="given-name" /></div>
+        <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" value="Vitale" required maxlength="30" autocomplete="family-name" /></div>
+        <div class="field"><label for="startAge">Âge au début de carrière</label><input id="startAge" name="startAge" type="number" min="5" max="18" value="5" required /></div>
+        <div class="field"><label for="birthCity">Ville de naissance</label><input id="birthCity" name="birthCity" value="Nice" required maxlength="50" /></div>
+        <div class="field"><label for="nationality">Nationalité</label><input id="nationality" name="nationality" value="Française" required maxlength="50" /></div>
         <fieldset class="field">
-          <legend>Départ aléatoire</legend>
-          <select name="region" id="region">
-            <option value="France">France</option>
-            <option value="Angleterre">Angleterre</option>
-            <option value="5 grands championnats">Cinq grands championnats</option>
-            <option value="Monde">Monde entier</option>
+          <legend>Lieu de départ</legend>
+          <select name="locationMode" id="location-mode">
+            <option value="random-france-england" selected>Au hasard en France ou en Angleterre</option>
+            <option value="city">Ville précise</option>
+            <option value="region">Région précise</option>
+            <option value="country">Pays précis</option>
+            <option value="random-france">Au hasard en France</option>
+            <option value="random-england">Au hasard en Angleterre</option>
+            <option value="random-big-five">Au hasard dans les cinq grands championnats</option>
+            <option value="random-world">Au hasard dans le monde</option>
           </select>
         </fieldset>
+        <div class="field hidden" id="city-field"><label for="start-city">Ville</label><select id="start-city">${cityOptions}</select></div>
+        <div class="field hidden" id="region-field"><label for="start-region">Région</label><select id="start-region">${regionOptions}</select></div>
+        <div class="field hidden" id="country-field"><label for="start-country">Pays</label><select id="start-country">${countryOptions}</select></div>
         <fieldset class="field">
-          <legend>Deux qualités maximum</legend>
-          <div class="chips" id="quality-chips">
-            ${qualities.map(q => `<button type="button" class="chip" data-quality="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}
+          <legend>Deux atouts maximum</legend>
+          <div class="chips">
+            ${qualities.map(q => `<button type="button" class="chip ${["Vif d'esprit", "Observateur"].includes(q) ? "selected" : ""}" data-quality="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}
           </div>
         </fieldset>
         <fieldset class="field">
@@ -111,17 +146,34 @@ function createScreen() {
         </fieldset>
         <fieldset class="field">
           <legend>Poste</legend>
-          <select name="position" id="position">
+          <select name="position">
+            <option value="coach">Le coach décidera</option>
             ${positions.map(p => `<option value="${p}">${p}</option>`).join("")}
           </select>
         </fieldset>
+        <div class="event-card">
+          <h3>La route est difficile</h3>
+          <p>Repère indicatif : environ 0,05 % des amateurs signent un premier contrat pro. Parmi les jeunes en centre de formation, environ 14 à 19 % y parviennent.</p>
+        </div>
         <button class="primary-button" type="submit">Générer mon départ</button>
       </form>
     </section>
   `;
 
-  const selectedQualities = [];
+  const selectedQualities = ["Vif d'esprit", "Observateur"];
   let foot = "Droit";
+  const modeSelect = document.querySelector("#location-mode");
+  const cityField = document.querySelector("#city-field");
+  const regionField = document.querySelector("#region-field");
+  const countryField = document.querySelector("#country-field");
+
+  function updateLocationFields() {
+    cityField.classList.toggle("hidden", modeSelect.value !== "city");
+    regionField.classList.toggle("hidden", modeSelect.value !== "region");
+    countryField.classList.toggle("hidden", modeSelect.value !== "country");
+  }
+  modeSelect.addEventListener("change", updateLocationFields);
+  updateLocationFields();
 
   document.querySelectorAll("[data-quality]").forEach(button => {
     button.addEventListener("click", () => {
@@ -133,7 +185,7 @@ function createScreen() {
         selectedQualities.push(quality);
         button.classList.add("selected");
       } else {
-        showToast("Maximum deux qualités.");
+        showToast("Maximum deux atouts.");
       }
     });
   });
@@ -141,86 +193,146 @@ function createScreen() {
   document.querySelectorAll("[data-foot]").forEach(button => {
     button.addEventListener("click", () => {
       foot = button.dataset.foot;
-      document.querySelectorAll("[data-foot]").forEach(b => b.classList.toggle("selected", b === button));
+      document.querySelectorAll("[data-foot]").forEach(item => item.classList.toggle("selected", item === button));
     });
-  });
-
-  document.querySelector("#create-form").addEventListener("submit", event => {
-    event.preventEventDefault?.();
   });
 
   document.querySelector("#create-form").onsubmit = event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const regionChoice = form.get("region");
-    const location = randomItem(regions[regionChoice]);
-    const city = location[0];
-    const clubPool = clubNames[city] || ["Sporting District", "FC Municipal", "Club des Rives"];
+    const age = Number(form.get("startAge"));
+    const mode = form.get("locationMode");
+    let candidates = locations;
+    if (mode === "random-france") candidates = locations.filter(location => location.country === "France");
+    if (mode === "random-england") candidates = locations.filter(location => location.country === "Angleterre");
+    if (mode === "random-france-england") candidates = locations.filter(location => ["France", "Angleterre"].includes(location.country));
+    if (mode === "random-big-five") candidates = locations.filter(location => bigFive.includes(location.country));
+    if (mode === "city") {
+      const [city, country] = document.querySelector("#start-city").value.split("|");
+      candidates = locations.filter(location => location.city === city && location.country === country);
+    }
+    if (mode === "region") {
+      const [region, country] = document.querySelector("#start-region").value.split("|");
+      candidates = locations.filter(location => location.region === region && location.country === country);
+    }
+    if (mode === "country") candidates = locations.filter(location => location.country === document.querySelector("#start-country").value);
+    if (!candidates.length) {
+      showToast("Aucune ville disponible pour ce choix.");
+      return;
+    }
 
-    const clubs = clubPool.map((name, index) => ({
-      id: crypto.randomUUID(),
-      name,
-      city,
-      region: location[1],
-      country: location[2],
-      level: ["Régional 2", "Régional 1", "Départemental"][index % 3],
-      reputation: 35 + index * 8
-    }));
-
+    const location = randomItem(candidates);
+    const selectedPosition = form.get("position");
+    const positionAssignedByCoach = selectedPosition === "coach";
+    const position = positionAssignedByCoach ? randomItem(positions) : selectedPosition;
+    const currentYear = new Date().getFullYear();
+    const firstName = form.get("firstName").trim();
+    const lastName = form.get("lastName").trim();
+    const player = {
+      firstName,
+      lastName,
+      startAge: age,
+      birthYear: currentYear - age,
+      birthCity: form.get("birthCity").trim(),
+      nationality: form.get("nationality").trim(),
+      qualities: [...selectedQualities],
+      foot,
+      position,
+      positionAssignedByCoach
+    };
+    const talent = 1 + Math.floor(Math.random() * 100);
+    const clubs = location.clubs.map((name, index) => makeClub(name, location, age, index));
     const career = {
       id: crypto.randomUUID(),
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-      status: "debut",
-      player: {
-        firstName: form.get("firstName").trim(),
-        lastName: form.get("lastName").trim(),
-        birthDate: form.get("birthDate"),
-        birthCity: form.get("birthCity").trim(),
-        nationality: form.get("nationality").trim(),
-        qualities: [...selectedQualities],
-        foot,
-        position: form.get("position")
-      },
+      player,
+      location,
+      age,
+      startYear: currentYear,
+      year: currentYear,
+      seasonNumber: 1,
+      status: "club-selection",
+      talent,
+      proRoll: Math.random(),
+      academyProRoll: Math.random(),
+      professional: false,
+      academy: false,
+      academySeasons: 0,
       clubs,
       currentClub: null,
+      clubHistory: [],
+      interests: [],
       seasons: [],
       decisions: [],
+      pendingEffects: {},
       stats: {
         appearances: 0,
         starts: 0,
         goals: 0,
         assists: 0,
-        rating: 55
+        rating: 22 + Math.round(talent * 0.22)
       }
     };
 
     state.careers.push(career);
     activeCareerId = career.id;
     saveState();
-    clubSelectionScreen(career.id);
+    clubSelectionScreen(career.id, true);
   };
 }
 
-function clubSelectionScreen(careerId) {
-  const career = state.careers.find(c => c.id === careerId);
+function ageLevel(age, professional = false, country = "France") {
+  if (professional) return "Équipe professionnelle";
+  if (age <= 6) return `École de foot · U${age + 1}`;
+  const competition = {
+    France: "District",
+    Angleterre: "County League",
+    Espagne: "Ligue régionale",
+    Italie: "Ligue provinciale",
+    Allemagne: "Kreisliga"
+  }[country] || "Ligue locale";
+  if (age <= 18) return `${competition} · U${age}`;
+  return `${competition} · Seniors amateurs`;
+}
+
+function makeClub(name, location, age, index = 0, extras = {}) {
+  return {
+    id: crypto.randomUUID(),
+    name,
+    city: location.city,
+    region: location.region,
+    country: location.country,
+    level: extras.level || ageLevel(age, extras.professional, location.country),
+    reputation: extras.reputation ?? 8 + index * 3,
+    type: extras.type || "amateur",
+    academy: Boolean(extras.academy),
+    stadium: extras.stadium || null,
+    contactAge: extras.contactAge ?? null
+  };
+}
+
+function clubSelectionScreen(careerId, firstClub = false) {
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
   activeCareerId = careerId;
+  const options = firstClub ? career.clubs : getNextClubOptions(career);
 
   app.innerHTML = `
     <section class="screen">
-      ${topbar("Premier club")}
-      <p class="eyebrow">Choisis ton départ</p>
-      <h2 class="section-title">${escapeHtml(career.clubs[0].city)}, ${escapeHtml(career.clubs[0].country)}</h2>
-      <p class="subtitle">Plusieurs clubs amateurs sont proches de chez toi.</p>
+      ${topbar(firstClub ? "Premier club" : "Transfert")}
+      <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
+      <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
+      <p class="subtitle">${firstClub ? "Ces clubs amateurs sont proches de ton lieu de départ." : "Tu gardes toujours le choix de ton futur club."}</p>
+      ${career.interests.length ? `<div class="consequence"><strong>Contact reçu :</strong> ${career.interests.map(club => `${escapeHtml(club.name)} à ${club.contactAge ?? career.age} ans (${escapeHtml(club.level)})`).join(" · ")}</div>` : ""}
       <div class="club-list">
-        ${career.clubs.map(club => `
+        ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             <span>
               <strong>${escapeHtml(club.name)}</strong>
-              <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.region)}</div>
+              <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}</div>
             </span>
-            <span class="level">${escapeHtml(club.level)}</span>
+            <span class="level">${club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
           </button>
         `).join("")}
       </div>
@@ -229,8 +341,16 @@ function clubSelectionScreen(careerId) {
 
   document.querySelectorAll("[data-club]").forEach(button => {
     button.addEventListener("click", () => {
-      const club = career.clubs.find(c => c.id === button.dataset.club);
+      const club = options.find(item => item.id === button.dataset.club);
+      if (career.currentClub && career.currentClub.id !== club.id) {
+        career.clubHistory.push({ age: career.age, year: career.year, club: career.currentClub.name, nextClub: club.name });
+      }
+      if (!firstClub && career.status === "saison-terminee") career.seasonNumber += 1;
       career.currentClub = club;
+      career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
+      career.academy = Boolean(club.academy);
+      career.interests = career.interests.filter(item => item.id !== club.id);
+      career.status = "debut";
       career.updatedAt = new Date().toISOString();
       saveState();
       firstSeasonIntroScreen(career.id);
@@ -238,53 +358,131 @@ function clubSelectionScreen(careerId) {
   });
 }
 
+function getNextClubOptions(career) {
+  const options = [];
+  const location = career.location || locations.find(item => item.city === career.currentClub?.city) || locations[0];
+  options.push({
+    ...career.currentClub,
+    level: career.currentClub.academy || career.currentClub.type === "professional"
+      ? career.currentClub.level
+      : ageLevel(career.age, false, career.location.country),
+    contact: false
+  });
+
+  const localClubs = location.clubs
+    .filter(name => name !== career.currentClub.name)
+    .slice(0, 2)
+    .map((name, index) => makeClub(name, location, career.age, index + 1));
+  options.push(...localClubs);
+
+  career.interests.forEach(club => {
+    if (!options.some(option => option.id === club.id)) options.push(club);
+  });
+
+  if (career.professional && options.length < 4) {
+    const proNames = location.academies || [];
+    proNames.slice(0, 1).forEach(item => {
+      if (!options.some(option => option.name === item.name)) {
+        options.push(makeClub(item.name, location, career.age, 0, {
+          type: "professional", professional: true, level: "Équipe professionnelle", stadium: item.stadium
+        }));
+      }
+    });
+  }
+  return options;
+}
+
 function firstSeasonIntroScreen(careerId) {
-  const career = state.careers.find(c => c.id === careerId);
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
   app.innerHTML = `
     <section class="screen">
-      ${topbar("Saison 1")}
-      <p class="eyebrow">${escapeHtml(career.currentClub.name)}</p>
-      <h2 class="section-title">Ta première saison</h2>
-      <p class="subtitle">2 décisions détermineront ton début de carrière.</p>
+      ${topbar(`Saison ${career.seasonNumber}`)}
+      <p class="eyebrow">Âge ${career.age} ans · ${career.year}-${career.year + 1}</p>
+      <h2 class="section-title">${escapeHtml(career.currentClub.name)}</h2>
+      <p class="subtitle">${escapeHtml(career.currentClub.level)} · ${escapeHtml(career.currentClub.city)}</p>
       <div class="event-card">
-        <h3>Le staff t'attend</h3>
-        <p>Tu commences à ${escapeHtml(career.currentClub.city)}. Tes qualités, ton poste et ton niveau changeront les conséquences de chaque choix.</p>
+        <h3>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h3>
+        <p>Né en ${escapeHtml(career.player.birthYear)} à ${escapeHtml(career.player.birthCity)}. Ta famille s'est installée à ${escapeHtml(career.location.city)}, ${escapeHtml(career.location.country)}. ${escapeHtml(career.player.nationality)} · ${escapeHtml(career.player.position)}${career.player.positionAssignedByCoach ? " (poste choisi par le coach)" : ""}</p>
       </div>
-      <button class="primary-button" data-action="season-decision" data-index="0">Commencer la saison</button>
+      <div class="event-card" style="margin-top:8px">
+        <h3>Deux choix cette saison</h3>
+        <p>La progression est lente et aucun parcours professionnel n'est garanti.</p>
+      </div>
+      <button class="primary-button" data-action="decision" data-index="0">Jouer la saison</button>
     </section>
   `;
 }
 
-function seasonDecisionScreen(careerId, decisionIndex) {
-  const career = state.careers.find(c => c.id === careerId);
-  const existing = career.decisions.find(d => d.index === decisionIndex);
-  if (existing) return seasonResultScreen(careerId, decisionIndex);
-
-  const decisions = [
+function decisionTemplates(age) {
+  if (age <= 10) {
+    return [
+      {
+        title: "L'entraînement de la semaine",
+        choices: [
+          { id: "technique", title: "Travailler le ballon", detail: "Développement technique régulier, peu de temps libre.", impact: { training: 2, confidence: 1, fatigue: 1 } },
+          { id: "coordination", title: "Développer coordination et observation", detail: "Progression plus lente, meilleure lecture du jeu.", impact: { training: 1, awareness: 2, fatigue: -1 } }
+        ]
+      },
+      {
+        title: "L'équilibre de l'année",
+        choices: [
+          { id: "extra-session", title: "Ajouter une séance", detail: "Plus d'expérience, risque de fatigue.", impact: { playingTime: 2, training: 1, fatigue: 2 } },
+          { id: "keep-balance", title: "Garder du temps pour l'école et la famille", detail: "Moins de volume, meilleure récupération.", impact: { recovery: 2, confidence: 1 } }
+        ]
+      }
+    ];
+  }
+  if (age <= 15) {
+    return [
+      {
+        title: "Ta priorité de progression",
+        choices: [
+          { id: "intense-training", title: "S'entraîner plus intensément", detail: "Progression accélérée, fatigue et pression en hausse.", impact: { training: 3, fatigue: 2, confidence: -1 } },
+          { id: "match-focus", title: "Miser sur les matchs", detail: "Plus de temps de jeu, progression technique mesurée.", impact: { playingTime: 3, confidence: 1, training: 1 } }
+        ]
+      },
+      {
+        title: "Une opportunité se présente",
+        choices: [
+          { id: "trial", title: "Passer une détection régionale", detail: "Chance de contact avec un centre, sans garantie.", impact: { exposure: 2, fatigue: 1 } },
+          { id: "stay", title: "Rester dans ton environnement", detail: "Stabilité et confiance du staff actuel.", impact: { confidence: 2, playingTime: 1 } }
+        ]
+      }
+    ];
+  }
+  return [
     {
-      title: "Ton premier objectif",
+      title: "Préparer ta saison",
       choices: [
-        { id: "train", title: "Travailler les finitions", detail: "+2 buts potentiels, +1 pression physique", impact: { goals: 2, rating: 1, fatigue: 2 } },
-        { id: "role", title: "Gagner du temps de jeu", detail: "+2 titularisations potentielles, équipe de confiance", impact: { starts: 2, assists: 1, rating: 1 } }
+        { id: "specialist-training", title: "Travailler un point faible", detail: "Gain technique potentiel, charge physique élevée.", impact: { training: 3, fatigue: 2 } },
+        { id: "recovery-plan", title: "Prioriser la récupération", detail: "Moins de charge, davantage de régularité.", impact: { recovery: 3, confidence: 1 } }
       ]
     },
     {
-      title: "Une offre arrive",
+      title: "Gérer les sollicitations",
       choices: [
-        { id: "ambition", title: "Rejoindre un club plus ambitieux", detail: "Plus de visibilité, plus difficile à percer", impact: { rating: 2, starts: -3, assists: 1 } },
-        { id: "loyalty", title: "Rester fidèle à ton club", detail: "Plus de temps de jeu, progression stable", impact: { starts: 4, goals: 1, rating: 1 } }
+        { id: "agent-trial", title: "Accepter une détection", detail: "Plus de visibilité, résultat incertain.", impact: { exposure: 3, fatigue: 1 } },
+        { id: "team-focus", title: "Rester concentré sur ton club", detail: "Confiance du coach et minutes de jeu possibles.", impact: { confidence: 2, playingTime: 2 } }
       ]
     }
   ];
+}
 
-  const decision = decisions[decisionIndex];
+function seasonDecisionScreen(careerId, decisionIndex) {
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  activeCareerId = careerId;
+  const saved = career.decisions.find(item => item.seasonNumber === career.seasonNumber && item.index === decisionIndex);
+  if (saved) return seasonResultScreen(careerId, decisionIndex);
+  const decision = decisionTemplates(career.age)[decisionIndex];
+  if (!decision) return seasonResultScreen(careerId, 1);
+
   app.innerHTML = `
     <section class="screen">
       ${topbar(`Décision ${decisionIndex + 1}/2`)}
-      <p class="eyebrow">Choix important</p>
-      <h2 class="section-title">${decision.title}</h2>
-      <p class="subtitle">Choisis une seule option. Elle modifiera ta saison.</p>
+      <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)}</p>
+      <h2 class="section-title">${escapeHtml(decision.title)}</h2>
+      <p class="subtitle">Choisis une seule option. Le coach de ${escapeHtml(career.currentClub.name)} observe tes progrès.</p>
       <div class="choice-list">
         ${decision.choices.map(choice => `
           <button class="choice-button" data-choice="${choice.id}">
@@ -298,152 +496,299 @@ function seasonDecisionScreen(careerId, decisionIndex) {
 
   document.querySelectorAll("[data-choice]").forEach(button => {
     button.addEventListener("click", () => {
-      const choice = decision.choices.find(c => c.id === button.dataset.choice);
-      career.decisions.push({ index: decisionIndex, title: decision.title, choice: choice.title, impact: choice.impact });
-      applyImpact(career, choice.impact);
+      const choice = decision.choices.find(item => item.id === button.dataset.choice);
+      Object.entries(choice.impact).forEach(([key, value]) => {
+        career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
+      });
+      career.decisions.push({
+        seasonNumber: career.seasonNumber,
+        index: decisionIndex,
+        age: career.age,
+        club: career.currentClub.name,
+        title: decision.title,
+        choice: choice.title,
+        impact: choice.impact
+      });
+      career.status = "decision";
       career.updatedAt = new Date().toISOString();
       saveState();
-      seasonResultScreen(careerId, decisionIndex);
+      seasonResultScreen(career.id, decisionIndex);
     });
   });
 }
 
-function applyImpact(career, impact) {
-  career.stats.goals += impact.goals || 0;
-  career.stats.assists += impact.assists || 0;
-  career.stats.starts += impact.starts || 0;
-  career.stats.appearances += impact.starts || 0;
-  career.stats.rating = Math.max(40, Math.min(99, career.stats.rating + (impact.rating || 0)));
-  if (career.player.qualities.includes("Rapide")) career.stats.goals += 1;
-  if (career.player.qualities.includes("Ambidextre")) career.stats.assists += 1;
+function formatImpact(impact) {
+  const descriptions = {
+    training: "travail",
+    confidence: "confiance",
+    fatigue: "fatigue",
+    awareness: "lecture du jeu",
+    playingTime: "temps de jeu",
+    recovery: "récupération",
+    exposure: "visibilité"
+  };
+  return Object.entries(impact).map(([key, value]) =>
+    `${value > 0 ? "+" : ""}${value} ${descriptions[key] || key}`
+  ).join(" · ");
 }
 
 function seasonResultScreen(careerId, decisionIndex) {
-  const career = state.careers.find(c => c.id === careerId);
-  const decision = career.decisions.find(d => d.index === decisionIndex);
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  const decision = career.decisions.find(item => item.seasonNumber === career.seasonNumber && item.index === decisionIndex);
+  if (!decision) return firstSeasonIntroScreen(careerId);
+  const seasonDecisions = career.decisions.filter(item => item.seasonNumber === career.seasonNumber);
+  const hasSeason = career.seasons.some(item => item.seasonNumber === career.seasonNumber);
+  const lastSeason = career.seasons.find(item => item.seasonNumber === career.seasonNumber);
+  const completedBoth = seasonDecisions.length >= 2;
+
   app.innerHTML = `
     <section class="screen">
       ${topbar("Conséquences")}
-      <p class="eyebrow">Décision ${decisionIndex + 1}/2</p>
+      <p class="eyebrow">Âge ${decision.age} ans · ${escapeHtml(decision.club)} · choix ${decisionIndex + 1}/2</p>
       <h2 class="section-title">${escapeHtml(decision.choice)}</h2>
-      <div class="consequence">
-        ${formatImpact(decision.impact)}
-      </div>
-      ${decisionIndex === 0
-        ? `<button class="primary-button" data-action="season-decision" data-index="1">Décision suivante</button>`
-        : `<button class="primary-button" data-action="simulate-season">Simuler la saison</button>`}
+      <div class="consequence">${escapeHtml(formatImpact(decision.impact))}</div>
+      ${hasSeason ? `
+        <div class="event-card">
+          <h3>Bilan de la saison · ${escapeHtml(lastSeason.clubName)}</h3>
+          <p>${lastSeason.appearances} matchs · ${lastSeason.goals} buts · ${lastSeason.assists} passes · note ${lastSeason.rating}/99</p>
+          <p>${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
+        </div>
+      ` : ""}
+      ${completedBoth && !hasSeason
+        ? `<button class="primary-button" data-action="simulate-season">Simuler la saison</button>`
+        : decisionIndex === 0
+          ? `<button class="primary-button" data-action="decision" data-index="1">Deuxième choix</button>`
+          : hasSeason
+            ? `<button class="primary-button" data-action="next-clubs">Choisir mon prochain club</button>`
+            : `<button class="primary-button" data-action="decision" data-index="1">Voir le deuxième choix</button>`}
+      ${lastSeason && lastSeason.age >= 16 ? `<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade · ${escapeHtml(career.currentClub.name)}</h3><p>Recherche de photos vérifiées…</p></div>` : ""}
     </section>
   `;
-}
-
-function formatImpact(impact) {
-  const items = [];
-  if (impact.goals) items.push(`${impact.goals > 0 ? "+" : ""}${impact.goals} but(s)`);
-  if (impact.assists) items.push(`${impact.assists > 0 ? "+" : ""}${impact.assists} passe(s) décisive(s)`);
-  if (impact.starts) items.push(`${impact.starts > 0 ? "+" : ""}${impact.starts} titularisation(s)`);
-  if (impact.rating) items.push(`${impact.rating > 0 ? "+" : ""}${impact.rating} note globale`);
-  return items.join(" · ");
+  if (lastSeason?.age >= 16) loadStadiumPhotos(career.currentClub);
 }
 
 function simulateSeasonScreen(careerId) {
-  const career = state.careers.find(c => c.id === careerId);
-
-  if (!career.seasons.length) {
-    const qualityBoost = career.player.qualities.length;
-    const appearances = Math.max(12, 18 + career.stats.starts + Math.floor(Math.random() * 8));
-    const starts = Math.max(5, career.stats.starts + Math.floor(appearances * 0.55));
-    const goals = Math.max(1, career.stats.goals + Math.floor(starts * (career.player.position === "Attaquant" ? 0.28 : 0.08)) + qualityBoost);
-    const assists = Math.max(1, career.stats.assists + Math.floor(starts * (career.player.position === "Milieu" ? 0.22 : 0.12)));
-
-    career.stats.appearances = appearances;
-    career.stats.starts = starts;
-    career.stats.goals = goals;
-    career.stats.assists = assists;
-    career.stats.rating = Math.max(50, Math.min(99, career.stats.rating + Math.floor(goals / 3) + qualityBoost));
-
-    career.seasons.push({
-      year: "2026-2027",
-      clubId: career.currentClub.id,
-      clubName: career.currentClub.name,
-      appearances,
-      starts,
-      goals,
-      assists,
-      rating: career.stats.rating
-    });
-    career.status = "saison-terminee";
-    career.updatedAt = new Date().toISOString();
-    saveState();
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  activeCareerId = careerId;
+  const alreadySimulated = career.seasons.find(item => item.seasonNumber === career.seasonNumber);
+  if (alreadySimulated) return seasonResultScreen(careerId, 1);
+  const decisions = career.decisions.filter(item => item.seasonNumber === career.seasonNumber);
+  if (decisions.length !== 2) {
+    showToast("Les deux choix de la saison sont nécessaires.");
+    return seasonDecisionScreen(careerId, decisions.length);
   }
 
-  const season = career.seasons[0];
-  app.innerHTML = `
-    <section class="screen">
-      ${topbar("Fin de saison")}
-      <p class="eyebrow">${escapeHtml(season.year)}</p>
-      <h2 class="section-title">${escapeHtml(season.clubName)}</h2>
-      <div class="stats-grid">
-        <div class="stat"><strong>${season.appearances}</strong><span>Matchs</span></div>
-        <div class="stat"><strong>${season.starts}</strong><span>Titularisations</span></div>
-        <div class="stat"><strong>${season.goals}</strong><span>Buts</span></div>
-        <div class="stat"><strong>${season.assists}</strong><span>Passes</span></div>
-      </div>
-      <div class="event-card">
-        <h3>Note finale : ${season.rating}/99</h3>
-        <p>${career.stats.rating >= 65 ? "Ton club veut poursuivre avec toi. Plusieurs opportunités s'ouvrent." : "Tu dois confirmer ton potentiel avec une seconde saison."}</p>
-      </div>
-      <button class="primary-button" data-action="next-clubs">Choisir mon club suivant</button>
-    </section>
-  `;
+  const age = career.age;
+  const effects = career.pendingEffects;
+  const effect = key => Number(effects[key] || 0);
+  const ratingBefore = career.stats.rating;
+  const baseMatches = age <= 7 ? 9 : age <= 10 ? 14 : age <= 14 ? 20 : 26;
+  const appearances = Math.max(2, Math.round(baseMatches * clamp(0.7 + ratingBefore / 180 + effect("confidence") / 30, 0.45, 1.15)));
+  const starts = Math.round(appearances * clamp(0.28 + ratingBefore / 150 + effect("playingTime") / 20 - effect("fatigue") / 30, 0.2, 0.95));
+  const goalRate = career.player.position === "Attaquant" ? 0.22 : career.player.position === "Milieu" ? 0.09 : career.player.position === "Défenseur" ? 0.035 : 0.01;
+  const traits = career.player.qualities;
+  const traitGoalBonus = traits.includes("Rapide") ? 0.025 : 0;
+  const footBonus = career.player.foot === "Gauche" ? 0.015 : 0;
+  const goals = Math.max(0, Math.round(starts * (goalRate + traitGoalBonus + footBonus) + Math.random() * 2 + effect("training") * 0.25));
+  const assists = Math.max(0, Math.round(starts * (career.player.position === "Milieu" ? 0.15 : 0.07) + effect("awareness") * 0.2 + (traits.includes("Ambidextre") ? 0.4 : 0)));
+  const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
+  const growth = clamp(
+    0.3 + career.talent / 55 + effect("training") * 0.48 + effect("awareness") * 0.18 + effect("recovery") * 0.12 +
+      (traits.includes("Intelligent") ? 0.3 : 0) + (traits.includes("Vif d'esprit") ? 0.2 : 0) +
+      (traits.includes("Observateur") ? 0.2 : 0) + (traits.includes("Calme") ? 0.15 : 0) + Math.random() * 1.4 - fatiguePenalty * 0.35,
+    0,
+    6
+  );
+  const rating = clamp(Math.round(ratingBefore + growth), 1, 99);
+  const contribution = goals * 2 + assists + Math.round(starts / 5) + effect("exposure");
+  const eventParts = [];
+  career.stats.appearances += appearances;
+  career.stats.starts += starts;
+  career.stats.goals += goals;
+  career.stats.assists += assists;
+  career.stats.rating = rating;
+
+  if (!career.academy && age >= 10 && age <= 15) {
+    const threshold = 40 + (age - 10) * 2.2;
+    const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.2);
+    if (rating >= threshold && Math.random() < 0.025 * exposure * (career.talent / 60)) {
+      const academy = randomItem(career.location.academies || []);
+      if (academy) {
+        const offer = makeClub(academy.name, career.location, age, 0, {
+          type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
+          reputation: 75, contact: true, contactAge: age
+        });
+        career.interests.push(offer);
+        eventParts.push(`${offer.name} prend contact pour une détection.`);
+      }
+    }
+  }
+
+  if (career.academy) {
+    career.academySeasons += 1;
+    if (age >= 16 && !career.professional && career.academyProRoll < 0.17) {
+      career.professional = true;
+      const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
+        type: "professional", professional: true, academy: true,
+        stadium: career.currentClub.stadium, level: career.currentClub.level.replace("centre de formation", "équipe première").replace("academy", "équipe première"),
+        reputation: 95
+      });
+      career.interests.push(proClub);
+      eventParts.push(`Le club propose un premier contrat professionnel.`);
+    }
+  } else if (age >= 16 && !career.professional) {
+    const ageProgress = clamp((age - 15) / 5, 0, 1);
+    const performanceFactor = clamp((rating / 60) * (career.talent / 55) * (1 + contribution / 100), 0.15, 3);
+    if (career.proRoll < 0.0005 * ageProgress * performanceFactor) {
+      career.professional = true;
+      eventParts.push(`${career.currentClub.name} propose un contrat professionnel : parcours exceptionnel.`);
+    }
+  }
+
+  if (!career.interests.length && age >= 14 && rating >= 62 && Math.random() < 0.08 * (traits.includes("Observateur") ? 1.35 : 1)) {
+    const academy = randomItem(career.location.academies || []);
+    if (academy) {
+      const offer = makeClub(academy.name, career.location, age, 0, {
+        type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
+        reputation: 75, contact: true, contactAge: age
+      });
+      career.interests.push(offer);
+      eventParts.push(`${offer.name} demande à te revoir en détection.`);
+    }
+  }
+
+  if (age >= 15 && rating >= 72 && career.talent >= 70 && Math.random() < 0.03) {
+    const abroad = locations.filter(location => location.country !== career.location.country && location.academies?.length);
+    const destination = randomItem(abroad);
+    const academy = destination && randomItem(destination.academies);
+    if (academy) {
+      const offer = makeClub(academy.name, destination, age, 0, {
+        type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
+        reputation: 82, contact: true, contactAge: age
+      });
+      career.interests.push(offer);
+      eventParts.push(`${offer.name} (${destination.country}) prend contact après tes performances.`);
+    }
+  }
+
+  if (!eventParts.length) {
+    eventParts.push(age < 16 ? "Pas de contact extérieur cette saison. Le travail continue." : "Aucun contrat ne vient cette saison. Tu restes maître de la suite.");
+  }
+  const season = {
+    seasonNumber: career.seasonNumber,
+    year: `${career.year}-${career.year + 1}`,
+    age,
+    clubId: career.currentClub.id,
+    clubName: career.currentClub.name,
+    level: career.currentClub.level,
+    appearances,
+    starts,
+    goals,
+    assists,
+    rating,
+    event: eventParts.join(" "),
+    decisions: decisions.map(item => item.choice)
+  };
+  career.seasons.push(season);
+  career.age += 1;
+  career.year += 1;
+  career.pendingEffects = {};
+  career.status = "saison-terminee";
+  career.updatedAt = new Date().toISOString();
+  saveState();
+  seasonResultScreen(careerId, 1);
 }
 
 function nextClubScreen(careerId) {
-  const career = state.careers.find(c => c.id === careerId);
-  const options = [
-    { id: crypto.randomUUID(), name: "FC Horizon", city: career.currentClub.city, level: "National 3", reputation: 55 },
-    { id: crypto.randomUUID(), name: "Union Sportive Proximité", city: career.currentClub.city, level: "Régional 1", reputation: 48 },
-    { id: crypto.randomUUID(), name: "Académie Métropole", city: "Ville voisine", level: "National 3", reputation: 52 }
-  ];
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  activeCareerId = careerId;
+  if (career.age > 35) return careerOverviewScreen(careerId);
+  clubSelectionScreen(careerId, false);
+}
 
-  app.innerHTML = `
-    <section class="screen">
-      ${topbar("Transfert")}
-      <p class="eyebrow">Choisir la suite</p>
-      <h2 class="section-title">Ton prochain club</h2>
-      <p class="subtitle">Une première saison réalisée. Sélectionne ton prochain défi.</p>
-      <div class="club-list">
-        ${options.map(club => `
-          <button class="club-button" data-next-club="${club.id}">
-            <span><strong>${escapeHtml(club.name)}</strong><div class="club-meta">${escapeHtml(club.city)}</div></span>
-            <span class="level">${escapeHtml(club.level)}</span>
-          </button>
-        `).join("")}
-      </div>
-    </section>
-  `;
-
-  document.querySelectorAll("[data-next-club]").forEach((button, index) => {
-    button.addEventListener("click", () => {
-      const club = options[index];
-      career.currentClub = club;
-      career.clubs.push(club);
-      career.status = "en-carriere";
-      career.updatedAt = new Date().toISOString();
-      saveState();
-      showToast(`Transfert confirmé : ${club.name}`);
-      setTimeout(() => careerOverviewScreen(careerId), 350);
+function loadStadiumPhotos(club) {
+  const gallery = document.querySelector("#stadium-gallery");
+  if (!gallery) return;
+  if (!club.stadium) {
+    gallery.innerHTML = "<h3>Stade</h3><p>Aucune photo vérifiée n’est disponible pour ce club local.</p>";
+    return;
+  }
+  const labels = ["Extérieur", "Intérieur"];
+  const queries = [`${club.stadium} football stadium exterior`, `${club.stadium} football stadium interior stands`];
+  Promise.all(queries.map(async (query, index) => {
+    const url = new URL("https://commons.wikimedia.org/w/api.php");
+    url.search = new URLSearchParams({
+      action: "query",
+      generator: "search",
+      gsrsearch: query,
+      gsrnamespace: "6",
+      gsrlimit: "1",
+      prop: "imageinfo",
+      iiprop: "url|extmetadata",
+      iiurlwidth: "720",
+      format: "json",
+      origin: "*"
     });
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Wikimedia Commons returned ${response.status}`);
+    const data = await response.json();
+    const file = Object.values(data.query?.pages || {})[0];
+    const info = file?.imageinfo?.[0];
+    if (!info) return { label: labels[index], info: null };
+    return {
+      label: labels[index],
+      title: file.title,
+      info,
+      artist: info.extmetadata?.Artist?.value?.replace(/<[^>]*>/g, "") || "Auteur non indiqué",
+      license: info.extmetadata?.LicenseShortName?.value || "Licence indiquée sur Wikimedia Commons"
+    };
+  })).then(results => {
+    gallery.replaceChildren();
+    const heading = document.createElement("h3");
+    heading.textContent = `Stade · ${club.stadium}`;
+    gallery.appendChild(heading);
+    results.forEach(result => {
+      const card = document.createElement("div");
+      card.className = "stadium-photo";
+      const title = document.createElement("strong");
+      title.textContent = result.label;
+      card.appendChild(title);
+      if (result.info) {
+        const image = document.createElement("img");
+        image.src = result.info.thumburl || result.info.url;
+        image.alt = `${result.label} du stade ${club.stadium}`;
+        image.loading = "lazy";
+        const credit = document.createElement("small");
+        credit.textContent = `${result.title.replace(/^File:/, "")} · ${result.artist} · ${result.license}`;
+        const link = document.createElement("a");
+        link.href = `https://commons.wikimedia.org/wiki/${encodeURIComponent(result.title.replace(/ /g, "_"))}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Source et licence";
+        card.append(image, credit, link);
+      } else {
+        const missing = document.createElement("p");
+        missing.textContent = "Aucune photo correspondante trouvée.";
+        card.appendChild(missing);
+      }
+      gallery.appendChild(card);
+    });
+  }).catch(error => {
+    console.error("Impossible de charger les photos du stade.", error);
+    gallery.innerHTML = `<h3>Stade · ${escapeHtml(club.stadium)}</h3><p>Les photos ne sont pas disponibles pour le moment.</p>`;
   });
 }
 
 function careerOverviewScreen(careerId) {
-  const career = state.careers.find(c => c.id === careerId);
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  activeCareerId = careerId;
+  const latestSeason = career.seasons[career.seasons.length - 1];
   app.innerHTML = `
     <section class="screen">
       ${topbar("Ma carrière")}
-      <p class="eyebrow">${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
+      <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
       <h2 class="section-title">${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h2>
-      <p class="subtitle">${escapeHtml(career.currentClub.name)} · ${escapeHtml(career.currentClub.level)}</p>
+      <p class="subtitle">${escapeHtml(career.currentClub?.name || "Sans club")} · ${escapeHtml(career.currentClub?.level || "")} ${career.professional ? "· Professionnel" : career.academy ? "· Centre de formation" : "· Amateur"}</p>
       <div class="stats-grid">
         <div class="stat"><strong>${career.stats.appearances}</strong><span>Matchs</span></div>
         <div class="stat"><strong>${career.stats.goals}</strong><span>Buts</span></div>
@@ -451,12 +796,20 @@ function careerOverviewScreen(careerId) {
         <div class="stat"><strong>${career.stats.rating}</strong><span>Note</span></div>
       </div>
       <div class="event-card">
-        <h3>Décisions prises</h3>
-        <p>${career.decisions.map(d => d.choice).join(" · ") || "Aucune décision"}</p>
+        <h3>${latestSeason ? `Dernière saison · ${latestSeason.year}` : "Ton parcours"}</h3>
+        <p>${latestSeason ? `${latestSeason.age} ans · ${latestSeason.clubName} · ${latestSeason.event}` : "Choisis ton premier club pour commencer."}</p>
       </div>
-      <button class="primary-button" data-action="home">Retour à l'accueil</button>
+      <div class="event-card" style="margin-top:8px">
+        <h3>Étapes du parcours</h3>
+        <p>${career.seasons.length} saison(s) simulée(s) · ${career.decisions.length} décision(s) · ${career.clubHistory.length} transfert(s)</p>
+      </div>
+      ${career.age <= 35 ? `<button class="primary-button" data-action="next-clubs">Choisir mon club pour la suite</button>` : `<button class="primary-button" data-action="home">Retour à l'accueil</button>`}
     </section>
   `;
+  if (latestSeason?.age >= 16) {
+    app.querySelector(".event-card").insertAdjacentHTML("afterend", '<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade</h3><p>Recherche de photos vérifiées…</p></div>');
+    loadStadiumPhotos(career.currentClub);
+  }
 }
 
 function savedScreen() {
@@ -469,25 +822,32 @@ function savedScreen() {
         ${state.careers.length ? state.careers.map(career => `
           <button class="career-card" data-career="${career.id}">
             <h3>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h3>
-            <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.currentClub?.name || "Sans club")}</p>
+            <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.currentClub?.name || "Sans club")} · ${career.age || career.player.startAge || "?"} ans</p>
           </button>
         `).join("") : `<div class="event-card"><h3>Aucune sauvegarde</h3><p>Crée ta première carrière pour commencer.</p></div>`}
       </div>
     </section>
   `;
-
   document.querySelectorAll("[data-career]").forEach(button => {
     button.addEventListener("click", () => openCareer(button.dataset.career));
   });
 }
 
 function openCareer(careerId) {
-  const career = state.careers.find(c => c.id === careerId);
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
   activeCareerId = careerId;
-  if (!career.currentClub) return clubSelectionScreen(careerId);
+  if (!career.currentClub) return clubSelectionScreen(careerId, true);
+  if (career.status === "decision") {
+    const count = career.decisions.filter(item => item.seasonNumber === career.seasonNumber).length;
+    return seasonDecisionScreen(careerId, Math.min(count, 1));
+  }
+  if (career.status === "saison-terminee") {
+    if (career.seasons.length) return seasonResultScreen(careerId, 1);
+    return firstSeasonIntroScreen(careerId);
+  }
+  if (career.status === "club-selection") return clubSelectionScreen(careerId, !career.clubHistory.length && !career.seasons.length);
   if (career.status === "debut") return firstSeasonIntroScreen(careerId);
-  if (career.status === "saison-terminee") return careerOverviewScreen(careerId);
   return careerOverviewScreen(careerId);
 }
 
@@ -499,16 +859,16 @@ function settingsScreen() {
       <h2 class="section-title">Sauvegarde locale</h2>
       <div class="event-card">
         <h3>Stockage sur cet appareil</h3>
-        <p>Les carrières sont conservées automatiquement dans le navigateur.</p>
+        <p>Les carrières sont sauvegardées dans ce navigateur.</p>
       </div>
       <button class="menu-button" id="delete-all" style="margin-top:12px">Effacer toutes les carrières</button>
     </section>
   `;
-
   document.querySelector("#delete-all").addEventListener("click", () => {
     if (!confirm("Effacer définitivement toutes les carrières ?")) return;
     state.careers = [];
     saveState();
+    homeScreen();
     showToast("Sauvegardes effacées.");
   });
 }
@@ -523,17 +883,17 @@ function showToast(message) {
 }
 
 app.addEventListener("click", event => {
-  const actionTarget = event.target.closest("[data-action]");
-  if (!actionTarget) return;
-  const action = actionTarget.dataset.action;
-  if (action === "home") homeScreen();
-  if (action === "create") createScreen();
-  if (action === "continue") state.careers.length && openCareer(state.careers[state.careers.length - 1].id);
-  if (action === "saved") savedScreen();
-  if (action === "settings") settingsScreen();
-  if (action === "season-decision") seasonDecisionScreen(activeCareerId, Number(actionTarget.dataset.index));
-  if (action === "simulate-season") simulateSeasonScreen(activeCareerId);
-  if (action === "next-clubs") nextClubScreen(activeCareerId);
+  const target = event.target.closest("[data-action]");
+  if (!target) return;
+  const careerId = activeCareerId;
+  if (target.dataset.action === "home") homeScreen();
+  if (target.dataset.action === "create") createScreen();
+  if (target.dataset.action === "continue" && state.careers.length) openCareer(state.careers[state.careers.length - 1].id);
+  if (target.dataset.action === "saved") savedScreen();
+  if (target.dataset.action === "settings") settingsScreen();
+  if (target.dataset.action === "decision") seasonDecisionScreen(careerId, Number(target.dataset.index));
+  if (target.dataset.action === "simulate-season") simulateSeasonScreen(careerId);
+  if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
 });
 
 homeScreen();

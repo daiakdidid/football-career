@@ -317,6 +317,39 @@ fieldset.field {
   margin: 14px 0;
 }
 
+.stadium-gallery {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.stadium-photo {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.stadium-photo img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.stadium-photo small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.stadium-photo a {
+  color: var(--text);
+  font-size: 12px;
+}
+
 .toast {
   position: fixed;
   left: 50%;
