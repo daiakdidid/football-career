@@ -416,6 +416,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     stadium: extras.stadium || null,
     address: extras.address || null,
     distanceKm: extras.distanceKm ?? null,
+    sourceUrl: extras.source || null,
     seniorCompetition: extras.seniorCompetition || null,
     youthCompetition: extras.youthCompetition || null,
     contact: Boolean(extras.contact),
