@@ -1,8 +1,8 @@
 window.FOOTBALL_GAME_DATA = {
   locations: [
-    { city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["OGC Nice", "AS Cannes", "AS Saint-Étienne de Nice"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    { city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cagnes", "ES Cannet-Rocheville", "Racing Club de Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
     { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes", "AS Monaco", "RC Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
-    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubs: ["Olympique Lyonnais", "FC Lyon", "GOAL FC"], academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
+    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubs: ["FC Lyon", "AS Saint-Priest", "Lyon-La Duchère"], academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
     { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["LOSC Lille", "Iris Club de Croix", "Wasquehal Football"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
