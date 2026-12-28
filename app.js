@@ -423,7 +423,9 @@ function clubSelectionScreen(careerId, firstClub = false) {
       if (club.locationPrecision !== "regional") {
         career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
       }
-      career.academy = Boolean(club.academy);
+      // Une proposition ne rend pas le joueur professionnel : seul le choix du club compte.
+      career.professional = Boolean(club.professional || club.type === "professional");
+      career.academy = Boolean(club.academy) && !career.professional;
       career.interests = career.interests.filter(item => item.id !== club.id);
       career.status = "debut";
       career.updatedAt = new Date().toISOString();
@@ -699,15 +701,15 @@ function simulateSeasonScreen(careerId) {
       const cumulativeChance = 1 - Math.pow(1 - 0.17, pathwaySeasons / 6);
       const performanceFactor = clamp((rating / 70) * (career.talent / 65), 0.35, 1.5);
       const adjustedChance = clamp(cumulativeChance * performanceFactor, 0, 0.35);
-      if (career.academyProRoll < adjustedChance) {
-        career.professional = true;
+      if (!career.interests.some(club => club.type === "professional") && career.academyProRoll < adjustedChance) {
         const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
-          type: "professional", professional: true, academy: true,
-          stadium: career.currentClub.stadium, level: career.currentClub.level.replace("centre de formation", "équipe première").replace("academy", "équipe première"),
-          reputation: 95
+          type: "professional", professional: true, academy: false,
+          stadium: career.currentClub.stadium,
+          level: "Équipe première professionnelle",
+          reputation: 95, contact: true, contactAge: age
         });
         career.interests.push(proClub);
-        eventParts.push(`Après plusieurs saisons de formation et des performances convaincantes, le club propose un premier contrat professionnel.`);
+        eventParts.push(`Après plusieurs saisons de formation et des performances convaincantes, le club propose un premier contrat professionnel. Tu dois encore choisir de l'accepter.`);
       }
     }
   } else if (age >= 16 && !career.professional) {
