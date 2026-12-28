@@ -76,9 +76,12 @@ function clamp(value, min, max) {
 }
 
 function getAmateurClubPool(location) {
+  // Une liste explicitement vérifiée à l'échelle de la commune prime toujours
+  // sur une liste régionale, afin de ne pas présenter des clubs éloignés comme locaux.
+  if (location.clubsPrecision === "city" && location.clubs?.length) return location.clubs;
   const amateurClubs = gameData.amateurClubs || {};
   const countryClubs = amateurClubs[location.country];
-  if (!countryClubs) return location.clubs;
+  if (!countryClubs) return location.clubs || [];
   const region = location.amateurRegion || location.region;
   if (countryClubs.regions && countryClubs.regions[region]?.length === 10) {
     return countryClubs.regions[region];
@@ -324,7 +327,9 @@ function createScreen() {
     };
     const talent = 1 + Math.floor(Math.random() * 100);
     const clubPool = getAmateurClubPool(location);
-    const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, { locationPrecision: "regional" }));
+    const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, {
+      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional"
+    }));
     if (!clubs.length) {
       showToast("Aucun club local ou régional n'est encore référencé de façon fiable pour cette ville. Choisis une autre ville pour éviter un club fictivement proche.");
       return;
@@ -486,7 +491,9 @@ function getNextClubOptions(career) {
   const localClubs = getAmateurClubPool(location)
     .filter(name => name !== career.currentClub.name)
     .slice(0, 2)
-    .map((name, index) => makeClub(name, location, career.age, index + 1, { locationPrecision: "regional" }));
+    .map((name, index) => makeClub(name, location, career.age, index + 1, {
+      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional"
+    }));
   options.push(...localClubs);
 
   career.interests.forEach(club => {
