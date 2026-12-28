@@ -25,6 +25,30 @@ window.FOOTBALL_GAME_DATA = {
           minAge: 5,
           youthCompetition: "Accueil dès 5 ans ; U13 · U14/U15 · U17 · U18/U19, niveaux District et Régionaux",
           source: "https://www.sportcorico.com/clubs/as-cagnes-le-cros-football"
+        },
+        {
+          name: "Trinité Sports FC",
+          city: "La Trinité",
+          address: "Stade du Rostit, boulevard de l'Avenir, 06340 La Trinité",
+          minAge: 11,
+          youthCompetition: "U13 D1 · U15 D3 · U17 D2 · U19",
+          source: "https://www.sportcorico.com/clubs/trinite-sports-football-club"
+        },
+        {
+          name: "Riviera FC",
+          city: "Saint-Jean-Cap-Ferrat",
+          address: "2 boulevard du Général de Gaulle, 06230 Saint-Jean-Cap-Ferrat (club intercommunal, terrain également à Villefranche-sur-Mer)",
+          minAge: 11,
+          youthCompetition: "U13 Critérium · U15 D1 · U16 Régional 2 · U17 D1/D2 · U19",
+          source: "https://www.villefranche-sur-mer.fr/association/riviera-fc/"
+        },
+        {
+          name: "FC Beausoleil",
+          city: "Beausoleil",
+          address: "Parc des sports et de loisirs André Vanco, avenue des Anciens Combattants d'AFN, 06240 Beausoleil",
+          minAge: 5,
+          youthCompetition: "École de football U6-U9 · préformation U10-U13 · formation U14-U19",
+          source: "https://fcbeausoleil.com/"
         }
       ],
       clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice"],
@@ -36,7 +60,7 @@ window.FOOTBALL_GAME_DATA = {
           youthCompetition: "U17 National · U19 National · U15 Régional"
         },
         "ASPTT Nice": {
-          seniorCompetition: "Seniors D5 District",
+          seniorCompetition: "Seniors D4 District",
           youthCompetition: "U12 · U13 · U14 · U15, niveaux District"
         },
         "Gazelec Sports Nice": {
