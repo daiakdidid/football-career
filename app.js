@@ -25,6 +25,7 @@ function ensureCareerShape(career) {
   if (!career) return null;
   career.seasons ||= [];
   career.decisions ||= [];
+  career.decisionSets ||= {};
   career.pendingEffects ||= {};
   career.interests ||= [];
   career.clubHistory ||= [];
@@ -122,15 +123,16 @@ function homeScreen() {
 }
 
 function createScreen() {
-  const cityCountries = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
+  const cityCountries = Object.keys(cityDirectory).sort((a, b) => a.localeCompare(b, "fr"));
   const cityCountryOptions = cityCountries
     .map(country => `<option value="${escapeHtml(country)}">${escapeHtml(country)}</option>`).join("");
-  const regionOptions = [...new Set(locations.map(location => `${location.region}|${location.country}`))]
+  const allCities = Object.values(cityDirectory).flat();
+  const regionOptions = [...new Set(allCities.map(city => `${city.region}|${city.country}`))]
     .map(value => {
       const [region, country] = value.split("|");
       return `<option value="${escapeHtml(value)}">${escapeHtml(region)}, ${escapeHtml(country)}</option>`;
     }).join("");
-  const countryOptions = [...new Set(locations.map(location => location.country))]
+  const countryOptions = cityCountries
     .map(country => `<option value="${escapeHtml(country)}">${escapeHtml(country)}</option>`).join("");
 
   app.innerHTML = `
@@ -271,13 +273,14 @@ function createScreen() {
     if (mode === "random-france") candidates = cityDirectory.France;
     if (mode === "random-england") candidates = cityDirectory.Angleterre;
     if (mode === "random-france-england") candidates = [...cityDirectory.France, ...cityDirectory.Angleterre];
-    if (mode === "random-big-five") candidates = Object.values(cityDirectory).flat();
+    if (mode === "random-big-five") candidates = bigFive.flatMap(country => cityDirectory[country] || []);
+    if (mode === "random-world") candidates = allCities;
     if (mode === "city") {
       candidates = (cityDirectory[cityCountry.value] || []).filter(city => city.city === startCity.value);
     }
     if (mode === "region") {
       const [region, country] = document.querySelector("#start-region").value.split("|");
-      candidates = locations.filter(location => location.region === region && location.country === country);
+      candidates = allCities.filter(city => city.region === region && city.country === country);
     }
     if (mode === "country") {
       const country = document.querySelector("#start-country").value;
@@ -489,8 +492,21 @@ function decisionTemplates(age) {
     : age <= 15
       ? gameData.decisions.youth
       : gameData.decisions.senior;
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const shuffled = [...pool];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
   return shuffled.slice(0, 2);
+}
+
+function getSeasonDecisionSet(career) {
+  const key = String(career.seasonNumber);
+  if (!career.decisionSets[key]) {
+    career.decisionSets[key] = decisionTemplates(career.age);
+    saveState();
+  }
+  return career.decisionSets[key];
 }
 
 function seasonDecisionScreen(careerId, decisionIndex) {
@@ -498,7 +514,7 @@ function seasonDecisionScreen(careerId, decisionIndex) {
   activeCareerId = careerId;
   const saved = career.decisions.find(item => item.seasonNumber === career.seasonNumber && item.index === decisionIndex);
   if (saved) return seasonResultScreen(careerId, decisionIndex);
-  const decision = decisionTemplates(career.age)[decisionIndex];
+  const decision = getSeasonDecisionSet(career)[decisionIndex];
   if (!decision) return seasonResultScreen(careerId, 1);
 
   app.innerHTML = `
