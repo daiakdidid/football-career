@@ -155,6 +155,9 @@ function topbar(title = "Football Career") {
 
 function homeScreen() {
   const hasCareers = state.careers.length > 0;
+  const playableCounts = Object.fromEntries(bigFive.map(country => [country, locations.filter(location => location.country === country && Array.isArray(location.clubs) && location.clubs.length > 0).length]));
+  const playableTotal = Object.values(playableCounts).reduce((sum, count) => sum + count, 0);
+  const directoryTotal = Object.values(cityDirectory).reduce((sum, cities) => sum + cities.length, 0);
   app.innerHTML = `
     <section class="screen">
       ${topbar()}
@@ -163,14 +166,14 @@ function homeScreen() {
         <div class="field" style="max-width:420px;margin:0 auto 18px">
           <label for="home-country-choice">Pays de départ</label>
           <select id="home-country-choice">
-            <option value="France" ${homeCountryChoice === "France" ? "selected" : ""}>France</option>
-            <option value="Angleterre" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre</option>
-            <option value="Italie" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie</option>
-            <option value="Espagne" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne</option>
-            <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne</option>
-            <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats</option>
+            <option value="France" ${homeCountryChoice === "France" ? "selected" : ""}>France (${playableCounts["France"]} villes)</option>
+            <option value="Angleterre" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre (${playableCounts["Angleterre"]} villes)</option>
+            <option value="Italie" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie (${playableCounts["Italie"]} villes)</option>
+            <option value="Espagne" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne (${playableCounts["Espagne"]} villes)</option>
+            <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne (${playableCounts["Allemagne"]} villes)</option>
+            <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats (${playableTotal} villes)</option>
           </select>
-          <p class="field-hint">Le tirage utilise les villes qui disposent actuellement d'une fiche de clubs dans le jeu.</p>
+          <p class="field-hint">${directoryTotal} villes et communes sont répertoriées ; ${playableTotal} disposent actuellement d'une fiche de clubs exploitable. La base sera élargie à mesure que les clubs locaux seront vérifiés.</p>
         </div>
         <nav class="menu" aria-label="Menu principal">
           <button class="menu-button" data-action="create">Nouvelle carrière</button>
@@ -348,7 +351,7 @@ function createScreen() {
     if (mode === "random-italy") candidates = playableByCountry.Italie;
     if (mode === "random-spain") candidates = playableByCountry.Espagne;
     if (mode === "random-germany") candidates = playableByCountry.Allemagne;
-    if (mode === "random-big-five") candidates = allCities;
+    if (mode === "random-big-five") { const selectedCountry = randomItem(bigFive); candidates = playableByCountry[selectedCountry] || []; }
     if (mode === "city") {
       candidates = (playableByCountry[cityCountry.value] || []).filter(city => city.city === startCity.value);
     }
