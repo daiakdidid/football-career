@@ -161,7 +161,7 @@ function createScreen() {
             <option value="random-france">France</option>
             <option value="random-england">Angleterre</option>
             <option value="random-big-five">Cinq grands championnats</option>
-            <option value="random-world">Monde entier</option>
+            <option value="random-world">Toutes les villes actuellement référencées (5 pays)</option>
             <option value="region">Région précise</option>
             <option value="country">Pays précis</option>
           </select>
@@ -313,7 +313,7 @@ function createScreen() {
     };
     const talent = 1 + Math.floor(Math.random() * 100);
     const clubPool = getAmateurClubPool(location);
-    const clubs = clubPool.map((name, index) => makeClub(name, location, age, index));
+    const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, { locationPrecision: "regional" }));
     const career = {
       id: crypto.randomUUID(),
       createdAt: new Date().toISOString(),
@@ -372,8 +372,9 @@ function makeClub(name, location, age, index = 0, extras = {}) {
   return {
     id: crypto.randomUUID(),
     name,
-    city: location.city,
+    city: extras.locationPrecision === "regional" ? `Secteur ${location.region}` : location.city,
     region: location.region,
+    locationPrecision: extras.locationPrecision || "city",
     country: location.country,
     level: extras.level || ageLevel(age, extras.professional, location.country),
     reputation: extras.reputation ?? 8 + index * 3,
@@ -395,7 +396,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Ces clubs amateurs sont proches de ton lieu de départ." : "Tu gardes toujours le choix de ton futur club."}</p>
+      <p class="subtitle">${firstClub ? "Clubs recensés dans le secteur régional. La commune exacte et la distance restent à vérifier : le jeu ne les présente pas comme des clubs situés dans ta ville." : "Tu gardes toujours le choix de ton futur club."}</p>
       ${career.interests.length ? `<div class="consequence"><strong>Contact reçu :</strong> ${career.interests.map(club => `${escapeHtml(club.name)} à ${club.contactAge ?? career.age} ans (${escapeHtml(club.level)})`).join(" · ")}</div>` : ""}
       <div class="club-list">
         ${options.map(club => `
@@ -419,7 +420,9 @@ function clubSelectionScreen(careerId, firstClub = false) {
       }
       if (!firstClub && career.status === "saison-terminee") career.seasonNumber += 1;
       career.currentClub = club;
-      career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
+      if (club.locationPrecision !== "regional") {
+        career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
+      }
       career.academy = Boolean(club.academy);
       career.interests = career.interests.filter(item => item.id !== club.id);
       career.status = "debut";
@@ -444,7 +447,7 @@ function getNextClubOptions(career) {
   const localClubs = getAmateurClubPool(location)
     .filter(name => name !== career.currentClub.name)
     .slice(0, 2)
-    .map((name, index) => makeClub(name, location, career.age, index + 1));
+    .map((name, index) => makeClub(name, location, career.age, index + 1, { locationPrecision: "regional" }));
   options.push(...localClubs);
 
   career.interests.forEach(club => {
