@@ -331,6 +331,17 @@ function createScreen() {
       locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
       ...(location.clubDetails?.[name] || {})
     }));
+    // Les clubs voisins ne sont proposés que si leur accueil à cet âge est documenté.
+    const nearbyClubs = (location.nearbyClubs || [])
+      .filter(club => age >= (club.minAge ?? 5) && age <= (club.maxAge ?? 18))
+      .map((club, index) => makeClub(club.name, location, age, clubPool.length + index, {
+        locationPrecision: "nearby",
+        clubCity: club.city,
+        address: club.address,
+        distanceKm: club.distanceKm,
+        youthCompetition: club.youthCompetition
+      }));
+    clubs.push(...nearbyClubs);
     if (!clubs.length) {
       showToast("Aucun club local ou régional n'est encore référencé de façon fiable pour cette ville. Choisis une autre ville pour éviter un club fictivement proche.");
       return;
@@ -393,7 +404,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
   return {
     id: crypto.randomUUID(),
     name,
-    city: extras.locationPrecision === "regional" ? `Secteur ${location.region}` : location.city,
+    city: extras.clubCity || (extras.locationPrecision === "regional" ? `Secteur ${location.region}` : location.city),
     region: location.region,
     locationPrecision: extras.locationPrecision || "city",
     country: location.country,
@@ -403,6 +414,8 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     professional: Boolean(extras.professional || extras.type === "professional"),
     academy: Boolean(extras.academy),
     stadium: extras.stadium || null,
+    address: extras.address || null,
+    distanceKm: extras.distanceKm ?? null,
     seniorCompetition: extras.seniorCompetition || null,
     youthCompetition: extras.youthCompetition || null,
     contact: Boolean(extras.contact),
@@ -421,14 +434,14 @@ function clubSelectionScreen(careerId, firstClub = false) {
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Clubs recensés dans le secteur régional. La commune exacte et la distance restent à vérifier : le jeu ne les présente pas comme des clubs situés dans ta ville." : "Tu gardes toujours le choix de ton futur club."}</p>
+      <p class="subtitle">${firstClub ? "Clubs de la commune et clubs voisins vérifiés. Distances à vol d’oiseau depuis la place Masséna, utilisée comme point de référence du centre de Nice." : "Tu gardes toujours le choix de ton futur club."}</p>
       ${career.interests.length ? `<div class="consequence"><strong>Contact reçu :</strong> ${career.interests.map(club => `${escapeHtml(club.name)} à ${club.contactAge ?? career.age} ans (${escapeHtml(club.level)})`).join(" · ")}</div>` : ""}
       <div class="club-list">
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             <span>
               <strong>${escapeHtml(club.name)}</strong>
-              <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
+              <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
             <span class="level">${club.contact && club.type === "academy" ? "Détection" : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
           </button>
