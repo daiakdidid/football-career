@@ -29,6 +29,7 @@ const qualityDescriptions = {
 const bigFive = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
 let state = loadState();
 let activeCareerId = null;
+let homeCountryChoice = "big-five";
 
 function loadState() {
   try {
@@ -159,6 +160,18 @@ function homeScreen() {
       ${topbar()}
       <div class="hero">
         <h1>Football<br>Career</h1>
+        <div class="field" style="max-width:420px;margin:0 auto 18px">
+          <label for="home-country-choice">Pays de départ</label>
+          <select id="home-country-choice">
+            <option value="France" ${homeCountryChoice === "France" ? "selected" : ""}>France</option>
+            <option value="Angleterre" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre</option>
+            <option value="Italie" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie</option>
+            <option value="Espagne" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne</option>
+            <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne</option>
+            <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats</option>
+          </select>
+          <p class="field-hint">Le tirage utilise les villes qui disposent actuellement d'une fiche de clubs dans le jeu.</p>
+        </div>
         <nav class="menu" aria-label="Menu principal">
           <button class="menu-button" data-action="create">Nouvelle carrière</button>
           <button class="menu-button" data-action="continue" ${hasCareers ? "" : "disabled"}>Continuer une carrière</button>
@@ -171,10 +184,12 @@ function homeScreen() {
 }
 
 function createScreen() {
-  const cityCountries = Object.keys(cityDirectory).sort((a, b) => a.localeCompare(b, "fr"));
+  const playableLocations = locations.filter(location => bigFive.includes(location.country) && Array.isArray(location.clubs) && location.clubs.length > 0);
+  const playableByCountry = Object.fromEntries(bigFive.map(country => [country, playableLocations.filter(location => location.country === country).map(location => ({city:location.city,region:location.region,country:location.country}))]));
+  const cityCountries = bigFive.slice();
   const cityCountryOptions = cityCountries
     .map(country => `<option value="${escapeHtml(country)}">${escapeHtml(country)}</option>`).join("");
-  const allCities = Object.values(cityDirectory).flat();
+  const allCities = playableLocations.map(location => ({city:location.city,region:location.region,country:location.country}));
   const regionOptions = [...new Set(allCities.map(city => `${city.region}|${city.country}`))]
     .map(value => {
       const [region, country] = value.split("|");
@@ -205,13 +220,12 @@ function createScreen() {
         <div class="field" id="random-field">
           <label for="random-scope">Zone du tirage au sort</label>
           <select id="random-scope">
-            <option value="random-france" selected>France</option>
-            <option value="random-england">Angleterre</option>
-            <option value="random-italy">Italie</option>
-            <option value="random-spain">Espagne</option>
-            <option value="random-germany">Allemagne</option>
-            <option value="random-big-five">Les cinq grands championnats</option>
-            <option value="random-world">Toutes les villes actuellement référencées (5 pays)</option>
+            <option value="random-france" ${homeCountryChoice === "France" ? "selected" : ""}>France</option>
+            <option value="random-england" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre</option>
+            <option value="random-italy" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie</option>
+            <option value="random-spain" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne</option>
+            <option value="random-germany" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne</option>
+            <option value="random-big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats</option>
             <option value="region">Région précise</option>
             <option value="country">Pays précis</option>
           </select>
@@ -219,7 +233,7 @@ function createScreen() {
         <div class="field hidden" id="city-field">
           <label for="city-country">Pays</label>
           <select id="city-country">${cityCountryOptions}</select>
-          <label for="start-city">Ville (100 villes et communes)</label>
+          <label for="start-city">Ville avec fiche de clubs</label>
           <select id="start-city" required></select>
         </div>
         <div class="field hidden" id="region-field"><label for="start-region">Région</label><select id="start-region">${regionOptions}</select></div>
@@ -267,7 +281,7 @@ function createScreen() {
   const countryField = document.querySelector("#country-field");
 
   function updateCityOptions() {
-    const cities = cityDirectory[cityCountry.value] || [];
+    const cities = playableByCountry[cityCountry.value] || [];
     startCity.innerHTML = cities.map(city =>
       `<option value="${escapeHtml(city.city)}">${escapeHtml(city.city)} — ${escapeHtml(city.region)}</option>`
     ).join("");
@@ -329,15 +343,14 @@ function createScreen() {
     }
     const mode = locationKind === "city" ? "city" : randomScope.value;
     let candidates = locations;
-    if (mode === "random-france") candidates = cityDirectory.France;
-    if (mode === "random-england") candidates = cityDirectory.Angleterre;
-    if (mode === "random-italy") candidates = cityDirectory.Italie;
-    if (mode === "random-spain") candidates = cityDirectory.Espagne;
-    if (mode === "random-germany") candidates = cityDirectory.Allemagne;
-    if (mode === "random-big-five") candidates = bigFive.flatMap(country => cityDirectory[country] || []);
-    if (mode === "random-world") candidates = allCities;
+    if (mode === "random-france") candidates = playableByCountry.France;
+    if (mode === "random-england") candidates = playableByCountry.Angleterre;
+    if (mode === "random-italy") candidates = playableByCountry.Italie;
+    if (mode === "random-spain") candidates = playableByCountry.Espagne;
+    if (mode === "random-germany") candidates = playableByCountry.Allemagne;
+    if (mode === "random-big-five") candidates = allCities;
     if (mode === "city") {
-      candidates = (cityDirectory[cityCountry.value] || []).filter(city => city.city === startCity.value);
+      candidates = (playableByCountry[cityCountry.value] || []).filter(city => city.city === startCity.value);
     }
     if (mode === "region") {
       const [region, country] = document.querySelector("#start-region").value.split("|");
@@ -345,7 +358,7 @@ function createScreen() {
     }
     if (mode === "country") {
       const country = document.querySelector("#start-country").value;
-      candidates = cityDirectory[country] || locations.filter(location => location.country === country);
+      candidates = playableByCountry[country] || [];
     }
     if (!candidates.length) {
       showToast("Aucune ville disponible pour ce choix.");
@@ -714,6 +727,47 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       ]});
     }
 
+    // Scènes contextuelles supplémentaires : elles réagissent à des faits précis du parcours.
+    if (decisionIndex === 0 && previous) {
+      if ((previous.assists || 0) === 0 && (previous.appearances || 0) >= 8 && position !== "Attaquant") scenes.push({id:"team-play-review-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Tu as beaucoup joué sans être directement impliqué dans un but. J'aimerais aussi voir comment tu aides à faire avancer le jeu."},
+        {speaker:playerName,line:"Je peux mieux orienter mes premières passes et accompagner les actions."},
+        {speaker:teammate,line:"Quand tu joues vers l'avant, je peux prendre l'espace derrière la défense."}
+      ]});
+      if ((previous.goals || 0) >= 1 && (previous.appearances || 0) >= 8 && position !== "Attaquant") scenes.push({id:"unexpected-goals-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Tu as marqué quelques fois cette saison. Ce n'est pas forcément ton rôle principal, mais tes courses dans la surface ont été utiles."},
+        {speaker:playerName,line:"Je veux continuer à choisir le bon moment pour accompagner l'action."},
+        {speaker:teammate,line:"Préviens-moi quand tu pars, je pourrai lever la tête plus tôt."}
+      ]});
+      if ((previous.appearances || 0) >= 10 && (previous.starts || 0) >= 8) scenes.push({id:"seniority-group-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Tu connais mieux le fonctionnement du groupe maintenant. J'attends aussi que tu aides les nouveaux à comprendre les consignes."},
+        {speaker:playerName,line:"Je peux leur expliquer les habitudes, sans me prendre pour le coach."},
+        {speaker:teammate,line:"Ça aide quand quelqu'un connaît déjà les exercices et les déplacements."}
+      ]});
+      if ((previous.appearances || 0) >= 8 && (previous.goals || 0) === 0 && (previous.assists || 0) === 0) scenes.push({id:"quiet-contribution-"+career.seasonNumber,lines:[
+        {speaker:teammate,line:"Les statistiques ne racontent pas tout. Tu as fait plusieurs retours défensifs importants."},
+        {speaker:playerName,line:"Je veux quand même être plus utile près des deux surfaces."},
+        {speaker:"Entraîneur",line:"Garde ton travail pour l'équipe, puis ajoute progressivement de l'influence avec le ballon."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 12 && age <= 18 && career.currentClub?.type !== "professional") scenes.push({id:"pathway-reality-"+career.seasonNumber,lines:[
+      {speaker:"Responsable sportif",line:"Tu entendras peut-être parler de détections et de centres de formation. Il faut comprendre qu'un essai n'est ni une promesse ni un contrat."},
+      {speaker:playerName,line:"Je veux tenter ma chance si une occasion sérieuse se présente, mais je dois continuer à travailler ici."},
+      {speaker:"Entraîneur",line:"C'est exactement ça. Pour l'instant, tu es joueur de " + (career.currentClub?.name || "ton club") + ". Fais bien les choses à ton niveau."}
+    ]});
+    if (decisionIndex === 1 && firstChoice) {
+      const earlierGoal = career.decisions.find(item => item.seasonNumber < career.seasonNumber && item.target);
+      if (earlierGoal?.target) scenes.push({id:"past-ambition-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"La saison dernière, tu t'étais fixé un objectif personnel. Cette année, je veux surtout voir comment tu mets tes ambitions au service du collectif."},
+        {speaker:playerName,line:"Je ne veux pas courir après les chiffres. Je veux faire les bons choix dans le match."},
+        {speaker:"Entraîneur",line:"Alors choisis un objectif que tu peux réellement poursuivre."}
+      ]});
+      if (career.player.positionHistory?.length) scenes.push({id:"position-adaptation-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Depuis ton changement de poste, certains repères sont différents. Tu dois encore apprendre les déplacements et les responsabilités de ce rôle."},
+        {speaker:playerName,line:"Je ne maîtrise pas encore tout, mais je commence à mieux comprendre les espaces."},
+        {speaker:teammate,line:"Si tu me donnes l'information plus tôt, on pourra mieux se coordonner."}
+      ]});
+    }
     const usedIds = new Set(career.dialogueHistory);
     let candidates = scenes.filter(scene => !usedIds.has(scene.id));
     if (!candidates.length) {
@@ -1506,12 +1560,16 @@ function showToast(message) {
   setTimeout(() => toast.remove(), 2600);
 }
 
+app.addEventListener("change", event => {
+  if (event.target?.id === "home-country-choice") homeCountryChoice = event.target.value;
+});
+
 app.addEventListener("click", event => {
   const target = event.target.closest("[data-action]");
   if (!target) return;
   const careerId = activeCareerId;
   if (target.dataset.action === "home") homeScreen();
-  if (target.dataset.action === "create") createScreen();
+  if (target.dataset.action === "create") { homeCountryChoice = document.querySelector("#home-country-choice")?.value || homeCountryChoice; createScreen(); }
   if (target.dataset.action === "continue" && state.careers.length) openCareer(state.careers[state.careers.length - 1].id);
   if (target.dataset.action === "saved") savedScreen();
   if (target.dataset.action === "settings") settingsScreen();
