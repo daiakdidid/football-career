@@ -1,6 +1,18 @@
 window.FOOTBALL_GAME_DATA = {
   locations: [
-    { city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cagnes", "ES Cannet-Rocheville", "Racing Club de Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    {
+      city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
+      // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
+      // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
+      clubsPrecision: "city",
+      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice"],
+      // L'OGC Nice est référencé comme structure de formation, pas comme club amateur local.
+      academies: [{
+        name: "OGC Nice",
+        level: "École de football U5-U11 · préformation U12-U15",
+        stadium: "Complexe André Donati / Centre d'entraînement et de formation"
+      }]
+    },
     { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes", "AS Monaco", "RC Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
     { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubs: ["FC Lyon", "AS Saint-Priest", "Lyon-La Duchère"], academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
     { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["LOSC Lille", "Iris Club de Croix", "Wasquehal Football"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
