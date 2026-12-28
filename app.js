@@ -205,10 +205,12 @@ function createScreen() {
         <div class="field" id="random-field">
           <label for="random-scope">Zone du tirage au sort</label>
           <select id="random-scope">
-            <option value="random-france-england" selected>France ou Angleterre</option>
-            <option value="random-france">France</option>
+            <option value="random-france" selected>France</option>
             <option value="random-england">Angleterre</option>
-            <option value="random-big-five">Cinq grands championnats</option>
+            <option value="random-italy">Italie</option>
+            <option value="random-spain">Espagne</option>
+            <option value="random-germany">Allemagne</option>
+            <option value="random-big-five">Les cinq grands championnats</option>
             <option value="random-world">Toutes les villes actuellement référencées (5 pays)</option>
             <option value="region">Région précise</option>
             <option value="country">Pays précis</option>
@@ -329,7 +331,9 @@ function createScreen() {
     let candidates = locations;
     if (mode === "random-france") candidates = cityDirectory.France;
     if (mode === "random-england") candidates = cityDirectory.Angleterre;
-    if (mode === "random-france-england") candidates = [...cityDirectory.France, ...cityDirectory.Angleterre];
+    if (mode === "random-italy") candidates = cityDirectory.Italie;
+    if (mode === "random-spain") candidates = cityDirectory.Espagne;
+    if (mode === "random-germany") candidates = cityDirectory.Allemagne;
     if (mode === "random-big-five") candidates = bigFive.flatMap(country => cityDirectory[country] || []);
     if (mode === "random-world") candidates = allCities;
     if (mode === "city") {
@@ -587,39 +591,139 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
   if (!career) return homeScreen();
   activeCareerId = careerId;
   career.dialogueScenes ||= {};
+  career.dialogueHistory ||= [];
   const sceneKey = `${career.seasonNumber}-${decisionIndex}`;
   if (!career.dialogueScenes[sceneKey]) {
     const age = career.age;
     const playerName = career.player.firstName;
-    const teammate = age <= 10 ? "Un coéquipier" : age <= 15 ? "Un partenaire de l'équipe" : "Un coéquipier";
-    const scenes = age <= 10 ? [
-      [{speaker:"Éducateur",line:"Aujourd'hui, on va surtout essayer de jouer ensemble. Le résultat viendra après."},{speaker:teammate,line:"Tu me fais la passe si je suis démarqué ?"},{speaker:playerName,line:"Oui, je regarderai avant de recevoir le ballon."}],
-      [{speaker:"Parent",line:"Tu as hâte d'aller à l'entraînement ?"},{speaker:playerName,line:"Oui. J'aimerais réussir quelque chose de nouveau aujourd'hui."}],
-      [{speaker:"Éducateur",line:"Une erreur, ça arrive. Ce qui compte, c'est ce que tu fais juste après."},{speaker:teammate,line:"Allez, on recommence !"}],
-      [{speaker:teammate,line:"Tu joues avec nous dans mon équipe ?"},{speaker:playerName,line:"D'accord, mais on essaie de faire des passes."}]
-    ] : age <= 15 ? [
-      [{speaker:"Entraîneur",line:"Je veux te voir prendre tes informations avant de recevoir. Ne joue pas seulement avec tes pieds."},{speaker:playerName,line:"Je vais essayer de lever davantage la tête."}],
-      [{speaker:teammate,line:"Le match était compliqué samedi."},{speaker:playerName,line:"Oui. On a perdu des ballons trop facilement. Il faut mieux ressortir."}],
-      [{speaker:"Entraîneur",line:"Tu progresses, mais tu dois rester régulier. Une bonne séance ne suffit pas."},{speaker:playerName,line:"Je sais. Je veux le montrer sur plusieurs semaines."}],
-      [{speaker:"Parent",line:"Tu sembles déçu de ne pas avoir beaucoup joué."},{speaker:playerName,line:"Un peu, mais je dois gagner ma place à l'entraînement."}],
-      [{speaker:teammate,line:"Le coach t'a demandé de jouer plus simple."},{speaker:playerName,line:"Je vais choisir le bon moment pour tenter quelque chose."}]
-    ] : age <= 18 ? [
-      [{speaker:"Entraîneur",line:"Les places se gagnent sur la durée. Continue à travailler, même quand tu ne démarres pas."},{speaker:playerName,line:"Je veux être prêt quand l'occasion se présentera."}],
-      [{speaker:teammate,line:"Il y avait un recruteur dans les tribunes samedi, tu l'as vu ?"},{speaker:playerName,line:"Non. Je dois surtout me concentrer sur mon match."}],
-      [{speaker:"Entraîneur",line:"Ton volume de jeu est intéressant, mais tes décisions doivent être plus propres."},{speaker:playerName,line:"Je vais travailler là-dessus."}],
-      [{speaker:"Parent",line:"Tu as beaucoup de choses en tête avec le football et les études."},{speaker:playerName,line:"Je vais essayer de garder un bon équilibre."}],
-      [{speaker:teammate,line:"La concurrence est forte cette saison."},{speaker:playerName,line:"Tant mieux. Il faut que je mérite ma place."}]
-    ] : [
-      [{speaker:"Entraîneur",line:"À ce niveau, la régularité et la disponibilité comptent autant que le talent."},{speaker:playerName,line:"Je vais faire attention à ma récupération et à mes performances."}],
-      [{speaker:teammate,line:"On a besoin de points. Le prochain match va compter."},{speaker:playerName,line:"Alors préparons-le sérieusement."}],
-      [{speaker:"Responsable sportif",line:"Nous regardons les performances sur plusieurs matchs, pas sur une seule action."},{speaker:playerName,line:"C'est normal. Je dois confirmer."}],
-      [{speaker:"Entraîneur",line:"Tu dois être honnête avec toi-même sur ton rôle dans l'équipe."},{speaker:playerName,line:"Je préfère progresser à mon poste plutôt que courir après les statistiques."}]
-    ];
-    const pool = scenes;
-    const previousScene = career.dialogueScenes[`${career.seasonNumber}-${decisionIndex-1}`];
-    let candidates = pool.filter(scene => JSON.stringify(scene) !== JSON.stringify(previousScene));
-    if (!candidates.length) candidates = pool;
-    career.dialogueScenes[sceneKey] = randomItem(candidates);
+    const position = career.player.position || "joueur";
+    const previous = career.seasons.filter(item => item.seasonNumber < career.seasonNumber).slice(-1)[0] || null;
+    const firstChoice = career.decisions.find(item => item.seasonNumber === career.seasonNumber && item.index === 0);
+    const training = firstChoice?.choice || "";
+    const appearances = previous?.appearances ?? null;
+    const starts = previous?.starts ?? null;
+    const goals = previous?.goals ?? null;
+    const rating = previous?.rating ?? null;
+    const teammate = age <= 10 ? "Un coéquipier" : "Un partenaire de l'équipe";
+    const scenes = [];
+
+    if (decisionIndex === 1 && firstChoice) {
+      const trainingReaction = training.includes("contrôles") ? "Le premier contrôle, c'est ce qui te permet de gagner du temps. Pense à regarder avant que le ballon arrive."
+        : training.includes("technique") ? "Les gestes, c'est bien, mais il faut choisir le bon moment pour les tenter."
+        : training.includes("vitesse") ? "Tu as travaillé les courses. Maintenant, pense aussi à varier tes appels, pas seulement à courir vite."
+        : training.includes("puissance") ? "Tu as mis l'accent sur les duels. Utilise ton corps sans faire faute et protège mieux le ballon."
+        : training.includes("passes") ? "Tu as travaillé la passe et la vision. La bonne décision est parfois de jouer simple."
+        : training.includes("endurance") ? "Tu as choisi de mieux tenir dans la durée. La récupération fait partie du travail, elle aussi."
+        : "Le travail de la semaine doit maintenant se voir dans tes choix sur le terrain.";
+      scenes.push({id:"reaction-training",lines:[
+        {speaker:"Entraîneur",line:`J'ai vu ton choix de travail : « ${training} ». ${trainingReaction}`},
+        {speaker:playerName,line:"Je veux essayer de l'appliquer en match, pas seulement pendant les exercices."}
+      ]});
+      scenes.push({id:"teammate-training",lines:[
+        {speaker:teammate,line:"Tu as changé un peu ta façon de travailler cette semaine ?"},
+        {speaker:playerName,line:training.includes("passes") ? "Oui, je veux mieux voir les appels avant de donner le ballon." : training.includes("vitesse") ? "Oui, mais il faut aussi que je choisisse mieux quand accélérer." : "Oui. J'essaie surtout de progresser sans brûler les étapes."},
+        {speaker:"Entraîneur",line:"C'est ce qu'on évaluera sur le terrain."}
+      ]});
+    }
+
+    if (previous && appearances !== null) {
+      if (appearances <= 4) scenes.push({id:"low-playing-time",lines:[
+        {speaker:"Entraîneur",line:`La saison dernière, tu n'as disputé que ${appearances} match(s). Il faut qu'on trouve comment te donner du temps de jeu sans te brûler.`},
+        {speaker:playerName,line:"Je veux comprendre ce qui me manque pour gagner la confiance du staff."}
+      ]});
+      if (appearances >= 12 && starts / Math.max(1,appearances) < 0.4) scenes.push({id:"substitute-role",lines:[
+        {speaker:teammate,line:"Tu es souvent entré en cours de match cette saison."},
+        {speaker:playerName,line:"Oui. Je dois être prêt tout de suite quand le coach m'appelle."},
+        {speaker:"Entraîneur",line:"Et montre-moi que tu peux tenir le rythme dès le coup d'envoi."}
+      ]});
+      if (rating !== null && rating >= 65) scenes.push({id:"good-rating",lines:[
+        {speaker:"Entraîneur",line:`Ta note moyenne de ${rating}/99 est encourageante. Mais je veux voir la même exigence contre des adversaires plus difficiles.`},
+        {speaker:playerName,line:"Je sais que je dois confirmer. Une bonne saison ne m'assure rien pour la suite."}
+      ]});
+      if (goals !== null && goals >= 8) scenes.push({id:"scoring-season",lines:[
+        {speaker:teammate,line:`${goals} buts la saison dernière, tu as été décisif.`},
+        {speaker:playerName,line:"C'est positif, mais je peux aussi mieux participer au jeu quand je ne marque pas."}
+      ]});
+      if (appearances >= 12 && goals === 0 && position === "Attaquant") scenes.push({id:"striker-drought",lines:[
+        {speaker:"Entraîneur",line:"Tu as eu du temps de jeu, mais tu n'as pas marqué cette saison. On va revoir tes déplacements et tes choix dans la surface."},
+        {speaker:playerName,line:"Je ne veux pas forcer chaque frappe. Je dois mieux choisir mes occasions."}
+      ]});
+    } else if (decisionIndex === 0) {
+      scenes.push({id:"first-season-welcome",lines:[
+        {speaker:"Éducateur",line:"Bienvenue. Ici, on va d'abord apprendre à jouer ensemble, écouter les consignes et prendre du plaisir."},
+        {speaker:playerName,line:"Je ne connais pas encore tout le monde, mais j'ai envie d'apprendre."}
+      ]});
+    }
+
+    if (age <= 10) {
+      scenes.push({id:"young-friendship",lines:[
+        {speaker:teammate,line:"Tu veux être dans mon équipe pour le petit match ?"},
+        {speaker:playerName,line:"Oui, mais on essaie de se faire des passes."},
+        {speaker:"Éducateur",line:"Et si vous perdez le ballon, vous essayez de le récupérer ensemble."}
+      ]});
+      scenes.push({id:"young-mistake",lines:[
+        {speaker:playerName,line:"J'ai raté mon contrôle tout à l'heure."},
+        {speaker:"Éducateur",line:"Ça arrive à tout le monde. Replace-toi et demande encore le ballon."}
+      ]});
+      scenes.push({id:"young-parent",lines:[
+        {speaker:"Parent",line:"Tu as préféré quoi aujourd'hui : le match ou les exercices ?"},
+        {speaker:playerName,line:"Le match. Mais l'exercice m'a aidé à mieux contrôler le ballon."}
+      ]});
+    } else if (age <= 15) {
+      scenes.push({id:"youth-school",lines:[
+        {speaker:"Parent",line:"Tu as un contrôle à préparer et deux entraînements cette semaine. Tu as organisé ton travail ?"},
+        {speaker:playerName,line:"Je vais m'y mettre ce soir. Je ne veux pas laisser l'école de côté."}
+      ]});
+      scenes.push({id:"youth-coach",lines:[
+        {speaker:"Entraîneur",line:`À ton poste de ${position.toLowerCase()}, je veux que tu comprennes aussi ce qui se passe loin du ballon.`},
+        {speaker:playerName,line:"Je vais regarder davantage autour de moi avant de recevoir."}
+      ]});
+      scenes.push({id:"youth-teammate",lines:[
+        {speaker:teammate,line:"On n'a pas toujours les mêmes idées sur le terrain."},
+        {speaker:playerName,line:"On peut en parler. Si on se replace bien, on sera plus faciles à trouver."}
+      ]});
+      scenes.push({id:"youth-selection",lines:[
+        {speaker:"Entraîneur",line:"Je vais faire tourner le groupe. Les places ne sont pas promises, même après un bon match."},
+        {speaker:playerName,line:"Je comprends. Je vais essayer d'être régulier à chaque séance."}
+      ]});
+    } else if (age <= 18) {
+      scenes.push({id:"academy-pressure",lines:[
+        {speaker:"Responsable sportif",line:"À cet âge, on regarde aussi ta capacité à répéter les performances et à suivre le projet scolaire."},
+        {speaker:playerName,line:"Je veux continuer à progresser, mais je sais que le football ne garantit rien."}
+      ]});
+      scenes.push({id:"youth-contract",lines:[
+        {speaker:"Entraîneur",line:"Ne joue pas chaque ballon comme si un recruteur décidait de ton avenir. Fais le bon choix pour l'équipe."},
+        {speaker:playerName,line:"Je vais rester concentré sur le match."}
+      ]});
+      scenes.push({id:"youth-competition",lines:[
+        {speaker:teammate,line:"La concurrence augmente et le groupe va peut-être changer la saison prochaine."},
+        {speaker:playerName,line:"Je ne peux pas contrôler les décisions du club. Je peux contrôler mon travail."}
+      ]});
+    } else {
+      scenes.push({id:"senior-contract",lines:[
+        {speaker:"Entraîneur",line:"Le club a besoin de joueurs disponibles, fiables et capables de respecter le plan de jeu."},
+        {speaker:playerName,line:"Je veux être jugé sur ce que j'apporte au collectif, pas sur une seule action."}
+      ]});
+      scenes.push({id:"senior-work",lines:[
+        {speaker:teammate,line:"Tu as récupéré après le dernier match ? Le calendrier s'accélère."},
+        {speaker:playerName,line:"Oui. Je préfère arriver frais plutôt que forcer et manquer la prochaine rencontre."}
+      ]});
+      scenes.push({id:"senior-role",lines:[
+        {speaker:"Entraîneur",line:`Je réfléchis à ton rôle de ${position.toLowerCase()} pour le prochain match. Prépare-toi à t'adapter.`},
+        {speaker:playerName,line:"D'accord. Je veux comprendre ce que l'équipe attend de moi."}
+      ]});
+    }
+
+    const usedIds = new Set(career.dialogueHistory);
+    let candidates = scenes.filter(scene => !usedIds.has(scene.id));
+    if (!candidates.length) {
+      career.dialogueHistory = [];
+      candidates = scenes;
+    }
+    const selected = randomItem(candidates);
+    career.dialogueScenes[sceneKey] = selected.lines;
+    career.dialogueHistory.push(selected.id);
+    if (career.dialogueHistory.length > 30) career.dialogueHistory = career.dialogueHistory.slice(-30);
     saveState();
   }
   const lines = career.dialogueScenes[sceneKey];
@@ -627,11 +731,11 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
     <section class="screen">
       ${topbar("Dans les coulisses")}
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)} · avant le choix ${decisionIndex + 1}/2</p>
-      <h2 class="section-title">${decisionIndex === 0 ? "Avant la séance" : "Une conversation après le premier choix"}</h2>
+      <h2 class="section-title">${decisionIndex === 0 ? "Avant la séance" : "Après le premier choix"}</h2>
       <div class="event-card dialogue-scene">
-        ${lines.map((line,index) => `<p style="margin:0 0 10px"><strong>${escapeHtml(line.speaker)} :</strong> « ${escapeHtml(line.line)} »</p>`).join("")}
+        ${lines.map(line => `<p style="margin:0 0 10px"><strong>${escapeHtml(line.speaker)} :</strong> « ${escapeHtml(line.line)} »</p>`).join("")}
       </div>
-      <p class="subtitle">La vie du club continue. À toi de faire tes choix.</p>
+      <p class="subtitle">Les échanges évoluent avec ton parcours et ta place dans l'équipe.</p>
       <button class="primary-button" data-action="decision" data-index="${decisionIndex}">${decisionIndex === 0 ? "Faire mon premier choix" : "Faire mon deuxième choix"}</button>
     </section>
   `;
