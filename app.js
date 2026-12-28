@@ -692,15 +692,23 @@ function simulateSeasonScreen(careerId) {
 
   if (career.academy) {
     career.academySeasons += 1;
-    if (age >= 16 && !career.professional && career.academyProRoll < 0.17) {
-      career.professional = true;
-      const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
-        type: "professional", professional: true, academy: true,
-        stadium: career.currentClub.stadium, level: career.currentClub.level.replace("centre de formation", "équipe première").replace("academy", "équipe première"),
-        reputation: 95
-      });
-      career.interests.push(proClub);
-      eventParts.push(`Le club propose un premier contrat professionnel.`);
+    // Le taux de 17 % représente un ordre de grandeur sur six saisons de formation,
+    // et non une probabilité annuelle ni une promotion automatique à 16 ans.
+    if (age >= 16 && !career.professional && career.academySeasons > 0) {
+      const pathwaySeasons = clamp(career.academySeasons, 0, 6);
+      const cumulativeChance = 1 - Math.pow(1 - 0.17, pathwaySeasons / 6);
+      const performanceFactor = clamp((rating / 70) * (career.talent / 65), 0.35, 1.5);
+      const adjustedChance = clamp(cumulativeChance * performanceFactor, 0, 0.35);
+      if (career.academyProRoll < adjustedChance) {
+        career.professional = true;
+        const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
+          type: "professional", professional: true, academy: true,
+          stadium: career.currentClub.stadium, level: career.currentClub.level.replace("centre de formation", "équipe première").replace("academy", "équipe première"),
+          reputation: 95
+        });
+        career.interests.push(proClub);
+        eventParts.push(`Après plusieurs saisons de formation et des performances convaincantes, le club propose un premier contrat professionnel.`);
+      }
     }
   } else if (age >= 16 && !career.professional) {
     const ageProgress = clamp((age - 15) / 5, 0, 1);
@@ -711,7 +719,7 @@ function simulateSeasonScreen(careerId) {
     }
   }
 
-  if (!career.interests.length && age >= 14 && rating >= 62 && Math.random() < 0.08 * (traits.includes("Observateur") ? 1.35 : 1)) {
+  if (!career.interests.length && age >= 14 && age <= 17 && rating >= 66 && career.talent >= 55 && Math.random() < 0.02 * (traits.includes("Observateur") ? 1.2 : 1)) {
     const academy = randomItem(career.location.academies || []);
     if (academy) {
       const offer = makeClub(academy.name, career.location, age, 0, {
