@@ -379,8 +379,10 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     level: extras.level || ageLevel(age, extras.professional, location.country),
     reputation: extras.reputation ?? 8 + index * 3,
     type: extras.type || "amateur",
+    professional: Boolean(extras.professional || extras.type === "professional"),
     academy: Boolean(extras.academy),
     stadium: extras.stadium || null,
+    contact: Boolean(extras.contact),
     contactAge: extras.contactAge ?? null
   };
 }
