@@ -633,6 +633,7 @@ function getPositionAdvice(career) {
   if (!career?.player?.attributes || !career.player.position) return null;
   const age = Number(career.age || 0);
   if (age < 9) return null;
+  if (age - Number(career.player.lastPositionProposalAge ?? -10) < 2) return null;
   const a = career.player.attributes;
   const qualities = career.player.qualities || [];
   const trait = name => qualities.includes(name) ? 4 : 0;
@@ -766,6 +767,9 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       });
       if (choice.target) career.pendingSeasonTarget = { ...choice.target };
       if (choice.request) career.pendingRecruitmentRequest = choice.request;
+      if (choice.id === "keep-current-position" || choice.position) {
+        career.player.lastPositionProposalAge = career.age;
+      }
       if (choice.position && choice.position !== career.player.position) {
         career.pendingPositionChange = {
           from: career.player.position,
