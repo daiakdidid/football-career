@@ -51,7 +51,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://fcbeausoleil.com/"
         }
       ],
-      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice"],
+      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "USONAC St Roch Vieux Nice", "Montet Bornala Club de Nice"],
       // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
       // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
       clubDetails: {
@@ -66,6 +66,24 @@ window.FOOTBALL_GAME_DATA = {
         "Gazelec Sports Nice": {
           seniorCompetition: "Seniors D3 District",
           youthCompetition: "U12 · U13 · U15, niveaux District"
+        },
+        "Entente Saint-Sylvestre Nice Nord": {
+          minAge: 11,
+          maxAge: 18,
+          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
+          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
+        },
+        "USONAC St Roch Vieux Nice": {
+          minAge: 11,
+          maxAge: 18,
+          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
+          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
+        },
+        "Montet Bornala Club de Nice": {
+          minAge: 11,
+          maxAge: 18,
+          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
+          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
         }
       },
       // L'OGC Nice est une structure de formation distincte des clubs amateurs.
