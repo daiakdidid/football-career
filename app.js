@@ -629,12 +629,7 @@ function firstSeasonIntroScreen(careerId) {
   `;
 }
 
-function decisionTemplates(age) {
-  const pool = age <= 10
-    ? gameData.decisions.child
-    : age <= 15
-      ? gameData.decisions.youth
-      : gameData.decisions.senior;
+function decisionTemplates(age, career = null) {
   const trainingDecision = {
     title: "Ton axe d'entraînement",
     choices: [
@@ -646,31 +641,49 @@ function decisionTemplates(age) {
       { id: "train-recovery", title: "Privilégier endurance et récupération", detail: "Capacité à répéter les efforts et à mieux récupérer.", skills: { stamina: 0.8 }, impact: { recovery: 2, fatigue: -1 } }
     ]
   };
-  const shuffled = [...pool];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+  const goalTarget = age <= 10 ? 2 : age <= 14 ? 4 : 6;
+  const assistTarget = age <= 10 ? 1 : age <= 14 ? 3 : 4;
+  const secondChoices = [
+    { id: "target-goals", title: `Me fixer un objectif de ${goalTarget} buts`, detail: "Tu demandes au coach de te fixer un objectif offensif réaliste pour la saison.", target: { type: "goals", value: goalTarget, label: `${goalTarget} buts` }, impact: { confidence: 0.5 } },
+    { id: "target-assists", title: `Viser ${assistTarget} passes décisives`, detail: "Tu veux davantage faire jouer les autres et être décisif dans la dernière passe.", target: { type: "assists", value: assistTarget, label: `${assistTarget} passes décisives` }, impact: { awareness: 1, confidence: 0.25 } },
+    { id: "target-starter", title: "Gagner une place de titulaire", detail: "Tu demandes au coach de te juger sur ton travail et de te donner une vraie chance dans le onze.", target: { type: "starts", value: 0.55, label: "être titulaire dans au moins 55 % de tes apparitions" }, impact: { playingTime: 1.5, confidence: 0.5 } },
+    { id: "target-consistency", title: "Devenir plus régulier", detail: "Tu privilégies les performances constantes plutôt que les coups d'éclat.", impact: { confidence: 1, recovery: 0.5, fatigue: -0.5 } },
+    { id: "request-better-trial", title: "Demander un essai dans un club de meilleur niveau", detail: "Tu demandes à ton entourage de sonder un club supérieur. Un essai ne sera possible que si ton niveau et tes performances le justifient.", request: "higher-level", impact: { exposure: 2 } }
+  ];
+  if (age >= 14) secondChoices.push({
+    id: "request-abroad-trial", title: "Tenter de décrocher un essai à l'étranger",
+    detail: "Tu demandes à ton entourage d'explorer une possibilité dans une structure étrangère. Il faut un niveau élevé, un dossier solide et une opportunité réelle.",
+    request: "abroad", impact: { exposure: 2, fatigue: 0.5 }
+  });
+  for (let index = secondChoices.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    [secondChoices[index], secondChoices[swapIndex]] = [secondChoices[swapIndex], secondChoices[index]];
   }
-  return [trainingDecision, shuffled[0]];
+  return [trainingDecision, { title: "Ton objectif de la saison", choices: secondChoices }];
 }
 
 function getSeasonDecisionSet(career) {
   const key = String(career.seasonNumber);
   if (!career.decisionSets[key]) {
-    career.decisionSets[key] = decisionTemplates(career.age);
+    career.decisionSets[key] = decisionTemplates(career.age, career);
     saveState();
   }
   const firstDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 0
   );
-  if (!firstDecisionAlreadyMade &&
-      career.decisionSets[key][0]?.title !== "Ton axe d'entraînement") {
-    career.decisionSets[key][0] = decisionTemplates(career.age)[0];
+  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.title !== "Ton axe d'entraînement") {
+    career.decisionSets[key][0] = decisionTemplates(career.age, career)[0];
+    saveState();
+  }
+  const secondDecisionAlreadyMade = career.decisions.some(item =>
+    item.seasonNumber === career.seasonNumber && item.index === 1
+  );
+  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.title !== "Ton objectif de la saison") {
+    career.decisionSets[key][1] = decisionTemplates(career.age, career)[1];
     saveState();
   }
   return career.decisionSets[key];
 }
-
 function seasonDecisionScreen(careerId, decisionIndex) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -705,6 +718,8 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       Object.entries(choice.skills || {}).forEach(([key, value]) => {
         career.pendingSkillGains[key] = (career.pendingSkillGains[key] || 0) + value;
       });
+      if (choice.target) career.pendingSeasonTarget = { ...choice.target };
+      if (choice.request) career.pendingRecruitmentRequest = choice.request;
       career.decisions.push({
         seasonNumber: career.seasonNumber,
         index: decisionIndex,
@@ -712,6 +727,8 @@ function seasonDecisionScreen(careerId, decisionIndex) {
         club: career.currentClub.name,
         title: decision.title,
         choice: choice.title,
+        target: choice.target || null,
+        request: choice.request || null,
         impact: choice.impact
       });
       career.status = "decision";
@@ -832,6 +849,17 @@ function simulateSeasonScreen(careerId) {
   const passingBonus = (attributes.passing - 35) * 0.0008;
   const visionBonus = (attributes.vision - 35) * 0.0007;
   const assists = Math.max(0, Math.round(starts * (career.player.position === "Milieu" ? 0.15 : 0.07) + effect("awareness") * 0.2 + passingBonus * starts + visionBonus * starts + (traits.includes("Ambidextre") ? 0.4 : 0)));
+  const seasonTarget = career.pendingSeasonTarget;
+  if (seasonTarget) {
+    let achieved = false;
+    if (seasonTarget.type === "goals") achieved = goals >= seasonTarget.value;
+    if (seasonTarget.type === "assists") achieved = assists >= seasonTarget.value;
+    if (seasonTarget.type === "starts") achieved = starts / Math.max(1, appearances) >= seasonTarget.value;
+    eventParts.push(achieved
+      ? `Objectif atteint : ${seasonTarget.label}. Cette réussite renforce ta confiance.`
+      : `Objectif non atteint : ${seasonTarget.label}. Le coach attendra de voir ta réaction la saison prochaine.`);
+    career.pendingEffects.confidence = (career.pendingEffects.confidence || 0) + (achieved ? 0.6 : -0.25);
+  }
   const staminaRelief = Math.max(0, (career.player.attributes.stamina - 35) * 0.025);
   const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - staminaRelief - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
   // Développement volontairement lent : le potentiel n'est pas le niveau actuel.
@@ -917,7 +945,38 @@ function simulateSeasonScreen(careerId) {
         trialChance: clamp(0.2 + (rating - requiredRating) * 0.02 + playingTimeRate * 0.12, 0.12, 0.72)
       }));
     });
-    if (localCandidates.length) {
+    let requestedCandidate = null;
+    if (career.pendingRecruitmentRequest === "higher-level") {
+      const betterOptions = localCandidates.filter(club =>
+        club.reputation >= (career.currentClub.reputation || 0) + 8
+      );
+      if (rating >= 48 && starts >= 5 && betterOptions.length) {
+        requestedCandidate = randomItem(betterOptions);
+      } else {
+        eventParts.push("Tu as demandé un essai dans un club supérieur, mais aucun club adapté n'a donné suite cette saison. Tu restes dans ton club.");
+      }
+    } else if (career.pendingRecruitmentRequest === "abroad") {
+      const foreignLocations = locations.filter(location =>
+        location.country !== career.location.country && location.academies?.length
+      );
+      if (age >= 14 && rating >= 72 && career.talent >= 68 && starts >= 8 && foreignLocations.length) {
+        const destination = randomItem(foreignLocations);
+        const academy = randomItem(destination.academies);
+        requestedCandidate = makeClub(academy.name, destination, age, 0, {
+          type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
+          reputation: 78, contact: true, contactAge: age,
+          trialChance: clamp(0.08 + (rating - 72) * 0.012 + (career.talent - 68) * 0.004, 0.08, 0.28)
+        });
+        eventParts.push(`Ta demande a été transmise à ${academy.name} (${destination.country}). Le club étudie ton profil ; un essai reste incertain.`);
+      } else {
+        eventParts.push("Ta demande d'essai à l'étranger n'aboutit pas : ton niveau, ton âge ou ton temps de jeu ne suffisent pas encore. Tu continues dans ton club.");
+      }
+    }
+    if (requestedCandidate) {
+      career.interests.push(requestedCandidate);
+      career.lastAcademyContactAge = age;
+      eventParts.push(`${requestedCandidate.name} te propose un essai. Tu restes libre de l'accepter ou de le refuser.`);
+    } else if (!career.pendingRecruitmentRequest && localCandidates.length) {
       const candidate = randomItem(localCandidates);
       const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
         clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
@@ -928,6 +987,7 @@ function simulateSeasonScreen(careerId) {
         eventParts.push(`${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
       }
     }
+    career.pendingRecruitmentRequest = null;
   }
 
   if (career.academy) {
@@ -1007,6 +1067,8 @@ function simulateSeasonScreen(careerId) {
   career.year += 1;
   career.pendingEffects = {};
   career.pendingSkillGains = {};
+  career.pendingSeasonTarget = null;
+  career.pendingRecruitmentRequest = null;
   career.status = "saison-terminee";
   career.updatedAt = new Date().toISOString();
   saveState();
