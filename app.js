@@ -619,6 +619,14 @@ function getSeasonDecisionSet(career) {
     career.decisionSets[key] = decisionTemplates(career.age);
     saveState();
   }
+  const firstDecisionAlreadyMade = career.decisions.some(item =>
+    item.seasonNumber === career.seasonNumber && item.index === 0
+  );
+  if (!firstDecisionAlreadyMade &&
+      career.decisionSets[key][0]?.title !== "Ton axe d'entraînement") {
+    career.decisionSets[key][0] = decisionTemplates(career.age)[0];
+    saveState();
+  }
   return career.decisionSets[key];
 }
 
