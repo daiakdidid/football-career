@@ -39,6 +39,7 @@ function ensureCareerShape(career) {
   career.talent ??= 45;
   career.proRoll ??= Math.random();
   career.academyProRoll ??= Math.random();
+  career.lastAcademyContactAge ??= -10;
   career.location ||= locations.find(location => location.city === career.currentClub?.city && location.country === career.currentClub?.country) || locations[0];
   career.stats ||= { appearances: 0, starts: 0, goals: 0, assists: 0, rating: 30 };
   career.stats.rating ??= 30;
@@ -686,18 +687,32 @@ function simulateSeasonScreen(careerId) {
   career.stats.assists += assists;
   career.stats.rating = rating;
 
-  if (!career.academy && age >= 10 && age <= 15) {
-    const threshold = 40 + (age - 10) * 2.2;
-    const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.2);
-    if (rating >= threshold && Math.random() < 0.025 * exposure * (career.talent / 60)) {
+  // Détection en centre : niveau, âge, temps de jeu et production comptent ensemble.
+  // Une prise de contact reste rare et ne garantit jamais une place en formation.
+  if (!career.academy && age >= 10 && age <= 17 &&
+      age - career.lastAcademyContactAge >= 2 && !career.interests.length) {
+    const threshold = 42 + (age - 10) * 2.8;
+    const playingTimeRate = starts / Math.max(1, appearances);
+    const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.15);
+    const playingTimeFactor = clamp(0.45 + playingTimeRate * 0.7, 0.45, 1.1);
+    const productionFactor = clamp(0.7 + (contribution / Math.max(1, starts)) * 0.06, 0.65, 1.15);
+    const levelFactor = clamp(0.65 + (rating - threshold) / 22, 0.5, 1.15);
+    const detectionChance = clamp(
+      0.012 * exposure * (career.talent / 60) * playingTimeFactor * productionFactor * levelFactor,
+      0,
+      0.022
+    );
+    if (rating >= threshold && playingTimeRate >= 0.4 && starts >= 8 &&
+        Math.random() < detectionChance) {
       const academy = randomItem(career.location.academies || []);
       if (academy) {
         const offer = makeClub(academy.name, career.location, age, 0, {
           type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
           reputation: 75, contact: true, contactAge: age
         });
+        career.lastAcademyContactAge = age;
         career.interests.push(offer);
-        eventParts.push(`${offer.name} prend contact pour une détection.`);
+        eventParts.push(`${offer.name} souhaite t'observer lors d'une détection. Aucune place en centre n'est garantie.`);
       }
     }
   }
@@ -722,24 +737,20 @@ function simulateSeasonScreen(careerId) {
         eventParts.push(`Après plusieurs saisons de formation et des performances convaincantes, le club propose un premier contrat professionnel. Tu dois encore choisir de l'accepter.`);
       }
     }
-  } else if (age >= 16 && !career.professional) {
+  } else if (age >= 16 && !career.professional && !career.interests.some(club => club.type === "professional")) {
     const ageProgress = clamp((age - 15) / 5, 0, 1);
     const performanceFactor = clamp((rating / 60) * (career.talent / 55) * (1 + contribution / 100), 0.15, 3);
-    if (career.proRoll < 0.0005 * ageProgress * performanceFactor) {
-      career.professional = true;
-      eventParts.push(`${career.currentClub.name} propose un contrat professionnel : parcours exceptionnel.`);
-    }
-  }
-
-  if (!career.interests.length && age >= 14 && age <= 17 && rating >= 66 && career.talent >= 55 && Math.random() < 0.02 * (traits.includes("Observateur") ? 1.2 : 1)) {
-    const academy = randomItem(career.location.academies || []);
-    if (academy) {
-      const offer = makeClub(academy.name, career.location, age, 0, {
-        type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
-        reputation: 75, contact: true, contactAge: age
+    const localRecruiters = career.location.academies || [];
+    // Le seuil historique de 0,05 % devient une probabilité annuelle, pas un seuil fixe à vie.
+    if (localRecruiters.length && Math.random() < 0.0005 * ageProgress * performanceFactor) {
+      const recruiter = randomItem(localRecruiters);
+      const offer = makeClub(recruiter.name, career.location, age, 0, {
+        type: "professional", professional: true, academy: false,
+        stadium: recruiter.stadium, level: "Équipe première professionnelle",
+        reputation: 90, contact: true, contactAge: age
       });
       career.interests.push(offer);
-      eventParts.push(`${offer.name} demande à te revoir en détection.`);
+      eventParts.push(`${recruiter.name} souhaite te proposer une opportunité professionnelle. Tu dois encore choisir de l'accepter.`);
     }
   }
 
