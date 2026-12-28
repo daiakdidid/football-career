@@ -46,6 +46,70 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Melbourne", region: "Victoria", country: "Australie", clubs: ["Melbourne City", "Melbourne Victory", "South Melbourne FC"], academies: [{ name: "Melbourne City", level: "A-League · academy", stadium: "AAMI Park" }] },
     { city: "Toronto", region: "Ontario", country: "Canada", clubs: ["Toronto FC", "York United FC", "CF Montréal"], academies: [{ name: "Toronto FC", level: "MLS · academy", stadium: "BMO Field" }] }
   ],
+  amateurClubs: {
+    France: {
+      regions: {
+        "Provence-Alpes-Côte d'Azur": [
+          "AS Cagnes", "ES Cannet-Rocheville", "RC Pays de Grasse", "Hyères FC",
+          "AS Maximoise", "FC Rousset", "FC Val Durance", "Aubagne FC",
+          "US Marseille Endoume", "OGC Nice 2"
+        ],
+        "Auvergne-Rhône-Alpes": [
+          "FC Lyon", "AS Saint-Priest", "Lyon-La Duchère", "GOAL FC",
+          "FC Bourgoin-Jallieu", "Chambéry Savoie Football", "UF Mâconnais",
+          "Ain Sud", "Chassieu Décines FC", "Moulins Yzeure Foot"
+        ],
+        "Hauts-de-France": [
+          "Iris Club de Croix", "Wasquehal Football", "Feuchy ACF", "US Lille Moulins",
+          "Olympique Marcquois", "SC Hazebrouck", "AC Amiens", "FC Saint-Riquier",
+          "US Boulogne 2", "Calais Beau-Marais"
+        ],
+        "Pays de la Loire": [
+          "USSA Vertou", "FC Rezé", "Vendée Fontenay Foot", "SO Cholet 2",
+          "Vendée Les Herbiers Football", "Stade Nantais", "US Philbertine",
+          "Saint-Nazaire AF", "AS La Châtaigneraie", "Pouzauges Bocage FC"
+        ],
+        "Nouvelle-Aquitaine": [
+          "Stade Bordelais", "Bergerac Périgord FC", "FC Libourne", "Angoulême Charente FC",
+          "Trélissac FC", "Aviron Bayonnais FC", "Pau FC 2", "Poitiers FC",
+          "US Chauvigny", "Limoges FC"
+        ],
+        "Île-de-France": [
+          "Red Star FC", "US Créteil-Lusitanos", "Paris 13 Atletico", "FC Versailles",
+          "Entente SSG", "Racing Club de France", "US Lusitanos Saint-Maur",
+          "AS Poissy", "FCM Aubervilliers", "Cergy-Pontoise FC"
+        ]
+      }
+    },
+    Angleterre: {
+      all: [
+        "Dagenham & Redbridge", "Barnet FC", "Woking FC", "Sutton United",
+        "Maidenhead United", "Wealdstone FC", "Bromley FC", "Eastleigh FC",
+        "Solihull Moors", "Truro City"
+      ]
+    },
+    Espagne: {
+      all: [
+        "AD Alcorcón", "CF Rayo Majadahonda", "CD Alcoyano", "CE Sabadell",
+        "Club Atlético Antoniano", "Real Murcia", "CD Castellón", "CD Badajoz",
+        "AD Mérida", "UD Ibiza"
+      ]
+    },
+    Italie: {
+      all: [
+        "Novara FC", "Como 1907", "AC Trento", "Virtus Verona",
+        "US Pergolettese", "Fermana FC", "SS Monopoli", "Team Altamura",
+        "US Sestri Levante", "Union Clodiense"
+      ]
+    },
+    Allemagne: {
+      all: [
+        "Rot-Weiss Essen", "SC Verl", "SV Waldhof Mannheim", "Viktoria Köln",
+        "FC Ingolstadt 04", "Hansa Rostock", "TSV 1860 Munich", "FC Energie Cottbus",
+        "SV Wehen Wiesbaden", "MSV Duisburg"
+      ]
+    }
+  },
   decisions: {
     child: [
       {

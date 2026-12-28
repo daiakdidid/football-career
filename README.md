@@ -32,3 +32,4 @@ Les villes, les clubs locaux et les centres de formation sont dans [`game-data.j
 - Un centre de formation peut préciser son niveau et le nom de son stade pour les photos affichées à partir de 16 ans.
 - Les données de stade ne sont affichées que si un nom de stade vérifiable est associé au club.
 - Les clubs professionnels et les centres de formation utilisent des noms réels. Les clubs d’amateurs proposés sont aussi nommés comme des clubs existants lorsque les données locales sont disponibles ; ils peuvent être limités selon les divisions et la saison.
+- Dix clubs amateurs réels sont disponibles par région française prise en charge et dix clubs amateurs réels sont proposés comme réserve dans chaque pays des cinq grands championnats.

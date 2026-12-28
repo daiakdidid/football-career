@@ -65,6 +65,17 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+function getAmateurClubPool(location) {
+  const amateurClubs = gameData.amateurClubs || {};
+  const countryClubs = amateurClubs[location.country];
+  if (!countryClubs) return location.clubs;
+  if (countryClubs.regions && countryClubs.regions[location.region]?.length === 10) {
+    return countryClubs.regions[location.region];
+  }
+  if (countryClubs.all?.length === 10) return countryClubs.all;
+  return location.clubs;
+}
+
 function topbar(title = "Football Career") {
   return `
     <header class="topbar">
@@ -242,7 +253,8 @@ function createScreen() {
       positionAssignedByCoach
     };
     const talent = 1 + Math.floor(Math.random() * 100);
-    const clubs = location.clubs.map((name, index) => makeClub(name, location, age, index));
+    const clubPool = getAmateurClubPool(location);
+    const clubs = clubPool.map((name, index) => makeClub(name, location, age, index));
     const career = {
       id: crypto.randomUUID(),
       createdAt: new Date().toISOString(),
@@ -370,7 +382,7 @@ function getNextClubOptions(career) {
     contact: false
   });
 
-  const localClubs = location.clubs
+  const localClubs = getAmateurClubPool(location)
     .filter(name => name !== career.currentClub.name)
     .slice(0, 2)
     .map((name, index) => makeClub(name, location, career.age, index + 1));
