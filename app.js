@@ -4,7 +4,28 @@ const gameData = window.FOOTBALL_GAME_DATA;
 const locations = gameData.locations;
 const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
-const qualities = ["Rapide", "Vif d'esprit", "Intelligent", "Puissant", "Ambidextre", "Calme", "Observateur"];
+const qualities = ["Rapide", "Explosif", "Endurant", "Puissant", "Agile", "Technique", "Dribbleur", "Qualité de passe", "Vision du jeu", "Finition", "Sens du placement", "Jeu de tête", "Ambidextre", "Sang-froid", "Intelligent", "Vif d'esprit", "Observateur", "Leadership", "Polyvalent"];
+const qualityDescriptions = {
+  "Rapide":"Vitesse de pointe sur les courses longues.",
+  "Explosif":"Démarrages et changements de rythme.",
+  "Endurant":"Répète les efforts et résiste mieux à la fatigue.",
+  "Puissant":"Impact physique et résistance dans les duels.",
+  "Agile":"Équilibre, appuis et changements de direction.",
+  "Technique":"Aisance dans les contrôles et gestes techniques.",
+  "Dribbleur":"Capacité à éliminer en un contre un.",
+  "Qualité de passe":"Précision et dosage des transmissions.",
+  "Vision du jeu":"Repère les espaces et les solutions.",
+  "Finition":"Efficacité dans le dernier geste.",
+  "Sens du placement":"Se place utilement avec ou sans ballon.",
+  "Jeu de tête":"Timing et efficacité dans le jeu aérien.",
+  "Ambidextre":"Utilise ses deux pieds avec aisance.",
+  "Sang-froid":"Reste lucide sous pression.",
+  "Intelligent":"Assimile plus facilement les consignes tactiques.",
+  "Vif d'esprit":"Comprend vite les situations et corrections.",
+  "Observateur":"Apprend en regardant et repère les détails.",
+  "Leadership":"Communique et prend des responsabilités.",
+  "Polyvalent":"S'adapte à plusieurs rôles sur le terrain."
+};
 const bigFive = ["France", "Angleterre", "Espagne", "Italie", "Allemagne"];
 let state = loadState();
 let activeCareerId = null;
@@ -202,10 +223,12 @@ function createScreen() {
         <div class="field hidden" id="region-field"><label for="start-region">Région</label><select id="start-region">${regionOptions}</select></div>
         <div class="field hidden" id="country-field"><label for="start-country">Pays</label><select id="start-country">${countryOptions}</select></div>
         <fieldset class="field">
-          <legend>Deux atouts maximum</legend>
+          <legend>Choisis exactement deux atouts</legend>
+          <p class="field-hint">Ces qualités influencent certains aspects du jeu, sans garantir une carrière réussie.</p>
           <div class="chips">
-            ${qualities.map(q => `<button type="button" class="chip ${["Vif d'esprit", "Observateur"].includes(q) ? "selected" : ""}" data-quality="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}
+            ${qualities.map(q => `<button type="button" class="chip" data-quality="${escapeHtml(q)}" title="${escapeHtml(qualityDescriptions[q])}">${escapeHtml(q)}</button>`).join("")}
           </div>
+          <p class="field-hint" id="quality-count">0 / 2 atouts sélectionnés</p>
         </fieldset>
         <fieldset class="field">
           <legend>Pied fort</legend>
@@ -230,7 +253,7 @@ function createScreen() {
     </section>
   `;
 
-  const selectedQualities = ["Vif d'esprit", "Observateur"];
+  const selectedQualities = [];
   let foot = "Droit";
   let locationKind = "random";
   const randomField = document.querySelector("#random-field");
@@ -279,8 +302,10 @@ function createScreen() {
         selectedQualities.push(quality);
         button.classList.add("selected");
       } else {
-        showToast("Maximum deux atouts.");
+        showToast("Tu as déjà choisi deux atouts.");
       }
+      const counter = document.querySelector("#quality-count");
+      if (counter) counter.textContent = `${selectedQualities.length} / 2 atouts sélectionnés`;
     });
   });
 
@@ -295,6 +320,11 @@ function createScreen() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const age = Number(form.get("startAge"));
+    if (selectedQualities.length !== 2) {
+      showToast("Choisis exactement deux atouts pour commencer.");
+      document.querySelector("#quality-count")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const mode = locationKind === "city" ? "city" : randomScope.value;
     let candidates = locations;
     if (mode === "random-france") candidates = cityDirectory.France;
@@ -638,9 +668,9 @@ function getPositionAdvice(career) {
   const qualities = career.player.qualities || [];
   const trait = name => qualities.includes(name) ? 4 : 0;
   const scores = {
-    "Attaquant": a.finishing * 0.42 + a.pace * 0.25 + a.technique * 0.18 + a.control * 0.15 + trait("Rapide"),
-    "Milieu": a.passing * 0.30 + a.vision * 0.30 + a.control * 0.18 + a.stamina * 0.12 + a.technique * 0.10 + trait("Intelligent") + trait("Observateur"),
-    "Défenseur": a.defending * 0.42 + a.power * 0.20 + a.stamina * 0.18 + a.vision * 0.10 + a.control * 0.10 + trait("Puissant")
+    "Attaquant": a.finishing * 0.38 + a.pace * 0.22 + a.technique * 0.16 + a.control * 0.12 + a.vision * 0.06 + a.power * 0.06 + trait("Rapide") + trait("Explosif") + trait("Finition") + trait("Sens du placement") + trait("Dribbleur") + trait("Jeu de tête"),
+    "Milieu": a.passing * 0.26 + a.vision * 0.26 + a.control * 0.16 + a.stamina * 0.12 + a.technique * 0.12 + a.defending * 0.08 + trait("Intelligent") + trait("Observateur") + trait("Qualité de passe") + trait("Vision du jeu") + trait("Polyvalent"),
+    "Défenseur": a.defending * 0.36 + a.power * 0.18 + a.stamina * 0.16 + a.vision * 0.10 + a.control * 0.08 + a.pace * 0.06 + a.technique * 0.06 + trait("Puissant") + trait("Jeu de tête") + trait("Sens du placement") + trait("Leadership")
   };
   const current = career.player.position;
   if (!Object.prototype.hasOwnProperty.call(scores, current)) return null;
@@ -930,10 +960,18 @@ function simulateSeasonScreen(careerId) {
   const paceFactor = clamp(0.88 + (attributes.pace - 35) / 180, 0.65, 1.25);
   const passingFactor = clamp(0.78 + (attributes.passing - 35) / 115, 0.45, 1.55);
   const visionFactor = clamp(0.82 + (attributes.vision - 35) / 140, 0.5, 1.4);
+  const traitFactor = (name, bonus) => traits.includes(name) ? bonus : 1;
   const goalChance = clamp(goalBaseRate * teamChanceFactor * finishingFactor *
-    (position === "Attaquant" ? paceFactor : 1) * (traits.includes("Rapide") ? 1.08 : 1), 0.001, 0.32);
+    (position === "Attaquant" ? paceFactor : 1) *
+    traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
+    traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
+    traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
+    traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
+    traitFactor("Sang-froid", 1.025), 0.001, 0.32);
   const assistChance = clamp(assistBaseRate * teamChanceFactor * passingFactor * visionFactor *
-    (traits.includes("Ambidextre") ? 1.05 : 1), 0.001, 0.22);
+    traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
+    traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
+    traitFactor("Dribbleur", 1.035), 0.001, 0.22);
   let goals = 0;
   let assists = 0;
   // Chaque apparition est simulée individuellement : une entrée en jeu pèse
@@ -955,7 +993,9 @@ function simulateSeasonScreen(careerId) {
     career.pendingEffects.confidence = (career.pendingEffects.confidence || 0) + (achieved ? 0.6 : -0.25);
   }
   const staminaRelief = Math.max(0, (career.player.attributes.stamina - 35) * 0.025);
-  const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - staminaRelief - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
+  const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - staminaRelief -
+    (traits.includes("Endurant") ? 1.2 : 0) - (traits.includes("Puissant") ? 0.4 : 0) -
+    (traits.includes("Calme") || traits.includes("Sang-froid") ? 0.5 : 0));
   // Développement volontairement lent : le potentiel n'est pas le niveau actuel.
   // La progression ralentit à mesure que le joueur approche de son plafond individuel.
   const potentialCeiling = clamp(28 + career.talent * 0.68, 32, 96);
@@ -965,7 +1005,9 @@ function simulateSeasonScreen(careerId) {
   const learningContribution =
     (traits.includes("Intelligent") ? 0.08 : 0) +
     (traits.includes("Vif d'esprit") ? 0.06 : 0) +
-    (traits.includes("Observateur") ? 0.06 : 0);
+    (traits.includes("Observateur") ? 0.06 : 0) +
+    (traits.includes("Technique") ? 0.015 : 0) +
+    (traits.includes("Polyvalent") ? 0.015 : 0);
   const attributeAverage =
     career.player.attributes.control * 0.12 + career.player.attributes.technique * 0.14 +
     career.player.attributes.passing * 0.12 + career.player.attributes.pace * 0.10 +
