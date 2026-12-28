@@ -328,7 +328,8 @@ function createScreen() {
     const talent = 1 + Math.floor(Math.random() * 100);
     const clubPool = getAmateurClubPool(location);
     const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, {
-      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional"
+      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
+      ...(location.clubDetails?.[name] || {})
     }));
     if (!clubs.length) {
       showToast("Aucun club local ou régional n'est encore référencé de façon fiable pour cette ville. Choisis une autre ville pour éviter un club fictivement proche.");
@@ -402,6 +403,8 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     professional: Boolean(extras.professional || extras.type === "professional"),
     academy: Boolean(extras.academy),
     stadium: extras.stadium || null,
+    seniorCompetition: extras.seniorCompetition || null,
+    youthCompetition: extras.youthCompetition || null,
     contact: Boolean(extras.contact),
     contactAge: extras.contactAge ?? null
   };
@@ -425,7 +428,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
           <button class="club-button" data-club="${club.id}">
             <span>
               <strong>${escapeHtml(club.name)}</strong>
-              <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}</div>
+              <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
             <span class="level">${club.contact && club.type === "academy" ? "Détection" : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
           </button>
@@ -492,7 +495,8 @@ function getNextClubOptions(career) {
     .filter(name => name !== career.currentClub.name)
     .slice(0, 2)
     .map((name, index) => makeClub(name, location, career.age, index + 1, {
-      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional"
+      locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
+      ...(location.clubDetails?.[name] || {})
     }));
   options.push(...localClubs);
 
@@ -737,7 +741,10 @@ function simulateSeasonScreen(careerId) {
     );
     if (rating >= threshold && playingTimeRate >= 0.4 && starts >= 8 &&
         Math.random() < detectionChance) {
-      const academy = randomItem(career.location.academies || []);
+      const eligibleAcademies = (career.location.academies || []).filter(item =>
+        age >= (item.minContactAge ?? 10) && age <= (item.maxContactAge ?? 17)
+      );
+      const academy = randomItem(eligibleAcademies);
       if (academy) {
         const offer = makeClub(academy.name, career.location, age, 0, {
           type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
