@@ -629,6 +629,33 @@ function firstSeasonIntroScreen(careerId) {
   `;
 }
 
+function getPositionAdvice(career) {
+  if (!career?.player?.attributes || !career.player.position) return null;
+  const age = Number(career.age || 0);
+  if (age < 9) return null;
+  const a = career.player.attributes;
+  const qualities = career.player.qualities || [];
+  const trait = name => qualities.includes(name) ? 4 : 0;
+  const scores = {
+    "Attaquant": a.finishing * 0.42 + a.pace * 0.25 + a.technique * 0.18 + a.control * 0.15 + trait("Rapide"),
+    "Milieu": a.passing * 0.30 + a.vision * 0.30 + a.control * 0.18 + a.stamina * 0.12 + a.technique * 0.10 + trait("Intelligent") + trait("Observateur"),
+    "Défenseur": a.defending * 0.42 + a.power * 0.20 + a.stamina * 0.18 + a.vision * 0.10 + a.control * 0.10 + trait("Puissant")
+  };
+  const current = career.player.position;
+  if (!Object.prototype.hasOwnProperty.call(scores, current)) return null;
+  const alternatives = Object.entries(scores)
+    .filter(([position]) => position !== current)
+    .sort((left, right) => right[1] - left[1]);
+  const [recommended, score] = alternatives[0] || [];
+  if (!recommended || score < scores[current] + 6) return null;
+  const reasons = {
+    "Attaquant": "ta finition, ta vitesse et ta technique offensive",
+    "Milieu": "ta qualité de passe, ta vision et ton contrôle",
+    "Défenseur": "ta défense, ta puissance et ton endurance"
+  };
+  return { position: recommended, reason: reasons[recommended], scoreGap: Math.round(score - scores[current]) };
+}
+
 function decisionTemplates(age, career = null) {
   const trainingDecision = {
     title: "Ton axe d'entraînement",
@@ -655,11 +682,28 @@ function decisionTemplates(age, career = null) {
     detail: "Tu demandes à ton entourage d'explorer une possibilité dans une structure étrangère. Il faut un niveau élevé, un dossier solide et une opportunité réelle.",
     request: "abroad", impact: { exposure: 2, fatigue: 0.5 }
   });
+  const positionAdvice = getPositionAdvice(career);
+  if (positionAdvice) {
+    secondChoices.push({
+      id: "accept-position-change",
+      title: `Essayer le poste de ${positionAdvice.position}`,
+      detail: `Ton profil semble mieux correspondre à ce rôle : ${positionAdvice.reason} Le coach propose de te tester à ce poste.`,
+      position: positionAdvice.position,
+      positionReason: positionAdvice.reason,
+      impact: { confidence: 0.25 }
+    });
+    secondChoices.push({
+      id: "keep-current-position",
+      title: `Rester ${career.player.position}`,
+      detail: `Tu préfères continuer à progresser à ton poste actuel plutôt que de changer maintenant.`,
+      impact: { confidence: 0.1 }
+    });
+  }
   for (let index = secondChoices.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
     [secondChoices[index], secondChoices[swapIndex]] = [secondChoices[swapIndex], secondChoices[index]];
   }
-  return [trainingDecision, { title: "Ton objectif de la saison", choices: secondChoices }];
+  return [trainingDecision, { version: 2, title: "Ton objectif de la saison", choices: secondChoices }];
 }
 
 function getSeasonDecisionSet(career) {
@@ -678,7 +722,9 @@ function getSeasonDecisionSet(career) {
   const secondDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 1
   );
-  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.title !== "Ton objectif de la saison") {
+  if (!secondDecisionAlreadyMade &&
+      (career.decisionSets[key][1]?.title !== "Ton objectif de la saison" ||
+       career.decisionSets[key][1]?.version !== 2)) {
     career.decisionSets[key][1] = decisionTemplates(career.age, career)[1];
     saveState();
   }
@@ -720,6 +766,18 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       });
       if (choice.target) career.pendingSeasonTarget = { ...choice.target };
       if (choice.request) career.pendingRecruitmentRequest = choice.request;
+      if (choice.position && choice.position !== career.player.position) {
+        career.pendingPositionChange = {
+          from: career.player.position,
+          to: choice.position,
+          reason: choice.positionReason || "profil individuel",
+          seasonNumber: career.seasonNumber
+        };
+        career.player.position = choice.position;
+        career.player.positionAssignedByCoach = true;
+        career.player.positionHistory ||= [];
+        career.player.positionHistory.push({ age: career.age, from: career.pendingPositionChange.from, to: choice.position, reason: career.pendingPositionChange.reason });
+      }
       career.decisions.push({
         seasonNumber: career.seasonNumber,
         index: decisionIndex,
@@ -804,6 +862,9 @@ function simulateSeasonScreen(careerId) {
 
   const age = career.age;
   const eventParts = [];
+  if (career.pendingPositionChange) {
+    eventParts.push(`Après observation de tes qualités, le coach te fait essayer le poste de ${career.pendingPositionChange.to} (tu jouais ${career.pendingPositionChange.from}).`);
+  }
   if (Math.random() < 0.18) {
     const eligibleEvents = (gameData.events || []).filter(event =>
       !event.minAge || age >= event.minAge
@@ -1081,6 +1142,8 @@ function simulateSeasonScreen(careerId) {
     clubId: career.currentClub.id,
     clubName: career.currentClub.name,
     level: career.currentClub.level,
+    position,
+    positionChange: career.pendingPositionChange || null,
     appearances,
     starts,
     goals,
@@ -1098,6 +1161,7 @@ function simulateSeasonScreen(careerId) {
   career.pendingSkillGains = {};
   career.pendingSeasonTarget = null;
   career.pendingRecruitmentRequest = null;
+  career.pendingPositionChange = null;
   career.status = "saison-terminee";
   career.updatedAt = new Date().toISOString();
   saveState();
