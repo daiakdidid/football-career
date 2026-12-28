@@ -2,6 +2,8 @@
 
 Application web statique de simulation de carrière footballistique, responsive iPhone.
 
+Tes choix influencent ton destin : tu peux devenir une star, signer professionnel, intégrer un centre de formation ou rester amateur. Bonne chance !
+
 ## Fonctionnalités
 
 - Création de joueur
