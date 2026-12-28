@@ -731,7 +731,8 @@ function simulateSeasonScreen(careerId) {
     }
   }
 
-  if (age >= 15 && rating >= 72 && career.talent >= 70 && Math.random() < 0.03) {
+  // Les sollicitations étrangères restent exceptionnelles et exigent un niveau déjà très élevé.
+  if (age >= 16 && rating >= 82 && career.talent >= 80 && !career.interests.length && Math.random() < 0.01) {
     const abroad = locations.filter(location => location.country !== career.location.country && location.academies?.length);
     const destination = randomItem(abroad);
     const academy = destination && randomItem(destination.academies);
