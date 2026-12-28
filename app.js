@@ -188,7 +188,7 @@ function createScreen() {
   const playableByCountry = Object.fromEntries(bigFive.map(country => [country, playableLocations.filter(location => location.country === country).map(location => ({city:location.city,region:location.region,country:location.country}))]));
   const cityCountries = bigFive.slice();
   const cityCountryOptions = cityCountries
-    .map(country => `<option value="${escapeHtml(country)}">${escapeHtml(country)}</option>`).join("");
+    .map(country => `<option value="${escapeHtml(country)}" ${country === (homeCountryChoice === "big-five" ? "France" : homeCountryChoice) ? "selected" : ""}>${escapeHtml(country)}</option>`).join("");
   const allCities = playableLocations.map(location => ({city:location.city,region:location.region,country:location.country}));
   const regionOptions = [...new Set(allCities.map(city => `${city.region}|${city.country}`))]
     .map(value => {
@@ -729,7 +729,7 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
 
     // Scènes contextuelles supplémentaires : elles réagissent à des faits précis du parcours.
     if (decisionIndex === 0 && previous) {
-      if ((previous.assists || 0) === 0 && (previous.appearances || 0) >= 8 && position !== "Attaquant") scenes.push({id:"team-play-review-"+career.seasonNumber,lines:[
+      if ((previous.assists || 0) === 0 && (previous.goals || 0) === 0 && (previous.appearances || 0) >= 8 && position !== "Attaquant") scenes.push({id:"team-play-review-"+career.seasonNumber,lines:[
         {speaker:"Entraîneur",line:"Tu as beaucoup joué sans être directement impliqué dans un but. J'aimerais aussi voir comment tu aides à faire avancer le jeu."},
         {speaker:playerName,line:"Je peux mieux orienter mes premières passes et accompagner les actions."},
         {speaker:teammate,line:"Quand tu joues vers l'avant, je peux prendre l'espace derrière la défense."}
