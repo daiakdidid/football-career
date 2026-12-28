@@ -776,9 +776,15 @@ function simulateSeasonScreen(careerId) {
   const traits = career.player.qualities;
   const traitGoalBonus = traits.includes("Rapide") ? 0.025 : 0;
   const footBonus = career.player.foot === "Gauche" ? 0.015 : 0;
-  const goals = Math.max(0, Math.round(starts * (goalRate + traitGoalBonus + footBonus) + Math.random() * 2 + effect("training") * 0.25));
-  const assists = Math.max(0, Math.round(starts * (career.player.position === "Milieu" ? 0.15 : 0.07) + effect("awareness") * 0.2 + (traits.includes("Ambidextre") ? 0.4 : 0)));
-  const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
+  const attributes = career.player.attributes;
+  const finishingBonus = (attributes.finishing - 35) * 0.0009;
+  const paceBonus = (attributes.pace - 35) * 0.00045;
+  const goals = Math.max(0, Math.round(starts * (goalRate + traitGoalBonus + footBonus + finishingBonus + (career.player.position === "Attaquant" ? paceBonus : 0)) + Math.random() * 2 + effect("training") * 0.25));
+  const passingBonus = (attributes.passing - 35) * 0.0008;
+  const visionBonus = (attributes.vision - 35) * 0.0007;
+  const assists = Math.max(0, Math.round(starts * (career.player.position === "Milieu" ? 0.15 : 0.07) + effect("awareness") * 0.2 + passingBonus * starts + visionBonus * starts + (traits.includes("Ambidextre") ? 0.4 : 0)));
+  const staminaRelief = Math.max(0, (career.player.attributes.stamina - 35) * 0.025);
+  const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - staminaRelief - (traits.includes("Puissant") ? 1 : 0) - (traits.includes("Calme") ? 0.5 : 0));
   // Développement volontairement lent : le potentiel n'est pas le niveau actuel.
   // La progression ralentit à mesure que le joueur approche de son plafond individuel.
   const potentialCeiling = clamp(28 + career.talent * 0.68, 32, 96);
@@ -789,9 +795,13 @@ function simulateSeasonScreen(careerId) {
     (traits.includes("Intelligent") ? 0.08 : 0) +
     (traits.includes("Vif d'esprit") ? 0.06 : 0) +
     (traits.includes("Observateur") ? 0.06 : 0);
-  const attributeAverage = Object.values(career.player.attributes).reduce((sum, value) => sum + value, 0) /
-    Math.max(1, Object.keys(career.player.attributes).length);
-  const attributeContribution = (attributeAverage - 35) * 0.002;
+  const attributeAverage =
+    career.player.attributes.control * 0.12 + career.player.attributes.technique * 0.14 +
+    career.player.attributes.passing * 0.12 + career.player.attributes.pace * 0.10 +
+    career.player.attributes.power * 0.08 + career.player.attributes.stamina * 0.10 +
+    career.player.attributes.finishing * 0.10 + career.player.attributes.defending * 0.10 +
+    career.player.attributes.vision * 0.14;
+  const attributeContribution = (attributeAverage - 35) * 0.003;
   const growth = clamp(
     (0.12 + career.talent / 180 + trainingContribution + learningContribution + attributeContribution +
       effect("awareness") * 0.035 + effect("recovery") * 0.025 + effect("strength") * 0.04 -
@@ -1013,6 +1023,10 @@ function careerOverviewScreen(careerId) {
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
       <h2 class="section-title">${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h2>
       <p class="subtitle">${escapeHtml(career.currentClub?.name || "Sans club")} · ${escapeHtml(career.currentClub?.level || "")} ${career.professional ? "· Professionnel" : career.academy ? "· Centre de formation" : "· Amateur"}</p>
+      <div class="event-card">
+        <h3>Qualités individuelles</h3>
+        <p>Contrôle ${Math.round(career.player.attributes.control)} · Technique ${Math.round(career.player.attributes.technique)} · Passes ${Math.round(career.player.attributes.passing)} · Vitesse ${Math.round(career.player.attributes.pace)} · Puissance ${Math.round(career.player.attributes.power)} · Endurance ${Math.round(career.player.attributes.stamina)} · Finition ${Math.round(career.player.attributes.finishing)} · Défense ${Math.round(career.player.attributes.defending)} · Vision ${Math.round(career.player.attributes.vision)}</p>
+      </div>
       <div class="stats-grid">
         <div class="stat"><strong>${career.stats.appearances}</strong><span>Matchs</span></div>
         <div class="stat"><strong>${career.stats.goals}</strong><span>Buts</span></div>
