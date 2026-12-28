@@ -428,7 +428,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
       // Une proposition ne rend pas le joueur professionnel : seul le choix du club compte.
       career.professional = Boolean(club.professional || club.type === "professional");
       career.academy = Boolean(club.academy) && !career.professional;
-      career.interests = career.interests.filter(item => item.id !== club.id);
+      // Les autres propositions du même mercato expirent dès que le joueur choisit.
+      career.interests = [];
       career.status = "debut";
       career.updatedAt = new Date().toISOString();
       saveState();
