@@ -415,7 +415,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <strong>${escapeHtml(club.name)}</strong>
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}</div>
             </span>
-            <span class="level">${club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
+            <span class="level">${club.contact && club.type === "academy" ? "Détection" : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
           </button>
         `).join("")}
       </div>
@@ -425,6 +425,25 @@ function clubSelectionScreen(careerId, firstClub = false) {
   document.querySelectorAll("[data-club]").forEach(button => {
     button.addEventListener("click", () => {
       const club = options.find(item => item.id === button.dataset.club);
+      // Une détection est un essai, pas une admission automatique au centre.
+      if (club.type === "academy" && club.contact) {
+        const lastSeason = career.seasons[career.seasons.length - 1];
+        const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, lastSeason.appearances) : 0;
+        const trialChance = clamp(
+          0.18 + (career.stats.rating - 50) * 0.012 +
+          (career.talent - 50) * 0.004 + playingTimeRate * 0.12,
+          0.12,
+          0.75
+        );
+        if (Math.random() >= trialChance) {
+          career.interests = [];
+          career.updatedAt = new Date().toISOString();
+          saveState();
+          showToast("La détection n'aboutit pas. Tu restes dans ton club actuel.");
+          clubSelectionScreen(careerId, false);
+          return;
+        }
+      }
       if (career.currentClub && career.currentClub.id !== club.id) {
         career.clubHistory.push({ age: career.age, year: career.year, club: career.currentClub.name, nextClub: club.name });
       }
