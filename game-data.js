@@ -167,6 +167,18 @@ window.FOOTBALL_GAME_DATA = {
     "Borussia Dortmund": {
       description: "Le Borussia Dortmund dispose d'une académie organisée de U9 à U23, installée à proximité du centre d'entraînement professionnel. Le club décrit un environnement de performance comprenant notamment un centre dédié, des installations sportives et un accompagnement éducatif. La progression vers l'équipe première reste très sélective.",
       source: "https://www.bvb.de/de/en/teams/football/youth.html"
+    },
+    "LOSC Lille": {
+      description: "Le centre de formation du LOSC, inauguré en 1978 et installé au Domaine de Luchin depuis 2007, accueille environ soixante joueurs de 15 à 20 ans dans les groupes U17 Nationaux, U19 Nationaux et National 3. Le recrutement des jeunes de 8 à 15 ans est ciblé sur les Hauts-de-France et la zone frontalière belge ; le club précise qu'il ne s'agit pas d'une détection ouverte à tous. Le centre associe suivi sportif individualisé et scolarité.",
+      source: "https://www.losc.fr/formation"
+    },
+    "FC Nantes": {
+      description: "Fondé le 21 avril 1943, le FC Nantes est devenu professionnel en 1945. Le club a construit une forte identité autour du « jeu à la Nantaise » et de sa formation, avec l'ouverture du centre de la Jonelière en 1978. Son histoire et ses titres en font une institution du football français, mais une entrée dans ses équipes de jeunes dépend d'une détection et des besoins de chaque génération.",
+      source: "https://www.fcnantes.com/articles/article2809.php?num=10252"
+    },
+    "Paris Saint-Germain": {
+      description: "Le PSG a inauguré son premier centre de formation le 4 novembre 1975 à Saint-Germain-en-Laye. En 2024, son dispositif a rejoint le Campus PSG à Poissy. Le club a formé plusieurs internationaux, dont Kingsley Coman, Presnel Kimpembe et Warren Zaïre-Emery. L'environnement et les moyens sont ceux d'un grand club professionnel : la concurrence pour atteindre les équipes U19, Espoirs puis l'équipe première est particulièrement forte.",
+      source: "https://www.psg.fr/en/content/50-candles-for-the-parisian-academy-psg-history-academy-2025-2026"
     }
   },
   amateurClubs: {
