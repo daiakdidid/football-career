@@ -1043,6 +1043,22 @@ window.FOOTBALL_GAME_DATA = {
     "Tonbridge Angels": {
       description: "Tonbridge Angels a été fondé en 1947 et a rejoint la Southern League dès la saison 1948-1949. Le club doit son surnom aux Angel Ground, son premier stade, et évolue aujourd'hui à Longmead. Il a passé de nombreuses saisons dans les divisions non professionnelles du sud-est anglais et possède une identité régionale bien installée. Sa proximité avec plusieurs clubs du Kent et du Grand Londres rend le recrutement concurrentiel, et toute possibilité doit correspondre à un besoin réel de catégorie.",
       source: "https://www.tonbridgeangels.co.uk/"
+    },
+    "Torquay United": {
+      description: "Torquay United a été fondé en 1899 et joue à Plainmoor. Le club actuel est issu de plusieurs regroupements locaux, avec la fusion finale de Torquay Town et Babbacombe en 1921. Il a rejoint la Football League en 1927 et a passé près de 80 ans dans le football professionnel avant de perdre son statut en 2007. Son histoire et sa base de supporters en font un ancien club d'EFL important du sud-ouest, mais sa situation actuelle en National League South reste déterminante pour toute projection de carrière.",
+      source: "https://torquayunited.com/history/"
+    },
+    "Truro City": {
+      description: "Truro City a été fondé en 1889 et est l'un des clubs historiques de Cornouailles. Il a remporté la FA Vase à Wembley en 2007, puis enchaîné plusieurs promotions rapides jusqu'au niveau national. Après plusieurs saisons marquées par des déménagements et des difficultés liées à son stade, le club est revenu à Truro dans une nouvelle enceinte et a atteint la National League avant de redescendre en National League South en 2026-2027. Son éloignement géographique des grands bassins de recrutement est un élément important du contexte.",
+      source: "https://trurocity.co.uk/club/history/"
+    },
+    "Walton & Hersham": {
+      description: "Walton & Hersham est né en 1945 de la fusion de Walton-on-Thames FC, fondé en 1895, et de Hersham FC. Le club, surnommé les Swans, a connu de belles périodes dans les compétitions amateurs et régionales, notamment des titres en Corinthian League et des parcours en FA Amateur Cup. Après des années dans les divisions régionales, il a progressé rapidement et rejoint la National League South en 2026-2027. C'est un club en pleine ascension, dont le niveau et les moyens doivent être distingués de ceux des clubs professionnels établis.",
+      source: "https://www.archive.pooletownfc.co.uk/downloads/pooletown/PTFC-v-Walton-Hersham---09-Mar24---WEB.pdf"
+    },
+    "Weston-super-Mare": {
+      description: "Weston-super-Mare AFC est un club du Somerset, surnommé les Seagulls, dont les origines remontent à la fin du XIXe siècle. Il s'est installé durablement dans le football non professionnel et a atteint la septième place de la Conference South en 2012-2013, son meilleur classement dans les divisions nationales. Le club a remporté la Southern League Premier South en 2022-2023 et évolue de nouveau en National League South. Son profil est celui d'une structure régionale établie, sans équivalence automatique avec une académie d'EFL.",
+      source: "https://wsmafc.co.uk/club/history-honours/"
     }
   },
   accreditedTrainingCenters: {
