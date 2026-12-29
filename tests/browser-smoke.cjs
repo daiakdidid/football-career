@@ -1079,9 +1079,12 @@ const { chromium } = require("playwright");
       const milestoneSeason = {age:20,year:"2026-2027",clubName:"FC Test",appearances:12,starts:8,
         goals:1,assists:2,totalTeamMatches:30,rating:70};
       const milestones = getNewLegendaryMoments(milestoneCareer,milestoneSeason);
+      const seniorCareer = { age:19, professional:true, seasons:[{age:18,appearances:20,starts:12,goals:0,assists:1,professionalAppearance:true}], legendaryMoments:[] };
+      const seniorSeason = {age:19,year:"2026-2027",clubName:"FC Senior",appearances:20,starts:18,goals:2,assists:0,totalTeamMatches:30,rating:70,professionalAppearance:true};
+      const seniorMoments = getNewLegendaryMoments(seniorCareer,seniorSeason).map(item=>item.id);
       const duplicateCareer = {...firstCareer,legendaryMoments:first.map(item=>({id:item.id}))};
       const duplicate = getNewLegendaryMoments(duplicateCareer,firstSeason);
-      return {first:first.map(item=>item.id),milestones:milestones.map(item=>item.id),duplicate:duplicate.length,
+      return {first:first.map(item=>item.id),milestones:milestones.map(item=>item.id),senior:seniorMoments,duplicate:duplicate.length,
         rendered:renderLegendaryMoments(first).includes("La première apparition"), shareButton:renderLegendaryMoments(first).includes("share-legendary-moment")};
     });
     if (!legendaryMomentCheck.first.includes("first-appearance") ||
@@ -1091,6 +1094,8 @@ const { chromium } = require("playwright");
         !legendaryMomentCheck.first.includes("reference-season") ||
         !legendaryMomentCheck.milestones.includes("50-appearances") ||
         !legendaryMomentCheck.milestones.includes("10-goals") ||
+        !legendaryMomentCheck.senior.includes("first-senior-goal") ||
+        !legendaryMomentCheck.senior.includes("first-pro-goal") ||
         legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered || !legendaryMomentCheck.shareButton) {
       throw new Error("Les moments légendaires doivent être débloqués sur des statistiques réelles et rester uniques : " + JSON.stringify(legendaryMomentCheck));
     }
