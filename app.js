@@ -275,6 +275,21 @@ function getAttributePotential(career, key) {
   return clamp(calculated, current, 98);
 }
 
+function getAttributeTrainingPriority(career, key) {
+  const weights = getPositionAttributeWeights(career?.player?.position || "Milieu");
+  if (!weights || !Object.prototype.hasOwnProperty.call(weights, key)) return 1;
+  const attributes = career?.player?.attributes || {};
+  const weighted = Object.entries(weights).reduce((sum, [attribute, weight]) =>
+    sum + Number(attributes[attribute] ?? 0) * Number(weight || 0), 0);
+  const totalWeight = Object.values(weights).reduce((sum, weight) => sum + Number(weight || 0), 0);
+  if (!totalWeight) return 1;
+  const positionalBaseline = weighted / totalWeight;
+  const current = Number(attributes[key] ?? positionalBaseline);
+  // Un point faible utile au poste reçoit une légère priorité, sans bloquer la spécialisation.
+  return Math.round(clamp(1 + (positionalBaseline - current) * 0.0025, 0.90, 1.10) * 1000) / 1000;
+}
+window.getAttributeTrainingPriority = getAttributeTrainingPriority;
+
 function calculateAttributeProgression(career, key, amount, age, previousFocus = 0, environmentGrowth = 1) {
   const ageFactor = age <= 15 ? 0.7 : age <= 21 ? 0.55 : age <= 28 ? 0.3 : 0.12;
   const repetitionBonus = clamp(Math.max(0, Number(previousFocus) || 0) * 0.035, 0, 0.30);
@@ -288,10 +303,12 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
   const trajectoryFactor = trajectory === "ambitious" && age <= 17 ? 1.055
     : trajectory === "atypical" && age >= 16 ? 1.09
       : trajectory === "atypical" && age <= 12 ? 0.96 : 1;
-  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor);
+  const trainingPriority = getAttributeTrainingPriority(career, key);
+  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor * trainingPriority);
   return {
     gain: Math.round(Math.max(0, Math.min(1.5, rawGain, remainingPotential)) * 10) / 10,
     ceiling,
+    trainingPriority,
     remaining: Math.max(0, Math.round((ceiling - current) * 10) / 10)
   };
 }
