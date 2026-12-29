@@ -762,6 +762,7 @@ const { chromium } = require("playwright");
       throw new Error("Le potentiel individuel n'est pas conservé ou dépasse mal le niveau actuel.");
     }
     await page.evaluate(id => careerOverviewScreen(id), contrastCareer.id);
+    await page.locator(".career-profile-screen .career-details summary").click();
     const overviewProfile = await page.locator(".attribute-panel").innerText();
     if (!overviewProfile.includes("compétences sur 20") ||
         !(overviewProfile.includes("Indice lié au poste") || overviewProfile.includes("Évaluation spécifique du gardien")) ||
