@@ -2029,11 +2029,9 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p class="review-next"><strong>Parcours :</strong> ${escapeHtml(careerPath.label)}</p>
         </div>
         <div class="event-card career-path compact-career-path">
-          <h3>La suite</h3>
-          <p>${escapeHtml(careerAdvice)}</p>
-          <p>${opportunities.length
-            ? opportunities.map(club => `Essai possible : ${escapeHtml(club.name)} (${escapeHtml(club.level)}).`).join(" · ")
-            : "Aucune invitation concrète reçue cette saison."}</p>
+          <h3>Prochaine étape</h3>
+          <p>${escapeHtml(careerPath.nextStep.split(/(?<=[.!?])\s+/)[0])}</p>
+          ${opportunities.length ? `<p><strong>Intérêt reçu :</strong> ${escapeHtml(opportunities[0].name)} · essai possible</p>` : ""}
         </div>
       ` : ""}
       ${completedBoth && !hasSeason
