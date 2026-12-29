@@ -1290,7 +1290,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
       <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Voici les décisions réellement ouvertes par ta saison : conservation, essai ou offre directe."}</p>
       ${!firstClub && !options.length ? `<div class="event-card"><h3>Aucune proposition</h3><p>Aucun club ne t’a fait de proposition et ton club actuel ne prévoit pas de te conserver. Tu dois désormais élargir tes recherches ou tenter une démarche personnelle.</p></div>` : ""}
-      ${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche personnelle</h3><p>Tu peux contacter des clubs référencés. Une candidature ne garantit ni réponse ni essai ; le niveau demandé dépendra de ton parcours.</p><div class="market-action-buttons"><button class="menu-button" data-action="market-attempt" data-scope="country">Tenter dans mon pays</button><button class="menu-button" data-action="market-attempt" data-scope="abroad">Tenter à l’étranger</button></div></div>` : ""}
+${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche personnelle</h3><p>Tu peux tenter ta chance auprès de clubs référencés. Tes performances, ton temps de jeu, ton niveau, ton poste et la confiance du staff déterminent les portes qui peuvent s’ouvrir. Un essai n’est jamais une signature garantie.</p>${career.location?.country === "Angleterre" && career.age >= 16 ? `<p><strong>La pyramide anglaise :</strong> une progression est possible par paliers, de la National League North/South (D6) vers la National League (D5), la League Two (D4), la League One (D3), puis le Championship (D2). Un saut de deux divisions reste exceptionnel et réservé à une saison vraiment dominante.</p>` : ""}<div class="market-action-buttons"><button class="menu-button" data-action="market-attempt" data-scope="country">Tenter dans mon pays</button><button class="menu-button" data-action="market-attempt" data-scope="abroad">Tenter à l’étranger</button></div></div>` : ""}
       ${career.interests.length && !firstClub ? `<p class="transfer-contacts"><strong>Contacts :</strong> ${career.interests.map(club => escapeHtml(club.name)).join(" · ")}</p>` : ""}
       <div class="club-list">
         ${options.map(club => `
@@ -1534,6 +1534,65 @@ function getNextClubOptions(career) {
   return options;
 }
 
+const ENGLISH_PYRAMID_CLUB_CITIES = {
+  "Chester":"Chester","Hereford":"Hereford","Truro City":"Truro","Oxford City":"Oxford",
+  "Carlisle United":"Carlisle","Wealdstone":"London",
+  "Walsall":"Walsall","Swindon Town":"Swindon","York City":"York","Exeter City":"Exeter","Bristol Rovers":"Bristol",
+  "Bolton Wanderers":"Bolton","Bradford City":"Bradford","Doncaster Rovers":"Doncaster","Leicester City":"Leicester","Stockport County":"Manchester","Reading":"Reading",
+  "Birmingham City":"Birmingham","Southampton":"Southampton","Norwich City":"Norwich","Middlesbrough":"Middlesbrough","Blackburn Rovers":"Blackburn","Preston North End":"Preston","Watford":"Watford","Coventry City":"Coventry","Portsmouth":"Portsmouth","Bristol City":"Bristol"
+};
+function getEnglishPyramidMarketCandidates(career) {
+  if (career.location?.country !== "Angleterre" || Number(career.age || 0) < 16) return [];
+  const currentLeague = career.currentClub?.leagueInfo || findLeagueMembership(career.currentClub?.name, "Angleterre");
+  const currentTier = Number(currentLeague?.tier || 0);
+  if (currentTier < 2 || currentTier > 6) return [];
+  const rating = Number(career.stats?.rating || 0);
+  const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber) || career.seasons?.slice(-1)[0];
+  const appearances = Number(lastSeason?.appearances || 0);
+  const total = Math.max(1, Number(lastSeason?.totalTeamMatches || appearances || 1));
+  const participation = appearances / total;
+  if (appearances < 5 || participation < 0.30) return [];
+  const minimumRating = tier => ({2:76,3:68,4:60,5:53,6:46}[tier] || 99);
+  const standoutJump = currentTier >= 4 && rating >= minimumRating(currentTier - 2) + 5 && participation >= 0.65;
+  const lowestTier = Math.max(2, currentTier - (standoutJump ? 2 : 1));
+  const cityEntries = window.FOOTBALL_CITY_DIRECTORY?.Angleterre || [];
+  const candidates = [];
+  (gameData.leagueDirectory?.Angleterre || []).filter(league =>
+    league.tier >= lowestTier && league.tier <= currentTier
+  ).forEach(league => league.clubs.forEach(name => {
+    const city = ENGLISH_PYRAMID_CLUB_CITIES[name];
+    if (!city || name === career.currentClub?.name || rating < minimumRating(league.tier)) return;
+    const location = locations.find(item => item.country === "Angleterre" && item.city === city) ||
+      cityEntries.find(item => item.city === city);
+    if (!location) return;
+    if (candidates.some(item => item.name.toLowerCase() === name.toLowerCase())) return;
+    const reputation = 12 + (6 - league.tier) * 4;
+    const club = makeClub(name, location, career.age, league.tier, {
+      type: league.tier <= 4 ? "professional" : "amateur",
+      professional: league.tier <= 4,
+      reputation,
+      seniorCompetition: league.division,
+      leagueInfo: league,
+      contact: true,
+      contactAge: career.age,
+      locationPrecision: "city",
+      clubCity: city,
+      trialChance: clamp(0.20 + (rating - minimumRating(league.tier)) * 0.012 + participation * 0.18 + (career.coachTrust - 50) * 0.002, 0.12, 0.76)
+    });
+    club.professional = league.tier <= 4;
+    club.type = league.tier <= 4 ? "professional" : "amateur";
+    club.pyramidTargetTier = league.tier;
+    club.marketApproach = "country";
+    club.directOffer = league.tier <= 4 && career.age >= 17 &&
+      rating >= minimumRating(league.tier) + 9 && participation >= 0.65 &&
+      Number(career.coachTrust || 0) >= 55;
+    club.positionNeed = getPositionRecruitmentNeed(career, club);
+    candidates.push(club);
+  }));
+  return candidates;
+}
+window.getEnglishPyramidMarketCandidates = getEnglishPyramidMarketCandidates;
+
 function attemptMarketMove(careerId, scope) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career || !career.currentClub || !['country', 'abroad'].includes(scope)) return clubSelectionScreen(careerId, false);
@@ -1588,6 +1647,11 @@ function attemptMarketMove(careerId, scope) {
         rating >= reputation + 8 && participation >= 0.55 && candidate.positionNeed >= 62);
       candidatePool.push(candidate);
     }));
+  if (sameCountry && career.location?.country === "Angleterre") {
+    getEnglishPyramidMarketCandidates(career).forEach(candidate => {
+      if (!candidatePool.some(existing => existing.name === candidate.name)) candidatePool.push(candidate);
+    });
+  }
   if (!candidatePool.length) {
     career.updatedAt = new Date().toISOString();
     saveState();
