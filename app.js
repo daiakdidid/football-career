@@ -3055,6 +3055,21 @@ function evaluateScoutingProfile(career, season) {
 }
 window.evaluateScoutingProfile = evaluateScoutingProfile;
 
+function getRecruitmentPerformanceIndex(season, position = "Milieu") {
+  if (!season) return 0;
+  const rating = Number(season.rating || 0);
+  const appearances = Number(season.appearances || 0);
+  const total = Math.max(1, Number(season.totalTeamMatches || appearances || 1));
+  const participation = appearances / total;
+  const starterShare = Number(season.starts || 0) / Math.max(1, appearances);
+  const actions = Number(season.goals || 0) + Number(season.assists || 0);
+  const outputPerMatch = actions / Math.max(1, appearances);
+  const outputWeight = position === "Attaquant" ? 1 : position === "Milieu" ? 0.72 : 0.38;
+  const outputScore = clamp((outputPerMatch * outputWeight - 0.25) / 1.25, -0.5, 1);
+  return clamp((rating - 52) / 28 * 0.42 + (participation - 0.45) * 0.62 + (starterShare - 0.45) * 0.28 + outputScore * 0.34, -1, 1.35);
+}
+window.getRecruitmentPerformanceIndex = getRecruitmentPerformanceIndex;
+
 function renderScoutingReport(season) {
   const report = season?.scoutingAssessment;
   if (!report) return "";
@@ -4042,6 +4057,7 @@ function simulateSeasonScreen(careerId) {
   if (!career.academy && age >= 5 && age <= 35 &&
       age - (career.lastAcademyContactAge ?? -10) >= 1 && !career.interests.length) {
     const playingTimeRate = starts / Math.max(1, appearances);
+    const recruitmentPerformance = getRecruitmentPerformanceIndex({ rating, appearances, totalTeamMatches: baseMatches, starts, goals, assists }, position);
     const currentClubEnvironment = getClubDevelopmentEnvironment(career.currentClub);
     const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.15) *
       (1 + currentClubEnvironment.exposure);
@@ -4051,8 +4067,10 @@ function simulateSeasonScreen(careerId) {
     localNames.forEach((name, index) => {
       const details = career.location.clubDetails?.[name] || {};
       if (age < (details.minAge ?? 5) || age > (details.maxAge ?? 18)) return;
-      const requiredRating = 38 + Math.max(0, (details.reputation ?? 15) - 20) * 0.35;
-      if (rating < requiredRating || starts < 3) return;
+      const clubReputation = Number(details.reputation ?? 15);
+      const lowerLevelOption = clubReputation <= Number(career.currentClub.reputation || 15) - 4;
+      const requiredRating = lowerLevelOption ? Math.max(27, 33 + Math.max(0, clubReputation - 12) * 0.22) : 38 + Math.max(0, clubReputation - 20) * 0.35;
+      if (rating < requiredRating || starts < (lowerLevelOption ? 1 : 3)) return;
       localCandidates.push(makeClub(name, career.location, age, index, {
         locationPrecision: career.location.clubsPrecision === "city" ? "city" : "regional",
         ...details,
@@ -4067,8 +4085,10 @@ function simulateSeasonScreen(careerId) {
       const nearbyMaxAge = details.maxAge ?? (age >= 18 ? 35 : 18);
       if (details.name === career.currentClub.name ||
           age < (details.minAge ?? 5) || age > nearbyMaxAge) return;
-      const requiredRating = 40 + Math.max(0, (details.reputation ?? 20) - 20) * 0.35;
-      if (rating < requiredRating || starts < 3) return;
+      const clubReputation = Number(details.reputation ?? 20);
+      const lowerLevelOption = clubReputation <= Number(career.currentClub.reputation || 15) - 4;
+      const requiredRating = lowerLevelOption ? Math.max(28, 34 + Math.max(0, clubReputation - 15) * 0.22) : 40 + Math.max(0, clubReputation - 20) * 0.35;
+      if (rating < requiredRating || starts < (lowerLevelOption ? 1 : 3)) return;
       localCandidates.push(makeClub(details.name, career.location, age, index, {
         locationPrecision: "nearby",
         clubCity: details.city,
@@ -4160,10 +4180,13 @@ function simulateSeasonScreen(careerId) {
         if (candidate) {
           // Une mobilité amateur ordinaire doit être possible : un joueur régulier
           // peut être invité par un club voisin sans être un phénomène ni un futur pro.
-          const contactChance = clamp(0.045 * exposure * (career.talent / 60) *
-            clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
-            clamp(0.65 + (rating - 38) / 30, 0.35, 1.2) *
-            clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.008, 0.085);
+          const candidateIsLowerLevel = Number(candidate.reputation || 15) <= Number(career.currentClub.reputation || 15) - 4;
+          const levelFit = candidateIsLowerLevel
+            ? clamp(0.72 - recruitmentPerformance * 0.16 + (rating < 42 ? 0.12 : 0), 0.55, 1.05)
+            : clamp(0.72 + recruitmentPerformance * 0.58, 0.25, 1.5);
+          const contactChance = candidateIsLowerLevel
+            ? clamp(0.055 * exposure * levelFit * clamp(0.65 + playingTimeRate * 0.45, 0.55, 1.05) * clamp(0.82 + career.coachTrust / 300, 0.75, 1.15), 0.012, 0.13)
+            : clamp(0.065 * exposure * (career.talent / 60) * levelFit * clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) * clamp(0.65 + (rating - 38) / 30, 0.35, 1.3) * clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.01, 0.19);
           if (Math.random() < contactChance) {
             career.lastAcademyContactAge = age;
             career.interests.push(candidate);
@@ -4365,9 +4388,10 @@ function simulateSeasonScreen(careerId) {
   };
   const participationForMarket = appearances / Math.max(1, baseMatches);
   const contractedToCurrentClub = Boolean(career.contract && career.contract.clubId === career.currentClub.id && career.contract.yearsRemaining > 1);
-  const retentionScore = (career.coachTrust - 50) * 0.55 +
-    (participationForMarket - 0.35) * 42 + (rating - (career.currentClub.reputation || 35)) * 0.22 +
-    (starts / Math.max(1, appearances) - 0.4) * 12 - (injury ? 4 : 0);
+  const recruitmentPerformance = getRecruitmentPerformanceIndex(season, position);
+  const retentionScore = (career.coachTrust - 50) * 0.48 +
+    (participationForMarket - 0.35) * 48 + (rating - (career.currentClub.reputation || 35)) * 0.34 +
+    (starts / Math.max(1, appearances) - 0.4) * 14 + recruitmentPerformance * 8 - (injury ? 4 : 0);
   const stayAvailable = contractedToCurrentClub || age < 18
     ? (contractedToCurrentClub || retentionScore >= -38 || appearances > 0)
     : retentionScore >= -28 || appearances >= 4;
