@@ -2072,6 +2072,8 @@ function seasonResultScreen(careerId, decisionIndex) {
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
+          <p class="review-role">Projection du modèle : ${Number(lastSeason.expectedGoals || 0).toFixed(1)} but(s) · ${Number(lastSeason.expectedAssists || 0).toFixed(1)} passe(s)</p>
+          ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
           ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
           <p class="review-next"><strong>À travailler :</strong> ${escapeHtml(review.weakness)}</p>
           ${lastSeason.seasonTarget ? `<p class="review-next"><strong>Ton objectif :</strong> ${escapeHtml(lastSeason.seasonTarget.label)} · ${lastSeason.seasonTarget.achieved ? "atteint" : "non atteint"}</p>` : ""}
@@ -2399,12 +2401,30 @@ function simulateSeasonScreen(careerId) {
     traitFactor("Dribbleur", 1.035), 0.001, age <= 6 ? 0.30 : 0.22);
   let goals = 0;
   let assists = 0;
-  // Chaque apparition est simulée individuellement : une entrée en jeu pèse
-  // moins qu'une titularisation et une occasion n'est jamais garantie.
+  let expectedGoals = 0;
+  let expectedAssists = 0;
+  // Projection statistique du modèle, distincte du résultat réellement obtenu.
+  // Une entrée en jeu pèse moins qu'une titularisation.
   for (let match = 0; match < appearances; match += 1) {
     const involvement = match < starts ? 1 : 0.38;
+    expectedGoals += goalChance * involvement;
+    expectedAssists += assistChance * involvement;
     if (Math.random() < goalChance * involvement) goals += 1;
     if (Math.random() < assistChance * involvement) assists += 1;
+  }
+  // Indice défensif estimé depuis les qualités : pas un décompte d'actions réelles.
+  let defensiveContribution = null;
+  if (position === "Défenseur" || position === "Milieu") {
+    const defensiveWeights = specialty?.name === "Milieu récupérateur"
+      ? {defending:.24,stamina:.20,positioning:.18,agility:.12,power:.10,passing:.08,composure:.08}
+      : specialty?.name === "Latéral"
+        ? {defending:.22,positioning:.16,stamina:.16,pace:.14,acceleration:.12,agility:.08,passing:.06,composure:.06}
+        : position === "Défenseur"
+          ? {defending:.30,positioning:.22,aerial:.14,power:.12,stamina:.10,composure:.07,passing:.05}
+          : {defending:.16,positioning:.14,stamina:.16,agility:.10,power:.08,passing:.14,vision:.12,composure:.10};
+    const weighted = Object.entries(defensiveWeights).reduce((sum,[key,weight]) =>
+      sum + clamp(Number(attributes[key] || 0),0,99) * weight,0);
+    defensiveContribution = Math.round(weighted);
   }
   const seasonTarget = career.pendingSeasonTarget;
   let targetAchieved = null;
@@ -2710,6 +2730,9 @@ function simulateSeasonScreen(careerId) {
     missedMatches,
     goals,
     assists,
+    expectedGoals: Math.round(expectedGoals * 100) / 100,
+    expectedAssists: Math.round(expectedAssists * 100) / 100,
+    defensiveContribution,
     specialty: specialty?.name || null,
     scoringContext: {
       ageFactor: ageScoringFactor,
