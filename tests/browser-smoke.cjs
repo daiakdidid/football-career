@@ -46,7 +46,8 @@ const { chromium } = require("playwright");
         parisLocalClubs: getAmateurClubPool(locations.find(item => item.city === "Paris")).length,
         fiveYearOldLocalOptions: idfCities.filter(city =>
           city.clubs.some(name => (city.clubDetails?.[name]?.minAge ?? 5) <= 5)
-        ).map(city => city.city)
+        ).map(city => city.city),
+        cityNames: [...directoryNames]
       };
     });
     const parisAgeFive = await page.evaluate(() => {
@@ -60,7 +61,7 @@ const { chromium } = require("playwright");
         idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
         idfClubAudit.missingSources.length || idfClubAudit.parisLocalClubs < 5 ||
         idfClubAudit.fiveYearOldLocalOptions.length < 5 ||
-        !["Aubervilliers","Bondy","Montfermeil","Evry-Courcouronnes","Grigny","Massy","Linas","Ris-Orangis","Meaux","Melun","Fontainebleau","Moissy-Cramayel","Joinville-le-Pont","Créteil","Fontenay-sous-Bois","Versailles","Plaisir","Deuil-la-Barre","Saint-Ouen-l'Aumône"].every(city => directoryNames.has(city))) {
+        !["Aubervilliers","Bondy","Montfermeil","Evry-Courcouronnes","Grigny","Massy","Linas","Ris-Orangis","Meaux","Melun","Fontainebleau","Moissy-Cramayel","Joinville-le-Pont","Créteil","Fontenay-sous-Bois","Versailles","Plaisir","Deuil-la-Barre","Saint-Ouen-l'Aumône"].every(city => idfClubAudit.cityNames.includes(city))) {
       throw new Error("La base amateur Île-de-France est incomplète ou insuffisamment sourcée : " + JSON.stringify(idfClubAudit));
     }
 
