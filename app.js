@@ -932,9 +932,7 @@ function getSeasonDecisionSet(career) {
   const secondDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 1
   );
-  if (!secondDecisionAlreadyMade &&
-      (career.decisionSets[key][1]?.title !== "Ton objectif de la saison" ||
-       career.decisionSets[key][1]?.version !== 3)) {
+  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.version !== 3) {
     career.decisionSets[key][1] = decisionTemplates(career.age, career)[1];
     saveState();
   }
