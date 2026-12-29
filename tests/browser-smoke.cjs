@@ -579,9 +579,12 @@ const { chromium } = require("playwright");
     }
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
-    if (!reviewText.includes("Dans les coulisses")) throw new Error("Narrative section missing.");
-    if (!reviewText.includes("Évolution des qualités cette saison")) {
-      throw new Error("Le bilan ne présente pas l'évolution des compétences sur la saison.");
+    if (!reviewText.includes("Matchs") || !reviewText.includes("Buts") || !reviewText.includes("Passes D.")) {
+      throw new Error("Le bilan compact doit afficher les trois statistiques essentielles.");
+    }
+    if (reviewText.includes("Dans les coulisses") || reviewText.includes("Identité de jeu en construction") ||
+        reviewText.includes("Marge de progression")) {
+      throw new Error("Le bilan compact affiche encore des blocs secondaires qui surchargent l'écran.");
     }
     if (!savedCareer.seasons[0]?.attributesBefore || !savedCareer.seasons[0]?.attributesAfter) {
       throw new Error("Les niveaux de compétences avant et après la saison ne sont pas sauvegardés.");
@@ -592,8 +595,8 @@ const { chromium } = require("playwright");
         throw new Error("Historique incomplet pour la compétence " + key);
       }
     }
-    if (!reviewText.includes("Lecture du parcours") || !reviewText.includes("Étape conseillée")) {
-      throw new Error("Le bilan ne présente pas la lecture individualisée de la trajectoire.");
+    if (!reviewText.includes("À retenir") || !reviewText.includes("Pour la suite")) {
+      throw new Error("Le bilan compact doit conserver un enseignement et une étape suivante.");
     }
     if (!savedCareer.seasons[0]?.developmentPath) throw new Error("Development profile missing.");
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
