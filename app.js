@@ -275,20 +275,87 @@ function getAmateurClubPool(location) {
   return location.clubs || [];
 }
 
+function getCityClubHubName(city) {
+  const groups = {
+    France: {
+      Nice:["Alpes-Maritimes","Var","Bouches-du-Rhône","Vaucluse","Corse-du-Sud","Haute-Corse"],
+      Lyon:["Rhône","Métropole de Lyon","Loire","Isère","Savoie","Haute-Savoie","Puy-de-Dôme","Drôme","Doubs","Côte-d'Or"],
+      Lille:["Nord","Somme","Pas-de-Calais"],
+      Nantes:["Maine-et-Loire","Loire-Atlantique","Sarthe","Indre-et-Loire","Indre","Eure-et-Loir","Loiret"],
+      Bordeaux:["Gironde","Pyrénées-Atlantiques","Haute-Vienne","Charente-Maritime","Lot-et-Garonne","Vienne"],
+      Rennes:["Finistère","Morbihan","Côtes-d'Armor","Ille-et-Vilaine","Calvados","Eure","Seine-Maritime"],
+      Toulouse:["Haute-Garonne","Hérault","Gard","Pyrénées-Orientales","Hautes-Pyrénées","Lozère"],
+      Strasbourg:["Meuse","Meurthe-et-Moselle","Haut-Rhin","Bas-Rhin","Vosges","Moselle","Marne","Aube","Haute-Marne"],
+      Paris:["Paris","Yvelines","Essonne","Seine-Saint-Denis","Val-de-Marne","Val-d'Oise","Hauts-de-Seine","Seine-et-Marne"]
+    },
+    Angleterre: {
+      Manchester:["Greater Manchester","Merseyside","Lancashire","Cheshire West and Chester","Cheshire East","Cumbria","Blackburn with Darwen","Blackpool","Bolton","Warrington"],
+      Birmingham:["West Midlands","Warwickshire","Coventry","Dudley","Walsall","Wolverhampton","Staffordshire","Worcestershire","Herefordshire","Derby","Leicester","Nottingham","Lincolnshire","Northamptonshire","West Northamptonshire"],
+      Bristol:["South West","Bristol","Bath and North East Somerset","Cornwall","Devon","Wiltshire","Gloucestershire","Plymouth","Swindon","Bournemouth, Christchurch and Poole"],
+      London:["Greater London","Greenwich","Islington","Westminster","Kent","Essex","Surrey","Hertfordshire","Harrow","Hampshire","East Sussex","West Sussex","Brighton and Hove","Reading","Slough","Milton Keynes","Luton","Oxfordshire","Cambridgeshire","Suffolk","Norfolk"],
+      Liverpool:["North Yorkshire","Bradford","Leeds","Sheffield","Doncaster","Wakefield","York","Newcastle upon Tyne","Northumberland","Durham","Sunderland","Middlesbrough","North Tyneside","East Riding of Yorkshire","Kirklees"]
+    },
+    Espagne: {
+      Barcelona:["Catalogne","Barcelona","Girona","Lleida","Tarragona","Valencia","Alicante","Castellón","Islas Baleares","Araba","Bizkaia","Gipuzkoa","Navarra","Zaragoza","Huesca","Teruel"],
+      Madrid:["Communauté de Madrid","Madrid","Castilla y León","Salamanca","Soria","Burgos","Ávila","Segovia","Valladolid","Palencia","Zamora","Castilla-La Mancha","Ciudad Real","Cuenca","Toledo","Guadalajara","Albacete","La Rioja","Asturias","Cantabria","Galicia","A Coruña","Ourense","Lugo","Pontevedra"],
+      Seville:["Andalucía","Andalousie","Almería","Cádiz","Córdoba","Granada","Huelva","Jaén","Málaga","Murcia","Extremadura","Cáceres","Badajoz","Santa Cruz de Tenerife"]
+    },
+    Italie: {
+      Turin:["Piémont","Turin","Aosta Valley","Novara","Asti","Alessandria","Verbano-Cusio-Ossola","Liguria","Genoa","Imperia","Savona","La Spezia"],
+      Milan:["Lombardie","Milan","Como","Bergamo","Brescia","Cremona","Varese","Pavia","Monza and Brianza","Veneto","Padua","Rovigo","Vicenza","Venice","Verona","Trentino","South Tyrol","Emilia-Romagna","Bologna","Modena","Parma","Reggio Emilia","Piacenza","Tuscany","Florence","Rome","Lazio","Umbria","Marche","Ancona","Pesaro and Urbino","Abruzzo","Campania","Naples","Puglia","Bari","Salerno","Calabria","Sicily","Sardinia"]
+    },
+    Allemagne: {
+      Dortmund:["North Rhine-Westphalia","Rhineland-Palatinate","Saarland","Lower Saxony","Bremen","Hamburg","Schleswig-Holstein","Mecklenburg-Vorpommern","Saxony-Anhalt","Saxony","Thuringia","Brandenburg","Berlin"],
+      Munich:["Bavaria"],
+      Frankfurt:["Hessen","Hesse","Baden-Württemberg"]
+    }
+  };
+  const countryGroups = groups[city.country] || {};
+  const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
+  return hubName || (city.country === "France" ? "Paris" :
+    city.country === "Angleterre" ? "Birmingham" :
+    city.country === "Espagne" ? "Madrid" :
+    city.country === "Italie" ? "Milan" : "Frankfurt");
+}
+
+function getFrenchAmateurRegion(region) {
+  const regions = {
+    "Provence-Alpes-Côte d'Azur":["Alpes-Maritimes","Var","Bouches-du-Rhône","Vaucluse"],
+    "Auvergne-Rhône-Alpes":["Rhône","Métropole de Lyon","Loire","Isère","Savoie","Haute-Savoie","Puy-de-Dôme","Drôme"],
+    "Hauts-de-France":["Nord","Somme","Pas-de-Calais"],
+    "Pays de la Loire":["Maine-et-Loire","Loire-Atlantique","Sarthe"],
+    "Nouvelle-Aquitaine":["Gironde","Pyrénées-Atlantiques","Haute-Vienne","Charente-Maritime","Lot-et-Garonne","Vienne"],
+    "Île-de-France":["Paris","Yvelines","Essonne","Seine-Saint-Denis","Val-de-Marne","Val-d'Oise","Hauts-de-Seine","Seine-et-Marne"]
+  };
+  return Object.entries(regions).find(([, departments]) => departments.includes(region))?.[0] || null;
+}
+
 function cityToLocation(city) {
   const existing = locations.find(location =>
     location.city.toLocaleLowerCase() === city.city.toLocaleLowerCase() &&
     location.country === city.country
   );
   if (existing) return { ...existing, region: city.region, amateurRegion: existing.region };
-  const countryClubs = gameData.amateurClubs?.[city.country];
+
+  // Pour une commune sans fiche individuelle, on utilise un bassin de clubs
+  // documenté dans le même secteur géographique. Le jeu ne fabrique ni club,
+  // ni adresse, ni distance : la ville de référence reste distincte du joueur.
+  const hubName = getCityClubHubName(city);
+  const hub = locations.find(location => location.country === city.country && location.city === hubName);
+  const amateurRegion = city.country === "France" ? getFrenchAmateurRegion(city.region) : null;
+  const regionalClubs = amateurRegion ? gameData.amateurClubs?.France?.regions?.[amateurRegion] : null;
   return {
     city: city.city,
     region: city.region,
     country: city.country,
-    // Aucune liste nationale ou autre ville n'est utilisée comme substitut local.
-    clubs: [],
-    academies: []
+    clubs: Array.isArray(regionalClubs) && regionalClubs.length ? regionalClubs : (hub?.clubs || []),
+    clubDetails: hub?.clubDetails || {},
+    academies: hub?.academies || [],
+    nearbyClubs: [],
+    clubsPrecision: "regional",
+    amateurRegion,
+    referenceCity: hub?.city || null,
+    regionalClubPool: Boolean(regionalClubs?.length)
   };
 }
 
@@ -321,12 +388,16 @@ function homeScreen() {
 }
 
 function createScreen() {
-  const playableLocations = locations.filter(location => bigFive.includes(location.country) && Array.isArray(location.clubs) && location.clubs.length > 0);
-  const playableByCountry = Object.fromEntries(bigFive.map(country => [country, playableLocations.filter(location => location.country === country).map(location => ({city:location.city,region:location.region,country:location.country}))]));
+  // Le répertoire géographique est la source du tirage : une ville n'a pas
+  // besoin d'avoir sa propre fiche de clubs pour être sélectionnable.
   const cityCountries = bigFive.slice();
+  const playableByCountry = Object.fromEntries(cityCountries.map(country => [
+    country,
+    (cityDirectory[country] || []).map(city => ({ city:city.city, region:city.region, country }))
+  ]));
   const cityCountryOptions = cityCountries
     .map(country => `<option value="${escapeHtml(country)}" ${country === (homeCountryChoice === "big-five" ? "France" : homeCountryChoice) ? "selected" : ""}>${escapeHtml(country)}</option>`).join("");
-  const allCities = playableLocations.map(location => ({city:location.city,region:location.region,country:location.country}));
+  const allCities = cityCountries.flatMap(country => playableByCountry[country]);
   const regionOptions = [...new Set(allCities.map(city => `${city.region}|${city.country}`))]
     .map(value => {
       const [region, country] = value.split("|");
@@ -370,7 +441,7 @@ function createScreen() {
         <div class="field hidden" id="city-field">
           <label for="city-country">Pays</label>
           <select id="city-country">${cityCountryOptions}</select>
-          <label for="start-city">Ville avec fiche de clubs</label>
+          <label for="start-city">Ville</label>
           <select id="start-city" required></select>
         </div>
         <div class="field hidden" id="region-field"><label for="start-region">Région</label><select id="start-region">${regionOptions}</select></div>
