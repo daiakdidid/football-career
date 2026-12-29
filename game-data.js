@@ -163,7 +163,7 @@ window.FOOTBALL_GAME_DATA = {
     "Paris Saint-Germain": {
       description: "Le PSG a inauguré son premier centre de formation le 4 novembre 1975 à Saint-Germain-en-Laye. En 2024, son dispositif a rejoint le Campus PSG à Poissy. Le club a formé plusieurs internationaux, dont Kingsley Coman, Presnel Kimpembe et Warren Zaïre-Emery. L'environnement et les moyens sont ceux d'un grand club professionnel : la concurrence pour atteindre les équipes U19, Espoirs puis l'équipe première est particulièrement forte.",
       source: "https://www.psg.fr/en/content/50-candles-for-the-parisian-academy-psg-history-academy-2025-2026"
-    }
+    },
     "AC Milan": {
       description: "Le secteur jeunes de l'AC Milan couvre un parcours étendu, des premières catégories jusqu'à l'équipe Primavera, avec des équipes nationales et régionales selon l'âge. Le club dispose donc de plusieurs étapes de progression, mais intégrer une catégorie ne garantit pas de monter dans la suivante : le niveau de compétition, la régularité et les besoins de l'effectif comptent.",
       source: "https://www.acmilan.com/en/teams/youth-teams/all-youth-teams"
