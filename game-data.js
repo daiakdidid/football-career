@@ -101,6 +101,17 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
         { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Olympique de Marseille","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme"], clubDetails:  {
+      "FC Le Parc": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U16 recensées en 2026-2027 ; 7 équipes au total", reputation: 24, source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/" },
+      "SC Cayolle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et féminines ; seniors en Régional 2 recensés en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/" },
+      "SO Caillolais": { minAge: 10, youthCompetition: "Équipes U12, U14, U16 et U18 ; U18 Régional 1 recensé en 2026-2027", reputation: 32, source: "https://monpetitclub.fr/clubs/so-caillolais-1752/" },
+      "JS St Julien": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15, U16 et U18 ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/js-st-julien-1693/" },
+      "USC Rouviere Mars": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U18 ; section senior féminine", reputation: 25, source: "https://monpetitclub.fr/clubs/usc-rouviere-mars-18682/" },
+      "St Marseillais Uni": { minAge: 10, youthCompetition: "25 équipes recensées en 2026-2027, de U12 aux seniors ; équipes régionales U15 et U16", reputation: 31, source: "https://monpetitclub.fr/clubs/st-marseillais-uni-512/" },
+      "Uspeg Mars": { minAge: 10, youthCompetition: "Équipes U12-U13 à U19 ; 12 équipes recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/uspeg-mars-230/" },
+      "FC Marseille": { minAge: 16, youthCompetition: "Une équipe U18 et deux équipes seniors recensées en 2026-2027 ; terrains à La Martine et Pont-de-Vivaux", reputation: 22, source: "https://monpetitclub.fr/clubs/fc-marseille-201940/" },
+      "SA Marseille": { minAge: 12, youthCompetition: "Équipes U14 et U15 recensées en 2026-2027 ; club affilié FFF", reputation: 21, source: "https://monpetitclub.fr/clubs/sa-marseille-201956/" },
+      "AS La Delorme": { minAge: 10, youthCompetition: "Une équipe U12-U13 recensée en 2026-2027 ; club de proximité du 15e arrondissement", reputation: 19, source: "https://monpetitclub.fr/clubs/as-la-delorme-25048/" },
+
       "ASPTT Marseille": { minAge: 5, youthCompetition: "Accueil dès 5 ans ; loisir 5-13 ans, U6-U9 en animation et équipes jeunes jusqu’aux niveaux régionaux et départementaux", reputation: 32, source: "https://marseille.asptt.com/activity/football/" },
       "SCO Sainte-Marguerite": { minAge: 5, youthCompetition: "U6-U9 et U10-U12 ; accueil annoncé dès 5 ans sans sélection", reputation: 25, source: "https://www.scostemarguerite.com/nos-sections/football/" },
       "U.S.C. Minots de Marseille": { minAge: 5, youthCompetition: "École de football U6 à U13 ; accueil annoncé dès 5 ans en U6", reputation: 27, source: "https://minots-marseille.com/ecole-de-foot/" },
@@ -2359,6 +2370,46 @@ window.FOOTBALL_GAME_DATA = {
     "Olympique Nord": {
       description: "Olympique Nord est un club du 14e arrondissement, basé au stade Georges-Philibert. Les données 2026-2027 recensent des équipes U13 à U15. Il s’agit d’une structure locale du nord de Marseille.",
       source: "https://monpetitclub.fr/clubs/olympique-nord-199003/"
+    },
+    "FC Le Parc": {
+      description: "Le FC Le Parc est un club amateur du 3e arrondissement, basé au stade Charpentier. Le référentiel FFF 2026-2027 recense sept équipes, dont des U12-U13, U14 et U16. Le parcours de jeunes documenté commence en U12.",
+      source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/"
+    },
+    "SC Cayolle": {
+      description: "Le SC Cayolle est un club du 9e arrondissement affilié à la FFF, avec des équipes de U12 à U18 et une section féminine. Son équipe senior évolue en Régional 2 dans le référentiel 2026-2027. Le club présente une structure compétitive locale.",
+      source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/"
+    },
+    "SO Caillolais": {
+      description: "Le SO Caillolais est implanté dans le quartier des Caillols, dans le 12e arrondissement, au stade Arsène-Manelli. Le référentiel 2026-2027 recense six équipes, de U12 à U18, avec une équipe U18 en Régional 1.",
+      source: "https://monpetitclub.fr/clubs/so-caillolais-1752/"
+    },
+    "JS St Julien": {
+      description: "La JS St Julien est un club du 12e arrondissement qui utilise notamment le stade de l’Espéranza. Le référentiel FFF 2026-2027 recense des équipes U12-U13 jusqu’aux U18, ainsi qu’une équipe senior féminine.",
+      source: "https://monpetitclub.fr/clubs/js-st-julien-1693/"
+    },
+    "USC Rouviere Mars": {
+      description: "L’USC Rouvière est un club du 9e arrondissement qui utilise le stade Henri-Michelier. Le référentiel 2026-2027 recense des équipes U12-U13, U14 et U18, ainsi qu’une équipe senior féminine et du football d’animation.",
+      source: "https://monpetitclub.fr/clubs/usc-rouviere-mars-18682/"
+    },
+    "St Marseillais Uni": {
+      description: "St Marseillais Uni est une structure importante du 8e arrondissement, avec 25 équipes recensées en 2026-2027 et plusieurs terrains, dont Gaston-Flotte et Jean-Bouin. Ses équipes U15 et U16 régionales côtoient des groupes départementaux, féminins et seniors.",
+      source: "https://monpetitclub.fr/clubs/st-marseillais-uni-512/"
+    },
+    "Uspeg Mars": {
+      description: "L’USPEG Mars est un club du 10e arrondissement basé au stade Ledeuc, boulevard Mireille-Lauze. Le référentiel 2026-2027 recense douze équipes, des U12-U13 jusqu’aux U19, ainsi que des seniors.",
+      source: "https://monpetitclub.fr/clubs/uspeg-mars-230/"
+    },
+    "FC Marseille": {
+      description: "Le FC Marseille est un club affilié à la FFF dont l’adresse administrative est dans le 9e arrondissement, avec des terrains à La Martine et Pont-de-Vivaux. Le référentiel 2026-2027 recense une équipe U18 et deux équipes seniors, sans parcours de jeunes plus précoce documenté.",
+      source: "https://monpetitclub.fr/clubs/fc-marseille-201940/"
+    },
+    "SA Marseille": {
+      description: "Le SA Marseille est un club du 9e arrondissement, rattaché au secteur de la Pauline. Le référentiel FFF 2026-2027 recense deux équipes de jeunes, U14 et U15. Le parcours documenté est limité à ces catégories.",
+      source: "https://monpetitclub.fr/clubs/sa-marseille-201956/"
+    },
+    "AS La Delorme": {
+      description: "L’AS La Delorme est un club du 15e arrondissement, implanté au stade Rive-Verte. Le référentiel FFF 2026-2027 recense une équipe U12-U13. Il s’agit d’une structure de proximité avec une catégorie jeune identifiée.",
+      source: "https://monpetitclub.fr/clubs/as-la-delorme-25048/"
     },
     "FC Le Parc": {
       description: "Le FC Le Parc est un club amateur du 3e arrondissement, basé au stade Charpentier. Le référentiel FFF 2026-2027 recense sept équipes, dont des U12-U13, U14 et U16. Le parcours de jeunes documenté commence en U12.",
