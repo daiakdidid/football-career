@@ -2834,6 +2834,17 @@ function ensureCareerRivals(career) {
 }
 window.ensureCareerRivals = ensureCareerRivals;
 
+function getRivalCompetitionEffect(career) {
+  const rivals = ensureCareerRivals(career);
+  if (!rivals.length) return { averageLevel: null, gap: 0, selectionPenalty: 0, starterPenalty: 0 };
+  const averageLevel = rivals.reduce((sum, rival) => sum + Number(rival.level || 0), 0) / rivals.length;
+  const gap = averageLevel - Number(career.stats?.rating || 35);
+  return { averageLevel: Math.round(averageLevel), gap: Math.round(gap * 10) / 10,
+    selectionPenalty: clamp(gap * 0.0012, -0.025, 0.055),
+    starterPenalty: clamp(gap * 0.0010, -0.02, 0.045) };
+}
+window.getRivalCompetitionEffect = getRivalCompetitionEffect;
+
 function simulateCareerRivals(career, season) {
   return ensureCareerRivals(career).map(rival => {
     const matches = Math.max(8, Number(season.totalTeamMatches || 18));
@@ -2853,13 +2864,31 @@ window.simulateCareerRivals = simulateCareerRivals;
 
 function evaluateScoutingProfile(career, season) {
   const a = career.player.attributes || {};
+  const position = season.position || career.player.position || "Milieu";
   const technical = (Number(a.control || 0) + Number(a.technique || 0) + Number(a.dribbling || 0)) / 3;
   const decisions = (Number(a.vision || 0) + Number(a.passing || 0) + Number(a.positioning || 0) + Number(a.composure || 0)) / 4;
-  const consistency = Number(season.rating || 0) * 0.55 + Number(season.appearances || 0) / Math.max(1, Number(season.totalTeamMatches || 1)) * 45;
-  const output = Number(season.goals || 0) * (season.position === 'Attaquant' ? 1.1 : 0.7) + Number(season.assists || 0) * (season.position === 'Milieu' ? 1.1 : 0.8);
-  const score = Math.round(technical * 0.28 + decisions * 0.27 + consistency * 0.30 + Math.min(100, output * 2.2) * 0.15);
-  const concerns = []; if (technical < 48) concerns.push('maîtrise technique'); if (decisions < 48) concerns.push('lecture et choix de jeu'); if (consistency < 48) concerns.push('régularité');
-  return { score, verdict: score >= 72 ? 'Profil convaincant' : score >= 58 ? 'À suivre' : score >= 45 ? 'Encore irrégulier' : 'Niveau insuffisant pour cette détection', technical: Math.round(technical), decisions: Math.round(decisions), consistency: Math.round(consistency), concerns };
+  const tacticalKeys = position === "Défenseur" ? ["defending", "positioning", "vision", "aerial"]
+    : position === "Attaquant" ? ["positioning", "vision", "composure", "acceleration"]
+      : ["vision", "positioning", "passing", "stamina"];
+  const tactical = tacticalKeys.reduce((sum, key) => sum + Number(a[key] || 0), 0) / tacticalKeys.length;
+  const participation = Number(season.appearances || 0) / Math.max(1, Number(season.totalTeamMatches || 1));
+  const consistency = Number(season.rating || 0) * 0.62 + participation * 38;
+  const coachTrust = clamp(Number(career.coachTrust ?? 50), 0, 100);
+  const behavior = coachTrust * 0.72 + participation * 28;
+  const output = Number(season.goals || 0) * (position === "Attaquant" ? 1.1 : position === "Milieu" ? 0.75 : 0.35) +
+    Number(season.assists || 0) * (position === "Milieu" ? 1.1 : position === "Attaquant" ? 0.9 : 0.65);
+  const offensiveImpact = Math.min(100, output * 2.2);
+  const score = Math.round(technical * 0.22 + decisions * 0.22 + tactical * 0.20 +
+    consistency * 0.22 + behavior * 0.09 + offensiveImpact * 0.05);
+  const concerns = [];
+  if (technical < 48) concerns.push("maîtrise technique");
+  if (decisions < 48) concerns.push("lecture et choix de jeu");
+  if (tactical < 48) concerns.push("compréhension tactique");
+  if (consistency < 48) concerns.push("régularité");
+  if (behavior < 48) concerns.push("attitude et fiabilité");
+  return { score, verdict: score >= 72 ? "Profil convaincant" : score >= 58 ? "À suivre" : score >= 45 ? "Encore irrégulier" : "Niveau insuffisant pour cette détection",
+    technical: Math.round(technical), decisions: Math.round(decisions), tactical: Math.round(tactical),
+    consistency: Math.round(consistency), behavior: Math.round(behavior), offensiveImpact: Math.round(offensiveImpact), concerns };
 }
 window.evaluateScoutingProfile = evaluateScoutingProfile;
 
@@ -2876,7 +2905,12 @@ window.renderRecruitmentHistory = renderRecruitmentHistory;
 
 function renderRivalComparison(season) {
   const rivals = season.rivalSnapshots || []; if (!rivals.length) return '';
-  return '<section class="event-card rival-comparison"><h3>La concurrence dans ta génération</h3><p>Les autres joueurs progressent aussi. Les statistiques ne suffisent pas à elles seules pour être repéré.</p><div class="review-stats">' + rivals.map(r => '<span><strong>' + escapeHtml(r.name) + '</strong><small>' + escapeHtml(r.position) + ' · ' + r.goals + ' buts · ' + r.assists + ' passes · ' + r.starts + ' tit.</small></span>').join('') + '</div></section>';
+  const strongest = [...rivals].sort((a, b) => Number(b.level || 0) - Number(a.level || 0))[0];
+  const playerLevel = Number(season.scoutingAssessment?.score || season.rating || 0);
+  const comparison = strongest && playerLevel < Number(strongest.level || 0)
+    ? "Un concurrent affiche actuellement une évaluation supérieure. Il peut te passer devant même si tes statistiques offensives sont bonnes."
+    : "Ton évaluation globale rivalise avec les meilleurs de ta génération.";
+  return '<section class="event-card rival-comparison"><h3>La concurrence dans ta génération</h3><p>Les autres joueurs progressent aussi. ' + escapeHtml(comparison) + '</p><p><strong>Ton bilan :</strong> ' + Number(season.goals || 0) + ' buts · ' + Number(season.assists || 0) + ' passes décisives</p><div class="review-stats">' + rivals.map(r => '<span><strong>' + escapeHtml(r.name) + '</strong><small>' + escapeHtml(r.position) + ' · niveau ' + Number(r.level || 0) + ' · ' + r.goals + ' buts · ' + r.assists + ' passes · ' + r.starts + ' tit.</small></span>').join('') + '</div></section>';
 }
 window.renderRivalComparison = renderRivalComparison;
 function buildSeasonReview(season, career) {
@@ -3549,13 +3583,14 @@ function simulateSeasonScreen(careerId) {
     : 0;
   const coachTrustBefore = clamp(Number(career.coachTrust ?? 50), 0, 100);
   const coachTrustOffset = (coachTrustBefore - 50) / 400;
+  const rivalCompetition = getRivalCompetitionEffect(career);
   const positionAdaptationPenalty = career.player.positionAdaptationSeasons > 0 ? 0.06 : 0;
   const selectionRate = clamp(
     (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
     (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure -
     positionCompetitionPressure * 0.72 - squadLevelGap * 0.28 - previousRolePenalty +
-    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty +
-    clubEnvironment.selection,
+    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty -
+    rivalCompetition.selectionPenalty + clubEnvironment.selection,
     age <= 7 ? 0.42 : 0.12,
     0.97
   );
@@ -3566,8 +3601,8 @@ function simulateSeasonScreen(careerId) {
     (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
     competitionPressure * 0.55 - positionCompetitionPressure * 0.9 -
     squadLevelGap * 0.35 - previousRolePenalty * 0.7 + coachTrustOffset * 0.7 +
-    getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6 +
-    clubEnvironment.selection * 0.65,
+    getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6 -
+    rivalCompetition.starterPenalty + clubEnvironment.selection * 0.65,
     0.08,
     age <= 7 ? 0.82 : 0.88
   );
@@ -4028,6 +4063,8 @@ function simulateSeasonScreen(careerId) {
     positionCompetitionPressure: Math.round(positionCompetitionPressure * 100),
     positionNeedEstimate: clubPositionNeed,
     squadLevelGap: Math.round(squadLevelGap * 100),
+    rivalCompetition: { averageLevel: rivalCompetition.averageLevel, levelGap: rivalCompetition.gap,
+      selectionPenalty: Math.round(rivalCompetition.selectionPenalty * 1000) / 1000 },
     substitutes,
     injury: injury ? { ...injury, missedMatches } : null,
     missedMatches,
