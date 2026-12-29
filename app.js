@@ -2863,6 +2863,17 @@ function evaluateScoutingProfile(career, season) {
 }
 window.evaluateScoutingProfile = evaluateScoutingProfile;
 
+function renderRecruitmentHistory(career) {
+  const entries = (career.recruitmentHistory || []).slice(-3).reverse();
+  if (!entries.length) return "";
+  const labels = { invited: "Invitation reçue", declined: "Invitation refusée", refused: "Essai non concluant", encouraging: "Essai encourageant", accepted: "Place acceptée" };
+  return '<section class="event-card recruitment-history"><h3>Historique des détections</h3>' +
+    entries.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(labels[entry.result] || entry.result) +
+      ' <small>À ' + Number(entry.age || 0) + ' ans' + (entry.reason ? ' · ' + escapeHtml(entry.reason) : '') + '</small></p>').join('') +
+    '</section>';
+}
+window.renderRecruitmentHistory = renderRecruitmentHistory;
+
 function renderRivalComparison(season) {
   const rivals = season.rivalSnapshots || []; if (!rivals.length) return '';
   return '<section class="event-card rival-comparison"><h3>La concurrence dans ta génération</h3><p>Les autres joueurs progressent aussi. Les statistiques ne suffisent pas à elles seules pour être repéré.</p><div class="review-stats">' + rivals.map(r => '<span><strong>' + escapeHtml(r.name) + '</strong><small>' + escapeHtml(r.position) + ' · ' + r.goals + ' buts · ' + r.assists + ' passes · ' + r.starts + ' tit.</small></span>').join('') + '</div></section>';
@@ -2990,6 +3001,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
           ${renderRivalComparison(lastSeason)}
+          ${renderRecruitmentHistory(career)}
           ${lastSeason.scoutingAssessment ? `<div class="event-card scouting-assessment"><h3>Lecture des recruteurs</h3><strong>${escapeHtml(lastSeason.scoutingAssessment.verdict)} · ${lastSeason.scoutingAssessment.score}/100</strong><p>Technique : ${lastSeason.scoutingAssessment.technical}/100 · Décisions : ${lastSeason.scoutingAssessment.decisions}/100 · Régularité : ${lastSeason.scoutingAssessment.consistency}/100</p>${lastSeason.scoutingAssessment.concerns.length ? `<small>À améliorer : ${escapeHtml(lastSeason.scoutingAssessment.concerns.join(', '))}</small>` : `<small>Pas de faiblesse majeure détectée sur ces critères.</small>`}</div>` : ''}
           ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
           ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
