@@ -729,6 +729,24 @@ const { chromium } = require("playwright");
           youthOffence.age17 > youthOffence.age18)) {
       throw new Error("Le bonus offensif des jeunes doit diminuer progressivement avec l'âge : " + JSON.stringify(youthOffence));
     }
+    const ageCategoryRules = await page.evaluate(() => ({
+      age5: ageLevel(5, false, "France"),
+      age6: ageLevel(6, false, "France"),
+      age8: ageLevel(8, false, "France"),
+      age9: ageLevel(9, false, "France"),
+      age18AtProClub: ageLevel(18, true, "France"),
+      age19Pro: ageLevel(19, true, "France"),
+      age19Amateur: ageLevel(19, false, "France")
+    }));
+    if (!ageCategoryRules.age5.includes("U6") ||
+        !ageCategoryRules.age6.includes("U7") ||
+        !ageCategoryRules.age8.includes("U9") ||
+        !ageCategoryRules.age9.includes("U10") ||
+        !ageCategoryRules.age18AtProClub.includes("U19") ||
+        ageCategoryRules.age19Pro !== "Équipe professionnelle" ||
+        !ageCategoryRules.age19Amateur.includes("Seniors amateurs")) {
+      throw new Error("La catégorie doit suivre l'âge réel du joueur, y compris dans un club professionnel : " + JSON.stringify(ageCategoryRules));
+    }
     const youthProduction = await page.evaluate(() => ({
       age5: getYouthProductionFactors(5),
       age8: getYouthProductionFactors(8),
