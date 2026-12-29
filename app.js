@@ -80,6 +80,7 @@ function ensureCareerShape(career) {
   career.year ??= career.startYear + career.seasons.length;
   career.seasonNumber ??= career.status === "saison-terminee" ? Math.max(1, career.seasons.length) : career.seasons.length + 1;
   career.talent ??= 45;
+  career.trajectory ||= buildCareerTrajectory(career.talent);
   career.player.attributePotential ||= {};
   ATTRIBUTE_KEYS.forEach(key => {
     career.player.attributePotential[key] = getAttributePotential(career, key);
