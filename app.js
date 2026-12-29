@@ -2072,6 +2072,7 @@ function seasonResultScreen(careerId, decisionIndex) {
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
+          ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
           <p class="review-next"><strong>À travailler :</strong> ${escapeHtml(review.weakness)}</p>
           ${lastSeason.seasonTarget ? `<p class="review-next"><strong>Ton objectif :</strong> ${escapeHtml(lastSeason.seasonTarget.label)} · ${lastSeason.seasonTarget.achieved ? "atteint" : "non atteint"}</p>` : ""}
           ${lastSeason.decisionChoices?.[1] ? `<p class="review-next"><strong>Ton deuxième choix :</strong> ${escapeHtml(lastSeason.decisionChoices[1].title)}</p>` : ""}
