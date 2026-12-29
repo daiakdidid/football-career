@@ -296,6 +296,22 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
   };
 }
 
+function getMatchExperienceLearning(career, appearances, starts, totalMatches, rating, age) {
+  const playedShare = clamp((Number(appearances || 0) + Number(starts || 0) * 0.25) / Math.max(1, Number(totalMatches || 1)), 0, 1);
+  if (playedShare <= 0) return {};
+  const position = career?.player?.position || "Milieu";
+  const focusByPosition = {
+    "Attaquant": ["positioning", "composure", "finishing"],
+    "Milieu": ["vision", "passing", "control"],
+    "Défenseur": ["positioning", "defending", "vision"],
+    "Gardien": ["positioning", "handling", "command"]
+  };
+  const quality = clamp(Number(rating || 30) / 70, 0.55, 1.12);
+  const amount = Math.round(0.45 * playedShare * quality * 100) / 100;
+  return Object.fromEntries((focusByPosition[position] || focusByPosition["Milieu"]).map(key => [key, amount]));
+}
+window.getMatchExperienceLearning = getMatchExperienceLearning;
+
 function getYouthOpenGameFactor(age) {
   const ageNumber = Math.max(5, Number(age) || 5);
   // Chez les jeunes, les espaces sont plus nombreux et les erreurs défensives
@@ -4153,6 +4169,23 @@ function simulateSeasonScreen(careerId) {
     consecutiveClubSeasons += 1;
   }
   const clubTenure = consecutiveClubSeasons + 1;
+  // Le temps de jeu apporte aussi un apprentissage concret : les compétences
+  // travaillées dépendent du poste et restent modestes, même pour un titulaire.
+  const experienceLearning = getMatchExperienceLearning(career, appearances, starts, baseMatches, rating, age);
+  const experienceLearningSummary = [];
+  Object.entries(experienceLearning).forEach(([key, amount]) => {
+    if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
+    const before = career.player.attributes[key];
+    const previousFocus = Number(career.developmentProfile.focusCounts[key] || 0);
+    const progression = calculateAttributeProgression(career, key, amount, age, previousFocus, clubEnvironment.growth);
+    career.player.attributes[key] = clamp(Math.round((before + progression.gain) * 10) / 10, 1, progression.ceiling);
+    const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
+    if (actualGain > 0) {
+      experienceLearningSummary.push(`+${actualGain} ${skillNames[key] || key} (expérience de match)`);
+      skillGainSummary.push(`+${actualGain} ${skillNames[key] || key} en match`);
+    }
+  });
+
   const season = {
     rivalSnapshots: [],
     scoutingAssessment: null,
@@ -4200,6 +4233,7 @@ function simulateSeasonScreen(careerId) {
     },
     rating,
     skillGains: skillGainSummary,
+    experienceLearning: experienceLearningSummary,
     developmentPath: developmentIdentity.label,
     developmentFocus: developmentIdentity.focus,
     developmentMastery: Math.round(developmentIdentity.points * 10) / 10,
