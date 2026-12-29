@@ -1941,10 +1941,15 @@ function getAttributeRatings(career) {
     const potential = getAttributePotential(career, key);
     const remaining = Math.max(0, potential - raw);
     const margin = remaining >= 20 ? "Importante" : remaining >= 8 ? "Réelle" : remaining >= 3 ? "Réduite" : "Proche du plafond";
-    const chosenBy = (career?.player?.qualities || []).filter(quality =>
-      Object.prototype.hasOwnProperty.call(getQualityAttributeBonuses()[quality] || {}, key)
+    const selectedQualities = career?.player?.qualities || [];
+    const qualityBonuses = getQualityAttributeBonuses();
+    const chosenBy = selectedQualities.filter(quality =>
+      Object.prototype.hasOwnProperty.call(qualityBonuses[quality] || {}, key)
     );
-    return { key, label, value: Math.round(raw / 5 * 10) / 10, raw: Math.round(raw * 10) / 10, margin, chosenBy };
+    const primaryFor = selectedQualities.filter(quality =>
+      Object.keys(qualityBonuses[quality] || {})[0] === key
+    );
+    return { key, label, value: Math.round(raw / 5 * 10) / 10, raw: Math.round(raw * 10) / 10, margin, chosenBy, primaryFor };
   });
 }
 
@@ -1970,7 +1975,7 @@ function renderAttributePanel(career) {
         ${ratings.map(item => `
           <div class="attribute-row" style="margin:10px 0">
             <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:4px">
-              <span>${escapeHtml(item.label)}${item.chosenBy.length ? ' <small class="quality-origin">Atout : ' + escapeHtml(item.chosenBy.join(', ')) + '</small>' : ''}</span>
+              <span>${escapeHtml(item.label)}${item.primaryFor.length ? ' <small class="quality-origin">Atout principal : ' + escapeHtml(item.primaryFor.join(', ')) + '</small>' : item.chosenBy.length ? ' <small class="quality-origin">Influencé par : ' + escapeHtml(item.chosenBy.join(', ')) + '</small>' : ''}</span>
               <strong>${item.value}/20</strong>
             </div>
             <div role="meter" aria-label="${escapeHtml(item.label)}" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${item.value}" style="height:7px;background:var(--line,#e5e7eb);border-radius:8px;overflow:hidden">
