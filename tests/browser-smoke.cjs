@@ -49,6 +49,13 @@ const { chromium } = require("playwright");
 
     await page.locator(".season-review").waitFor();
     const reviewText = await page.locator(".season-review").innerText();
+    const savedState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
+    const savedCareer = savedState?.careers?.[0];
+    if (!savedCareer || savedCareer.decisions.length !== 2) throw new Error("Les deux décisions ne sont pas sauvegardées.");
+    if (!Object.keys(savedCareer.decisions[0].skills || {}).length) throw new Error("Le choix d entraînement n enregistre pas ses compétences ciblées.");
+    if (!savedCareer.developmentProfile?.choicesTaken) throw new Error("Le profil de développement ne conserve pas les choix.");
+    if (!savedCareer.seasons[0]?.skillGains?.length) throw new Error("Les compétences choisies ne produisent aucun gain enregistré.");
+    if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
 
