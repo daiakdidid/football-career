@@ -50,6 +50,14 @@ const { chromium } = require("playwright");
       const coachTrust = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 12, totalTeamMatches: 24, starts: 8, rating: 60, coachTrustChange: 7 }] });
       const teammateLink = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 12, totalTeamMatches: 24, starts: 8, rating: 60, assists: 4 }] });
       const previousChoice = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 10, totalTeamMatches: 24, starts: 5, rating: 55, decisions: ["Jouer plus juste avec mes partenaires"] }] });
+      const thirdSeasonAtClub = scene({
+        ...base, seasonNumber: 4,
+        seasons: [
+          { seasonNumber: 1, clubId: "club-1", clubName: "Club actuel", appearances: 10, totalTeamMatches: 24, starts: 5, rating: 55, clubTenure: 1 },
+          { seasonNumber: 2, clubId: "club-1", clubName: "Club actuel", appearances: 12, totalTeamMatches: 24, starts: 6, rating: 58, clubTenure: 2 },
+          { seasonNumber: 3, clubId: "club-1", clubName: "Club actuel", appearances: 15, totalTeamMatches: 24, starts: 9, rating: 62, clubTenure: 3 }
+        ]
+      });
       return {
         lowMinutes: lowMinutes.lines.some(line => line.line.includes("3 match(s) sur 24")),
         injury: injury.lines.some(line => line.line.includes("7 semaines")),
@@ -64,7 +72,7 @@ const { chromium } = require("playwright");
     if (!narrativeChecks.lowMinutes || !narrativeChecks.injury ||
         !narrativeChecks.newClub || !narrativeChecks.steady ||
         !narrativeChecks.coachTrust || !narrativeChecks.teammateLink ||
-        !narrativeChecks.previousChoice || narrativeChecks.distinctIds !== 7) {
+        !narrativeChecks.previousChoice || !narrativeChecks.thirdSeasonAtClub || narrativeChecks.distinctIds !== 8) {
       throw new Error("Les scènes narratives ne suivent pas correctement les faits de carrière : " + JSON.stringify(narrativeChecks));
     }
     const pathwayChecks = await page.evaluate(() => {
