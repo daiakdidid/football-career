@@ -30,7 +30,7 @@ const { chromium } = require("playwright");
         counts[country] = cities.length;
         for (const city of cities) {
           const location = cityToLocation(city);
-          const clubs = getAmateurClubPool(location);
+          const clubs = getStartClubOptions(location, 5);
           if (!clubs.length) missing.push({ country, city:city.city, region:city.region });
         }
       }
