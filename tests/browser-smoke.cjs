@@ -88,6 +88,25 @@ const { chromium } = require("playwright");
       throw new Error("Le choix du joueur doit produire les effets attendus sur la visibilité et la confiance.");
     }
 
+    const additionalStoryEvents = await page.evaluate(() => {
+      const detectionCareer = { age: 15, seasonNumber: 5, storyEvents: [], currentClub: {}, clubHistory: [] };
+      const strongSeason = { rating: 61, appearances: 16, starts: 11, totalTeamMatches: 24 };
+      const transferCareer = { age: 16, seasonNumber: 5, storyEvents: [], currentClub: { name: "Nouveau club" },
+        clubHistory: [{ age: 16, club: "Ancien club", nextClub: "Nouveau club" }] };
+      const transferSeason = { rating: 52, appearances: 9, starts: 4, totalTeamMatches: 22 };
+      const detection = getCareerStoryEventCandidates(detectionCareer, strongSeason).some(item => item.id === "territorial-detection");
+      const adaptation = getCareerStoryEventCandidates(transferCareer, transferSeason).some(item => item.id === "new-club-adaptation");
+      const tooYoung = getCareerStoryEventCandidates({ ...detectionCareer, age: 11 }, strongSeason).some(item => item.id === "territorial-detection");
+      const noTransfer = getCareerStoryEventCandidates({ ...transferCareer, clubHistory: [] }, transferSeason).some(item => item.id === "new-club-adaptation");
+      return { detection, adaptation, tooYoung, noTransfer,
+        detectionChoices: getCareerStoryChoices("territorial-detection").length,
+        adaptationChoices: getCareerStoryChoices("new-club-adaptation").length };
+    });
+    if (!additionalStoryEvents.detection || !additionalStoryEvents.adaptation || additionalStoryEvents.tooYoung ||
+        additionalStoryEvents.noTransfer || additionalStoryEvents.detectionChoices !== 2 || additionalStoryEvents.adaptationChoices !== 2) {
+      throw new Error("Les nouveaux événements doivent respecter l’âge, les performances et le contexte de transfert : " + JSON.stringify(additionalStoryEvents));
+    }
+
     const seniorCompetitionLabels = await page.evaluate(() => ({
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
