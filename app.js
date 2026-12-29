@@ -3052,6 +3052,7 @@ function simulateSeasonScreen(careerId) {
     clubId: career.currentClub.id,
     clubName: career.currentClub.name,
     level: career.currentClub.level,
+    seniorCompetition: age >= 18 ? getSeniorCompetitionLabel(career.currentClub) : null,
     clubEnvironment: clubEnvironment.label,
     clubEnvironmentType: clubEnvironment.type,
     position,
@@ -3253,6 +3254,7 @@ function careerOverviewScreen(careerId) {
             <div class="career-season-content">
               <strong>${escapeHtml(season.clubName)}</strong>
               <span>${escapeHtml(season.year)} · ${season.age} ans · ${escapeHtml(season.position || career.player.position)}</span>
+              ${season.age >= 18 ? `<small>Division de l’équipe première : ${escapeHtml(season.seniorCompetition || "Niveau senior non référencé")}</small>` : ""}
               <p>${season.appearances} matchs · ${season.goals} buts · ${season.assists} passes décisives</p>
               <small>${escapeHtml(season.squadRole || "Saison disputée")} · Note ${season.rating}</small>
             </div>
