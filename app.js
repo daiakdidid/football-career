@@ -1336,7 +1336,7 @@ ${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche p
           returnAfterSeasonNumber: career.seasonNumber
         };
         career.currentClub = { ...club, contact: false, loanOffer: false };
-        career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
+        career.location = locations.find(location => location.city === club.city && location.country === club.country) || cityDirectory?.[club.country]?.find(location => location.city === club.city) || career.location;
         career.loanOffers = [];
         career.interests = [];
         career.status = "debut";
