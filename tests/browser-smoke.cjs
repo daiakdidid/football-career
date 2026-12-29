@@ -74,6 +74,20 @@ const { chromium } = require("playwright");
       throw new Error("Les événements rares doivent dépendre du niveau, du contexte et d'un délai anti-répétition : " + JSON.stringify(contextualStoryEvents));
     }
 
+    const storyChoiceOptions = await page.evaluate(() => {
+      const ids = ["scout-observation", "competition-arrival", "first-team-training", "coach-review"];
+      return ids.map(id => ({ id, choices: getCareerStoryChoices(id) }));
+    });
+    if (storyChoiceOptions.length !== 4 || storyChoiceOptions.some(item =>
+      item.choices.length !== 2 || item.choices.some(choice => !choice.title || !choice.description || !Object.keys(choice.impact || {}).length)
+    )) {
+      throw new Error("Chaque événement de carrière doit proposer deux réactions avec des conséquences : " + JSON.stringify(storyChoiceOptions));
+    }
+    const scoutChoice = storyChoiceOptions.find(item => item.id === "scout-observation").choices[0];
+    if (scoutChoice.impact.exposure !== 2 || scoutChoice.impact.confidence !== 1) {
+      throw new Error("Le choix du joueur doit produire les effets attendus sur la visibilité et la confiance.");
+    }
+
     const seniorCompetitionLabels = await page.evaluate(() => ({
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
