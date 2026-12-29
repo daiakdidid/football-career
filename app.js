@@ -1678,6 +1678,37 @@ function seasonResultScreen(careerId, decisionIndex) {
   if (lastSeason?.age >= 16) loadStadiumPhotos(career.currentClub);
 }
 
+// Classe les sollicitations selon un palier sportif crédible et le bassin géographique.
+function scoreRecruitmentCandidate(career, club, playerRating) {
+  const currentReputation = Number(career.currentClub?.reputation ?? 15);
+  const targetReputation = Number(club.reputation ?? 15);
+  const step = targetReputation - currentReputation;
+  const gapToPlayer = targetReputation - Number(playerRating ?? career.stats?.rating ?? 30);
+  const distance = Number.isFinite(Number(club.distanceKm)) ? Math.max(0, Number(club.distanceKm)) : 0;
+  const stepPenalty = Math.abs(step - 7) * 1.15;
+  const abilityPenalty = Math.max(0, gapToPlayer - 12) * 2.1 +
+    Math.max(0, -gapToPlayer - 22) * 0.65;
+  const distancePenalty = Math.min(24, distance * 0.16);
+  const agePenalty = club.academy && career.age < 10 ? 18 : 0;
+  return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty;
+}
+
+function chooseRecruitmentCandidate(career, candidates, playerRating) {
+  if (!candidates?.length) return null;
+  const ranked = candidates
+    .map(club => ({ club, score: scoreRecruitmentCandidate(career, club, playerRating) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+  const weights = ranked.map(item => Math.max(1, item.score - ranked[ranked.length - 1].score + 1));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  let roll = Math.random() * total;
+  for (let index = 0; index < ranked.length; index += 1) {
+    roll -= weights[index];
+    if (roll <= 0) return ranked[index].club;
+  }
+  return ranked[0].club;
+}
+
 function simulateSeasonScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -1960,7 +1991,7 @@ function simulateSeasonScreen(careerId) {
         club.reputation >= (career.currentClub.reputation || 0) + 8
       );
       if (rating >= 48 && starts >= 5 && betterOptions.length) {
-        requestedCandidate = randomItem(betterOptions);
+        requestedCandidate = chooseRecruitmentCandidate(career, betterOptions, rating);
       } else {
         eventParts.push("Tu as demandé un essai dans un club supérieur, mais aucun club adapté n'a donné suite cette saison. Tu restes dans ton club.");
       }
@@ -1987,7 +2018,7 @@ function simulateSeasonScreen(careerId) {
       career.lastAcademyContactAge = age;
       eventParts.push(`${requestedCandidate.name} te propose un essai. Tu restes libre de l'accepter ou de le refuser.`);
     } else if (!career.pendingRecruitmentRequest && localCandidates.length) {
-      const candidate = randomItem(localCandidates);
+      const candidate = chooseRecruitmentCandidate(career, localCandidates, rating);
       const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
         clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
         clamp(0.65 + (rating - 38) / 30, 0.35, 1.2) *
