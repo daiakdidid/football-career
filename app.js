@@ -878,7 +878,7 @@ function decisionTemplates(age, career = null) {
     ]
   ];
   const trainingTitles=["Ce que je veux améliorer","Le travail de la semaine","Un point à développer","Mon prochain cap"];
-  const training={title:trainingTitles[(season-1)%4],choices:trainingSets[(season-1)%4].map(x=>({...x}))};
+  const training={version:3,title:trainingTitles[(season-1)%4],choices:trainingSets[(season-1)%4].map(x=>({...x}))};
   const goals=age<=10?2:age<=14?4:6, assists=age<=10?1:age<=14?3:4;
   const secondSets=[
     {title:"Quelle place veux-tu prendre dans l'équipe ?",choices:[
@@ -925,8 +925,8 @@ function getSeasonDecisionSet(career) {
   const firstDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 0
   );
-  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.title !== "Ton axe d'entraînement") {
-    career.decisionSets[key][0] = decisionTemplates(career.age, career)[0];
+  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 3) {
+    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 3 };
     saveState();
   }
   const secondDecisionAlreadyMade = career.decisions.some(item =>
@@ -1116,15 +1116,15 @@ function simulateSeasonScreen(careerId) {
   const teamChanceFactor = clamp(0.78 + (clubReputation - 20) / 140, 0.62, 1.28);
   const fatigueAvailability = clamp(1 - Math.max(0, effect("fatigue") - effect("recovery")) * 0.035, 0.55, 1);
   const selectionRate = clamp(
-    0.42 + (ratingBefore - 35) / 150 + (clubReputation - 20) / 260 + effect("confidence") / 45,
-    0.12,
-    0.96
+    (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 + (clubReputation - 20) / 320 + effect("confidence") / 55,
+    age <= 7 ? 0.58 : 0.18,
+    0.97
   );
   const appearances = Math.max(0, Math.min(baseMatches, Math.round(baseMatches * selectionRate * fatigueAvailability)));
   const startingRate = clamp(
-    0.22 + (ratingBefore - 30) / 135 + effect("playingTime") / 24 - effect("fatigue") / 38,
-    0.05,
-    0.88
+    (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 + effect("playingTime") / 26 - effect("fatigue") / 42,
+    0.12,
+    age <= 7 ? 0.82 : 0.88
   );
   const starts = Math.min(appearances, Math.round(appearances * startingRate));
   const substitutes = Math.max(0, appearances - starts);
@@ -1369,8 +1369,10 @@ function simulateSeasonScreen(careerId) {
     level: career.currentClub.level,
     position,
     positionChange: career.pendingPositionChange || null,
+    totalTeamMatches: baseMatches,
     appearances,
     starts,
+    substitutes,
     goals,
     assists,
     rating,
