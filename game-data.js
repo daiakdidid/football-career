@@ -1131,6 +1131,78 @@ window.FOOTBALL_GAME_DATA = {
     "SC Paderborn 07": {
       description: "Le SC Paderborn 07 est issu de plusieurs fusions de clubs locaux, la forme actuelle datant de 1985. Le club a connu plusieurs promotions jusqu'à la Bundesliga et représente une structure professionnelle de taille moyenne en Rhénanie-du-Nord-Westphalie. Dans une région très dense en clubs, son recrutement doit être sélectif et ses jeunes doivent progresser dans une concurrence importante.",
       source: "https://www.scp07.de/"
+    },
+    "VfL Wolfsburg": {
+      description: "Créé en 1945 dans la ville-usine de Wolfsburg, le VfL est étroitement lié à Volkswagen. Champion d'Allemagne en 2009, il dispose d'une structure professionnelle solide et d'une académie organisée. Son recrutement est national et international, ce qui rend l'accès aux équipes de jeunes très concurrentiel malgré un bassin local moins vaste que celui des grandes métropoles.",
+      source: "https://www.vfl-wolfsburg.de/"
+    },
+    "1. FC Heidenheim 1846": {
+      description: "Le 1. FC Heidenheim est issu d'une longue tradition sportive locale et a pris son indépendance footballistique en 2007. Sa progression rapide l'a conduit de la Regionalliga à la Bundesliga en 2023, un parcours remarquable pour une ville de taille modeste. Le club fonctionne avec des moyens plus mesurés que les grands centres, mais son niveau professionnel exige déjà une sélection très rigoureuse.",
+      source: "https://www.fc-heidenheim.de/"
+    },
+    "FC St. Pauli": {
+      description: "Fondé en 1910 dans le quartier portuaire de Hambourg, le FC St. Pauli possède une identité populaire et culturelle très marquée. Le club est revenu en Bundesliga en 2024 avant d'être relégué en 2026. Son environnement de formation est celui d'un club professionnel urbain, dans une ville où le HSV et de nombreuses structures locales se disputent les jeunes talents.",
+      source: "https://www.fcstpauli.com/"
+    },
+    "Hannover 96": {
+      description: "Fondé en 1896, Hannover 96 est un club historique de Basse-Saxe, champion d'Allemagne en 1938 et 1954. Son académie recrute dans un large bassin régional et s'appuie sur une longue expérience du football professionnel. Le club est une option de haut niveau pour les jeunes de la région, mais la concurrence pour les postes et les places en équipes supérieures est importante.",
+      source: "https://www.hannover96.de/"
+    },
+    "SV Darmstadt 98": {
+      description: "Fondé en 1898, le SV Darmstadt 98 est un club traditionnel de Hesse, surnommé les Lilien. Il a connu plusieurs remontées spectaculaires vers la Bundesliga, notamment après des périodes difficiles. Sa structure professionnelle est de taille moyenne, avec un recrutement régional et national ; la progression d'un jeune dépend de son adaptation au football senior et de la stabilité sportive du club.",
+      source: "https://www.sv98.de/"
+    },
+    "1. FC Kaiserslautern": {
+      description: "Fondé en 1900, le 1. FC Kaiserslautern est l'un des clubs historiques du football allemand, quadruple champion national et champion de Bundesliga dès son retour dans l'élite en 1998. Le club est fortement ancré dans la Rhénanie-Palatinat et joue au Fritz-Walter-Stadion. Son prestige historique attire des joueurs, mais la situation sportive actuelle et la concurrence interne restent déterminantes.",
+      source: "https://www.fck.de/"
+    },
+    "Hertha BSC": {
+      description: "Fondé en 1892, Hertha BSC est le grand club historique de Berlin, double champion d'Allemagne avant la création de la Bundesliga. Sa situation dans la capitale lui donne accès à un bassin de joueurs considérable, mais aussi à une concurrence locale très forte. Le club possède une structure de formation reconnue, et l'intégration dans ses équipes exige un niveau technique et athlétique élevé.",
+      source: "https://www.herthabsc.com/"
+    },
+    "1. FC Nürnberg": {
+      description: "Fondé en 1900, le 1. FC Nürnberg est un club historique de Bavière, neuf fois champion d'Allemagne avant l'ère moderne de la Bundesliga. Son histoire et sa base populaire en font une institution régionale. Sa formation recrute dans une zone où le Bayern et plusieurs clubs professionnels sont également actifs ; les jeunes doivent se distinguer pour accéder aux équipes supérieures.",
+      source: "https://www.fcn.de/"
+    },
+    "VfL Bochum 1848": {
+      description: "Fondé en 1848 comme association sportive, le VfL Bochum est un club emblématique de la Ruhr, longtemps habitué aux divisions professionnelles. Son équipe première a connu plusieurs promotions et relégations, tandis que son recrutement s'inscrit dans un bassin très dense en clubs. La proximité de Dortmund, Schalke et Essen augmente la concurrence pour les jeunes joueurs.",
+      source: "https://www.vfl-bochum.de/"
+    },
+    "Karlsruher SC": {
+      description: "Le Karlsruher SC est né en 1952 de la fusion de plusieurs clubs locaux et représente une place forte du Bade-Wurtemberg. Son histoire comprend un titre de champion d'Allemagne remporté par le Karlsruher FV avant la création du club actuel et des campagnes européennes marquantes dans les années 1990. Son centre de formation évolue dans une région très compétitive, notamment face à Stuttgart et Hoffenheim.",
+      source: "https://www.ksc.de/"
+    },
+    "SG Dynamo Dresden": {
+      description: "Fondé en 1953 en Allemagne de l'Est, le Dynamo Dresden est un club historique de Saxe, huit fois champion de RDA. Il possède une base de supporters importante et une identité régionale forte. Son retour en 2. Bundesliga en 2026-2027 s'inscrit dans une longue reconstruction après les changements de système du football allemand. La formation reste une voie exigeante dans un club à forte attente populaire.",
+      source: "https://www.dynamo-dresden.de/"
+    },
+    "Holstein Kiel": {
+      description: "Fondé en 1900, Holstein Kiel est le club majeur du Schleswig-Holstein et a remporté le championnat d'Allemagne en 1912. Il a découvert la Bundesliga en 2024, puis retrouvé la deuxième division en 2026. Son recrutement s'appuie sur le nord du pays, avec une concurrence régionale du Werder, de Hambourg et de St. Pauli. Son statut professionnel ne signifie pas que les places de formation sont nombreuses.",
+      source: "https://www.holstein-kiel.de/"
+    },
+    "DSC Arminia Bielefeld": {
+      description: "Fondé en 1905, Arminia Bielefeld est un club traditionnel de Westphalie, connu pour ses nombreuses promotions et relégations entre divisions professionnelles. Il dispose d'une identité régionale forte et d'une structure de formation adaptée au football professionnel. Dans le bassin très dense de Rhénanie-du-Nord-Westphalie, les jeunes sont en concurrence avec de nombreux clubs de haut niveau.",
+      source: "https://www.arminia.de/"
+    },
+    "1. FC Magdeburg": {
+      description: "Fondé en 1965 en Allemagne de l'Est, le 1. FC Magdeburg a remporté la Coupe des vainqueurs de coupe européenne en 1974 et plusieurs titres de RDA. Après la réunification, le club a connu une longue reconstruction avant de retrouver les divisions professionnelles. Il bénéficie d'un fort ancrage régional en Saxe-Anhalt, où il constitue une destination majeure pour les jeunes talents locaux.",
+      source: "https://1.fc-magdeburg.de/"
+    },
+    "Eintracht Braunschweig": {
+      description: "Fondé en 1895, l'Eintracht Braunschweig est un club historique de Basse-Saxe, champion d'Allemagne en 1967. Il a alterné entre les divisions professionnelles et cherche régulièrement à stabiliser sa place dans l'élite du football allemand. Son bassin de recrutement régional est partagé avec Hannover, Wolfsburg et plusieurs clubs voisins, ce qui rend la détection concurrentielle.",
+      source: "https://www.eintracht.com/"
+    },
+    "SpVgg Greuther Fürth": {
+      description: "La SpVgg Greuther Fürth est née en 1996 de la fusion du TSV Vestenbergsgreuth et de la SpVgg Fürth, club trois fois champion d'Allemagne dans les années 1910. Elle représente la région de Franconie et joue au Sportpark Ronhof, l'un des stades historiques du pays. Sa structure professionnelle est de taille modeste, avec une formation tournée vers le bassin local et régional.",
+      source: "https://www.sgf1903.de/"
+    },
+    "FC Energie Cottbus": {
+      description: "Fondé en 1966 en Allemagne de l'Est, Energie Cottbus est le principal club du sud du Brandebourg. Il a atteint la Bundesliga à deux reprises et possède une expérience importante du football professionnel malgré des périodes passées dans les divisions régionales. Son éloignement des grands centres de l'ouest allemand peut favoriser un recrutement régional, mais les moyens et les besoins sportifs restent ceux d'un club professionnel de deuxième niveau.",
+      source: "https://www.fcenergie.de/"
+    },
+    "VfL Osnabrück": {
+      description: "Fondé en 1899, le VfL Osnabrück est un club traditionnel de Basse-Saxe, associé au stade Bremer Brücke et à un public très fidèle. Il a évolué de nombreuses saisons dans les divisions professionnelles et connaît régulièrement des changements de niveau. Sa formation et son recrutement s'inscrivent dans le nord-ouest allemand, avec une concurrence de clubs comme Brême, Hanovre et Münster.",
+      source: "https://www.vfl.de/"
     }
   },
   accreditedTrainingCenters: {
