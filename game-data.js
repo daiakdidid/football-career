@@ -243,6 +243,26 @@ window.FOOTBALL_GAME_DATA = {
     "Amiens SC": {
       description: "Amiens SC dispose d'un centre de formation agréé par la FFF et s'est classé 2e parmi les centres de Ligue 2 dans le classement d'efficacité 2025-2026. Cette performance donne du poids à sa filière de formation, mais elle ne signifie pas que chaque joueur recruté accédera au groupe professionnel. La concurrence et les évaluations par catégorie restent déterminantes.",
       source: "https://ligue1.com/fr/articles/l1_article_5429-classement-centres-de-formation-2025-2026"
+    },
+    "Arsenal": {
+      description: "Hale End est l'académie historique d'Arsenal. Le club documente un parcours de pré-académie dès les catégories U7, puis une progression vers les équipes d'âge et les installations de London Colney. Bukayo Saka a rejoint Hale End à huit ans avant de devenir un joueur majeur de l'équipe première : c'est un exemple de réussite, pas une trajectoire garantie pour les jeunes recrutés.",
+      source: "https://www.arsenal.com/news/bukayo-saka-signs-new-long-term-contract-aFcin3f65ht4"
+    },
+    "Manchester City": {
+      description: "La City Football Academy est intégrée à l'Etihad Campus et accueille les équipes de jeunes ainsi que les équipes professionnelles. Le site dispose de terrains d'académie et d'espaces intérieurs dédiés à l'entraînement. Le cadre matériel est de très haut niveau, mais la concurrence pour atteindre l'équipe première est particulièrement forte.",
+      source: "https://www.mancity.com/football-programs/summer-residential/who-we-are/train-at-the-cfa/"
+    },
+    "Everton": {
+      description: "Finch Farm est le site d'entraînement de l'académie et de l'équipe première d'Everton. Le club y organise notamment le recrutement local et régional des jeunes, avec un suivi spécifique des catégories U9 à U12. Cette politique de détection territoriale ne signifie pas que les candidatures spontanées débouchent sur un essai : l'identification et l'évaluation restent encadrées.",
+      source: "https://careers.evertonfc.com/job/1002366"
+    },
+    "Aston Villa": {
+      description: "Bodymoor Heath accueille les équipes et l'académie d'Aston Villa. Le club y a ouvert un High Performance Centre utilisé par les équipes masculines, féminines et les jeunes de l'académie. L'environnement est professionnel et les installations sont pensées pour la performance ; l'accès à une place dans l'académie reste une sélection sportive.",
+      source: "https://www.avfc.co.uk/news/2021/may/The-Duke-of-Cambridge-opens-new-High-Performance-Centre/"
+    },
+    "Leeds United": {
+      description: "L'académie de Leeds s'appuie notamment sur le site de Thorp Arch. Le club suit des joueurs dans plusieurs catégories et fait progresser certains jeunes vers les U21 puis le groupe professionnel. Le parcours de Sam Alker, passé des U18 aux U21 avant de signer son premier contrat professionnel en 2026, illustre une voie possible mais sélective.",
+      source: "https://www.leedsunited.com/en/news/sam-alker-signs-two-year-deal"
     }
   },
   accreditedTrainingCenters: {
