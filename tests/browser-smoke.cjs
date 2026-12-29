@@ -45,7 +45,9 @@ const { chromium } = require("playwright");
         throw new Error("Aucune ville sélectionnable pour " + country);
       }
     }
-    await page.locator('[data-location-kind="random"]').click();
+    await page.locator('[data-location-kind="city"]').click();
+    await page.locator("#city-country").selectOption("France");
+    await page.locator("#start-city").selectOption("Nice");
     await page.locator("#firstName").fill("Test");
     await page.locator("#lastName").fill("Navigateur");
     await page.locator("#startAge").fill("5");
@@ -53,12 +55,12 @@ const { chromium } = require("playwright");
     await page.locator("[data-quality]").nth(1).click();
     await page.getByRole("button", { name: "Générer mon départ" }).click();
     await page.getByText("Test Navigateur", { exact: true }).waitFor();
-    if (!(await page.getByText(/vit à/).count())) throw new Error("La scène de départ ne raconte pas le lieu de vie du joueur.");
+    if (!(await page.getByText(/vit à Nice/).count())) throw new Error("La scène de départ ne cite pas la ville de résidence choisie.");
     await page.getByRole("button", { name: "Découvrir les clubs disponibles" }).click();
 
     const clubs = page.locator(".club-button");
     await clubs.first().waitFor();
-    if (await clubs.count() < 1) throw new Error("Aucun club proposé au départ.");
+    if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
     await clubs.first().click();
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
