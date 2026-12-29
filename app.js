@@ -2371,14 +2371,29 @@ function simulateSeasonScreen(careerId) {
   const controlFactor = clamp(0.88 + (attributes.control - 35) / 190, 0.68, 1.25);
   const techniqueFactor = clamp(0.9 + (attributes.technique - 35) / 210, 0.72, 1.22);
   const traitFactor = (name, bonus) => traits.includes(name) ? bonus : 1;
-  const goalChance = clamp(goalBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
+  // Le rôle spécialisé nuance les occasions : il ne remplace jamais le poste,
+  // le niveau, l'âge ou les qualités individuelles du joueur.
+  const specialty = getPositionSpecialty(position, attributes);
+  const specialtyRateFactors = {
+    "Buteur": { goals: 1.16, assists: 0.88 },
+    "Ailier": { goals: 0.94, assists: 1.18 },
+    "Attaquant de soutien": { goals: 0.91, assists: 1.16 },
+    "Meneur de jeu": { goals: 0.84, assists: 1.22 },
+    "Milieu récupérateur": { goals: 0.82, assists: 0.92 },
+    "Relayeur": { goals: 0.96, assists: 1.08 },
+    "Défenseur central": { goals: 0.88, assists: 0.84 },
+    "Latéral": { goals: 0.86, assists: 1.16 },
+    "Profil polyvalent": { goals: 1, assists: 1 }
+  };
+  const specialtyRates = specialtyRateFactors[specialty?.name] || { goals: 1, assists: 1 };
+  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
     (position === "Attaquant" ? paceFactor : 1) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, age <= 6 ? 0.38 : 0.32);
-  const assistChance = clamp(assistBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
+  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
     traitFactor("Dribbleur", 1.035), 0.001, age <= 6 ? 0.30 : 0.22);
@@ -2695,9 +2710,12 @@ function simulateSeasonScreen(careerId) {
     missedMatches,
     goals,
     assists,
+    specialty: specialty?.name || null,
     scoringContext: {
       ageFactor: ageScoringFactor,
-      levelFactor: levelScoringFactor
+      levelFactor: levelScoringFactor,
+      specialtyGoalFactor: specialtyRates.goals,
+      specialtyAssistFactor: specialtyRates.assists
     },
     rating,
     skillGains: skillGainSummary,
