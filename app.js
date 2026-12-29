@@ -2781,9 +2781,19 @@ window.renderSeasonMatchdayAtmosphere = renderSeasonMatchdayAtmosphere;
 function ensureCareerRivals(career) {
   career.rivals ||= [];
   if (Number(career.age || 0) < 8 || career.rivals.length) return career.rivals;
+  const country = career.location?.country || career.currentClub?.country || "France";
+  const namePools = {
+    France: [["Adam", "Nielsen"], ["Emil", "Larsen"]],
+    Angleterre: [["Adam", "Taylor"], ["Ethan", "Walker"]],
+    Italie: [["Luca", "Rossi"], ["Matteo", "Bianchi"]],
+    Espagne: [["Adrián", "García"], ["Pablo", "Martín"]],
+    Allemagne: [["Lukas", "Müller"], ["Jonas", "Weber"]]
+  };
+  const names = namePools[country] || namePools.France;
+  const startingAge = Number(career.age || 8);
   career.rivals = [
-    { id: 'youth-rival-1', firstName: 'Adam', lastName: 'Nielsen', position: 'Attaquant', style: 'Très compétitif, efficace devant le but', level: Math.min(82, Number(career.talent || 45) + 5), consistency: 0.78, seasons: [] },
-    { id: 'youth-rival-2', firstName: 'Emil', lastName: 'Larsen', position: 'Milieu', style: 'Technique, régulier et créatif', level: Math.min(82, Number(career.talent || 45) + 1), consistency: 0.86, seasons: [] }
+    { id: "youth-rival-1", firstName: names[0][0], lastName: names[0][1], position: "Attaquant", style: "Très compétitif, efficace devant le but", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 5), consistency: 0.78, seasons: [] },
+    { id: "youth-rival-2", firstName: names[1][0], lastName: names[1][1], position: "Milieu", style: "Technique, régulier et créatif", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 1), consistency: 0.86, seasons: [] }
   ];
   return career.rivals;
 }
@@ -2792,8 +2802,10 @@ window.ensureCareerRivals = ensureCareerRivals;
 function simulateCareerRivals(career, season) {
   return ensureCareerRivals(career).map(rival => {
     const matches = Math.max(8, Number(season.totalTeamMatches || 18));
-    rival.level = Math.min(88, Number(rival.level || 40) + (rival.age <= 12 ? 1.8 : rival.age <= 16 ? 1.1 : 0.45) * (0.65 + rival.consistency * 0.55));
-    rival.age = Number(season.age || career.age || 8);
+    const currentAge = Number(season.age || career.age || rival.age || 8);
+    const growth = currentAge <= 12 ? 1.8 : currentAge <= 16 ? 1.1 : currentAge <= 20 ? 0.55 : 0.25;
+    rival.level = Math.min(88, Number(rival.level || 40) + growth * (0.65 + rival.consistency * 0.55));
+    rival.age = currentAge;
     const appearances = Math.round(matches * Math.max(0.42, Math.min(0.96, 0.58 + rival.consistency * 0.28 + (rival.level - 50) * 0.002)));
     const goals = Math.max(0, Math.round(appearances * (rival.position === 'Attaquant' ? 1 : 0.58) * rival.level / 100 * (0.20 + rival.consistency * 0.12) + (Math.random() - 0.5) * 2));
     const assists = Math.max(0, Math.round(appearances * (rival.position === 'Milieu' ? 0.20 : 0.10) * rival.level / 100 + (Math.random() - 0.5) * 2));
@@ -3749,13 +3761,18 @@ function simulateSeasonScreen(careerId) {
       age >= (item.minContactAge ?? 10) && age <= (item.maxContactAge ?? 17)
     );
     eligibleAcademies.forEach((academy, index) => {
+      const scoutingAssessment = evaluateScoutingProfile(career, {
+        position, rating, appearances, totalTeamMatches: baseMatches, goals, assists, defensiveContribution
+      });
       const requiredRating = age < 10 ? 48 : 44 + (age - 10) * 1.6;
-      if (rating < requiredRating || starts < 5) return;
+      if (rating < requiredRating || starts < 5 || scoutingAssessment.score < 42) return;
       const academyContact = makeClub(academy.name, career.location, age, index, {
         type: "academy", academy: true, recruitmentType: "training-center",
         stadium: academy.stadium, level: academy.level,
         reputation: 75, contact: true, contactAge: age,
-        trialChance: clamp(0.2 + (rating - requiredRating) * 0.02 + playingTimeRate * 0.12 + (career.coachTrust - 50) * 0.002, 0.1, 0.75)
+        scoutingScore: scoutingAssessment.score,
+        scoutingVerdict: scoutingAssessment.verdict,
+        trialChance: clamp(0.16 + (rating - requiredRating) * 0.018 + playingTimeRate * 0.10 + (career.coachTrust - 50) * 0.002 + (scoutingAssessment.score - 50) * 0.0025, 0.08, 0.72)
       });
       academyCandidates.push(academyContact);
       localCandidates.push(academyContact);
@@ -3803,8 +3820,9 @@ function simulateSeasonScreen(careerId) {
         0.026 * academyAgeFactor * exposure * (career.talent / 60) *
         clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
         clamp(0.7 + (rating - 44) / 28, 0.35, 1.25) *
-        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18),
-        0.003, 0.065
+        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18) *
+        clamp(0.72 + scoutingAssessment.score / 180, 0.85, 1.25),
+        0.002, 0.065
       ) : 0;
       if (academyCandidate && Math.random() < academyContactChance) {
         career.lastAcademyContactAge = age;
