@@ -324,7 +324,10 @@ const { chromium } = require("playwright");
       throw new Error("Les environnements de club ne produisent pas de conséquences sportives distinctes.");
     }
 
-    await page.getByRole("button", { name: "Nouvelle carrière" }).click();
+    // Repart d’un écran d’accueil propre après les audits exécutés dans la page.
+    await page.reload();
+    await page.locator('[data-action="create"]').waitFor({ state: "visible" });
+    await page.locator('[data-action="create"]').click();
     await page.locator('[data-location-kind="city"]').click();
     for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
       await page.locator("#city-country").selectOption(country);
