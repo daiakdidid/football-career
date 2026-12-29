@@ -145,7 +145,7 @@ function getQualityAttributeBonuses() {
     "Intelligent": { vision: 12, passing: 5, composure: 4, positioning: 3 },
     "Vif d'esprit": { vision: 12, technique: 5, agility: 4, control: 3 },
     "Observateur": { vision: 12, positioning: 6, composure: 4, reflexes: 4 },
-    "Leadership": { command: 15, defending: 5, vision: 5, composure: 3 },
+    "Leadership": { command: 15, vision: 12, defending: 5, composure: 3 },
     "Polyvalent": { control: 12, passing: 5, defending: 5, stamina: 4, technique: 4, vision: 4 }
   };
 }
