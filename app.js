@@ -280,13 +280,17 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
   const repetitionBonus = clamp(Math.max(0, Number(previousFocus) || 0) * 0.035, 0, 0.30);
   const current = Number(career?.player?.attributes?.[key] || 0);
   const ceiling = getAttributePotential(career, key);
+  // Les derniers points avant le plafond individuel demandent davantage de temps :
+  // la progression ralentit progressivement, sans devenir impossible trop tôt.
+  const remainingPotential = Math.max(0, ceiling - current);
+  const ceilingProximityFactor = 0.35 + 0.65 * clamp(remainingPotential / 18, 0, 1);
   const trajectory = career?.trajectory?.id || "classic";
   const trajectoryFactor = trajectory === "ambitious" && age <= 17 ? 1.055
     : trajectory === "atypical" && age >= 16 ? 1.09
       : trajectory === "atypical" && age <= 12 ? 0.96 : 1;
-  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor);
+  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor);
   return {
-    gain: Math.round(Math.max(0, Math.min(1.5, rawGain, ceiling - current)) * 10) / 10,
+    gain: Math.round(Math.max(0, Math.min(1.5, rawGain, remainingPotential)) * 10) / 10,
     ceiling,
     remaining: Math.max(0, Math.round((ceiling - current) * 10) / 10)
   };
