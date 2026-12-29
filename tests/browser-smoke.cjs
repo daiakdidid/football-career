@@ -155,9 +155,16 @@ const { chromium } = require("playwright");
     if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
     await clubs.first().click();
     const attributePanel = await page.locator(".attribute-panel").innerText();
-    for (const label of ["Vitesse", "Endurance", "Puissance", "Contrôle de balle", "Technique", "Qualité de passe", "Vision du jeu", "Finition", "Défense", "Accélération", "Agilité", "Dribble", "Jeu aérien", "Placement", "Sang-froid"]) {
+    const displayedPosition = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem("football-career-v1"));
+      return saved?.careers?.[0]?.player?.position || "Milieu";
+    });
+    const expectedAttributes = displayedPosition === "Gardien"
+      ? ["Réflexes", "Prises de balle", "Détente et plongeons", "Placement", "Commandement", "Jeu au pied", "Agilité", "Sang-froid", "Relance", "Lecture du jeu", "Puissance", "Endurance"]
+      : ["Vitesse", "Endurance", "Puissance", "Contrôle de balle", "Technique", "Qualité de passe", "Vision du jeu", "Finition", "Défense", "Accélération", "Agilité", "Dribble", "Jeu aérien", "Placement", "Sang-froid"];
+    for (const label of expectedAttributes) {
       if (!attributePanel.includes(label) || !attributePanel.includes("/20")) {
-        throw new Error("La fiche joueur ne présente pas correctement la compétence " + label);
+        throw new Error("La fiche joueur ne présente pas correctement la compétence " + label + " pour le poste " + displayedPosition);
       }
     }
     const scaleCheck = await page.evaluate(() => getAttributeRatings({
