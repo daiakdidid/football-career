@@ -90,7 +90,13 @@ const { chromium } = require("playwright");
         ["Pierrefitte-sur-Seine", "Pierrefitte Football Club"],
         ["Fontenay-en-Parisis", "Fontenay-en-Parisis FC"],
         ["Villepreux", "Villepreux FC"],
-        ["Chessy", "Val d'Europe FC"]
+        ["Chessy", "Val d'Europe FC"],
+        ["Aubervilliers", "FCM Aubervilliers"],
+        ["Bondy", "AS Bondy Football"],
+        ["Bondy", "JS Bondy"],
+        ["Montfermeil", "FC Montfermeil"],
+        ["Massy", "FC Massy 91"],
+        ["Massy", "Maccabi Massy"]
       ];
       const cityNames = new Set((cityDirectory.France || []).map(city => city.city));
       const missing = [];
@@ -122,7 +128,13 @@ const { chromium } = require("playwright");
         ["Montrouge", "Montrouge FC 92", 6],
         ["Villepreux", "Villepreux FC", 5],
         ["Chessy", "Val d'Europe FC", 5],
-        ["Fontenay-en-Parisis", "Fontenay-en-Parisis FC", 5]
+        ["Fontenay-en-Parisis", "Fontenay-en-Parisis FC", 5],
+        ["Aubervilliers", "FCM Aubervilliers", 5],
+        ["Bondy", "AS Bondy Football", 5],
+        ["Bondy", "JS Bondy", 5],
+        ["Montfermeil", "FC Montfermeil", 11],
+        ["Massy", "FC Massy 91", 5],
+        ["Massy", "Maccabi Massy", 7]
       ];
       return expected.map(([city, club, age]) => {
         const location = locations.find(item => item.city === city && item.country === "France");
@@ -134,7 +146,7 @@ const { chromium } = require("playwright");
     }
     const idfDistrictCoverage = await page.evaluate(() => {
       const departments = ["Paris", "Seine-et-Marne", "Yvelines", "Essonne", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne", "Val-d'Oise"];
-      const represented = new Set(locations.filter(item => item.country === "France" && item.amateurRegion === "Île-de-France").map(item => item.city === "Paris" ? "Paris" : item.region));
+      const represented = new Set(locations.filter(item => item.country === "France" && (item.amateurRegion === "Île-de-France" || (item.city === "Paris" && item.region === "Île-de-France"))).map(item => item.city === "Paris" ? "Paris" : item.region));
       return { departments, missing: departments.filter(name => !represented.has(name)) };
     });
     if (idfDistrictCoverage.missing.length) {
