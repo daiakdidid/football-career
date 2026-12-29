@@ -358,7 +358,7 @@ const { chromium } = require("playwright");
     await page.getByRole("button", { name: "Générer mon départ" }).click();
     await page.getByText("Test Navigateur", { exact: true }).waitFor();
     if (!(await page.getByText(/vit à Nice/).count())) throw new Error("La scène de départ ne cite pas la ville de résidence choisie.");
-    await page.getByRole("button", { name: "Découvrir les clubs disponibles" }).click();
+    await page.getByRole("button", { name: "Voir les clubs" }).click();
 
     const clubs = page.locator(".club-button");
     await clubs.first().waitFor();
@@ -551,7 +551,7 @@ const { chromium } = require("playwright");
     await page.reload();
     await page.getByRole("button", { name: "Continuer une carrière" }).click();
 
-    await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
+    await page.getByRole("button", { name: "Commencer la saison" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
     const firstDecisionCard = page.locator(".choice-button").first();
     const firstDecisionText = await firstDecisionCard.innerText();
@@ -606,7 +606,7 @@ const { chromium } = require("playwright");
     for (let seasonIndex = 1; seasonIndex < 3; seasonIndex += 1) {
       await page.getByRole("button", { name: "Choisir la suite de ma carrière" }).click();
       await page.locator(".club-button").first().click();
-      await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
+      await page.getByRole("button", { name: "Commencer la saison" }).click();
       await page.getByRole("button", { name: "Faire mon premier choix" }).click();
       const trainingChoice = page.locator("[data-choice]").first();
       // Les chapitres narratifs de début de saison peuvent précéder l'affichage
@@ -675,7 +675,7 @@ const { chromium } = require("playwright");
     await page.locator("[data-quality]").nth(0).click();
     await page.locator("[data-quality]").nth(1).click();
     await page.getByRole("button", { name: "Générer mon départ" }).click();
-    await page.getByRole("button", { name: "Découvrir les clubs disponibles" }).click();
+    await page.getByRole("button", { name: "Voir les clubs" }).click();
     await page.locator(".club-button").first().waitFor();
     await page.locator(".club-button").first().click();
     await page.evaluate(baseline => {
@@ -702,7 +702,7 @@ const { chromium } = require("playwright");
         await page.getByRole("button", { name: "Choisir la suite de ma carrière" }).click();
         await page.locator(".club-button").first().click();
       }
-      await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
+      await page.getByRole("button", { name: "Commencer la saison" }).click();
       await page.getByRole("button", { name: "Faire mon premier choix" }).click();
       const trainingChoice = ["train-dribble", "train-defend", "train-recovery"][seasonIndex];
       await page.locator('[data-choice="' + trainingChoice + '"]').click();
