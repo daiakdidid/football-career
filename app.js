@@ -3357,6 +3357,15 @@ function renderLegendaryMoments(moments, compact = false) {
 }
 window.renderLegendaryMoments = renderLegendaryMoments;
 
+function getAcademyRecruitmentAgeFactor(age) {
+  const value = Number(age || 0);
+  if (value >= 10 && value <= 12) return 0.55;
+  if (value >= 13 && value <= 15) return 1;
+  if (value >= 16 && value <= 17) return 0.72;
+  return 0;
+}
+window.getAcademyRecruitmentAgeFactor = getAcademyRecruitmentAgeFactor;
+
 function simulateSeasonScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -3645,15 +3654,6 @@ function simulateSeasonScreen(careerId) {
   } else if (career.lastCoachTrustChange <= -1.5) {
     eventParts.push("Le staff attend davantage de constance. Tu devras regagner sa confiance par tes prochaines séances et tes performances.");
   }
-
-function getAcademyRecruitmentAgeFactor(age) {
-  const value = Number(age || 0);
-  if (value >= 10 && value <= 12) return 0.55;
-  if (value >= 13 && value <= 15) return 1;
-  if (value >= 16 && value <= 17) return 0.72;
-  return 0;
-}
-window.getAcademyRecruitmentAgeFactor = getAcademyRecruitmentAgeFactor;
 
   // Les essais peuvent être proposés dès le plus jeune âge, mais uniquement
   // si les performances observées justifient l'intérêt d'un autre club.
