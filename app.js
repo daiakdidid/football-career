@@ -4082,7 +4082,7 @@ function simulateSeasonScreen(careerId) {
       }));
     });
     const eligibleAcademies = (career.location.academies || []).filter(item =>
-      age >= (item.minContactAge ?? 10) && age <= (item.maxContactAge ?? 17) &&
+      age >= (item.minContactAge ?? 8) && age <= (item.maxContactAge ?? 17) &&
       !hasRecentAcademyContact(career, item.name, age)
     );
     eligibleAcademies.forEach((academy, index) => {
