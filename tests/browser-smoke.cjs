@@ -671,7 +671,9 @@ const { chromium } = require("playwright");
         !startingStrengths.selectedRows.includes("pace") ||
         !startingStrengths.selectedRows.includes("dribbling") ||
         !startingStrengths.pace.chosenBy.includes("Rapide") ||
+        !startingStrengths.pace.primaryFor.includes("Rapide") ||
         !startingStrengths.dribbling.chosenBy.includes("Dribbleur") ||
+        !startingStrengths.dribbling.primaryFor.includes("Dribbleur") ||
         startingStrengths.boostedPerformance.pace <= startingStrengths.neutralPerformance.pace ||
         startingStrengths.boostedPerformance.dribbling <= startingStrengths.neutralPerformance.dribbling ||
         startingStrengths.boostedFit <= startingStrengths.neutralFit ||
