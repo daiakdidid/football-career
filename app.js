@@ -1192,19 +1192,6 @@ function seasonResultScreen(careerId, decisionIndex) {
           \${lastSeason.skillGains?.length ? \`<p>Progression individuelle : \${escapeHtml(lastSeason.skillGains.join(" · "))}</p>\` : ""}
           <p>\${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
         </div>
-        ${career.contract && career.contract.yearsRemaining > 0 ? `
-          <div class="event-card contract-card">
-            <h3>Contrat professionnel</h3>
-            <p>Avec ${escapeHtml(career.contract.clubName)} · ${career.contract.yearsRemaining} saison(s) restante(s).</p>
-            ${career.contract.renewalOffer ? `
-              <p>Ton club souhaite discuter d'une prolongation. Tu peux signer pour deux saisons supplémentaires ou terminer ton engagement actuel.</p>
-              <button class="primary-button" data-action="renew-contract">Prolonger de 2 saisons</button>
-              <button class="menu-button" data-action="decline-renewal">Ne pas prolonger</button>
-            ` : career.contract.renewalDeclined ? `<p>Tu as choisi de ne pas prolonger. Tu termineras ton contrat actuel.</p>` : `<p>Ton engagement court jusqu'à la fin des saisons prévues. Le club pourra proposer une prolongation à l'approche de l'échéance.</p>`}
-          </div>
-        ` : career.freeAgent ? `
-          <div class="event-card contract-card"><h3>Sans contrat professionnel</h3><p>Ton engagement est arrivé à son terme. Tu peux poursuivre ta carrière et étudier les propositions de clubs.</p></div>
-        ` : ""}
         <div class="event-card career-path">
           <h3>Quelle suite pour ta carrière ?</h3>
           <p>\${escapeHtml(careerAdvice)}</p>
@@ -1222,6 +1209,38 @@ function seasonResultScreen(careerId, decisionIndex) {
       \${lastSeason && lastSeason.age >= 16 ? \`<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade · \${escapeHtml(career.currentClub.name)}</h3><p>Recherche de photos vérifiées…</p></div>\` : ""}
     </section>
   \`;
+  if (career.contract || career.freeAgent) {
+    const card = document.createElement("div");
+    card.className = "event-card contract-card";
+    const heading = document.createElement("h3");
+    heading.textContent = career.contract ? "Contrat professionnel" : "Sans contrat professionnel";
+    card.appendChild(heading);
+    const detail = document.createElement("p");
+    if (career.contract) {
+      detail.textContent = "Avec " + career.contract.clubName + " · " + career.contract.yearsRemaining + " saison(s) restante(s).";
+    } else {
+      detail.textContent = "Ton engagement est arrivé à son terme. Tu peux poursuivre ta carrière et étudier les propositions de clubs."; 
+    }
+    card.appendChild(detail);
+    if (career.contract && career.contract.renewalOffer) {
+      const note = document.createElement("p");
+      note.textContent = "Ton club souhaite discuter d’une prolongation. Tu peux signer pour deux saisons supplémentaires ou terminer ton engagement actuel."; 
+      card.appendChild(note);
+      const renew = document.createElement("button");
+      renew.className = "primary-button";
+      renew.dataset.action = "renew-contract";
+      renew.textContent = "Prolonger de 2 saisons";
+      card.appendChild(renew);
+      const decline = document.createElement("button");
+      decline.className = "menu-button";
+      decline.dataset.action = "decline-renewal";
+      decline.textContent = "Ne pas prolonger";
+      card.appendChild(decline);
+    } else if (career.contract && career.contract.renewalDeclined) {
+      detail.textContent += " Tu as choisi de ne pas prolonger et termineras ton engagement actuel."; 
+    }
+    app.querySelector(".season-review")?.after(card);
+  }
   if (lastSeason?.age >= 16) loadStadiumPhotos(career.currentClub);
 }
 
