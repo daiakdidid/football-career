@@ -921,33 +921,98 @@ function getNextClubOptions(career) {
 
 function buildSeasonChapterScene(career) {
   const age = Number(career.age || 0);
-  const season = Number(career.seasonNumber || 1);
-  const name = career.player.firstName || "Le joueur";
-  const chapter = (season - 1) % 4;
-  let lines;
-  const stories = age <= 10 ? [
-    [["Parent","Tu as pensé à ton entraînement toute la semaine. Qu'aimerais-tu réussir aujourd'hui ?"],[name,"J'aimerais réussir une passe à quelqu'un que je connais moins."],["Éducateur","Alors lève la tête avant de recevoir. Le football commence aussi par regarder les autres."]],
-    [["Éducateur","Aujourd'hui, on mélange les équipes. Tu ne joueras pas forcément avec tes copains habituels."],[name,"Ce n'est pas grave. Je peux apprendre à jouer avec les autres."],["Coéquipier","On se parle et on essaie de se trouver. Ça ira."]],
-    [["Parent","Tu sembles déçu de ne pas avoir gagné le petit match."],[name,"Oui, mais j'ai réussi quelque chose que je n'arrivais pas à faire la semaine dernière."],["Parent","C'est aussi ça, progresser. Le score ne raconte pas tout."]],
-    [[name,"J'avais peur de rater ma passe, alors j'ai gardé le ballon."],["Éducateur","Tu as le droit de te tromper. La prochaine fois, essaie encore de jouer avec les autres."]]
-  ] : age <= 14 ? [
-    [["Entraîneur","Les groupes vont évoluer cette saison. Certains changent d'équipe, d'autres arrivent. Il faudra trouver tes repères."],[name,"Je veux comprendre ce qui me permettra d'avoir ma place."],["Entraîneur","Sois attentif à ce que tu fais sans ballon. C'est souvent là que se gagne la confiance."]],
-    [["Coéquipier","Les séances sont plus intenses depuis quelques semaines."],[name,"Je pensais que mes qualités suffiraient, mais je dois aussi répéter les efforts."],["Coéquipier","On va devoir s'accrocher tous les deux."]],
-    [["Entraîneur","Aujourd'hui, prends davantage la parole sur le terrain."],[name,"Je n'ai pas l'habitude de diriger les autres."],["Entraîneur","Tu n'as pas besoin de crier. Donne des informations utiles, au bon moment."]],
-    [["Parent","Tu as l'air préoccupé depuis que les convocations sont affichées."],[name,"J'ai peur de ne pas être à la hauteur."],["Parent","Tu ne peux pas décider à la place du coach. Tu peux décider comment tu te prépares."]]
-  ] : age <= 18 ? [
-    [["Responsable sportif","On regarde ton potentiel, mais aussi ta régularité, ton comportement et ta capacité à encaisser les exigences."],[name,"Je veux savoir ce qui me manque concrètement pour franchir un palier."],["Responsable sportif","La réponse se construit sur plusieurs mois."]],
-    [["Entraîneur","Les trajectoires se séparent à cet âge. Certains intègrent un groupe supérieur, d'autres doivent trouver un autre chemin."],[name,"Je veux un projet où je peux réellement jouer, pas seulement un niveau plus haut."],["Entraîneur","Le niveau du badge ne fait pas tout."]],
-    [["Coéquipier","Tu as vu les joueurs qui s'entraînent avec le groupe au-dessus ?"],[name,"Oui. Ça donne envie, mais je dois d'abord être fiable ici."],["Coéquipier","Et si l'occasion arrive, il faudra être prêt."]],
-    [["Parent","On parle beaucoup de ton avenir. Tu arrives à prendre du recul ?"],[name,"J'ai envie d'aller loin, mais je ne veux pas que chaque match devienne un examen."],["Parent","Garde aussi une vie en dehors du football."]]
-  ] : [
-    [["Entraîneur","La préparation ne t'a pas donné de place acquise. La hiérarchie repart de zéro."],[name,"Je veux être évalué sur ce que je peux apporter à l'équipe."],["Entraîneur","Sois prêt à répondre quand ton moment viendra, même s'il est court."]],
-    [["Coéquipier","Le vestiaire a changé. Il y a de nouveaux visages et les habitudes se mettent en place."],[name,"Il faut recréer des automatismes. On ne peut pas attendre que ça fonctionne tout seul."],["Coéquipier","On va devoir apprendre à se faire confiance."]],
-    [["Entraîneur","Ton expérience compte davantage, mais elle ne te protège pas de la concurrence."],[name,"Je veux aider le groupe sans penser que ma place m'est due."],["Entraîneur","Le statut se confirme chaque semaine."]],
-    [["Conseiller","Avant de parler de la suite, regardons ton temps de jeu, ton rôle et les possibilités concrètes."],[name,"Je ne veux pas choisir uniquement en fonction du nom du club."],["Conseiller","Alors on comparera les perspectives sportives, pas seulement la réputation."]]
-  ];
-  lines = stories[chapter].map(([speaker,line]) => ({speaker,line}));
-  return {id:"season-chapter-" + season, priority:true, lines};
+  const seasonNumber = Number(career.seasonNumber || 1);
+  const playerName = career.player.firstName || "Le joueur";
+  const clubName = career.currentClub?.name || "le club";
+  const previous = career.seasons
+    .filter(item => Number(item.seasonNumber) < seasonNumber)
+    .sort((a, b) => Number(b.seasonNumber) - Number(a.seasonNumber))[0] || null;
+  const appearances = Number(previous?.appearances || 0);
+  const totalMatches = Math.max(1, Number(previous?.totalTeamMatches || appearances || 1));
+  const participation = appearances / totalMatches;
+  const lines = [];
+  let id = "season-chapter-" + seasonNumber;
+
+  // Chaque scène s'appuie sur un fait sauvegardé. Aucun transfert, blessure ou intérêt
+  // de recruteur n'est raconté s'il n'existe pas dans les données de carrière.
+  const recentMove = career.clubHistory?.slice(-1)[0];
+  const changedClubThisSeason = recentMove &&
+    recentMove.nextClub === career.currentClub?.name &&
+    Number(recentMove.age) === age;
+
+  if (changedClubThisSeason) {
+    id += "-new-club";
+    lines.push(
+      {speaker:"Entraîneur",line:"Tu viens d'arriver à " + clubName + ". Avant de parler de ta place, je veux voir comment tu assimiles nos consignes et tes nouveaux repères."},
+      {speaker:playerName,line:"Je dois d'abord comprendre ce qu'on attend de moi et gagner la confiance du groupe."},
+      {speaker:"Entraîneur",line:"Exactement. Ici, personne ne te doit du temps de jeu parce que tu as changé de club."}
+    );
+  } else if (previous?.injury) {
+    id += "-injury";
+    lines.push(
+      {speaker:"Préparateur",line:"La saison dernière, ta blessure t'a éloigné des terrains pendant environ " + Number(previous.injury.weeks || 0) + " semaines. On ne va pas chercher à récupérer ce temps en accélérant trop vite."},
+      {speaker:playerName,line:"Je veux retrouver le rythme, mais je ne veux pas reprendre trop tôt et risquer une rechute."},
+      {speaker:"Entraîneur",line:"On évaluera ta disponibilité séance après séance. Ta place se regagnera sur le terrain, progressivement."}
+    );
+  } else if (previous && (appearances === 0 || participation < 0.22)) {
+    id += "-limited-minutes";
+    lines.push(
+      {speaker:"Entraîneur",line:"La saison dernière, tu as joué " + appearances + " match(s) sur " + totalMatches + ". C'est trop peu pour installer une vraie continuité."},
+      {speaker:playerName,line:"Je veux comprendre ce qui m'a empêché d'avoir plus de minutes, et ce que je peux changer."},
+      {speaker:"Entraîneur",line:"On va regarder ton rôle, tes performances à l'entraînement et la concurrence. Je ne peux pas te promettre une place."}
+    );
+  } else if (previous && participation >= 0.65 && Number(previous.rating || 0) >= 65) {
+    id += "-established-role";
+    lines.push(
+      {speaker:"Entraîneur",line:"Tu as disputé " + appearances + " des " + totalMatches + " matches de la saison dernière, avec une note moyenne de " + Number(previous.rating) + "/99. C'est une base intéressante, pas une garantie pour la suite."},
+      {speaker:playerName,line:"Je veux confirmer. Je sais que la concurrence peut changer avec les arrivées et les choix du staff."},
+      {speaker:"Entraîneur",line:"C'est justement ce que je veux entendre. Repars avec la même exigence."}
+    );
+  } else if (previous?.positionChange) {
+    id += "-position-change";
+    lines.push(
+      {speaker:"Entraîneur",line:"Ton changement de poste de " + String(previous.positionChange.from || "ton ancien rôle").toLowerCase() + " vers " + String(previous.positionChange.to || "ton nouveau rôle").toLowerCase() + " demande encore du travail."},
+      {speaker:playerName,line:"Je commence à comprendre les responsabilités, mais je dois encore gagner des automatismes."},
+      {speaker:"Entraîneur",line:"On va juger ton adaptation sur les tâches du poste, pas seulement sur tes qualités habituelles."}
+    );
+  } else if (!previous) {
+    id += "-first-season";
+    if (age <= 10) {
+      lines.push(
+        {speaker:"Parent",line:"C'est ta première saison en club. Le plus important, c'est de prendre tes repères et d'avoir envie de revenir à l'entraînement."},
+        {speaker:playerName,line:"Je ne connais pas encore tout le monde, mais j'ai envie d'apprendre."},
+        {speaker:"Éducateur",line:"On va commencer simplement : écouter, essayer, jouer ensemble."}
+      );
+    } else {
+      lines.push(
+        {speaker:"Entraîneur",line:"Tu découvres le fonctionnement de " + clubName + ". Cette première saison servira surtout à comprendre le niveau, le rythme et les attentes du groupe."},
+        {speaker:playerName,line:"Je veux trouver ma place sans brûler les étapes."},
+        {speaker:"Entraîneur",line:"Alors commence par être régulier. Le reste se construira avec le travail et les matches."}
+      );
+    }
+  } else {
+    id += "-steady-season";
+    if (age <= 10) {
+      lines.push(
+        {speaker:"Éducateur",line:"On continue à apprendre les bases : regarder avant de recevoir, jouer avec les autres et essayer même quand on se trompe."},
+        {speaker:playerName,line:"Je veux réussir à refaire en match ce qu'on travaille à l'entraînement."},
+        {speaker:"Éducateur",line:"C'est un bon objectif. On ne va pas mesurer ta saison seulement au score."}
+      );
+    } else if (age <= 18) {
+      lines.push(
+        {speaker:"Entraîneur",line:"Tu connais mieux le fonctionnement du groupe cette saison. Ce que j'attends maintenant, c'est de la régularité dans ton rôle."},
+        {speaker:playerName,line:"Je veux progresser sans chercher à brûler les étapes."},
+        {speaker:"Entraîneur",line:"Alors concentre-toi sur ce qui dépend de toi : les séances, les choix en match et ta capacité à répondre après une difficulté."}
+      );
+    } else {
+      lines.push(
+        {speaker:"Entraîneur",line:"Une nouvelle saison commence à " + clubName + ". La hiérarchie dépendra des performances et des besoins de l'équipe, pas de ce qui s'est passé l'an dernier."},
+        {speaker:playerName,line:"Je veux être prêt à saisir ma chance, quel que soit le rôle qu'on me confie."},
+        {speaker:"Entraîneur",line:"C'est la bonne approche. On fera le point sur des éléments concrets."}
+      );
+    }
+  }
+  return {id, priority:true, lines};
 }
 
 function dialogueInterludeScreen(careerId, decisionIndex) {
