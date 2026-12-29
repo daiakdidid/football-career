@@ -1118,6 +1118,36 @@ const { chromium } = require("playwright");
         challengeCheck.find(item => item.id === "journeyman")?.completed) {
       throw new Error("Les défis de carrière ne suivent pas correctement la progression : " + JSON.stringify(challengeCheck));
     }
+    const viralFeaturesCheck = await page.evaluate(() => {
+      const career = {
+        id:"viral-test",age:22,professional:true,academy:false,freeAgent:false,
+        player:{firstName:"Robin",lastName:"Test",position:"Attaquant",startAge:8},
+        currentClub:{name:"FC Exemple"},clubHistory:[{age:20,year:"2024-2025",club:"AS Départ",nextClub:"FC Exemple"}],
+        seasons:[
+          {age:20,year:"2024-2025",clubName:"FC Exemple",appearances:12,goals:2,assists:1,rating:72,professionalAppearance:false},
+          {age:21,year:"2025-2026",clubName:"FC Exemple",appearances:28,goals:8,assists:4,rating:78,professionalAppearance:true}
+        ],
+        legendaryMoments:[{id:"first-pro-goal",title:"Premier but professionnel",description:"Un premier but qui compte."}]
+      };
+      const journey=getZeroToProJourneyChallenge(career);
+      const ranking=getCareerRankingSnapshot(career);
+      const transfer=getCareerTransferStories(career);
+      const doc=buildCareerDocumentary(career);
+      const code=buildFriendChallengeCode(career);
+      const decoded=decodeFriendChallengeCode(code);
+      return {journey:journey.length,firstStep:journey[0].completed,professionalStep:journey.find(x=>x.id==="professional")?.completed,
+        proAppearances:journey.find(x=>x.id==="pro-minutes")?.value,rankingScore:ranking.score,
+        transfer:transfer.length,transferDestination:transfer[0]?.to,
+        documentary:doc.includes("Robin Test")&&doc.includes("FC Exemple")&&doc.includes("Premier but professionnel")&&doc.includes("40 matchs"),
+        friendCode:code.startsWith("ZAP1-")&&decoded?.player?.name==="Robin Test"&&decoded.player.appearances===40};
+    });
+    if (viralFeaturesCheck.journey !== 5 || !viralFeaturesCheck.firstStep ||
+        !viralFeaturesCheck.professionalStep || viralFeaturesCheck.proAppearances !== 28 ||
+        viralFeaturesCheck.rankingScore <= 0 || viralFeaturesCheck.transfer !== 1 ||
+        viralFeaturesCheck.transferDestination !== "FC Exemple" || !viralFeaturesCheck.documentary ||
+        !viralFeaturesCheck.friendCode) {
+      throw new Error("Les fonctionnalités virales doivent reprendre des données exactes et permettre le défi entre amis : " + JSON.stringify(viralFeaturesCheck));
+    }
     await page.locator(".career-profile-screen .career-details summary").click();
     const overviewProfile = await page.locator(".attribute-panel").innerText();
     if (!overviewProfile.includes("compétences sur 20") ||
