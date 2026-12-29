@@ -539,7 +539,7 @@ const { chromium } = require("playwright");
 
     await page.getByRole("button", { name: "Commencer la saison" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-    const firstDecisionCard = page.locator(".choice-button").first();
+    const firstDecisionCard = page.locator('[data-choice="train-control"]');
     const firstDecisionText = await firstDecisionCard.innerText();
     if (firstDecisionText.includes("Conséquence possible") ||
         firstDecisionText.includes("effet durable sur tes qualités") ||
@@ -598,7 +598,8 @@ const { chromium } = require("playwright");
       await page.locator(".club-button").first().click();
       await page.getByRole("button", { name: "Commencer la saison" }).click();
       await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-      const trainingChoice = page.locator("[data-choice]").first();
+      const trainingChoiceId = seasonIndex === 1 ? "train-weak-foot" : "train-balance";
+      const trainingChoice = page.locator('[data-choice="' + trainingChoiceId + '"]');
       // Les chapitres narratifs de début de saison peuvent précéder l'affichage
       // des entraînements : le test les traverse au lieu de supposer un écran fixe.
       for (let sceneStep = 0; sceneStep < 5; sceneStep += 1) {
@@ -698,8 +699,7 @@ const { chromium } = require("playwright");
       await page.locator('[data-choice="' + trainingChoice + '"]').click();
       await page.getByRole("button", { name: "Continuer" }).click();
       await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
-      const teamChoice = ["target-starter", "team-defend", "challenge-training"][seasonIndex];
-      await page.locator('[data-choice="' + teamChoice + '"]').click();
+      await page.locator(".choice-button").first().click();
       await page.getByRole("button", { name: "Simuler la saison" }).click();
       await page.locator(".season-review").waitFor();
     }
