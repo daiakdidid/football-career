@@ -2898,14 +2898,15 @@ function simulateSeasonScreen(careerId) {
           : age <= 17 ? 1.12
             : age <= 21 ? 0.92
               : age <= 28 ? 0.78 : 0.68;
-  const youthOpenGameFactor = getYouthOpenGameFactor(age);\n  const defensiveDifficultyFactor = getScoringDifficultyFactor(age, clubReputation);
+  const youthOpenGameFactor = getYouthOpenGameFactor(age);
+  const defensiveDifficultyFactor = getScoringDifficultyFactor(age, clubReputation);
   const levelScoringFactor = clamp(0.9 + (ratingBefore - clubReputation) * 0.012, 0.58, 1.28);
-  const goalBaseRate = position === "Attaquant" ? 0.135
-    : position === "Milieu" ? 0.045
-      : position === "Défenseur" ? 0.014 : 0.002;
-  const assistBaseRate = position === "Attaquant" ? 0.035
-    : position === "Milieu" ? 0.065
-      : position === "Défenseur" ? 0.018 : 0.003;
+  const goalBaseRate = position === "Attaquant" ? 0.15
+    : position === "Milieu" ? 0.052
+      : position === "Défenseur" ? 0.019 : 0.002;
+  const assistBaseRate = position === "Attaquant" ? 0.047
+    : position === "Milieu" ? 0.074
+      : position === "Défenseur" ? 0.024 : 0.003;
   const finishingFactor = clamp(0.78 + (attributes.finishing - 35) / 115, 0.45, 1.55);
   const paceFactor = clamp(0.88 + (attributes.pace - 35) / 180, 0.65, 1.25);
   const passingFactor = clamp(0.78 + (attributes.passing - 35) / 115, 0.45, 1.55);
@@ -2935,7 +2936,7 @@ function simulateSeasonScreen(careerId) {
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, age <= 6 ? 0.38 : 0.32);
-  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
+  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
     traitFactor("Dribbleur", 1.035), 0.001, age <= 6 ? 0.30 : 0.22);
