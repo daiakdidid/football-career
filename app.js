@@ -531,7 +531,7 @@ function findLeagueMembership(clubName, country) {
   return null;
 }
 
-function getClubProfileDescription(career, club) {
+function firstClub ? `<strong>${escapeHtml(getFirstClubChoiceLabel(club))}</strong><br>${escapeHtml(getFirstClubChoiceConsequence(club))}` : getClubProfileDescription(career, club) {
   if (club.profileDescription) return club.profileDescription;
   const profile = club.profile || gameData.clubProfiles?.[club.name];
   const leagueInfo = club.leagueInfo || findLeagueMembership(club.name, club.country);
@@ -700,14 +700,14 @@ function clubSelectionScreen(careerId, firstClub = false) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
   activeCareerId = careerId;
-  const options = firstClub ? career.clubs : getNextClubOptions(career);
+  const options = firstClub ? getFirstClubOptions(career) : getNextClubOptions(career);
 
   app.innerHTML = `
     <section class="screen">
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Clubs de la commune et clubs voisins vérifiés. Lorsqu’une distance est indiquée, elle est calculée à vol d’oiseau depuis la place Masséna ; aucune distance n’est inventée." : "Tu gardes toujours le choix de ton futur club."}</p>
+      <p class="subtitle">${firstClub ? "Voici jusqu'à quatre possibilités réellement recensées autour de ton lieu de départ. Les descriptions distinguent le cadre local et le niveau des équipes de jeunes lorsqu'il est documenté." : "Tu gardes toujours le choix de ton futur club."}</p>
       ${career.interests.length ? `<div class="consequence"><strong>Contact reçu :</strong> ${career.interests.map(club => `${escapeHtml(club.name)} à ${club.contactAge ?? career.age} ans (${escapeHtml(club.level)})`).join(" · ")}</div>` : ""}
       <div class="club-list">
         ${options.map(club => `
@@ -2291,6 +2291,7 @@ function openCareer(careerId) {
     if (career.seasons.length) return seasonResultScreen(careerId, 1);
     return firstSeasonIntroScreen(careerId);
   }
+  if (career.status === "origin-story") return originStoryScreen(careerId);
   if (career.status === "club-selection") return clubSelectionScreen(careerId, !career.clubHistory.length && !career.seasons.length);
   if (career.status === "debut") return firstSeasonIntroScreen(careerId);
   return careerOverviewScreen(careerId);
@@ -2342,6 +2343,15 @@ app.addEventListener("click", event => {
   if (target.dataset.action === "settings") settingsScreen();
   if (target.dataset.action === "decision") seasonDecisionScreen(careerId, Number(target.dataset.index));
   if (target.dataset.action === "dialogue") dialogueInterludeScreen(careerId, Number(target.dataset.index));
+  if (target.dataset.action === "show-first-clubs") {
+    const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+    if (career) {
+      career.status = "club-selection";
+      career.updatedAt = new Date().toISOString();
+      saveState();
+      clubSelectionScreen(careerId, true);
+    }
+  }
   if (target.dataset.action === "simulate-season") simulateSeasonScreen(careerId);
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
   if (target.dataset.action === "renew-contract") {
