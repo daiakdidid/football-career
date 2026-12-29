@@ -735,6 +735,42 @@ window.FOOTBALL_GAME_DATA = {
     "Salford City": {
       description: "Salford City est un club du Grand Manchester fondé en 1940, qui a connu une ascension rapide après son rachat en 2014 par un groupe d'anciens joueurs de Manchester United et d'investisseurs. Le club est passé du football régional à l'EFL en quelques saisons. Son projet repose sur des investissements et une ambition professionnelle affirmée ; cette progression ne signifie pas que son académie dispose du même historique que celles des clubs voisins plus anciens.",
       source: "https://www.salfordcityfc.co.uk/"
+    },
+    "Sheffield Wednesday": {
+      description: "Fondé en 1867, Sheffield Wednesday est l'un des clubs historiques du football anglais. Son palmarès comprend quatre titres de champion d'Angleterre et trois FA Cups. Hillsborough et cette histoire donnent au club une identité et une pression particulières : intégrer ses équipes de jeunes implique une concurrence importante, et le prestige du nom ne garantit aucun raccourci vers l'équipe première.",
+      source: "https://www.swfc.co.uk/history/league-and-cup-record"
+    },
+    "Stevenage": {
+      description: "Créé en 1976 sous le nom de Stevenage Borough, le club a gravi les divisions non professionnelles avant d'entrer pour la première fois dans la Football League en 2010. Il a retrouvé League One en 2023. Son parcours récent illustre une progression construite à l'échelle d'un club professionnel de taille plus modeste, où une opportunité de formation reste sélective et dépend du niveau immédiat du joueur.",
+      source: "https://www.stevenagefc.com/"
+    },
+    "Stockport County": {
+      description: "Fondé en 1883 sous le nom de Heaton Norris Rovers, Stockport County adopte son nom actuel en 1890 et s'installe à Edgeley Park en 1902. Le club a connu les divisions professionnelles, une période difficile hors de l'EFL puis un retour dans la Football League après son parcours de remontée. Son ancrage local et son histoire en font un club établi, mais l'accès à ses groupes reste lié au niveau et à la concurrence de sa génération.",
+      source: "https://careers.stockportcounty.com/who-we-are/"
+    },
+    "Wigan Athletic": {
+      description: "Fondé en 1932, Wigan Athletic a passé ses premières décennies dans les compétitions régionales avant d'être élu en Football League en 1978. Le club a ensuite atteint la Premier League et remporté la FA Cup en 2013. Cette trajectoire atypique mêle ambition professionnelle et expérience récente des difficultés économiques et sportives : le prestige de son passé récent ne signifie pas qu'une place en équipe première soit accessible à un jeune joueur.",
+      source: "https://wiganathletic.com/club/club-history"
+    },
+    "Shrewsbury Town": {
+      description: "Fondé le 20 mai 1886, Shrewsbury Town est un club historique du Shropshire. Après plusieurs terrains successifs, il a quitté le Gay Meadow pour un stade moderne au début du XXIe siècle. Son implantation dans une ville de taille moyenne lui donne un rôle régional important ; pour un jeune, une intégration éventuelle dépend surtout du niveau de l'équipe de formation et des besoins du club, pas seulement de la proximité géographique.",
+      source: "https://www.shrewsburytown.com/club/history"
+    },
+    "Swindon Town": {
+      description: "Club professionnel du Wiltshire, Swindon Town est associé au surnom des Robins et au County Ground. Son histoire comprend notamment un passé important en Southern League avant son installation durable dans le football professionnel. Le club représente une structure professionnelle régionale : une candidature de jeune doit être évaluée selon son âge, son poste, son niveau actuel et la concurrence disponible.",
+      source: "https://www.swindontownfc.co.uk/"
+    },
+    "Tranmere Rovers": {
+      description: "Tranmere Rovers est un club professionnel historique de la péninsule de Wirral, basé à Prenton Park. Son identité est fortement liée à son bassin local et à la tradition footballistique du Merseyside, où la concurrence pour attirer les jeunes joueurs est dense. Une éventuelle intégration doit donc être considérée comme une sélection sportive réelle, et non comme une suite automatique à une bonne saison amateur.",
+      source: "https://www.tranmererovers.co.uk/"
+    },
+    "Walsall": {
+      description: "Walsall est un club professionnel des West Midlands, surnommé les Saddlers et installé au Bescot Stadium depuis 1990. Sa position dans une région riche en clubs et en structures de formation crée un environnement de recrutement concurrentiel. Pour un jeune joueur, l'intérêt du club dépendrait de son potentiel observé, de son poste et des places réellement disponibles dans sa catégorie.",
+      source: "https://www.walsallfc.co.uk/"
+    },
+    "York City": {
+      description: "Fondé en 1922, York City est un club historique du Yorkshire qui a longtemps évolué entre les divisions professionnelles et le football non professionnel. Le club joue désormais au York Community Stadium, partagé avec d'autres activités sportives. Son statut et son niveau en font une option différente des académies des grands clubs : le contexte local, le temps de jeu envisageable et la qualité de l'encadrement doivent peser dans toute décision.",
+      source: "https://yorkcityfootballclub.co.uk/"
     }
   },
   accreditedTrainingCenters: {
