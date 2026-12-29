@@ -1550,27 +1550,23 @@ function renderSeasonAttributeProgression(season) {
 
 function firstSeasonIntroScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  if (!career) return homeScreen();
   activeCareerId = careerId;
   app.innerHTML = `
     <section class="screen">
-      ${topbar(`Saison ${career.seasonNumber}`)}
-      <p class="eyebrow">Âge ${career.age} ans · ${career.year}-${career.year + 1}</p>
+      ${topbar("Début de saison")}
+      <p class="eyebrow">Saison ${career.seasonNumber} · ${career.age} ans</p>
       <h2 class="section-title">${escapeHtml(career.currentClub.name)}</h2>
-      <p class="subtitle">${escapeHtml(career.currentClub.level)} · ${escapeHtml(career.currentClub.city)}</p>
-      <div class="event-card">
-        <h3>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h3>
-        <p>Né en ${escapeHtml(career.player.birthYear)} à ${escapeHtml(career.player.birthCity)}. Ta famille s'est installée à ${escapeHtml(career.location.city)}, ${escapeHtml(career.location.country)}. ${escapeHtml(career.player.nationality)} · ${escapeHtml(career.player.position)}${career.player.positionAssignedByCoach ? " (poste choisi par le coach)" : ""}</p>
+      <p class="subtitle">${escapeHtml(career.currentClub.city)} · ${escapeHtml(career.currentClub.level)}</p>
+      <div class="event-card compact-intro">
+        <strong>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</strong>
+        <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
+        <p>Deux décisions vont orienter ta saison. Le temps de jeu et le travail feront le reste.</p>
       </div>
-      ${renderAttributePanel(career)}
-      <div class="event-card" style="margin-top:8px">
-        <h3>Deux choix cette saison</h3>
-        <p>La progression est lente et aucun parcours professionnel n'est garanti.</p>
-      </div>
-      <button class="primary-button" data-action="dialogue" data-index="0">Entrer dans le vestiaire</button>
+      <button class="primary-button" data-action="dialogue" data-index="0">Commencer la saison</button>
     </section>
   `;
 }
-
 function getPositionAdvice(career) {
   if (!career?.player?.attributes || !career.player.position) return null;
   const age = Number(career.age || 0);
