@@ -533,6 +533,18 @@ const { chromium } = require("playwright");
     if (baselineProfile.professional || baselineProfile.contract) {
       throw new Error("Une simple inscription dans le premier club ne doit jamais créer un contrat professionnel.");
     }
+    // Aligne aussi le premier parcours sur le profil de champ utilisé par le
+    // comparatif, afin que le hasard du poste initial (notamment gardien) ne
+    // fausse pas la comparaison des gains de contrôle et de défense.
+    await page.evaluate(baseline => {
+      const state = JSON.parse(localStorage.getItem("football-career-v1"));
+      const career = state?.careers?.[0];
+      career.player.position = baseline.position;
+      career.player.attributes = { ...baseline.attributes };
+      localStorage.setItem("football-career-v1", JSON.stringify(state));
+    }, baselineProfile);
+    await page.reload();
+    await page.getByRole("button", { name: "Continuer une carrière" }).click();
 
     await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
