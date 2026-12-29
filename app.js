@@ -258,6 +258,20 @@ function getPositionOverall(career) {
   return Math.round(score * 10) / 10;
 }
 
+function findKnownClubLocation(clubName, country) {
+  const direct = locations.find(item =>
+    item.country === country && item.clubs?.includes(clubName)
+  );
+  if (direct) return { city: direct.city, region: direct.region };
+  for (const [overrideCountry, cities] of Object.entries(starterLocationOverrides || {})) {
+    if (overrideCountry !== country) continue;
+    for (const [city, entry] of Object.entries(cities)) {
+      if (entry.clubs?.includes(clubName)) return { city, region: entry.region };
+    }
+  }
+  return null;
+}
+
 function getAmateurClubPool(location) {
   // Une liste explicitement vérifiée à l'échelle de la commune prime toujours.
   if (location.clubsPrecision === "city" && location.clubs?.length) return location.clubs;
@@ -270,12 +284,16 @@ function getAmateurClubPool(location) {
 
 function getStartClubOptions(location, age) {
   const localNames = getAmateurClubPool(location);
-  const localOptions = localNames.map(name => ({
-    name,
-    details: location.clubDetails?.[name] || {},
-    precision: location.clubsPrecision === "city" ? "city" : "regional",
-    city: location.clubsPrecision === "city" ? location.city : (location.regionalClubPool ? null : location.referenceCity || null)
-  }));
+  const localOptions = localNames.map(name => {
+    const knownLocation = findKnownClubLocation(name, location.country);
+    return {
+      name,
+      details: location.clubDetails?.[name] || {},
+      precision: location.clubsPrecision === "city" ? "city" : "regional",
+      city: location.clubsPrecision === "city" ? location.city : (knownLocation?.city || location.referenceCity || null),
+      clubRegion: knownLocation?.region || null
+    };
+  });
   const nearbyOptions = (location.nearbyClubs || []).map(club => ({
     name: club.name,
     details: club,
@@ -309,12 +327,16 @@ function getStartClubOptions(location, age) {
   const regionalNames = location.country === "France"
     ? (gameData.amateurClubs?.France?.regions?.[amateurRegion] || [])
     : [];
-  const regionalOptions = regionalNames.map(name => ({
-    name,
-    details: location.clubDetails?.[name] || {},
-    precision: "regional",
-    city: null
-  })).filter(isEligibleAtAge);
+  const regionalOptions = regionalNames.map(name => {
+    const knownLocation = findKnownClubLocation(name, location.country);
+    return {
+      name,
+      details: location.clubDetails?.[name] || {},
+      precision: "regional",
+      city: knownLocation?.city || null,
+      clubRegion: knownLocation?.region || null
+    };
+  }).filter(isEligibleAtAge);
   if (regionalOptions.length) return regionalOptions;
 
   const hubName = getCityClubHubName({
@@ -328,7 +350,8 @@ function getStartClubOptions(location, age) {
     name,
     details: hub.clubDetails?.[name] || {},
     precision: "regional",
-    city: hub.city
+    city: hub.city,
+    clubRegion: hub.region
   })).filter(isEligibleAtAge) || [];
   if (!hubOptions.length && hub) {
     const nextHubName = getCityClubHubName({city:hub.city,region:hub.region,country:hub.country});
@@ -339,7 +362,8 @@ function getStartClubOptions(location, age) {
         name,
         details: hub.clubDetails?.[name] || {},
         precision: "regional",
-        city: hub.city
+        city: hub.city,
+        clubRegion: hub.region
       })).filter(isEligibleAtAge) || [];
     }
   }
@@ -829,7 +853,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     id: crypto.randomUUID(),
     name,
     city: extras.clubCity || (extras.locationPrecision === "regional" ? `Secteur ${location.region}` : location.city),
-    region: location.region,
+    region: extras.clubRegion || location.region,
     locationPrecision: extras.locationPrecision || "city",
     country: location.country,
     level: extras.level || ageLevel(age, extras.professional, location.country),
