@@ -2558,8 +2558,8 @@ function getCareerPathAssessment(career, season) {
   };
 }
 
-function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
-  if (!career || !previousSeason || randomValue > 0.14) return null;
+function getCareerStoryEventCandidates(career, previousSeason) {
+  if (!career || !previousSeason) return [];
   const age = Number(career.age || 0);
   const rating = Number(previousSeason.rating || 0);
   const appearances = Number(previousSeason.appearances || 0);
@@ -2573,35 +2573,47 @@ function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()
   const candidates = [];
 
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
-    candidates.push({
-      id: "scout-observation", title: "Un recruteur prend des notes",
+    candidates.push({ id: "scout-observation", title: "Un recruteur prend des notes",
       text: "Un observateur assiste à plusieurs de tes matchs. Il ne promet rien, mais ton nom entre dans son suivi.",
-      impact: { exposure: 3, confidence: 1 }
-    });
+      impact: { exposure: 3, confidence: 1 } });
   }
   if (age >= 12 && appearances >= 8 && starterShare >= 0.65 && available("competition-arrival", 4)) {
-    candidates.push({
-      id: "competition-arrival", title: "Un concurrent arrive à ton poste",
-      text: "Le club accueille un joueur qui évolue au même poste. La hiérarchie va être remise en jeu à l'entraînement.",
-      impact: { playingTime: -3, confidence: -1 }
-    });
+    candidates.push({ id: "competition-arrival", title: "Un concurrent arrive à ton poste",
+      text: "Le club accueille un joueur qui évolue au même poste. La hiérarchie va être remise en jeu à l’entraînement.",
+      impact: { playingTime: -3, confidence: -1 } });
   }
   if (age >= 16 && rating >= 57 && appearances >= 12 &&
       (career.currentClub?.academy || career.currentClub?.trainingCenterAccredited) &&
       available("first-team-training", 5)) {
-    candidates.push({
-      id: "first-team-training", title: "Une séance avec les seniors",
-      text: "Le staff t'invite à découvrir une séance du groupe senior. C'est une observation, pas une promotion.",
-      impact: { exposure: 2, awareness: 1, fatigue: 1 }
-    });
+    candidates.push({ id: "first-team-training", title: "Une séance avec les seniors",
+      text: "Le staff t’invite à découvrir une séance du groupe senior. C’est une observation, pas une promotion.",
+      impact: { exposure: 2, awareness: 1, fatigue: 1 } });
   }
   if (age >= 13 && rating >= 50 && appearances >= 8 && participation < 0.4 && available("coach-review", 3)) {
-    candidates.push({
-      id: "coach-review", title: "Le coach veut te relancer",
+    candidates.push({ id: "coach-review", title: "Le coach veut te relancer",
       text: "Malgré un temps de jeu limité, le staff apprécie ton travail. Une nouvelle occasion pourrait se présenter si tu restes régulier.",
-      impact: { playingTime: 2, confidence: 1, awareness: 1 }
-    });
+      impact: { playingTime: 2, confidence: 1, awareness: 1 } });
   }
+  if (age >= 13 && age <= 16 && rating >= 58 && appearances >= 12 && starterShare >= 0.55 &&
+      participation >= 0.5 && available("territorial-detection", 5)) {
+    candidates.push({ id: "territorial-detection", title: "Un rassemblement de détection territorial",
+      text: "Tes performances régulières attirent l’attention d’un encadrement local. Une invitation à un rassemblement d’observation est évoquée, sans garantie de sélection.",
+      impact: { exposure: 2, confidence: 1, fatigue: 1 } });
+  }
+  const recentMove = career.clubHistory?.slice(-1)[0];
+  const arrivedThisSeason = recentMove && recentMove.nextClub === career.currentClub?.name && Number(recentMove.age) === age;
+  if (arrivedThisSeason && age >= 12 && appearances >= 6 && available("new-club-adaptation", 3)) {
+    candidates.push({ id: "new-club-adaptation", title: "Trouver tes marques dans ton nouveau club",
+      text: "Les automatismes ne sont pas encore installés. Le staff attend de voir comment tu assimiles les consignes et trouves ta place dans le groupe.",
+      impact: { awareness: 1, confidence: -1 } });
+  }
+  return candidates;
+}
+window.getCareerStoryEventCandidates = getCareerStoryEventCandidates;
+
+function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
+  if (randomValue > 0.14) return null;
+  const candidates = getCareerStoryEventCandidates(career, previousSeason);
   return candidates.length ? randomItem(candidates) : null;
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
@@ -2619,6 +2631,14 @@ function getCareerStoryChoices(eventId) {
     "first-team-training": [
       { id: "accept-senior-session", title: "Accepter la séance avec les seniors", description: "Tu saisis l’occasion de te montrer, au prix d’une charge supplémentaire.", impact: { exposure: 2, awareness: 1, fatigue: 1 } },
       { id: "prepare-senior-session", title: "Préparer la séance avec le staff", description: "Tu demandes des consignes et privilégies une intégration progressive.", impact: { awareness: 1, recovery: 1 } }
+    ],
+    "territorial-detection": [
+      { id: "attend-detection", title: "Accepter le rassemblement", description: "Tu te rends disponible pour être observé, avec une charge supplémentaire et aucune garantie de suite.", impact: { exposure: 2, awareness: 1, fatigue: 1 } },
+      { id: "prioritize-club", title: "Privilégier ton club", description: "Tu déclines cette fois pour consolider ta place et préserver ta récupération.", impact: { playingTime: 1, recovery: 1 } }
+    ],
+    "new-club-adaptation": [
+      { id: "ask-integration-plan", title: "Demander un plan d’intégration", description: "Tu échanges avec le staff pour clarifier ton rôle et les attentes à ton poste.", impact: { awareness: 2, confidence: 1 } },
+      { id: "observe-and-adapt", title: "Observer et t’adapter", description: "Tu prends le temps de comprendre les automatismes du groupe et de retrouver tes repères.", impact: { training: 1, recovery: 1 } }
     ],
     "coach-review": [
       { id: "ask-clear-target", title: "Demander un objectif clair", description: "Tu demandes au coach ce qu’il faut accomplir pour gagner des minutes.", impact: { playingTime: 2, confidence: 1 } },
