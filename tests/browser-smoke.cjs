@@ -20,7 +20,7 @@ const { chromium } = require("playwright");
     }
     if (!loaded) throw new Error("Le site ne répond pas correctement : " + baseUrl);
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
-    await page.locator("#home-country-choice").waitFor();
+    if (await page.locator("#home-country-choice").count()) throw new Error("Le choix du pays doit être absent de l’accueil.");
 
     const idfClubAudit = await page.evaluate(() => {
       const idfCities = locations.filter(item =>
@@ -324,21 +324,6 @@ const { chromium } = require("playwright");
       throw new Error("Les environnements de club ne produisent pas de conséquences sportives distinctes.");
     }
 
-    const countryOptions = await page.locator("#home-country-choice option").evaluateAll(options =>
-      options.filter(option => option.value !== "big-five").map(option => ({
-        country: option.value,
-        label: option.textContent.trim()
-      }))
-    );
-    if (countryOptions.length !== 5) throw new Error("Le menu ne propose pas les cinq pays.");
-    for (const option of countryOptions) {
-      const match = option.label.match(/\((\d+) villes?\)/i);
-      if (!match || Number(match[1]) < 1) {
-        throw new Error("Aucune ville jouable annoncée pour " + option.country + " : " + option.label);
-      }
-    }
-
-    await page.locator("#home-country-choice").selectOption("France");
     await page.getByRole("button", { name: "Nouvelle carrière" }).click();
     await page.locator('[data-location-kind="city"]').click();
     for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
@@ -564,7 +549,9 @@ const { chromium } = require("playwright");
     await firstDecisionCard.click();
     await page.getByRole("button", { name: "Continuer" }).click();
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
-    await page.locator('[data-choice="target-consistency"]').click();
+    const secondDecisionChoices = page.locator(".choice-button");
+    if (await secondDecisionChoices.count() < 4) throw new Error("La deuxième décision doit proposer plusieurs choix variés.");
+    await secondDecisionChoices.first().click();
     await page.getByRole("button", { name: "Simuler la saison" }).click();
 
     await page.locator(".season-review").waitFor();
