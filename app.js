@@ -670,6 +670,28 @@ function getFirstClubChoiceConsequence(club) {
   return "Un premier cadre pour découvrir le football près de chez toi. La priorité sera l'apprentissage, le plaisir et la régularité, pas le résultat immédiat.";
 }
 
+// Le contexte sportif du club influence progressivement le parcours, sans
+// transformer une étiquette (centre, club amateur) en promesse de réussite.
+function getClubDevelopmentEnvironment(club) {
+  if (!club) return { type: "unknown", label: "Environnement non documenté", growth: 1, selection: 0, exposure: 0 };
+  if (club.trainingCenterAccredited || club.academy) {
+    return {
+      type: "structured",
+      label: club.trainingCenterAccredited ? "Filière de formation agréée" : "Structure de formation",
+      growth: 1.035,
+      selection: -0.035,
+      exposure: 0.025
+    };
+  }
+  if (/National|Régional/i.test(club.youthCompetition || "")) {
+    return { type: "competitive", label: "Formation en environnement compétitif", growth: 1.02, selection: -0.015, exposure: 0.012 };
+  }
+  if (/préformation|formation|U6-U9/i.test(club.youthCompetition || "")) {
+    return { type: "organized", label: "Parcours de jeunes identifié", growth: 1.01, selection: -0.005, exposure: 0.006 };
+  }
+  return { type: "local", label: "Club de proximité", growth: 1, selection: 0.025, exposure: -0.006 };
+}
+
 function originStoryScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -768,10 +790,11 @@ function clubSelectionScreen(careerId, firstClub = false) {
         const lastSeason = career.seasons[career.seasons.length - 1];
         const appearances = lastSeason?.appearances || 0;
         const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, appearances) : 0;
+        const currentEnvironment = getClubDevelopmentEnvironment(career.currentClub);
         const trialChance = club.trialChance ?? clamp(
           0.28 + (career.stats.rating - 50) * 0.012 +
           (career.talent - 50) * 0.004 + playingTimeRate * 0.12 +
-          (career.coachTrust - 50) * 0.0025,
+          (career.coachTrust - 50) * 0.0025 + currentEnvironment.exposure,
           0.12,
           0.78
         );
@@ -1692,7 +1715,8 @@ function simulateSeasonScreen(careerId) {
     const ageFactor = age <= 15 ? 0.7 : age <= 21 ? 0.55 : age <= 28 ? 0.3 : 0.12;
     const previousFocus = Math.max(0, Number(career.developmentProfile.focusCounts[key] || 0) - Number(currentSeasonFocus[key] || 0));
     const repetitionBonus = clamp(previousFocus * 0.035, 0, 0.30);
-    const gain = Math.max(0, Math.min(1.5, Number(amount) * ageFactor * (1 + repetitionBonus)));
+    const environment = getClubDevelopmentEnvironment(career.currentClub);
+    const gain = Math.max(0, Math.min(1.5, Number(amount) * ageFactor * (1 + repetitionBonus) * environment.growth));
     const before = career.player.attributes[key];
     career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, 99);
     const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
@@ -1709,6 +1733,7 @@ function simulateSeasonScreen(careerId) {
   const previousParticipation = previousSeason ? previousSeason.appearances / Math.max(1, previousSeason.totalTeamMatches || previousSeason.appearances) : null;
   const previousStarterShare = previousSeason ? previousSeason.starts / Math.max(1, previousSeason.appearances) : null;
   const competitionPressure = clamp((clubReputation - ratingBefore) / 100, -0.12, 0.16);
+  const clubEnvironment = getClubDevelopmentEnvironment(career.currentClub);
   const recentFormAdjustment = previousSeason
     ? clamp((previousParticipation - 0.5) * 0.16 + (previousStarterShare - 0.45) * 0.10 +
       (Number(previousSeason.rating || ratingBefore) - ratingBefore) * 0.002, -0.13, 0.13)
@@ -1719,7 +1744,8 @@ function simulateSeasonScreen(careerId) {
   const selectionRate = clamp(
     (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
     (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure +
-    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty,
+    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty +
+    clubEnvironment.selection,
     age <= 7 ? 0.42 : 0.12,
     0.97
   );
@@ -1729,7 +1755,8 @@ function simulateSeasonScreen(careerId) {
     effect("playingTime") / 26 - effect("fatigue") / 42 +
     (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
     competitionPressure * 0.55 + coachTrustOffset * 0.7 +
-    getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6,
+    getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6 +
+    clubEnvironment.selection * 0.65,
     0.08,
     age <= 7 ? 0.82 : 0.88
   );
@@ -2057,6 +2084,8 @@ function simulateSeasonScreen(careerId) {
     clubId: career.currentClub.id,
     clubName: career.currentClub.name,
     level: career.currentClub.level,
+    clubEnvironment: clubEnvironment.label,
+    clubEnvironmentType: clubEnvironment.type,
     position,
     positionChange: career.pendingPositionChange || null,
     coachTrust: Math.round(career.coachTrust),
