@@ -1969,13 +1969,17 @@ function getAttributeRatings(career) {
     ["power", "Puissance"], ["stamina", "Endurance"]
   ];
   const isGoalkeeper = career?.player?.position === "Gardien";
-  const selectedQualityKeys = new Set(getSelectedQualityAttributeKeys(career?.player?.qualities || []));
-  const goalkeeperAtoutDefinitions = outfieldDefinitions.filter(([key]) =>
-    selectedQualityKeys.has(key) && !goalkeeperDefinitions.some(([goalkeeperKey]) => goalkeeperKey === key)
+  const selectedQualitiesForPanel = career?.player?.qualities || [];
+  const signatureMap = getQualitySignatureAttributes();
+  const selectedSignatureKeys = new Set(selectedQualitiesForPanel.map(quality => signatureMap[quality]).filter(Boolean));
+  const baseDefinitions = isGoalkeeper ? goalkeeperDefinitions : outfieldDefinitions;
+  const allDefinitions = [...outfieldDefinitions, ...goalkeeperDefinitions];
+  const signatureDefinitions = allDefinitions.filter(([key], index) =>
+    selectedSignatureKeys.has(key) &&
+    !baseDefinitions.some(([baseKey]) => baseKey === key) &&
+    allDefinitions.findIndex(([candidateKey]) => candidateKey === key) === index
   );
-  const definitions = isGoalkeeper
-    ? [...goalkeeperDefinitions, ...goalkeeperAtoutDefinitions]
-    : outfieldDefinitions;
+  const definitions = [...baseDefinitions, ...signatureDefinitions];
   return definitions.map(([key, label]) => {
     const raw = clamp(Number(attributes[key] ?? 0), 0, 100);
     const potential = getAttributePotential(career, key);
@@ -1986,9 +1990,8 @@ function getAttributeRatings(career) {
     const chosenBy = selectedQualities.filter(quality =>
       Object.prototype.hasOwnProperty.call(qualityBonuses[quality] || {}, key)
     );
-    const primaryFor = selectedQualities.filter(quality =>
-      Object.keys(qualityBonuses[quality] || {})[0] === key
-    );
+    const signatureAttributes = getQualitySignatureAttributes();
+    const primaryFor = selectedQualities.filter(quality => signatureAttributes[quality] === key);
     return { key, label, value: Math.round(raw / 5 * 10) / 10, raw: Math.round(raw * 10) / 10, margin, chosenBy, primaryFor };
   });
 }
