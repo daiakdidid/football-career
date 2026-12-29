@@ -539,6 +539,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
           showToast("Tu refuses le prêt et restes dans ton club.");
           return clubSelectionScreen(careerId, false);
         }
+        if (career.status === "saison-terminee") career.seasonNumber += 1;
         career.loan = {
           parentClub,
           hostClub: { ...club },
