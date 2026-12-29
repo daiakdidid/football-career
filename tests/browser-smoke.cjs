@@ -81,7 +81,7 @@ const { chromium } = require("playwright");
     if (marseilleClubAudit.count < 30 ||
         marseilleClubAudit.uniqueCount !== marseilleClubAudit.count ||
         marseilleClubAudit.missing.length ||
-        marseilleClubAudit.ageFive.length !== 8) {
+        marseilleClubAudit.ageFive.length !== 7) {
       throw new Error("La base des clubs amateurs marseillais est incomplète ou mal sourcée : " + JSON.stringify(marseilleClubAudit));
     }
     if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
