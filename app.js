@@ -1940,6 +1940,7 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       ${topbar("Dans les coulisses")}
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)} · avant le choix ${decisionIndex + 1}/2</p>
       <h2 class="section-title">${decisionIndex === 0 ? "Avant la séance" : "Après le premier choix"}</h2>
+      ${renderCareerAtmosphere(career, true)}
       <div class="event-card dialogue-scene">
         ${lines.slice(0, 2).map(line => `<p class="dialogue-line"><strong>${escapeHtml(line.speaker)} :</strong> « ${escapeHtml(line.line)} »</p>`).join("")}
       </div>
@@ -2062,6 +2063,52 @@ function renderSeasonAttributeProgression(season) {
   `;
 }
 
+function getCareerEnvironment(career) {
+  const club = career?.currentClub || {};
+  const age = Number(career?.age || 0);
+  const level = String(club.level || "");
+  const youth = String(club.youthCompetition || "");
+  const isProfessional = club.professional === true || club.type === "professional" ||
+    /Ligue 1|Ligue 2|Premier League|Championship|Serie A|Serie B|Bundesliga|La Liga/i.test(level);
+  let label = "Club de proximité";
+  let detail = "Le quotidien se construit autour des entraînements, du collectif et de la régularité.";
+  if (isProfessional) {
+    label = age < 18 ? "Centre de formation" : "Environnement professionnel";
+    detail = "La concurrence est structurée. Chaque séance, chaque convocation et chaque minute sur le terrain comptent.";
+  } else if (/National|Régional|U\d{1,2}/i.test(youth + " " + level)) {
+    label = "Parcours compétitif";
+    detail = "Le niveau d'exigence monte : il faut apprendre à répéter les efforts et à répondre présent le week-end.";
+  } else if (age >= 18) {
+    label = "Équipe senior";
+    detail = "Tu découvres les exigences du football adulte : impact, régularité et place à gagner dans le groupe.";
+  } else if (/formation|académie|academy/i.test(youth + " " + level)) {
+    label = "Formation";
+    detail = "La progression se joue dans l'apprentissage, les séances et la capacité à appliquer les consignes en match.";
+  }
+  const movedHere = career?.clubHistory?.slice(-1)[0];
+  const newArrival = movedHere && movedHere.nextClub === club.name && Number(movedHere.age) === age;
+  if (newArrival) detail = "Nouveau vestiaire, nouveaux repères : tu dois comprendre les attentes du staff et gagner ta place.";
+  return {
+    label,
+    detail,
+    location: [club.city, club.country].filter(Boolean).join(" · "),
+    competition: club.youthCompetition || club.level || "",
+    stadium: age >= 16 ? club.stadium || "" : ""
+  };
+}
+
+function renderCareerAtmosphere(career, compact = false) {
+  const environment = getCareerEnvironment(career);
+  return `<section class="career-atmosphere${compact ? " is-compact" : ""}">
+    <div class="career-atmosphere-top"><span>LE QUOTIDIEN DU CLUB</span><strong>${escapeHtml(environment.label)}</strong></div>
+    <h3>${escapeHtml(career.currentClub?.name || "Ton club")}</h3>
+    ${environment.location ? `<p class="career-atmosphere-location">${escapeHtml(environment.location)}</p>` : ""}
+    <p>${escapeHtml(environment.detail)}</p>
+    ${environment.competition ? `<small>${escapeHtml(environment.competition)}</small>` : ""}
+    ${environment.stadium ? `<small class="career-atmosphere-stadium">🏟 ${escapeHtml(environment.stadium)}</small>` : ""}
+  </section>`;
+}
+
 function firstSeasonIntroScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -2072,6 +2119,7 @@ function firstSeasonIntroScreen(careerId) {
       <p class="eyebrow">Saison ${career.seasonNumber} · ${career.age} ans</p>
       <h2 class="section-title">${escapeHtml(career.currentClub.name)}</h2>
       <p class="subtitle">${escapeHtml(career.currentClub.city)} · ${escapeHtml(career.currentClub.level)}</p>
+      ${renderCareerAtmosphere(career)}
       <div class="event-card compact-intro">
         <strong>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</strong>
         <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
