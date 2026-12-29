@@ -4,7 +4,7 @@ const gameData = window.FOOTBALL_GAME_DATA;
 const locations = gameData.locations;
 const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
-const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision"];
+const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure"];
 const qualities = ["Rapide", "Explosif", "Endurant", "Puissant", "Agile", "Technique", "Dribbleur", "Qualité de passe", "Vision du jeu", "Finition", "Sens du placement", "Jeu de tête", "Ambidextre", "Sang-froid", "Intelligent", "Vif d'esprit", "Observateur", "Leadership", "Polyvalent"];
 const qualityDescriptions = {
   "Rapide":"Vitesse de pointe sur les courses longues.",
@@ -86,6 +86,10 @@ function ensureCareerShape(career) {
   career.player ||= {};
   career.player.qualities ||= [];
   career.player.position ||= "Milieu";
+  const migratedAttributes = buildInitialAttributes(career);
+  ATTRIBUTE_KEYS.forEach(key => {
+    career.player.attributes[key] ??= migratedAttributes[key];
+  });
   // Migration des anciennes sauvegardes : un statut pro non confirmé par le club choisi est annulé.
   if (career.currentClub?.type === "professional" && !career.freeAgent) {
     career.professional = true;
@@ -120,20 +124,20 @@ function buildInitialAttributes(career) {
   const values = Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, base]));
   const qualities = career?.player?.qualities || [];
   const bonuses = {
-    "Rapide": { pace: 7 },
-    "Explosif": { pace: 4, power: 1 },
+    "Rapide": { pace: 7, acceleration: 3 },
+    "Explosif": { pace: 4, acceleration: 7, power: 1 },
     "Endurant": { stamina: 7 },
     "Puissant": { power: 7, defending: 1 },
-    "Agile": { control: 5, technique: 2 },
+    "Agile": { control: 5, technique: 2, agility: 7 },
     "Technique": { technique: 6, control: 2 },
-    "Dribbleur": { technique: 3, control: 4, pace: 1 },
+    "Dribbleur": { technique: 3, control: 4, pace: 1, dribbling: 7 },
     "Qualité de passe": { passing: 7 },
     "Vision du jeu": { vision: 7, passing: 1 },
     "Finition": { finishing: 7 },
-    "Sens du placement": { defending: 3, finishing: 2 },
-    "Jeu de tête": { power: 2, finishing: 2, defending: 1 },
+    "Sens du placement": { defending: 3, finishing: 2, positioning: 7 },
+    "Jeu de tête": { power: 2, finishing: 2, defending: 1, aerial: 7 },
     "Ambidextre": { passing: 2, control: 2 },
-    "Sang-froid": { finishing: 3, vision: 1 },
+    "Sang-froid": { finishing: 3, vision: 1, composure: 7 },
     "Intelligent": { vision: 3, passing: 2 },
     "Vif d'esprit": { vision: 2, technique: 1 },
     "Observateur": { vision: 3 },
@@ -163,6 +167,12 @@ function getAttributePotential(career, key) {
   const qualities = career?.player?.qualities || [];
   const relatedTraits = {
     pace: ["Rapide", "Explosif"],
+    acceleration: ["Rapide", "Explosif"],
+    agility: ["Agile"],
+    dribbling: ["Dribbleur", "Agile"],
+    aerial: ["Jeu de tête"],
+    positioning: ["Sens du placement", "Leadership"],
+    composure: ["Sang-froid"],
     stamina: ["Endurant"],
     power: ["Puissant"],
     control: ["Agile", "Technique", "Dribbleur"],
@@ -191,9 +201,9 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
 
 function getPositionAttributeWeights(position) {
   const profiles = {
-    "Attaquant": { finishing: 0.30, pace: 0.20, control: 0.16, technique: 0.14, vision: 0.10, power: 0.06, passing: 0.04 },
-    "Milieu": { passing: 0.25, vision: 0.24, control: 0.16, technique: 0.13, stamina: 0.12, defending: 0.06, pace: 0.04 },
-    "Défenseur": { defending: 0.30, power: 0.16, stamina: 0.14, pace: 0.12, vision: 0.10, control: 0.08, passing: 0.06, technique: 0.04 }
+    "Attaquant": { finishing: 0.24, pace: 0.14, acceleration: 0.12, dribbling: 0.14, technique: 0.10, control: 0.08, vision: 0.08, composure: 0.06, aerial: 0.02, positioning: 0.02 },
+    "Milieu": { passing: 0.20, vision: 0.20, control: 0.10, technique: 0.10, dribbling: 0.06, stamina: 0.10, agility: 0.06, positioning: 0.08, composure: 0.05, acceleration: 0.05 },
+    "Défenseur": { defending: 0.22, positioning: 0.18, power: 0.10, stamina: 0.10, pace: 0.08, agility: 0.08, aerial: 0.08, passing: 0.05, control: 0.04, vision: 0.03, composure: 0.02, acceleration: 0.02 }
   };
   return profiles[position] || null;
 }
@@ -1453,7 +1463,13 @@ function getAttributeRatings(career) {
     ["passing", "Qualité de passe"],
     ["vision", "Vision du jeu"],
     ["finishing", "Finition"],
-    ["defending", "Défense"]
+    ["defending", "Défense"],
+    ["acceleration", "Accélération"],
+    ["agility", "Agilité"],
+    ["dribbling", "Dribble"],
+    ["aerial", "Jeu aérien"],
+    ["positioning", "Placement"],
+    ["composure", "Sang-froid"]
   ];
   return definitions.map(([key, label]) => {
     const raw = clamp(Number(attributes[key] ?? 0), 0, 100);
@@ -1500,7 +1516,9 @@ function renderSeasonAttributeProgression(season) {
   const labels = {
     control: "Contrôle de balle", technique: "Technique", passing: "Qualité de passe",
     pace: "Vitesse", power: "Puissance", stamina: "Endurance",
-    finishing: "Finition", defending: "Défense", vision: "Vision du jeu"
+    finishing: "Finition", defending: "Défense", vision: "Vision du jeu",
+    acceleration: "Accélération", agility: "Agilité", dribbling: "Dribble",
+    aerial: "Jeu aérien", positioning: "Placement", composure: "Sang-froid"
   };
   const before = season?.attributesBefore || {};
   const after = season?.attributesAfter || season?.attributes || {};
@@ -1576,26 +1594,26 @@ function decisionTemplates(age, career = null) {
   const trainingSets = [
     [
       {id:"train-control",title:"Soigner mon premier contrôle",detail:"Enchaîner contrôle orienté et passe, sans aller trop vite.",skills:{control:1,passing:.2},impact:{training:1,fatigue:.3}},
-      {id:"train-dribble",title:"Oser provoquer en un contre un",detail:"Protéger le ballon, changer de direction et choisir le bon moment.",skills:{technique:.8,pace:.25},impact:{training:1,fatigue:.8}},
+      {id:"train-dribble",title:"Oser provoquer en un contre un",detail:"Protéger le ballon, changer de direction et choisir le bon moment.",skills:{dribbling:.8,agility:.25,technique:.25},impact:{training:1,fatigue:.8}},
       {id:"train-pass",title:"Jouer plus juste avec mes partenaires",detail:"Travailler les passes courtes et la prise d'information.",skills:{passing:.75,vision:.65},impact:{awareness:1,training:1}},
       {id:"train-games",title:"Multiplier les jeux avec ballon",detail:"Privilégier les petits jeux et les décisions plutôt que le physique.",skills:{technique:.55,control:.55,vision:.25},impact:{training:1,fatigue:-.5}}
     ],
     [
       {id:"train-finish",title:"Mieux terminer mes actions",detail:"Choisir entre frappe, conduite et passe dans la zone de finition.",skills:{finishing:.9,control:.25},impact:{training:1,fatigue:.6}},
       {id:"train-vision",title:"Lever davantage la tête",detail:"Repérer les partenaires et les espaces avant de recevoir.",skills:{vision:.9,passing:.4},impact:{awareness:1,training:1}},
-      {id:"train-defend",title:"Apprendre à défendre en avançant",detail:"Travailler le placement et le bon timing pour récupérer le ballon.",skills:{defending:.8,stamina:.25},impact:{training:1,fatigue:.6}},
+      {id:"train-defend",title:"Apprendre à défendre en avançant",detail:"Travailler le placement et le bon timing pour récupérer le ballon.",skills:{defending:.55,positioning:.45,stamina:.25},impact:{training:1,fatigue:.6}},
       {id:"train-weak-foot",title:"Utiliser davantage mon mauvais pied",detail:"Répéter des gestes simples des deux pieds.",skills:{control:.5,passing:.45,technique:.35},impact:{training:1,fatigue:.4}}
     ],
     [
-      {id:"train-pace",title:"Travailler mes démarrages",detail:"Améliorer les premiers mètres avec une charge adaptée à l'âge.",skills:{pace:.8},impact:{training:1,fatigue:.8}},
+      {id:"train-pace",title:"Travailler mes démarrages",detail:"Améliorer les premiers mètres avec une charge adaptée à l'âge.",skills:{pace:.55,acceleration:.65},impact:{training:1,fatigue:.8}},
       {id:"train-stamina",title:"Mieux répéter les efforts",detail:"Développer progressivement l'endurance par des jeux adaptés.",skills:{stamina:.75},impact:{recovery:1,fatigue:.2}},
-      {id:"train-balance",title:"Mieux résister dans les duels",detail:"Travailler l'équilibre et la protection du ballon, sans musculation précoce.",skills:{power:.65,control:.25},impact:{strength:1,fatigue:.5}},
+      {id:"train-balance",title:"Mieux résister dans les duels",detail:"Travailler l'équilibre et la protection du ballon, sans musculation précoce.",skills:{power:.45,agility:.5,control:.2},impact:{strength:1,fatigue:.5}},
       {id:"train-recovery",title:"Mieux récupérer entre les séances",detail:"Écouter les consignes et arriver plus frais aux rencontres.",skills:{stamina:.35},impact:{recovery:2,fatigue:-1}}
     ],
     [
-      {id:"train-role",title:"Approfondir mon rôle de "+position.toLowerCase(),detail:"Travailler les déplacements et les gestes utiles à mon poste.",skills:{vision:.45,control:.4,...(position==="Défenseur"?{defending:.55}:position==="Attaquant"?{finishing:.55}:{passing:.55})},impact:{training:1,awareness:1}},
+      {id:"train-role",title:"Approfondir mon rôle de "+position.toLowerCase(),detail:"Travailler les déplacements et les gestes utiles à mon poste.",skills:{vision:.35,positioning:.35,control:.25,...(position==="Défenseur"?{defending:.55,aerial:.25}:position==="Attaquant"?{finishing:.55,dribbling:.25}:{passing:.55,composure:.2})},impact:{training:1,awareness:1}},
       {id:"train-versatile",title:"Découvrir d'autres situations de jeu",detail:"Essayer des exercices à plusieurs postes pour comprendre les déplacements.",skills:{vision:.6,control:.35},impact:{awareness:1,confidence:.25}},
-      {id:"train-composure",title:"Garder mon calme sous pression",detail:"Prendre de bonnes décisions quand un adversaire arrive.",skills:{control:.5,vision:.45},impact:{confidence:.5,training:1}},
+      {id:"train-composure",title:"Garder mon calme sous pression",detail:"Prendre de bonnes décisions quand un adversaire arrive.",skills:{control:.35,composure:.55,vision:.25},impact:{confidence:.5,training:1}},
       {id:"train-coordination",title:"Améliorer ma coordination",detail:"Enchaîner appuis, changements de direction et gestes techniques.",skills:{technique:.65,pace:.25},impact:{training:1,fatigue:.4}}
     ]
   ];
