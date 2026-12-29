@@ -248,7 +248,11 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
   const repetitionBonus = clamp(Math.max(0, Number(previousFocus) || 0) * 0.035, 0, 0.30);
   const current = Number(career?.player?.attributes?.[key] || 0);
   const ceiling = getAttributePotential(career, key);
-  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1));
+  const trajectory = career?.trajectory?.id || "classic";
+  const trajectoryFactor = trajectory === "ambitious" && age <= 17 ? 1.055
+    : trajectory === "atypical" && age >= 16 ? 1.09
+      : trajectory === "atypical" && age <= 12 ? 0.96 : 1;
+  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor);
   return {
     gain: Math.round(Math.max(0, Math.min(1.5, rawGain, ceiling - current)) * 10) / 10,
     ceiling,
@@ -714,6 +718,29 @@ function homeScreen() {
   `;
 }
 
+function buildCareerTrajectory(talent) {
+  const score = Number(talent) || 45;
+  if (score >= 78) return {
+    id: "ambitious", label: "Le rêve des recruteurs",
+    opening: "Dès les premiers entraînements, ses qualités attirent l'attention. Les éducateurs lui parlent de progression et de détections, mais il devra apprendre à supporter la concurrence et les attentes.",
+    earlyGoal: "Confirmer ses qualités face à des adversaires de plus en plus forts.",
+    development: "high-expectation"
+  };
+  if (score <= 32) return {
+    id: "atypical", label: "Le chemin des détours",
+    opening: "Au départ, rien ne le distingue vraiment. Il devra gagner sa place, apprendre à aimer le travail invisible et saisir les occasions qui ne se présentent pas toujours au bon moment.",
+    earlyGoal: "Progresser régulièrement, obtenir du temps de jeu et ne pas se décourager.",
+    development: "late-bloomer"
+  };
+  return {
+    id: "classic", label: "La progression pas à pas",
+    opening: "Il découvre le football comme beaucoup d'enfants : avec des progrès, des périodes plus difficiles et l'envie de monter les échelons. La régularité peut devenir sa meilleure force.",
+    earlyGoal: "Construire des bases solides et gagner progressivement la confiance du staff.",
+    development: "steady"
+  };
+}
+window.buildCareerTrajectory = buildCareerTrajectory;
+
 function createScreen() {
   // Le répertoire géographique est la source du tirage : une ville n'a pas
   // besoin d'avoir sa propre fiche de clubs pour être sélectionnable.
@@ -975,6 +1002,7 @@ function createScreen() {
       seasonNumber: 1,
       status: "origin-story",
       talent,
+      trajectory: buildCareerTrajectory(talent),
       proRoll: Math.random(),
       academyProRoll: Math.random(),
       professional: false,
@@ -1277,6 +1305,9 @@ function originStoryScreen(careerId) {
     : age <= 12
       ? fullName + " a " + age + " ans et vit à " + city + ". Il veut rejoindre une équipe et apprendre à jouer en club."
       : fullName + " a " + age + " ans et vit à " + city + ". Il veut commencer le football en club et trouver sa place dans une équipe.";
+  const trajectory = career.trajectory || buildCareerTrajectory(career.talent);
+  career.trajectory = trajectory;
+  const trajectoryText = trajectory.opening;
   const clubSearchNote = regionalSearch
     ? "Les clubs disponibles sont issus du bassin régional référencé. Leur commune d'implantation est indiquée pour éviter de les confondre avec un club local."
     : "Les clubs de la ville et les clubs voisins recensés seront proposés, avec leur commune ou leur distance lorsqu'elle est connue.";
@@ -1284,7 +1315,7 @@ function originStoryScreen(careerId) {
     topbar("Début de carrière") +
     '<p class="eyebrow">Chapitre 1 · ' + age + ' ans · ' + escapeHtml(city) + (country ? ' · ' + escapeHtml(country) : '') + '</p>' +
     '<h2 class="section-title">Son envie : jouer au football</h2>' +
-    '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3><p>' + escapeHtml(opening) + '</p>' +
+    '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3><p>' + escapeHtml(opening) + '</p><p>' + escapeHtml(trajectoryText) + '</p><p><strong>Premier objectif :</strong> ' + escapeHtml(trajectory.earlyGoal) + '</p>' +
     '<p><strong>Parent :</strong> « On va regarder les clubs du coin et du secteur. Tu choisiras selon le niveau et le trajet. »</p>' +
     '<p class="field-hint">' + escapeHtml(clubSearchNote) + '</p></div>' +
     '<button class="primary-button" data-action="show-first-clubs">Voir les clubs</button></section>';
