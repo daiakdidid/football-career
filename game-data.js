@@ -100,7 +100,13 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["LOSC Lille", "Iris Club de Croix", "Wasquehal Football"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
-        { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Olympique de Marseille","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme","ASC Vivaux Sauvagere","AS Busserine","US St Barthelemy","SP Club Kartala","Grand Saint Barthelemy","ASM Saint Loup 10ème"], clubDetails:  {
+        { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Olympique de Marseille","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme","ASC Vivaux Sauvagere","AS Busserine","US St Barthelemy","SP Club Kartala","Grand Saint Barthelemy","ASM Saint Loup 10ème","JO St Gabriel","Phocea Club","AS 5 Av. Longchamp","CS Mont B Luzy","FC Blanc. Chartreux"], clubDetails:  {
+      "JO St Gabriel": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 12 équipes", reputation: 27, source: "https://monpetitclub.fr/clubs/jo-st-gabriel-8393/" },
+      "Phocea Club": { minAge: 12, youthCompetition: "Une équipe U14 et du football d’animation recensés en 2026-2027", reputation: 21, source: "https://monpetitclub.fr/clubs/phocea-club-150681/" },
+      "AS 5 Av. Longchamp": { minAge: 10, youthCompetition: "Équipes U12 et U13 recensées en 2026-2027 ; 3 équipes au total", reputation: 20, source: "https://monpetitclub.fr/clubs/as-5-av-longchamp-183210/" },
+      "CS Mont B Luzy": { minAge: 12, youthCompetition: "Équipes U14 et U15 ; vétérans recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/cs-mont-b-luzy-9576/" },
+      "FC Blanc. Chartreux": { minAge: 10, youthCompetition: "Équipes U12-U13 à U17 ; section féminine recensée en 2026-2027", reputation: 26, source: "https://monpetitclub.fr/clubs/fc-blanc-chartreux-179845/" },
+
       "ASC Vivaux Sauvagere": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 5 équipes", reputation: 23, source: "https://monpetitclub.fr/clubs/asc-vivaux-sauvagere-170069/" },
       "AS Busserine": { minAge: 10, youthCompetition: "Équipes U12-U13 à U18 recensées en 2026-2027 ; 8 équipes", reputation: 26, source: "https://monpetitclub.fr/clubs/as-busserine-179863/" },
       "US St Barthelemy": { minAge: 10, youthCompetition: "Équipes U12-U13 et U14 ; seniors Départemental 3 recensés en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/us-st-barthelemy-13073/" },
@@ -2481,6 +2487,26 @@ window.FOOTBALL_GAME_DATA = {
     "ASM Saint Loup 10ème": {
       description: "L’ASM Saint-Loup 10ème est un club du 10e arrondissement, basé au stade Saint-Loup. Le référentiel 2026-2027 recense quinze équipes, de U12 aux seniors, avec une section féminine et plusieurs catégories jeunes. Le club offre un environnement associatif étoffé dans le sud-est de la ville.",
       source: "https://monpetitclub.fr/clubs/asm-saint-loup-10eme-19841/"
+    },
+    "JO St Gabriel": {
+      description: "Le JO St Gabriel est un club du 14e arrondissement, qui utilise les stades Félix-Weygand et Georges-Philibert. Le référentiel FFF 2026-2027 recense douze équipes, dont plusieurs groupes de U12 à U17. Il offre un parcours de jeunes à partir de U12.",
+      source: "https://monpetitclub.fr/clubs/jo-st-gabriel-8393/"
+    },
+    "Phocea Club": {
+      description: "Phocea Club est un club du 10e arrondissement, basé au stade Saint-Tronc Didier. Le référentiel FFF 2026-2027 recense une équipe U14 et du football d’animation. Les données disponibles ne permettent pas de présenter le club comme une école de football complète.",
+      source: "https://monpetitclub.fr/clubs/phocea-club-150681/"
+    },
+    "AS 5 Av. Longchamp": {
+      description: "L’AS 5 Avenue Longchamp est un club du 4e arrondissement, qui joue au stade Sainte-Élisabeth dans le 12e. Le référentiel FFF 2026-2027 recense trois équipes, dont des U12 et U13. C’est une petite structure avec des catégories jeunes identifiées.",
+      source: "https://monpetitclub.fr/clubs/as-5-av-longchamp-183210/"
+    },
+    "CS Mont B Luzy": {
+      description: "Le CS Mont B Luzy est un club du 12e arrondissement, avec des terrains aux stades Bois-Luzy, Espéranza et Sévan. Le référentiel FFF 2026-2027 recense des équipes U14 et U15 ainsi que des vétérans. Le parcours jeune documenté commence à U14.",
+      source: "https://monpetitclub.fr/clubs/cs-mont-b-luzy-9576/"
+    },
+    "FC Blanc. Chartreux": {
+      description: "Le FC Blanc-Chartreux est un club du 4e arrondissement qui utilise le stade Sainte-Élisabeth. Le référentiel 2026-2027 recense dix équipes, avec plusieurs catégories masculines de U12 à U17 et une équipe féminine U14-U15. La structure propose un parcours de jeunes plus étendu que les petits clubs à une seule catégorie.",
+      source: "https://monpetitclub.fr/clubs/fc-blanc-chartreux-179845/"
     },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
