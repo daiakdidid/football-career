@@ -954,6 +954,27 @@ function buildSeasonChapterScene(career) {
       {speaker:playerName,line:"Je veux retrouver le rythme, mais je ne veux pas reprendre trop tôt et risquer une rechute."},
       {speaker:"Entraîneur",line:"On évaluera ta disponibilité séance après séance. Ta place se regagnera sur le terrain, progressivement."}
     );
+  } else if (previous && Number(previous.coachTrustChange || 0) >= 5) {
+    id += "-coach-trust-earned";
+    lines.push(
+      {speaker:"Entraîneur",line:"La saison dernière, tu as gagné " + Number(previous.coachTrustChange).toFixed(0) + " points de confiance auprès du staff. Ce n'est pas un statut acquis : il faut continuer à répondre présent."},
+      {speaker:playerName,line:"Je veux que cette confiance se traduise par des responsabilités sur le terrain, pas seulement par des paroles."},
+      {speaker:"Entraîneur",line:"C'est à toi de la confirmer dans le travail quotidien et quand tu entres en match."}
+    );
+  } else if (previous && Number(previous.coachTrustChange || 0) <= -5) {
+    id += "-coach-trust-lost";
+    lines.push(
+      {speaker:"Entraîneur",line:"La saison dernière, ta relation avec le staff s'est fragilisée. Je ne vais pas effacer ça d'une discussion, mais tu peux repartir sur des bases claires."},
+      {speaker:playerName,line:"Je veux savoir ce que je dois corriger concrètement pour regagner ta confiance."},
+      {speaker:"Entraîneur",line:"De la régularité, de l'écoute et des choix justes dans ton rôle. On jugera sur les faits."}
+    );
+  } else if (previous && Number(previous.assists || 0) >= 3 && appearances >= 6) {
+    id += "-teammate-combination";
+    lines.push(
+      {speaker:"Coéquipier",line:"Tu as délivré " + Number(previous.assists) + " passes décisives la saison dernière. J'ai apprécié nos combinaisons, surtout quand tu as pris l'information avant de recevoir."},
+      {speaker:playerName,line:"On commence à mieux se comprendre. Si on répète les mêmes appels à l'entraînement, ça peut devenir un vrai repère."},
+      {speaker:"Entraîneur",line:"La relation technique est intéressante. Mais elle doit servir le collectif, pas devenir une habitude prévisible."}
+    );
   } else if (previous && (appearances === 0 || participation < 0.22)) {
     id += "-limited-minutes";
     lines.push(
