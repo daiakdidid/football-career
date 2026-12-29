@@ -1431,7 +1431,7 @@ function getAttributeRatings(career) {
     const potential = getAttributePotential(career, key);
     const remaining = Math.max(0, potential - raw);
     const margin = remaining >= 20 ? "Importante" : remaining >= 8 ? "Réelle" : remaining >= 3 ? "Réduite" : "Proche du plafond";
-    return { key, label, value: Math.round(raw / 5), raw: Math.round(raw * 10) / 10, margin };
+    return { key, label, value: Math.round(raw / 5 * 10) / 10, raw: Math.round(raw * 10) / 10, margin };
   });
 }
 
@@ -1462,6 +1462,30 @@ function renderAttributePanel(career) {
       </div>
       <p><strong>Qualité dominante :</strong> ${escapeHtml(strongest.label)} · <strong>Priorité de travail :</strong> ${escapeHtml(weakest.label)}.</p>
       <p class="field-hint">Le plafond individuel dépend du potentiel caché, des atouts et du profil du joueur. Les progrès ralentissent à mesure qu'une qualité approche de ce plafond.</p>
+    </div>
+  `;
+}
+
+ 
+function renderSeasonAttributeProgression(season) {
+  const labels = {
+    control: "Contrôle de balle", technique: "Technique", passing: "Qualité de passe",
+    pace: "Vitesse", power: "Puissance", stamina: "Endurance",
+    finishing: "Finition", defending: "Défense", vision: "Vision du jeu"
+  };
+  const before = season?.attributesBefore || {};
+  const after = season?.attributesAfter || season?.attributes || {};
+  const changes = ATTRIBUTE_KEYS.map(key => ({
+    key,
+    label: labels[key] || key,
+    delta: Math.round((Number(after[key] || 0) - Number(before[key] || 0)) / 5 * 10) / 10
+  })).filter(item => item.delta > 0);
+  return `
+    <div class="event-card season-attribute-progression" style="margin-top:8px">
+      <h3>Évolution des qualités cette saison</h3>
+      ${changes.length
+        ? `<ul>${changes.map(item => `<li>${escapeHtml(item.label)} : +${item.delta}/20</li>`).join("")}</ul>`
+        : "<p>Aucune progression mesurable sur ces qualités cette saison. Le travail et les choix des prochaines saisons pourront relancer leur évolution.</p>"}
     </div>
   `;
 }
@@ -1868,6 +1892,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p>${lastSeason.goals} buts · ${lastSeason.assists} passes décisives · note ${lastSeason.rating}/99</p>
           <p><strong>Confiance du staff :</strong> ${lastSeason.coachTrust ?? Math.round(career.coachTrust)}/100.</p>
           ${renderAttributePanel(career)}
+          ${renderSeasonAttributeProgression(lastSeason)}
           <p><strong>Point fort</strong><br>${escapeHtml(review.strength)}</p>
           <p><strong>Point faible</strong><br>${escapeHtml(review.weakness)}</p>
           <p><strong>Axe d'amélioration</strong><br>${escapeHtml(review.improvement)}</p>
@@ -2068,6 +2093,7 @@ function simulateSeasonScreen(careerId) {
     finishing: "finition", defending: "défense", vision: "vision du jeu"
   };
   const skillGainSummary = [];
+  const attributesBefore = { ...career.player.attributes };
   const currentSeasonFocus = {};
   decisions.forEach(decision => Object.entries(decision.skills || {}).forEach(([key, amount]) => {
     currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + Number(amount || 0);
@@ -2483,6 +2509,8 @@ function simulateSeasonScreen(careerId) {
     developmentPath: developmentIdentity.label,
     developmentFocus: developmentIdentity.focus,
     developmentMastery: Math.round(developmentIdentity.points * 10) / 10,
+    attributesBefore,
+    attributesAfter: { ...career.player.attributes },
     attributes: { ...career.player.attributes },
     event: eventParts.join(" "),
     decisions: decisions.map(item => item.choice)
