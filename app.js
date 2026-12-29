@@ -3080,6 +3080,50 @@ function renderPlayerReadinessPanel(readiness) {
   return '<div class="event-card player-readiness"><h3>Ton niveau de jeu réel</h3><p>Technique : ' + readiness.technical + '/100 · Décisions : ' + readiness.decisions + '/100 · Tactique : ' + readiness.tactical + '/100</p><p><strong>Effet sur ta sélection :</strong> ' + effect + ' dans le calcul de sélection, avec un effet associé sur les titularisations.</p><p>' + escapeHtml(explanation) + '</p><small>Ce modificateur agit avec les autres facteurs : niveau du club, concurrence, forme, confiance du coach et disponibilité.</small></div>';
 }
 window.renderPlayerReadinessPanel = renderPlayerReadinessPanel;
+function evaluateCoachFeedback(career, season) {
+  const readiness = season?.playerReadiness || getPlayerReadinessProfile(career);
+  const appearances = Number(season?.appearances || 0);
+  const total = Math.max(1, Number(season?.totalTeamMatches || appearances || 1));
+  const participation = appearances / total;
+  const starterShare = Number(season?.starts || 0) / Math.max(1, appearances);
+  const dimensions = [
+    { key: 'technical', label: 'la maîtrise technique', value: Number(readiness.technical || 0) },
+    { key: 'decisions', label: 'la justesse des décisions', value: Number(readiness.decisions || 0) },
+    { key: 'tactical', label: 'la compréhension tactique', value: Number(readiness.tactical || 0) }
+  ];
+  const weakest = [...dimensions].sort((a, b) => a.value - b.value)[0];
+  const score = Math.round(dimensions[0].value * 0.25 + dimensions[1].value * 0.28 + dimensions[2].value * 0.25 + participation * 12 + starterShare * 10);
+  const trustDelta = Math.round(clamp((score - 58) * 0.045, -1.3, 1.3) * 10) / 10;
+  let verdict;
+  let message;
+  if (appearances === 0) {
+    verdict = 'Confiance à reconstruire';
+    message = 'Tu dois d’abord retrouver une place dans la rotation. Le travail individuel doit se traduire par des prestations observables en match.';
+  } else if (participation < 0.3) {
+    verdict = 'Place encore fragile';
+    message = 'Tu as eu peu de temps pour convaincre. Le staff attend des progrès visibles sur ' + weakest.label + ' avant d’élargir ton rôle.';
+  } else if (weakest.value < 45) {
+    verdict = 'Un cap à franchir';
+    message = 'Ton investissement est observé, mais ' + weakest.label + ' reste un frein concret. Le staff veut voir ce point progresser avant de te confier davantage de responsabilités.';
+  } else if (score >= 70 && participation >= 0.55) {
+    verdict = 'Confiance en hausse';
+    message = 'Tu réponds de mieux en mieux aux attentes. Continue à confirmer tes qualités et à garder un niveau fiable d’un match à l’autre.';
+  } else {
+    verdict = 'Encouragement prudent';
+    message = 'Tu avances, mais ton rôle n’est pas encore acquis. Le prochain palier dépendra surtout de ' + weakest.label + ' et de ta régularité.';
+  }
+  return { score, verdict, message, focus: weakest.label, trustDelta, trustBefore: Number(career.coachTrust ?? 50), participation: Math.round(participation * 100), starterShare: Math.round(starterShare * 100) };
+}
+window.evaluateCoachFeedback = evaluateCoachFeedback;
+
+function renderCoachFeedbackPanel(feedback) {
+  if (!feedback) return '';
+  const delta = Number(feedback.trustDelta || 0);
+  const deltaLabel = (delta > 0 ? '+' : '') + delta.toFixed(1);
+  return '<section class="event-card coach-feedback"><h3>Le regard de ton entraîneur</h3><p><strong>' + escapeHtml(feedback.verdict) + '</strong> · Évaluation ' + Number(feedback.score || 0) + '/100</p><p>' + escapeHtml(feedback.message) + '</p><p class="review-role">Axe prioritaire : ' + escapeHtml(feedback.focus) + ' · Temps de jeu : ' + Number(feedback.participation || 0) + '% des matchs · Titularisations : ' + Number(feedback.starterShare || 0) + '% de tes apparitions.</p><small>Effet de cette évaluation sur la confiance du staff : ' + deltaLabel + ' point(s). Cette confiance influencera tes chances de sélection la saison prochaine, sans garantir une place.</small></section>';
+}
+window.renderCoachFeedbackPanel = renderCoachFeedbackPanel;
+
 function renderRecruitmentHistory(career) {
   const entries = (career.recruitmentHistory || []).slice(-3).reverse();
   if (!entries.length) return "";
@@ -3230,6 +3274,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           ${renderRecruitmentHistory(career)}
           ${renderScoutingReport(lastSeason)}
           ${renderPlayerReadinessPanel(lastSeason.playerReadiness)}
+          ${renderCoachFeedbackPanel(lastSeason.coachFeedback)}
           ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
           ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
           ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
@@ -4321,6 +4366,12 @@ function simulateSeasonScreen(careerId) {
   else if (!contractedToCurrentClub && retentionScore < -5) eventParts.push('Le club accepte de te conserver, mais ton rôle n’est pas garanti. Tu devras convaincre le staff dès la reprise.');
   // Le bilan affiché doit inclure la décision du club, calculée après la construction initiale de la saison.
   season.event = eventParts.join(" ");
+  season.coachFeedback = evaluateCoachFeedback(career, season);
+  career.coachTrust = clamp(career.coachTrust + season.coachFeedback.trustDelta, 0, 100);
+  career.lastCoachTrustChange = Math.round((career.coachTrust - coachTrustBefore) * 10) / 10;
+  season.coachTrust = Math.round(career.coachTrust);
+  season.coachTrustChange = career.lastCoachTrustChange;
+  season.coachFeedback.trustAfter = season.coachTrust;
   season.rivalSnapshots = simulateCareerRivals(career, season);
   season.scoutingAssessment = evaluateScoutingProfile(career, season);
   season.playerReadiness = getPlayerReadinessProfile(career);
