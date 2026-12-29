@@ -565,6 +565,8 @@ const { chromium } = require("playwright");
     if (!savedCareer.seasons[0]?.clubEnvironmentType || !savedCareer.seasons[0]?.clubEnvironment) {
       throw new Error("Le contexte de formation du club n'est pas conservé dans le bilan.");
     }
+    if (!savedCareer.seasons[0]?.decisionChoices?.[1]?.choiceId) throw new Error("Le deuxième choix n’est pas conservé dans le bilan.");
+    if (savedCareer.seasons[0]?.seasonTarget && typeof savedCareer.seasons[0].seasonTarget.achieved !== "boolean") throw new Error("Le résultat de l’objectif n’est pas conservé.");
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
     if (!reviewText.includes("Matchs") || !reviewText.includes("Buts") || !reviewText.includes("Passes D.")) {
