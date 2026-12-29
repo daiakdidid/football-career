@@ -2403,23 +2403,19 @@ function renderSeasonProgressionDetail(season, career) {
 }
 function renderSeasonDecisionImpact(season) {
   const decisions = (season?.decisionChoices || []).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
-  if (!decisions.length) return '<div class="event-card season-decision-impact"><h3>Conséquences de tes choix</h3><p>Les choix de cette saison ne sont pas détaillés dans cette sauvegarde.</p></div>';
+  if (!decisions.length) return '<div class="event-card season-decision-impact"><h3>Tes choix</h3><small>Aucun effet détaillé enregistré.</small></div>';
   const labels = {control:"contrôle",technique:"technique",passing:"passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente",kicking:"jeu au pied",command:"commandement"};
   const before = season.attributesBefore || {};
   const after = season.attributesAfter || season.attributes || {};
   const cards = decisions.map((decision,index) => {
     const skills = Object.keys(decision.skills || {});
-    const focus = skills.length ? skills.map(key=>labels[key]||key) : [];
     const changes = skills.map(key=>({key,delta:Math.round(((Number(after[key]||0)-Number(before[key]||0))/5)*10)/10})).filter(item=>item.delta>0).sort((a,b)=>b.delta-a.delta);
     const outcome = changes.length
-      ? 'Progression mesurée : '+changes.map(item=>'+'+item.delta+'/20 en '+(labels[item.key]||item.key)).join(' · ')
-      : 'Aucune hausse mesurable sur les compétences ciblées cette saison.';
-    return '<div class="decision-impact-row"><strong>Choix '+(index+1)+' · '+escapeHtml(decision.title||'Décision')+'</strong><p>'+escapeHtml(decision.choice||decision.title||'Choix enregistré')+'</p>'+
-      (focus.length?'<small>Travail ciblé : '+escapeHtml(focus.join(' · '))+'</small>':'<small>Choix d’orientation sans compétence ciblée.</small>')+
-      '<small>'+escapeHtml(outcome)+'</small></div>';
+      ? changes.slice(0,2).map(item=>'+'+item.delta+'/20 '+(labels[item.key]||item.key)).join(' · ')
+      : 'Pas de progression mesurable';
+    return '<div class="decision-impact-row"><strong>Choix '+(index+1)+'</strong><span>'+escapeHtml(decision.choice||decision.title||'Choix enregistré')+'</span><small>'+escapeHtml(outcome)+'</small></div>';
   }).join('');
-  return '<div class="event-card season-decision-impact"><h3>Conséquences de tes choix</h3>'+cards+
-    '<small>Les choix orientent le travail, mais les progrès dépendent aussi du potentiel, de l’âge, de la régularité et des conditions d’entraînement.</small></div>';
+  return '<div class="event-card season-decision-impact"><h3>Effet de tes choix</h3>'+cards+'</div>';
 }
 function renderSeasonToSeasonComparison(season, career) {
   const previous = (career.seasons || []).filter(item => Number(item.seasonNumber) < Number(season.seasonNumber)).sort((a,b) => Number(b.seasonNumber)-Number(a.seasonNumber))[0];
@@ -3263,50 +3259,26 @@ function seasonResultScreen(careerId, decisionIndex) {
       <h2 class="section-title">${escapeHtml(decision.choice)}</h2>
       <div class="consequence choice-impact"><strong>Impact du choix</strong><span>${escapeHtml(formatImpact(decision.impact))}</span></div>
       ${hasSeason ? `
-        ${renderSeasonMatchdayAtmosphere(lastSeason, career)}
-        <div class="event-card season-review compact-review">
+        <div class="event-card season-review compact-review consequence-review">
           <h3>Bilan de la saison</h3>
-          <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\s+/)[0])}</p>
-          ${lastSeason.event ? `<p class="season-event-note"><strong>Dans les coulisses :</strong> ${escapeHtml(lastSeason.event)}</p>` : ""}
-          ${renderStoryEventPanel(lastSeason)}
-          ${renderLegendaryMoments(lastSeason.legendaryMoments, true)}
-          <div class="review-stats">
-            <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
+          <div class="review-stats consequence-stats">
+            <span><strong>${lastSeason.appearances}</strong><small>Matchs joués</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
-            <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
+            <span><strong>${lastSeason.assists}</strong><small>Passes décisives</small></span>
           </div>
-          <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
-          ${renderSeasonStatDetail(lastSeason)}
-          ${renderSeasonProgressionDetail(lastSeason, career)}
+          <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations · Note ${lastSeason.rating}/100</p>
           ${renderSeasonDecisionImpact(lastSeason)}
-          ${renderSeasonToSeasonComparison(lastSeason, career)}
-          ${renderRivalComparison(lastSeason)}
-          ${renderRecruitmentHistory(career)}
-          ${renderScoutingReport(lastSeason)}
-          ${renderPlayerReadinessPanel(lastSeason.playerReadiness)}
-          ${renderCoachFeedbackPanel(lastSeason.coachFeedback)}
-          ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
-          ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
-          ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
-          <p class="review-next"><strong>À travailler :</strong> ${escapeHtml(review.weakness)}</p>
-          ${lastSeason.seasonTarget ? `<p class="review-next"><strong>Ton objectif :</strong> ${escapeHtml(lastSeason.seasonTarget.label)} · ${lastSeason.seasonTarget.achieved ? "atteint" : "non atteint"}</p>` : ""}
-          ${lastSeason.decisionChoices?.[1] ? `<p class="review-next"><strong>Ton deuxième choix :</strong> ${escapeHtml(lastSeason.decisionChoices[1].title)}</p>` : ""}
-          <p class="review-next"><strong>Parcours :</strong> ${escapeHtml(careerPath.label)}</p>
         </div>
-        <div class="event-card career-path compact-career-path">
-          <h3>Prochaine étape</h3>
-          <p>${escapeHtml(careerPath.nextStep.split(/(?<=[.!?])\s+/)[0])}</p>
-        </div>
-        <div class="event-card end-season-market">
-          <h3>Décision des clubs</h3>
+        <div class="event-card end-season-market compact-market">
+          <h3>Pour la suite</h3>
           <p>${!marketDecision
-            ? "La décision du club n’est pas renseignée pour cette saison."
+            ? "Décision du club non renseignée."
             : marketDecision.stayAvailable === false
-              ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne souhaite pas te conserver pour la saison prochaine.`
-              : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te conserver. Tu peux rester, même si ton temps de jeu n’est pas garanti.`}</p>
+              ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne souhaite pas te conserver.`
+              : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te conserver.`}</p>
           ${marketOffers.length
-            ? marketOffers.map(offer => `<p class="review-role"><strong>${escapeHtml(offer.name)}</strong> · ${escapeHtml(offer.directOffer ? "Offre directe" : offer.loanOffer ? "Proposition de prêt" : offer.academy ? "Invitation à un essai en centre de formation" : "Invitation à un essai")} · ${escapeHtml([offer.city, offer.country].filter(Boolean).join(" · "))}</p>`).join("")
-            : `<p class="review-role">Aucun autre club ne s’est manifesté cette saison.</p>`}
+            ? marketOffers.map(offer => `<p class="review-role"><strong>${escapeHtml(offer.name)}</strong> · ${escapeHtml(offer.directOffer ? "Offre directe" : offer.loanOffer ? "Prêt" : offer.academy ? "Essai en centre de formation" : "Essai")}</p>`).join("")
+            : `<small>Aucune autre proposition cette saison.</small>`}
         </div>
       ` : ""}
       ${completedBoth && !hasSeason
