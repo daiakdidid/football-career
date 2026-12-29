@@ -27,6 +27,18 @@ const { chromium } = require("playwright");
       structured: getClubDevelopmentEnvironment({ type: "amateur", academy: true, locationPrecision: "city" }),
       competitive: getClubDevelopmentEnvironment({ type: "amateur", youthCompetition: "Régional U13", locationPrecision: "city" })
     }));
+    const recruitmentScores = await page.evaluate(() => {
+      const career = { age: 15, currentClub: { reputation: 35 }, stats: { rating: 58 } };
+      return {
+        realistic: scoreRecruitmentCandidate(career, { reputation: 43, distanceKm: 8 }, 58),
+        distantLeap: scoreRecruitmentCandidate(career, { reputation: 82, distanceKm: 180 }, 58),
+        nearbyStep: scoreRecruitmentCandidate(career, { reputation: 43, distanceKm: 2 }, 58)
+      };
+    });
+    if (!(recruitmentScores.realistic > recruitmentScores.distantLeap) ||
+        !(recruitmentScores.nearbyStep > recruitmentScores.realistic)) {
+      throw new Error("Le classement des sollicitations ne privilégie pas un palier sportif et géographique cohérent.");
+    }
     if (!(environmentModel.structured.growth > environmentModel.local.growth) ||
         !(environmentModel.structured.selection < environmentModel.local.selection) ||
         !(environmentModel.structured.exposure > environmentModel.local.exposure) ||
