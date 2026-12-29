@@ -1376,6 +1376,8 @@ ${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche p
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
                   <div class="club-meta">${escapeHtml(getPositionRecruitmentLabel(career, club))}</div>
+                  ${club.stayOffer ? `<div class="club-meta">Continuité : tu conserves tes repères et ton encadrement.</div>` : club.directOffer ? `<div class="club-meta">Le club souhaite te recruter directement ; le temps de jeu reste à gagner.</div>` : club.loanOffer ? `<div class="club-meta">Prêt temporaire : retour prévu dans ton club d’origine à la fin de la saison.</div>` : `<div class="club-meta">Essai à réussir avant toute éventuelle signature.</div>`}
+                  ${Number.isFinite(Number(club.distanceKm)) ? `<div class="club-meta">Distance indicative : ${Number(club.distanceKm).toFixed(1)} km</div>` : ""}
                   ${career.age >= 18 ? `<div class="club-meta">Niveau de l’équipe première : ${escapeHtml(getSeniorCompetitionLabel(club))}</div>` : ""}
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
