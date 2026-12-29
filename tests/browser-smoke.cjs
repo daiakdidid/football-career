@@ -191,7 +191,7 @@ const { chromium } = require("playwright");
         remaining: calculateAttributeProgression(capped, "pace", 10, 12).remaining,
         neutralOverall: getPositionOverall(neutral),
         attackerOverall: getPositionOverall(strongerFinisher),
-        goalkeeperOverall: getPositionOverall({ player: { position: "Gardien", attributes: { pace: 50 } } })
+        goalkeeperOverall: getPositionOverall({ player: { position: "Gardien", attributes: { reflexes: 50, handling: 50, diving: 50, positioning: 50, command: 50, kicking: 50 } } })
       };
     });
     if (!(progressionModel.highCeiling > progressionModel.lowCeiling) ||
