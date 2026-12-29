@@ -1804,6 +1804,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           ${lastSeason.injury ? `<p><strong>Infirmerie :</strong> ${escapeHtml(lastSeason.injury.type)} · ${lastSeason.injury.weeks} semaine(s) estimée(s) · ${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
           <p>${lastSeason.goals} buts · ${lastSeason.assists} passes décisives · note ${lastSeason.rating}/99</p>
           <p><strong>Confiance du staff :</strong> ${lastSeason.coachTrust ?? Math.round(career.coachTrust)}/100.</p>
+          ${renderAttributePanel(career)}
           <p><strong>Point fort</strong><br>${escapeHtml(review.strength)}</p>
           <p><strong>Point faible</strong><br>${escapeHtml(review.weakness)}</p>
           <p><strong>Axe d'amélioration</strong><br>${escapeHtml(review.improvement)}</p>
