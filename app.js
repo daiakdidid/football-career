@@ -3333,6 +3333,29 @@ async function shareCareerCard(careerId) {
   showToast("Ta carte de carrière a été téléchargée.");
 }
 
+
+function getCareerChallenges(career) {
+  const seasons = Array.isArray(career?.seasons) ? career.seasons : [];
+  const appearances = seasons.reduce((n, item) => n + Number(item.appearances || 0), 0);
+  const goals = seasons.reduce((n, item) => n + Number(item.goals || 0), 0);
+  const assists = seasons.reduce((n, item) => n + Number(item.assists || 0), 0);
+  const clubs = new Set([...seasons.map(item => item.clubName), career?.currentClub?.name].filter(Boolean));
+  const professional = Boolean(career?.professional || seasons.some(item => /Ligue 1|Ligue 2|Ligue 3|Premier League|Championship|League One|League Two|Bundesliga|Serie A|Serie B|Serie C|Primera|Segunda/i.test(item.seniorCompetition || "")));
+  const academy = Boolean(career?.academy || career?.currentClub?.academy || career?.currentClub?.trainingCenterAccredited);
+  const definitions = [
+    {id:"debut",title:"Premier match",description:"Disputer ta première rencontre officielle.",value:Math.min(appearances,1),target:1,unit:"match"},
+    {id:"regular",title:"Prendre ta place",description:"Atteindre dix apparitions en compétition.",value:Math.min(appearances,10),target:10,unit:"matchs"},
+    {id:"scorer",title:"Ouvrir ton compteur",description:"Inscrire ton premier but.",value:Math.min(goals,1),target:1,unit:"but"},
+    {id:"creator",title:"Faire jouer les autres",description:"Délivrer cinq passes décisives.",value:Math.min(assists,5),target:5,unit:"passes"},
+    {id:"journeyman",title:"Changer d'air",description:"Porter les couleurs de trois clubs différents.",value:Math.min(clubs.size,3),target:3,unit:"clubs"},
+    {id:"academy",title:"Être repéré",description:"Intégrer un centre de formation.",value:academy?1:0,target:1,unit:"objectif"},
+    {id:"senior",title:"Entrer dans le monde senior",description:"Atteindre 18 ans et jouer une saison senior.",value:career?.age>=18 && seasons.some(item=>Number(item.age)>=18)?1:0,target:1,unit:"objectif"},
+    {id:"pro",title:"Devenir professionnel",description:"Décrocher un statut professionnel.",value:career?.professional?1:0,target:1,unit:"objectif"}
+  ];
+  return definitions.map(item=>({...item,completed:item.value>=item.target,progress:Math.round(Math.min(1,item.value/item.target)*100)}));
+}
+window.getCareerChallenges = getCareerChallenges;
+
 function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -3361,6 +3384,19 @@ function careerOverviewScreen(careerId) {
         <div class="career-club-history"><strong>Clubs :</strong> ${clubNames.length ? clubNames.map(escapeHtml).join(" · ") : "Aucun club pour le moment"}</div>
       </article>
       <button class="share-career-button" data-action="share-career">Partager ma carrière</button>
+      <section class="career-challenges-section">
+        <h3>Défis de carrière</h3>
+        <p class="career-challenges-intro">Des objectifs qui se débloquent au fil de ton histoire.</p>
+        <div class="career-challenges-grid">
+          ${getCareerChallenges(career).map(challenge => `
+            <article class="career-challenge-card ${challenge.completed ? "is-complete" : ""}">
+              <div class="career-challenge-heading"><strong>${escapeHtml(challenge.title)}</strong><span>${challenge.completed ? "Validé" : challenge.progress + "%"}</span></div>
+              <p>${escapeHtml(challenge.description)}</p>
+              <div class="career-challenge-track"><span style="width:${challenge.progress}%"></span></div>
+              <small>${challenge.value}/${challenge.target} ${escapeHtml(challenge.unit)}</small>
+            </article>`).join("")}
+        </div>
+      </section>
       <section class="career-honours-section">
         <h3>Ton parcours</h3>
         ${seasons.length ? `<div class="career-timeline">${seasons.slice().reverse().map(season => `
