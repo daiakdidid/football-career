@@ -524,6 +524,29 @@ fieldset.field {
   letter-spacing: .04em;
   text-transform: uppercase;
 }
+.story-choice-panel {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid var(--border, #dfe7e2);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.story-choice-panel h4 { margin: 0 0 6px; font-size: 15px; }
+.story-choice-panel > p { margin: 5px 0 10px; font-size: 13px; line-height: 1.4; }
+.story-choice-actions { display: grid; gap: 8px; }
+.story-choice-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 11px 12px;
+  text-align: left;
+}
+.story-choice-button strong { font-size: 13px; }
+.story-choice-button small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.story-choice-prompt, .story-choice-required { color: var(--primary, #237f53); font-weight: 650; }
+.story-choice-confirmation { padding: 9px 10px; border-radius: 8px; background: rgba(38, 148, 95, .09); }
 
 
 /* Compact navigation and progressive disclosure for secondary information */
