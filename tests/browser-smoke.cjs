@@ -729,6 +729,25 @@ const { chromium } = require("playwright");
           youthOffence.age17 > youthOffence.age18)) {
       throw new Error("Le bonus offensif des jeunes doit diminuer progressivement avec l'âge : " + JSON.stringify(youthOffence));
     }
+    const youthProduction = await page.evaluate(() => ({
+      age5: getYouthProductionFactors(5),
+      age8: getYouthProductionFactors(8),
+      age12: getYouthProductionFactors(12),
+      age16: getYouthProductionFactors(16),
+      senior: getYouthProductionFactors(22)
+    }));
+    if (!(youthProduction.age5.goals > 2 && youthProduction.age5.assists > 4 &&
+          youthProduction.age8.goals > 2 && youthProduction.age8.assists > 4 &&
+          youthProduction.age5.goals > youthProduction.age8.goals &&
+          youthProduction.age8.goals > youthProduction.age12.goals &&
+          youthProduction.age12.goals > youthProduction.age16.goals &&
+          youthProduction.age16.goals > youthProduction.senior.goals &&
+          youthProduction.age5.assists > youthProduction.age8.assists &&
+          youthProduction.age8.assists > youthProduction.age12.assists &&
+          youthProduction.age12.assists > youthProduction.age16.assists &&
+          youthProduction.age16.assists > youthProduction.senior.assists)) {
+      throw new Error("Les productions offensives doivent être très ouvertes à 5-8 ans puis diminuer jusqu'aux seniors : " + JSON.stringify(youthProduction));
+    }
     const scoringDifficulty = await page.evaluate(() => ({
       young: getScoringDifficultyFactor(8, 15),
       teenager: getScoringDifficultyFactor(16, 15),
