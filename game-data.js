@@ -353,12 +353,72 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Frankfurt", region: "Hesse", country: "Allemagne", clubs: ["Eintracht Frankfurt", "FSV Frankfurt"], nearbyClubs: [{ name: "Kickers Offenbach", city: "Offenbach am Main", minAge: 5 }], academies: [{ name: "Eintracht Frankfurt", level: "Bundesliga · Nachwuchs", stadium: "Deutsche Bank Park" }] },
     { city: "Budapest", region: "Budapest", country: "Hongrie", clubs: ["Ferencvárosi TC", "MTK Budapest", "Újpest FC"], academies: [{ name: "Ferencváros", level: "NB I · academy", stadium: "Groupama Arena" }] },
     { city: "Melbourne", region: "Victoria", country: "Australie", clubs: ["Melbourne City", "Melbourne Victory", "South Melbourne FC"], academies: [{ name: "Melbourne City", level: "A-League · academy", stadium: "AAMI Park" }] },
-    { city: "Toronto", region: "Ontario", country: "Canada", clubs: ["Toronto FC", "York United FC", "CF Montréal"], academies: [{ name: "Toronto FC", level: "MLS · academy", stadium: "BMO Field" }] }
+    { city: "Toronto", region: "Ontario", country: "Canada", clubs: ["Toronto FC", "York United FC", "CF Montréal"], academies: [{ name: "Toronto FC", level: "MLS · academy", stadium: "BMO Field" }] },
+    {
+      city: "Chargé", region: "Indre-et-Loire", country: "France", clubsPrecision: "city",
+      clubs: ["ES Chargé"],
+      clubDetails: {
+        "ES Chargé": { minAge: 11, maxAge: 18, youthCompetition: "Équipes U13 et U15 recensées en 2026-2027 ; football d'animation également signalé, sans catégorie d'âge précisée", reputation: 20, source: "https://monpetitclub.fr/clubs/es-charge-7247/" }
+      },
+      nearbyClubs: [
+        { name: "AC Amboise Football", city: "Amboise", distanceKm: 4.4, minAge: 5, maxAge: 18, youthCompetition: "École de football U6 à U18 ; équipes de jeunes et seniors", reputation: 31, source: "https://acamboisefootball.fr/" }
+      ]
+    },
+    {
+      city: "Châteauroux", region: "Indre", country: "France", clubsPrecision: "city",
+      clubs: ["La Berrichonne de Châteauroux"],
+      clubDetails: {
+        "La Berrichonne de Châteauroux": { minAge: 5, maxAge: 18, youthCompetition: "École de football dès les catégories U6-U7 ; autres catégories jeunes jusqu'aux U19 selon les groupes et la sélection", reputation: 52, source: "https://www.berrichonne.net/actualites/saison-2023-2024/actu/4825/billetterie.berrichonne.net", type: "professional" }
+      }
+    },
+    {
+      city: "Janville", region: "Eure-et-Loir", country: "France", clubsPrecision: "city",
+      clubs: ["AS Toury-Janville"],
+      clubDetails: {
+        "AS Toury-Janville": { minAge: 6, maxAge: 18, youthCompetition: "Club local ; U7 à seniors annoncés, équipes U6/U7 et U8/U9 recensées en 2025-2026", reputation: 23, source: "https://www.coeurdebeauce.fr/annuaire/football-astj/" }
+      },
+      nearbyClubs: [
+        { name: "Neuville Sports Football", city: "Neuville-aux-Bois", distanceKm: 18.8, minAge: 5, maxAge: 18, youthCompetition: "Accueil des jeunes dès 5 ans ; école de football labellisée FFF", reputation: 25, source: "https://www.neuville-sports.com/football-s11363" }
+      ]
+    },
+    {
+      city: "Orléans", region: "Loiret", country: "France", clubsPrecision: "city",
+      clubs: ["US Orléans Loiret Football", "Association ESCALE Orléans"],
+      clubDetails: {
+        "US Orléans Loiret Football": { minAge: 5, maxAge: 18, youthCompetition: "École de football ; équipes U6-U7, U8-U9 et catégories jeunes", reputation: 48, source: "https://orleansloiretfoot.com/ecole-de-foot/", type: "professional" },
+        "Association ESCALE Orléans": { minAge: 5, maxAge: 11, youthCompetition: "École de football ouverte aux enfants de 5 à 11 ans ; groupes U6/U7 et U8/U9", reputation: 22, source: "https://assoescaleorleans.fr/ecole-de-foot" }
+      }
+    },
+    {
+      city: "Tours", region: "Indre-et-Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AS Tours Sud", "AC Portugal Tours"],
+      clubDetails: {
+        "AS Tours Sud": { minAge: 5, maxAge: 18, youthCompetition: "Club amateur local ; école de football et pratique jeunes U6 à U19", reputation: 25, source: "https://www.astoursud.fr/" },
+        "AC Portugal Tours": { minAge: 6, maxAge: 18, youthCompetition: "Équipes jeunes recensées de U7 à U17, ainsi que seniors", reputation: 22, source: "https://www.findglocal.com/FR/Tours/1976865672597959/Ac-Portugal-Tours" }
+      }
+    },
+    {
+      city: "Vert-en-Drouais", region: "Eure-et-Loir", country: "France", clubsPrecision: "city",
+      clubs: [],
+      nearbyClubs: [
+        { name: "FC Drouais", city: "Dreux", minAge: 5, maxAge: 18, youthCompetition: "Foot animation U6 à U9, puis équipes jeunes jusqu'aux seniors", reputation: 38, source: "https://fcdrouais.fr/" }
+      ]
+    }
   ],
   // Descriptions individualisées issues de sources officielles ou institutionnelles.
   // Les informations historiques ne doivent pas être interprétées comme une garantie
   // du niveau actuel ni comme une promesse de temps de jeu.
   clubProfiles: {
+    "ES Chargé": { description: "Club amateur basé à Chargé, en Indre-et-Loire. Les données 2026-2027 recensent des équipes U13 et U15 ainsi qu'une activité de football d'animation, sans catégorie d'âge d'accueil plus jeune clairement précisée.", source: "https://monpetitclub.fr/clubs/es-charge-7247/" },
+    "AC Amboise Football": { description: "L'Athletic Club Amboisien est implanté à Amboise depuis 1920. Le club dispose d'une filière de formation U6 à U18 et d'équipes de jeunes et seniors.", source: "https://acamboisefootball.fr/" },
+    "La Berrichonne de Châteauroux": { description: "La Berrichonne dispose d'une école de football à Châteauroux et organise des journées d'accueil pour les catégories U6-U7 et U8-U10. L'accès aux groupes et aux équipes dépend de l'âge, des places et du parcours de sélection.", source: "https://www.berrichonne.net/actualites/saison-2023-2024/actu/4825/billetterie.berrichonne.net" },
+    "AS Toury-Janville": { description: "L'AS Toury-Janville est le club local issu du regroupement de Toury et Janville. Le club annonce des catégories de U7 à seniors ; ses équipes jeunes et son football d'animation sont recensés dans les compétitions départementales.", source: "https://www.coeurdebeauce.fr/annuaire/football-astj/" },
+    "Neuville Sports Football": { description: "La section football de Neuville Sports accueille les jeunes dès 5 ans et dispose d'une école de football labellisée FFF. Le club est situé à Neuville-aux-Bois, à environ 18,8 km de Janville selon le répertoire des clubs voisins.", source: "https://www.neuville-sports.com/football-s11363" },
+    "US Orléans Loiret Football": { description: "L'US Orléans dispose d'une école de football et de groupes jeunes, notamment U6-U7 et U8-U9. La structure première évolue dans le football national ; l'intégration à une équipe compétitive ne se confond pas avec une inscription en école de football.", source: "https://orleansloiretfoot.com/ecole-de-foot/" },
+    "Association ESCALE Orléans": { description: "L'Association ESCALE Orléans propose une école de football ouverte aux enfants de 5 à 11 ans, avec des groupes U6-U7 et U8-U9.", source: "https://assoescaleorleans.fr/ecole-de-foot" },
+    "AS Tours Sud": { description: "AS Tours Sud est un club amateur implanté dans les quartiers sud de Tours. Le club présente une école de football et une pratique jeunes de U6 à U19.", source: "https://www.astoursud.fr/" },
+    "AC Portugal Tours": { description: "AC Portugal Tours est un club amateur basé à Tours, avec des équipes de jeunes annoncées de U7 à U17 ainsi que des seniors.", source: "https://www.findglocal.com/FR/Tours/1976865672597959/Ac-Portugal-Tours" },
+    "FC Drouais": { description: "Le Football Club Drouais est implanté à Dreux et dispose d'une section foot animation pour les plus jeunes, de U6 à U9, ainsi que d'équipes dans les catégories supérieures.", source: "https://fcdrouais.fr/" },
     "Stade Laurentin Football": { description: "Le Stade Laurentin Football est un club amateur situé à Saint-Laurent-du-Var, commune voisine de Nice. Son école de football et ses équipes de jeunes évoluent dans les catégories d'animation et de compétition ; les déplacements depuis Nice doivent être pris en compte.", source: "https://stadelaurentin-football.fr/contact/" },
     "AS Cagnes Le Cros Football": { description: "L'AS Cagnes Le Cros est implantée à Cagnes-sur-Mer, à l'ouest de Nice. Le club propose une école de football dès 5 ans et des équipes jeunes jusqu'aux U18/U19, avec des niveaux District et Régionaux. Il s'agit d'une option métropolitaine, pas d'un club situé dans Nice même.", source: "https://www.sportcorico.com/clubs/as-cagnes-le-cros-football" },
     "Trinité Sports FC": { description: "Trinité Sports FC est implanté à La Trinité, au nord-est de Nice. Les catégories jeunes recensées comprennent U13, U15, U17 et U19 ; les données disponibles ne confirment pas une offre pour les plus jeunes.", source: "https://www.sportcorico.com/clubs/trinite-sports-football-club" },
