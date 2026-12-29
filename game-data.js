@@ -2091,6 +2091,86 @@ window.FOOTBALL_GAME_DATA = {
     "Zamora CF": {
       description: "Fondé en 1969, le Zamora CF représente la ville de Zamora, en Castille-et-León. Le club a connu plusieurs campagnes en Segunda B et s'est installé dans les compétitions nationales non professionnelles. Sa présence en Primera Federación en 2026-2027 marque une étape importante pour une structure régionale qui recrute dans un bassin partagé avec Salamanque, León et Valladolid.",
       source: "https://www.zamoracf.es/"
+    },
+    "AD Alcorcón": {
+      description: "Fondée en 1971, l'AD Alcorcón représente la banlieue sud-ouest de Madrid. Le club s'est fait connaître au niveau national avec sa victoire contre le Real Madrid en Coupe du Roi en 2009, puis a évolué plusieurs saisons en Segunda. Son bassin de recrutement est très concurrentiel, entre les académies madrilènes et les clubs professionnels de la région.",
+      source: "https://www.adalcorcon.com/"
+    },
+    "Águilas FC": {
+      description: "Águilas FC représente la ville côtière d'Águilas, dans la région de Murcie. Le club actuel s'est développé dans le football régional avant d'accéder à la Primera Federación en 2026-2027. Son projet repose sur un ancrage local et un recrutement du sud-est espagnol, dans un environnement où Murcia, Cartagena et les clubs d'Alicante attirent également les joueurs.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Algeciras CF": {
+      description: "Fondé en 1912, l'Algeciras CF est un club historique de la province de Cadix, à proximité du détroit de Gibraltar. Il a évolué à plusieurs reprises dans les divisions nationales et possède une identité locale forte. Son recrutement se situe dans l'extrême sud de l'Andalousie, avec des contraintes géographiques et une concurrence des clubs de Cadix, Malaga et Gibraltar.",
+      source: "https://www.algecirascf.com/"
+    },
+    "Antequera CF": {
+      description: "Antequera CF représente la ville d'Antequera, dans la province de Malaga. Le club a progressé au cours des dernières saisons depuis les divisions régionales jusqu'au troisième niveau national. Sa présence en Primera Federación en 2026-2027 confirme son ascension récente, mais sa structure reste de dimension régionale et doit consolider ses moyens face aux clubs andalous plus établis.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Atlético Madrileño": {
+      description: "Atlético Madrileño est l'équipe réserve de l'Atlético de Madrid, anciennement connue sous le nom d'Atlético de Madrid B. Elle sert de passerelle entre l'académie et le football senior, avec un effectif composé de joueurs en développement. Elle n'est pas un club indépendant : la sélection passe principalement par la structure de formation de l'Atlético.",
+      source: "https://www.atleticodemadrid.com/"
+    },
+    "CD Teruel": {
+      description: "Fondé en 1954, le CD Teruel représente la capitale provinciale de Teruel, en Aragon. Le club a longtemps évolué dans les divisions régionales avant de progresser vers les compétitions nationales. Sa présence en Primera Federación en 2026-2027 est une étape importante pour une ville où le football professionnel est moins développé que dans les grandes métropoles espagnoles.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "CE Europa": {
+      description: "Fondé en 1907, le CE Europa est un club historique du quartier de Gràcia à Barcelone. Il a participé à la première édition de la Liga en 1929 et a remporté plusieurs titres de Coupe de Catalogne. Sa promotion en Primera Federación en 2026-2027 marque son retour à un niveau national élevé. Il évolue dans un bassin extrêmement concurrentiel, dominé par le FC Barcelona et l'Espanyol.",
+      source: "https://www.ceeuropa.cat/"
+    },
+    "CF Rayo Majadahonda": {
+      description: "Fondé en 1976, le CF Rayo Majadahonda représente une commune de la périphérie nord-ouest de Madrid. Le club a atteint la Segunda División en 2018, puis a alterné entre les divisions nationales. Sa proximité avec la capitale lui donne accès à un large bassin de joueurs, mais aussi à une concurrence intense des académies du Real Madrid, de l'Atlético et de Getafe.",
+      source: "https://www.rayomajadahonda.com/"
+    },
+    "FC Cartagena": {
+      description: "Le FC Cartagena actuel a été fondé en 1995 et représente la ville portuaire de Carthagène, dans la région de Murcie. Il a atteint la Segunda División en 2020 et y a passé plusieurs saisons avant de redescendre. Son bassin de recrutement se partage entre Murcie, Alicante et Almería. Il faut distinguer l'entité actuelle des anciens clubs de Cartagena qui ont disparu.",
+      source: "https://www.fccartagena.es/"
+    },
+    "Gimnàstic de Tarragona": {
+      description: "Fondé en 1914, le Gimnàstic de Tarragona, ou Nàstic, est un club historique de Catalogne. Il a évolué plusieurs saisons en Primera División et possède une base locale importante. Son académie recrute dans la province de Tarragone, en concurrence avec les structures de Barcelone, de Reus et de la région valencienne.",
+      source: "https://www.gimnasticdetarragona.cat/"
+    },
+    "Hércules CF": {
+      description: "Fondé en 1922, le Hércules CF est le club historique d'Alicante, avec plusieurs saisons en Liga et une longue présence dans les divisions professionnelles. Il joue au stade José Rico Pérez et représente un bassin de recrutement important sur la Costa Blanca. Sa concurrence régionale comprend Elche, Villarreal et les clubs de Valence.",
+      source: "https://herculesdealicantecf.com/"
+    },
+    "Juventud de Torremolinos": {
+      description: "Juventud de Torremolinos CF représente la ville de Torremolinos, sur la Costa del Sol. Le club a progressé dans les divisions régionales andalouses avant de rejoindre la Primera Federación en 2026-2027. Il s'agit d'une structure en développement récent, qui doit s'adapter à un championnat national plus exigeant et à la concurrence des clubs de Malaga et d'Andalousie.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Real Jaén CF": {
+      description: "Fondé en 1922, le Real Jaén est un club historique d'Andalousie, qui a disputé plusieurs saisons en Primera División dans les années 1950. Après des difficultés économiques et plusieurs relégations, il a reconstruit sa place dans les divisions nationales. Sa présence en Primera Federación en 2026-2027 représente un retour important pour une ville très attachée à son club.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Real Madrid Castilla": {
+      description: "Le Real Madrid Castilla est l'équipe réserve du Real Madrid et l'une des filières de formation les plus visibles d'Espagne. Elle a déjà remporté la Segunda División en 1984, sans pouvoir accéder à la Liga en raison de son statut de réserve. Les joueurs y affrontent des seniors avant une éventuelle promotion vers l'équipe première. L'accès est réservé à des profils d'élite, principalement issus de La Fábrica.",
+      source: "https://www.realmadrid.com/"
+    },
+    "Real Murcia": {
+      description: "Fondé en 1919, le Real Murcia est l'un des clubs historiques du sud-est espagnol, avec de nombreuses saisons en Primera et Segunda División. Il représente une grande ville et dispose d'une base de supporters importante. Son retour en Primera Federación en 2026-2027 marque un nouveau cycle, avec l'objectif de retrouver le football professionnel de deuxième niveau.",
+      source: "https://www.realmurcia.es/"
+    },
+    "Real Zaragoza": {
+      description: "Fondé en 1932, le Real Zaragoza est un club historique d'Aragon, six fois vainqueur de la Coupe du Roi et vainqueur de la Coupe des vainqueurs de coupe en 1995. Son académie et son bassin régional jouent un rôle important dans le football du nord-est espagnol. Sa présence en Primera Federación en 2026-2027 est une situation exceptionnelle pour un club de cette histoire, mais les possibilités de formation doivent être appréciées dans son contexte actuel.",
+      source: "https://www.realzaragoza.com/"
+    },
+    "SD Huesca": {
+      description: "Fondée en 1960, la SD Huesca représente une petite ville d'Aragon et a atteint la Liga pour la première fois en 2018. Le club a connu plusieurs saisons en Segunda et possède une structure professionnelle de taille modeste. Son bassin de recrutement est régional, avec une concurrence des clubs de Saragosse et des académies du nord-est.",
+      source: "https://www.sdhuesca.es/"
+    },
+    "UD Ibiza": {
+      description: "L'UD Ibiza a été fondée en 2015 et a progressé rapidement depuis les divisions régionales jusqu'à la Segunda División, atteinte en 2021. Le club représente l'île d'Ibiza et dispose d'une structure professionnelle récente. L'insularité et la taille limitée du bassin local influencent le recrutement, qui doit souvent s'étendre au continent.",
+      source: "https://www.ibizaud.com/"
+    },
+    "UE Sant Andreu": {
+      description: "Fondée en 1909, l'UE Sant Andreu est un club historique du quartier de Sant Andreu à Barcelone. Elle a longtemps évolué dans les divisions nationales et possède une forte identité communautaire. Sa promotion en Primera Federación en 2026-2027 constitue un retour important au niveau national. La concurrence locale avec le Barça, l'Espanyol et le CE Europa est particulièrement dense.",
+      source: "https://www.uesantandreu.cat/"
+    },
+    "Villarreal CF B": {
+      description: "Villarreal CF B est l'équipe réserve du Villarreal CF et sert de passerelle entre son académie et l'équipe première. Le club a déjà évolué en Segunda División et participe à la formation de joueurs dans un championnat senior exigeant. Ce n'est pas une équipe indépendante : la sélection passe principalement par le centre de formation du Villarreal et les besoins du club professionnel.",
+      source: "https://www.villarrealcf.es/"
     }
   },
   accreditedTrainingCenters: {
