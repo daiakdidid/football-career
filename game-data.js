@@ -1763,6 +1763,90 @@ window.FOOTBALL_GAME_DATA = {
     "Deportivo Alavés": {
       description: "Fondé en 1921, le Deportivo Alavés représente Vitoria-Gasteiz et le territoire d'Alava. Le club a atteint la finale de la Coupe UEFA en 2001 et alterne depuis plusieurs saisons entre Liga et Segunda. Sa structure professionnelle est de taille moyenne, avec un recrutement régional qui doit composer avec la concurrence de l'Athletic Club, de la Real Sociedad et d'Osasuna.",
       source: "https://www.deportivoalaves.com/"
+    },
+    "CE Sabadell": {
+      description: "Fondé en 1903, le CE Sabadell est un club historique de Catalogne, avec plusieurs saisons en Primera División et une finale de Coupe d'Espagne en 1935. Il représente une ville industrielle proche de Barcelone, dans un bassin de recrutement très concurrentiel. Son retour en Segunda en 2026-2027 lui redonne une visibilité nationale, mais les moyens et les besoins actuels doivent être évalués précisément.",
+      source: "https://www.cesabadellfc.com/"
+    },
+    "Girona FC": {
+      description: "Fondé en 1930, le Girona FC a connu une ascension rapide jusqu'à la Liga et a participé à la Ligue des champions en 2024-2025. Son projet moderne s'appuie sur un recrutement international et une structure professionnelle en développement. La formation locale doit composer avec la proximité de Barcelone et de l'Espanyol, qui disposent de réseaux très puissants.",
+      source: "https://www.gironafc.cat/"
+    },
+    "CD Castellón": {
+      description: "Fondé en 1922, le CD Castellón est un club historique de la Communauté valencienne, avec plusieurs saisons en Liga et une finale de Coupe d'Espagne en 1973. Son public est particulièrement fidèle et son stade Castalia constitue un point d'ancrage régional. Le club évolue dans un bassin où Valencia et Villarreal recrutent également les meilleurs jeunes.",
+      source: "https://www.cdcastellon.com/"
+    },
+    "CD Eldense": {
+      description: "Fondé en 1921, le CD Eldense représente Elda, dans la province d'Alicante. Le club a longtemps évolué dans les divisions régionales avant de rejoindre la Segunda en 2023, puis a connu un nouveau changement de niveau. Sa progression récente illustre une structure de taille modeste en phase de consolidation, avec un recrutement principalement régional.",
+      source: "https://www.cdeldense.es/"
+    },
+    "RC Celta Fortuna": {
+      description: "Le Celta Fortuna est l'équipe réserve du Celta de Vigo, historiquement connue sous le nom de Celta B. Elle sert de passerelle entre l'académie d'A Madroa et le football professionnel, avec des joueurs souvent très jeunes confrontés à des adultes. Ce n'est pas un club indépendant : l'intégration passe généralement par la filière de formation du Celta.",
+      source: "https://rccelta.es/"
+    },
+    "CD Leganés": {
+      description: "Fondé en 1928, le CD Leganés représente la banlieue sud de Madrid. Il a atteint la Liga en 2016 et disputé une demi-finale de Coupe du Roi en 2018. Son bassin de recrutement est très dense, entre le Real Madrid, l'Atlético et Getafe. Le club possède une structure professionnelle sérieuse, mais la concurrence pour les jeunes joueurs est élevée.",
+      source: "https://www.cdleganes.com/"
+    },
+    "UD Almería": {
+      description: "Fondée en 1989, l'UD Almería est un club relativement récent, qui a progressé rapidement jusqu'à la Liga et y a passé plusieurs saisons. Son projet professionnel s'appuie sur des infrastructures modernes et un recrutement souvent international. La structure doit composer avec un bassin local moins dense que Madrid ou Barcelone, mais aussi avec les clubs de Malaga et Grenade.",
+      source: "https://www.udalmeriasad.com/"
+    },
+    "Cádiz CF": {
+      description: "Fondé en 1910, le Cádiz CF est le club majeur de la ville portuaire de Cadix. Il a connu plusieurs périodes en Liga et possède une identité populaire très forte. Son recrutement s'appuie sur l'Andalousie occidentale, où le Sevilla FC, le Betis et Málaga disposent également de structures importantes. Le club peut représenter une étape professionnelle régionale exigeante.",
+      source: "https://www.cadizcf.com/"
+    },
+    "Córdoba CF": {
+      description: "Fondé en 1954, le Córdoba CF représente la ville de Cordoue et a connu plusieurs saisons en Primera División, notamment en 1962-1965 puis en 2014-2015. Le club a alterné entre les divisions professionnelles et les catégories inférieures. Son bassin de recrutement couvre l'intérieur de l'Andalousie, mais la concurrence des clubs de Séville, Malaga et Grenade est importante.",
+      source: "https://www.cordobacf.com/"
+    },
+    "Granada CF": {
+      description: "Fondé en 1931, le Granada CF est un club historique d'Andalousie, qui a atteint les demi-finales de la Coupe d'Espagne et disputé la Ligue Europa en 2020-2021. Sa formation et son recrutement s'appuient sur un bassin régional large. Le club alterne entre Liga et Segunda, et son niveau actuel doit être pris en compte dans les possibilités d'intégration.",
+      source: "https://www.granadacf.es/"
+    },
+    "Real Sporting de Gijón": {
+      description: "Fondé en 1905, le Sporting de Gijón est l'un des clubs historiques des Asturies, avec de nombreuses saisons en Primera División et une finale de Coupe d'Espagne en 1981. Son académie de Mareo est reconnue et joue un rôle central dans le football régional. Le club est une voie importante pour les jeunes asturiens, mais la sélection reste exigeante.",
+      source: "https://www.realsporting.com/"
+    },
+    "Real Oviedo": {
+      description: "Fondé en 1926, le Real Oviedo est un club historique des Asturies, qui a passé de nombreuses saisons en Liga avant une période de difficultés et de reconstruction. Son retour en première division en 2025 puis son parcours en Segunda en 2026-2027 marquent une nouvelle étape. Le club dispose d'une forte base locale et d'une académie qui joue un rôle important dans la région.",
+      source: "https://www.realoviedo.es/"
+    },
+    "RCD Mallorca": {
+      description: "Fondé en 1916, le RCD Mallorca est le club majeur des Baléares, finaliste de la Coupe des vainqueurs de coupe en 1999 et vainqueur de la Coupe du Roi en 2003. Son implantation insulaire façonne son recrutement et les déplacements des jeunes. Le club dispose d'une structure professionnelle reconnue, mais la concurrence avec les académies de Catalogne et de Valence est forte.",
+      source: "https://www.rcdmallorca.es/"
+    },
+    "AD Ceuta": {
+      description: "L'AD Ceuta FC représente la ville autonome de Ceuta, sur la côte nord-africaine. Le club actuel a été créé en 2013 et a progressé dans les divisions espagnoles jusqu'à la Segunda. Son éloignement géographique du continent et les déplacements en ferry ou en avion influencent fortement son recrutement. Il constitue une structure professionnelle singulière dans le paysage espagnol.",
+      source: "https://adceutafc.com/"
+    },
+    "UD Las Palmas": {
+      description: "Fondée en 1949, l'UD Las Palmas est le club majeur de Gran Canaria et l'un des représentants historiques des Canaries dans le football espagnol. Son académie et son réseau régional jouent un rôle important dans la détection des talents insulaires. L'éloignement du continent rend les déplacements et les changements de résidence particulièrement importants pour les jeunes joueurs.",
+      source: "https://www.udlaspalmas.es/"
+    },
+    "CD Tenerife": {
+      description: "Fondé en 1912, le CD Tenerife est le principal club de l'île de Tenerife et un rival historique de Las Palmas. Il a disputé plusieurs saisons en Liga, notamment dans les années 1990. Son implantation insulaire donne un bassin de recrutement spécifique, mais les déplacements vers le continent représentent une contrainte pour les jeunes et leurs familles.",
+      source: "https://www.clubdeportivotenerife.es/"
+    },
+    "Real Valladolid": {
+      description: "Fondé en 1928, le Real Valladolid est le club majeur de Castille-et-León, avec plusieurs périodes en Liga et une finale de Coupe d'Espagne en 1950. Sa structure professionnelle recrute dans une région vaste où les clubs de Madrid et du nord du pays sont également actifs. Son académie constitue une voie régionale importante, mais l'accès au groupe professionnel reste très sélectif.",
+      source: "https://www.realvalladolid.es/"
+    },
+    "Burgos CF": {
+      description: "Le Burgos CF actuel a été fondé en 1985 après la disparition du précédent club professionnel de la ville. Il a reconstruit sa place dans le football espagnol et retrouvé la Segunda en 2021. Son identité est étroitement liée à la ville de Burgos et à la Castille-et-León. Le club représente une structure professionnelle de taille moyenne, avec un recrutement régional.",
+      source: "https://www.burgoscf.es/"
+    },
+    "Albacete Balompié": {
+      description: "Fondé en 1940, l'Albacete Balompié est le principal club de Castille-La Manche. Il a connu une période en Liga dans les années 1990 et reste une structure professionnelle importante pour la région. Son bassin de recrutement est partagé avec les clubs de Madrid, Valence et Murcie, ce qui rend la détection des jeunes talents concurrentielle.",
+      source: "https://www.albacetebalompie.es/"
+    },
+    "Real Sociedad B": {
+      description: "La Real Sociedad B, connue sous le nom de Sanse, est l'équipe réserve du club de Saint-Sébastien. Elle sert de passerelle entre le centre de formation de Zubieta et le football professionnel, avec un effectif composé principalement de joueurs formés au club. Elle n'est pas une équipe première indépendante et les places sont liées au parcours interne de l'académie.",
+      source: "https://www.realsociedad.eus/"
+    },
+    "SD Eibar": {
+      description: "Fondé en 1940, la SD Eibar représente une petite ville du Gipuzkoa et a atteint la Liga en 2014, où elle a évolué pendant sept saisons. Son parcours est souvent cité comme celui d'un club de petite commune capable de se maintenir au plus haut niveau grâce à une organisation rigoureuse. Sa formation recrute dans un bassin basque très concurrentiel.",
+      source: "https://www.sdeibar.com/"
     }
   },
   accreditedTrainingCenters: {
