@@ -203,15 +203,15 @@ function getAttributePotential(career, key) {
   const attributes = career?.player?.attributes || {};
   const current = clamp(Number(attributes[key] ?? 1), 1, 99);
   const saved = Number(career?.player?.attributePotential?.[key]);
+  // Un plafond déjà enregistré reste la référence : il peut être bas volontairement
+  // (profil limité) et ne doit pas être écrasé par une formule générique.
+  if (Number.isFinite(saved) && saved > 0) return clamp(Math.max(saved, current), current, 98);
   const talent = clamp(Number(career?.talent ?? 45), 1, 100);
   const qualities = career?.player?.qualities || [];
   const qualityBonuses = getQualityAttributeBonuses();
   const bonus = Object.entries(qualityBonuses).reduce((sum, [quality, attributesForQuality]) =>
     sum + (qualities.includes(quality) && Number(attributesForQuality[key]) > 0 ? 5 : 0), 0);
-  const calculated = Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10;
-  // Les sauvegardes anciennes récupèrent aussi le nouveau plafond lié aux atouts,
-  // sans jamais réduire un potentiel déjà acquis.
-  return clamp(Math.max(calculated, Number.isFinite(saved) ? saved : current), current, 98);
+  return clamp(Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10, current, 98);
 }
 
 function calculateAttributeProgression(career, key, amount, age, previousFocus = 0, environmentGrowth = 1) {
