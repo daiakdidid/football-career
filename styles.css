@@ -252,6 +252,7 @@ fieldset.field {
 
 .choice-button strong { font-size: 16px; }
 .choice-button span { color: var(--muted); font-size: 13px; }
+.choice-effect { display: block; margin-top: 6px; color: var(--accent); font-size: 11px; line-height: 1.4; font-weight: 600; }
 
 .stats-grid {
   grid-template-columns: repeat(2, 1fr);
