@@ -39,6 +39,44 @@ const { chromium } = require("playwright");
     if (allCityCoverage.total < 500 || allCityCoverage.missing.length) {
       throw new Error("Le tirage géographique doit proposer toutes les villes et leur associer un bassin de clubs : " + JSON.stringify(allCityCoverage));
     }
+    const cityIdentityCoverage = await page.evaluate(() => {
+      const wrongIdentity = [];
+      const invalidClubOrigins = [];
+      for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
+        for (const city of cityDirectory[country] || []) {
+          const location = cityToLocation(city);
+          if (location.city !== city.city || location.country !== country) {
+            wrongIdentity.push({selected:city, mapped:{city:location.city,country:location.country}});
+          }
+          const options = getStartClubOptions(location, 5);
+          for (const option of options) {
+            if (!["city","nearby","regional"].includes(option.precision)) {
+              invalidClubOrigins.push({country,city:city.city,club:option.name,precision:option.precision});
+            }
+            if (option.distanceKm != null && (!Number.isFinite(option.distanceKm) || option.distanceKm < 0)) {
+              invalidClubOrigins.push({country,city:city.city,club:option.name,distanceKm:option.distanceKm});
+            }
+          }
+        }
+      }
+      return {wrongIdentity:wrongIdentity.slice(0,20),identityCount:wrongIdentity.length,invalidClubOrigins:invalidClubOrigins.slice(0,20),invalidOriginCount:invalidClubOrigins.length};
+    });
+    if (cityIdentityCoverage.identityCount || cityIdentityCoverage.invalidOriginCount) {
+      throw new Error("Le lieu tiré au sort doit rester exact et l'origine des clubs doit être identifiable : " + JSON.stringify(cityIdentityCoverage));
+    }
+    const countryRandomPools = await page.evaluate(() => {
+      const scopes = {
+        France:"random-france", Angleterre:"random-england", Italie:"random-italy",
+        Espagne:"random-spain", Allemagne:"random-germany"
+      };
+      return Object.entries(scopes).map(([country,scope]) => {
+        const pool = getRandomStartCities(scope);
+        return {country,count:pool.length,allMatch:pool.every(city => city.country === country)};
+      });
+    });
+    if (countryRandomPools.some(item => !item.count || !item.allMatch)) {
+      throw new Error("Chaque pays doit proposer son propre tirage de villes, sans mélange : " + JSON.stringify(countryRandomPools));
+    }
     const randomPoolCoverage = await page.evaluate(() => {
       const pool = getRandomStartCities("random-big-five");
       const expected = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]
