@@ -1555,7 +1555,10 @@ function attemptMarketMove(careerId, scope) {
   career.marketApproaches[attemptKey] = true;
   const candidatePool = [];
   const seen = new Set();
-  locations.filter(location => sameCountry ? location.country === career.location.country : location.country !== career.location.country)
+  const currentRegion = career.location?.region || career.location?.department || null;
+  locations.filter(location => sameCountry
+    ? location.country === career.location.country && (age < 14 ? location.city === career.location.city : age < 18 ? (currentRegion ? (location.region || location.department) === currentRegion : location.city === career.location.city) : true)
+    : location.country !== career.location.country)
     .forEach(location => (location.nearbyClubs || []).forEach((details, index) => {
       const clubName = details.name;
       const key = [clubName, details.city || location.city, location.country].join('|');
@@ -3710,7 +3713,7 @@ function simulateSeasonScreen(careerId) {
     seasonTarget: seasonTarget ? { ...seasonTarget, achieved:targetAchieved } : null
   };
   const participationForMarket = appearances / Math.max(1, baseMatches);
-  const contractedToCurrentClub = Boolean(career.contract && career.contract.clubId === career.currentClub.id && career.contract.yearsRemaining > 0);
+  const contractedToCurrentClub = Boolean(career.contract && career.contract.clubId === career.currentClub.id && career.contract.yearsRemaining > 1);
   const retentionScore = (career.coachTrust - 50) * 0.55 +
     (participationForMarket - 0.35) * 42 + (rating - (career.currentClub.reputation || 35)) * 0.22 +
     (starts / Math.max(1, appearances) - 0.4) * 12 - (injury ? 4 : 0);
