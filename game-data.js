@@ -105,7 +105,7 @@ window.FOOTBALL_GAME_DATA = {
       "SCO Sainte-Marguerite": { minAge: 5, youthCompetition: "U6-U9 et U10-U12 ; accueil annoncé dès 5 ans sans sélection", reputation: 25, source: "https://www.scostemarguerite.com/nos-sections/football/" },
       "U.S.C. Minots de Marseille": { minAge: 5, youthCompetition: "École de football U6 à U13 ; accueil annoncé dès 5 ans en U6", reputation: 27, source: "https://minots-marseille.com/ecole-de-foot/" },
       "US Cheminots Grande Bastide": { minAge: 5, youthCompetition: "Inscriptions annoncées dès 5 ans ; club familial, formateur et ouvert aux débutants", reputation: 26, source: "https://uscgb.fr/inscriptions/" },
-      "US 1er Canton Marseille": { minAge: 5, youthCompetition: "Initiation possible à 4-5 ans en stage ; licences annuelles à partir de U6", reputation: 29, source: "https://us1ercanton.fr/baby-foot/" },
+      "US 1er Canton Marseille": { minAge: 6, youthCompetition: "Initiation possible à 4-5 ans en stage ; licences annuelles à partir de U6", reputation: 29, source: "https://us1ercanton.fr/baby-foot/" },
       "US Marseille Endoume Catalans": { minAge: 5, youthCompetition: "Âge minimum annoncé : 5 ans révolus ; équipes jeunes et seniors", reputation: 34, source: "https://www.marseille-endoume.footeo.com/" },
       "Marseille Sud Olympique": { minAge: 5, youthCompetition: "École de football U6-U9, puis U11, U13, U15 et U17 ; club familial du Roy d’Espagne", reputation: 25, source: "https://www.marseille-sud-olympique.com/" },
       "Maccabi Marseille": { minAge: 5, youthCompetition: "Inscription annoncée de U5 à U11 pour 2026-2027 ; pratique enfants et adultes FSGT", reputation: 22, source: "https://www.maccabimarseille.com/produit/inscription-football/" },
