@@ -384,6 +384,42 @@ window.FOOTBALL_GAME_DATA = {
       description: "Fondé en 1928, le FC Sochaux-Montbéliard possède une longue tradition de formation : l'École des Lionceaux date de 1949 et son centre de formation a ouvert en 1974. Le centre Roland-Peugeot, à Seloncourt, accueille une quarantaine de pensionnaires avec un fort accompagnement scolaire ; le club a été classé parmi les centres français de référence. L'histoire du club ne doit toutefois pas masquer sa situation sportive actuelle en Ligue 2.",
       source: "https://www.fcsochaux.fr/le-centre-de-formation-du-fcsm"
     },
+    "Clermont Foot 63": {
+      description: "Créé en 1990, le Clermont Foot 63 a structuré son parcours des jeunes autour d'une école de football U6-U12, d'une préformation U13-U15 et d'un centre de formation. Le club indique que plus de 80 % des joueurs de sa préformation proviennent de son école de foot et du football local. Sa section Football Élite U14-U15 est ouverte aux profils de la région Auvergne-Rhône-Alpes : le recrutement reste donc régional et sélectif.",
+      source: "https://www.clermontfoot.com/ecole-de-foot"
+    },
+    "Rodez AF": {
+      description: "Le Rodez Aveyron Football s'appuie sur un réseau de formation territorial autour du domaine de Vabre et du complexe du Trauc. Le club organise des détections ciblées pour les futurs U16, U17 et U18, avec des stages d'immersion et un lien avec la section sportive du lycée Alexis-Monteil. Il s'agit d'une voie de progression régionale structurée, mais pas d'une académie qui recrute librement à tout âge.",
+      source: "https://rodezaveyronfootball.com/detection-formation/"
+    },
+    "US Boulogne": {
+      description: "L'US Boulogne Côte d'Opale possède un centre de formation implanté à proximité du complexe sportif de la Waroquerie. Les jeunes disposent notamment d'une salle de soins, d'un espace de musculation, de salles de formation et de vestiaires dédiés. Le club dispose également d'un centre technique distinct pour l'équipe première : le niveau de la structure doit être apprécié à l'échelle de son projet de Ligue 2 et non comparé automatiquement aux grandes académies de l'élite.",
+      source: "https://www.usbco.com/club/installations"
+    },
+    "EA Guingamp": {
+      description: "En Avant Guingamp, fondé en 1912, revendique un modèle de club fortement ancré dans son territoire et soutenu par un réseau local. Son Akademi possède un centre de formation créé en 1996 ; plus d'une trentaine de joueurs issus du centre ont signé leur premier contrat professionnel selon le club. Les catégories U12 à U19 et la réserve s'inscrivent dans un parcours de progression interne, avec une identité fondée sur le collectif et l'exigence.",
+      source: "https://www.eaguingamp.com/lakademi/lhistoire-de-lakademi/"
+    },
+    "Pau FC": {
+      description: "Le Pau FC développe une filière de formation récente, lancée dans le cadre d'un projet de structuration territoriale en Béarn. En 2025, la Ligue de Football Nouvelle-Aquitaine a confirmé le lancement du centre de formation, une convention sport-études avec le lycée Albert-Camus de Mourenx et la construction d'un réseau de clubs partenaires. La structure est donc en développement : son histoire et ses moyens ne sont pas ceux d'un centre installé depuis plusieurs décennies.",
+      source: "https://lfna.fff.fr/simple/lfna-x-fc-pau-une-dynamique-commune/"
+    },
+    "Grenoble Foot 38": {
+      description: "Le GF38 possède une école de football et une association qui gère les équipes de jeunes, mais le club a indiqué ne pas disposer d'un centre de formation agréé à ce stade. En juin 2026, il a créé un Groupe Pro 2 pour rapprocher les jeunes à fort potentiel du groupe professionnel. Le futur site de La Côte-Saint-André doit réunir formation, post-formation et équipe première : il s'agit d'un projet en structuration, pas d'un centre déjà pleinement opérationnel.",
+      source: "https://gf38.fr/le-gf38-restructure-sa-post-formation-avec-la-creation-du-groupe-pro-2/"
+    },
+    "Stade Lavallois": {
+      description: "Le Stade Lavallois, club historique mayennais fondé en 1902, a rouvert officiellement son centre de formation aux Gandonnières en juillet 2024, cinq ans après sa fermeture. Une trentaine de dossiers avaient alors été retenus et le projet associe formation sportive et accompagnement éducatif. Le club reconstruit donc sa filière de formation : il ne faut pas la confondre avec une structure restée continuellement ouverte.",
+      source: "https://www.ouest-france.fr/sport/football/stade-lavallois/stade-lavallois-le-centre-de-formation-fait-sa-rentree-33db4cf8-4381-11ef-af26-2383fc8af689"
+    },
+    "Dijon FCO": {
+      description: "Le Dijon FCO possède un centre de formation agréé par la FFF. Cette reconnaissance distingue sa structure des simples écoles de football et implique un cadre de formation rattaché au club professionnel. Pour un jeune joueur, l'accès dépend néanmoins du recrutement, de la catégorie d'âge et des besoins de l'effectif ; l'agrément ne garantit pas un contrat professionnel.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "USL Dunkerque": {
+      description: "L'USL Dunkerque dispose d'un parcours de préformation avec des équipes U12, U13, U14 et U15, puis d'équipes de formation à partir des catégories U16 et U17 Nationaux. Cette organisation permet d'identifier une filière de jeunes au sein du club, sans assimiler automatiquement cette structure à un centre agréé FFF. Le recrutement et les possibilités de progression dépendent du niveau et des places disponibles par génération.",
+      source: "https://www.usldunkerque.com/accueil/les-equipes/pre-formation/"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
