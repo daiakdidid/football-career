@@ -1503,6 +1503,66 @@ window.FOOTBALL_GAME_DATA = {
     "Cittadella": {
       description: "Fondé en 1973 de la fusion de deux clubs de Cittadella, l'AS Cittadella est devenu un modèle de stabilité pour une petite ville de Vénétie. Il a passé de nombreuses saisons en Serie B grâce à une organisation sportive réputée pour son efficacité et son recrutement ciblé. Sa descente en Serie C en 2026 marque un changement de niveau, mais le club conserve une culture professionnelle structurée.",
       source: "https://www.seriec.com/clubs"
+    },
+    "Cosenza": {
+      description: "Fondé en 1914, le Cosenza Calcio est un club historique de Calabre, avec de nombreuses saisons en Serie B et une forte identité locale. Il joue au stade San Vito-Gigi Marulla et représente un bassin régional éloigné des grands centres du nord. Sa formation peut attirer des joueurs de toute la Calabre, mais la concurrence avec Catanzaro, Crotone et Reggina est réelle.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Crotone": {
+      description: "Fondé en 1910, le FC Crotone est un club calabrais qui a atteint la Serie A pour la première fois en 2016 et y a disputé deux saisons. Son ascension récente a fait connaître la ville au niveau national. Après plusieurs relégations, le club évolue en Serie C en 2026-2027 et cherche à retrouver un niveau supérieur. Son bassin de recrutement reste fortement régional.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Pescara": {
+      description: "Fondé en 1936, le Delfino Pescara est le principal club des Abruzzes et a connu plusieurs passages en Serie A, notamment au début des années 2010. Son centre de formation bénéficie d'un bassin régional où il joue un rôle central. Le club a retrouvé la Serie C en 2026-2027 après plusieurs saisons en Serie B, ce qui modifie ses perspectives sportives et de recrutement.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Desenzano": {
+      description: "Le Desenzano Calcio représente la ville de Desenzano del Garda, en Lombardie, et s'est développé dans les divisions régionales avant de rejoindre la Serie C en 2026-2027. Le club est une structure en progression récente, dans un territoire où les clubs de Brescia, Bergame et Vérone disposent déjà de réseaux de recrutement. Son projet sportif est encore en phase de consolidation à ce niveau.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Dolomiti Bellunesi": {
+      description: "Les Dolomiti Bellunesi sont un projet footballistique récent né de la réorganisation de plusieurs structures de la province de Belluno. Le club représente un territoire alpin où les possibilités de haut niveau sont moins nombreuses que dans les grandes régions urbaines. Son accession à la Serie C en 2026-2027 marque une étape majeure, mais son environnement reste celui d'une structure régionale en construction.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Foggia": {
+      description: "Fondé en 1920, le Calcio Foggia est un club historique des Pouilles, notamment célèbre pour l'équipe de Zdeněk Zeman au début des années 1990. Il a connu plusieurs saisons en Serie A et Serie B, mais aussi des difficultés administratives et sportives. Son retour en Serie C en 2026-2027 s'inscrit dans une nouvelle phase de reconstruction, avec une base de supporters importante.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Folgore Caratese": {
+      description: "La Folgore Caratese est issue de l'union de clubs de la Brianza et représente une zone située au nord de Milan. Longtemps présente dans les divisions amateurs nationales, elle a rejoint la Serie C en 2026-2027 après une progression sportive récente. Sa proximité avec Milan, Monza, Como et l'Atalanta lui donne accès à un bassin de joueurs dense, mais très concurrentiel.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Forlì": {
+      description: "Fondé en 1919, le Forlì FC est un club d'Émilie-Romagne qui a alterné entre les divisions régionales et nationales. Il représente une ville située entre Cesena et Ravenne, dans une région riche en structures de football. Sa promotion en Serie C pour 2026-2027 lui donne une nouvelle visibilité, mais le club doit adapter ses moyens et son recrutement aux exigences du football professionnel.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Giana Erminio": {
+      description: "Fondée en 1909, l'AS Giana Erminio représente Gorgonzola, à l'est de Milan. Le club a progressé depuis les ligues régionales jusqu'à la Serie C, qu'il a découverte en 2014, et a démontré une capacité à se maintenir malgré des moyens limités. Son identité est celle d'une petite structure professionnelle de proximité, dans un bassin lombard très concurrentiel.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Giugliano": {
+      description: "Le Giugliano Calcio 1928 représente la ville de Giugliano, dans l'aire métropolitaine de Naples. Après de nombreuses saisons dans les divisions régionales, le club a retrouvé la Serie C en 2022. Sa proximité avec Naples et plusieurs autres clubs de Campanie rend le recrutement local très disputé. Il reste une structure professionnelle de taille modeste, où la progression dépend du temps de jeu et des besoins de l'équipe.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Grosseto": {
+      description: "Fondé en 1912, l'US Grosseto est le club de la Maremme, dans le sud de la Toscane. Il a connu plusieurs saisons en Serie B au début des années 2000 avant de traverser des difficultés et des relances. Son retour en Serie C en 2026-2027 redonne une visibilité nationale à la ville. Son recrutement se fait dans un bassin partagé avec les clubs de Toscane et du Latium.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Gubbio": {
+      description: "Fondé en 1910, l'AS Gubbio représente une petite ville d'Ombrie et s'est installé durablement dans les divisions nationales du football italien. Le club a connu plusieurs promotions jusqu'à la Serie B et reste une structure professionnelle de dimension modeste. Son environnement est moins dense que celui des grandes métropoles, mais son recrutement doit composer avec Perugia, Ternana et les clubs des régions voisines.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Guidonia Montecelio": {
+      description: "Guidonia Montecelio 1937 FC représente la ville de Guidonia, dans la métropole de Rome. Le club s'est développé dans le football régional avant d'accéder à la Serie C en 2026-2027, une progression importante pour une structure locale. Sa proximité avec la capitale lui donne accès à un vaste vivier de joueurs, mais aussi à une concurrence particulièrement forte des académies et clubs professionnels romains.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Inter U23": {
+      description: "L'Inter U23 est l'équipe réserve de l'Inter Milan, engagée en Serie C pour confronter les jeunes joueurs au football senior. Elle n'est pas un club indépendant et son recrutement s'effectue principalement dans le cadre de la filière de formation de l'Inter. Les places sont donc très difficiles à obtenir pour un joueur extérieur, qui doit d'abord être repéré par le club.",
+      source: "https://www.inter.it/"
+    },
+    "Juventus Next Gen": {
+      description: "La Juventus Next Gen est l'équipe réserve de la Juventus, créée en 2018 pour offrir aux jeunes du club une étape intermédiaire vers l'équipe première. Engagée en Serie C, elle permet d'affronter des joueurs adultes dans un championnat professionnel. La sélection est principalement interne à la filière Juventus ; une arrivée directe depuis un club amateur serait exceptionnelle.",
+      source: "https://www.juventus.com/"
     }
   },
   accreditedTrainingCenters: {
