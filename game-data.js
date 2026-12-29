@@ -356,6 +356,34 @@ window.FOOTBALL_GAME_DATA = {
       description: "Le Mans FC, né en 1985 de la fusion de l'USM et du Stade Olympique du Maine, a retrouvé la Ligue 1 après deux promotions consécutives. Son centre de formation a rouvert au Clos Fleuri en octobre 2026, treize ans après sa fermeture, avec une trentaine de jeunes sous convention et un accompagnement individualisé. Le club a remporté la Coupe Gambardella en 2004 ; sa structure actuelle est en phase de reconstruction et ne doit pas être assimilée à une académie déjà installée depuis des décennies.",
       source: "https://lemansfc.fr/index.php?actu=4198&section=actualites-contenu"
     },
+    "Red Star": {
+      description: "Le Red Star est un club historique de Saint-Ouen, fondé en 1897, dont l'identité est fortement liée au nord de Paris et à son ancrage populaire. Il dispose d'une académie répertoriée parmi les centres de formation agréés par la FFF. Dans la simulation, son projet doit être distingué des grandes académies de Ligue 1 : le contexte de Ligue 2 et les places réellement ouvertes dans chaque génération restent déterminants.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "Stade de Reims": {
+      description: "Le Stade de Reims présente la formation comme un pilier stratégique destiné à alimenter durablement son équipe professionnelle. Son dispositif comprend école de foot, préformation, U17 et U19 Nationaux ainsi que la post-formation, avec un centre de vie Raymond-Kopa à Bétheny. Le club insiste sur le double projet scolaire et sportif et rappelle explicitement qu'une entrée au centre ne garantit pas un contrat professionnel.",
+      source: "https://www.stade-de-reims.com/formation/"
+    },
+    "Montpellier HSC": {
+      description: "Le Montpellier-Hérault SC dispose d'un centre de formation agréé par la FFF, situé au Domaine de Grammont. Son statut permet d'identifier une véritable structure de formation rattachée au club professionnel, mais ne signifie pas que chaque équipe de jeunes bénéficie automatiquement d'une place ou d'un accès au groupe professionnel. La sélection et les besoins par poste restent essentiels.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "FC Metz": {
+      description: "Depuis sa création officielle en 1975, le centre de formation du FC Metz est un pilier du club. Installé sur l'îlot Saint-Symphorien depuis 1995, il organise la progression en formation initiale de 15 à 18 ans puis en formation terminale de 18 à 20 ans, avec un accompagnement scolaire et éducatif. Le club a également développé un réseau de formation avec Génération Foot au Sénégal et des clubs partenaires.",
+      source: "https://www.fcmetz.com/academy/formation"
+    },
+    "AS Nancy-Lorraine": {
+      description: "L'AS Nancy-Lorraine dispose d'un centre de formation agréé par la FFF, ce qui distingue sa filière d'un simple club amateur doté d'équipes de jeunes. Son statut et son histoire de club professionnel en font une possibilité structurée pour les joueurs du secteur, mais la sélection dépend des catégories, du niveau du joueur et des besoins de recrutement.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "FC Annecy": {
+      description: "Le FC Annecy place la formation au cœur de son projet, avec un double parcours sportif, scolaire et éducatif. Le club s'appuie notamment sur la Bontaz Academy, qui fédère quatre pôles territoriaux et environ 400 joueurs, et revendique plus de trente ans d'expérience dans la formation. Son ancrage régional est important : le projet vise à développer les jeunes du territoire plutôt qu'à promettre un accès rapide au football professionnel.",
+      source: "https://www.fc-annecy.fr/presentation-formation"
+    },
+    "FC Sochaux-Montbéliard": {
+      description: "Fondé en 1928, le FC Sochaux-Montbéliard possède une longue tradition de formation : l'École des Lionceaux date de 1949 et son centre de formation a ouvert en 1974. Le centre Roland-Peugeot, à Seloncourt, accueille une quarantaine de pensionnaires avec un fort accompagnement scolaire ; le club a été classé parmi les centres français de référence. L'histoire du club ne doit toutefois pas masquer sa situation sportive actuelle en Ligue 2.",
+      source: "https://www.fcsochaux.fr/le-centre-de-formation-du-fcsm"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
