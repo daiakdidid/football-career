@@ -36,6 +36,16 @@ const { chromium } = require("playwright");
       throw new Error("Le premier choix doit privilégier la proximité avant le prestige : " + JSON.stringify(firstClubProximity));
     }
 
+    const trainingCentreLabels = await page.evaluate(() => ({
+      invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
+      amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
+      loan: getClubOpportunityLabel({ loanOffer:true, contact:true })
+    }));
+    if (trainingCentreLabels.invited !== "Essai · centre de formation" ||
+        trainingCentreLabels.amateur !== "Essai" || trainingCentreLabels.loan !== "Prêt") {
+      throw new Error("Les invitations d'essai en centre de formation doivent être identifiables : " + JSON.stringify(trainingCentreLabels));
+    }
+
     const allCityCoverage = await page.evaluate(() => {
       const counts = {};
       const missing = [];
