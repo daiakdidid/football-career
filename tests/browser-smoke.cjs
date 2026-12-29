@@ -716,6 +716,23 @@ const { chromium } = require("playwright");
         legacyMigration.positioningTraining <= 0) {
       throw new Error("La migration des anciennes sauvegardes ou les entraînements des nouvelles qualités sont incomplets : " + JSON.stringify(legacyMigration));
     }
+    const decisionChoiceCount = await page.evaluate(() => {
+      const samples = [
+        {seasonNumber:2,player:{position:"Attaquant"},seasons:[{appearances:8,totalTeamMatches:24,starts:3,rating:48}]},
+        {seasonNumber:6,player:{position:"Milieu"},seasons:[{appearances:24,totalTeamMatches:30,starts:21,rating:72}]},
+        {seasonNumber:9,player:{position:"Défenseur"},seasons:[{appearances:10,totalTeamMatches:28,starts:5,rating:55,injury:{weeks:4}}]}
+      ];
+      return samples.map((career,index)=>{
+        const set=decisionTemplates(index===0?11:index===1?17:15,career);
+        return {training:set[0].choices.length,second:set[1].choices.length,
+          unique:new Set(set[1].choices.map(choice=>choice.id)).size,
+          concise:set[1].choices.every(choice=>getConciseChoiceDetail(choice).length<=66)};
+      });
+    });
+    if (decisionChoiceCount.some(item=>item.training!==4||item.second!==4||
+        item.unique!==4||!item.concise)) {
+      throw new Error("Chaque décision doit proposer exactement quatre choix distincts et concis : "+JSON.stringify(decisionChoiceCount));
+    }
     const goalkeeperProfile = await page.evaluate(() => {
       const keeper = {
         talent: 58,
