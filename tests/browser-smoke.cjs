@@ -1085,12 +1085,19 @@ const { chromium } = require("playwright");
       const longSeason = {age:24,year:"2026-2027",clubName:"FC Test",appearances:12,starts:8,
         goals:2,assists:27,totalTeamMatches:30,rating:70};
       const longMoments = getNewLegendaryMoments(longCareer,longSeason);
+      longCareer.legendaryMoments.push(...longMoments);
+      longCareer.seasons.push(longSeason);
+      const deferredOne = getNewLegendaryMoments(longCareer,{age:25,year:"2027-2028",clubName:"FC Test",appearances:10,starts:6,goals:0,assists:0,totalTeamMatches:30,rating:65});
+      longCareer.legendaryMoments.push(...deferredOne);
+      longCareer.seasons.push({age:25,appearances:10,starts:6,goals:0,assists:0,totalTeamMatches:30,rating:65});
+      const deferredTwo = getNewLegendaryMoments(longCareer,{age:26,year:"2028-2029",clubName:"FC Test",appearances:10,starts:6,goals:0,assists:0,totalTeamMatches:30,rating:65});
       const seniorCareer = { age:19, professional:true, seasons:[{age:18,appearances:20,starts:12,goals:0,assists:1,professionalAppearance:true}], legendaryMoments:[] };
       const seniorSeason = {age:19,year:"2026-2027",clubName:"FC Senior",appearances:20,starts:18,goals:2,assists:0,totalTeamMatches:30,rating:70,professionalAppearance:true};
       const seniorMoments = getNewLegendaryMoments(seniorCareer,seniorSeason);
       const duplicateCareer = {...longCareer,legendaryMoments:longMoments.map(item=>({id:item.id}))};
       const duplicate = getNewLegendaryMoments(duplicateCareer,longSeason);
       return {ordinary:ordinary.length,milestones:ordinaryMilestones.length,long:longMoments.map(item=>item.id),
+        deferredOne:deferredOne.map(item=>item.id),deferredTwo:deferredTwo.map(item=>item.id),
         senior:seniorMoments.map(item=>item.id),duplicate:duplicate.length,
         rendered:renderLegendaryMoments(longMoments).includes("Le cap des 250 matchs"),
         shareButton:renderLegendaryMoments(longMoments).includes("share-legendary-moment"),
@@ -1098,8 +1105,9 @@ const { chromium } = require("playwright");
     });
     if (legendaryMomentCheck.ordinary !== 0 || legendaryMomentCheck.milestones !== 0 ||
         !legendaryMomentCheck.long.includes("250-appearances") ||
-        !legendaryMomentCheck.long.includes("50-goals") ||
-        !legendaryMomentCheck.long.includes("50-assists") ||
+        legendaryMomentCheck.long.length !== 1 ||
+        !legendaryMomentCheck.deferredOne.includes("50-goals") ||
+        !legendaryMomentCheck.deferredTwo.includes("50-assists") ||
         !legendaryMomentCheck.senior.includes("first-pro-goal") ||
         legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered ||
         !legendaryMomentCheck.shareButton || legendaryMomentCheck.maxPerSeason !== 1) {
