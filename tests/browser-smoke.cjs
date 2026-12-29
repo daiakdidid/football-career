@@ -632,7 +632,7 @@ const { chromium } = require("playwright");
         "Qualité de passe":"passing","Vision du jeu":"vision","Finition":"finishing",
         "Sens du placement":"positioning","Jeu de tête":"aerial","Ambidextre":"passing",
         "Sang-froid":"composure","Intelligent":"vision","Vif d'esprit":"vision",
-        "Observateur":"vision","Leadership":"command","Polyvalent":"control"
+        "Observateur":"vision","Leadership":"vision","Polyvalent":"control"
       };
       const baseline = buildInitialAttributes({ talent: 50, player: { position: "Milieu", qualities: [] } });
       const checks = Object.entries(primaryKeys).map(([quality, key]) => {
