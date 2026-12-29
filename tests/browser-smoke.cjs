@@ -154,6 +154,20 @@ const { chromium } = require("playwright");
     await clubs.first().waitFor();
     if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
     await clubs.first().click();
+    const attributePanel = await page.locator(".attribute-panel").innerText();
+    for (const label of ["Vitesse", "Endurance", "Puissance", "Contrôle de balle", "Technique", "Qualité de passe", "Vision du jeu", "Finition", "Défense"]) {
+      if (!attributePanel.includes(label) || !attributePanel.includes("/20")) {
+        throw new Error("La fiche joueur ne présente pas correctement la compétence " + label);
+      }
+    }
+    const scaleCheck = await page.evaluate(() => getAttributeRatings({
+      player: { attributes: { pace: 15, stamina: 45, power: 99, control: 35, technique: 50, passing: 20, vision: 45, finishing: 10, defending: 75 } }
+    }).map(item => ({ key: item.key, value: item.value })));
+    if (scaleCheck.find(item => item.key === "pace")?.value !== 3 ||
+        scaleCheck.find(item => item.key === "vision")?.value !== 9 ||
+        scaleCheck.find(item => item.key === "power")?.value !== 20) {
+      throw new Error("La conversion des attributs sur 20 est incorrecte : " + JSON.stringify(scaleCheck));
+    }
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
       const career = state?.careers?.[0];
