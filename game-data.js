@@ -547,7 +547,55 @@ window.FOOTBALL_GAME_DATA = {
     "Preston North End": {
       description: "Preston North End, fondé en 1880 et membre fondateur de la Football League en 1888, dispose d'une académie installée à Springfields Training Ground, distincte du site de l'équipe première à Euxton. Le club organise ses activités sur plusieurs sites, avec une structure de formation dédiée et des équipes de développement. Le parcours vers l'équipe première passe par les catégories de l'académie et par la capacité à s'adapter au football senior.",
       source: "https://irecruit.efl.com/popups/displayfile.aspx?StoredFilePathID=N6RWN6GylNUS1vAPFAx6rA"
+    },,
+    "Queens Park Rangers": {
+      description: "Fondé en 1882 dans l'ouest londonien, QPR est issu de la fusion de Christchurch Rangers et du St Jude's Institute. Le club est devenu professionnel en 1900 et a rejoint la Football League en 1920. Son histoire comprend une finale de FA Cup et une période en Premier League ; son académie actuelle est classée Category Two, ce qui en fait une structure de formation professionnelle, mais pas du niveau Category One.",
+      source: "https://www.qpr.co.uk/club/history/"
     },
+    "Sheffield United": {
+      description: "Club historique de Sheffield, Sheffield United dispose d'une académie classée Category Two, basée à Shirecliffe. La structure s'inscrit dans le système EPPP anglais : elle propose un parcours encadré de jeunes joueurs, mais reste en concurrence avec les autres académies du Yorkshire et des Midlands. Le niveau de l'académie ne garantit pas une progression jusqu'à l'équipe première.",
+      source: "https://www.scout52.com/academies"
+    },
+    "Swansea City": {
+      description: "Fondé en 1912 sous le nom de Swansea Town, le club gallois rejoint la Football League en 1921 et adopte le nom Swansea City en 1969. Son académie a obtenu le statut Category One en 2016 et s'appuie sur le complexe de Landore, développé avec des salles d'étude et des espaces d'entraînement couverts. Le club a également remporté la Coupe de la Ligue anglaise en 2013.",
+      source: "https://www.scout52.com/academies"
+    },
+    "Watford": {
+      description: "Watford est un club professionnel du Hertfordshire, dont l'académie est classée Category Three dans le système EPPP. Ce niveau correspond à une structure de développement reconnue, mais avec un périmètre et des moyens différents des académies Category One. Pour un jeune, le parcours reste sélectif et dépend des besoins de recrutement par génération.",
+      source: "https://www.scout52.com/academies"
+    },
+    "West Bromwich Albion": {
+      description: "West Bromwich Albion possède une académie de Category One, le niveau le plus élevé du système EPPP, située à West Bromwich. Le club a une longue histoire dans le football anglais et un environnement de formation professionnel structuré. L'accès à l'académie reste néanmoins soumis au recrutement et à une forte concurrence régionale.",
+      source: "https://www.scout52.com/academies"
+    },
+    "West Ham United": {
+      description: "West Ham United est né en 1900 de la réorganisation de Thames Ironworks FC. Le club s'est construit une réputation de formation locale, souvent associée à son surnom d'« Academy of Football ». Son académie est classée Category One dans le système EPPP ; cette tradition ne signifie toutefois pas que chaque joueur local peut intégrer la structure.",
+      source: "https://www.whufc.com/en/the-club/history/club-history/1900s"
+    },
+    "Wolverhampton Wanderers": {
+      description: "Wolverhampton Wanderers possède une académie Category One, installée au Sir Jack Hayward Training Ground à Compton Park. Cette classification correspond au niveau supérieur du système EPPP et implique une structure de formation complète. Le recrutement y est exigeant, avec une concurrence importante pour accéder aux équipes de jeunes puis au groupe professionnel.",
+      source: "https://www.scout52.com/academies"
+    },
+    "Wrexham": {
+      description: "Wrexham est un club gallois basé dans le nord du pays de Galles, avec une histoire ancienne dans le football britannique et une identité locale très marquée. Sa présence dans le Championship en 2026-2027 s'inscrit dans une progression rapide des divisions professionnelles. Il faut distinguer cette dynamique de l'existence d'une académie d'élite : le statut et les moyens de formation ne sont pas assimilables automatiquement à ceux des grands clubs anglais.",
+      source: "https://www.efl.com/"
+    },
+    "Wycombe Wanderers": {
+      description: "Wycombe Wanderers est un club de High Wycombe qui évolue en League One. Le club a annoncé un projet de développement d'une académie nouvelle génération, accompagné d'investissements dans les infrastructures de performance et le terrain d'entraînement. Cette structure est en développement : elle ne doit pas être présentée comme une académie déjà équivalente à celles des clubs Category One établis.",
+      source: "https://irecruit.efl.com/vacancies/3565/first-team-physical-performance-placement-27-28.html"
+    },
+    "Bristol Rovers": {
+      description: "Bristol Rovers dispose d'un département académie avec des phases de développement des jeunes joueurs et un recrutement d'éducateurs pour ses groupes YDP et Foundation en 2026-2027. Le club propose donc un parcours organisé de formation, mais les informations publiques consultées ne justifient pas de lui attribuer le statut d'une académie Category One.",
+      source: "https://irecruit.efl.com/vacancies/3567/academy-age-group-coach.html"
+    },
+    "Notts County": {
+      description: "Notts County, fondé en 1862, est l'un des plus anciens clubs de football professionnel. Son académie organise le développement des joueurs U13-U16 avec des plans de progression individuels, un suivi éducatif et un accompagnement des familles. Cette organisation montre une vraie filière de formation, mais ne doit pas être confondue avec les moyens d'une académie de Premier League.",
+      source: "https://irecruit.efl.com/popups/displayfile.aspx?StoredFilePathID=-uGETZwk-vFHAs89AgLpoQ"
+    },
+    "Colchester United": {
+      description: "Colchester United possède un programme d'académie qui vise à préparer les joueurs U18 à la transition vers des contrats post-formation. Le travail comprend des plans de développement individuels, un suivi multidisciplinaire et un accompagnement scolaire. Le club évolue en League Two ; la formation peut offrir une voie vers le football professionnel, mais les places et les contrats restent limités.",
+      source: "https://irecruit.efl.com/vacancies/2388/lead-under-18-coach.html"
+    }
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
