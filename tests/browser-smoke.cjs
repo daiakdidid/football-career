@@ -49,7 +49,14 @@ const { chromium } = require("playwright");
         ).map(city => city.city)
       };
     });
-    if (idfClubAudit.cityCount < 18 || idfClubAudit.clubCount < 24 ||
+    const parisAgeFive = await page.evaluate(() => {
+      const paris = locations.find(item => item.city === "Paris" && item.country === "France");
+      return getAmateurClubPool(paris).filter(name => 5 >= (paris.clubDetails?.[name]?.minAge ?? 5));
+    });
+    if (parisAgeFive.length !== 1 || parisAgeFive[0] !== "Paris Université Club Football") {
+      throw new Error("Les clubs parisiens proposés à 5 ans ne correspondent pas aux catégories documentées : " + JSON.stringify(parisAgeFive));
+    }
+    if (idfClubAudit.cityCount < 34 || idfClubAudit.clubCount < 41 ||
         idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
         idfClubAudit.missingSources.length || idfClubAudit.parisLocalClubs < 5 ||
         idfClubAudit.fiveYearOldLocalOptions.length < 5) {
