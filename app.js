@@ -466,7 +466,7 @@ const starterLocationOverrides = {
       city:"Amboise", region:"Indre-et-Loire", country:"France", clubsPrecision:"city",
       clubs:["AC Amboise Football"],
       clubDetails:{
-        "AC Amboise Football":{minAge:6,youthCompetition:"Club local fondé en 1920 ; formation des jeunes et équipes féminines et masculines",reputation:30,source:"https://acamboisefootball.fr/le-club/"}
+        "AC Amboise Football":{minAge:5,youthCompetition:"École de football U6 à U18 ; club local fondé en 1920",reputation:30,source:"https://acamboisefootball.fr/le-club/"}
       }
     },
     Châteauroux: {
