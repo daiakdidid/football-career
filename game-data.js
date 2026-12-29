@@ -867,6 +867,46 @@ window.FOOTBALL_GAME_DATA = {
     "Yeovil Town": {
       description: "Fondé en 1895, Yeovil Town est un club du Somerset surnommé les Glovers et basé à Huish Park. Il a marqué l'histoire récente du football anglais par son ascension jusqu'au Championship en 2013, avant de connaître plusieurs relégations et difficultés. Après son retour dans la National League, le club reste un ancien pensionnaire de l'EFL dont le niveau actuel doit être pris en compte. Son passé ne garantit ni une place dans l'effectif ni une filière de formation équivalente à celle d'un club professionnel de haut niveau.",
       source: "https://www.ytfc.net/"
+    },
+    "AFC Telford United": {
+      description: "L'AFC Telford United actuel a été formé en 2004 après la liquidation de l'ancien Telford United. Il a repris une tradition footballistique locale ancienne, avec plusieurs succès historiques en FA Trophy sous l'ancien nom, puis a remporté la National League North en 2013-2014. Le club joue au New Bucks Head et bénéficie d'un soutien local important. Sa structure reste celle d'un club ambitieux du non-league, pas d'un club d'EFL.",
+      source: "https://www.telfordunited.com/internal/history"
+    },
+    "Bedford Town": {
+      description: "Bedford Town, surnommé les Eagles, a été fondé en 1908 avant de disparaître en 1982 puis d'être reformé en 1989. Le club a retrouvé progressivement sa place dans la pyramide et a atteint la National League North après des promotions successives. Il joue au Eyrie, à Cardington. Son retour à ce niveau est récent : le contexte est celui d'un club en développement, où la progression sportive doit être évaluée saison après saison.",
+      source: "https://bedfordtownfc.com/"
+    },
+    "Brackley Town": {
+      description: "Fondé en 1890 dans le Northamptonshire, Brackley Town a longtemps évolué dans les ligues locales avant de rejoindre les compétitions nationales. Le club s'est installé à St James Park en 1974 et a construit une réputation de stabilité au deuxième échelon du non-league. Son parcours est celui d'un club de ville moyenne qui a progressé étape par étape, sans être une académie professionnelle historique.",
+      source: "https://www.brackleytownfc.com/a/club-history-63789.html"
+    },
+    "Buxton": {
+      description: "Buxton FC existe depuis 1877 et joue à Silverlands depuis 1884. Le club met en avant une particularité géographique : son terrain est situé à environ 1 000 pieds d'altitude, ce qui en fait l'un des plus hauts de la pyramide anglaise. Après une longue histoire dans les ligues régionales et la Northern Premier League, Buxton a rejoint la National League North en 2022. Son identité est celle d'un club traditionnel du Derbyshire, avec un ancrage local marqué.",
+      source: "https://www.buxtonfc.co.uk/club-history"
+    },
+    "Chester": {
+      description: "Le Chester FC actuel est né en 2010 après la liquidation de Chester City, tout en revendiquant l'héritage footballistique de la ville. L'ancien club, fondé en 1885, avait notamment évolué en Football League et disputé une demi-finale de League Cup en 1975. Le club actuel joue au Deva Stadium et évolue dans le haut du football non professionnel. Il faut distinguer la continuité sportive et communautaire de la continuité juridique de l'ancien Chester City.",
+      source: "https://chesterfc.com/our-history/"
+    },
+    "Chorley": {
+      description: "Chorley FC est un club historique du Lancashire, connu sous le surnom des Magpies et basé à Victory Park. Il évolue depuis longtemps dans le football non professionnel du nord de l'Angleterre et a déjà atteint la National League avant de redescendre dans la pyramide. Son environnement est celui d'un club régional établi, au sein d'un secteur où les clubs professionnels et semi-professionnels sont nombreux. Une place dans ses équipes dépendrait des besoins de catégorie et du niveau observé.",
+      source: "https://www.chorleyfc.com/"
+    },
+    "Darlington": {
+      description: "Darlington est un club du nord-est de l'Angleterre dont l'histoire professionnelle remonte à 1883. Après avoir évolué en Football League pendant de nombreuses décennies, le club a connu une liquidation en 2012 et une reconstruction sous une nouvelle structure, avec un retour progressif dans les divisions nationales du non-league. Il joue à Blackwell Meadows. Cette histoire impose de distinguer le riche passé du club de sa structure et de ses moyens actuels.",
+      source: "https://darlingtonfc.co.uk/"
+    },
+    "Harborough Town": {
+      description: "Harborough Town est issu d'une histoire locale construite autour du football junior et communautaire à Market Harborough. Le club actuel est né en 2007 de la fusion de plusieurs structures locales, dont Harborough Town Juniors et Harborough Minis. Il a progressé rapidement dans la pyramide, atteint le deuxième tour de la FA Cup en 2024-2025 puis gagné la Southern League Premier Central en 2025-2026 pour rejoindre la National League North. C'est un club en forte progression, pas une institution professionnelle ancienne.",
+      source: "https://harboroughtownfc.org/club/history"
+    },
+    "Hebburn Town": {
+      description: "Hebburn Town est un club du nord-est de l'Angleterre, implanté dans la ville de Hebburn et passé par les compétitions régionales avant de rejoindre la Northern Premier League. Sa promotion en National League North pour 2026-2027 marque une étape majeure dans son histoire récente. Le club reste une structure du non-league qui découvre le deuxième niveau national : pour un jeune, le contexte serait celui d'une adaptation à un niveau supérieur et d'une concurrence senior accrue.",
+      source: "https://www.hebburntownfc.com/"
+    },
+    "Hednesford Town": {
+      description: "Fondé en 1880 après la fusion de deux équipes locales, Hednesford Town est surnommé les Pitmen. Le club a une longue histoire dans les compétitions régionales des Midlands, avec notamment un titre de Southern League en 1994-1995 et une victoire en FA Trophy en 2004. Il joue à Keys Park depuis 1995. Sa promotion en National League North pour 2026-2027 marque un retour au deuxième niveau du non-league après plusieurs saisons à des échelons inférieurs.",
+      source: "https://htfc.co.uk/history/"
     }
   },
   accreditedTrainingCenters: {
