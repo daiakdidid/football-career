@@ -1033,6 +1033,19 @@ function buildSeasonChapterScene(career) {
       );
     }
   }
+
+  // Faire réapparaître un choix réellement enregistré la saison précédente.
+  // Le dialogue rappelle l'intention du joueur sans prétendre que l'objectif a été atteint.
+  const previousChoice = Array.isArray(previous?.decisions)
+    ? previous.decisions.find(choice => typeof choice === "string" && choice.trim())
+    : null;
+  if (previousChoice) {
+    id += "-previous-choice";
+    lines.push(
+      {speaker:"Entraîneur",line:"La saison dernière, tu avais choisi : « " + previousChoice + " ». Je veux savoir ce que tu en as retenu, pas simplement répéter le même objectif."},
+      {speaker:playerName,line:"Ce choix m'a donné un cap. Cette saison, je veux voir ce que je peux réellement en faire sur le terrain."}
+    );
+  }
   return {id, priority:true, lines};
 }
 
