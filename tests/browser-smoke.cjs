@@ -762,7 +762,7 @@ const { chromium } = require("playwright");
       const rivals = simulateCareerRivals(career, season);
       const assessment = evaluateScoutingProfile(career, season);
       const scoutingPanel = renderScoutingReport({ scoutingAssessment: assessment, appearances: 18, totalTeamMatches: 22, starts: 11, goals: 17, assists: 7 });
-      const statPanel = renderSeasonStatDetail({appearances:14,starts:9,totalTeamMatches:18,goals:17,assists:7});
+      const statPanel = renderSeasonStatDetail({appearances:14,starts:9,totalTeamMatches:18,goals:17,assists:7,expectedGoals:13.4,expectedAssists:6.2,scoringInfluence:{goalFactor:1.08,assistFactor:1.06,goalFocus:{finishing:1,positioning:.5},assistFocus:{passing:1,vision:.5}}});
       const progressionPanel = renderSeasonProgressionDetail({attributesBefore:{control:40,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40},attributesAfter:{control:45,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40},playerReadiness:{technical:42,decisions:40,tactical:40}}, career);
       const comparisonCareer = {seasons:[{seasonNumber:1,appearances:10,starts:5,goals:4,assists:2,rating:6.5,attributesAfter:{control:40,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40}}]};
       const comparisonPanel = renderSeasonToSeasonComparison({seasonNumber:2,appearances:14,starts:9,goals:7,assists:4,rating:7.1,attributesAfter:{control:45,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40}}, comparisonCareer);
@@ -822,6 +822,9 @@ const { chromium } = require("playwright");
         !careerSimulationDepth.weakReadiness.concerns.includes('maîtrise technique') ||
         !careerSimulationDepth.statPanel.includes('Lecture des statistiques') ||
         !careerSimulationDepth.statPanel.includes('78%') ||
+        !careerSimulationDepth.statPanel.includes('13.4 attendu(s)') ||
+        !careerSimulationDepth.statPanel.includes('+8% sur les chances de but') ||
+        !careerSimulationDepth.statPanel.includes('+6% sur les chances de passe décisive') ||
         !careerSimulationDepth.progressionPanel.includes('Progression du joueur') ||
         !careerSimulationDepth.progressionPanel.includes('+1/20') ||
         !careerSimulationDepth.comparisonPanel.includes('Comparaison avec la saison précédente') ||
