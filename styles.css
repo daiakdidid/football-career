@@ -1123,3 +1123,28 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   font-size: 10px;
   font-weight: 750;
 }
+
+
+/* Ambiance de club : ancrer chaque chapitre dans le quotidien de l'équipe */
+.career-atmosphere {
+  margin: 12px 0 16px; padding: 16px;
+  border: 1px solid rgba(31,94,58,.16); border-radius: 16px;
+  background: linear-gradient(145deg,#f7fbf8,#edf5ef); color: #173b27;
+  box-shadow: 0 8px 22px rgba(13,43,26,.07);
+}
+.career-atmosphere-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.career-atmosphere-top span { font-size:10px; font-weight:850; letter-spacing:.13em; color:#52715d; }
+.career-atmosphere-top strong { padding:5px 8px; border-radius:99px; background:#dceee1; color:#176b40; font-size:10px; white-space:nowrap; }
+.career-atmosphere h3 { margin:0 0 3px; font-size:19px; letter-spacing:-.02em; }
+.career-atmosphere p { margin:7px 0 0; color:#496052; font-size:13px; line-height:1.5; }
+.career-atmosphere .career-atmosphere-location { margin-top:0; color:#718176; font-size:11px; font-weight:650; }
+.career-atmosphere small { display:block; margin-top:10px; color:#6a7c70; font-size:10px; line-height:1.4; }
+.career-atmosphere .career-atmosphere-stadium { color:#176b40; font-weight:750; }
+.career-atmosphere.is-compact { margin:8px 0 12px; padding:13px 14px; }
+.career-atmosphere.is-compact h3 { font-size:16px; }
+body.stadium-background-active .career-atmosphere { border-color:rgba(255,255,255,.28); background:rgba(8,24,16,.68); color:#fff; box-shadow:0 12px 30px rgba(0,0,0,.2); backdrop-filter:blur(9px); }
+body.stadium-background-active .career-atmosphere-top span,
+body.stadium-background-active .career-atmosphere p,
+body.stadium-background-active .career-atmosphere small { color:rgba(255,255,255,.78); }
+body.stadium-background-active .career-atmosphere-top strong { background:rgba(255,255,255,.16); color:#fff; }
+body.stadium-background-active .career-atmosphere .career-atmosphere-stadium { color:#d9f6e2; }
