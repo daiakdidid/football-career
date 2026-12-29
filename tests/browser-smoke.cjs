@@ -1150,6 +1150,30 @@ const { chromium } = require("playwright");
       throw new Error("Les notes de départ doivent valoriser le rêve chez les jeunes puis revenir progressivement à une base senior : " + JSON.stringify(youthRatingCurve));
     }
     console.log("Courbe de notes jeunesse et atouts de départ : OK");
+    const trajectoryStoryCheck = await page.evaluate(() => {
+      const previous = { rating:70, appearances:20, starts:16, totalTeamMatches:24 };
+      const makeCareer = id => ({ age:10, seasonNumber:5, trajectory:{id}, storyEvents:[], currentClub:{name:"Club test"} });
+      const ambitious = getCareerStoryEventCandidates(makeCareer("ambitious"), previous);
+      const classic = getCareerStoryEventCandidates(makeCareer("classic"), previous);
+      const atypicalCareer = makeCareer("atypical");
+      atypicalCareer.age = 13;
+      const atypical = getCareerStoryEventCandidates(atypicalCareer,
+        {rating:52,appearances:12,starts:5,totalTeamMatches:24});
+      const event = getCareerStoryEvent(makeCareer("ambitious"), previous, 0.2);
+      return {
+        ambitious:ambitious.some(item=>item.id==="trajectory-early-attention"),
+        classic:classic.some(item=>item.id==="trajectory-steady-trust"),
+        atypical:atypical.some(item=>item.id==="trajectory-late-progress"),
+        event:event?.id,
+        choices:event ? getCareerStoryChoices(event.id).length : 0
+      };
+    });
+    if (!trajectoryStoryCheck.ambitious || !trajectoryStoryCheck.classic ||
+        !trajectoryStoryCheck.atypical || trajectoryStoryCheck.event !== "trajectory-early-attention" ||
+        trajectoryStoryCheck.choices !== 2) {
+      throw new Error("Les trois trajectoires doivent produire des événements et choix distincts dès les premières années : " + JSON.stringify(trajectoryStoryCheck));
+    }
+    console.log("Événements narratifs distincts des trois trajectoires : OK");
     console.log("SMOKE TEST OK");
     console.log("Menu des cinq pays : OK");
     console.log("Création du joueur et choix d'un club : OK");
