@@ -496,6 +496,35 @@ function makeClub(name, location, age, index = 0, extras = {}) {
   };
 }
 
+function getClubMoveAssessment(career, club) {
+  if (club.loanOffer) {
+    return "Prêt d'une saison : tu restes lié à ton club d'origine et ton temps de jeu dépendra de ta place dans l'effectif d'accueil.";
+  }
+  if (!club.contact) {
+    return "Continuité : tu connais déjà le staff, les coéquipiers et les exigences du club. Tu peux conserver tes repères et chercher à gagner du temps de jeu.";
+  }
+  const lastSeason = career.seasons[career.seasons.length - 1];
+  const playerLevel = Number(lastSeason?.rating ?? career.stats?.rating ?? 30);
+  const targetLevel = Number(club.reputation ?? 20);
+  const gap = targetLevel - playerLevel;
+  if (club.type === "professional" && !career.professional) {
+    return "Premier engagement professionnel possible : le passage au niveau senior implique une concurrence plus forte et une adaptation au rythme d'entraînement.";
+  }
+  if (club.academy && career.age < 18) {
+    return "Parcours de formation : le club évaluera ton potentiel et ta progression. Une place dans le groupe ne garantit pas une intégration immédiate aux équipes supérieures.";
+  }
+  if (gap >= 22) {
+    return "Palier très ambitieux : tu serais probablement en concurrence avec des joueurs déjà plus expérimentés. Le temps de jeu pourrait être limité.";
+  }
+  if (gap >= 10) {
+    return "Palier supérieur : une intégration progressive ou un rôle de rotation paraît plus réaliste qu'une place de titulaire immédiate.";
+  }
+  if (gap <= -12) {
+    return "Niveau sportif plus accessible : tu pourrais avoir davantage de responsabilités, à condition de confirmer à l'entraînement.";
+  }
+  return "Niveau relativement proche du tien : le changement peut être cohérent, mais ta place dépendra des performances et de la concurrence à ton poste.";
+}
+
 function clubSelectionScreen(careerId, firstClub = false) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -516,8 +545,9 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <strong>${escapeHtml(club.name)}</strong>
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
-            <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Offre pro / essai" : club.academy ? "Essai formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
-            ${club.contact ? `<small class="club-meta">Invitation reçue · sélection après essai, place non garantie</small>` : ""}
+            <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
+            <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
+            ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
           </button>
         `).join("")}
       </div>
@@ -674,16 +704,8 @@ function getNextClubOptions(career) {
     if (!options.some(option => option.id === club.id)) options.push(club);
   });
 
-  if (career.professional && options.length < 4) {
-    const proNames = location.academies || [];
-    proNames.slice(0, 1).forEach(item => {
-      if (!options.some(option => option.name === item.name)) {
-        options.push(makeClub(item.name, location, career.age, 0, {
-          type: "professional", professional: true, level: "Équipe professionnelle", stadium: item.stadium
-        }));
-      }
-    });
-  }
+  // Aucun club professionnel n'est ajouté artificiellement à la liste :
+  // un changement de club doit partir d'un contact réel ou d'une démarche explicite.
   return options;
 }
 
