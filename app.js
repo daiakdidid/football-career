@@ -1355,6 +1355,49 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
   `;
 }
 
+function getAttributeRatings(career) {
+  const attributes = career?.player?.attributes || {};
+  const definitions = [
+    ["pace", "Vitesse"],
+    ["stamina", "Endurance"],
+    ["power", "Puissance"],
+    ["control", "Contrôle de balle"],
+    ["technique", "Technique"],
+    ["passing", "Qualité de passe"],
+    ["vision", "Vision du jeu"],
+    ["finishing", "Finition"],
+    ["defending", "Défense"]
+  ];
+  return definitions.map(([key, label]) => {
+    const raw = clamp(Number(attributes[key] ?? 0), 0, 100);
+    return { key, label, value: Math.round(raw / 5), raw: Math.round(raw * 10) / 10 };
+  });
+}
+
+function renderAttributePanel(career) {
+  const ratings = getAttributeRatings(career);
+  return `
+    <div class="event-card attribute-panel" style="margin-top:8px">
+      <h3>Profil du joueur · compétences sur 20</h3>
+      <p class="field-hint">Évaluation de tes qualités actuelles. Les notes évoluent progressivement selon ton travail, ton âge et ton environnement.</p>
+      <div class="attribute-grid">
+        ${ratings.map(item => `
+          <div class="attribute-row" style="margin:10px 0">
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:4px">
+              <span>${escapeHtml(item.label)}</span>
+              <strong>${item.value}/20</strong>
+            </div>
+            <div role="meter" aria-label="${escapeHtml(item.label)}" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${item.value}" style="height:7px;background:var(--line,#e5e7eb);border-radius:8px;overflow:hidden">
+              <span style="display:block;width:${item.value * 5}%;height:100%;background:var(--accent,#287a55);border-radius:8px"></span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <p class="field-hint">Une note faible n'est pas une condamnation : elle indique un axe de travail. Une note élevée ne garantit pas une place de titulaire.</p>
+    </div>
+  `;
+}
+
 function firstSeasonIntroScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -1368,6 +1411,7 @@ function firstSeasonIntroScreen(careerId) {
         <h3>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h3>
         <p>Né en ${escapeHtml(career.player.birthYear)} à ${escapeHtml(career.player.birthCity)}. Ta famille s'est installée à ${escapeHtml(career.location.city)}, ${escapeHtml(career.location.country)}. ${escapeHtml(career.player.nationality)} · ${escapeHtml(career.player.position)}${career.player.positionAssignedByCoach ? " (poste choisi par le coach)" : ""}</p>
       </div>
+      ${renderAttributePanel(career)}
       <div class="event-card" style="margin-top:8px">
         <h3>Deux choix cette saison</h3>
         <p>La progression est lente et aucun parcours professionnel n'est garanti.</p>
