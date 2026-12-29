@@ -2024,8 +2024,7 @@ window.FOOTBALL_GAME_DATA = {
     "Villarreal CF B": {
       description: "Villarreal CF B est l'équipe réserve du Villarreal CF et sert de passerelle entre son académie et l'équipe première. Le club a déjà évolué en Segunda División et participe à la formation de joueurs dans un championnat senior exigeant. Ce n'est pas une équipe indépendante : la sélection passe principalement par le centre de formation du Villarreal et les besoins du club professionnel.",
       source: "https://www.villarrealcf.es/"
-    }
-  },
+    },
     "Paris Université Club Football": {
       description: "Le Paris Université Club possède une section football importante, avec une école de football annoncée dès 5 ans pour les garçons et de nombreuses équipes. C'est une association omnisports historique, pas un centre de formation professionnel : le parcours dépend de la catégorie, du niveau de l'équipe et des places disponibles.",
       source: "https://puc.paris/football/"
