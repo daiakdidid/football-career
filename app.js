@@ -3618,27 +3618,67 @@ function applyStadiumBackground(career) {
     if (cached) document.body.style.setProperty("--stadium-background-image", `url("${cached}")`);
     return;
   }
-  const searchName = club.stadium || club.name;
-  const query = `${searchName} football stadium interior stands`;
-  const url = new URL("https://commons.wikimedia.org/w/api.php");
-  url.search = new URLSearchParams({
-    action: "query", generator: "search", gsrsearch: query,
-    gsrnamespace: "6", gsrlimit: "5", prop: "imageinfo",
-    iiprop: "url|extmetadata", iiurlwidth: "1920",
-    format: "json", origin: "*"
+
+  // On identifie d'abord le vrai stade du club sur Wikipédia, puis on utilise
+  // la photo principale de sa page. Le nom de la ville seul ne suffit pas :
+  // Birmingham City et Aston Villa n'ont évidemment pas le même stade.
+  const languageByCountry = {
+    France: ["fr", "stade"], England: ["en", "stadium"], Angleterre: ["en", "stadium"],
+    Italy: ["it", "stadio"], Italie: ["it", "stadio"],
+    Germany: ["de", "stadion"], Allemagne: ["de", "stadion"],
+    Spain: ["es", "estadio"], Espagne: ["es", "estadio"]
+  };
+  const [wikiLanguage, stadiumWord] = languageByCountry[club.country] || ["en", "stadium"];
+  const searchTerm = club.stadium
+    ? `"${club.stadium}"`
+    : `"${club.name}" ${stadiumWord}`;
+  const wikiUrl = new URL(`https://${wikiLanguage}.wikipedia.org/w/api.php`);
+  wikiUrl.search = new URLSearchParams({
+    action: "query", generator: "search", gsrsearch: searchTerm,
+    gsrnamespace: "0", gsrlimit: "8", prop: "pageimages",
+    piprop: "thumbnail", pithumbsize: "1920", format: "json", origin: "*"
   });
-  fetch(url).then(response => {
-    if (!response.ok) throw new Error("Stadium image search failed");
-    return response.json();
-  }).then(data => {
+
+  const findWikipediaStadiumImage = async () => {
+    const response = await fetch(wikiUrl);
+    if (!response.ok) throw new Error("Wikipedia stadium lookup failed");
+    const data = await response.json();
     const pages = Object.values(data.query?.pages || {});
-    const clubTokens = String(club.stadium || club.name).toLowerCase().split(/[^a-z0-9]+/).filter(token => token.length > 3);
-    const match = pages.map(page => ({
-      page,
-      info: page.imageinfo?.[0],
-      title: page.title.toLowerCase()
-    })).find(item => item.info && clubTokens.some(token => item.title.includes(token)));
-    const imageUrl = match?.info?.thumburl || match?.info?.url || null;
+    const stadiumTokens = String(club.stadium || "").toLowerCase()
+      .split(/[^a-z0-9]+/).filter(token => token.length > 2);
+    const stadiumTerms = ["stadium", "stadion", "stadio", "stade", "estadio", "arena", "park", "ground"];
+    const ranked = pages.map(page => {
+      const title = String(page.title || "").toLowerCase();
+      const titleMatch = stadiumTokens.filter(token => title.includes(token)).length;
+      const isStadiumArticle = stadiumTerms.some(term => title.includes(term));
+      return { page, score: titleMatch * 4 + (isStadiumArticle ? 3 : 0) };
+    }).filter(item => item.page.thumbnail?.source)
+      .sort((a, b) => b.score - a.score);
+    return ranked[0]?.page.thumbnail?.source || null;
+  };
+
+  const findCommonsFallback = async () => {
+    const query = `${club.stadium || club.name} football stadium interior stands`;
+    const url = new URL("https://commons.wikimedia.org/w/api.php");
+    url.search = new URLSearchParams({
+      action: "query", generator: "search", gsrsearch: query,
+      gsrnamespace: "6", gsrlimit: "8", prop: "imageinfo",
+      iiprop: "url", iiurlwidth: "1920", format: "json", origin: "*"
+    });
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Wikimedia Commons image lookup failed");
+    const data = await response.json();
+    const clubTokens = String(club.stadium || club.name).toLowerCase()
+      .split(/[^a-z0-9]+/).filter(token => token.length > 3);
+    const match = Object.values(data.query?.pages || {}).map(page => ({
+      page, title: String(page.title || "").toLowerCase(),
+      image: page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url
+    })).find(item => item.image && clubTokens.some(token => item.title.includes(token)));
+    return match?.image || null;
+  };
+
+  findWikipediaStadiumImage().catch(() => null).then(async imageUrl => {
+    if (!imageUrl) imageUrl = await findCommonsFallback().catch(() => null);
     stadiumBackgroundCache.set(key, imageUrl);
     if (activeStadiumBackgroundKey === key && imageUrl) {
       document.body.style.setProperty("--stadium-background-image", `url("${imageUrl}")`);
