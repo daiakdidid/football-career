@@ -716,6 +716,17 @@ const { chromium } = require("playwright");
         legacyMigration.positioningTraining <= 0) {
       throw new Error("La migration des anciennes sauvegardes ou les entraînements des nouvelles qualités sont incomplets : " + JSON.stringify(legacyMigration));
     }
+    const scoringDifficulty = await page.evaluate(() => ({
+      young: getScoringDifficultyFactor(8, 15),
+      teenager: getScoringDifficultyFactor(16, 15),
+      senior: getScoringDifficultyFactor(25, 15),
+      eliteSenior: getScoringDifficultyFactor(25, 85)
+    }));
+    if (!(scoringDifficulty.young > scoringDifficulty.teenager &&
+          scoringDifficulty.teenager > scoringDifficulty.senior &&
+          scoringDifficulty.senior > scoringDifficulty.eliteSenior)) {
+      throw new Error("La difficulté offensive doit augmenter avec l'âge et le niveau adverse : " + JSON.stringify(scoringDifficulty));
+    }
     const decisionChoiceCount = await page.evaluate(() => {
       const samples = [
         {seasonNumber:2,player:{position:"Attaquant"},seasons:[{appearances:8,totalTeamMatches:24,starts:3,rating:48}]},
