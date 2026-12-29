@@ -187,7 +187,7 @@ const { chromium } = require("playwright");
       throw new Error("Les choix opposés n'ont pas créé de différence mesurable dans les attributs.");
     }
     if (contrastCareer.decisions[0].choice !== "Oser provoquer en un contre un" ||
-        contrastCareer.decisions[1].choice !== "Atteindre 2 buts") {
+        contrastCareer.decisions[1].choice !== "Gagner progressivement du temps de jeu") {
       throw new Error("Les décisions du second parcours ne correspondent pas au scénario de test.");
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
