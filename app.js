@@ -2345,6 +2345,26 @@ function renderSeasonProgressionDetail(season, career) {
     (changes.length ? '<ul>' + changes.map(item => '<li>' + escapeHtml(labels[item.key] || item.key) + ' : ' + (item.delta>0?'+':'') + item.delta + '/20</li>').join('') + '</ul>' : '<p>Aucune variation mesurable sur les compétences cette saison.</p>') +
     '<small>Les choix d’entraînement orientent les progrès, mais l’âge, le potentiel, la régularité, la fatigue et l’environnement du club limitent ou accélèrent leur évolution.</small></div>';
 }
+function renderSeasonDecisionImpact(season) {
+  const decisions = (season?.decisionChoices || []).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
+  if (!decisions.length) return '<div class="event-card season-decision-impact"><h3>Conséquences de tes choix</h3><p>Les choix de cette saison ne sont pas détaillés dans cette sauvegarde.</p></div>';
+  const labels = {control:"contrôle",technique:"technique",passing:"passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente",kicking:"jeu au pied",command:"commandement"};
+  const before = season.attributesBefore || {};
+  const after = season.attributesAfter || season.attributes || {};
+  const cards = decisions.map((decision,index) => {
+    const skills = Object.keys(decision.skills || {});
+    const focus = skills.length ? skills.map(key=>labels[key]||key) : [];
+    const changes = skills.map(key=>({key,delta:Math.round(((Number(after[key]||0)-Number(before[key]||0))/5)*10)/10})).filter(item=>item.delta>0).sort((a,b)=>b.delta-a.delta);
+    const outcome = changes.length
+      ? 'Progression mesurée : '+changes.map(item=>'+'+item.delta+'/20 en '+(labels[item.key]||item.key)).join(' · ')
+      : 'Aucune hausse mesurable sur les compétences ciblées cette saison.';
+    return '<div class="decision-impact-row"><strong>Choix '+(index+1)+' · '+escapeHtml(decision.title||'Décision')+'</strong><p>'+escapeHtml(decision.choice||decision.title||'Choix enregistré')+'</p>'+
+      (focus.length?'<small>Travail ciblé : '+escapeHtml(focus.join(' · '))+'</small>':'<small>Choix d’orientation sans compétence ciblée.</small>')+
+      '<small>'+escapeHtml(outcome)+'</small></div>';
+  }).join('');
+  return '<div class="event-card season-decision-impact"><h3>Conséquences de tes choix</h3>'+cards+
+    '<small>Les choix orientent le travail, mais les progrès dépendent aussi du potentiel, de l’âge, de la régularité et des conditions d’entraînement.</small></div>';
+}
 function renderSeasonToSeasonComparison(season, career) {
   const previous = (career.seasons || []).filter(item => Number(item.seasonNumber) < Number(season.seasonNumber)).sort((a,b) => Number(b.seasonNumber)-Number(a.seasonNumber))[0];
   if (!previous) return '<div class="event-card season-comparison"><h3>Comparaison des saisons</h3><p>Première saison enregistrée : elle servira de référence pour mesurer tes progrès la saison prochaine.</p></div>';
@@ -3123,6 +3143,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
           ${renderSeasonStatDetail(lastSeason)}
           ${renderSeasonProgressionDetail(lastSeason, career)}
+          ${renderSeasonDecisionImpact(lastSeason)}
           ${renderSeasonToSeasonComparison(lastSeason, career)}
           ${renderRivalComparison(lastSeason)}
           ${renderRecruitmentHistory(career)}
