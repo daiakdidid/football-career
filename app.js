@@ -628,9 +628,10 @@ function getFirstClubOptions(career) {
   const rank = club => {
     if (club.trainingCenterAccredited || club.academy) return 0;
     if (/National|Régional/i.test(club.youthCompetition || "")) return 1;
-    if (club.locationPrecision === "city") return 2;
-    if (club.locationPrecision === "nearby") return 3;
-    return 4;
+    if (/préformation|formation|U6-U9/i.test(club.youthCompetition || "")) return 2;
+    if (club.locationPrecision === "city") return 3;
+    if (club.locationPrecision === "nearby") return 4;
+    return 5;
   };
   clubs.sort((a, b) => rank(a) - rank(b) ||
     (a.distanceKm ?? Number.POSITIVE_INFINITY) - (b.distanceKm ?? Number.POSITIVE_INFINITY) ||
@@ -655,14 +656,16 @@ function getFirstClubOptions(career) {
 function getFirstClubChoiceLabel(club) {
   if (club.trainingCenterAccredited || club.academy) return "Filière de formation structurée";
   if (/National|Régional/i.test(club.youthCompetition || "")) return "Club local à exigence sportive élevée";
+  if (/préformation|formation|U6-U9/i.test(club.youthCompetition || "")) return "Club avec parcours de jeunes identifié";
   if (club.locationPrecision === "nearby") return "Club voisin, déplacement à prévoir";
-  if (club.locationPrecision === "city") return "Club de proximité";
+  if (club.locationPrecision === "city") return "Club amateur de proximité";
   return "Club du secteur";
 }
 
 function getFirstClubChoiceConsequence(club) {
   if (club.trainingCenterAccredited || club.academy) return "Environnement de formation plus structuré, avec une sélection et une concurrence potentiellement plus fortes. L'accès à une équipe supérieure n'est jamais automatique.";
   if (/National|Régional/i.test(club.youthCompetition || "")) return "Les équipes de jeunes recensées évoluent à un niveau compétitif. Tu pourrais être davantage stimulé, mais les places se gagneront à l'entraînement.";
+  if (/préformation|formation|U6-U9/i.test(club.youthCompetition || "")) return "Le club recense une école de football ou plusieurs étapes de formation des jeunes. Cela offre un parcours identifié, sans garantir une place dans chaque catégorie.";
   if (club.locationPrecision === "nearby") return "Un trajet supplémentaire pour la famille, en échange d'une autre ambiance et d'un autre encadrement. Le temps de jeu dépendra de ta catégorie.";
   return "Un premier cadre pour découvrir le football près de chez toi. La priorité sera l'apprentissage, le plaisir et la régularité, pas le résultat immédiat.";
 }
