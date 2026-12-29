@@ -413,6 +413,21 @@ function getCityClubHubName(city) {
     if (city.region === "Indre") return "Châteauroux";
     if (city.region === "Loiret") return "Orléans";
   }
+  // Priorité à une ville-relais déjà documentée dans le même département,
+  // comté, province ou Land. On évite ainsi d'envoyer une petite commune vers
+  // une métropole située à plusieurs centaines de kilomètres.
+  const targetArea = (cityDirectory[city.country] || [])
+    .find(item => item.city.toLocaleLowerCase() === city.city.toLocaleLowerCase())?.region || city.region;
+  const sameAreaAnchors = locations.filter(item => {
+    if (item.country !== city.country || item.city === city.city || !item.clubs?.length) return false;
+    const area = (cityDirectory[item.country] || [])
+      .find(entry => entry.city.toLocaleLowerCase() === item.city.toLocaleLowerCase())?.region || item.region;
+    return area === targetArea;
+  });
+  if (sameAreaAnchors.length) {
+    sameAreaAnchors.sort((a, b) => a.city.localeCompare(b.city));
+    return sameAreaAnchors[0].city;
+  }
   const countryGroups = groups[city.country] || {};
   const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
   return hubName || (city.country === "France" ? "Paris" :
