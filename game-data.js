@@ -328,6 +328,34 @@ window.FOOTBALL_GAME_DATA = {
       description: "Coventry City s'appuie sur une filière de formation implantée à l'Alan Higgs Centre. Son programme communautaire de développement et son académie officielle doivent être distingués : participer à un centre de développement ne signifie pas être recruté ou enregistré comme joueur de l'académie. Le club évolue dans un bassin de recrutement très concurrentiel, entouré de plusieurs structures professionnelles de haut niveau dans les Midlands.",
       source: "https://www.scout52.com/academies/coventry-city"
     },
+    "RC Lens": {
+      description: "Fondé en 1906, le Racing s'appuie sur une identité populaire liée au bassin minier. Son centre technique La Gaillette Gervais-Martel, inauguré en 2002 à Avion, rassemble professionnels et formation sur un site de 22 hectares avec 15 terrains. Le club présente sa filière comme « Made in Gaillette » ; l'accès à ses groupes reste une sélection de haut niveau.",
+      source: "https://www.rclens.fr/fr/cts-la-gaillette-gervais-martel/presentation"
+    },
+    "AS Monaco": {
+      description: "L'Academy monégasque accueille ses stagiaires à partir de la première année U17, après la préformation, puis les accompagne en U17, U19 et Groupe Élite. Le parcours moyen annoncé dure quatre à six saisons et combine compétition, entraînement et scolarité. Le club précise qu'une quinzaine de jeunes intègrent le centre chaque saison, généralement après détection par son réseau de recruteurs : il ne s'agit pas d'une inscription libre.",
+      source: "https://www.asmonaco.com/fr/academy/la-diagonale-centre-de-formation-de-las-monaco/la-formation"
+    },
+    "FC Lorient": {
+      description: "Le FC Lorient revendique un projet de formation éducatif, construit sur la durée et autour d'une identité de jeu collective. Le groupe formation comprend les U17 et U19 Nationaux ainsi qu'une équipe réserve ; le club s'appuie aussi sur des partenariats avec des clubs locaux et sur une section scolaire à Kerlir. Il indique recruter principalement dans son bassin breton et n'accueillir les garçons dans ses effectifs qu'à partir de U12-U13.",
+      source: "https://www.fclorient.bzh/equipes-centre-de-formation/"
+    },
+    "Paris FC": {
+      description: "L'Academy masculine du Paris FC va de l'école de football aux équipes U16-U20 et à l'équipe réserve. La préformation et la formation sont suivies entre la Cité Internationale et le centre d'entraînement d'Orly, avec un accompagnement sportif, scolaire et médical. Le club indique ne pas organiser de détection ouverte ni accepter les candidatures spontanées pour les catégories U14 à seniors : ses éducateurs observent les joueurs en compétition en Île-de-France.",
+      source: "https://parisfc.fr/formation-homme/"
+    },
+    "Angers SCO": {
+      description: "Angers SCO dispose d'un centre de formation agréé, avec des équipes U17 et U19 Nationaux et un encadrement sportif, médical et socio-éducatif identifié. Le club a fait évoluer son parcours post-U19 : certains jeunes peuvent rejoindre les professionnels, d'autres poursuivre leur développement en prêt dans des équipes seniors de National 1 ou National 2. La formation angevine met aussi l'accent sur la continuité scolaire et l'individualisation.",
+      source: "https://angers-sco.fr/bilan-de-fin-de-saison-du-centre-de-formation/"
+    },
+    "Le Havre AC": {
+      description: "Le Havre Athletic Club s'appuie sur une structure historique de formation à la Cavée-Verte. Le site comprend le centre de formation Christophe-Revault, des terrains d'entraînement et des installations d'hébergement et d'accompagnement scolaire pour les jeunes. Le club distingue ce site du centre technique de Soquence, utilisé par les professionnels masculins : un jeune intégré à la formation entre dans un environnement structuré, mais la progression vers le groupe professionnel reste sélective.",
+      source: "https://hac.football/fr/organisation-infrastructures"
+    },
+    "Le Mans FC": {
+      description: "Le Mans FC, né en 1985 de la fusion de l'USM et du Stade Olympique du Maine, a retrouvé la Ligue 1 après deux promotions consécutives. Son centre de formation a rouvert au Clos Fleuri en octobre 2026, treize ans après sa fermeture, avec une trentaine de jeunes sous convention et un accompagnement individualisé. Le club a remporté la Coupe Gambardella en 2004 ; sa structure actuelle est en phase de reconstruction et ne doit pas être assimilée à une académie déjà installée depuis des décennies.",
+      source: "https://lemansfc.fr/index.php?actu=4198&section=actualites-contenu"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
