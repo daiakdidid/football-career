@@ -57,6 +57,20 @@ const { chromium } = require("playwright");
       throw new Error("Le niveau senior doit provenir des données du club sans inventer de division : " + JSON.stringify(seniorCompetitionLabels));
     }
 
+    const fiveCountrySeniorDivisions = await page.evaluate(() => {
+      const countries = ["France", "Italie", "Allemagne", "Angleterre", "Espagne"];
+      return Object.fromEntries(countries.map(country => {
+        const league = gameData.leagueDirectory?.[country]?.[0];
+        const clubName = league?.clubs?.[0];
+        return [country, clubName ? getSeniorCompetitionLabel({ name:clubName, country }) : null];
+      }));
+    });
+    for (const [country, division] of Object.entries(fiveCountrySeniorDivisions)) {
+      if (!division || division === "Niveau senior non référencé") {
+        throw new Error("La division senior doit être identifiable pour les clubs répertoriés en " + country + " : " + JSON.stringify(fiveCountrySeniorDivisions));
+      }
+    }
+
     const allCityCoverage = await page.evaluate(() => {
       const counts = {};
       const missing = [];
