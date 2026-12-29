@@ -22,6 +22,41 @@ const { chromium } = require("playwright");
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     await page.locator("#home-country-choice").waitFor();
 
+    const idfClubAudit = await page.evaluate(() => {
+      const idfCities = locations.filter(item =>
+        item.country === "France" && item.amateurRegion === "Île-de-France" &&
+        item.clubsPrecision === "city" && Array.isArray(item.clubs) && item.clubs.length
+      );
+      const clubs = idfCities.flatMap(city => city.clubs.map(name => ({
+        name,
+        city: city.city,
+        profile: Boolean(gameData.clubProfiles?.[name]?.description),
+        source: Boolean(gameData.clubProfiles?.[name]?.source || city.clubDetails?.[name]?.source)
+      })));
+      const directoryNames = new Set((cityDirectory.France || []).map(item => item.city));
+      const missingCities = idfCities.filter(item => !directoryNames.has(item.city)).map(item => item.city);
+      const missingProfiles = clubs.filter(item => !item.profile).map(item => item.name);
+      const missingSources = clubs.filter(item => !item.source).map(item => item.name);
+      return {
+        cityCount: idfCities.length,
+        clubCount: clubs.length,
+        missingCities,
+        missingProfiles,
+        missingSources,
+        parisLocalClubs: getAmateurClubPool(locations.find(item => item.city === "Paris")).length,
+        fiveYearOldLocalOptions: idfCities.filter(city =>
+          city.clubs.some(name => (city.clubDetails?.[name]?.minAge ?? 5) <= 5)
+        ).map(city => city.city)
+      };
+    });
+    if (idfClubAudit.cityCount < 18 || idfClubAudit.clubCount < 24 ||
+        idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
+        idfClubAudit.missingSources.length || idfClubAudit.parisLocalClubs < 5 ||
+        idfClubAudit.fiveYearOldLocalOptions.length < 5) {
+      throw new Error("La base amateur Île-de-France est incomplète ou insuffisamment sourcée : " + JSON.stringify(idfClubAudit));
+    }
+
+
     const ileDeFranceClubChecks = await page.evaluate(() => {
       const expected = [
         ["Mantes-la-Ville", "FC Mantois 78"],
