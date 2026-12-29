@@ -7,7 +7,8 @@ const { chromium } = require("playwright");
   page.on("pageerror", error => pageErrors.push(error.message));
 
   try {
-    await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
+    const baseUrl = process.env.BASE_URL || "http://127.0.0.1:4173";
+    await page.goto(baseUrl, { waitUntil: "networkidle" });
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     await page.locator("#home-country-choice").waitFor();
 
