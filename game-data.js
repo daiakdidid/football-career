@@ -907,6 +907,46 @@ window.FOOTBALL_GAME_DATA = {
     "Hednesford Town": {
       description: "Fondé en 1880 après la fusion de deux équipes locales, Hednesford Town est surnommé les Pitmen. Le club a une longue histoire dans les compétitions régionales des Midlands, avec notamment un titre de Southern League en 1994-1995 et une victoire en FA Trophy en 2004. Il joue à Keys Park depuis 1995. Sa promotion en National League North pour 2026-2027 marque un retour au deuxième niveau du non-league après plusieurs saisons à des échelons inférieurs.",
       source: "https://htfc.co.uk/history/"
+    },
+    "Hereford": {
+      description: "Hereford FC a été créé en 2014 après la liquidation de Hereford United, club historique de la ville. Le nouveau club a été fondé avec le soutien des supporters et a repris Edgar Street comme terrain. Il a progressé dans la pyramide non professionnelle jusqu'à rejoindre la National League North. Il faut distinguer cette nouvelle entité du Hereford United disparu : l'héritage local est revendiqué, mais la continuité juridique n'existe pas.",
+      source: "https://www.herefordfc.co.uk/"
+    },
+    "King's Lynn Town": {
+      description: "King's Lynn Town est le club reformé en 2010 après la disparition de l'ancien King's Lynn FC. Basé à The Walks, il représente la ville dans le football non professionnel national et a déjà connu une promotion en National League ainsi qu'un retour en National League North. Son profil est celui d'un club régional qui a connu une ascension rapide, avec des moyens et une exposition différents de ceux d'un club d'EFL.",
+      source: "https://www.kltown.co.uk/"
+    },
+    "Macclesfield": {
+      description: "Macclesfield FC a été créé en 2020 après la liquidation de Macclesfield Town, fondé en 1874. Le nouveau club a repris Moss Rose et a connu une progression exceptionnellement rapide : plusieurs promotions, un titre de Northern Premier League en 2024-2025 puis l'accession à la National League North. C'est un projet récent et ambitieux, mais il ne faut pas confondre son histoire avec celle de l'ancien club ni supposer qu'il possède automatiquement les structures d'une académie EFL.",
+      source: "https://macclesfieldfc.com/club/history/"
+    },
+    "Marine": {
+      description: "Marine FC a été fondé en 1894 par un groupe d'hommes d'affaires locaux et d'anciens étudiants, qui se réunissaient près du Marine Hotel à Waterloo, au nord de Liverpool. Le club joue à son terrain actuel, devenu la Marine Travel Arena, depuis 1903. Longtemps ancré dans les compétitions régionales, il est devenu professionnel en 1974 et a marqué les esprits en atteignant le troisième tour de la FA Cup en 2020-2021 contre Tottenham. Son identité communautaire reste centrale.",
+      source: "https://marinefc.com/about-marinefc/"
+    },
+    "Merthyr Town": {
+      description: "Merthyr Town est un club gallois de Merthyr Tydfil, reformé en 2010 après les difficultés financières de Merthyr Tydfil FC. Il joue à Penydarren Park et fonctionne selon un modèle de propriété communautaire. La promotion en National League North en 2025-2026 marque une nouvelle étape pour ce club qui représente le sud du pays de Galles dans la pyramide anglaise. Son fonctionnement et son bassin de recrutement sont différents de ceux des clubs professionnels anglais classiques.",
+      source: "https://www.morecambefc.com/news/meet-the-north-part-four-1783842126260"
+    },
+    "Morecambe": {
+      description: "Fondé en 1920, Morecambe FC représente la ville côtière du Lancashire et joue à l'ancienne tradition de football local des Shrimps. Le club a longtemps évolué dans les compétitions régionales avant de rejoindre le cinquième niveau, puis d'obtenir sa première promotion en Football League en 2007. Il a ensuite passé plusieurs saisons en League One et League Two avant de revenir dans le non-league en 2026. Son passé récent en EFL ne doit pas masquer son niveau actuel.",
+      source: "https://www.morecambefc.com/"
+    },
+    "Oxford City": {
+      description: "Fondé en 1882, Oxford City est un club historique de la ville universitaire, surnommé les Hoops et installé au MGroup Stadium. Il a connu une période en National League avant de retrouver la National League North. Sa position dans une ville où le rugby et le football coexistent, et à proximité d'Oxford United, lui donne un environnement particulier. Il s'agit d'un club de non-league bien établi, pas d'une académie professionnelle de premier plan.",
+      source: "https://www.morecambefc.com/news/meet-the-north-part-four-1783842126260"
+    },
+    "Radcliffe": {
+      description: "Radcliffe FC, surnommé The Boro, a été fondé en 1949 sous le nom de Radcliffe Borough. Le club a grandi dans les compétitions locales du Grand Manchester avant de rejoindre la Northern Premier League et de s'installer durablement dans le football non professionnel national. Son parcours est celui d'une structure de proximité devenue compétitive à un niveau supérieur. Une éventuelle place pour un jeune dépendrait du besoin du groupe et de sa capacité à s'adapter au football senior.",
+      source: "https://media.touchlinefc.co.uk/hereford/2026/04/18120204/Programme_Radcliffe180426.pdf"
+    },
+    "Scarborough Athletic": {
+      description: "Scarborough Athletic a été fondé en 2007 après la liquidation de Scarborough FC, dont l'histoire remontait à 1879. Créé par des supporters pour maintenir une équipe représentant la ville, le nouveau club a gravi progressivement la pyramide et atteint la National League North en 2022. Son histoire est fortement liée à l'engagement des fans et à la reconstruction d'une identité locale. Il ne faut pas le confondre juridiquement avec l'ancien Scarborough FC.",
+      source: "https://oxfordcity.shorthandstories.com/scarborough/"
+    },
+    "Southport": {
+      description: "Southport FC est un club historique du Merseyside, basé à Haig Avenue et surnommé les Sandgrounders. Il a connu plusieurs périodes dans la Football League, avant de s'installer durablement dans le football non professionnel national. Sa localisation le place dans une région particulièrement dense en clubs et en joueurs, avec Liverpool, Everton et de nombreuses structures de la région à proximité. Une intégration dans ses équipes doit donc être liée à un besoin sportif précis et non à la seule proximité.",
+      source: "https://southportfc.net/"
     }
   },
   accreditedTrainingCenters: {
