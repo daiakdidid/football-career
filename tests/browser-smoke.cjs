@@ -747,6 +747,27 @@ const { chromium } = require("playwright");
         !ageCategoryRules.age19Amateur.includes("Seniors amateurs")) {
       throw new Error("La catégorie doit suivre l'âge réel du joueur, y compris dans un club professionnel : " + JSON.stringify(ageCategoryRules));
     }
+    const syncedCareer = await page.evaluate(() => {
+      const career = {
+        age: 9,
+        location: { country: "France" },
+        currentClub: { name: "Club test", country: "France", level: "École de foot · U6", professional: false },
+        interests: [{ name: "Club contact", country: "France", level: "École de foot · U6" }],
+        loanOffers: [],
+        seasons: [{ age: 8, level: "École de foot · U6" }]
+      };
+      syncCareerAgeCategory(career);
+      return {
+        current: career.currentClub.level,
+        contact: career.interests[0].level,
+        history: career.seasons[0].level
+      };
+    });
+    if (!syncedCareer.current.includes("U10") ||
+        !syncedCareer.contact.includes("U10") ||
+        !syncedCareer.history.includes("U9")) {
+      throw new Error("Les catégories erronées des sauvegardes et des propositions doivent être corrigées : " + JSON.stringify(syncedCareer));
+    }
     const youthProduction = await page.evaluate(() => ({
       age5: getYouthProductionFactors(5),
       age8: getYouthProductionFactors(8),
