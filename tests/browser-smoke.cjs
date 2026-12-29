@@ -68,6 +68,8 @@ const { chromium } = require("playwright");
     if (!savedCareer.seasons[0]?.skillGains?.length) throw new Error("Les compétences choisies ne produisent aucun gain enregistré.");
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
+    if (!reviewText.includes("Dans les coulisses")) throw new Error("Narrative section missing.");
+    if (!savedCareer.seasons[0]?.developmentPath) throw new Error("Development profile missing.");
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
 
     console.log("SMOKE TEST OK");
