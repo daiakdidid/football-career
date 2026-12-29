@@ -2798,9 +2798,11 @@ function seasonResultScreen(careerId, decisionIndex) {
         </div>
         <div class="event-card end-season-market">
           <h3>Décision des clubs</h3>
-          <p>${marketDecision?.stayAvailable === false
-            ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne souhaite pas te conserver pour la saison prochaine.`
-            : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te conserver. Tu peux rester, même si ton temps de jeu n’est pas garanti.`}</p>
+          <p>${!marketDecision
+            ? "La décision du club n’est pas renseignée pour cette saison."
+            : marketDecision.stayAvailable === false
+              ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne souhaite pas te conserver pour la saison prochaine.`
+              : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te conserver. Tu peux rester, même si ton temps de jeu n’est pas garanti.`}</p>
           ${marketOffers.length
             ? marketOffers.map(offer => `<p class="review-role"><strong>${escapeHtml(offer.name)}</strong> · ${escapeHtml(offer.directOffer ? "Offre directe" : offer.loanOffer ? "Proposition de prêt" : offer.academy ? "Invitation à un essai en centre de formation" : "Invitation à un essai")} · ${escapeHtml([offer.city, offer.country].filter(Boolean).join(" · "))}</p>`).join("")
             : `<p class="review-role">Aucun autre club ne s’est manifesté cette saison.</p>`}
