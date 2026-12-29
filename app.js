@@ -1452,7 +1452,7 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)} · avant le choix ${decisionIndex + 1}/2</p>
       <h2 class="section-title">${decisionIndex === 0 ? "Avant la séance" : "Après le premier choix"}</h2>
       <div class="event-card dialogue-scene">
-        ${lines.map(line => `<p style="margin:0 0 10px"><strong>${escapeHtml(line.speaker)} :</strong> « ${escapeHtml(line.line)} »</p>`).join("")}
+        ${lines.slice(0, 2).map(line => `<p class="dialogue-line"><strong>${escapeHtml(line.speaker)} :</strong> « ${escapeHtml(line.line)} »</p>`).join("")}
       </div>
       <p class="subtitle">Les échanges évoluent avec ton parcours et ta place dans l'équipe.</p>
       <button class="primary-button" data-action="decision" data-index="${decisionIndex}">${decisionIndex === 0 ? "Faire mon premier choix" : "Faire mon deuxième choix"}</button>
