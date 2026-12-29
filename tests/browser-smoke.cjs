@@ -98,6 +98,34 @@ const { chromium } = require("playwright");
       throw new Error("La base francilienne contient des villes ou fiches de clubs incomplètes : " + JSON.stringify(ileDeFranceClubChecks));
     }
 
+    const idfAgeCoverage = await page.evaluate(() => {
+      const expected = [
+        ["Torcy", "US Torcy", 5],
+        ["Sarcelles", "AAS Sarcelles", 6],
+        ["Fleury-Mérogis", "FC Fleury 91", 6],
+        ["Villejuif", "US Villejuif", 6],
+        ["Montrouge", "Montrouge FC 92", 6],
+        ["Villepreux", "Villepreux FC", 5],
+        ["Chessy", "Val d'Europe FC", 5],
+        ["Fontenay-en-Parisis", "Fontenay-en-Parisis FC", 5]
+      ];
+      return expected.map(([city, club, age]) => {
+        const location = locations.find(item => item.city === city && item.country === "France");
+        return { city, club, expectedAge: age, actualAge: location?.clubDetails?.[club]?.minAge };
+      });
+    });
+    if (idfAgeCoverage.some(item => item.actualAge !== item.expectedAge)) {
+      throw new Error("Les âges d'accueil des clubs franciliens ne correspondent pas aux catégories documentées : " + JSON.stringify(idfAgeCoverage));
+    }
+    const idfDistrictCoverage = await page.evaluate(() => {
+      const departments = ["Paris", "Seine-et-Marne", "Yvelines", "Essonne", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne", "Val-d'Oise"];
+      const represented = new Set(locations.filter(item => item.country === "France" && item.amateurRegion === "Île-de-France").map(item => item.region));
+      return { departments, missing: departments.filter(name => !represented.has(name)) };
+    });
+    if (idfDistrictCoverage.missing.length) {
+      throw new Error("La base ne couvre pas les huit districts franciliens : " + JSON.stringify(idfDistrictCoverage));
+    }
+
     const environmentModel = await page.evaluate(() => ({
       local: getClubDevelopmentEnvironment({ type: "amateur", locationPrecision: "city" }),
       structured: getClubDevelopmentEnvironment({ type: "amateur", academy: true, locationPrecision: "city" }),
