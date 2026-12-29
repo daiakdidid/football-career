@@ -413,6 +413,19 @@ const { chromium } = require("playwright");
       throw new Error("Le choix de régularité ne conserve pas ses effets sur récupération et fatigue.");
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
+    const potentialKeys = ["pace", "stamina", "power", "control", "technique", "passing", "vision", "finishing", "defending"];
+    if (!potentialKeys.every(key => typeof contrastCareer.player.attributePotential?.[key] === "number" &&
+      contrastCareer.player.attributePotential[key] >= contrastCareer.player.attributes[key])) {
+      throw new Error("Le potentiel individuel n'est pas conservé ou dépasse mal le niveau actuel.");
+    }
+    await page.evaluate(id => careerOverviewScreen(id), contrastCareer.id);
+    const overviewProfile = await page.locator(".attribute-panel").innerText();
+    if (!overviewProfile.includes("compétences sur 20") ||
+        !overviewProfile.includes("Indice lié au poste") ||
+        !overviewProfile.includes("Marge de progression") ||
+        !overviewProfile.includes("Vision du jeu")) {
+      throw new Error("La page Ma carrière ne présente pas le profil complet sur 20.");
+    }
 
     console.log("Deux parcours opposés sur trois saisons : OK");
     console.log("Différences durables de focus et d'attributs : OK");
