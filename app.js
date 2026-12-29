@@ -1725,7 +1725,7 @@ function careerOverviewScreen(careerId) {
       ${topbar("Ma carrière")}
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
       <h2 class="section-title">${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h2>
-      <p class="subtitle">${escapeHtml(career.currentClub?.name || "Sans club")} · ${escapeHtml(career.currentClub?.level || "")} ${career.professional ? "· Professionnel" : career.academy ? "· Centre de formation" : "· Amateur"}</p>
+      <p class="subtitle">${escapeHtml(career.currentClub?.name || "Sans club")} · ${escapeHtml(career.currentClub?.level || "")} ${career.freeAgent ? "· Sans contrat professionnel" : career.professional ? "· Professionnel" : career.academy ? "· Centre de formation" : "· Amateur"}</p>
       <div class="event-card">
         <h3>Qualités individuelles</h3>
         <p>Contrôle ${Math.round(career.player.attributes.control)} · Technique ${Math.round(career.player.attributes.technique)} · Passes ${Math.round(career.player.attributes.passing)} · Vitesse ${Math.round(career.player.attributes.pace)} · Puissance ${Math.round(career.player.attributes.power)} · Endurance ${Math.round(career.player.attributes.stamina)} · Finition ${Math.round(career.player.attributes.finishing)} · Défense ${Math.round(career.player.attributes.defending)} · Vision ${Math.round(career.player.attributes.vision)}</p>
