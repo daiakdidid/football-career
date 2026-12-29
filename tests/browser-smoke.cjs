@@ -60,10 +60,10 @@ const { chromium } = require("playwright");
 
     await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-    await page.locator(".choice-button").first().click();
+    await page.locator('[data-choice="train-control"]').click();
     await page.getByRole("button", { name: "Continuer" }).click();
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
-    await page.locator(".choice-button").first().click();
+    await page.locator('[data-choice="target-consistency"]').click();
     await page.getByRole("button", { name: "Simuler la saison" }).click();
 
     await page.locator(".season-review").waitFor();
@@ -87,10 +87,10 @@ const { chromium } = require("playwright");
       await page.locator(".club-button").first().click();
       await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
       await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-      await page.locator(".choice-button").first().click();
+      await page.locator(seasonIndex === 1 ? '[data-choice="train-vision"]' : '[data-choice="train-pace"]').click();
       await page.getByRole("button", { name: "Continuer" }).click();
       await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
-      await page.locator(".choice-button").first().click();
+      await page.locator(seasonIndex === 1 ? '[data-choice="team-reliable"]' : '[data-choice="challenge-patience"]').click();
       await page.getByRole("button", { name: "Simuler la saison" }).click();
       await page.locator(".season-review").waitFor();
       const multiSeasonState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
@@ -128,6 +128,73 @@ const { chromium } = require("playwright");
     console.log("Création du joueur et choix d'un club : OK");
     console.log("Trois saisons successives et six décisions : OK");
     console.log("Sauvegarde, âge, progression et chronologie : OK");
+
+    // Deuxième parcours de contrôle : mêmes règles du jeu, décisions de
+    // développement opposées. On démarre dans la même ville et le même club
+    // pour isoler autant que possible l'effet des choix.
+    const firstCareerSnapshot = finalCareer;
+    await page.locator('[data-action="home"]').click();
+    await page.getByRole("button", { name: "Nouvelle carrière" }).click();
+    await page.locator('[data-location-kind="city"]').click();
+    await page.locator("#city-country").selectOption(firstCareerSnapshot.location.country);
+    await page.locator("#start-city").selectOption(firstCareerSnapshot.location.city);
+    await page.locator("#firstName").fill("Test");
+    await page.locator("#lastName").fill("ProfilOppose");
+    await page.locator("#startAge").fill("5");
+    await page.locator("[data-quality]").nth(0).click();
+    await page.locator("[data-quality]").nth(1).click();
+    await page.getByRole("button", { name: "Générer mon départ" }).click();
+    await page.locator(".club-button").first().waitFor();
+    await page.locator(".club-button").first().click();
+
+    for (let seasonIndex = 0; seasonIndex < 3; seasonIndex += 1) {
+      if (seasonIndex > 0) {
+        await page.getByRole("button", { name: "Choisir la suite de ma carrière" }).click();
+        await page.locator(".club-button").first().click();
+      }
+      await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
+      await page.getByRole("button", { name: "Faire mon premier choix" }).click();
+      const trainingChoice = ["train-dribble", "train-defend", "train-recovery"][seasonIndex];
+      await page.locator('[data-choice="' + trainingChoice + '"]').click();
+      await page.getByRole("button", { name: "Continuer" }).click();
+      await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
+      const teamChoice = ["target-starter", "team-defend", "challenge-training"][seasonIndex];
+      await page.locator('[data-choice="' + teamChoice + '"]').click();
+      await page.getByRole("button", { name: "Simuler la saison" }).click();
+      await page.locator(".season-review").waitFor();
+    }
+
+    const contrastState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
+    const contrastCareer = contrastState?.careers?.find(item => item.player?.lastName === "ProfilOppose");
+    if (!contrastCareer || contrastCareer.seasons.length !== 3 || contrastCareer.decisions.length !== 6) {
+      throw new Error("Le second parcours de comparaison n'a pas terminé trois saisons.");
+    }
+    const firstFocus = finalCareer.developmentProfile.focusCounts || {};
+    const secondFocus = contrastCareer.developmentProfile.focusCounts || {};
+    if (!(Number(firstFocus.control || 0) > Number(secondFocus.control || 0))) {
+      throw new Error("Les choix opposés n'ont pas produit de différence durable sur le contrôle.");
+    }
+    if (!(Number(secondFocus.defending || 0) > Number(firstFocus.defending || 0))) {
+      throw new Error("Le parcours défensif n'a pas conservé son orientation.");
+    }
+    if (!(Number(secondFocus.technique || 0) > Number(firstFocus.technique || 0))) {
+      throw new Error("Le parcours technique n'a pas conservé son orientation.");
+    }
+    const firstAttributes = finalCareer.player.attributes;
+    const secondAttributes = contrastCareer.player.attributes;
+    if (!(Number(firstAttributes.control) > Number(secondAttributes.control) &&
+          Number(secondAttributes.defending) > Number(firstAttributes.defending))) {
+      throw new Error("Les choix opposés n'ont pas créé de différence mesurable dans les attributs.");
+    }
+    if (contrastCareer.decisions[0].choice !== "Oser provoquer en un contre un" ||
+        contrastCareer.decisions[1].choice !== "Atteindre 2 buts") {
+      throw new Error("Les décisions du second parcours ne correspondent pas au scénario de test.");
+    }
+    if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
+
+    console.log("Deux parcours opposés sur trois saisons : OK");
+    console.log("Différences durables de focus et d'attributs : OK");
+
   } finally {
     await browser.close();
   }
