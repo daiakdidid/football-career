@@ -963,6 +963,46 @@ window.FOOTBALL_GAME_DATA = {
     "Worksop Town": {
       description: "Worksop Town est un club historique du Nottinghamshire, surnommé les Tigers et basé à Sandy Lane. Le club revendique une fondation en 1861, mais les sources historiques disponibles signalent que les preuves contemporaines de cette date sont limitées : il vaut mieux présenter cette ancienneté comme une revendication du club, et non comme un fait définitivement établi. Worksop a longtemps évolué dans les ligues régionales et a atteint le troisième tour de la FA Cup en 1955-1956. Son retour en National League North représente une étape importante pour une structure non-league traditionnelle.",
       source: "https://www.dunstonutsfc.co.uk/documents/dunston-fc-v-worksop-town/321.pdf"
+    },
+    "AFC Totton": {
+      description: "Totton FC existe depuis 1886 et AFC Totton est né en 1975 de la fusion de Totton FC et Totton Athletic. Le club, surnommé les Stags, représente le secteur de Southampton et joue au Snows Stadium, construit pour lui en 2010-2011. Il a progressé depuis les ligues du Hampshire jusqu'à la National League South, qu'il découvre en 2026-2027. C'est une structure régionale en croissance, avec une histoire locale longue mais sans statut d'académie professionnelle d'EFL.",
+      source: "https://www.afctotton.com/club"
+    },
+    "Billericay Town": {
+      description: "Fondé en 1880, Billericay Town est un club de l'Essex dont l'histoire est marquée par trois victoires en FA Vase dans les années 1970. Il a connu plusieurs passages entre divisions régionales et nationales, notamment une promotion en National League South en 2018 puis une relégation en 2022. Son retour à ce niveau en 2026-2027 illustre une nouvelle phase de progression. Le club possède une identité locale forte, mais reste distinct des structures de formation des clubs professionnels voisins.",
+      source: "https://www.billericaytownfc.co.uk/history/"
+    },
+    "Braintree Town": {
+      description: "Braintree Town est né en 1898 sous le nom de Manor Works FC, équipe liée à l'entreprise Crittall Windows, après la disparition de l'ancien Braintree FC. Le club a adopté son nom actuel au fil de son histoire et joue à Cressing Road. Surnommé The Iron, il évolue dans le football non professionnel national depuis plusieurs saisons, avec des montées et descentes entre National League et National League South. Son bassin de recrutement de l'Essex est concurrentiel.",
+      source: "https://braintreetownfc.com/club-information"
+    },
+    "Chelmsford City": {
+      description: "Chelmsford City a été fondé en 1938 avec l'ambition de créer un club professionnel pour rejoindre la Southern League. Dès sa première saison, il a atteint le quatrième tour de la FA Cup et a tenté à plusieurs reprises d'intégrer la Football League sans succès. Après avoir dû quitter New Writtle Street en 1997, le club s'est installé au Melbourne Community Stadium en 2006. Son histoire en fait un club non-league ancien et ambitieux, mais pas un club d'EFL.",
+      source: "https://chelmsfordcityfc.com/club-history/"
+    },
+    "Chesham United": {
+      description: "Chesham United est né en 1917 de la fusion de deux clubs rivaux de la ville, Chesham Town et Chesham Generals. Le club du Buckinghamshire a remporté plusieurs titres dans les compétitions régionales et l'Isthmian League, et a longtemps évolué au niveau semi-professionnel. Son accession à la National League South en 2024 puis sa présence dans cette division en 2026-2027 témoignent d'une progression sportive récente. Il reste une structure de taille modeste face aux académies des clubs professionnels.",
+      source: "https://www.afctotton.com/news/next-totton-entertain-high-flying-chesham-united"
+    },
+    "Dagenham & Redbridge": {
+      description: "Dagenham & Redbridge a été créé en 1992 par la fusion de Dagenham FC et Redbridge Forest, lui-même issu de clubs historiques de l'est londonien. Le club a atteint la League One après une victoire en finale des play-offs à Wembley. Cette expérience récente du football professionnel le distingue de nombreux clubs de National League South, même si son statut actuel est celui d'un club de cinquième niveau. La concurrence dans l'est de Londres est particulièrement dense.",
+      source: "https://daggers.co.uk/club-history/"
+    },
+    "Dorking Wanderers": {
+      description: "Dorking Wanderers a été fondé en 1999 comme équipe amateur par Marc White et plusieurs proches. Le club a gravi rapidement la pyramide, depuis les ligues locales jusqu'à la National League, grâce à une succession de promotions et à la construction de ses installations à Meadowbank. Après avoir atteint le cinquième niveau, il évolue de nouveau en National League South en 2026-2027. Son développement récent et son équipe B témoignent d'un projet structuré, mais jeune comparé aux institutions historiques.",
+      source: "https://dwfc.co.uk/club/history/"
+    },
+    "Dover Athletic": {
+      description: "Dover Athletic a été formé en 1983 après la disparition de l'ancien Dover FC. Le nouveau club a repris sa place dans la pyramide et a atteint la Conference, avant de connaître plusieurs périodes de relégation et de remontée. Son identité est liée à Crabble Athletic Ground et à la ville portuaire du Kent. Son histoire est celle d'une reconstruction réussie au niveau non professionnel, avec des moyens et un environnement différents d'un club professionnel d'EFL.",
+      source: "https://www.doverathletic.com/"
+    },
+    "Ebbsfleet United": {
+      description: "Ebbsfleet United est issu de la fusion, en 1946, de Gravesend United et Northfleet United. Le club a longtemps porté le nom de Gravesend & Northfleet avant d'adopter son appellation actuelle en 2007. Installé à Stonebridge Road, il a évolué à plusieurs reprises dans les divisions nationales du non-league et a connu une promotion en National League. Son ancrage dans le nord du Kent et sa proximité avec Londres créent un marché de recrutement concurrentiel.",
+      source: "https://www.ebbsfleetunited.co.uk/"
+    },
+    "Farnborough": {
+      description: "Farnborough FC est un club du Hampshire dont l'histoire moderne est liée à la progression de Farnborough Town dans les compétitions régionales puis nationales. Il a connu des périodes de haut niveau non-league, notamment une présence en Conference, avant de traverser des difficultés et de se reconstruire. Le club joue à Cherrywood Road et évolue dans un bassin partagé avec plusieurs clubs du sud de l'Angleterre. Il faut évaluer ses moyens et son projet actuels plutôt que se fier uniquement à ses anciennes saisons au sommet du non-league.",
+      source: "https://farnboroughfc.co.uk/"
     }
   },
   accreditedTrainingCenters: {
