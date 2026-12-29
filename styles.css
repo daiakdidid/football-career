@@ -678,3 +678,100 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .review-stats span { padding: 8px 6px; }
   .review-stats strong { font-size: 20px; }
 }
+
+
+/* Player profile inspired by a modern football career dossier */
+.career-profile-screen { max-width: 760px; }
+.career-hero-card {
+  padding: 22px 20px 18px;
+  margin: 8px 0 24px;
+  border: 1px solid #dce7df;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff 0%, #f5faf6 100%);
+  box-shadow: 0 8px 28px rgba(24, 65, 42, .07);
+}
+.career-hero-card .eyebrow {
+  margin: 0 0 14px;
+  color: #218653;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.career-player-name {
+  margin: 0;
+  color: #15271d;
+  font-size: clamp(32px, 8vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.career-period {
+  margin: 12px 0 22px;
+  color: #718077;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.career-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 14px;
+  padding: 4px 0 20px;
+}
+.career-metric { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.career-metric strong {
+  color: #1d9a5c;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+.career-metric span { color: #6d7b72; font-size: 13px; line-height: 1.35; }
+.career-club-history {
+  border-top: 1px solid #dfe9e2;
+  padding-top: 16px;
+  color: #43564a;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.career-club-history strong { color: #172a1e; }
+.career-honours-section, .career-highlights-section, .career-current-status { margin: 22px 0; }
+.career-honours-section h3, .career-highlights-section h3, .career-current-status h3 {
+  margin: 0 0 14px;
+  color: #172a1e;
+  font-size: 21px;
+  letter-spacing: -.025em;
+}
+.career-timeline { display: flex; flex-direction: column; gap: 0; }
+.career-season-item { display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 12px; }
+.career-season-marker {
+  position: relative;
+  width: 10px; height: 10px; margin-top: 5px;
+  border-radius: 50%; background: #26945b;
+}
+.career-season-item:not(:last-child) .career-season-marker::after {
+  content: ""; position: absolute; top: 10px; left: 4px;
+  width: 2px; height: calc(100% + 28px); background: #d7e8dc;
+}
+.career-season-content {
+  min-width: 0; padding: 0 0 20px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.career-season-content strong { color: #20372a; font-size: 16px; }
+.career-season-content span, .career-season-content small { color: #718077; font-size: 12px; line-height: 1.4; }
+.career-season-content p { margin: 3px 0; color: #33483a; font-size: 14px; }
+.career-highlights-section ul { margin: 0; padding-left: 20px; color: #405447; }
+.career-highlights-section li { margin: 0 0 10px; line-height: 1.5; }
+.career-current-status {
+  padding: 16px;
+  border: 1px solid #dce7df;
+  border-radius: 16px;
+  background: #f7faf8;
+}
+.career-current-status p { margin: 0; color: #5f7065; font-size: 14px; line-height: 1.55; }
+.career-current-status p strong { color: #1e3828; }
+.career-empty-state { color: #718077; line-height: 1.55; }
+@media (min-width: 560px) {
+  .career-hero-card { padding: 28px 30px 22px; }
+  .career-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+}
