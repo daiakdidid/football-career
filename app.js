@@ -1593,6 +1593,7 @@ function seasonResultScreen(careerId, decisionIndex) {
   const lastSeason = career.seasons.find(item => item.seasonNumber === career.seasonNumber);
   const completedBoth = seasonDecisions.length >= 2;
   const review = hasSeason ? buildSeasonReview(lastSeason, career) : null;
+  const careerPath = hasSeason ? getCareerPathAssessment(career, lastSeason) : null;
   const opportunities = career.interests || [];
   const participation = lastSeason ? lastSeason.appearances / Math.max(1,lastSeason.totalTeamMatches || lastSeason.appearances) : 0;
   const careerAdvice = !hasSeason ? "" : opportunities.length
@@ -1614,6 +1615,8 @@ function seasonResultScreen(careerId, decisionIndex) {
           <h3>Bilan de la saison · ${escapeHtml(lastSeason.clubName)}</h3>
           <p><strong>Résumé de la saison</strong><br>${escapeHtml(review.summary)}</p>
           <p><strong>Dans les coulisses</strong><br>${escapeHtml(review.narrative)}</p>
+          <p><strong>Lecture du parcours : ${escapeHtml(careerPath.label)}</strong><br>${escapeHtml(careerPath.detail)}</p>
+          <p><strong>Étape conseillée :</strong> ${escapeHtml(careerPath.nextStep)}</p>
           <p>${lastSeason.appearances} matchs joués sur ${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · ${lastSeason.starts} titularisations · ${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
           <p><strong>Statut dans le groupe :</strong> ${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
           ${lastSeason.injury ? `<p><strong>Infirmerie :</strong> ${escapeHtml(lastSeason.injury.type)} · ${lastSeason.injury.weeks} semaine(s) estimée(s) · ${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
@@ -1707,6 +1710,79 @@ function chooseRecruitmentCandidate(career, candidates, playerRating) {
     if (roll <= 0) return ranked[index].club;
   }
   return ranked[0].club;
+}
+
+// Lecture de trajectoire : décrit la situation sportive sans inventer
+// une promotion, une exclusion ou une offre qui n'a pas eu lieu.
+function getCareerPathAssessment(career, season) {
+  const age = Number(season.age ?? career.age ?? 0);
+  const appearances = Number(season.appearances ?? 0);
+  const totalMatches = Math.max(1, Number(season.totalTeamMatches ?? appearances));
+  const participation = appearances / totalMatches;
+  const starts = Number(season.starts ?? 0);
+  const starterShare = appearances ? starts / appearances : 0;
+  const rating = Number(season.rating ?? career.stats?.rating ?? 0);
+  const role = String(season.squadRole || "");
+  const club = career.currentClub || {};
+  const isAcademy = Boolean(career.academy || club.academy);
+  const isProfessional = Boolean(career.professional || club.type === "professional");
+
+  if (season.injury && Number(season.injury.weeks || 0) >= 5) {
+    return {
+      label: "Reprise à gérer après blessure",
+      detail: "La blessure a pesé sur la saison. Le prochain objectif est de retrouver progressivement le rythme et la confiance, sans brûler les étapes.",
+      nextStep: "Privilégier une reprise progressive et réévaluer le temps de jeu après quelques semaines."
+    };
+  }
+  if (appearances === 0 || participation < 0.22) {
+    if (isAcademy && age >= 14) {
+      return {
+        label: "Place à consolider en formation",
+        detail: "Le joueur reste dans une structure de formation, mais son accès aux matches est limité. La concurrence et la progression seront déterminantes ; cela ne signifie pas qu'une sortie est décidée.",
+        nextStep: "Discuter du rôle avec le staff et envisager un environnement offrant davantage de matches si la situation persiste."
+      };
+    }
+    if (isProfessional) {
+      return {
+        label: "Temps de jeu à retrouver",
+        detail: "L'intégration au groupe professionnel ne se traduit pas encore par une place régulière. L'entraînement et les besoins de l'effectif décideront de la suite.",
+        nextStep: "Chercher d'abord une place dans la rotation ; un prêt ne sera pertinent que si une proposition adaptée existe."
+      };
+    }
+    return {
+      label: age <= 12 ? "Apprentissage encore discret" : "Temps de jeu insuffisant",
+      detail: age <= 12
+        ? "Le joueur a encore peu joué. À cet âge, l'apprentissage et le plaisir restent prioritaires, mais il a besoin de situations de match pour progresser."
+        : "La saison a offert trop peu de minutes pour mesurer pleinement les progrès. La continuité n'est utile que si une place réelle peut être gagnée.",
+      nextStep: "Échanger avec l'entraîneur sur le rôle et les possibilités de jouer davantage avant d'envisager un départ."
+    };
+  }
+  if (participation >= 0.65 && rating >= 65 && starterShare >= 0.55) {
+    return {
+      label: isProfessional ? "Installation dans le groupe professionnel" : isAcademy ? "Progression solide en formation" : "S'impose dans son équipe",
+      detail: "Le temps de jeu et les performances montrent une vraie progression. Cette saison renforce sa crédibilité, sans garantir une promotion ou un recrutement.",
+      nextStep: "Consolider ce niveau et n'envisager un palier supérieur qu'en présence d'un intérêt concret et d'un rôle sportif crédible."
+    };
+  }
+  if (participation >= 0.45 && rating >= 52) {
+    return {
+      label: "Progression régulière",
+      detail: "Le joueur participe de façon significative et reste dans la course pour gagner un rôle plus important. La prochaine étape dépendra de sa régularité.",
+      nextStep: "Continuer à travailler les points faibles et transformer les entrées en jeu en prestations plus constantes."
+    };
+  }
+  if (rating < 45 && participation < 0.45) {
+    return {
+      label: "Saison d'adaptation difficile",
+      detail: "Le niveau et le temps de jeu restent en retrait. Un changement de club n'est pas automatiquement la solution : il faut d'abord identifier si la difficulté vient du niveau, du poste ou de la concurrence.",
+      nextStep: "Prioriser un cadre adapté et un rôle accessible plutôt qu'un club plus réputé."
+    };
+  }
+  return {
+    label: role.toLowerCase().includes("titulaire") ? "Concurrence pour confirmer sa place" : "Progression encore irrégulière",
+    detail: "Le parcours avance, mais les performances ou le temps de jeu ne permettent pas encore de parler d'une installation durable. La situation peut évoluer avec les prochains choix.",
+    nextStep: "Chercher davantage de constance et réévaluer la situation au prochain bilan."
+  };
 }
 
 function simulateSeasonScreen(careerId) {
