@@ -832,6 +832,17 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
     const scenes = [];
 
     if (decisionIndex === 1 && firstChoice) {
+
+      const focusLabels = { control: "premier contrôle", technique: "technique", passing: "jeu de passe", pace: "vitesse", power: "puissance", stamina: "endurance", finishing: "finition", defending: "défense", vision: "vision du jeu" };
+      const selectedFocus = Object.entries(firstChoice.skills || {}).sort((a, b) => Number(b[1]) - Number(a[1]))[0];
+      if (selectedFocus) {
+        const focusName = focusLabels[selectedFocus[0]] || selectedFocus[0];
+        scenes.push({id:"training-choice-" + career.seasonNumber,priority:true,lines:[
+          {speaker:"Entraîneur",line:"Tu as choisi de travailler surtout " + focusName + ". Je veux voir ce que tu en fais avec un adversaire en face, pas seulement dans un exercice sans pression."},
+          {speaker:playerName,line:age <= 10 ? "Je vais essayer de m'en servir pendant le petit match." : "Je vais chercher les bonnes situations pour l'utiliser, sans oublier le reste du jeu."},
+          {speaker:"Entraîneur",line:training.includes("récupérer") || training.includes("récupération") ? "Savoir lever le pied au bon moment fait aussi partie de la progression." : "Une qualité devient utile quand tu sais quand et pourquoi l'utiliser."}
+        ]});
+      }
       const trainingReaction = training.includes("contrôles") ? "Le premier contrôle, c'est ce qui te permet de gagner du temps. Pense à regarder avant que le ballon arrive."
         : training.includes("technique") ? "Les gestes, c'est bien, mais il faut choisir le bon moment pour les tenter."
         : training.includes("vitesse") ? "Tu as travaillé les courses. Maintenant, pense aussi à varier tes appels, pas seulement à courir vite."
@@ -940,6 +951,54 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
 
     // Scènes contextuelles supplémentaires : elles réagissent à des faits précis du parcours.
     if (decisionIndex === 0 && previous) {
+
+      const previousTraining = career.decisions.find(item => item.seasonNumber === previous.seasonNumber && item.index === 0);
+      const focusLabels = { control: "le premier contrôle", technique: "la technique", passing: "le jeu de passe", pace: "la vitesse", power: "la puissance", stamina: "l'endurance", finishing: "la finition", defending: "la défense", vision: "la vision du jeu" };
+      const previousFocus = Object.entries(previousTraining?.skills || {}).sort((a, b) => Number(b[1]) - Number(a[1]))[0];
+      if (previousFocus) {
+        const focusName = focusLabels[previousFocus[0]] || previousFocus[0];
+        const recordedGain = (previous.skillGains || []).find(item => item.toLowerCase().includes(previousFocus[0]));
+        scenes.push({id:"training-review-" + previous.seasonNumber,priority:true,lines:[
+          {speaker:"Entraîneur",line:"La saison dernière, tu avais choisi de travailler " + focusName + ". J'ai regardé comment tu l'as appliqué en match."},
+          {speaker:playerName,line:recordedGain ? "J'ai senti une progression : " + recordedGain + ". Je dois maintenant être capable de le refaire sous pression." : "Je n'ai pas encore transformé tout ce travail en différence visible. Je dois continuer."},
+          {speaker:"Entraîneur",line:"On ne juge pas une progression sur un seul geste. Je veux voir si cette qualité t'aide à mieux jouer avec les autres."}
+        ]});
+      }
+      if (previous.injury) scenes.push({id:"return-from-injury-" + previous.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Ta blessure t'a éloigné des terrains pendant environ " + previous.injury.weeks + " semaines. On ne va pas rattraper ce temps en forçant."},
+        {speaker:playerName,line:"C'est frustrant de regarder les autres jouer. Mais je préfère revenir correctement plutôt que rechuter."},
+        {speaker:"Préparateur",line:"On va augmenter la charge progressivement. La première victoire, c'est de pouvoir enchaîner les séances."}
+      ]});
+      if (previous.squadRole === "Hors rotation" || (previous.appearances || 0) <= 4) scenes.push({id:"fight-for-minutes-" + previous.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Tu as peu joué. Je ne vais pas te promettre une place, mais je peux te dire ce qui bloque : régularité, intensité et compréhension du rôle."},
+        {speaker:playerName,line:"Je veux une chance, mais je comprends que je dois d'abord te donner des raisons de me sélectionner."},
+        {speaker:"Entraîneur",line:"Alors on fixe un objectif concret à l'entraînement. La concurrence ne disparaîtra pas, mais tu peux changer ta place dans le groupe."}
+      ]});
+      if (previous.squadRole === "Titulaire régulier" && (previous.appearances || 0) >= 12) scenes.push({id:"earned-responsibility-" + previous.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Tu as beaucoup joué cette saison. La prochaine étape, ce n'est pas de réclamer plus : c'est de rendre l'équipe meilleure quand tu es sur le terrain."},
+        {speaker:playerName,line:"Je peux aider les nouveaux à comprendre les consignes et garder le même niveau d'exigence."},
+        {speaker:"Entraîneur",line:"C'est ce que j'attends d'un joueur sur lequel je commence à compter."}
+      ]});
+      if (previous.positionChange) scenes.push({id:"new-role-consequences-" + previous.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Ton changement de poste t'a demandé un temps d'adaptation. Tu as découvert les exigences du rôle de " + String(previous.positionChange.to || position).toLowerCase() + "."},
+        {speaker:playerName,line:"Je commence à comprendre les déplacements, mais je dois encore gagner des automatismes."},
+        {speaker:"Entraîneur",line:"Ne confonds pas nouveauté et échec. Il faut du temps, mais aussi accepter d'être évalué sur les tâches de ce poste."}
+      ]});
+      if (career.coachTrust >= 72) scenes.push({id:"staff-trust-high-" + career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Tu as gagné du crédit auprès du staff. Ça ne te donne aucun passe-droit, mais tes efforts sont reconnus."},
+        {speaker:playerName,line:"Je veux garder cette confiance. Je sais qu'elle peut partir aussi vite qu'elle est venue."}
+      ]});
+      if (career.coachTrust <= 35) scenes.push({id:"staff-trust-low-" + career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Je vais être direct : aujourd'hui, je ne suis pas totalement convaincu. Il faut plus de constance et une meilleure réponse quand tu es en difficulté."},
+        {speaker:playerName,line:"Je préfère savoir ce que tu penses plutôt que d'attendre une sélection qui ne vient pas."},
+        {speaker:"Entraîneur",line:"Alors montre-le sur la durée. Une bonne séance ne suffira pas."}
+      ]});
+      const recentMove = career.clubHistory[career.clubHistory.length - 1];
+      if (recentMove?.nextClub === career.currentClub?.name && recentMove.age === age) scenes.push({id:"new-club-integration-" + career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Tu viens d'arriver à " + career.currentClub.name + ". Ici, les habitudes, les exigences et la concurrence ne sont pas forcément les mêmes qu'avant."},
+        {speaker:playerName,line:"Je dois d'abord comprendre ce que vous attendez de moi et trouver ma place dans le groupe."},
+        {speaker:"Coéquipier",line:"Viens, je vais te montrer comment on travaille ici. Sur le terrain, on apprendra à se connaître."}
+      ]});
       if ((previous.assists || 0) === 0 && (previous.goals || 0) === 0 && (previous.appearances || 0) >= 8 && position !== "Attaquant") scenes.push({id:"team-play-review-"+career.seasonNumber,lines:[
         {speaker:"Entraîneur",line:"Tu as beaucoup joué sans être directement impliqué dans un but. J'aimerais aussi voir comment tu aides à faire avancer le jeu."},
         {speaker:playerName,line:"Je peux mieux orienter mes premières passes et accompagner les actions."},
@@ -985,6 +1044,8 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       career.dialogueHistory = [];
       candidates = scenes;
     }
+    const priorityScenes = candidates.filter(scene => scene.priority);
+    if (priorityScenes.length) candidates = priorityScenes;
     const selected = randomItem(candidates);
     career.dialogueScenes[sceneKey] = selected.lines;
     career.dialogueHistory.push(selected.id);
