@@ -768,7 +768,7 @@ const { chromium } = require("playwright");
     if (playingTimeDecision.target?.type !== "starts" ||
         playingTimeDecision.impact?.playingTime !== 1.5 ||
         !targetSeason.event.includes("Objectif")) {
-      throw new Error("L'objectif de temps de jeu n'est pas transmis puis évalué en fin de saison.");
+      throw new Error("L'objectif de temps de jeu n'est pas transmis puis évalué en fin de saison : " + JSON.stringify({decision:playingTimeDecision,target:targetSeason.seasonTarget,event:targetSeason.event}));
     }
     if (typeof targetSeason.coachTrustChange !== "number") {
       throw new Error("Les conséquences de la saison ne sont pas répercutées sur la confiance du staff.");
