@@ -35,11 +35,17 @@ const { chromium } = require("playwright");
       })));
       const directoryNames = new Set((cityDirectory.France || []).map(item => item.city));
       const missingCities = idfCities.filter(item => !directoryNames.has(item.city)).map(item => item.city);
+      const cityCounts = idfCities.reduce((counts, item) => {
+        counts[item.city] = (counts[item.city] || 0) + 1;
+        return counts;
+      }, {});
+      const duplicateCities = Object.entries(cityCounts).filter(([, count]) => count > 1).map(([city]) => city);
       const missingProfiles = clubs.filter(item => !item.profile).map(item => item.name);
       const missingSources = clubs.filter(item => !item.source).map(item => item.name);
       return {
         cityCount: idfCities.length,
         clubCount: clubs.length,
+        duplicateCities,
         missingCities,
         missingProfiles,
         missingSources,
@@ -58,7 +64,7 @@ const { chromium } = require("playwright");
       throw new Error("Les clubs parisiens proposés à 5 ans ne correspondent pas aux catégories documentées : " + JSON.stringify(parisAgeFive));
     }
     if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
-        idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
+        idfClubAudit.duplicateCities.length || idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
         idfClubAudit.missingSources.length || idfClubAudit.parisLocalClubs < 5 ||
         idfClubAudit.fiveYearOldLocalOptions.length < 5 ||
         !["Aubervilliers","Bondy","Montfermeil","Evry-Courcouronnes","Grigny","Massy","Linas","Ris-Orangis","Meaux","Melun","Fontainebleau","Moissy-Cramayel","Joinville-le-Pont","Créteil","Fontenay-sous-Bois","Versailles","Plaisir","Deuil-la-Barre","Saint-Ouen-l'Aumône","Moisselles"].every(city => idfClubAudit.cityNames.includes(city))) {
