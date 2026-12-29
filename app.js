@@ -809,8 +809,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Tu gardes toujours le choix de ton futur club."}</p>
-      ${career.interests.length ? `<div class="consequence"><strong>Contact reçu :</strong> ${career.interests.map(club => `${escapeHtml(club.name)} à ${club.contactAge ?? career.age} ans (${escapeHtml(club.level)})`).join(" · ")}</div>` : ""}
+      <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Clubs accessibles pour la suite."}</p>
+      ${career.interests.length && !firstClub ? `<p class="transfer-contacts"><strong>Contacts :</strong> ${career.interests.map(club => escapeHtml(club.name)).join(" · ")}</p>` : ""}
       <div class="club-list">
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
@@ -818,11 +818,9 @@ function clubSelectionScreen(careerId, firstClub = false) {
               ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
-                  <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
+                  <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
                 </span>
-                <span class="level">${club.loanOffer ? "Prêt" : club.contact ? "Essai possible" : club.academy ? "Formation" : club.type === "professional" ? "Professionnel" : "Amateur"}</span>
-                <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
-                ${club.contact ? `<small class="club-meta">Essai sans garantie de place</small>` : ""}`}
+                <span class="level">${club.loanOffer ? "Prêt" : club.contact ? "Essai" : club.academy ? "Formation" : club.type === "professional" ? "Pro" : "Amateur"}</span>`
           </button>
         `).join("")}
       </div>
