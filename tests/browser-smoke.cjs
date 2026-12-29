@@ -22,6 +22,20 @@ const { chromium } = require("playwright");
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     if (await page.locator("#home-country-choice").count()) throw new Error("Le choix du pays doit être absent de l’accueil.");
 
+    const firstClubProximity = await page.evaluate(() => {
+      const career = {clubs:[
+        {id:"regional-academy",name:"Centre régional éloigné",locationPrecision:"regional",academy:true,reputation:99},
+        {id:"nearby-five",name:"Club voisin à 5 km",locationPrecision:"nearby",distanceKm:5,reputation:35},
+        {id:"local",name:"Club de la commune",locationPrecision:"city",reputation:24},
+        {id:"nearby-two",name:"Club voisin à 2 km",locationPrecision:"nearby",distanceKm:2,reputation:20},
+        {id:"regional-local",name:"Club du bassin",locationPrecision:"regional",reputation:30}
+      ]};
+      return getFirstClubOptions(career).map(club => club.id);
+    });
+    if (firstClubProximity.join(",") !== "local,nearby-two,nearby-five,regional-academy") {
+      throw new Error("Le premier choix doit privilégier la proximité avant le prestige : " + JSON.stringify(firstClubProximity));
+    }
+
     const allCityCoverage = await page.evaluate(() => {
       const counts = {};
       const missing = [];
