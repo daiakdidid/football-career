@@ -516,6 +516,38 @@ window.FOOTBALL_GAME_DATA = {
       description: "Tottenham Hotspur regroupe son équipe première et son académie sur le site de Hotspur Way, ouvert en 2012. Le complexe compte quinze terrains en herbe, dont quatre réservés à l'équipe première, ainsi que des surfaces artificielles. Le club possède aussi des programmes de développement plus larges, qu'il faut distinguer de l'intégration dans l'académie officielle : une participation à un programme de développement ne vaut pas recrutement.",
       source: "https://www.tottenhamhotspur.com/the-club/hotspur-way/"
     },
+    "Bolton Wanderers": {
+      description: "Bolton Wanderers possède une académie de Category Two et un dispositif de développement qui sert de passerelle avant une éventuelle intégration à l'académie officielle. Le programme Development Squads, accessible uniquement sur invitation, concerne les U9 à U16 et s'entraîne à l'Eddie Davies Academy de Lostock. Les joueurs les plus performants peuvent être invités à progresser vers l'académie ; participer au programme ne garantit donc pas un recrutement.",
+      source: "https://wsitc.org.uk/pages/boys-development-squad"
+    },
+    "Bristol City": {
+      description: "Bristol City a regroupé ses activités de performance au Robins High Performance Centre de Failand, ouvert en 2021. Le site accueille les équipes premières masculine et féminine ainsi que les activités de l'académie masculine. Il comprend plusieurs terrains et des espaces de préparation physique, de soins et d'accompagnement. Le club travaille à une passerelle entre les jeunes à potentiel et le groupe professionnel, mais l'accès dépend d'une sélection sportive.",
+      source: "https://www.poplarinsulation.co.uk/case-study/bristol-city-high-performance-training-centre/"
+    },
+    "Burnley": {
+      description: "Burnley a obtenu le statut Category One pour son académie en mai 2025, le niveau le plus élevé du système EPPP. La structure couvre les catégories U9 à U21, avec une pré-académie U8, et a renforcé son recrutement grâce à des centres de développement régionaux. Cette progression récente signifie que l'académie est en phase de consolidation de son nouveau statut d'élite, avec une concurrence accrue pour les places.",
+      source: "https://www.burnleyfootballclub.com/media-article/academy-achieves-elite-category-one-status"
+    },
+    "Charlton Athletic": {
+      description: "Charlton Athletic possède une académie reconnue pour sa capacité à faire progresser des jeunes jusqu'au football professionnel. Le club indique que plus de cinquante diplômés de son académie ont joué avec l'équipe première entre 2013-2014 et la période récente, parmi lesquels Joe Gomez, Nick Pope et Ademola Lookman. La filière s'appuie sur une progression de l'école de football au statut de scholar puis au contrat professionnel, avec un cadre exigeant à Sparrows Lane.",
+      source: "https://www.cafc.co.uk/club/academy"
+    },
+    "Lincoln City": {
+      description: "Lincoln City s'appuie sur un parcours local de développement qui complète son académie officielle. La fondation du club propose des activités pour les 3 à 16 ans, avec un Talent Hub U7-U8 et un Talent Centre pour les joueurs sélectionnés U9-U12. Les profils qui progressent peuvent être invités à rejoindre l'académie ; les programmes de développement ouverts et l'intégration à l'académie doivent donc être distingués.",
+      source: "https://www.lincolncityfoundation.com/football-development"
+    },
+    "Millwall": {
+      description: "L'académie de Millwall est basée à Well Hall, à Eltham, et couvre les catégories U9 à U21. Son équipe U18 évolue en Professional Development League, correspondant à une académie de Category Two, tandis que les U9-U15 participent à des rencontres contre des clubs de Category One et Two. Le club met l'accent sur la progression technique, l'éducation et le développement global du jeune joueur.",
+      source: "https://www.millwallfc.co.uk/academy/our-philosophy"
+    },
+    "Portsmouth": {
+      description: "La Pompey Academy est installée au centre d'entraînement du club et associe coaching, éducation et développement personnel. Portsmouth présente sa formation comme une filière destinée à offrir des opportunités aux joueurs locaux et à alimenter l'équipe première. Le club a également travaillé sur l'évolution de son site de Copnor Road, où les espaces de l'académie et les terrains sont intégrés au projet de développement du centre d'entraînement.",
+      source: "https://www.portsmouthfc.co.uk/academy"
+    },
+    "Preston North End": {
+      description: "Preston North End, fondé en 1880 et membre fondateur de la Football League en 1888, dispose d'une académie installée à Springfields Training Ground, distincte du site de l'équipe première à Euxton. Le club organise ses activités sur plusieurs sites, avec une structure de formation dédiée et des équipes de développement. Le parcours vers l'équipe première passe par les catégories de l'académie et par la capacité à s'adapter au football senior.",
+      source: "https://irecruit.efl.com/popups/displayfile.aspx?StoredFilePathID=N6RWN6GylNUS1vAPFAx6rA"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
