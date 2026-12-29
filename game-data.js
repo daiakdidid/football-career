@@ -207,6 +207,42 @@ window.FOOTBALL_GAME_DATA = {
     "Chelsea": {
       description: "Cobham constitue le cœur de la filière de développement de Chelsea. Le club distingue notamment un programme de développement régional pour les 5 à 16 ans et une voie académique de haut niveau, avec un groupe Next Gen qui représente une étape vers le football senior. Il faut donc distinguer une activité de développement ouverte à davantage de profils d'une véritable place dans l'académie élite.",
       source: "https://www.chelseafc.com/en/news/article/introducing-cobham-next-gen"
+    },
+    "Toulouse FC": {
+      description: "Le centre de formation du TFC figure à la 2e place du classement d'efficacité FFF 2025-2026. Cette évaluation prend notamment en compte la professionnalisation, le temps de jeu en équipe première, les sélections nationales, la scolarité et la représentation européenne. Le club présente donc un parcours formateur très performant dans cette période, sans que cela garantisse une promotion individuelle.",
+      source: "https://ligue1.com/fr/articles/l1_article_5429-classement-centres-de-formation-2025-2026"
+    },
+    "Olympique Lyonnais": {
+      description: "L'OL Academy est installée à Meyzieu depuis 2016. Le club décrit un dispositif avec terrains dédiés, hébergement, installations médicales et accompagnement éducatif. Son centre figure à la 3e place ex æquo du classement d'efficacité FFF 2025-2026. L'environnement est structuré et compétitif ; rejoindre l'académie ne signifie pas accéder rapidement à l'équipe professionnelle.",
+      source: "https://www.ol.fr/fr/academy/centre-de-formation/presentation"
+    },
+    "Stade Rennais": {
+      description: "Le Stade Rennais figure à la 3e place ex æquo du classement d'efficacité FFF 2025-2026. Son centre fait partie des structures de formation reconnues par la FFF. C'est une filière de haut niveau, avec une sélection exigeante et une concurrence importante entre joueurs du même âge ; la qualité du centre ne garantit pas un temps de jeu immédiat chez les professionnels.",
+      source: "https://ligue1.com/fr/articles/l1_article_5429-classement-centres-de-formation-2025-2026"
+    },
+    "OGC Nice": {
+      description: "Le centre niçois, inauguré en 2017 dans la plaine du Var, regroupe les professionnels, les jeunes en formation et les services du club. La préformation commence à 12 ans et le club indique que la moitié des joueurs de son centre provient de cette filière locale. Le dispositif associe entraînement spécifique, suivi scolaire et proximité avec le groupe professionnel ; l'accès reste sélectif.",
+      source: "https://www.ogcnice.com/fr/club/centre.html"
+    },
+    "Olympique de Marseille": {
+      description: "L'OM présente son centre de formation comme un projet tourné vers le football populaire et le développement du vivier local. Le club a annoncé un plan de structuration et un accompagnement renforcé de ses clubs partenaires, notamment par la formation des éducateurs et l'intervention de ses entraîneurs. Cette logique territoriale ne doit pas être confondue avec une place garantie dans les équipes de formation du club.",
+      source: "https://www.om.fr/fr/centre-de-formation"
+    },
+    "AJ Auxerre": {
+      description: "La formation fait partie de l'identité historique de l'AJA. Le club indique avoir accompagné plus de 200 jeunes vers le football professionnel et remporté sept Coupes Gambardella. Son centre comprend notamment plusieurs terrains, des installations médicales et un accompagnement scolaire intégré. En 2025-2026, l'AJA s'est classée 11e ex æquo au classement d'efficacité FFF, avec trois étoiles.",
+      source: "https://www.aja.fr/le-centre-de-formation-aj-auxerre-acadomia/"
+    },
+    "ESTAC Troyes": {
+      description: "Le centre de formation de l'ESTAC a été créé en 2002. Le club met en avant un double projet sportif et scolaire, complété par un accompagnement socio-éducatif. En 2025-2026, l'ESTAC a obtenu la meilleure note des centres de formation de Ligue 2 dans le classement d'efficacité FFF. Le club constitue donc une filière de formation reconnue, mais la sélection et la progression entre catégories restent déterminantes.",
+      source: "https://www.estac.fr/academie/formation/"
+    },
+    "AS Saint-Étienne": {
+      description: "L'ASSE dispose d'un centre de formation agréé recensé par la FFF. Cette reconnaissance signifie que le club possède une structure encadrant la formation des jeunes, avec un projet sportif et un accompagnement éducatif. Le niveau d'exigence y est celui d'un environnement professionnel ; les possibilités de passage en équipe première dépendent toutefois des besoins de l'effectif et de la progression individuelle.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "Amiens SC": {
+      description: "Amiens SC dispose d'un centre de formation agréé par la FFF et s'est classé 2e parmi les centres de Ligue 2 dans le classement d'efficacité 2025-2026. Cette performance donne du poids à sa filière de formation, mais elle ne signifie pas que chaque joueur recruté accédera au groupe professionnel. La concurrence et les évaluations par catégorie restent déterminantes.",
+      source: "https://ligue1.com/fr/articles/l1_article_5429-classement-centres-de-formation-2025-2026"
     }
   },
   leagueDirectory: {
