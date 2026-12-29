@@ -19,7 +19,7 @@ const { chromium } = require("playwright");
       if (!loaded) await page.waitForTimeout(3000);
     }
     if (!loaded) throw new Error("Le site ne répond pas correctement : " + baseUrl);
-    if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
+    if (await page.title() !== "Zéro à Pro") throw new Error("Titre de page incorrect.");
     if (await page.locator("#home-country-choice").count()) throw new Error("Le choix du pays doit être absent de l’accueil.");
 
     const firstClubProximity = await page.evaluate(() => {
