@@ -1148,3 +1148,36 @@ body.stadium-background-active .career-atmosphere p,
 body.stadium-background-active .career-atmosphere small { color:rgba(255,255,255,.78); }
 body.stadium-background-active .career-atmosphere-top strong { background:rgba(255,255,255,.16); color:#fff; }
 body.stadium-background-active .career-atmosphere .career-atmosphere-stadium { color:#d9f6e2; }
+
+
+.matchday-atmosphere {
+  margin: 14px 0;
+  display: grid;
+  gap: 9px;
+  background: linear-gradient(145deg, var(--panel), var(--panel-2));
+  border-color: var(--line);
+}
+.matchday-kicker {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.matchday-atmosphere h3 { margin: 0; font-size: 18px; }
+.matchday-atmosphere p { line-height: 1.5; }
+.matchday-atmosphere .matchday-competition {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.matchday-atmosphere .matchday-role {
+  color: var(--text);
+  font-size: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.matchday-atmosphere .matchday-venue,
+.matchday-atmosphere .matchday-note {
+  font-size: 11px;
+}
+.matchday-atmosphere .matchday-note { opacity: .78; }
