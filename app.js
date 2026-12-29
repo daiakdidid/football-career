@@ -171,8 +171,20 @@ function getQualitySignatureAttributes() {
 }
 window.getQualitySignatureAttributes = getQualitySignatureAttributes;
 
+function getYouthDreamBonus(age) {
+  const playerAge = Math.max(5, Number(age) || 5);
+  // Les notes des enfants expriment leur domination relative dans leur catégorie,
+  // pas une équivalence avec le niveau senior. Le bonus décroît à l'approche des U18.
+  if (playerAge <= 10) return 12;
+  if (playerAge <= 14) return 8;
+  if (playerAge <= 17) return 4;
+  return 0;
+}
+window.getYouthDreamBonus = getYouthDreamBonus;
+
 function buildInitialAttributes(career) {
-  const base = 25 + Math.round(Number(career?.talent ?? 45) * 0.22);
+  const age = Number(career?.age ?? career?.player?.startAge ?? 16);
+  const base = 25 + Math.round(Number(career?.talent ?? 45) * 0.22) + getYouthDreamBonus(age);
   const values = Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, base]));
   const qualities = (career?.player?.qualities || []).slice(0, 2);
   const bonuses = getQualityAttributeBonuses();
