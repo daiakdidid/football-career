@@ -855,6 +855,10 @@ const { chromium } = require("playwright");
         migratedStrengthCeiling: getAttributePotential({ talent: 50, player: { attributes: { pace: 40 }, qualities: ["Rapide"], attributePotential: { pace: 69 } } }, "pace"),
         cappedGain: calculateAttributeProgression(capped, "pace", 10, 12).gain,
         remaining: calculateAttributeProgression(capped, "pace", 10, 12).remaining,
+        nearCeilingGain: calculateAttributeProgression(capped, "pace", 10, 12).gain,
+        farFromCeilingGain: calculateAttributeProgression({
+          talent: 50, player: { attributes: { pace: 40 }, qualities: [], attributePotential: { pace: 80 } }
+        }, "pace", 10, 12).gain,
         neutralOverall: getPositionOverall(neutral),
         attackerOverall: getPositionOverall(strongerFinisher),
         goalkeeperOverall: getPositionOverall({ player: { position: "Gardien", attributes: { reflexes: 50, handling: 50, diving: 50, positioning: 50, command: 50, kicking: 50 } } })
@@ -863,7 +867,9 @@ const { chromium } = require("playwright");
     if (!(progressionModel.highCeiling > progressionModel.lowCeiling) ||
         !(progressionModel.fastCeiling > progressionModel.baseCeiling) ||
         progressionModel.migratedStrengthCeiling !== 72 ||
-        progressionModel.cappedGain !== 1 || progressionModel.remaining !== 1 ||
+        !(progressionModel.cappedGain > 0 && progressionModel.cappedGain < 1) ||
+        !(progressionModel.farFromCeilingGain > progressionModel.nearCeilingGain) ||
+        progressionModel.remaining !== 1 ||
         !(progressionModel.attackerOverall > progressionModel.neutralOverall) ||
         !(progressionModel.goalkeeperOverall > 0)) {
       throw new Error("Le modèle de potentiel, de plafond individuel ou de pondération par poste est incohérent : " + JSON.stringify(progressionModel));
