@@ -491,6 +491,31 @@ const { chromium } = require("playwright");
         nearbyStep: scoreRecruitmentCandidate(career, { reputation: 43, distanceKm: 2 }, 58)
       };
     });
+    const endOfSeasonMarketOptions = await page.evaluate(() => {
+      const currentClub = { id:"current-club", name:"Club actuel", country:"France", reputation:30 };
+      const trialClub = { id:"trial-club", name:"Club qui invite à un essai", country:"France", contact:true };
+      const directClub = { id:"direct-club", name:"Club qui fait une offre directe", country:"France", directOffer:true };
+      const loanClub = { id:"loan-club", name:"Club qui propose un prêt", country:"France", loanOffer:true };
+      const base = {
+        age:16, location:locations[0], currentClub, seasonNumber:2,
+        interests:[trialClub,directClub], loanOffers:[loanClub]
+      };
+      const released = getNextClubOptions({
+        ...base, seasons:[{seasonNumber:2,endOfSeasonMarket:{stayAvailable:false}}]
+      }).map(club => club.id);
+      const retained = getNextClubOptions({
+        ...base, seasons:[{seasonNumber:2,endOfSeasonMarket:{stayAvailable:true}}]
+      }).map(club => club.id);
+      return {released,retained};
+    });
+    if (endOfSeasonMarketOptions.released.includes("current-club") ||
+        !endOfSeasonMarketOptions.released.includes("trial-club") ||
+        !endOfSeasonMarketOptions.released.includes("direct-club") ||
+        !endOfSeasonMarketOptions.released.includes("loan-club") ||
+        !endOfSeasonMarketOptions.retained.includes("current-club")) {
+      throw new Error("Le mercato de fin de saison doit respecter la décision de conservation et distinguer essai, offre directe et prêt : " + JSON.stringify(endOfSeasonMarketOptions));
+    }
+
     const narrativeChecks = await page.evaluate(() => {
       const scene = career => buildSeasonChapterScene(career);
       const base = {
