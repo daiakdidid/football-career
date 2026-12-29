@@ -1133,7 +1133,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
                 </span>
-                <span class="level">${club.loanOffer ? "Prêt" : club.contact ? "Essai" : club.academy ? "Formation" : club.type === "professional" ? "Pro" : "Amateur"}</span>`}
+                <span class="level">${club.loanOffer ? "Prêt" : club.recruitmentType === "training-center" || (club.contact && (club.academy || club.trainingCenterAccredited)) ? "Essai · centre de formation" : club.contact ? "Essai" : club.academy ? "Formation" : club.type === "professional" ? "Pro" : "Amateur"}</span>`}
           </button>
         `).join("")}
       </div>
@@ -1175,6 +1175,16 @@ function clubSelectionScreen(careerId, firstClub = false) {
         return firstSeasonIntroScreen(career.id);
       }
       if (club.contact) {
+        const isTrainingCenterTrial = club.recruitmentType === "training-center" || club.academy || club.trainingCenterAccredited;
+        if (isTrainingCenterTrial) {
+          const attendTrial = confirm(
+            `INVITATION — CENTRE DE FORMATION ${club.name}\\n\\nLe club souhaite te voir lors d'un essai après avoir suivi tes performances. Un essai ne garantit pas une place dans le centre.\\n\\nVeux-tu participer à cet essai ?`
+          );
+          if (!attendTrial) {
+            showToast("Tu déclines l'essai. Tu restes dans ton club actuel.");
+            return clubSelectionScreen(careerId, false);
+          }
+        }
         const lastSeason = career.seasons[career.seasons.length - 1];
         const appearances = lastSeason?.appearances || 0;
         const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, appearances) : 0;
@@ -2794,6 +2804,7 @@ function simulateSeasonScreen(careerId) {
     const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.15) *
       (1 + currentClubEnvironment.exposure);
     const localCandidates = [];
+    const academyCandidates = [];
     const localNames = getAmateurClubPool(career.location).filter(name => name !== career.currentClub.name);
     localNames.forEach((name, index) => {
       const details = career.location.clubDetails?.[name] || {};
@@ -2831,11 +2842,14 @@ function simulateSeasonScreen(careerId) {
     eligibleAcademies.forEach((academy, index) => {
       const requiredRating = age < 10 ? 48 : 44 + (age - 10) * 1.6;
       if (rating < requiredRating || starts < 5) return;
-      localCandidates.push(makeClub(academy.name, career.location, age, index, {
-        type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
+      const academyContact = makeClub(academy.name, career.location, age, index, {
+        type: "academy", academy: true, recruitmentType: "training-center",
+        stadium: academy.stadium, level: academy.level,
         reputation: 75, contact: true, contactAge: age,
         trialChance: clamp(0.2 + (rating - requiredRating) * 0.02 + playingTimeRate * 0.12 + (career.coachTrust - 50) * 0.002, 0.1, 0.75)
-      }));
+      });
+      academyCandidates.push(academyContact);
+      localCandidates.push(academyContact);
     });
     let requestedCandidate = null;
     if (career.pendingRecruitmentRequest === "higher-level") {
@@ -2870,15 +2884,35 @@ function simulateSeasonScreen(careerId) {
       career.lastAcademyContactAge = age;
       eventParts.push(`${requestedCandidate.name} te propose un essai. Tu restes libre de l'accepter ou de le refuser.`);
     } else if (!career.pendingRecruitmentRequest && localCandidates.length) {
-      const candidate = chooseRecruitmentCandidate(career, localCandidates, rating);
-      const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
+      // Un centre de formation peut repérer le joueur indépendamment des clubs amateurs.
+      // Le contact reste rare et exige un niveau, du temps de jeu et un potentiel crédibles.
+      const academyCandidate = academyCandidates.length
+        ? chooseRecruitmentCandidate(career, academyCandidates, rating)
+        : null;
+      const academyContactChance = academyCandidate ? clamp(
+        0.026 * exposure * (career.talent / 60) *
         clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
-        clamp(0.65 + (rating - 38) / 30, 0.35, 1.2) *
-        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.002, 0.035);
-      if (Math.random() < contactChance) {
+        clamp(0.7 + (rating - 44) / 28, 0.35, 1.25) *
+        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18),
+        0.003, 0.065
+      ) : 0;
+      if (academyCandidate && Math.random() < academyContactChance) {
         career.lastAcademyContactAge = age;
-        career.interests.push(candidate);
-        eventParts.push(`${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
+        career.interests.push(academyCandidate);
+        eventParts.push(`${academyCandidate.name} a observé tes performances et t'invite à un essai dans son centre de formation. Tu peux accepter ou refuser cette invitation.`);
+      } else {
+        const candidate = chooseRecruitmentCandidate(career, localCandidates.filter(club => !club.academy), rating);
+        if (candidate) {
+          const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
+            clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
+            clamp(0.65 + (rating - 38) / 30, 0.35, 1.2) *
+            clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.002, 0.035);
+          if (Math.random() < contactChance) {
+            career.lastAcademyContactAge = age;
+            career.interests.push(candidate);
+            eventParts.push(`${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
+          }
+        }
       }
     }
     career.pendingRecruitmentRequest = null;
