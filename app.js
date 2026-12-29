@@ -531,7 +531,7 @@ function findLeagueMembership(clubName, country) {
   return null;
 }
 
-function firstClub ? `<strong>${escapeHtml(getFirstClubChoiceLabel(club))}</strong><br>${escapeHtml(getFirstClubChoiceConsequence(club))}` : getClubProfileDescription(career, club) {
+function getClubProfileDescription(career, club) {
   if (club.profileDescription) return club.profileDescription;
   const profile = club.profile || gameData.clubProfiles?.[club.name];
   const leagueInfo = club.leagueInfo || findLeagueMembership(club.name, club.country);
@@ -717,7 +717,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
             <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
-            <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
+            <small class="club-profile">${firstClub ? `<strong>${escapeHtml(getFirstClubChoiceLabel(club))}</strong><br>${escapeHtml(getFirstClubChoiceConsequence(club))}` : escapeHtml(getClubProfileDescription(career, club))}</small>
             ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null)) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null))}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
             <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
             ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
