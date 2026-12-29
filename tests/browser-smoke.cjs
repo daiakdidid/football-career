@@ -177,7 +177,7 @@ const { chromium } = require("playwright");
     // Recharge l'état depuis localStorage : le moteur garde sa copie en mémoire
     // et doit repartir du profil de départ normalisé pour ce test contrôlé.
     await page.reload();
-    await page.getByRole("button", { name: "Continuer" }).click();
+    await page.getByRole("button", { name: "Continuer une carrière" }).click();
 
     for (let seasonIndex = 0; seasonIndex < 3; seasonIndex += 1) {
       if (seasonIndex > 0) {
