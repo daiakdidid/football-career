@@ -156,14 +156,38 @@ function getSelectedQualityAttributeKeys(qualities = []) {
 }
 window.getSelectedQualityAttributeKeys = getSelectedQualityAttributeKeys;
 
+// Chaque atout possède une compétence signature, clairement supérieure au profil de base.
+// Les autres bonus restent secondaires : un atout doit façonner le joueur sans le rendre complet.
+function getQualitySignatureAttributes() {
+  return {
+    "Rapide": "pace", "Explosif": "acceleration", "Endurant": "stamina",
+    "Puissant": "power", "Agile": "agility", "Technique": "technique",
+    "Dribbleur": "dribbling", "Qualité de passe": "passing", "Vision du jeu": "vision",
+    "Finition": "finishing", "Sens du placement": "positioning", "Jeu de tête": "aerial",
+    "Ambidextre": "passing", "Sang-froid": "composure", "Intelligent": "vision",
+    "Vif d'esprit": "agility", "Observateur": "positioning", "Leadership": "command",
+    "Polyvalent": "control"
+  };
+}
+window.getQualitySignatureAttributes = getQualitySignatureAttributes;
+
 function buildInitialAttributes(career) {
   const base = 25 + Math.round(Number(career?.talent ?? 45) * 0.22);
   const values = Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, base]));
-  const qualities = career?.player?.qualities || [];
+  const qualities = (career?.player?.qualities || []).slice(0, 2);
   const bonuses = getQualityAttributeBonuses();
-  qualities.forEach(quality => Object.entries(bonuses[quality] || {}).forEach(([key, amount]) => {
-    values[key] += amount;
-  }));
+  const signatures = getQualitySignatureAttributes();
+  qualities.forEach(quality => {
+    Object.entries(bonuses[quality] || {}).forEach(([key, amount]) => {
+      values[key] += amount;
+    });
+    const signature = signatures[quality];
+    if (signature) {
+      // Au moins +20 points bruts (+4/20) sur la compétence signature.
+      // Si deux atouts partagent une compétence, le bonus ne s'empile pas sans limite.
+      values[signature] += Math.max(0, 20 - Number(bonuses[quality]?.[signature] || 0));
+    }
+  });
   const positionBonuses = {
     "Attaquant": { finishing: 3, pace: 1 },
     "Milieu": { passing: 2, vision: 2 },
@@ -725,11 +749,15 @@ function createScreen() {
         <div class="field hidden" id="country-field"><label for="start-country">Pays</label><select id="start-country">${countryOptions}</select></div>
         <fieldset class="field">
           <legend>Choisis exactement deux atouts</legend>
-          <p class="field-hint">Ces qualités influencent certains aspects du jeu, sans garantir une carrière réussie.</p>
+          <p class="field-hint">Tes deux atouts créent une vraie spécialité dès le départ. Ils améliorent une compétence signature et quelques aptitudes secondaires, sans garantir une carrière réussie.</p>
           <div class="chips">
             ${qualities.map(q => `<button type="button" class="chip" data-quality="${escapeHtml(q)}" title="${escapeHtml(qualityDescriptions[q])}">${escapeHtml(q)}</button>`).join("")}
           </div>
           <p class="field-hint" id="quality-count">0 / 2 atouts sélectionnés</p>
+          <div class="quality-preview" id="quality-preview" aria-live="polite">
+            <strong>Ton profil se dessinera ici</strong>
+            <span>Choisis deux atouts pour voir les compétences qui progresseront dès la création.</span>
+          </div>
         </fieldset>
         <fieldset class="field">
           <legend>Pied fort</legend>
@@ -804,8 +832,39 @@ function createScreen() {
       }
       const counter = document.querySelector("#quality-count");
       if (counter) counter.textContent = `${selectedQualities.length} / 2 atouts sélectionnés`;
+      updateQualityPreview();
     });
   });
+
+  function updateQualityPreview() {
+    const preview = document.querySelector("#quality-preview");
+    if (!preview) return;
+    if (!selectedQualities.length) {
+      preview.innerHTML = "<strong>Ton profil se dessinera ici</strong><span>Choisis deux atouts pour voir les compétences qui progresseront dès la création.</span>";
+      return;
+    }
+    const labels = {
+      control:"Contrôle de balle", technique:"Technique", passing:"Qualité de passe",
+      pace:"Vitesse", power:"Puissance", stamina:"Endurance", finishing:"Finition",
+      defending:"Défense", vision:"Vision du jeu", acceleration:"Accélération",
+      agility:"Agilité", dribbling:"Dribble", aerial:"Jeu aérien",
+      positioning:"Placement", composure:"Sang-froid", reflexes:"Réflexes",
+      handling:"Prises de balle", diving:"Détente", kicking:"Jeu au pied", command:"Commandement"
+    };
+    const signatures = getQualitySignatureAttributes();
+    const bonuses = getQualityAttributeBonuses();
+    const cards = selectedQualities.map(quality => {
+      const key = signatures[quality];
+      const rawBonus = Math.max(20, Number(bonuses[quality]?.[key] || 0));
+      const secondary = Object.entries(bonuses[quality] || {})
+        .filter(([skill]) => skill !== key)
+        .sort((a,b) => b[1]-a[1]).slice(0,2)
+        .map(([skill,amount]) => `${labels[skill] || skill} +${Math.round(amount/5*10)/10}`)
+        .join(" · ");
+      return `<div class="quality-preview-item"><b>${escapeHtml(quality)}</b><span>${escapeHtml(labels[key] || key)} : <strong>${Math.round(rawBonus/5*10)/10} points sur 20 au-dessus de ta base</strong></span>${secondary ? `<small>Effets secondaires : ${escapeHtml(secondary)}</small>` : ""}</div>`;
+    }).join("");
+    preview.innerHTML = `<strong>Impact de tes atouts</strong>${cards}<small>Simulation indicative sur une base de talent moyenne. Le poste, le talent naturel et l'âge ajusteront les notes finales.</small>`;
+  }
 
   document.querySelectorAll("[data-foot]").forEach(button => {
     button.addEventListener("click", () => {
@@ -1924,7 +1983,7 @@ function renderAttributePanel(career) {
       <p><strong>${overall === null ? "Évaluation spécifique du gardien non disponible" : "Indice lié au poste (" + escapeHtml(position) + ") : " + overall + "/20"}</strong></p>
       ${specialty ? "<p><strong>Profil dominant :</strong> " + escapeHtml(specialty.name) + (specialty.name === "Profil polyvalent" ? " · plusieurs rôles possibles" : " · qualités naturellement adaptées à ce rôle") + "</p>" : ""}
       <p><strong>Atouts de départ :</strong> ${(career?.player?.qualities || []).map(escapeHtml).join(" · ") || "Aucun"}</p>
-      <p class="field-hint">Tes deux atouts de départ créent un vrai avantage dans les compétences correspondantes. Les autres qualités restent perfectibles, mais ne reçoivent pas ce bonus initial.</p>
+      <p class="field-hint">Chaque atout donne au moins +4/20 sur sa compétence signature au départ, puis des bonus plus modestes sur des compétences liées. Les compétences non choisies gardent leur niveau naturel : elles ne sont pas artificiellement alignées sur tes spécialités.</p>
       <p class="field-hint">L'indice du poste pondère les qualités utiles à ton rôle ; les notes influencent aussi tes performances, ta sélection et ton style de jeu.</p>
       <div class="attribute-grid">
         ${ratings.map(item => `
