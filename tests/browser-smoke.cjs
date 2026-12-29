@@ -1082,7 +1082,7 @@ const { chromium } = require("playwright");
       const duplicateCareer = {...firstCareer,legendaryMoments:first.map(item=>({id:item.id}))};
       const duplicate = getNewLegendaryMoments(duplicateCareer,firstSeason);
       return {first:first.map(item=>item.id),milestones:milestones.map(item=>item.id),duplicate:duplicate.length,
-        rendered:renderLegendaryMoments(first).includes("La première apparition")};
+        rendered:renderLegendaryMoments(first).includes("La première apparition"), shareButton:renderLegendaryMoments(first).includes("share-legendary-moment")};
     });
     if (!legendaryMomentCheck.first.includes("first-appearance") ||
         !legendaryMomentCheck.first.includes("first-goal") ||
@@ -1091,7 +1091,7 @@ const { chromium } = require("playwright");
         !legendaryMomentCheck.first.includes("reference-season") ||
         !legendaryMomentCheck.milestones.includes("50-appearances") ||
         !legendaryMomentCheck.milestones.includes("10-goals") ||
-        legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered) {
+        legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered || !legendaryMomentCheck.shareButton) {
       throw new Error("Les moments légendaires doivent être débloqués sur des statistiques réelles et rester uniques : " + JSON.stringify(legendaryMomentCheck));
     }
     const challengeCheck = await page.evaluate(() => window.getCareerChallenges({
