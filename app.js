@@ -1968,7 +1968,14 @@ function getAttributeRatings(career) {
     ["passing", "Relance"], ["vision", "Lecture du jeu"],
     ["power", "Puissance"], ["stamina", "Endurance"]
   ];
-  const definitions = career?.player?.position === "Gardien" ? goalkeeperDefinitions : outfieldDefinitions;
+  const isGoalkeeper = career?.player?.position === "Gardien";
+  const selectedQualityKeys = new Set(getSelectedQualityAttributeKeys(career?.player?.qualities || []));
+  const goalkeeperAtoutDefinitions = outfieldDefinitions.filter(([key]) =>
+    selectedQualityKeys.has(key) && !goalkeeperDefinitions.some(([goalkeeperKey]) => goalkeeperKey === key)
+  );
+  const definitions = isGoalkeeper
+    ? [...goalkeeperDefinitions, ...goalkeeperAtoutDefinitions]
+    : outfieldDefinitions;
   return definitions.map(([key, label]) => {
     const raw = clamp(Number(attributes[key] ?? 0), 0, 100);
     const potential = getAttributePotential(career, key);
