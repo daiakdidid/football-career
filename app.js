@@ -287,7 +287,7 @@ function homeScreen() {
             <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne — Bundesliga (${playableCounts["Allemagne"]} villes)</option>
             <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats (${playableTotal} villes)</option>
           </select>
-          <p class="field-hint">${directoryTotal} villes et communes sont répertoriées ; ${playableTotal} disposent actuellement d'une fiche de clubs exploitable. La base sera élargie à mesure que les clubs locaux seront vérifiés. Choisir un pays ne garantit pas de commencer dans sa première division.</p>
+          <p class="field-hint">Les clubs proposés dépendent des villes et des données disponibles. Le pays choisi ne garantit pas un départ en première division.</p>
         </div>
         <nav class="menu" aria-label="Menu principal">
           <button class="menu-button" data-action="create">Nouvelle carrière</button>
@@ -377,10 +377,7 @@ function createScreen() {
             ${positions.map(p => `<option value="${p}">${p}</option>`).join("")}
           </select>
         </fieldset>
-        <div class="event-card">
-          <h3>La route est difficile</h3>
-          <p>Repère indicatif : environ 0,05 % des amateurs signent un premier contrat pro. Parmi les jeunes en centre de formation, environ 14 à 19 % y parviennent.</p>
-        </div>
+        <p class="field-hint">Le passage au professionnalisme reste rare, même en centre de formation.</p>
         <button class="primary-button" type="submit">Générer mon départ</button>
       </form>
     </section>
