@@ -22,6 +22,18 @@ const { chromium } = require("playwright");
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     await page.locator("#home-country-choice").waitFor();
 
+    const environmentModel = await page.evaluate(() => ({
+      local: getClubDevelopmentEnvironment({ type: "amateur", locationPrecision: "city" }),
+      structured: getClubDevelopmentEnvironment({ type: "amateur", academy: true, locationPrecision: "city" }),
+      competitive: getClubDevelopmentEnvironment({ type: "amateur", youthCompetition: "Régional U13", locationPrecision: "city" })
+    }));
+    if (!(environmentModel.structured.growth > environmentModel.local.growth) ||
+        !(environmentModel.structured.selection < environmentModel.local.selection) ||
+        !(environmentModel.structured.exposure > environmentModel.local.exposure) ||
+        !(environmentModel.competitive.growth > environmentModel.local.growth)) {
+      throw new Error("Les environnements de club ne produisent pas de conséquences sportives distinctes.");
+    }
+
     const countryOptions = await page.locator("#home-country-choice option").evaluateAll(options =>
       options.filter(option => option.value !== "big-five").map(option => ({
         country: option.value,
@@ -93,6 +105,9 @@ const { chromium } = require("playwright");
     if (!Object.keys(savedCareer.decisions[0].skills || {}).length) throw new Error("Le choix d entraînement n enregistre pas ses compétences ciblées.");
     if (!savedCareer.developmentProfile?.choicesTaken) throw new Error("Le profil de développement ne conserve pas les choix.");
     if (!savedCareer.seasons[0]?.skillGains?.length) throw new Error("Les compétences choisies ne produisent aucun gain enregistré.");
+    if (!savedCareer.seasons[0]?.clubEnvironmentType || !savedCareer.seasons[0]?.clubEnvironment) {
+      throw new Error("Le contexte de formation du club n'est pas conservé dans le bilan.");
+    }
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
     if (!reviewText.includes("Dans les coulisses")) throw new Error("Narrative section missing.");
