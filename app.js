@@ -3045,6 +3045,15 @@ function evaluateScoutingProfile(career, season) {
 }
 window.evaluateScoutingProfile = evaluateScoutingProfile;
 
+function renderScoutingReport(season) {
+  const report = season?.scoutingAssessment;
+  if (!report) return "";
+  const dimensions = [["Technique", report.technical], ["Lecture du jeu", report.decisions], ["Compréhension tactique", report.tactical], ["Régularité", report.consistency], ["Attitude et fiabilité", report.behavior]];
+  const score = Number(report.score || 0);
+  const explanation = score >= 72 ? "Ton dossier présente plusieurs garanties. Un recruteur peut envisager un suivi ou un essai, sans que cela garantisse une place." : score >= 58 ? "Ton profil mérite d'être suivi, mais certains aspects doivent encore devenir plus fiables avant de viser une structure plus exigeante." : score >= 45 ? "Tu as des éléments intéressants, mais ton dossier reste irrégulier. Consolider tes bases et ton temps de jeu est prioritaire." : "À ce stade, le niveau global observé ne justifie pas une détection supérieure. Cela ne ferme pas ta carrière : tu peux progresser dans ton environnement actuel.";
+  return '<section class="event-card scouting-assessment"><h3>Ton rapport de détection</h3><p><strong>' + escapeHtml(report.verdict) + ' · ' + score + '/100</strong></p><div class="scouting-dimensions">' + dimensions.map(([label, value]) => { const rating = clamp(Number(value || 0), 0, 100); return '<div class="scouting-dimension"><span>' + label + '</span><strong>' + rating + '/100</strong><div class="scouting-meter"><i style="width:' + rating + '%"></i></div></div>'; }).join('') + '</div><p>' + explanation + '</p>' + (report.concerns?.length ? '<p><strong>Priorités identifiées :</strong> ' + escapeHtml(report.concerns.join(', ')) + '.</p>' : '<p><strong>Profil équilibré :</strong> aucune faiblesse majeure détectée sur les critères évalués.</p>') + '<small>Évaluation indicative du modèle : elle synthétise tes qualités et ta saison, ce n’est ni une note officielle ni une promesse de recrutement.</small></section>';
+}
+window.renderScoutingReport = renderScoutingReport;
 function renderRecruitmentHistory(career) {
   const entries = (career.recruitmentHistory || []).slice(-3).reverse();
   if (!entries.length) return "";
@@ -3193,7 +3202,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           ${renderSeasonToSeasonComparison(lastSeason, career)}
           ${renderRivalComparison(lastSeason)}
           ${renderRecruitmentHistory(career)}
-          ${lastSeason.scoutingAssessment ? `<div class="event-card scouting-assessment"><h3>Lecture des recruteurs</h3><strong>${escapeHtml(lastSeason.scoutingAssessment.verdict)} · ${lastSeason.scoutingAssessment.score}/100</strong><p>Technique : ${lastSeason.scoutingAssessment.technical}/100 · Décisions : ${lastSeason.scoutingAssessment.decisions}/100 · Régularité : ${lastSeason.scoutingAssessment.consistency}/100</p>${lastSeason.scoutingAssessment.concerns.length ? `<small>À améliorer : ${escapeHtml(lastSeason.scoutingAssessment.concerns.join(', '))}</small>` : `<small>Pas de faiblesse majeure détectée sur ces critères.</small>`}</div>` : ''}
+          ${renderScoutingReport(lastSeason)}
           ${lastSeason.playerReadiness ? `<div class="event-card player-readiness"><h3>Ton niveau de jeu réel</h3><p>Technique : ${lastSeason.playerReadiness.technical}/100 · Décisions : ${lastSeason.playerReadiness.decisions}/100 · Tactique : ${lastSeason.playerReadiness.tactical}/100</p><p>${lastSeason.playerReadiness.concerns.length ? 'Tes statistiques ne masquent pas tes points faibles : ' + escapeHtml(lastSeason.playerReadiness.concerns.join(', ')) + '. Ils peuvent limiter ta sélection et tes titularisations.' : 'Tes bases techniques, tes décisions et ta compréhension tactique soutiennent actuellement ta candidature à une place.'}</p></div>` : ''}
           ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
           ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
