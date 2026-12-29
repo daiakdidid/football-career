@@ -588,6 +588,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
             </span>
             <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
             <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
+            ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles[club.name].source)}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
             <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
             ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
           </button>
