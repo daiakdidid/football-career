@@ -3715,6 +3715,9 @@ window.renderLegendaryMoments = renderLegendaryMoments;
 
 function getAcademyRecruitmentAgeFactor(age) {
   const value = Number(age || 0);
+  // Les premiers suivis structurés peuvent commencer avant 10 ans,
+  // mais restent rares et ne signifient pas une entrée immédiate en centre.
+  if (value >= 8 && value <= 9) return 0.18;
   if (value >= 10 && value <= 12) return 0.55;
   if (value >= 13 && value <= 15) return 1;
   if (value >= 16 && value <= 17) return 0.72;
