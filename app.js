@@ -1549,6 +1549,10 @@ function firstSeasonIntroScreen(careerId) {
         <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
         <p>Deux décisions vont orienter ta saison. Le temps de jeu et le travail feront le reste.</p>
       </div>
+      <details class="career-details">
+        <summary>Voir mes qualités</summary>
+        ${renderAttributePanel(career)}
+      </details>
       <button class="primary-button" data-action="dialogue" data-index="0">Commencer la saison</button>
     </section>
   `;
