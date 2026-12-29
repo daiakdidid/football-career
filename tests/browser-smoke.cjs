@@ -516,6 +516,25 @@ const { chromium } = require("playwright");
       throw new Error("Le mercato de fin de saison doit respecter la décision de conservation et distinguer essai, offre directe et prêt : " + JSON.stringify(endOfSeasonMarketOptions));
     }
 
+    const englishPyramidChecks = await page.evaluate(() => {
+      const currentLeague = gameData.leagueDirectory.Angleterre.find(item => item.tier === 6);
+      const base = {
+        age:24, location:{city:"Chester",country:"Angleterre",region:"North West"},
+        currentClub:{id:"tier-six-club",name:"Chester",country:"Angleterre",city:"Chester",leagueInfo:currentLeague},
+        seasonNumber:3, coachTrust:70, talent:70, stats:{rating:72},
+        seasons:[{seasonNumber:3,appearances:24,totalTeamMatches:30,starts:20}]
+      };
+      const candidates = getEnglishPyramidMarketCandidates(base);
+      const tiers = [...new Set(candidates.map(club => club.pyramidTargetTier))].sort((a,b)=>a-b);
+      const lowLevel = getEnglishPyramidMarketCandidates({...base,stats:{rating:45}});
+      const nonEngland = getEnglishPyramidMarketCandidates({...base,location:{city:"Lyon",country:"France"}});
+      return {tiers,names:candidates.map(club=>club.name),lowLevelCount:lowLevel.length,nonEnglandCount:nonEngland.length};
+    });
+    if (!englishPyramidChecks.tiers.includes(5) || !englishPyramidChecks.tiers.includes(4) ||
+        englishPyramidChecks.lowLevelCount !== 0 || englishPyramidChecks.nonEnglandCount !== 0) {
+      throw new Error("La progression anglaise doit ouvrir les paliers accessibles selon le niveau réel : " + JSON.stringify(englishPyramidChecks));
+    }
+
     const narrativeChecks = await page.evaluate(() => {
       const scene = career => buildSeasonChapterScene(career);
       const base = {
