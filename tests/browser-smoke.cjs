@@ -168,6 +168,36 @@ const { chromium } = require("playwright");
         scaleCheck.find(item => item.key === "power")?.value !== 20) {
       throw new Error("La conversion des attributs sur 20 est incorrecte : " + JSON.stringify(scaleCheck));
     }
+    const progressionModel = await page.evaluate(() => {
+      const lowTalent = { talent: 20, player: { attributes: { pace: 40 }, qualities: [] } };
+      const highTalent = { talent: 80, player: { attributes: { pace: 40 }, qualities: [] } };
+      const fastProfile = { talent: 50, player: { attributes: { pace: 40 }, qualities: ["Rapide", "Explosif"] } };
+      const capped = { talent: 50, player: { attributes: { pace: 40 }, attributePotential: { pace: 41 }, qualities: [] } };
+      const neutral = { player: { position: "Attaquant", attributes: { finishing: 50, pace: 50, control: 50, technique: 50, vision: 50, power: 50, passing: 50 } } };
+      const strongerFinisher = { player: { position: "Attaquant", attributes: { finishing: 90, pace: 50, control: 50, technique: 50, vision: 50, power: 50, passing: 50 } } };
+      return {
+        lowCeiling: getAttributePotential(lowTalent, "pace"),
+        highCeiling: getAttributePotential(highTalent, "pace"),
+        fastCeiling: getAttributePotential(fastProfile, "pace"),
+        baseCeiling: getAttributePotential({ talent: 50, player: { attributes: { pace: 40 }, qualities: [] } }, "pace"),
+        cappedGain: calculateAttributeProgression(capped, "pace", 10, 12).gain,
+        remaining: calculateAttributeProgression(capped, "pace", 10, 12).remaining,
+        neutralOverall: getPositionOverall(neutral),
+        attackerOverall: getPositionOverall(strongerFinisher),
+        goalkeeperOverall: getPositionOverall({ player: { position: "Gardien", attributes: { pace: 50 } } })
+      };
+    });
+    if (!(progressionModel.highCeiling > progressionModel.lowCeiling) ||
+        !(progressionModel.fastCeiling > progressionModel.baseCeiling) ||
+        progressionModel.cappedGain !== 1 || progressionModel.remaining !== 1 ||
+        !(progressionModel.attackerOverall > progressionModel.neutralOverall) ||
+        progressionModel.goalkeeperOverall !== null) {
+      throw new Error("Le modèle de potentiel, de plafond individuel ou de pondération par poste est incohérent : " + JSON.stringify(progressionModel));
+    }
+    const attributeReview = await page.locator(".attribute-panel").innerText();
+    if (!attributeReview.includes("Marge de progression") || !attributeReview.includes("Indice lié au poste")) {
+      throw new Error("La fiche joueur ne présente pas les marges de progression et l'indice lié au poste.");
+    }
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
       const career = state?.careers?.[0];
