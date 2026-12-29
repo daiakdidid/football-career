@@ -720,17 +720,15 @@ const { chromium } = require("playwright");
         // Fixture déterministe : cette décision dépend normalement des minutes
         // précédentes et peut être absente du tirage aléatoire des cinq choix.
         await page.evaluate(() => {
-          const state = JSON.parse(localStorage.getItem("football-career-v1"));
           const career = state.careers.find(item => item.player?.lastName === "ProfilOppose");
           const set = career.decisionSets?.[String(career.seasonNumber)]?.[1];
           if (!set) throw new Error("Deuxième décision introuvable dans le scénario de test.");
           if (!set.choices.some(choice => choice.id === "second-role-minutes")) {
             set.choices.push({id:"second-role-minutes",title:"Gagner une place dans la rotation",detail:"Objectif de temps de jeu pour le test.",target:{type:"starts",value:0.5,label:"être titulaire dans au moins la moitié de tes apparitions"},impact:{playingTime:1.5,training:.5,confidence:.25}});
           }
-          localStorage.setItem("football-career-v1", JSON.stringify(state));
+          saveState();
+          seasonDecisionScreen(career.id, 1);
         });
-        await page.reload();
-        await page.getByRole("button", { name: "Continuer une carrière" }).click();
         await page.locator('[data-choice="second-role-minutes"]').click();
       } else {
         await page.locator(".choice-button").first().click();
