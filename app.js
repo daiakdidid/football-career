@@ -2532,6 +2532,40 @@ function formatImpact(impact) {
   ).join(" · ");
 }
 
+function renderSeasonMatchdayAtmosphere(season, career) {
+  if (!season || !career) return '';
+  const age = Number(season.age || career.age || 0);
+  const name = career.player?.firstName || 'Le joueur';
+  const club = season.clubName || career.currentClub?.name || 'ton club';
+  const appearances = Number(season.appearances || 0);
+  const starts = Number(season.starts || 0);
+  const total = Math.max(1, Number(season.totalTeamMatches || appearances || 1));
+  const participation = appearances / total;
+  const starterShare = starts / Math.max(1, appearances);
+  let dressingRoom = '';
+  let matchday = '';
+  if (age <= 10) {
+    dressingRoom = appearances ? 'Dans le vestiaire, les éducateurs rappellent les consignes simples : prendre du plaisir, regarder autour de soi et jouer avec les autres.' : 'Tu observes encore beaucoup depuis le bord du terrain. Les éducateurs privilégient ton apprentissage.';
+    matchday = appearances ? 'Tu as participé à ' + appearances + ' rencontre(s) sur ' + total + '. À cet âge, les expériences vécues comptent plus que le résultat.' : 'Aucune apparition cette saison. Il faut continuer à apprendre et gagner progressivement la confiance des éducateurs.';
+  } else if (!appearances) {
+    dressingRoom = 'Tu as souvent préparé les rencontres avec le groupe sans entrer sur le terrain. La concurrence et les choix du staff ont limité tes occasions.';
+    matchday = 'Aucune apparition sur les ' + total + ' rencontres comptabilisées. Le prochain objectif est dobtenir une première opportunité.';
+  } else if (starterShare >= 0.65 && participation >= 0.55) {
+    dressingRoom = 'Tu fais régulièrement partie du onze de départ. Le rituel davant-match devient familier, mais chaque titularisation reste à confirmer.';
+    matchday = 'Tu as débuté ' + starts + ' rencontre(s) et participé à ' + appearances + ' sur ' + total + '. Tu as pris une place importante.';
+  } else if (participation >= 0.35) {
+    dressingRoom = 'Tu alternes entre titularisations et entrées en jeu. Tu dois rester prêt, même lorsque tu ne débutes pas.';
+    matchday = 'Tu as participé à ' + appearances + ' rencontre(s), dont ' + starts + ' comme titulaire. Ton rôle reste à consolider.';
+  } else {
+    dressingRoom = 'Tu dois souvent patienter avant davoir une occasion. Le staff attend de voir ce que tu peux apporter lorsque ton nom est appelé.';
+    matchday = 'Tu as disputé ' + appearances + ' rencontre(s) sur ' + total + '. Le temps de jeu reste limité et la concurrence est réelle.';
+  }
+  if (season.injury) dressingRoom += ' La blessure a aussi perturbé ta préparation et ta présence dans le groupe.';
+  const competition = age >= 18 ? (season.seniorCompetition || season.level || 'Compétition senior') : (career.currentClub?.youthCompetition || season.level || 'Compétition de jeunes');
+  const venue = age >= 16 && career.currentClub?.stadium ? '<p class="matchday-venue">Ton cadre : ' + escapeHtml(career.currentClub.stadium) + ' · ' + escapeHtml(club) + '</p>' : '';
+  return '<section class="event-card matchday-atmosphere"><div class="matchday-kicker">LES JOURS DE MATCH</div><h3>Dans le vestiaire de ' + escapeHtml(club) + '</h3><p class="matchday-competition">' + escapeHtml(competition) + '</p><p>' + escapeHtml(dressingRoom) + '</p><p>' + escapeHtml(matchday) + '</p><p class="matchday-role"><strong>' + escapeHtml(name) + '</strong> · ' + escapeHtml(season.squadRole || 'Rôle non renseigné') + '</p>' + venue + '<p class="matchday-note">Bilan de saison agrégé : aucune affiche ni aucun score individuel nest inventé.</p></section>';
+}
+window.renderSeasonMatchdayAtmosphere = renderSeasonMatchdayAtmosphere;
 function buildSeasonReview(season, career) {
   const appearances = Number(season.appearances || 0);
   const total = Number(season.totalTeamMatches || appearances);
@@ -2638,6 +2672,7 @@ function seasonResultScreen(careerId, decisionIndex) {
       <h2 class="section-title">${escapeHtml(decision.choice)}</h2>
       <div class="consequence choice-impact"><strong>Impact du choix</strong><span>${escapeHtml(formatImpact(decision.impact))}</span></div>
       ${hasSeason ? `
+        ${renderSeasonMatchdayAtmosphere(lastSeason, career)}
         <div class="event-card season-review compact-review">
           <h3>Bilan de la saison</h3>
           <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\s+/)[0])}</p>
