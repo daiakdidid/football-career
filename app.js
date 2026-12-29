@@ -2660,10 +2660,7 @@ function getCareerStoryChoices(eventId) {
       { id: "ask-clear-target", title: "Demander un objectif clair", description: "Tu demandes au coach ce qu’il faut accomplir pour gagner des minutes.", impact: { playingTime: 2, confidence: 1 } },
       { id: "individual-work", title: "Travailler individuellement", description: "Tu privilégies un travail ciblé et une meilleure récupération.", impact: { training: 1, recovery: 1 } }
     ],
-    "injury-return": [
-      { id: "progressive-return", title: "Reprendre progressivement", description: "Tu suis les étapes du staff et privilégies une disponibilité durable plutôt qu’un retour précipité.", impact: { recovery: 2, fatigue: -1, confidence: 1 } },
-      { id: "push-for-minutes", title: "Demander à retrouver du temps de jeu", description: "Tu veux retrouver rapidement la compétition, mais le staff devra juger ta préparation réelle.", impact: { playingTime: 1, fatigue: 1, confidence: 1 } }
-    ]
+    
   };
   return (choices[eventId] || []).map(choice => ({ ...choice, impact: { ...choice.impact } }));
 }
