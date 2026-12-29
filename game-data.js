@@ -947,6 +947,22 @@ window.FOOTBALL_GAME_DATA = {
     "Southport": {
       description: "Southport FC est un club historique du Merseyside, basé à Haig Avenue et surnommé les Sandgrounders. Il a connu plusieurs périodes dans la Football League, avant de s'installer durablement dans le football non professionnel national. Sa localisation le place dans une région particulièrement dense en clubs et en joueurs, avec Liverpool, Everton et de nombreuses structures de la région à proximité. Une intégration dans ses équipes doit donc être liée à un besoin sportif précis et non à la seule proximité.",
       source: "https://southportfc.net/"
+    },
+    "South Shields": {
+      description: "South Shields FC revendique une histoire remontant à 1888 et une identité profondément liée à South Tyneside. Le club a connu une première période en Football League après son élection en 1919, puis plusieurs disparitions et reconstitutions. Sa période récente est marquée par un investissement important, un stade moderne et une promotion en National League North en 2023. C'est un club ambitieux du non-league, avec une forte dimension communautaire et une structure en développement.",
+      source: "https://www.southshieldsfc.co.uk/our-club/"
+    },
+    "Spalding United": {
+      description: "Spalding United, surnommé les Tulips, est basé dans le Lincolnshire et joue au Sir Halley Stewart Field. Les recherches historiques du club situent désormais sa fondation en 1905, à la suite de la fusion de Fulney Institute et Spalding Victorias, plutôt qu'en 1921 comme longtemps indiqué. Le club a progressé dans les ligues régionales et a rejoint la National League North en 2026 après sa promotion. Son profil reste celui d'une structure régionale en pleine montée en puissance.",
+      source: "https://www.spaldingunited.net/a/history-9306.html"
+    },
+    "Spennymoor Town": {
+      description: "Spennymoor Town est né en 2005 après la disparition de Spennymoor United et d'Evenwood Town. Le nouveau club a repris le nom et le terrain de Brewery Field, tout en héritant d'une histoire locale plus ancienne, dont les titres et les parcours en FA Cup de Spennymoor United. Depuis sa création, il a progressé des divisions régionales jusqu'à la National League North et remporté la FA Vase en 2013. Il s'agit d'un projet non-league ambitieux, bâti sur une reconstruction.",
+      source: "https://spennymoortownfc.co.uk/spennymoor-town-fc-club-history/"
+    },
+    "Worksop Town": {
+      description: "Worksop Town est un club historique du Nottinghamshire, surnommé les Tigers et basé à Sandy Lane. Le club revendique une fondation en 1861, mais les sources historiques disponibles signalent que les preuves contemporaines de cette date sont limitées : il vaut mieux présenter cette ancienneté comme une revendication du club, et non comme un fait définitivement établi. Worksop a longtemps évolué dans les ligues régionales et a atteint le troisième tour de la FA Cup en 1955-1956. Son retour en National League North représente une étape importante pour une structure non-league traditionnelle.",
+      source: "https://www.dunstonutsfc.co.uk/documents/dunston-fc-v-worksop-town/321.pdf"
     }
   },
   accreditedTrainingCenters: {
