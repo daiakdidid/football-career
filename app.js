@@ -2018,33 +2018,26 @@ function seasonResultScreen(careerId, decisionIndex) {
       ${topbar("Conséquences")}
       <p class="eyebrow">Âge ${decision.age} ans · ${escapeHtml(decision.club)} · choix ${decisionIndex + 1}/2</p>
       <h2 class="section-title">${escapeHtml(decision.choice)}</h2>
-      <div class="consequence">${escapeHtml(formatImpact(decision.impact))}</div>
+      <div class="consequence choice-impact"><strong>Impact du choix</strong><span>${escapeHtml(formatImpact(decision.impact))}</span></div>
       ${hasSeason ? `
-        <div class="event-card season-review">
-          <h3>Bilan de la saison · ${escapeHtml(lastSeason.clubName)}</h3>
-          <p><strong>Résumé de la saison</strong><br>${escapeHtml(review.summary)}</p>
-          <p><strong>Dans les coulisses</strong><br>${escapeHtml(review.narrative)}</p>
-          <p><strong>Lecture du parcours : ${escapeHtml(careerPath.label)}</strong><br>${escapeHtml(careerPath.detail)}</p>
-          <p><strong>Étape conseillée :</strong> ${escapeHtml(careerPath.nextStep)}</p>
-          <p>${lastSeason.appearances} matchs joués sur ${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · ${lastSeason.starts} titularisations · ${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
-          <p><strong>Statut dans le groupe :</strong> ${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
-          ${lastSeason.injury ? `<p><strong>Infirmerie :</strong> ${escapeHtml(lastSeason.injury.type)} · ${lastSeason.injury.weeks} semaine(s) estimée(s) · ${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
-          <p>${lastSeason.goals} buts · ${lastSeason.assists} passes décisives · note ${lastSeason.rating}/99</p>
-          <p><strong>Confiance du staff :</strong> ${lastSeason.coachTrust ?? Math.round(career.coachTrust)}/100.</p>
-          ${renderAttributePanel(career)}
-          ${renderSeasonAttributeProgression(lastSeason)}
-          <p><strong>Point fort</strong><br>${escapeHtml(review.strength)}</p>
-          <p><strong>Point faible</strong><br>${escapeHtml(review.weakness)}</p>
-          <p><strong>Axe d'amélioration</strong><br>${escapeHtml(review.improvement)}</p>
-          ${lastSeason.developmentPath && lastSeason.developmentPath !== "Profil en construction" ? `<p><strong>Identité de jeu en construction :</strong> ${escapeHtml(lastSeason.developmentPath)}. Cette orientation résulte des choix répétés et peut favoriser ton intégration dans un rôle qui lui correspond.</p>` : ""}
-          ${lastSeason.skillGains?.length ? `<p>Progression individuelle : ${escapeHtml(lastSeason.skillGains.join(" · "))}</p>` : ""}
-          <p>${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
+        <div class="event-card season-review compact-review">
+          <h3>Bilan de saison</h3>
+          <p class="review-summary">${escapeHtml(review.summary)}</p>
+          <div class="review-stats">
+            <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
+            <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
+            <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
+          </div>
+          <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
+          <p class="review-next"><strong>À retenir :</strong> ${escapeHtml(review.improvement)}</p>
+          <p class="review-next"><strong>Pour la suite :</strong> ${escapeHtml(careerPath.nextStep)}</p>
         </div>
-        <div class="event-card career-path">
-          <h3>Quelle suite pour ta carrière ?</h3>
+        <div class="event-card career-path compact-career-path">
+          <h3>La suite</h3>
           <p>${escapeHtml(careerAdvice)}</p>
-          <p><strong>Option 1 — Rester dans ton club</strong><br>Tu conserves tes repères et tu peux essayer de gagner davantage de temps de jeu.</p>
-          ${opportunities.length ? opportunities.map(club => `<p><strong>Option — Essai à ${escapeHtml(club.name)}</strong><br>${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}. Le club évaluera ton niveau pendant l'essai.</p>`).join("") : `<p><strong>Autre piste</strong><br>Aucune invitation concrète n'est arrivée cette saison. Une demande d'observation dans un club supérieur pourra être envisagée lors des prochains choix si tes performances le justifient.</p>`}
+          <p>${opportunities.length
+            ? opportunities.map(club => `Essai possible : ${escapeHtml(club.name)} (${escapeHtml(club.level)}).`).join(" · ")
+            : "Aucune invitation concrète reçue cette saison."}</p>
         </div>
       ` : ""}
       ${completedBoth && !hasSeason
