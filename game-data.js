@@ -115,7 +115,7 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Bristol", region: "South West", country: "Angleterre", clubs: ["Bristol City", "Bristol Rovers", "Bath City"], academies: [{ name: "Bristol City", level: "Championship · academy", stadium: "Ashton Gate" }] },
     { city: "London", region: "Greater London", country: "Angleterre", clubs: ["Arsenal", "Chelsea", "West Ham United"], academies: [{ name: "Arsenal", level: "Premier League · academy", stadium: "Emirates Stadium" }, { name: "Chelsea", level: "Premier League · academy", stadium: "Stamford Bridge" }] },
     { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Liverpool FC", "Everton", "Tranmere Rovers"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
-    { city: "Boulogne-Billancourt", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AC Boulogne-Billancourt"], clubDetails: { "AC Boulogne-Billancourt": { minAge: 6, youthCompetition: "École de football labellisée FFF ; équipes de jeunes, garçons et filles", seniorCompetition: "Régional · compétitions Ligue (selon équipe)", reputation: 31, source: "https://www.acbb.fr/football/" } } },
+    { city: "Boulogne-Billancourt", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AC Boulogne-Billancourt"], clubDetails: { "AC Boulogne-Billancourt": { minAge: 6, youthCompetition: "École de football labellisée FFF ; équipes de jeunes, garçons et filles", seniorCompetition: "Régional · compétitions Ligue (selon équipe)", reputation: 31, source: "https://www.acbb.fr/football/football/" } } },
     { city: "Clamart", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CSM Clamart Football"], clubDetails: { "CSM Clamart Football": { minAge: 6, youthCompetition: "Équipes de jeunes engagées en compétitions District", reputation: 23, source: "https://www.csmclamartfoot.com/" } } },
     { city: "Rueil-Malmaison", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Rueil-Malmaison"], clubDetails: { "FC Rueil-Malmaison": { minAge: 5, youthCompetition: "Baby-foot et école de football dès 5 ans ; pôles U9 à seniors, équipes U16 R2 et U18 R3", reputation: 30, source: "https://fcrueil92.fr/creneaux-dentraintements" } } },
     { city: "Viroflay", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["USM Viroflay"], clubDetails: { "USM Viroflay": { minAge: 16, seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 17, source: "https://paris-idf.fff.fr/" } } },
@@ -127,7 +127,7 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Drancy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Jeanne d'Arc de Drancy"], clubDetails: { "Jeanne d'Arc de Drancy": { minAge: 16, youthCompetition: "Équipe U18 engagée en Coupe Gambardella 2026-2027", reputation: 27, source: "https://paris-idf.fff.fr/simple/" } } },
     { city: "Gagny", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Gagny"], clubDetails: { "FC Gagny": { minAge: 14, youthCompetition: "U16 Départemental 1 et U20 Régional 3 recensés en 2026-2027", seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 22, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/2b60be984ee00405ba50a01aecab2f24.pdf" } } },
     { city: "Ivry-sur-Seine", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Ivry Football"], clubDetails: { "US Ivry Football": { minAge: 6, youthCompetition: "École de football et préformation ; équipes jeunes et seniors", reputation: 27, source: "https://www.usivryfoot.com/" } } },
-    { city: "Saint-Maur-des-Fossés", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["VGA Saint-Maur Football"], clubDetails: { "VGA Saint-Maur Football": { minAge: 5, youthCompetition: "École de football dès 5 ans ; jeunes, seniors et vétérans", reputation: 28, source: "https://www.vga-fr.org/sections/football-masculin/" } } },
+    { city: "Saint-Maur-des-Fossés", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["VGA Saint-Maur Football"], clubDetails: { "VGA Saint-Maur Football": { minAge: 5, youthCompetition: "École de football dès 5 ans ; jeunes, seniors et vétérans", reputation: 28, source: "https://www.vga-fr.org/sections/football-masculin/sections/football-masculin/" } } },
     { city: "Pontault-Combault", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["UMS Pontault-Combault"], clubDetails: { "UMS Pontault-Combault": { minAge: 15, youthCompetition: "Équipe U16 Régional 3 recensée en 2026-2027", reputation: 23, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/e8441e8d7aa02e15424e2d535199c2bd.pdf" } } },
     { city: "Franconville", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Franconville"], clubDetails: { "FC Franconville": { minAge: 5, youthCompetition: "Baby-foot 3-5 ans en gymnase ; football dès 6 ans", reputation: 26, source: "https://www.ville-franconville.fr/fiche-annuaire/football-club-de-franconville/" } } },
     { city: "Saint-Brice-sous-Forêt", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Saint-Brice FC"], clubDetails: { "Saint-Brice FC": { minAge: 5, youthCompetition: "École de football U6 jusqu'aux seniors et anciens", seniorCompetition: "Régional 1 (équipe fanion, source club)", reputation: 30, source: "https://saintbricefc.fr/club" } } },
@@ -2059,27 +2059,27 @@ window.FOOTBALL_GAME_DATA = {
     },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
-      source: "https://www.acbb.fr/"
+      source: "https://www.acbb.fr/football/"
     },
     "CSM Clamart Football": {
       description: "Fondé en 1945, le CSM Clamart est une association affiliée à la FFF, avec des sections de jeunes, féminines et seniors. Le club signale une forte demande et des capacités garçons complètes dans plusieurs catégories pour la campagne 2026-2027 : l’accueil doit donc être vérifié avant de considérer cette option comme disponible.",
-      source: "https://www.csmclamartfootball.fr/"
+      source: "https://www.csmclamartfoot.com/"
     },
     "CS Brétigny Football": {
       description: "Fondé en 1905, le CS Brétigny est un club amateur de référence en matière de formation, avec une école de football ouverte aux enfants dans la limite des places disponibles. Il dispose d’équipes de jeunes à des niveaux régionaux et nationaux et a noué un partenariat avec l’AJ Auxerre. L’accès aux groupes les plus compétitifs passe par des évaluations et une sélection : l’école de foot n’est pas une entrée automatique dans les équipes élite.",
-      source: "https://www.csbrétigny-football.fr/"
+      source: "https://www.csbretignyfootball.fr/"
     },
     "US Ivry Football": {
       description: "L'US Ivry Football est un club amateur implanté à Ivry-sur-Seine, avec une présence dans les compétitions franciliennes. Le club s'inscrit dans un bassin de recrutement dense au sud-est de Paris. L'intégration et le temps de jeu dépendent de la catégorie et des effectifs de la saison.",
-      source: "https://www.usivryfootball.com/"
+      source: "https://www.usivryfoot.com/"
     },
     "Saint-Brice FC": {
       description: "Fondé en 1973, le Saint-Brice FC est un club amateur du Val-d'Oise qui annonce un parcours allant de l'école de football aux seniors et aux anciens. Son équipe fanion évolue en Régional 1 selon les informations du club : cela décrit le niveau senior, pas celui de toutes les équipes de jeunes.",
-      source: "https://www.saintbricefc.fr/"
+      source: "https://saintbricefc.fr/club"
     },
     "FC Franconville": {
       description: "Le FC Franconville est un club amateur du Val-d’Oise basé au stade Jean-Rolland. La ville indique un baby-foot en gymnase pour les 3-5 ans et une pratique football à partir de 6 ans. Les équipes et créneaux doivent être vérifiés selon l’âge et la catégorie.",
-      source: "https://www.fcfranconville.com/"
+      source: "https://www.ville-franconville.fr/fiche-annuaire/football-club-de-franconville/"
     },
     "FC Gagny": {
       description: "Le FC Gagny est un club de Seine-Saint-Denis présent dans les compétitions de district et de Ligue. Les documents officiels de la Ligue recensent notamment une équipe U20 en Régional 3 et une équipe senior en District 2 pour 2026-2027. Ces niveaux concernent des équipes précises et ne préjugent pas du niveau des plus jeunes.",
@@ -2111,7 +2111,7 @@ window.FOOTBALL_GAME_DATA = {
     },
     "VGA Saint-Maur Football": {
       description: "La VGA Saint-Maur est une association omnisports fondée en 1919. Sa section football dispose d’une école de football qui accueille les enfants dès 5 ans, de catégories jeunes, seniors et vétérans. Le club annonce plusieurs centaines de jeunes pratiquants ; l’effectif important permet plusieurs niveaux de pratique, mais l’affectation dépend de l’âge et des places disponibles.",
-      source: "https://www.vga-fr.org/"
+      source: "https://www.vga-fr.org/sections/football-masculin/"
     },
     "UMS Pontault-Combault": {
       description: "L'UMS Pontault-Combault est un club de Seine-et-Marne recensé dans les compétitions de la Ligue de Paris Île-de-France. Son ancrage local en fait une option de proximité pour les joueurs du secteur, sans présumer du niveau de chaque catégorie.",
