@@ -2405,15 +2405,13 @@ function renderSeasonDecisionImpact(season) {
   const decisions = (season?.decisionChoices || []).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
   if (!decisions.length) return '<div class="event-card season-decision-impact"><h3>Tes choix</h3><small>Aucun effet détaillé enregistré.</small></div>';
   const labels = {control:"contrôle",technique:"technique",passing:"passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente",kicking:"jeu au pied",command:"commandement"};
-  const before = season.attributesBefore || {};
-  const after = season.attributesAfter || season.attributes || {};
   const cards = decisions.map((decision,index) => {
     const skills = Object.keys(decision.skills || {});
-    const changes = skills.map(key=>({key,delta:Math.round(((Number(after[key]||0)-Number(before[key]||0))/5)*10)/10})).filter(item=>item.delta>0).sort((a,b)=>b.delta-a.delta);
-    const outcome = changes.length
-      ? changes.slice(0,2).map(item=>'+'+item.delta+'/20 '+(labels[item.key]||item.key)).join(' · ')
-      : 'Pas de progression mesurable';
-    return '<div class="decision-impact-row"><strong>Choix '+(index+1)+'</strong><span>'+escapeHtml(decision.choice||decision.title||'Choix enregistré')+'</span><small>'+escapeHtml(outcome)+'</small></div>';
+    const focus = skills.length ? skills.slice(0,3).map(key=>labels[key]||key).join(' · ') : '';
+    const impact = formatImpact(decision.impact || {});
+    return '<div class="decision-impact-row"><strong>Choix '+(index+1)+'</strong><span>'+escapeHtml(decision.choice||decision.title||'Choix enregistré')+'</span>'+
+      (focus ? '<small>Axes : '+escapeHtml(focus)+'</small>' : '')+
+      (impact ? '<small>'+escapeHtml(impact)+'</small>' : '')+'</div>';
   }).join('');
   return '<div class="event-card season-decision-impact"><h3>Effet de tes choix</h3>'+cards+'</div>';
 }
@@ -4359,7 +4357,7 @@ function simulateSeasonScreen(careerId) {
     storyEvent: storyEvent ? { id: storyEvent.id, title: storyEvent.title, text: storyEvent.text } : null,
     storyEventChoice: null,
     decisions: decisions.map(item => item.choice),
-    decisionChoices: decisions.map(item => ({ index:item.index, title:item.choice, choiceId:item.choiceId || null, impact:item.impact || {}, target:item.target || null })),
+    decisionChoices: decisions.map(item => ({ index:item.index, title:item.choice, choiceId:item.choiceId || null, skills:item.skills || {}, impact:item.impact || {}, target:item.target || null })),
     seasonTarget: seasonTarget ? { ...seasonTarget, achieved:targetAchieved } : null
   };
   const participationForMarket = appearances / Math.max(1, baseMatches);
