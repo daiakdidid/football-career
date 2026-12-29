@@ -389,6 +389,32 @@ function getFrenchAmateurRegion(region) {
   return Object.entries(regions).find(([, departments]) => departments.includes(region))?.[0] || null;
 }
 
+function getRandomStartCities(scope) {
+  const countryByScope = {
+    "random-france": "France",
+    "random-england": "Angleterre",
+    "random-italy": "Italie",
+    "random-spain": "Espagne",
+    "random-germany": "Allemagne"
+  };
+  const countries = scope === "random-big-five"
+    ? bigFive
+    : countryByScope[scope] ? [countryByScope[scope]] : [];
+  return countries.flatMap(country =>
+    (cityDirectory[country] || []).map(city => ({
+      city: city.city, region: city.region, country
+    }))
+  );
+}
+window.getRandomStartCities = getRandomStartCities;
+
+function getFirstClubLocationLabel(club, career) {
+  if (club.distanceKm != null) return `À ${club.distanceKm} km`;
+  if (club.locationPrecision === "city") return `Dans ${club.city || career.location?.city}`;
+  if (club.city && !club.city.startsWith("Secteur ")) return `Ville du club : ${club.city}`;
+  return `Bassin régional : ${career.location?.region || "non précisé"}`;
+}
+
 function cityToLocation(city) {
   const existing = locations.find(location =>
     location.city.toLocaleLowerCase() === city.city.toLocaleLowerCase() &&
@@ -614,12 +640,7 @@ function createScreen() {
     }
     const mode = locationKind === "city" ? "city" : randomScope.value;
     let candidates = locations;
-    if (mode === "random-france") candidates = playableByCountry.France;
-    if (mode === "random-england") candidates = playableByCountry.Angleterre;
-    if (mode === "random-italy") candidates = playableByCountry.Italie;
-    if (mode === "random-spain") candidates = playableByCountry.Espagne;
-    if (mode === "random-germany") candidates = playableByCountry.Allemagne;
-    if (mode === "random-big-five") candidates = allCities;
+    if (mode.startsWith("random-")) candidates = getRandomStartCities(mode);
     if (mode === "city") {
       candidates = (playableByCountry[cityCountry.value] || []).filter(city => city.city === startCity.value);
     }
@@ -946,17 +967,23 @@ function originStoryScreen(careerId) {
   const fullName = career.player.firstName + " " + career.player.lastName;
   const age = career.age;
   const city = career.location?.city || career.player.birthCity;
+  const country = career.location?.country || "";
+  const regionalSearch = career.location?.clubsPrecision !== "city";
   const opening = age <= 7
     ? "À " + age + " ans, " + fullName + " vit à " + city + ". Il a envie de découvrir le football en club."
     : age <= 12
       ? fullName + " a " + age + " ans et vit à " + city + ". Il veut rejoindre une équipe et apprendre à jouer en club."
       : fullName + " a " + age + " ans et vit à " + city + ". Il veut commencer le football en club et trouver sa place dans une équipe.";
+  const clubSearchNote = regionalSearch
+    ? "Les clubs disponibles sont issus du bassin régional référencé. Leur commune d'implantation est indiquée pour éviter de les confondre avec un club local."
+    : "Les clubs de la ville et les clubs voisins recensés seront proposés, avec leur commune ou leur distance lorsqu'elle est connue.";
   app.innerHTML = '<section class="screen">' +
     topbar("Début de carrière") +
-    '<p class="eyebrow">Chapitre 1 · ' + age + ' ans · ' + escapeHtml(city) + '</p>' +
+    '<p class="eyebrow">Chapitre 1 · ' + age + ' ans · ' + escapeHtml(city) + (country ? ' · ' + escapeHtml(country) : '') + '</p>' +
     '<h2 class="section-title">Son envie : jouer au football</h2>' +
     '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3><p>' + escapeHtml(opening) + '</p>' +
-    '<p><strong>Parent :</strong> « On va regarder les clubs près de chez nous. Tu choisiras. »</p></div>' +
+    '<p><strong>Parent :</strong> « On va regarder les clubs du coin et du secteur. Tu choisiras selon le niveau et le trajet. »</p>' +
+    '<p class="field-hint">' + escapeHtml(clubSearchNote) + '</p></div>' +
     '<button class="primary-button" data-action="show-first-clubs">Voir les clubs</button></section>';
 }
 function clubSelectionScreen(careerId, firstClub = false) {
@@ -976,7 +1003,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             ${firstClub
-              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong><span class="first-club-location">${escapeHtml(getFirstClubLocationLabel(club, career))}</span></span>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
