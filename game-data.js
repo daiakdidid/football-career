@@ -2509,6 +2509,14 @@ window.FOOTBALL_GAME_DATA = {
       description: "Le FC Blanc-Chartreux est un club du 4e arrondissement qui utilise le stade Sainte-Élisabeth. Le référentiel 2026-2027 recense dix équipes, avec plusieurs catégories masculines de U12 à U17 et une équipe féminine U14-U15. La structure propose un parcours de jeunes plus étendu que les petits clubs à une seule catégorie.",
       source: "https://monpetitclub.fr/clubs/fc-blanc-chartreux-179845/"
     },
+    "SMUC": {
+      description: "Le Stade Marseillais Université Club, fondé en 1923, est un club omnisports historique du 8e arrondissement. Sa section football annonce plus de 720 licenciés, une équipe senior en Régional 1, des équipes de jeunes de U5 à U20 et plusieurs sites d'entraînement (Jean-Bouin, Flotte, Michelier et Luminy). Le club combine formation et compétition à un niveau amateur exigeant ; son volume d'effectifs et ses détections signifient que l'intégration dans un groupe compétitif n'est pas automatique.",
+      source: "https://www.smuc.fr/smuc-football"
+    },
+    "USCRM": {
+      description: "L'USCRM est une association sportive, artistique et culturelle implantée dans le secteur de La Rouvière, dans le 9e arrondissement. Sa section football annonce une pratique FFF, des équipes allant des U6 aux U19 et seniors, des stages pendant les vacances et un fonctionnement ouvert à tous les niveaux. C'est une option associative de proximité ; le groupe accessible dépend de l'âge et des effectifs.",
+      source: "https://www.uscrm.fr/activites-sportives/football/"
+    },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
       source: "https://www.acbb.fr/football/"
