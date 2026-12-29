@@ -211,6 +211,22 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
   };
 }
 
+function getScoringDifficultyFactor(age, clubReputation = 20) {
+  const ageNumber = Math.max(5, Number(age) || 5);
+  // Les défenses sont moins structurées chez les plus jeunes ; organisation,
+  // vitesse de jeu et densité athlétique augmentent avec l'âge.
+  const defensiveMaturity = ageNumber <= 7 ? 1.10
+    : ageNumber <= 10 ? 1.07
+      : ageNumber <= 14 ? 1.03
+        : ageNumber <= 17 ? 0.99
+          : ageNumber <= 21 ? 0.95
+            : ageNumber <= 28 ? 0.92 : 0.90;
+  // Les adversaires des compétitions les plus relevées ferment mieux les espaces.
+  const competitionDefence = clamp(1.06 - Math.max(0, Number(clubReputation || 0) - 20) * 0.0025, 0.88, 1.06);
+  return Math.round(defensiveMaturity * competitionDefence * 1000) / 1000;
+}
+window.getScoringDifficultyFactor = getScoringDifficultyFactor;
+
 function getPositionAttributeWeights(position) {
   const profiles = {
     "Attaquant": { finishing: 0.24, pace: 0.14, acceleration: 0.12, dribbling: 0.14, technique: 0.10, control: 0.08, vision: 0.08, composure: 0.06, aerial: 0.02, positioning: 0.02 },
@@ -2871,6 +2887,7 @@ function simulateSeasonScreen(careerId) {
           : age <= 17 ? 1.12
             : age <= 21 ? 0.92
               : age <= 28 ? 0.78 : 0.68;
+  const defensiveDifficultyFactor = getScoringDifficultyFactor(age, clubReputation);
   const levelScoringFactor = clamp(0.9 + (ratingBefore - clubReputation) * 0.012, 0.58, 1.28);
   const goalBaseRate = position === "Attaquant" ? 0.135
     : position === "Milieu" ? 0.045
@@ -2900,14 +2917,14 @@ function simulateSeasonScreen(careerId) {
     "Profil polyvalent": { goals: 1, assists: 1 }
   };
   const specialtyRates = specialtyRateFactors[specialty?.name] || { goals: 1, assists: 1 };
-  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
+  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
     (position === "Attaquant" ? paceFactor : 1) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, age <= 6 ? 0.38 : 0.32);
-  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
+  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
     traitFactor("Dribbleur", 1.035), 0.001, age <= 6 ? 0.30 : 0.22);
