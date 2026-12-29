@@ -56,16 +56,19 @@ window.FOOTBALL_GAME_DATA = {
       // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
       clubDetails: {
         "Cavigal Nice Sports Football": {
-          seniorCompetition: null,
-          youthCompetition: "U17 National · U19 National · U15 Régional"
+          minAge: 5, maxAge: 19, seniorCompetition: null,
+          youthCompetition: "École de football U5 à U19 ; équipes féminines, régionales et nationales. Club formateur niçois reconnu",
+          reputation: 48, source: "https://associations.nicecotedazur.org/organizations/cavigal-nice-sports-football?sub_city_key=reset"
         },
         "ASPTT Nice": {
-          seniorCompetition: "Seniors D4 District",
-          youthCompetition: "U12 · U13 · U14 · U15, niveaux District"
+          minAge: 6, seniorCompetition: "Seniors D4 District",
+          youthCompetition: "École de football ; accueil des joueurs extérieurs ; U10, U11, U12 et U14 en 2026-2027 ; section féminine",
+          reputation: 31, source: "https://nice.asptt.com/activity/football/"
         },
         "Gazelec Sports Nice": {
-          seniorCompetition: "Seniors D3 District",
-          youthCompetition: "U12 · U13 · U15, niveaux District"
+          minAge: 5, seniorCompetition: "Seniors D3 District",
+          youthCompetition: "Accueil dès 5 ans ; débutants U6 à U9, jeunes jusqu'aux seniors ; plus de 350 licenciés annoncés",
+          reputation: 34, source: "https://www.gazelec06.org/les-activites/football/"
         },
         "Entente Saint-Sylvestre Nice Nord": {
           minAge: 11,
@@ -80,10 +83,9 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
         },
         "Montet Bornala Club de Nice": {
-          minAge: 11,
-          maxAge: 18,
-          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
-          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
+          minAge: 11, maxAge: 18, reputation: 26,
+          youthCompetition: "U12 et U13 recensés en 2026-2027 ; club niçois historique fondé en 1927",
+          source: "https://sports.nice.fr/club/montet-bornala-club-football/"
         }
       },
       // L'OGC Nice est une structure de formation distincte des clubs amateurs.
@@ -349,6 +351,10 @@ window.FOOTBALL_GAME_DATA = {
   // Les informations historiques ne doivent pas être interprétées comme une garantie
   // du niveau actuel ni comme une promesse de temps de jeu.
   clubProfiles: {
+    "Cavigal Nice Sports Football": { description: "Fondé en 1943, le Cavigal est l'un des clubs formateurs historiques de Nice. Son école de football va des U5 aux U19 et le club compte des équipes féminines ainsi que des équipes engagées aux niveaux régional et national. Les groupes les plus performants sont sélectifs et une première inscription ne garantit pas une place en équipe nationale.", source: "https://associations.nicecotedazur.org/organizations/cavigal-nice-sports-football?sub_city_key=reset" },
+    "ASPTT Nice": { description: "L'ASPTT Nice Côte d'Azur est une association omnisports fondée en 1920 et ouverte à tous. Sa section football propose une école de football, des catégories U10, U11, U12 et U14, ainsi qu'une section féminine. Le club distingue les pratiques avec et sans compétition ; les catégories effectivement ouvertes dépendent de la saison.", source: "https://nice.asptt.com/activity/football/" },
+    "Gazelec Sports Nice": { description: "Gazelec Sports Nice annonce accueillir les enfants dès 5 ans, des débutants U6 à U9 jusqu'aux seniors. Le club revendique plus de 350 licenciés par saison et met en avant une pratique associant plaisir, valeurs sociales et compétition. C'est une structure de proximité importante dans les quartiers Est de Nice.", source: "https://www.gazelec06.org/les-activites/football/" },
+    "Montet Bornala Club de Nice": { description: "Créé en 1927, le Montet Bornala est une association niçoise historique fondée sur le bénévolat et le sport pour tous. Les données fédérales récentes recensent des équipes U12 et U13 ainsi que des seniors. Il constitue une option de club amateur de proximité, sans filière élite documentée.", source: "https://sports.nice.fr/club/montet-bornala-club-football/" },
     "AS des Moulins": { description: "AS des Moulins est un club amateur niçois affilié à la FFF, basé au stade du Stadium, route de Grenoble. Pour 2026-2027, il engage six équipes, dont U12/U13, U14 et des équipes féminines jeunes et seniors. Les données disponibles ne confirment pas une catégorie d'accueil avant U12.", source: "https://monpetitclub.fr/clubs/as-des-moulins-123318/" },
     "Cercle Artistique Sportif des Eaux": { description: "Le Cercle Artistique Sportif des Eaux est un club amateur niçois affilié à la FFF. En 2026-2027, il engage 13 équipes, dont plusieurs équipes U12 à U16 et des catégories féminines. Ses terrains sont répartis entre le Ray, le Forum et la Lauvette.", source: "https://monpetitclub.fr/clubs/cerc-art-s-des-eaux-21325/" },
     "Entente Saint-Sylvestre Nice Nord": { description: "L'Entente Saint-Sylvestre Nice Nord est un club niçois affilié à la FFF. Les données 2026-2027 recensent vingt équipes, avec plusieurs groupes jeunes U12 à U19, des équipes féminines et des seniors en Régional 2. C'est une structure amateur de taille importante, sans garantie d'intégration dans son groupe le plus élevé.", source: "https://monpetitclub.fr/clubs/ent-st-sylvestre-nn-1787/" },
