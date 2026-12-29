@@ -2007,7 +2007,7 @@ function seasonResultScreen(careerId, decisionIndex) {
       <div class="consequence choice-impact"><strong>Impact du choix</strong><span>${escapeHtml(formatImpact(decision.impact))}</span></div>
       ${hasSeason ? `
         <div class="event-card season-review compact-review">
-          <h3>Bilan de saison</h3>
+          <h3>Bilan de la saison</h3>
           <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\s+/)[0])}</p>
           <div class="review-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
