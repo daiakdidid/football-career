@@ -100,7 +100,14 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["LOSC Lille", "Iris Club de Croix", "Wasquehal Football"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
-        { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Olympique de Marseille","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme"], clubDetails:  {
+        { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Olympique de Marseille","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme","ASC Vivaux Sauvagere","AS Busserine","US St Barthelemy","SP Club Kartala","Grand Saint Barthelemy","ASM Saint Loup 10ème"], clubDetails:  {
+      "ASC Vivaux Sauvagere": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 5 équipes", reputation: 23, source: "https://monpetitclub.fr/clubs/asc-vivaux-sauvagere-170069/" },
+      "AS Busserine": { minAge: 10, youthCompetition: "Équipes U12-U13 à U18 recensées en 2026-2027 ; 8 équipes", reputation: 26, source: "https://monpetitclub.fr/clubs/as-busserine-179863/" },
+      "US St Barthelemy": { minAge: 10, youthCompetition: "Équipes U12-U13 et U14 ; seniors Départemental 3 recensés en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/us-st-barthelemy-13073/" },
+      "SP Club Kartala": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U15 ; 6 équipes au total en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/sp-club-kartala-146761/" },
+      "Grand Saint Barthelemy": { minAge: 10, youthCompetition: "11 équipes recensées en 2026-2027, du U13 aux seniors ; plusieurs terrains dans le 14e", reputation: 28, source: "https://monpetitclub.fr/clubs/grand-saint-barthelemy-199347/" },
+      "ASM Saint Loup 10ème": { minAge: 10, youthCompetition: "15 équipes recensées en 2026-2027, de U12 aux seniors ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/asm-saint-loup-10eme-19841/" },
+
       "FC Le Parc": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U16 recensées en 2026-2027 ; 7 équipes au total", reputation: 24, source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/" },
       "SC Cayolle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et féminines ; seniors en Régional 2 recensés en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/" },
       "SO Caillolais": { minAge: 10, youthCompetition: "Équipes U12, U14, U16 et U18 ; U18 Régional 1 recensé en 2026-2027", reputation: 32, source: "https://monpetitclub.fr/clubs/so-caillolais-1752/" },
@@ -2450,6 +2457,30 @@ window.FOOTBALL_GAME_DATA = {
     "AS La Delorme": {
       description: "L’AS La Delorme est un club du 15e arrondissement, implanté au stade Rive-Verte. Le référentiel FFF 2026-2027 recense une équipe U12-U13. Il s’agit d’une structure de proximité avec une catégorie jeune identifiée.",
       source: "https://monpetitclub.fr/clubs/as-la-delorme-25048/"
+    },
+    "ASC Vivaux Sauvagere": {
+      description: "L’ASC Vivaux Sauvagère est un club amateur du 10e arrondissement, basé au stade Hubert-Moruzzo. Le référentiel FFF 2026-2027 recense cinq équipes de U12-U13 à U16-U17. Le club propose un parcours jeune identifié, sans preuve d’école de football U6-U9 dans cette liste.",
+      source: "https://monpetitclub.fr/clubs/asc-vivaux-sauvagere-170069/"
+    },
+    "AS Busserine": {
+      description: "L’AS Busserine est un club du 15e arrondissement qui joue au stade Hamada-Jambay, dans le secteur de Saint-Barthélemy. Le référentiel 2026-2027 recense huit équipes, des U12-U13 jusqu’aux U18. La structure est ancrée dans le nord de Marseille.",
+      source: "https://monpetitclub.fr/clubs/as-busserine-179863/"
+    },
+    "US St Barthelemy": {
+      description: "L’US Saint-Barthélemy est un club du 14e arrondissement, qui utilise notamment le stade Georges-Philibert et le gymnase Busserine. Le référentiel 2026-2027 recense des équipes U12-U13 et U14, ainsi qu’une équipe senior en Départemental 3.",
+      source: "https://monpetitclub.fr/clubs/us-st-barthelemy-13073/"
+    },
+    "SP Club Kartala": {
+      description: "Le SP Club Kartala est un club du 3e arrondissement, qui utilise plusieurs installations dans les 3e, 13e et 15e arrondissements, dont les stades de l’Oasis et Henri-Lucchesi. Le référentiel 2026-2027 recense des équipes U12-U13, U14 et U15, ainsi que des seniors.",
+      source: "https://monpetitclub.fr/clubs/sp-club-kartala-146761/"
+    },
+    "Grand Saint Barthelemy": {
+      description: "Grand Saint-Barthélemy est un club associatif du 14e arrondissement, lié au Centre social Agora. Le référentiel FFF 2026-2027 recense onze équipes, du U13 aux seniors, sur plusieurs installations du secteur, notamment les stades Canet-Floride, Georges-Philibert et Rive-Verte.",
+      source: "https://monpetitclub.fr/clubs/grand-saint-barthelemy-199347/"
+    },
+    "ASM Saint Loup 10ème": {
+      description: "L’ASM Saint-Loup 10ème est un club du 10e arrondissement, basé au stade Saint-Loup. Le référentiel 2026-2027 recense quinze équipes, de U12 aux seniors, avec une section féminine et plusieurs catégories jeunes. Le club offre un environnement associatif étoffé dans le sud-est de la ville.",
+      source: "https://monpetitclub.fr/clubs/asm-saint-loup-10eme-19841/"
     },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
