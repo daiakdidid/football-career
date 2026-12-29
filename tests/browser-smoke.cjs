@@ -645,11 +645,19 @@ const { chromium } = require("playwright");
       };
       profile.player.attributes = buildInitialAttributes(profile);
       const ratings = getAttributeRatings(profile);
+      const neutralAttacker = { pace: 40, acceleration: 40, dribbling: 40, agility: 40, finishing: 40, control: 40, technique: 40, passing: 40, vision: 40, positioning: 40, composure: 40, power: 40, aerial: 40, defending: 40 };
+      const boostedAttacker = buildInitialAttributes({ talent: 50, player: { position: "Attaquant", qualities: ["Rapide", "Dribbleur"] } });
       return {
         checks,
         selectedRows: ratings.filter(item => item.chosenBy.length > 0).map(item => item.key),
         pace: ratings.find(item => item.key === "pace"),
-        dribbling: ratings.find(item => item.key === "dribbling")
+        dribbling: ratings.find(item => item.key === "dribbling"),
+        neutralStyle: getPositionSpecialty("Attaquant", neutralAttacker)?.name,
+        boostedStyle: getPositionSpecialty("Attaquant", boostedAttacker)?.name,
+        neutralFit: getPositionSkillFit("Attaquant", neutralAttacker),
+        boostedFit: getPositionSkillFit("Attaquant", boostedAttacker),
+        neutralPerformance: getAttributePerformanceFactors(neutralAttacker),
+        boostedPerformance: getAttributePerformanceFactors(boostedAttacker)
       };
     });
     const weakStartingAtouts = startingStrengths.checks.filter(item => item.gainOn20 < 2.4);
@@ -657,7 +665,11 @@ const { chromium } = require("playwright");
         !startingStrengths.selectedRows.includes("pace") ||
         !startingStrengths.selectedRows.includes("dribbling") ||
         !startingStrengths.pace.chosenBy.includes("Rapide") ||
-        !startingStrengths.dribbling.chosenBy.includes("Dribbleur")) {
+        !startingStrengths.dribbling.chosenBy.includes("Dribbleur") ||
+        startingStrengths.boostedPerformance.pace <= startingStrengths.neutralPerformance.pace ||
+        startingStrengths.boostedPerformance.dribbling <= startingStrengths.neutralPerformance.dribbling ||
+        startingStrengths.boostedFit <= startingStrengths.neutralFit ||
+        startingStrengths.boostedStyle !== "Ailier") {
       throw new Error("Chaque atout choisi doit créer une différence visible d'au moins 2,4/20 et être identifié dans la fiche compétences : " + JSON.stringify(startingStrengths));
     }
     const progressionModel = await page.evaluate(() => {
