@@ -840,15 +840,17 @@ function clubSelectionScreen(careerId, firstClub = false) {
       <div class="club-list">
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
-            <span>
-              <strong>${escapeHtml(club.name)}</strong>
-              <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
-            </span>
-            <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
-            <small class="club-profile">${firstClub ? `<strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong>` : escapeHtml(getClubProfileDescription(career, club))}</small>
-            ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null)) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null))}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
-            <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
-            ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
+            ${firstClub
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
+              : `<span>
+                  <strong>${escapeHtml(club.name)}</strong>
+                  <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
+                </span>
+                <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
+                <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
+                ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null)) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null))}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
+                <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
+                ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}`}
           </button>
         `).join("")}
       </div>
@@ -1797,21 +1799,76 @@ function seasonDecisionScreen(careerId, decisionIndex) {
 }
 
 function getConciseChoiceDetail(choice) {
+  const conciseDetails = {
+    "train-control":"Contrôle orienté et passe.",
+    "train-dribble":"Dribble et changements de direction.",
+    "train-pass":"Passes courtes et prise d'information.",
+    "train-games":"Jeux réduits et décisions avec ballon.",
+    "train-finish":"Choix et précision dans la zone de finition.",
+    "train-vision":"Repérer partenaires et espaces.",
+    "train-defend":"Placement et récupération du ballon.",
+    "train-weak-foot":"Gestes simples des deux pieds.",
+    "train-pace":"Démarrages et premiers mètres.",
+    "train-stamina":"Répéter les efforts progressivement.",
+    "train-balance":"Équilibre et protection du ballon.",
+    "train-recovery":"Mieux récupérer entre les séances.",
+    "train-role":"Déplacements et gestes de ton poste.",
+    "train-versatile":"Découvrir d'autres rôles.",
+    "train-composure":"Décider calmement sous pression.",
+    "train-coordination":"Appuis et coordination.",
+    "target-goals":"Un objectif de buts adapté à ton âge.",
+    "target-assists":"Créer des occasions pour tes partenaires.",
+    "target-starter":"Gagner progressivement du temps de jeu.",
+    "target-consistency":"Enchaîner des prestations régulières.",
+    "team-pass":"Privilégier la bonne passe.",
+    "team-defend":"Aider l'équipe sans ballon.",
+    "team-talk":"Mieux communiquer sur le terrain.",
+    "team-reliable":"Respecter les consignes et limiter les erreurs.",
+    "challenge-goals":"Progresser dans la zone de finition.",
+    "challenge-training":"Convaincre le coach à l'entraînement.",
+    "challenge-adapt":"Dépanner à un autre poste si besoin.",
+    "challenge-patience":"Consolider tes bases sans brûler les étapes.",
+    "step-goals":"Un repère personnel de progression.",
+    "step-assists":"Améliorer la dernière passe.",
+    "step-ready":"Être prêt quand l'équipe a besoin de toi.",
+    "step-level":"Évaluer les possibilités de niveau supérieur.",
+    "keeper-reflexes":"Réactions courtes sur tirs rapprochés.",
+    "keeper-handling":"Capter ou repousser au bon moment.",
+    "keeper-footwork":"Appuis et déplacements dans le but.",
+    "keeper-distribution":"Relances courtes et longues.",
+    "keeper-diving":"Impulsion et qualité des plongeons.",
+    "keeper-command":"Organiser et guider la défense.",
+    "keeper-positioning":"Placement et lecture de l'angle de tir.",
+    "keeper-composure":"Rester lucide après une erreur."
+  };
+  if (conciseDetails[choice.id]) return conciseDetails[choice.id];
   const text = String(choice.detail || "").trim();
   if (!text) return "";
-  const firstSentence = text.split(/(?<=[.!?])\s+/)[0];
-  if (firstSentence.length <= 78) return firstSentence;
-  return firstSentence.slice(0, 75).trimEnd() + "…";
+  const firstSentence = text.split(/(?<=[.!?])\\s+/)[0];
+  if (firstSentence.length <= 66) return firstSentence;
+  const words = firstSentence.split(/\\s+/);
+  let result = "";
+  for (const word of words) {
+    if ((result + " " + word).trim().length > 63) break;
+    result = (result + " " + word).trim();
+  }
+  return result ? result + "…" : firstSentence.slice(0, 60).trimEnd() + "…";
 }
-
 function formatChoiceDetails(choice) {
   const skillLabels = { control:"contrôle", technique:"technique", passing:"passes", pace:"vitesse", power:"puissance", stamina:"endurance", finishing:"finition", defending:"défense", vision:"vision", reflexes:"réflexes", handling:"prises de balle", diving:"plongeons", positioning:"placement", kicking:"jeu au pied", command:"communication", agility:"agilité", dribbling:"dribble", acceleration:"accélération", composure:"sang-froid", aerial:"jeu aérien" };
-  const skills = Object.entries(choice.skills || {}).map(([key, value]) => (skillLabels[key] || key) + " +" + value).join(" · ");
-  const impact = formatImpact(choice.impact || {});
-  return (skills ? '<small class="choice-effect">Qualités : ' + escapeHtml(skills) + '</small>' : '') +
-    (impact ? '<small class="choice-effect">Effets : ' + escapeHtml(impact) + '</small>' : '');
-}
-function getDevelopmentIdentity(career) {
+  const skills = [...new Set(Object.keys(choice.skills || {}).map(key => skillLabels[key] || key))];
+  const effects = choice.impact || {};
+  const effectLabels = [];
+  if (effects.playingTime) effectLabels.push("temps de jeu");
+  if (effects.confidence) effectLabels.push("confiance");
+  if (effects.awareness) effectLabels.push("lecture du jeu");
+  if (effects.recovery) effectLabels.push("récupération");
+  if (effects.fatigue) effectLabels.push("fatigue");
+  if (effects.exposure) effectLabels.push("visibilité");
+  if (effects.strength) effectLabels.push("puissance");
+  return (skills.length ? '<small class="choice-effect">Développe : ' + escapeHtml(skills.join(" · ")) + '</small>' : '') +
+    (effectLabels.length ? '<small class="choice-effect">Peut agir sur : ' + escapeHtml(effectLabels.join(" · ")) + '</small>' : '');
+}function getDevelopmentIdentity(career) {
   const focusLabels = {
     control: "premier contrôle et maîtrise technique",
     technique: "créativité et conduite de balle",
