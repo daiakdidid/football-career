@@ -283,7 +283,7 @@ window.FOOTBALL_GAME_DATA = {
     "Nottingham Forest": {
       description: "Nottingham Forest a été fondé en 1865 par un groupe de joueurs de shinty. Le club tire son nom du Forest Recreation Ground, où il disputait ses premiers matchs, au nord du centre-ville. Son ancienneté et son histoire européenne donnent au club une identité forte, mais ne préjugent pas des places disponibles dans son académie.",
       source: "https://www.premierleague.com/en/news/4592046/what-is-the-history-behind-every-premier-league-clubs-name"
-    }
+    },
     "Norwich City": {
       description: "Norwich City dispose d'une académie de Category One, le niveau le plus élevé du système anglais EPPP. Le club s'appuie sur son Avant Training Centre à Colney et entretient un recrutement régional structuré, avec des scouts chargés d'identifier des joueurs dans les clubs locaux et les zones voisines. Pour un jeune, c'est une voie de formation d'élite, mais l'entrée se fait par détection et la concurrence reste importante.",
       source: "https://careers.canaries.co.uk/job/919002"
