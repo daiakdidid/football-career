@@ -75,6 +75,7 @@ function ensureCareerShape(career) {
     season.seasonNumber ??= index + 1;
   });
   career.age ??= career.player?.startAge ?? 16;
+  syncCareerAgeCategory(career);
   career.startYear ??= new Date().getFullYear() - career.seasons.length;
   career.year ??= career.startYear + career.seasons.length;
   career.seasonNumber ??= career.status === "saison-terminee" ? Math.max(1, career.seasons.length) : career.seasons.length + 1;
@@ -924,6 +925,31 @@ function ageLevel(age, professional = false, country = "France") {
 }
 window.ageLevel = ageLevel;
 
+function syncCareerAgeCategory(career) {
+  if (!career || !Number.isFinite(Number(career.age))) return career;
+  const country = career.location?.country || career.currentClub?.country || "France";
+  if (career.currentClub) {
+    career.currentClub.level = ageLevel(
+      career.age,
+      career.currentClub.professional || career.currentClub.type === "professional",
+      country
+    );
+  }
+  (career.interests || []).forEach(club => {
+    club.level = ageLevel(career.age, club.professional || club.type === "professional", club.country || country);
+  });
+  (career.loanOffers || []).forEach(club => {
+    club.level = ageLevel(career.age, club.professional || club.type === "professional", club.country || country);
+  });
+  (career.seasons || []).forEach(season => {
+    if (Number.isFinite(Number(season.age))) {
+      season.level = ageLevel(season.age, season.professional === true, season.country || country);
+    }
+  });
+  return career;
+}
+window.syncCareerAgeCategory = syncCareerAgeCategory;
+
 function makeClub(name, location, age, index = 0, extras = {}) {
   const leagueInfo = extras.leagueInfo || findLeagueMembership(name, location.country);
   const leagueStatus = leagueInfo?.status || "";
@@ -936,7 +962,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     region: extras.clubRegion || location.region,
     locationPrecision: extras.locationPrecision || "city",
     country: location.country,
-    level: extras.level || ageLevel(age, extras.professional, location.country),
+    level: ageLevel(age, extras.professional || extras.type === "professional", location.country),
     reputation: extras.reputation ?? 8 + index * 3,
     type: extras.type || (extras.professional || inferredProfessional ? "professional" : "amateur"),
     professional: Boolean(extras.professional || extras.type === "professional" || inferredProfessional),
@@ -3224,7 +3250,7 @@ function simulateSeasonScreen(careerId) {
         youthCompetition: destination.youthCompetition,
         source: destination.source,
         reputation: destination.reputation ?? Math.max(12, clubReputation - 8),
-        level: destination.level || ageLevel(age, false, career.location.country)
+        level: ageLevel(age, false, career.location.country)
       });
       host.loanOffer = true;
       career.loanOffers.push(host);
@@ -3391,15 +3417,7 @@ function simulateSeasonScreen(careerId) {
   }
   career.age += 1;
   career.year += 1;
-  // Mise à jour immédiate de la catégorie au changement d'âge, y compris
-  // dans les sauvegardes déjà créées avant cette règle.
-  if (career.currentClub) {
-    career.currentClub.level = ageLevel(
-      career.age,
-      career.currentClub.professional || career.currentClub.type === "professional",
-      career.location?.country || career.currentClub.country || "France"
-    );
-  }
+  syncCareerAgeCategory(career);
   career.pendingEffects = { ...(career.pendingStoryChoiceEffects || {}) };
   career.pendingStoryChoiceEffects = {};
   career.pendingSkillGains = {};
