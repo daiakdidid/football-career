@@ -802,28 +802,19 @@ function originStoryScreen(careerId) {
   const fullName = career.player.firstName + " " + career.player.lastName;
   const age = career.age;
   const city = career.location?.city || career.player.birthCity;
-  const country = career.location?.country || "France";
   const opening = age <= 7
-    ? fullName + " a " + age + " ans et vit à " + city + ", en " + country + ". Il commence à s'intéresser au ballon et demande à essayer le football dans un vrai club."
+    ? "À " + age + " ans, " + fullName + " vit à " + city + ". Il a envie de découvrir le football en club."
     : age <= 12
-      ? fullName + " a " + age + " ans et vit à " + city + ", en " + country + ". L'envie de jouer ne se limite plus aux parties improvisées : il veut rejoindre une équipe et apprendre à jouer en club."
-      : fullName + " a " + age + " ans et vit à " + city + ", en " + country + ". Il souhaite commencer le football en club. Il sait qu'il devra apprendre vite et trouver sa place dans un groupe où certains jouent déjà depuis plusieurs années.";
-  const parentLine = age <= 7
-    ? "Ses parents lui proposent de regarder les clubs du coin. Ils veulent trouver un endroit où il pourra découvrir le football, se faire des copains et progresser à son rythme."
-    : "Ses parents lui proposent de choisir un club adapté à son envie et à son niveau. Ils discutent aussi des trajets, du rythme des entraînements et de l'équilibre avec l'école.";
+      ? fullName + " a " + age + " ans et vit à " + city + ". Il veut rejoindre une équipe et apprendre à jouer en club."
+      : fullName + " a " + age + " ans et vit à " + city + ". Il veut commencer le football en club et trouver sa place dans une équipe.";
   app.innerHTML = '<section class="screen">' +
-    topbar("Le début d'une histoire") +
+    topbar("Début de carrière") +
     '<p class="eyebrow">Chapitre 1 · ' + age + ' ans · ' + escapeHtml(city) + '</p>' +
-    '<h2 class="section-title">Tout commence par une envie</h2>' +
-    '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3>' +
-    '<p>' + escapeHtml(opening) + '</p><p>À la maison, la discussion arrive naturellement. ' + escapeHtml(parentLine) + '</p>' +
-    '<p><strong>Parent :</strong> « On va regarder les possibilités autour de nous. Tu choisiras le club dans lequel tu veux commencer. »</p>' +
-    '<p><strong>' + escapeHtml(career.player.firstName) + ' :</strong> « J\'ai envie d\'y aller. Je veux apprendre à jouer avec une équipe. »</p></div>' +
-    '<div class="event-card"><h3>Un premier choix qui compte</h3>' +
-    '<p>Le club choisi déterminera ton premier environnement : proximité, niveau des équipes de jeunes, concurrence et conditions d\'apprentissage. À cet âge, aucun club ne peut garantir une carrière professionnelle.</p></div>' +
-    '<button class="primary-button" data-action="show-first-clubs">Découvrir les clubs disponibles</button></section>';
+    '<h2 class="section-title">Son envie : jouer au football</h2>' +
+    '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3><p>' + escapeHtml(opening) + '</p>' +
+    '<p><strong>Parent :</strong> « On va regarder les clubs près de chez nous. Tu choisiras. »</p></div>' +
+    '<button class="primary-button" data-action="show-first-clubs">Voir les clubs</button></section>';
 }
-
 function clubSelectionScreen(careerId, firstClub = false) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
