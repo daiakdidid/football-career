@@ -1581,7 +1581,11 @@ function attemptMarketMove(careerId, scope) {
         trialChance: clamp(0.18 + (rating - reputation) * 0.012 + participation * 0.16 + (career.coachTrust - 50) * 0.002, 0.08, 0.68)
       });
       candidate.marketApproach = scope;
-      candidate.directOffer = Boolean((candidate.professional || candidate.type === 'professional') && age >= (candidate.country === 'Angleterre' ? 17 : 16) && rating >= reputation + 8 && participation >= 0.55);
+      candidate.positionNeed = getPositionRecruitmentNeed(career, candidate);
+      candidate.trialChance = clamp(candidate.trialChance + (candidate.positionNeed - 50) * 0.0025, 0.06, 0.72);
+      candidate.directOffer = Boolean((candidate.professional || candidate.type === 'professional') &&
+        age >= (candidate.country === 'Angleterre' ? 17 : 16) &&
+        rating >= reputation + 8 && participation >= 0.55 && candidate.positionNeed >= 62);
       candidatePool.push(candidate);
     }));
   if (!candidatePool.length) {
@@ -3643,8 +3647,10 @@ function simulateSeasonScreen(careerId) {
       const pathwaySeasons = clamp(career.academySeasons, 0, 6);
       const cumulativeChance = 1 - Math.pow(1 - 0.17, pathwaySeasons / 6);
       const performanceFactor = clamp((rating / 70) * (career.talent / 65), 0.35, 1.5);
+      const currentClubPositionNeed = getPositionRecruitmentNeed(career, career.currentClub);
+      const positionNeedFactor = clamp(0.72 + (currentClubPositionNeed - 50) * 0.006, 0.42, 1.12);
       const adjustedChance = clamp(cumulativeChance * performanceFactor *
-        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0, 0.35);
+        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18) * positionNeedFactor, 0, 0.35);
       if (!career.interests.some(club => club.type === "professional") && career.academyProRoll < adjustedChance) {
         const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
           type: "professional", professional: true, academy: false, directOffer: true,
