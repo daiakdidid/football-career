@@ -1563,6 +1563,66 @@ window.FOOTBALL_GAME_DATA = {
     "Juventus Next Gen": {
       description: "La Juventus Next Gen est l'équipe réserve de la Juventus, créée en 2018 pour offrir aux jeunes du club une étape intermédiaire vers l'équipe première. Engagée en Serie C, elle permet d'affronter des joueurs adultes dans un championnat professionnel. La sélection est principalement interne à la filière Juventus ; une arrivée directe depuis un club amateur serait exceptionnelle.",
       source: "https://www.juventus.com/"
+    },
+    "Latina": {
+      description: "Latina Calcio 1932 représente la ville de Latina, dans le Latium. Le club actuel a été relancé en 2009 après la disparition de l'ancienne structure et a connu une ascension rapide jusqu'à la Serie B en 2013. Après plusieurs saisons de reconstruction, il retrouve la Serie C en 2026-2027. Son bassin de recrutement se situe entre Rome et le sud du Latium, avec une forte concurrence régionale.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Lecco": {
+      description: "Fondé en 1912, le Calcio Lecco 1912 est le club de la ville de Lecco, au bord du lac de Côme. Il a connu plusieurs périodes en Serie B et une montée récente en 2023, suivie d'un retour en Serie C. Son environnement est celui d'un club lombard traditionnel, entouré de structures professionnelles nombreuses et d'un bassin de joueurs très concurrentiel.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Livorno": {
+      description: "Fondé en 1915, l'US Livorno est un club historique de Toscane, qui a disputé plusieurs saisons en Serie A et a longtemps représenté une place forte du football populaire italien. Après des difficultés administratives et une relance, le club a reconstruit son parcours dans les divisions inférieures. Son retour en Serie C en 2026-2027 marque une nouvelle étape pour une ville attachée à son équipe.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Lumezzane": {
+      description: "Fondé en 1946, le FC Lumezzane représente une petite ville industrielle de la province de Brescia. Le club a connu plusieurs saisons en Serie C et a développé une réputation de structure organisée à l'échelle locale. Après une période dans les divisions régionales, il a retrouvé le troisième niveau. Son recrutement est confronté à la concurrence des clubs de Brescia, Bergame et du lac de Garde.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Monopoli": {
+      description: "Fondé en 1966, la SS Monopoli représente la ville côtière des Pouilles et s'est installée durablement en Serie C depuis sa promotion en 2015. Le club dispose d'une identité locale forte et évolue dans un bassin de recrutement où Bari, Lecce et plusieurs clubs de la région attirent les jeunes joueurs. Sa structure professionnelle est de taille moyenne et privilégie un recrutement adapté à ses moyens.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Novara": {
+      description: "Fondé en 1908, le Novara FC est un club historique du Piémont, qui a disputé plusieurs saisons en Serie A et connu une promotion remarquable en 2011. Après une faillite et une relance sous une nouvelle structure, le club a reconstruit son parcours dans les divisions nationales. Son passé prestigieux ne doit pas masquer la réalité de son organisation actuelle en Serie C.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Ospitaletto Franciacorta": {
+      description: "L'Ospitaletto Franciacorta représente la commune d'Ospitaletto, dans la province de Brescia. Le club a progressé dans les divisions régionales et a retrouvé la Serie C en 2026-2027 après plusieurs décennies loin du troisième niveau. Il s'agit d'une structure locale en pleine montée en puissance, avec des moyens et une expérience professionnelle à distinguer de ceux des clubs historiques de Lombardie.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Ostiamare": {
+      description: "Fondé en 1945, l'Ostiamare représente le quartier balnéaire d'Ostia, à Rome. Longtemps présent dans les divisions amateurs nationales, le club a progressé jusqu'à la Serie C en 2026-2027. Sa situation dans la périphérie de la capitale lui donne accès à un vivier de joueurs considérable, mais la concurrence avec les académies de Roma, Lazio et les nombreux clubs régionaux est particulièrement forte.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Pergolettese": {
+      description: "Fondée en 1932, l'US Pergolettese représente Crema, en Lombardie. Le club a connu des périodes de disparition et de reconstruction avant de retrouver la Serie C en 2019. Sa dimension est celle d'une structure professionnelle locale, installée dans une région très dense en clubs. La progression d'un jeune dépend de son niveau immédiat et de la capacité du club à lui offrir du temps de jeu.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Perugia": {
+      description: "Fondé en 1905, l'AC Perugia est un club historique d'Ombrie, qui a disputé plusieurs saisons en Serie A et terminé invaincu en championnat en 1978-1979. Après des difficultés financières et une relance, il a alterné entre Serie B et Serie C. Son histoire et sa base régionale en font une structure importante, mais le statut actuel du club reste celui d'un pensionnaire du troisième niveau.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Pianese": {
+      description: "L'US Pianese représente Piancastagnaio, petite commune de Toscane située sur le mont Amiata. Le club a progressé depuis les divisions régionales jusqu'à la Serie C, qu'il a découverte en 2019 puis retrouvée en 2024. Sa petite taille et son implantation rurale en font une structure très différente des grands clubs toscans. Les opportunités doivent être évaluées selon les besoins réels de l'effectif.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Picerno": {
+      description: "L'AZ Picerno représente une petite commune de Basilicate et s'est construit une place dans le football national après plusieurs promotions depuis les divisions régionales. Le club a découvert la Serie C en 2019, puis a connu des périodes de relégation et de retour. Son bassin de recrutement est limité et régional, avec une concurrence des clubs de Potenza, Salernitana et des Pouilles.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Pineto": {
+      description: "Fondé en 1962, le Pineto Calcio représente une petite ville des Abruzzes, sur la côte adriatique. Le club a progressé depuis les ligues régionales et a rejoint la Serie C en 2023 pour la première fois. Son histoire au niveau national est récente et son organisation reste celle d'une structure professionnelle de taille modeste, qui doit consolider sa place face aux clubs plus établis des Abruzzes.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Potenza": {
+      description: "Fondé en 1919, le Potenza Calcio est un club historique de Basilicate, qui a connu plusieurs saisons en Serie B dans les années 1960. Après de nombreuses périodes de relégation et de reconstruction, il s'est réinstallé en Serie C. Le club représente un bassin régional peu dense, mais doit composer avec la concurrence des structures des Pouilles et de Campanie.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Pro Vercelli": {
+      description: "Fondée en 1892, la Pro Vercelli est l'une des institutions historiques du football italien, avec sept titres de champion national remportés avant 1922. Le club représente une petite ville du Piémont et a connu plusieurs périodes en Serie A et Serie B. Son passé prestigieux contraste avec ses moyens actuels de troisième niveau ; la formation doit s'inscrire dans la réalité sportive et économique présente.",
+      source: "https://www.seriec.com/clubs"
     }
   },
   accreditedTrainingCenters: {
