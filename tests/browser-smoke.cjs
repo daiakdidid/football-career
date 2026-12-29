@@ -210,7 +210,7 @@ const { chromium } = require("playwright");
       throw new Error("Les atouts initiaux ne créent pas un profil de compétences différencié : " + JSON.stringify(startingProfileCheck));
     }
     const expandedAttributes = await page.evaluate(() => {
-      const keys = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure"];
+      const keys = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure", "reflexes", "handling", "diving", "kicking", "command"];
       const player = {
         talent: 55,
         player: { position: "Attaquant", qualities: ["Rapide", "Explosif", "Dribbleur", "Sang-froid"] }
@@ -258,6 +258,31 @@ const { chromium } = require("playwright");
         legacyMigration.dribblingTraining <= 0 || legacyMigration.accelerationTraining <= 0 ||
         legacyMigration.positioningTraining <= 0) {
       throw new Error("La migration des anciennes sauvegardes ou les entraînements des nouvelles qualités sont incomplets : " + JSON.stringify(legacyMigration));
+    }
+    const goalkeeperProfile = await page.evaluate(() => {
+      const keeper = {
+        talent: 58,
+        player: { position: "Gardien", qualities: ["Agile", "Leadership", "Technique"] }
+      };
+      keeper.player.attributes = buildInitialAttributes(keeper);
+      const ratings = getAttributeRatings(keeper);
+      const training = decisionTemplates(13, { seasonNumber: 1, player: { position: "Gardien" } });
+      return {
+        overall: getPositionOverall(keeper),
+        reflexes: keeper.player.attributes.reflexes,
+        handling: keeper.player.attributes.handling,
+        count: ratings.length,
+        hasReflexes: ratings.some(item => item.key === "reflexes"),
+        hasOutfieldFinishing: ratings.some(item => item.key === "finishing"),
+        reflexTraining: training[0].choices.find(item => item.id === "keeper-reflexes")?.skills?.reflexes || 0,
+        handlingTraining: training[0].choices.find(item => item.id === "keeper-handling")?.skills?.handling || 0
+      };
+    });
+    if (!(goalkeeperProfile.overall > 0) || !(goalkeeperProfile.reflexes > 0) ||
+        !(goalkeeperProfile.handling > 0) || goalkeeperProfile.count !== 12 ||
+        !goalkeeperProfile.hasReflexes || goalkeeperProfile.hasOutfieldFinishing ||
+        goalkeeperProfile.reflexTraining <= 0 || goalkeeperProfile.handlingTraining <= 0) {
+      throw new Error("Le profil ou les entraînements spécifiques au gardien sont incomplets : " + JSON.stringify(goalkeeperProfile));
     }
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
