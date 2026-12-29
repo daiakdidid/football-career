@@ -637,7 +637,13 @@ const { chromium } = require("playwright");
       const baseline = buildInitialAttributes({ talent: 50, player: { position: "Milieu", qualities: [] } });
       const checks = Object.entries(primaryKeys).map(([quality, key]) => {
         const withQuality = buildInitialAttributes({ talent: 50, player: { position: "Milieu", qualities: [quality] } });
-        return { quality, key, gainOn20: (withQuality[key] - baseline[key]) / 5 };
+        const basePotential = getAttributePotential({ talent: 50, player: { qualities: [] } }, key);
+        const chosenPotential = getAttributePotential({ talent: 50, player: { qualities: [quality] } }, key);
+        return {
+          quality, key,
+          gainOn20: (withQuality[key] - baseline[key]) / 5,
+          potentialGainOn20: (chosenPotential - basePotential) / 5
+        };
       });
       const profile = {
         talent: 50,
@@ -660,7 +666,7 @@ const { chromium } = require("playwright");
         boostedPerformance: getAttributePerformanceFactors(boostedAttacker)
       };
     });
-    const weakStartingAtouts = startingStrengths.checks.filter(item => item.gainOn20 < 2.4);
+    const weakStartingAtouts = startingStrengths.checks.filter(item => item.gainOn20 < 2.4 || item.potentialGainOn20 < 0.9);
     if (weakStartingAtouts.length ||
         !startingStrengths.selectedRows.includes("pace") ||
         !startingStrengths.selectedRows.includes("dribbling") ||
