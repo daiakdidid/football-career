@@ -625,6 +625,41 @@ const { chromium } = require("playwright");
         Math.abs(Number(scaleCheck.find(item => item.key === "power")?.value) - 19.8) > 0.001) {
       throw new Error("La conversion des attributs sur 20 est incorrecte : " + JSON.stringify(scaleCheck));
     }
+    const startingStrengths = await page.evaluate(() => {
+      const primaryKeys = {
+        "Rapide":"pace","Explosif":"acceleration","Endurant":"stamina","Puissant":"power",
+        "Agile":"agility","Technique":"technique","Dribbleur":"dribbling",
+        "Qualité de passe":"passing","Vision du jeu":"vision","Finition":"finishing",
+        "Sens du placement":"positioning","Jeu de tête":"aerial","Ambidextre":"passing",
+        "Sang-froid":"composure","Intelligent":"vision","Vif d'esprit":"vision",
+        "Observateur":"vision","Leadership":"command","Polyvalent":"control"
+      };
+      const baseline = buildInitialAttributes({ talent: 50, player: { position: "Milieu", qualities: [] } });
+      const checks = Object.entries(primaryKeys).map(([quality, key]) => {
+        const withQuality = buildInitialAttributes({ talent: 50, player: { position: "Milieu", qualities: [quality] } });
+        return { quality, key, gainOn20: (withQuality[key] - baseline[key]) / 5 };
+      });
+      const profile = {
+        talent: 50,
+        player: { position: "Milieu", qualities: ["Rapide", "Dribbleur"], attributes: null }
+      };
+      profile.player.attributes = buildInitialAttributes(profile);
+      const ratings = getAttributeRatings(profile);
+      return {
+        checks,
+        selectedRows: ratings.filter(item => item.chosenBy.length > 0).map(item => item.key),
+        pace: ratings.find(item => item.key === "pace"),
+        dribbling: ratings.find(item => item.key === "dribbling")
+      };
+    });
+    const weakStartingAtouts = startingStrengths.checks.filter(item => item.gainOn20 < 2.4);
+    if (weakStartingAtouts.length ||
+        !startingStrengths.selectedRows.includes("pace") ||
+        !startingStrengths.selectedRows.includes("dribbling") ||
+        !startingStrengths.pace.chosenBy.includes("Rapide") ||
+        !startingStrengths.dribbling.chosenBy.includes("Dribbleur")) {
+      throw new Error("Chaque atout choisi doit créer une différence visible d'au moins 2,4/20 et être identifié dans la fiche compétences : " + JSON.stringify(startingStrengths));
+    }
     const progressionModel = await page.evaluate(() => {
       const lowTalent = { talent: 20, player: { attributes: { pace: 40 }, qualities: [] } };
       const highTalent = { talent: 80, player: { attributes: { pace: 40 }, qualities: [] } };
