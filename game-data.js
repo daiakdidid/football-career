@@ -627,6 +627,46 @@ window.FOOTBALL_GAME_DATA = {
     "Huddersfield Town": {
       description: "Fondé en 1908, Huddersfield Town a marqué l'histoire du football anglais en remportant trois championnats consécutifs de première division entre 1924 et 1926. Le club a également remporté la FA Cup en 1922. Son académie s'inscrit dans une tradition professionnelle ancienne du Yorkshire, mais l'accès à ses groupes de formation reste soumis à la détection et aux critères sportifs.",
       source: "https://fchd.info/HUDDERST.HTM"
+    },
+    "AFC Wimbledon": {
+      description: "Fondé en 2002, AFC Wimbledon est un club londonien dont l'identité s'est construite autour de ses supporters et de son retour dans le football professionnel. Il évolue au Cherry Red Records Stadium. Sa trajectoire récente est atypique dans le paysage anglais : un club relativement jeune, avec un ancrage communautaire fort, qui doit composer avec les moyens et les contraintes d'un club de League One.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Leicester City": {
+      description: "Fondé en 1884, Leicester City est un club professionnel de grande notoriété, installé au King Power Stadium. Son titre de champion d'Angleterre en 2016 et sa victoire en FA Cup en 2021 marquent une histoire récente exceptionnelle. En League One, son effectif et ses objectifs sportifs sont ceux d'un club en phase de reconstruction après une chute de divisions ; l'accès à ses équipes de jeunes reste très concurrentiel.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Leyton Orient": {
+      description: "Fondé en 1881, Leyton Orient est un club de l'est londonien qui évolue à Brisbane Road. Il possède une identité locale ancienne et un parcours marqué par de nombreuses saisons dans les divisions professionnelles inférieures. Pour un jeune, le contexte est celui d'un club de proximité professionnelle, avec des possibilités de progression liées aux besoins de l'effectif et au niveau réel du joueur.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Luton Town": {
+      description: "Fondé en 1885, Luton Town est un club du Bedfordshire qui joue à Kenilworth Road. Il a connu une ascension remarquable jusqu'à la Premier League, avant de redescendre dans les divisions anglaises. Cette expérience récente du haut niveau coexiste avec une structure de club de taille intermédiaire ; la concurrence sportive dépendra du groupe et de la génération.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Mansfield Town": {
+      description: "Fondé en 1897, Mansfield Town représente le Nottinghamshire et joue au One Call Stadium. Le club a longtemps évolué dans les divisions inférieures avant de retrouver la League One. Son environnement est celui d'un club professionnel régional, où un jeune peut espérer une passerelle si ses performances répondent aux besoins de l'équipe, sans garantie de temps de jeu.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Milton Keynes Dons": {
+      description: "Créé en 2004, Milton Keynes Dons est un club récent dans l'histoire du football anglais, basé à Milton Keynes et installé au Stadium MK. Sa naissance est liée au transfert de la franchise de Wimbledon à Milton Keynes, ce qui distingue son histoire de celle des clubs traditionnels. Son projet sportif s'est développé autour d'une infrastructure moderne et d'une identité construite depuis le début des années 2000.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Oxford United": {
+      description: "Fondé en 1893, Oxford United représente la ville d'Oxford et joue au Kassam Stadium. Le club a évolué entre les divisions professionnelles et a connu une période marquante avec sa victoire en League Cup en 1986. Son profil combine une histoire ancienne et un environnement de club professionnel régional ; l'intégration d'un jeune dépend du niveau de compétition et des besoins par poste.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Peterborough United": {
+      description: "Fondé en 1934, Peterborough United est un club du Cambridgeshire surnommé « The Posh », qui joue au Weston Homes Stadium. Il s'est bâti une réputation de club capable de développer et de valoriser des joueurs offensifs, tout en évoluant dans les divisions professionnelles anglaises. Pour un jeune, la concurrence et les perspectives dépendront du poste et du projet sportif de la saison.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Plymouth Argyle": {
+      description: "Fondé en 1886, Plymouth Argyle est un club du Devon, installé à Home Park. Il représente un vaste bassin géographique du sud-ouest anglais, relativement éloigné des principaux centres du football professionnel. Son ancrage régional est important ; le recrutement des jeunes peut donc dépendre de la détection locale et des déplacements nécessaires pour intégrer la structure.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Reading": {
+      description: "Fondé en 1871, Reading est l'un des clubs historiques du Berkshire et évolue au Select Car Leasing Stadium. Le club a connu plusieurs passages en Premier League, dont une période où il a terminé à la huitième place de l'élite. Ses difficultés financières et sportives récentes imposent de distinguer son passé de grand club de sa situation actuelle en League One.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
     }
   },
   accreditedTrainingCenters: {
