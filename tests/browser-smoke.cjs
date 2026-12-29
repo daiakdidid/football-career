@@ -1057,12 +1057,12 @@ const { chromium } = require("playwright");
         player:{firstName:"Robin",lastName:"Test",position:"Milieu"},
         age:19, currentClub:{name:"Club Exemple"}, professional:true,
         stats:{appearances:42,rating:76},
-        seasons:[{clubName:"Club Formateur",appearances:20,goals:4,assists:6,rating:72,year:"2024"},{clubName:"Club Exemple",appearances:22,goals:3,assists:5,rating:76,year:"2025"}]
+        seasons:[{clubName:"Club Formateur",appearances:20,starts:14,goals:4,assists:6,rating:72,year:"2024"},{clubName:"Club Exemple",appearances:22,starts:18,goals:3,assists:5,rating:76,year:"2025"}]
       });
       return {data,button:!!document.querySelector('[data-action="share-career"]')};
     });
     if (!shareCardCheck.button || shareCardCheck.data.playerName !== "Robin Test" ||
-        shareCardCheck.data.appearances !== 42 || shareCardCheck.data.goals !== 7 ||
+        shareCardCheck.data.appearances !== 42 || shareCardCheck.data.starts !== 32 || shareCardCheck.data.goals !== 7 ||
         shareCardCheck.data.assists !== 11 || shareCardCheck.data.clubs.length !== 2 ||
         shareCardCheck.data.bestSeasonText !== "Meilleure saison : Club Exemple · 76/100" ||
         shareCardCheck.data.journey.length !== 2) {
