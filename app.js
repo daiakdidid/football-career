@@ -2649,6 +2649,16 @@ function getCareerStoryChoices(eventId) {
 }
 window.getCareerStoryChoices = getCareerStoryChoices;
 
+function queueStoryChoiceEffects(career, choice) {
+  if (!career || !choice) return false;
+  career.pendingStoryChoiceEffects ||= {};
+  Object.entries(choice.impact || {}).forEach(([key, value]) => {
+    career.pendingStoryChoiceEffects[key] = (Number(career.pendingStoryChoiceEffects[key]) || 0) + Number(value || 0);
+  });
+  return true;
+}
+window.queueStoryChoiceEffects = queueStoryChoiceEffects;
+
 function renderStoryEventPanel(season) {
   if (!season?.storyEvent) return "";
   const choices = getCareerStoryChoices(season.storyEvent.id);
@@ -3236,7 +3246,8 @@ function simulateSeasonScreen(careerId) {
   }
   career.age += 1;
   career.year += 1;
-  career.pendingEffects = {};
+  career.pendingEffects = { ...(career.pendingStoryChoiceEffects || {}) };
+  career.pendingStoryChoiceEffects = {};
   career.pendingSkillGains = {};
   career.player.positionAdaptationSeasons = Math.max(0, (career.player.positionAdaptationSeasons || 0) - 1);
   career.pendingSeasonTarget = null;
@@ -3631,9 +3642,7 @@ app.addEventListener("click", event => {
     if (!career || !season?.storyEvent || season.storyEvent.id !== target.dataset.eventId || season.storyEventChoice) return;
     const choice = getCareerStoryChoices(season.storyEvent.id).find(item => item.id === target.dataset.choiceId);
     if (!choice) return;
-    Object.entries(choice.impact || {}).forEach(([key, value]) => {
-      career.pendingEffects[key] = (career.pendingEffects[key] || 0) + Number(value || 0);
-    });
+    queueStoryChoiceEffects(career, choice);
     season.storyEventChoice = choice.id;
     const history = [...(career.storyEvents || [])].reverse().find(item => item.id === season.storyEvent.id && item.seasonNumber === season.seasonNumber);
     if (history) history.choice = choice.id;
