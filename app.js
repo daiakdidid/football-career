@@ -3429,7 +3429,7 @@ function getCareerShareCardData(career) {
     age:Number(career.age||career.player.startAge||5),
     seasons:validSeasons.length,
     appearances:Number(career.stats?.appearances??appearances),
-    starts,
+    starts:Number(career.stats?.starts??starts),
     goals,assists,
     bestRating:bestSeason?Number(bestSeason.rating||0):Number(career.stats?.rating||0),
     bestSeasonText,currentClub,status,clubs,journey
@@ -3481,12 +3481,13 @@ async function shareCareerCard(careerId) {
     {value:data.appearances,label:"MATCHS"},
     {value:data.goals,label:"BUTS"},
     {value:data.assists,label:"PASSES D."},
+    {value:data.starts,label:"TITULARISATIONS"},
     {value:data.seasons,label:"SAISONS"}
   ];
   metrics.forEach((metric,i)=>{
-    const x=112+(i%2)*465,y=625+Math.floor(i/2)*155;
-    ctx.fillStyle="#fff";ctx.font="900 76px Arial";ctx.fillText(String(metric.value),x,y);
-    ctx.fillStyle="#b9e8c8";ctx.font="700 22px Arial";ctx.fillText(metric.label,x,y+40);
+    const x=112+(i%3)*300,y=625+Math.floor(i/3)*155;
+    ctx.fillStyle="#fff";ctx.font="900 64px Arial";ctx.fillText(String(metric.value),x,y);
+    ctx.fillStyle="#b9e8c8";ctx.font="700 19px Arial";ctx.fillText(metric.label,x,y+38);
   });
   rounded(68,895,944,190,26,"rgba(4,22,15,.34)");
   drawLabel("CLUB ACTUEL",108,950);
