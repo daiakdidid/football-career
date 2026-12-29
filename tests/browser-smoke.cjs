@@ -776,7 +776,15 @@ const { chromium } = require("playwright");
       const rivalryEffect = getRivalCompetitionEffect(rivalryCareer);
       const strongRivalryCareer = { age: 12, talent: 55, stats: { rating: 75 }, player: { position: 'Milieu' } };
       const strongRivalryEffect = getRivalCompetitionEffect(strongRivalryCareer);
-      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5), weakTechnicalAssessment, strongAssessment, rivalryEffect, strongRivalryEffect };
+      const pathwayCareer = { age: 16, currentClub: { name: 'Club de départ' }, player: { position: 'Milieu' } };
+      const pathwayRival = { id: 'pathway-test', firstName: 'Test', lastName: 'Rival', age: 16, level: 90, consistency: 1, pendingTrial: true, pathwayStatus: 'observé', pathwayHistory: [] };
+      const originalRandom = Math.random;
+      Math.random = () => 0;
+      advanceRivalPathway(pathwayCareer, pathwayRival, 16);
+      Math.random = originalRandom;
+      const pathwaySnapshot = simulateCareerRivals({ age: 16, rivals: [pathwayRival] }, { age: 16, totalTeamMatches: 20 })[0];
+      const pathwayRendered = renderRivalComparison({ rivalSnapshots: [pathwaySnapshot] });
+      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5), weakTechnicalAssessment, strongAssessment, rivalryEffect, strongRivalryEffect, pathwayStatus: pathwayRival.pathwayStatus, pathwayHistoryLength: pathwayRival.pathwayHistory.length, pathwayRendered };
     });
     if (careerSimulationDepth.rivals.length !== 2 || careerSimulationDepth.persistentCount !== 2 ||
         careerSimulationDepth.historyLengths.some(length => length !== 2) ||
@@ -787,7 +795,10 @@ const { chromium } = require("playwright");
         careerSimulationDepth.olderGrowth > 1.5 ||
         careerSimulationDepth.weakTechnicalAssessment.score >= careerSimulationDepth.strongAssessment.score ||
         !careerSimulationDepth.weakTechnicalAssessment.concerns.includes('maîtrise technique') ||
-        careerSimulationDepth.rivalryEffect.selectionPenalty <= careerSimulationDepth.strongRivalryEffect.selectionPenalty) {
+        careerSimulationDepth.rivalryEffect.selectionPenalty <= careerSimulationDepth.strongRivalryEffect.selectionPenalty ||
+        careerSimulationDepth.pathwayStatus !== 'suivi renforcé' ||
+        careerSimulationDepth.pathwayHistoryLength !== 1 ||
+        !careerSimulationDepth.pathwayRendered.includes('Suivi renforcé')) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
     }
     const academyHistoryCheck = await page.evaluate(() => {
