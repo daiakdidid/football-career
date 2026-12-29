@@ -379,3 +379,30 @@ fieldset.field {
 }
 
 .hidden { display: none; }
+
+
+/* Compact first-club and season-choice presentation */
+.club-button:has(.first-club-summary) {
+  min-height: 54px;
+  align-items: center;
+  padding: 14px 16px;
+}
+.first-club-summary {
+  display: block;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.first-club-summary strong { font-weight: 750; }
+.choice-button {
+  min-height: 70px;
+  gap: 4px;
+  padding: 13px 15px;
+}
+.choice-button strong { line-height: 1.25; }
+.choice-button span { line-height: 1.35; }
+.choice-effect {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.3;
+}
