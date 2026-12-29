@@ -1683,6 +1683,86 @@ window.FOOTBALL_GAME_DATA = {
     "Vis Pesaro": {
       description: "Fondée en 1898, la Vis Pesaro est un club historique des Marches, implanté sur la côte adriatique. Elle a évolué de nombreuses saisons en Serie C et représente un bassin régional partagé avec Ancona, Rimini et les clubs d'Émilie-Romagne. Sa structure professionnelle est de taille moyenne, avec un recrutement régional et une concurrence importante pour les jeunes joueurs.",
       source: "https://www.seriec.com/clubs"
+    },
+    "FC Barcelona": {
+      description: "Fondé en 1899, le FC Barcelona est l'un des plus grands clubs du monde et possède une académie emblématique, La Masia. Le club a historiquement promu des joueurs formés localement, mais la concurrence pour y entrer est internationale et extrêmement sélective. Un jeune extérieur doit présenter un niveau exceptionnel et être repéré très tôt.",
+      source: "https://www.fcbarcelona.com/"
+    },
+    "RCD Espanyol": {
+      description: "Fondé en 1900, le RCD Espanyol est le second grand club de Barcelone et possède une longue tradition de formation. Son académie recrute dans toute la Catalogne, en concurrence directe avec le FC Barcelona et plusieurs clubs de la région. La structure offre un parcours professionnel sérieux, mais les places dans les équipes de jeunes restent très disputées.",
+      source: "https://www.rcdespanyol.com/"
+    },
+    "Valencia CF": {
+      description: "Fondé en 1919, le Valencia CF est un club historique de la côte méditerranéenne, six fois champion d'Espagne et deux fois finaliste de la Ligue des champions. Son centre de formation de Paterna est reconnu et constitue une voie importante vers l'équipe première. La concurrence régionale avec Villarreal, Levante et les clubs de Catalogne reste élevée.",
+      source: "https://www.valenciacf.com/"
+    },
+    "Levante UD": {
+      description: "Fondé en 1909, Levante UD est l'un des deux clubs majeurs de Valence. Il a connu plusieurs passages en Liga et s'appuie sur une structure professionnelle installée dans la ville. Son recrutement est étroitement lié au bassin valencien, où le Valencia CF et Villarreal attirent également les meilleurs jeunes.",
+      source: "https://www.levanteud.com/"
+    },
+    "Villarreal CF": {
+      description: "Fondé en 1923 dans une petite ville de la province de Castellón, Villarreal est devenu un club majeur du football espagnol, vainqueur de la Ligue Europa en 2021. Son académie et son réseau de formation sont particulièrement développés, avec de nombreuses équipes de jeunes. L'accès reste sélectif, mais le club est reconnu pour donner des opportunités aux joueurs formés en interne.",
+      source: "https://www.villarrealcf.es/"
+    },
+    "Elche CF": {
+      description: "Fondé en 1923, Elche CF représente la ville d'Elche dans la province d'Alicante. Le club a connu plusieurs périodes en Liga et possède une identité régionale forte. Sa formation recrute dans le sud de la Communauté valencienne, en concurrence avec Villarreal, Valencia et les structures d'Alicante et Murcie.",
+      source: "https://www.elchecf.es/"
+    },
+    "Deportivo de La Coruña": {
+      description: "Fondé en 1906, le Deportivo est le club historique de La Corogne, champion d'Espagne en 2000 et demi-finaliste de Ligue des champions en 2004. Après une longue période en divisions inférieures, il retrouve l'élite en 2026-2027. Son académie et son réseau galicien ont une place importante dans le football régional, mais le retour en Liga augmente fortement les exigences sportives.",
+      source: "https://www.rcdeportivo.es/"
+    },
+    "RC Celta de Vigo": {
+      description: "Fondé en 1923, le Celta est le club majeur de Vigo et de Galice. Son centre de formation d'A Madroa a produit plusieurs joueurs de haut niveau et s'appuie sur un bassin régional fidèle. Le club est une voie importante pour les jeunes galiciens, mais la sélection reste exigeante et les places professionnelles sont limitées.",
+      source: "https://rccelta.es/"
+    },
+    "Real Madrid": {
+      description: "Fondé en 1902, le Real Madrid est l'un des clubs les plus titrés au monde. Sa cantera, connue sous le nom de La Fábrica, comprend de nombreuses équipes de jeunes et le Real Madrid Castilla en troisième division. L'environnement est extrêmement compétitif : même les joueurs formés au club rencontrent une forte difficulté pour atteindre l'équipe première.",
+      source: "https://www.realmadrid.com/"
+    },
+    "Atlético de Madrid": {
+      description: "Fondé en 1903, l'Atlético de Madrid est l'un des grands clubs espagnols, avec une académie structurée et un réseau de recrutement national et international. Le club possède plusieurs équipes de jeunes et une réserve qui sert de passerelle vers le football professionnel. La concurrence interne est élevée, avec des exigences importantes sur l'intensité et la discipline tactique.",
+      source: "https://www.atleticodemadrid.com/"
+    },
+    "Rayo Vallecano": {
+      description: "Fondé en 1924, le Rayo Vallecano est profondément lié au quartier populaire de Vallecas, à Madrid. Son identité locale et son football engagé le distinguent des grands clubs de la capitale. Sa formation recrute dans une région extrêmement concurrentielle, où le Real Madrid, l'Atlético et Getafe disposent de moyens importants.",
+      source: "https://www.rayovallecano.es/"
+    },
+    "Getafe CF": {
+      description: "Fondé en 1983, le Getafe CF est un club relativement jeune à l'échelle espagnole, qui a atteint la Liga en 2004 et disputé une finale de Coupe UEFA en 2007. Installé dans la banlieue sud de Madrid, il bénéficie d'un bassin de joueurs très dense. Sa structure professionnelle est exigeante et la concurrence avec les académies madrilènes est forte.",
+      source: "https://www.getafecf.com/"
+    },
+    "Sevilla FC": {
+      description: "Fondé en 1890, le Sevilla FC est l'un des clubs historiques d'Andalousie et un spécialiste des compétitions européennes, avec sept Ligues Europa. Son académie et son centre de formation de Nervión sont reconnus dans le football espagnol. Le recrutement s'effectue dans un bassin régional très riche, mais les exigences pour intégrer les équipes supérieures sont élevées.",
+      source: "https://www.sevillafc.es/"
+    },
+    "Real Betis": {
+      description: "Fondé en 1907, le Real Betis est l'un des deux grands clubs de Séville, champion d'Espagne en 1935 et vainqueur de plusieurs Coupes du Roi. Sa formation bénéficie d'un bassin andalou important et d'une forte identité locale. La concurrence avec le Sevilla FC et les autres académies régionales rend la sélection exigeante.",
+      source: "https://www.realbetisbalompie.es/"
+    },
+    "Málaga CF": {
+      description: "Fondé en 1948 sous sa forme actuelle, Málaga CF est le club majeur de la Costa del Sol. Il a connu une période européenne marquante en atteignant les quarts de finale de Ligue des champions en 2013, avant des difficultés sportives et financières. Son retour en Liga en 2026-2027 représente une nouvelle étape pour une structure qui doit retrouver une stabilité durable.",
+      source: "https://www.malagacf.com/"
+    },
+    "CA Osasuna": {
+      description: "Fondé en 1920, Osasuna est le club emblématique de Navarre, basé à Pampelune. Son centre de formation de Tajonar est réputé pour développer des joueurs du territoire et constitue une part importante de son identité. Le club possède un bassin régional plus restreint que les géants espagnols, mais la sélection y reste très exigeante.",
+      source: "https://www.osasuna.es/"
+    },
+    "Racing de Santander": {
+      description: "Fondé en 1913, le Racing de Santander est le club historique de Cantabrie, avec une longue présence dans les divisions professionnelles espagnoles. Il a connu des difficultés financières et sportives avant de retrouver progressivement l'élite en 2026-2027. Sa formation joue un rôle régional important dans une zone où les structures de haut niveau sont moins nombreuses.",
+      source: "https://www.realracingclub.es/"
+    },
+    "Athletic Club": {
+      description: "Fondé en 1898, l'Athletic Club de Bilbao est célèbre pour sa politique de recrutement centrée sur les joueurs basques ou formés dans le territoire. Le centre de Lezama est au cœur de son identité et constitue une voie majeure vers l'équipe première. Cette politique rend le recrutement très spécifique : un joueur extérieur sans lien sportif avec le Pays basque a peu de chances d'être retenu.",
+      source: "https://www.athletic-club.eus/"
+    },
+    "Real Sociedad": {
+      description: "Fondée en 1909, la Real Sociedad est un club majeur du Pays basque, championne d'Espagne à plusieurs reprises. Son centre de formation de Zubieta est reconnu et fournit régulièrement des joueurs à l'équipe première. La sélection est particulièrement exigeante dans le bassin basque, où l'Athletic Club et les clubs voisins recrutent également.",
+      source: "https://www.realsociedad.eus/"
+    },
+    "Deportivo Alavés": {
+      description: "Fondé en 1921, le Deportivo Alavés représente Vitoria-Gasteiz et le territoire d'Alava. Le club a atteint la finale de la Coupe UEFA en 2001 et alterne depuis plusieurs saisons entre Liga et Segunda. Sa structure professionnelle est de taille moyenne, avec un recrutement régional qui doit composer avec la concurrence de l'Athletic Club, de la Real Sociedad et d'Osasuna.",
+      source: "https://www.deportivoalaves.com/"
     }
   },
   accreditedTrainingCenters: {
