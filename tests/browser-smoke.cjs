@@ -763,13 +763,19 @@ const { chromium } = require("playwright");
       const assessment = evaluateScoutingProfile(career, season);
       const rendered = renderRivalComparison({ rivalSnapshots: rivals });
       const secondSeason = simulateCareerRivals(career, { ...season, age: 9, goals: 8, assists: 5 });
-      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason };
+      const englishCareer = { age: 9, talent: 48, location: { country: 'Angleterre' }, player: { position: 'Milieu' } };
+      const englishRivals = ensureCareerRivals(englishCareer);
+      const olderCareer = { age: 16, talent: 48, player: { position: 'Milieu' } };
+      const olderRivals = simulateCareerRivals(olderCareer, { age: 16, totalTeamMatches: 20 });
+      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5) };
     });
     if (careerSimulationDepth.rivals.length !== 2 || careerSimulationDepth.persistentCount !== 2 ||
         careerSimulationDepth.historyLengths.some(length => length !== 2) ||
         !careerSimulationDepth.rendered.includes('Adam Nielsen') || !careerSimulationDepth.rendered.includes('Emil Larsen') ||
         !['Profil convaincant', 'À suivre', 'Encore irrégulier', 'Niveau insuffisant pour cette détection'].includes(careerSimulationDepth.assessment.verdict) ||
-        careerSimulationDepth.secondSeason.length !== 2) {
+        careerSimulationDepth.secondSeason.length !== 2 ||
+        !careerSimulationDepth.englishNames.includes('Ethan Walker') ||
+        careerSimulationDepth.olderGrowth > 1.5) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
     }
     const progressionModel = await page.evaluate(() => {
