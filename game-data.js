@@ -263,6 +263,30 @@ window.FOOTBALL_GAME_DATA = {
     "Leeds United": {
       description: "L'académie de Leeds s'appuie notamment sur le site de Thorp Arch. Le club suit des joueurs dans plusieurs catégories et fait progresser certains jeunes vers les U21 puis le groupe professionnel. Le parcours de Sam Alker, passé des U18 aux U21 avant de signer son premier contrat professionnel en 2026, illustre une voie possible mais sélective.",
       source: "https://www.leedsunited.com/en/news/sam-alker-signs-two-year-deal"
+    },
+    "Middlesbrough": {
+      description: "L'académie de Middlesbrough est installée à Rockliffe Park et le club indique posséder le statut Category One. Plus de cent joueurs issus de la formation ont déjà représenté l'équipe première selon le club. Le parcours associe une phase de développement avec maintien de la scolarité, puis un programme à temps plein pour les joueurs qui obtiennent une bourse à 16 ans.",
+      source: "https://www.mfc.co.uk/club/academy"
+    },
+    "Derby County": {
+      description: "L'académie de Derby est basée à Moor Farm. Son projet met l'accent sur le recrutement de jeunes de la région, un jeu de passes et une philosophie commune entre les U21 et l'équipe première. Le club indique vouloir consolider son statut Category One ; la filière reste donc un environnement de compétition structuré, avec des objectifs de progression vers l'équipe senior.",
+      source: "https://www.dcfc.co.uk/page/academy"
+    },
+    "Stoke City": {
+      description: "L'académie de Stoke est basée à Clayton Wood et le club a obtenu le statut Category One. En octobre 2026, une rénovation de 3 millions de livres du bâtiment de l'académie a été achevée, avec de nouvelles salles de classe et des espaces dédiés au médical, à la performance et au recrutement. Le niveau d'équipement est élevé, mais la sélection sportive reste exigeante.",
+      source: "https://www.stokecityfc.com/news/2026/october/26/gallery-inside-the-newly-refurbished-academy-and-womens-building-at-clayton-wood/"
+    },
+    "Blackburn Rovers": {
+      description: "Blackburn possède une académie Category One. En décembre 2026, le club a annoncé un événement d'entraînement ouvert sur invitation pour les U12 à U14, donnant à certains jeunes l'occasion d'être observés par le staff de l'académie. Cela ne constitue pas un recrutement ouvert permanent : les places et les invitations restent limitées.",
+      source: "https://www.rovers.co.uk/news/2026/december/14/blackburn-rovers-academy--u12-u14-open-training-event-coming-soon-"
+    },
+    "Birmingham City": {
+      description: "L'académie masculine de Birmingham City est installée au Knighthead Performance Centre, un site qui réunit les jeunes joueurs et d'autres équipes du club. Cette proximité offre un environnement de travail partagé, mais ne permet pas de déduire à elle seule le statut de catégorie de l'académie ni les chances de promotion vers l'équipe première.",
+      source: "https://careers.bcfc.com/locations/knighthead-performance-centre"
+    },
+    "Southampton": {
+      description: "Staplewood est le campus d'entraînement de Southampton et accueille les équipes premières ainsi que les équipes de l'académie. Le club s'appuie aussi sur des Talent Centres régionaux qui alimentent le campus. En septembre 2026, un joueur de 17 ans recruté hors du système académique a signé un premier contrat professionnel et rejoint les U18 : cela illustre une voie de recrutement possible, sans en faire une règle générale.",
+      source: "https://www.southamptonfc.com/en/our-locations"
     }
   },
   accreditedTrainingCenters: {
