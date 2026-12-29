@@ -1094,7 +1094,7 @@ const { chromium } = require("playwright");
       const seniorCareer = { age:19, professional:true, seasons:[{age:18,appearances:20,starts:12,goals:0,assists:1,professionalAppearance:true}], legendaryMoments:[] };
       const seniorSeason = {age:19,year:"2026-2027",clubName:"FC Senior",appearances:20,starts:18,goals:2,assists:0,totalTeamMatches:30,rating:70,professionalAppearance:true};
       const seniorMoments = getNewLegendaryMoments(seniorCareer,seniorSeason);
-      const duplicateCareer = {...longCareer,legendaryMoments:longMoments.map(item=>({id:item.id}))};
+      const duplicateCareer = {...longCareer,pendingLegendaryMoments:[],legendaryMoments:longMoments.map(item=>({id:item.id}))};
       const duplicate = getNewLegendaryMoments(duplicateCareer,longSeason);
       return {ordinary:ordinary.length,milestones:ordinaryMilestones.length,long:longMoments.map(item=>item.id),
         deferredOne:deferredOne.map(item=>item.id),deferredTwo:deferredTwo.map(item=>item.id),
