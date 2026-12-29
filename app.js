@@ -2386,6 +2386,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <h3>Bilan de la saison</h3>
           <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\s+/)[0])}</p>
           ${lastSeason.event ? `<p class="season-event-note"><strong>Dans les coulisses :</strong> ${escapeHtml(lastSeason.event)}</p>` : ""}
+          ${renderStoryEventPanel(lastSeason)}
           <div class="review-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
@@ -2411,7 +2412,9 @@ function seasonResultScreen(careerId, decisionIndex) {
         : decisionIndex === 0
           ? `<button class="primary-button" data-action="dialogue" data-index="1">Continuer</button>`
           : hasSeason
-            ? `<button class="primary-button" data-action="next-clubs">Choisir la suite de ma carrière</button>`
+            ? lastSeason.storyEvent && !lastSeason.storyEventChoice
+              ? `<p class="story-choice-required">Choisis ta réaction à cet événement pour continuer.</p>`
+              : `<button class="primary-button" data-action="next-clubs">Choisir la suite de ma carrière</button>`
             : `<button class="primary-button" data-action="decision" data-index="1">Voir le deuxième choix</button>`}
       ${lastSeason && lastSeason.age >= 16 ? `<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade · ${escapeHtml(career.currentClub.name)}</h3><p>Recherche de photos vérifiées…</p></div>` : ""}
     </section>
@@ -2603,6 +2606,41 @@ function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
 
+function getCareerStoryChoices(eventId) {
+  const choices = {
+    "scout-observation": [
+      { id: "request-feedback", title: "Demander un retour au recruteur", description: "Tu montres ton intérêt sans réclamer de promesse. Ton profil gagne en visibilité.", impact: { exposure: 2, confidence: 1 } },
+      { id: "stay-focused", title: "Rester concentré sur ton club", description: "Tu privilégies la régularité et la récupération plutôt que de te disperser.", impact: { training: 1, recovery: 1 } }
+    ],
+    "competition-arrival": [
+      { id: "work-for-place", title: "Répondre par le travail", description: "Tu intensifies ton investissement pour défendre ta place dans la rotation.", impact: { training: 1, playingTime: 1 } },
+      { id: "talk-to-coach", title: "Échanger avec le coach", description: "Tu demandes des attentes précises pour savoir comment regagner du temps de jeu.", impact: { confidence: 1, playingTime: 2 } }
+    ],
+    "first-team-training": [
+      { id: "accept-senior-session", title: "Accepter la séance avec les seniors", description: "Tu saisis l’occasion de te montrer, au prix d’une charge supplémentaire.", impact: { exposure: 2, awareness: 1, fatigue: 1 } },
+      { id: "prepare-senior-session", title: "Préparer la séance avec le staff", description: "Tu demandes des consignes et privilégies une intégration progressive.", impact: { awareness: 1, recovery: 1 } }
+    ],
+    "coach-review": [
+      { id: "ask-clear-target", title: "Demander un objectif clair", description: "Tu demandes au coach ce qu’il faut accomplir pour gagner des minutes.", impact: { playingTime: 2, confidence: 1 } },
+      { id: "individual-work", title: "Travailler individuellement", description: "Tu privilégies un travail ciblé et une meilleure récupération.", impact: { training: 1, recovery: 1 } }
+    ]
+  };
+  return (choices[eventId] || []).map(choice => ({ ...choice, impact: { ...choice.impact } }));
+}
+window.getCareerStoryChoices = getCareerStoryChoices;
+
+function renderStoryEventPanel(season) {
+  if (!season?.storyEvent) return "";
+  const choices = getCareerStoryChoices(season.storyEvent.id);
+  const selected = choices.find(item => item.id === season.storyEventChoice);
+  const buttons = choices.map(choice =>
+    '<button class="menu-button story-choice-button" data-action="story-event-choice" data-event-id="' + escapeHtml(season.storyEvent.id) + '" data-choice-id="' + escapeHtml(choice.id) + '"><strong>' + escapeHtml(choice.title) + '</strong><small>' + escapeHtml(choice.description) + '</small></button>'
+  ).join("");
+  return '<div class="story-choice-panel"><h4>' + escapeHtml(season.storyEvent.title) + '</h4><p>' + escapeHtml(season.storyEvent.text) + '</p>' +
+    (selected ? '<p class="story-choice-confirmation">Ta décision : <strong>' + escapeHtml(selected.title) + '</strong></p>' : '<p class="story-choice-prompt">Comment souhaites-tu réagir ?</p><div class="story-choice-actions">' + buttons + '</div>') +
+    '</div>';
+}
+
 function simulateSeasonScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -2625,7 +2663,7 @@ function simulateSeasonScreen(careerId) {
     Object.entries(storyEvent.impact || {}).forEach(([key, value]) => {
       career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
     });
-    career.storyEvents.push({ id: storyEvent.id, seasonNumber: career.seasonNumber, age });
+    career.storyEvents.push({ id: storyEvent.id, seasonNumber: career.seasonNumber, age, choice: null });
     eventParts.push(`${storyEvent.title} : ${storyEvent.text}`);
   }
   const effects = career.pendingEffects;
@@ -3139,6 +3177,8 @@ function simulateSeasonScreen(careerId) {
     attributesAfter: { ...career.player.attributes },
     attributes: { ...career.player.attributes },
     event: eventParts.join(" "),
+    storyEvent: storyEvent ? { id: storyEvent.id, title: storyEvent.title, text: storyEvent.text } : null,
+    storyEventChoice: null,
     decisions: decisions.map(item => item.choice),
     decisionChoices: decisions.map(item => ({ index:item.index, title:item.choice, choiceId:item.choiceId || null, impact:item.impact || {}, target:item.target || null })),
     seasonTarget: seasonTarget ? { ...seasonTarget, achieved:targetAchieved } : null
@@ -3565,6 +3605,23 @@ app.addEventListener("click", event => {
     }
   }
   if (target.dataset.action === "simulate-season") simulateSeasonScreen(careerId);
+  if (target.dataset.action === "story-event-choice") {
+    const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+    const season = career?.seasons?.find(item => item.seasonNumber === career.seasonNumber);
+    if (!career || !season?.storyEvent || season.storyEvent.id !== target.dataset.eventId || season.storyEventChoice) return;
+    const choice = getCareerStoryChoices(season.storyEvent.id).find(item => item.id === target.dataset.choiceId);
+    if (!choice) return;
+    Object.entries(choice.impact || {}).forEach(([key, value]) => {
+      career.pendingEffects[key] = (career.pendingEffects[key] || 0) + Number(value || 0);
+    });
+    season.storyEventChoice = choice.id;
+    const history = [...(career.storyEvents || [])].reverse().find(item => item.id === season.storyEvent.id && item.seasonNumber === season.seasonNumber);
+    if (history) history.choice = choice.id;
+    career.updatedAt = new Date().toISOString();
+    saveState();
+    showToast("Ta réaction est enregistrée. Elle influencera la prochaine saison.");
+    seasonResultScreen(careerId, 1);
+  }
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
   if (target.dataset.action === "share-career") shareCareerCard(careerId);
   if (target.dataset.action === "renew-contract") {
