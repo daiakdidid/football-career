@@ -46,6 +46,34 @@ const { chromium } = require("playwright");
       throw new Error("Les invitations d'essai en centre de formation doivent être identifiables : " + JSON.stringify(trainingCentreLabels));
     }
 
+    const contextualStoryEvents = await page.evaluate(() => {
+      const strong = {
+        age: 15, seasonNumber: 4, storyEvents: [], currentClub: {},
+        seasons: [{ seasonNumber: 3, rating: 64, appearances: 15, starts: 4, totalTeamMatches: 26 }]
+      };
+      const previous = strong.seasons[0];
+      const scout = getCareerStoryEvent(strong, previous, 0);
+      const cooldownCareer = { ...strong, storyEvents: [{ id: "scout-observation", seasonNumber: 3 }] };
+      const cooldown = getCareerStoryEvent(cooldownCareer, previous, 0);
+      const lowLevel = { age: 15, seasonNumber: 4, storyEvents: [], currentClub: {} };
+      const noEvent = getCareerStoryEvent(lowLevel, { rating: 42, appearances: 3, starts: 1, totalTeamMatches: 26 }, 0);
+      const rareGate = getCareerStoryEvent(strong, previous, 0.9);
+      return {
+        scoutId: scout?.id || null,
+        scoutImpact: scout?.impact?.exposure || 0,
+        cooldownId: cooldown?.id || null,
+        lowLevelId: noEvent?.id || null,
+        rareGateId: rareGate?.id || null
+      };
+    });
+    if (contextualStoryEvents.scoutId !== "scout-observation" ||
+        contextualStoryEvents.scoutImpact !== 3 ||
+        contextualStoryEvents.cooldownId !== null ||
+        contextualStoryEvents.lowLevelId !== null ||
+        contextualStoryEvents.rareGateId !== null) {
+      throw new Error("Les événements rares doivent dépendre du niveau, du contexte et d'un délai anti-répétition : " + JSON.stringify(contextualStoryEvents));
+    }
+
     const seniorCompetitionLabels = await page.evaluate(() => ({
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
