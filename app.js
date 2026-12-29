@@ -1290,6 +1290,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
       <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Voici les décisions réellement ouvertes par ta saison : conservation, essai ou offre directe."}</p>
       ${!firstClub && !options.length ? `<div class="event-card"><h3>Aucune proposition</h3><p>Aucun club ne t’a fait de proposition et ton club actuel ne prévoit pas de te conserver. Tu dois désormais élargir tes recherches ou tenter une démarche personnelle.</p></div>` : ""}
+      ${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche personnelle</h3><p>Tu peux contacter des clubs référencés. Une candidature ne garantit ni réponse ni essai ; le niveau demandé dépendra de ton parcours.</p><div class="market-action-buttons"><button class="menu-button" data-action="market-attempt" data-scope="country">Tenter dans mon pays</button><button class="menu-button" data-action="market-attempt" data-scope="abroad">Tenter à l’étranger</button></div></div>` : ""}
       ${career.interests.length && !firstClub ? `<p class="transfer-contacts"><strong>Contacts :</strong> ${career.interests.map(club => escapeHtml(club.name)).join(" · ")}</p>` : ""}
       <div class="club-list">
         ${options.map(club => `
@@ -1530,6 +1531,76 @@ function getNextClubOptions(career) {
   return options;
 }
 
+function attemptMarketMove(careerId, scope) {
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  if (!career || !career.currentClub || !['country', 'abroad'].includes(scope)) return clubSelectionScreen(careerId, false);
+  const age = Number(career.age || 0);
+  const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber) || career.seasons?.slice(-1)[0];
+  const appearances = Number(lastSeason?.appearances || 0);
+  const starts = Number(lastSeason?.starts || 0);
+  const total = Math.max(1, Number(lastSeason?.totalTeamMatches || appearances || 1));
+  const participation = appearances / total;
+  const rating = Number(career.stats?.rating || 0);
+  const sameCountry = scope === 'country';
+  if (!sameCountry && (age < 16 || rating < 58 || appearances < 5 || career.coachTrust < 48)) {
+    showToast('Un départ à l’étranger serait prématuré : ton âge, ton niveau, ton temps de jeu ou la confiance du staff ne suffisent pas.');
+    return clubSelectionScreen(careerId, false);
+  }
+  const attemptKey = [career.age, career.seasonNumber, scope].join(':');
+  career.marketApproaches ||= {};
+  if (career.marketApproaches[attemptKey]) {
+    showToast('Tu as déjà tenté cette démarche pour ce mercato.');
+    return clubSelectionScreen(careerId, false);
+  }
+  career.marketApproaches[attemptKey] = true;
+  const candidatePool = [];
+  const seen = new Set();
+  locations.filter(location => sameCountry ? location.country === career.location.country : location.country !== career.location.country)
+    .forEach(location => (location.nearbyClubs || []).forEach((details, index) => {
+      const clubName = details.name;
+      const key = [clubName, details.city || location.city, location.country].join('|');
+      if (!clubName || seen.has(key) || clubName === career.currentClub.name) return;
+      seen.add(key);
+      if (age < (details.minAge ?? 5) || age > (details.maxAge ?? 35)) return;
+      const reputation = Number(details.reputation ?? 20);
+      const maximumReach = rating + (sameCountry ? 14 : 8) + (career.talent - 50) * 0.18;
+      if (reputation > maximumReach) return;
+      const candidate = makeClub(clubName, location, age, index, {
+        ...details,
+        locationPrecision: 'city',
+        clubCity: details.city || location.city,
+        contact: true,
+        contactAge: age,
+        reputation,
+        trialChance: clamp(0.18 + (rating - reputation) * 0.012 + participation * 0.16 + (career.coachTrust - 50) * 0.002, 0.08, 0.68)
+      });
+      candidate.marketApproach = scope;
+      candidate.directOffer = Boolean(candidate.professional && age >= (candidate.country === 'Angleterre' ? 17 : 16) && rating >= reputation + 8 && participation >= 0.55);
+      candidatePool.push(candidate);
+    }));
+  if (!candidatePool.length) {
+    career.updatedAt = new Date().toISOString();
+    saveState();
+    showToast(sameCountry ? 'Aucun club référencé de ton pays ne correspond actuellement à ton âge et à ton niveau.' : 'Aucun club étranger référencé ne correspond actuellement à ton profil.');
+    return clubSelectionScreen(careerId, false);
+  }
+  const candidate = chooseRecruitmentCandidate(career, candidatePool, rating);
+  const responseChance = clamp((sameCountry ? 0.16 : 0.055) + (rating - Number(candidate.reputation || 20)) * (sameCountry ? 0.009 : 0.006) + participation * 0.14 + (career.coachTrust - 50) * 0.0015 + (starts / Math.max(1, appearances) - 0.4) * 0.06, sameCountry ? 0.04 : 0.015, sameCountry ? 0.58 : 0.28);
+  if (!candidate || Math.random() > responseChance) {
+    career.lastMarketApproach = { scope, age, result: 'no-response' };
+    career.updatedAt = new Date().toISOString();
+    saveState();
+    showToast('Aucun club ne donne suite à ta démarche. Tu peux rester dans ton club si celui-ci te conserve.');
+    return clubSelectionScreen(careerId, false);
+  }
+  career.interests = (career.interests || []).filter(item => item.id !== candidate.id);
+  career.interests.push(candidate);
+  career.lastMarketApproach = { scope, age, result: 'contact', club: candidate.name };
+  career.updatedAt = new Date().toISOString();
+  saveState();
+  showToast(candidate.directOffer ? candidate.name + ' te fait une offre directe.' : candidate.name + ' accepte de t’évaluer lors d’un essai.');
+  return clubSelectionScreen(careerId, false);
+}
 function buildSeasonChapterScene(career) {
   const age = Number(career.age || 0);
   const seasonNumber = Number(career.seasonNumber || 1);
@@ -4344,6 +4415,7 @@ app.addEventListener("click", event => {
     showToast("Ta réaction est enregistrée. Elle influencera la prochaine saison.");
     seasonResultScreen(careerId, 1);
   }
+  if (target.dataset.action === "market-attempt") attemptMarketMove(careerId, target.dataset.scope);
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
   if (target.dataset.action === "share-career") shareCareerCard(careerId);
   if(target.dataset.action==="copy-friend-challenge"){
