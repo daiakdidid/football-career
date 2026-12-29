@@ -678,6 +678,7 @@ const { chromium } = require("playwright");
     await page.locator("#start-city").selectOption(firstCareerSnapshot.location.city);
     await page.locator("#firstName").fill("Test");
     await page.locator("#lastName").fill("ProfilOppose");
+    await page.locator("#startAge").fill("10");
     await page.locator("#startAge").fill("5");
     await page.locator("[data-quality]").nth(0).click();
     await page.locator("[data-quality]").nth(1).click();
@@ -715,7 +716,11 @@ const { chromium } = require("playwright");
       await page.locator('[data-choice="' + trainingChoice + '"]').click();
       await page.getByRole("button", { name: "Continuer" }).click();
       await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
-      await page.locator('[data-choice="second-role-minutes"]').click();
+      if (seasonIndex === 0) {
+        await page.locator('[data-choice="second-role-minutes"]').click();
+      } else {
+        await page.locator(".choice-button").first().click();
+      }
       await page.getByRole("button", { name: "Simuler la saison" }).click();
       await page.locator(".season-review").waitFor();
     }
