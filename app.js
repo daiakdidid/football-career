@@ -791,10 +791,12 @@ function clubSelectionScreen(careerId, firstClub = false) {
         const appearances = lastSeason?.appearances || 0;
         const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, appearances) : 0;
         const currentEnvironment = getClubDevelopmentEnvironment(career.currentClub);
-        const trialChance = club.trialChance ?? clamp(
-          0.28 + (career.stats.rating - 50) * 0.012 +
-          (career.talent - 50) * 0.004 + playingTimeRate * 0.12 +
-          (career.coachTrust - 50) * 0.0025 + currentEnvironment.exposure,
+        const trialChance = clamp(
+          (club.trialChance ?? (
+            0.28 + (career.stats.rating - 50) * 0.012 +
+            (career.talent - 50) * 0.004 + playingTimeRate * 0.12 +
+            (career.coachTrust - 50) * 0.0025
+          )) + currentEnvironment.exposure,
           0.12,
           0.78
         );
@@ -824,8 +826,10 @@ function clubSelectionScreen(careerId, firstClub = false) {
           levelGap > 8 ? "groupe élargi avec objectif de gagner du temps de jeu" :
           playingTimeRate < 0.35 ? "rotation avec possibilité de gagner une place" :
           "rôle régulier dans le groupe";
-        const offerType = club.type === "professional" ? "premier contrat professionnel" :
-          club.academy ? "place dans le groupe de formation" : "licence dans le groupe senior ou jeune";
+        const minimumProAge = club.country === "Angleterre" ? 17 : 16;
+        const canSignProfessional = career.age >= minimumProAge;
+        const offerType = club.type === "professional" && canSignProfessional ? "premier contrat professionnel" :
+          club.academy || club.type === "professional" ? "place dans le groupe de formation" : "licence dans le groupe senior ou jeune";
         const accepts = confirm(
           `ESSAI CONCLUANT — ${club.name}\n\nLe club te propose : ${offerType}.\nRôle envisagé : ${proposedRole}.\n\nAttention : le temps de jeu n'est pas garanti.\n\nAcceptes-tu cette proposition ?`
         );
@@ -840,7 +844,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         }
         club.acceptedRole = proposedRole;
         club.acceptedOfferType = offerType;
-        if (club.type === "professional") {
+        if (club.type === "professional" && career.age >= (club.country === "Angleterre" ? 17 : 16)) {
           career.contract = {
             clubId: club.id,
             clubName: club.name,
@@ -861,8 +865,13 @@ function clubSelectionScreen(careerId, firstClub = false) {
         career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
       }
       // Une proposition ne rend pas le joueur professionnel : seul le choix du club compte.
-      career.professional = Boolean(club.professional || club.type === "professional");
-      career.academy = Boolean(club.academy) && !career.professional;
+      // Le premier club est une inscription sportive, jamais un contrat professionnel.
+      // Une offre ultérieure ne peut devenir professionnelle qu'à l'âge légal du pays.
+      const minimumProAge = club.country === "Angleterre" ? 17 : 16;
+      career.professional = !firstClub && career.age >= minimumProAge &&
+        Boolean(club.professional || club.type === "professional");
+      career.academy = Boolean(club.academy) && !career.professional &&
+        (!firstClub || career.age >= 13);
       career.freeAgent = false;
       if (career.professional && (!career.contract || career.contract.clubId !== club.id)) {
         career.contract = {
@@ -1898,7 +1907,9 @@ function simulateSeasonScreen(careerId) {
   if (!career.academy && age >= 5 && age <= 17 &&
       age - (career.lastAcademyContactAge ?? -10) >= 1 && !career.interests.length) {
     const playingTimeRate = starts / Math.max(1, appearances);
-    const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.15);
+    const currentClubEnvironment = getClubDevelopmentEnvironment(career.currentClub);
+    const exposure = clamp((effect("exposure") + 2 + (traits.includes("Observateur") ? 1 : 0)) / 5, 0.35, 1.15) *
+      (1 + currentClubEnvironment.exposure);
     const localCandidates = [];
     const localNames = getAmateurClubPool(career.location).filter(name => name !== career.currentClub.name);
     localNames.forEach((name, index) => {
