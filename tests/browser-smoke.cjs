@@ -595,7 +595,7 @@ const { chromium } = require("playwright");
         throw new Error("Historique incomplet pour la compétence " + key);
       }
     }
-    if (!reviewText.includes("À retenir") || !reviewText.includes("Pour la suite")) {
+    if (!reviewText.includes("À travailler") || !reviewText.includes("Parcours")) {
       throw new Error("Le bilan compact doit conserver un enseignement et une étape suivante.");
     }
     if (!savedCareer.seasons[0]?.developmentPath) throw new Error("Development profile missing.");
