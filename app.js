@@ -1859,7 +1859,7 @@ function buildSeasonReview(season, career) {
   if (goals >= (position === "Attaquant" ? 5 : position === "Milieu" ? 3 : 1)) strengths.push("ton efficacité devant le but");
   if (assists >= 3) strengths.push("ta qualité dans la dernière passe");
   const best = Object.entries(attributes).sort((a,b) => Number(b[1])-Number(a[1]))[0];
-  const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu"};
+  const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid"};
   if (best && Number(best[1]) >= 35) strengths.push("ton " + (labels[best[0]] || best[0]));
   const strength = strengths[0] || (appearances ? "ton expérience accumulée en match" : "ton investissement à l'entraînement");
 
