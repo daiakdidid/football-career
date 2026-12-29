@@ -767,7 +767,16 @@ const { chromium } = require("playwright");
       const englishRivals = ensureCareerRivals(englishCareer);
       const olderCareer = { age: 16, talent: 48, player: { position: 'Milieu' } };
       const olderRivals = simulateCareerRivals(olderCareer, { age: 16, totalTeamMatches: 20 });
-      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5) };
+      const weakTechnicalCareer = { age: 15, coachTrust: 48, player: { position: 'Attaquant', attributes: { control: 30, technique: 32, dribbling: 28, vision: 31, passing: 30, positioning: 35, composure: 32, acceleration: 40 } } };
+      const prolificSeason = { age: 15, position: 'Attaquant', rating: 54, appearances: 18, totalTeamMatches: 22, goals: 17, assists: 7 };
+      const weakTechnicalAssessment = evaluateScoutingProfile(weakTechnicalCareer, prolificSeason);
+      const strongTechnicalCareer = { age: 15, coachTrust: 75, player: { position: 'Attaquant', attributes: { control: 72, technique: 74, dribbling: 70, vision: 68, passing: 66, positioning: 70, composure: 72, acceleration: 70 } } };
+      const strongAssessment = evaluateScoutingProfile(strongTechnicalCareer, prolificSeason);
+      const rivalryCareer = { age: 12, talent: 55, stats: { rating: 35 }, player: { position: 'Milieu' } };
+      const rivalryEffect = getRivalCompetitionEffect(rivalryCareer);
+      const strongRivalryCareer = { age: 12, talent: 55, stats: { rating: 75 }, player: { position: 'Milieu' } };
+      const strongRivalryEffect = getRivalCompetitionEffect(strongRivalryCareer);
+      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5), weakTechnicalAssessment, strongAssessment, rivalryEffect, strongRivalryEffect };
     });
     if (careerSimulationDepth.rivals.length !== 2 || careerSimulationDepth.persistentCount !== 2 ||
         careerSimulationDepth.historyLengths.some(length => length !== 2) ||
@@ -775,7 +784,10 @@ const { chromium } = require("playwright");
         !['Profil convaincant', 'À suivre', 'Encore irrégulier', 'Niveau insuffisant pour cette détection'].includes(careerSimulationDepth.assessment.verdict) ||
         careerSimulationDepth.secondSeason.length !== 2 ||
         !careerSimulationDepth.englishNames.includes('Ethan Walker') ||
-        careerSimulationDepth.olderGrowth > 1.5) {
+        careerSimulationDepth.olderGrowth > 1.5 ||
+        careerSimulationDepth.weakTechnicalAssessment.score >= careerSimulationDepth.strongAssessment.score ||
+        !careerSimulationDepth.weakTechnicalAssessment.concerns.includes('maîtrise technique') ||
+        careerSimulationDepth.rivalryEffect.selectionPenalty <= careerSimulationDepth.strongRivalryEffect.selectionPenalty) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
     }
     const academyHistoryCheck = await page.evaluate(() => {
