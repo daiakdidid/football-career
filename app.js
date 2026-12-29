@@ -3628,10 +3628,24 @@ function applyStadiumBackground(career) {
     Germany: ["de", "stadion"], Allemagne: ["de", "stadion"],
     Spain: ["es", "estadio"], Espagne: ["es", "estadio"]
   };
-  const [wikiLanguage, stadiumWord] = languageByCountry[club.country] || ["en", "stadium"];
-  const searchTerm = club.stadium
-    ? `"${club.stadium}"`
-    : `"${club.name}" ${stadiumWord}`;
+  const countryKey = String(club.country || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const countryLanguage = {
+    france: ["fr", "stade"], england: ["en", "stadium"], angleterre: ["en", "stadium"],
+    italy: ["it", "stadio"], italie: ["it", "stadio"],
+    germany: ["de", "stadion"], allemagne: ["de", "stadion"],
+    spain: ["es", "estadio"], espagne: ["es", "estadio"]
+  };
+  const [wikiLanguage, stadiumWord] = countryLanguage[countryKey] || languageByCountry[club.country] || ["en", "stadium"];
+  // Certaines fiches d'équipes de jeunes indiquent leur centre d'entraînement
+  // plutôt que le terrain où l'équipe dispute ses matches : on ne le prend
+  // jamais pour le stade du club.
+  const listedVenue = String(club.stadium || "").trim();
+  const isTrainingGround = /centre d'entraînement|centre de formation|centre sportif|training ground|training centre|academy training|complexe/i.test(listedVenue);
+  const stadiumName = listedVenue && !isTrainingGround ? listedVenue : "";
+  const cityName = String(club.city || club.town || "").trim();
+  const searchTerm = stadiumName
+    ? `"${stadiumName}"`
+    : `"${club.name}" ${cityName} ${stadiumWord}`;
   const wikiUrl = new URL(`https://${wikiLanguage}.wikipedia.org/w/api.php`);
   wikiUrl.search = new URLSearchParams({
     action: "query", generator: "search", gsrsearch: searchTerm,
@@ -3644,7 +3658,7 @@ function applyStadiumBackground(career) {
     if (!response.ok) throw new Error("Wikipedia stadium lookup failed");
     const data = await response.json();
     const pages = Object.values(data.query?.pages || {});
-    const stadiumTokens = String(club.stadium || "").toLowerCase()
+    const stadiumTokens = String(stadiumName || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
       .split(/[^a-z0-9]+/).filter(token => token.length > 2);
     const stadiumTerms = ["stadium", "stadion", "stadio", "stade", "estadio", "arena", "park", "ground"];
     const ranked = pages.map(page => {
@@ -3658,7 +3672,7 @@ function applyStadiumBackground(career) {
   };
 
   const findCommonsFallback = async () => {
-    const query = `${club.stadium || club.name} football stadium interior stands`;
+    const query = `${stadiumName || club.name} ${cityName} football ground stadium interior stands`;
     const url = new URL("https://commons.wikimedia.org/w/api.php");
     url.search = new URLSearchParams({
       action: "query", generator: "search", gsrsearch: query,
@@ -3668,7 +3682,7 @@ function applyStadiumBackground(career) {
     const response = await fetch(url);
     if (!response.ok) throw new Error("Wikimedia Commons image lookup failed");
     const data = await response.json();
-    const clubTokens = String(club.stadium || club.name).toLowerCase()
+    const clubTokens = String(stadiumName || club.name).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
       .split(/[^a-z0-9]+/).filter(token => token.length > 3);
     const match = Object.values(data.query?.pages || {}).map(page => ({
       page, title: String(page.title || "").toLowerCase(),
