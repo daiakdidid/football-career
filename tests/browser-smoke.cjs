@@ -363,6 +363,11 @@ const { chromium } = require("playwright");
     const clubs = page.locator(".club-button");
     await clubs.first().waitFor();
     if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
+    const firstClubSummary = (await clubs.first().locator(".first-club-summary").innerText()).trim();
+    if (!firstClubSummary.includes(" : ") || firstClubSummary.length > 100 ||
+        await clubs.first().locator(".club-meta, .club-profile:not(.first-club-summary), .level").count()) {
+      throw new Error("La première sélection de club doit afficher uniquement « nom : caractéristique », de façon concise. Reçu : " + firstClubSummary);
+    }
     await clubs.first().click();
     const attributePanel = await page.locator(".attribute-panel").innerText();
     const displayedPosition = await page.evaluate(() => {
@@ -548,7 +553,14 @@ const { chromium } = require("playwright");
 
     await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-    await page.locator('[data-choice]').first().click();
+    const firstDecisionCard = page.locator(".choice-button").first();
+    const firstDecisionText = await firstDecisionCard.innerText();
+    if (firstDecisionText.includes("Conséquence possible") ||
+        firstDecisionText.includes("effet durable sur tes qualités") ||
+        firstDecisionText.split("\n").some(line => line.length > 110)) {
+      throw new Error("Les décisions doivent rester courtes et lisibles : " + firstDecisionText);
+    }
+    await firstDecisionCard.click();
     await page.getByRole("button", { name: "Continuer" }).click();
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
     await page.locator('[data-choice="target-consistency"]').click();
