@@ -140,13 +140,13 @@ function getQualityAttributeBonuses() {
     "Finition": { finishing: 15, composure: 5, positioning: 4 },
     "Sens du placement": { positioning: 15, defending: 7, finishing: 3 },
     "Jeu de tête": { aerial: 15, power: 7, finishing: 4, defending: 3 },
-    "Ambidextre": { passing: 9, control: 8, technique: 5 },
+    "Ambidextre": { passing: 12, control: 8, technique: 5 },
     "Sang-froid": { composure: 15, finishing: 5, vision: 3, handling: 3 },
-    "Intelligent": { vision: 9, passing: 5, composure: 4, positioning: 3 },
-    "Vif d'esprit": { vision: 7, technique: 5, agility: 4, control: 3 },
-    "Observateur": { vision: 8, positioning: 6, composure: 4, reflexes: 4 },
+    "Intelligent": { vision: 12, passing: 5, composure: 4, positioning: 3 },
+    "Vif d'esprit": { vision: 12, technique: 5, agility: 4, control: 3 },
+    "Observateur": { vision: 12, positioning: 6, composure: 4, reflexes: 4 },
     "Leadership": { command: 15, defending: 5, vision: 5, composure: 3 },
-    "Polyvalent": { control: 5, passing: 5, defending: 5, stamina: 4, technique: 4, vision: 4 }
+    "Polyvalent": { control: 12, passing: 5, defending: 5, stamina: 4, technique: 4, vision: 4 }
   };
 }
 
@@ -3008,7 +3008,7 @@ function simulateSeasonScreen(careerId) {
     passing: passingFactor, vision: visionFactor, control: controlFactor,
     technique: techniqueFactor, dribbling: dribblingFactor, agility: agilityFactor,
     positioning: positioningFactor, composure: composureFactor, power: powerFactor,
-    aerial: aerialFactor, defending: defendingFactor, stamina: staminaFactor
+    aerial: aerialFactor, defending: defendingFactor
   } = performance;
   const traitFactor = (name, bonus) => traits.includes(name) ? bonus : 1;
   // Le rôle spécialisé nuance les occasions : il ne remplace jamais le poste,
@@ -3034,7 +3034,7 @@ function simulateSeasonScreen(careerId) {
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, age <= 7 ? 1.05 : age <= 10 ? 0.95 : age <= 14 ? 0.72 : age <= 17 ? 0.50 : 0.32);
   const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.assists * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
-    (position === "Attaquant" || position === "Milieu" ? dribblingFactor * agilityFactor * accelerationFactor * composureFactor : passingFactor * visionFactor * positioningFactor) *
+    (position === "Attaquant" || position === "Milieu" ? dribblingFactor * agilityFactor * accelerationFactor * composureFactor : positioningFactor * composureFactor) *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
     traitFactor("Dribbleur", 1.035), 0.001, age <= 7 ? 1.00 : age <= 10 ? 0.90 : age <= 14 ? 0.65 : age <= 17 ? 0.42 : 0.22);
