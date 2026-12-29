@@ -2367,13 +2367,23 @@ function renderSeasonStatDetail(season) {
   const starterShare = appearances ? starts / appearances * 100 : 0;
   const goalsPerMatch = appearances ? goals / appearances : 0;
   const assistsPerMatch = appearances ? assists / appearances : 0;
+  const expectedGoals = Number(season?.expectedGoals || 0);
+  const expectedAssists = Number(season?.expectedAssists || 0);
+  const influence = season?.scoringInfluence || {};
+  const goalEffect = Math.round((Number(influence.goalFactor || 1) - 1) * 100);
+  const assistEffect = Math.round((Number(influence.assistFactor || 1) - 1) * 100);
+  const focusLabels = {finishing:"finition",positioning:"placement",composure:"sang-froid",dribbling:"dribble",passing:"passe",vision:"vision",control:"contrôle",technique:"technique"};
+  const goalFocusText = Object.keys(influence.goalFocus || {}).map(key => focusLabels[key] || key).join(" · ");
+  const assistFocusText = Object.keys(influence.assistFocus || {}).map(key => focusLabels[key] || key).join(" · ");
   return '<div class="event-card season-stat-detail"><h3>Lecture des statistiques</h3>' +
     '<div class="review-stats"><span><strong>' + Math.round(participation) + '%</strong><small>Matchs disputés</small></span>' +
     '<span><strong>' + Math.round(starterShare) + '%</strong><small>Apparitions comme titulaire</small></span>' +
     '<span><strong>' + (goals + assists) + '</strong><small>Buts + passes D.</small></span></div>' +
     '<p class="review-role">Moyenne par match disputé : ' + goalsPerMatch.toFixed(2) + ' but · ' + assistsPerMatch.toFixed(2) + ' passe décisive.</p>' +
+    '<p class="review-role"><strong>Production offensive :</strong> ' + goals + ' but(s) obtenu(s) pour ' + expectedGoals.toFixed(1) + ' attendu(s) · ' + assists + ' passe(s) décisive(s) pour ' + expectedAssists.toFixed(1) + ' attendue(s).</p>' +
+    '<p class="review-role"><strong>Effet de tes choix sur les actions offensives :</strong> ' + (goalEffect >= 0 ? "+" : "") + goalEffect + '% sur les chances de but' + (goalFocusText ? ' (travail : ' + escapeHtml(goalFocusText) + ')' : '') + ' · ' + (assistEffect >= 0 ? "+" : "") + assistEffect + '% sur les chances de passe décisive' + (assistFocusText ? ' (travail : ' + escapeHtml(assistFocusText) + ')' : '') + '.</p>' +
     '<p class="review-role">Titularisations : ' + starts + '/' + appearances + ' · Matchs de l’équipe : ' + appearances + '/' + (total || '—') + '.</p>' +
-    '<small>Les moyennes sont calculées sur les apparitions, pas sur 90 minutes : le jeu ne dispose pas encore d’un relevé complet du temps de jeu réel.</small></div>';
+    '<small>Les choix et progrès ciblés modifient les probabilités d’actions, pas le résultat garanti. Les statistiques réelles peuvent être supérieures ou inférieures à la projection. Les moyennes sont calculées par apparition, pas par 90 minutes.</small></div>';
 }
 
 function renderSeasonProgressionDetail(season, career) {
@@ -3785,6 +3795,9 @@ function simulateSeasonScreen(careerId) {
   decisions.forEach(decision => Object.entries(decision.skills || {}).forEach(([key, amount]) => {
     currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + Number(amount || 0);
   }));
+  // Les choix de développement influencent aussi la qualité des actions en match.
+  // Le bonus reste modéré et dépend des compétences réellement travaillées.
+  const decisionFocus = { ...currentSeasonFocus };
   Object.entries(skillGains).forEach(([key, amount]) => {
     if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
     const previousFocus = Math.max(0, Number(career.developmentProfile.focusCounts[key] || 0) - Number(currentSeasonFocus[key] || 0));
@@ -3913,14 +3926,31 @@ function simulateSeasonScreen(careerId) {
     "Profil polyvalent": { goals: 1, assists: 1 }
   };
   const specialtyRates = specialtyRateFactors[specialty?.name] || { goals: 1, assists: 1 };
-  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.goals * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
+  const attributeDelta = key => Math.max(0, Number(attributes[key] || 0) - Number(attributesBefore[key] || 0));
+  const goalFocus = Number(decisionFocus.finishing || 0) * 0.014 +
+    Number(decisionFocus.positioning || 0) * 0.009 +
+    Number(decisionFocus.composure || 0) * 0.007 +
+    Number(decisionFocus.dribbling || 0) * 0.005;
+  const assistFocus = Number(decisionFocus.passing || 0) * 0.014 +
+    Number(decisionFocus.vision || 0) * 0.012 +
+    Number(decisionFocus.control || 0) * 0.008 +
+    Number(decisionFocus.technique || 0) * 0.005;
+  const goalDevelopmentFactor = clamp(1 + goalFocus +
+    attributeDelta("finishing") * 0.012 + attributeDelta("positioning") * 0.007 +
+    attributeDelta("composure") * 0.005 + effect("confidence") * 0.006 +
+    effect("training") * 0.004, 0.88, 1.16);
+  const assistDevelopmentFactor = clamp(1 + assistFocus +
+    attributeDelta("passing") * 0.012 + attributeDelta("vision") * 0.010 +
+    attributeDelta("control") * 0.006 + attributeDelta("technique") * 0.005 +
+    effect("awareness") * 0.007 + effect("exposure") * 0.004, 0.88, 1.16);
+  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.goals * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor * goalDevelopmentFactor *
     (position === "Attaquant" ? paceFactor * accelerationFactor * dribblingFactor * agilityFactor * positioningFactor * composureFactor * powerFactor * aerialFactor : position === "Milieu" ? dribblingFactor * agilityFactor * positioningFactor * composureFactor * powerFactor * aerialFactor : defendingFactor * positioningFactor * aerialFactor * powerFactor) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, age <= 7 ? 1.05 : age <= 10 ? 0.95 : age <= 14 ? 0.72 : age <= 17 ? 0.50 : 0.32);
-  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.assists * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
+  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.assists * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor * assistDevelopmentFactor *
     (position === "Attaquant" ? dribblingFactor * agilityFactor * accelerationFactor * composureFactor : position === "Milieu" ? dribblingFactor * agilityFactor * accelerationFactor * positioningFactor * composureFactor : positioningFactor * composureFactor) *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
@@ -4329,6 +4359,13 @@ function simulateSeasonScreen(careerId) {
     assists,
     expectedGoals: Math.round(expectedGoals * 100) / 100,
     expectedAssists: Math.round(expectedAssists * 100) / 100,
+    scoringInfluence: {
+      goalFactor: Math.round(goalDevelopmentFactor * 1000) / 1000,
+      assistFactor: Math.round(assistDevelopmentFactor * 1000) / 1000,
+      goalFocus: Object.fromEntries(["finishing","positioning","composure","dribbling"].filter(key => Number(decisionFocus[key] || 0) > 0).map(key => [key, Number(decisionFocus[key])])),
+      assistFocus: Object.fromEntries(["passing","vision","control","technique"].filter(key => Number(decisionFocus[key] || 0) > 0).map(key => [key, Number(decisionFocus[key])])),
+      attributeGains: Object.fromEntries(["finishing","positioning","composure","passing","vision","control","technique"].filter(key => attributeDelta(key) > 0).map(key => [key, Math.round(attributeDelta(key) * 10) / 10]))
+    },
     defensiveContribution,
     specialty: specialty?.name || null,
     scoringContext: {
