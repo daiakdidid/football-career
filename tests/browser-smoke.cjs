@@ -47,15 +47,16 @@ const { chromium } = require("playwright");
     }
 
     const academyAgeWindows = await page.evaluate(() => ({
-      tooYoung: getAcademyRecruitmentAgeFactor(9),
+      tooYoung: getAcademyRecruitmentAgeFactor(7),
+      firstWatch: getAcademyRecruitmentAgeFactor(8),
       early: getAcademyRecruitmentAgeFactor(11),
       prime: getAcademyRecruitmentAgeFactor(14),
       late: getAcademyRecruitmentAgeFactor(16),
       tooOld: getAcademyRecruitmentAgeFactor(18)
     }));
-    if (academyAgeWindows.tooYoung !== 0 || academyAgeWindows.early !== 0.55 ||
-        academyAgeWindows.prime !== 1 || academyAgeWindows.late !== 0.72 ||
-        academyAgeWindows.tooOld !== 0) {
+    if (academyAgeWindows.tooYoung !== 0 || academyAgeWindows.firstWatch !== 0.18 ||
+        academyAgeWindows.early !== 0.55 || academyAgeWindows.prime !== 1 ||
+        academyAgeWindows.late !== 0.72 || academyAgeWindows.tooOld !== 0) {
       throw new Error("Les probabilités de contact des centres doivent respecter les fenêtres d'âge réalistes : " + JSON.stringify(academyAgeWindows));
     }
 
