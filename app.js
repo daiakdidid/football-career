@@ -2675,7 +2675,11 @@ function scoreRecruitmentCandidate(career, club, playerRating) {
     Math.max(0, -gapToPlayer - 22) * 0.65;
   const distancePenalty = Math.min(24, distance * 0.16);
   const agePenalty = club.academy && career.age < 10 ? 18 : 0;
-  return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty;
+  // Les qualités choisies façonnent les attributs : le recruteur évalue donc
+  // aussi l'adéquation réelle du joueur à son poste, sans qu'un atout suffise.
+  const roleFit = getPositionSkillFit(career.player?.position, career.player?.attributes || {});
+  const profileBonus = clamp(roleFit * 55, -2, 3);
+  return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty + profileBonus;
 }
 
 function chooseRecruitmentCandidate(career, candidates, playerRating) {
@@ -2776,6 +2780,31 @@ function getInjuryReturnStoryEvent(previousSeason) {
 }
 window.getInjuryReturnStoryEvent = getInjuryReturnStoryEvent;
 
+function getScoutObservationLine(career) {
+  const position = career.player?.position || "";
+  const qualities = career.player?.qualities || [];
+  const preferred = position === "Attaquant"
+    ? ["Finition", "Sens du placement", "Rapide", "Explosif", "Jeu de tête", "Sang-froid", "Dribbleur"]
+    : position === "Milieu"
+      ? ["Vision du jeu", "Qualité de passe", "Technique", "Intelligent", "Dribbleur", "Ambidextre", "Endurant"]
+      : position === "Défenseur"
+        ? ["Sens du placement", "Puissant", "Jeu de tête", "Leadership", "Rapide", "Endurant"]
+        : ["Agile", "Leadership", "Sang-froid", "Technique"];
+  const observed = preferred.find(quality => qualities.includes(quality));
+  const signals = {
+    "Finition": "son instinct devant le but", "Sens du placement": "son sens du placement",
+    "Rapide": "sa vitesse", "Explosif": "ses premiers appuis", "Jeu de tête": "son jeu aérien",
+    "Sang-froid": "son calme dans les moments importants", "Dribbleur": "sa capacité à éliminer",
+    "Vision du jeu": "sa lecture du jeu", "Qualité de passe": "sa qualité de passe",
+    "Technique": "sa maîtrise technique", "Intelligent": "sa compréhension du jeu",
+    "Ambidextre": "son aisance des deux pieds", "Endurant": "son volume de jeu",
+    "Puissant": "son impact dans les duels", "Leadership": "son influence sur ses partenaires",
+    "Agile": "sa vivacité"
+  };
+  return observed ? " Le recruteur relève notamment " + signals[observed] + "." : "";
+}
+window.getScoutObservationLine = getScoutObservationLine;
+
 function getCareerStoryEventCandidates(career, previousSeason) {
   if (!career || !previousSeason) return [];
   const age = Number(career.age || 0);
@@ -2792,7 +2821,7 @@ function getCareerStoryEventCandidates(career, previousSeason) {
 
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
     candidates.push({ id: "scout-observation", title: "Un recruteur prend des notes",
-      text: "Un observateur assiste à plusieurs de tes matchs. Il ne promet rien, mais ton nom entre dans son suivi.",
+      text: "Un observateur assiste à plusieurs de tes matchs. Il ne promet rien, mais ton nom entre dans son suivi." + getScoutObservationLine(career),
       impact: { exposure: 3, confidence: 1 } });
   }
   if (age >= 12 && appearances >= 8 && starterShare >= 0.65 && available("competition-arrival", 4)) {
