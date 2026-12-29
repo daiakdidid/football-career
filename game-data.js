@@ -51,7 +51,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://fcbeausoleil.com/"
         }
       ],
-      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "USONAC St Roch Vieux Nice", "Montet Bornala Club de Nice"],
+      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "USONAC St Roch Vieux Nice", "Montet Bornala Club de Nice", "AS des Moulins", "Cercle Artistique Sportif des Eaux"],
       // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
       // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
       clubDetails: {
@@ -86,6 +86,16 @@ window.FOOTBALL_GAME_DATA = {
           minAge: 11, maxAge: 18, reputation: 26,
           youthCompetition: "U12 et U13 recensés en 2026-2027 ; club niçois historique fondé en 1927",
           source: "https://sports.nice.fr/club/montet-bornala-club-football/"
+        },
+        "AS des Moulins": {
+          minAge: 11, reputation: 27,
+          youthCompetition: "U12/U13 et U14 en 2026-2027 ; six équipes engagées dont une section féminine",
+          source: "https://monpetitclub.fr/clubs/as-des-moulins-123318/"
+        },
+        "Cercle Artistique Sportif des Eaux": {
+          minAge: 11, reputation: 31,
+          youthCompetition: "U12 à U16 en 2026-2027 ; treize équipes dont des catégories féminines",
+          source: "https://monpetitclub.fr/clubs/cerc-art-s-des-eaux-21325/"
         }
       },
       // L'OGC Nice est une structure de formation distincte des clubs amateurs.
