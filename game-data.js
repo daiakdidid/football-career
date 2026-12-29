@@ -703,6 +703,38 @@ window.FOOTBALL_GAME_DATA = {
     "Gillingham": {
       description: "Gillingham FC, fondé en 1893, est le principal club professionnel du Kent et joue au Priestfield Stadium. Il a évolué dans les divisions professionnelles anglaises depuis son admission à la Football League en 1920. Son implantation dans le sud-est le place dans une zone de recrutement concurrentielle, proche de nombreuses académies londoniennes et du Kent.",
       source: "https://www.gillinghamfootballclub.com/"
+    },
+    "Grimsby Town": {
+      description: "Fondé en 1878, Grimsby Town est un club du Lincolnshire installé à Blundell Park, à Cleethorpes. Surnommé les Mariners, il possède une identité fortement liée à la côte et à son bassin local. Le club a connu plusieurs passages dans les divisions supérieures et conserve une base de supporters fidèle. Son recrutement de jeunes s'inscrit dans un territoire moins dense en clubs professionnels que les grandes métropoles anglaises.",
+      source: "https://www.grimsby-townfc.co.uk/"
+    },
+    "Newport County": {
+      description: "Newport County est un club gallois fondé en 1912, basé dans le sud du pays de Galles et jouant au Rodney Parade. Le club a connu une liquidation en 1989 puis une renaissance sous la forme de Newport AFC, avant de retrouver le nom de Newport County. Son histoire récente est celle d'une reconstruction progressive jusqu'au football professionnel, avec un ancrage communautaire important.",
+      source: "https://www.newport-county.co.uk/"
+    },
+    "Northampton Town": {
+      description: "Fondé en 1897, Northampton Town est un club du Northamptonshire qui évolue au Sixfields Stadium. Le club a remporté le championnat de première division en 1966, après une progression exceptionnelle depuis les divisions inférieures, mais n'a pas conservé durablement sa place dans l'élite. Son profil actuel est celui d'un club professionnel régional, avec un environnement de formation lié au bassin des Midlands.",
+      source: "https://www.ntfc.co.uk/"
+    },
+    "Oldham Athletic": {
+      description: "Fondé en 1895, Oldham Athletic est un club du Grand Manchester installé à Boundary Park. Il a évolué en Premier League lors de sa création en 1992 et a atteint les demi-finales de la FA Cup en 1990 et 1994. Après une période de difficultés et une relégation hors de l'EFL, le club a retrouvé le championnat professionnel en 2025. Son histoire récente rend sa stabilité sportive et financière importante à prendre en compte dans une carrière.",
+      source: "https://www.oldhamathletic.co.uk/"
+    },
+    "Port Vale": {
+      description: "Fondé en 1876, Port Vale est un club de Stoke-on-Trent qui joue au Vale Park. Il est l'un des deux clubs professionnels historiques de la ville avec Stoke City. Le club a alterné entre les divisions professionnelles et a remporté le Football League Trophy en 2001. Son bassin de recrutement est fortement concurrentiel dans les Midlands, avec plusieurs académies professionnelles proches.",
+      source: "https://www.port-vale.co.uk/"
+    },
+    "Rochdale": {
+      description: "Fondé en 1907, Rochdale AFC est un club du Grand Manchester qui joue au Spotland Stadium, désormais appelé Crown Oil Arena. Le club a longtemps évolué dans les divisions inférieures de la Football League et possède une identité locale forte. Après sa sortie de l'EFL en 2023, il a reconstruit son parcours dans le football non-league avant de revenir dans le championnat professionnel. Son retour doit être pris en compte dans son niveau de structure et ses ambitions.",
+      source: "https://www.rochdaleafc.co.uk/"
+    },
+    "Rotherham United": {
+      description: "Fondé en 1925 après la fusion de Rotherham County et Rotherham Town, le club joue au New York Stadium. Rotherham United a connu plusieurs promotions et relégations entre les divisions professionnelles, avec une expérience récente du Championship. Il dispose d'une structure professionnelle installée, mais son niveau d'exigence et les perspectives pour les jeunes varient selon les objectifs de l'équipe première.",
+      source: "https://www.themillers.co.uk/"
+    },
+    "Salford City": {
+      description: "Salford City est un club du Grand Manchester fondé en 1940, qui a connu une ascension rapide après son rachat en 2014 par un groupe d'anciens joueurs de Manchester United et d'investisseurs. Le club est passé du football régional à l'EFL en quelques saisons. Son projet repose sur des investissements et une ambition professionnelle affirmée ; cette progression ne signifie pas que son académie dispose du même historique que celles des clubs voisins plus anciens.",
+      source: "https://www.salfordcityfc.co.uk/"
     }
   },
   accreditedTrainingCenters: {
