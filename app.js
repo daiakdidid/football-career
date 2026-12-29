@@ -842,7 +842,7 @@ function createScreen() {
         .sort((a,b) => b[1]-a[1]).slice(0,2)
         .map(([skill,amount]) => `${labels[skill] || skill} +${Math.round(amount/5*10)/10}`)
         .join(" · ");
-      return `<div class="quality-preview-item"><b>${escapeHtml(quality)}</b><span>${escapeHtml(labels[key] || key)} : <strong>${Math.round(rawBonus/5*10)/10} points sur 20 au-dessus de ta base</strong></span>${secondary ? `<small>Effets secondaires : ${escapeHtml(secondary)}</small>` : ""}</div>`;
+      return `<div class="quality-preview-item"><b>${escapeHtml(quality)}</b><span>${escapeHtml(labels[key] || key)} : <strong>+4/20 minimum au-dessus de ta base</strong></span>${secondary ? `<small>Effets secondaires : ${escapeHtml(secondary)}</small>` : ""}</div>`;
     }).join("");
     preview.innerHTML = `<strong>Impact de tes atouts</strong>${cards}<small>Simulation indicative sur une base de talent moyenne. Le poste, le talent naturel et l'âge ajusteront les notes finales.</small>`;
   }
