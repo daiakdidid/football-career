@@ -195,7 +195,8 @@ const { chromium } = require("playwright");
       throw new Error("Le modèle de potentiel, de plafond individuel ou de pondération par poste est incohérent : " + JSON.stringify(progressionModel));
     }
     const attributeReview = await page.locator(".attribute-panel").innerText();
-    if (!attributeReview.includes("Marge de progression") || !attributeReview.includes("Indice lié au poste")) {
+    if (!attributeReview.includes("Marge de progression") ||
+        !(attributeReview.includes("Indice lié au poste") || attributeReview.includes("Évaluation spécifique du gardien"))) {
       throw new Error("La fiche joueur ne présente pas les marges de progression et l'indice lié au poste.");
     }
     const startingProfileCheck = await page.evaluate(() => {
@@ -421,7 +422,7 @@ const { chromium } = require("playwright");
     await page.evaluate(id => careerOverviewScreen(id), contrastCareer.id);
     const overviewProfile = await page.locator(".attribute-panel").innerText();
     if (!overviewProfile.includes("compétences sur 20") ||
-        !overviewProfile.includes("Indice lié au poste") ||
+        !(overviewProfile.includes("Indice lié au poste") || overviewProfile.includes("Évaluation spécifique du gardien")) ||
         !overviewProfile.includes("Marge de progression") ||
         !overviewProfile.includes("Vision du jeu")) {
       throw new Error("La page Ma carrière ne présente pas le profil complet sur 20.");
