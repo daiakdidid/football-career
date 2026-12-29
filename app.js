@@ -3077,7 +3077,7 @@ function renderPlayerReadinessPanel(readiness) {
   const explanation = (readiness.concerns || []).length
     ? "Tes statistiques ne masquent pas tes points faibles : " + readiness.concerns.join(", ") + ". Une faiblesse importante peut réellement te coûter des convocations ou des titularisations, surtout quand le niveau monte."
     : "Tes bases techniques, tes décisions et ta compréhension tactique soutiennent actuellement ta candidature à une place.";
-  return '<div class="event-card player-readiness"><h3>Ton niveau de jeu réel</h3><p>Technique : ' + readiness.technical + '/100 · Décisions : ' + readiness.decisions + '/100 · Tactique : ' + readiness.tactical + '/100</p><p><strong>Effet sur ta sélection :</strong> ' + effect + ' dans le calcul de sélection, avec un effet associé sur les titularisations.</p><p>' + escapeHtml(explanation) + '</p><small>Ce modificateur s'ajoute aux autres facteurs : niveau du club, concurrence, forme, confiance du coach et disponibilité.</small></div>';
+  return '<div class="event-card player-readiness"><h3>Ton niveau de jeu réel</h3><p>Technique : ' + readiness.technical + '/100 · Décisions : ' + readiness.decisions + '/100 · Tactique : ' + readiness.tactical + '/100</p><p><strong>Effet sur ta sélection :</strong> ' + effect + ' dans le calcul de sélection, avec un effet associé sur les titularisations.</p><p>' + escapeHtml(explanation) + '</p><small>Ce modificateur agit avec les autres facteurs : niveau du club, concurrence, forme, confiance du coach et disponibilité.</small></div>';
 }
 window.renderPlayerReadinessPanel = renderPlayerReadinessPanel;
 function renderRecruitmentHistory(career) {
