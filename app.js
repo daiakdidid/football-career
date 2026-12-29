@@ -758,14 +758,13 @@ function getFirstClubOptions(career) {
 }
 
 function getFirstClubChoiceLabel(club) {
-  if (club.trainingCenterAccredited || club.academy) return "Filière de formation structurée";
-  if (/National|Régional/i.test(club.youthCompetition || "")) return "Club local à exigence sportive élevée";
-  if (/école de football|école de foot|baby-foot|préformation|formation|jeunes|U\d{1,2}/i.test(club.youthCompetition || "")) return "Club avec parcours de jeunes identifié";
-  if (club.locationPrecision === "nearby") return "Club voisin, déplacement à prévoir";
-  if (club.locationPrecision === "city") return "Club amateur de proximité";
+  if (club.trainingCenterAccredited || club.academy) return "Formation structurée";
+  if (/National|Régional/i.test(club.youthCompetition || "")) return "Club amateur compétitif";
+  if (/école de football|école de foot|baby-foot|préformation|formation|jeunes|U\\d{1,2}/i.test(club.youthCompetition || "")) return "École de football";
+  if (club.locationPrecision === "nearby") return "Club amateur voisin";
+  if (club.locationPrecision === "city") return "Club amateur local";
   return "Club du secteur";
 }
-
 function getFirstClubChoiceConsequence(club) {
   if (club.trainingCenterAccredited || club.academy) return "Environnement de formation plus structuré, avec une sélection et une concurrence potentiellement plus fortes. L'accès à une équipe supérieure n'est jamais automatique.";
   if (/National|Régional/i.test(club.youthCompetition || "")) return "Les équipes de jeunes recensées évoluent à un niveau compétitif. Tu pourrais être davantage stimulé, mais les places se gagneront à l'entraînement.";
@@ -846,7 +845,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
             <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
-            <small class="club-profile">${firstClub ? `<strong>${escapeHtml(getFirstClubChoiceLabel(club))}</strong><br>${escapeHtml(getClubProfileDescription(career, club))}<br>${escapeHtml(getFirstClubChoiceConsequence(club))}` : escapeHtml(getClubProfileDescription(career, club))}</small>
+            <small class="club-profile">${firstClub ? `<strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong>` : escapeHtml(getClubProfileDescription(career, club))}</small>
             ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null)) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null))}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
             <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
             ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
@@ -1731,12 +1730,12 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       ${topbar(`Décision ${decisionIndex + 1}/2`)}
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)}</p>
       <h2 class="section-title">${escapeHtml(decision.title)}</h2>
-      <p class="subtitle">Choisis une seule option. Le coach de ${escapeHtml(career.currentClub.name)} observe tes progrès.</p>
+      <p class="subtitle">Choisis une option pour cette saison.</p>
       <div class="choice-list">
         ${decision.choices.map(choice => `
           <button class="choice-button" data-choice="${choice.id}">
             <strong>${escapeHtml(choice.title)}</strong>
-            <span>${escapeHtml(choice.detail)}</span>
+            <span>${escapeHtml(getConciseChoiceDetail(choice))}</span>
             ${formatChoiceDetails(choice)}
           </button>
         `).join("")}
@@ -1795,6 +1794,14 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       seasonResultScreen(career.id, decisionIndex);
     });
   });
+}
+
+function getConciseChoiceDetail(choice) {
+  const text = String(choice.detail || "").trim();
+  if (!text) return "";
+  const firstSentence = text.split(/(?<=[.!?])\\s+/)[0];
+  if (firstSentence.length <= 78) return firstSentence;
+  return firstSentence.slice(0, 75).trimEnd() + "…";
 }
 
 function formatChoiceDetails(choice) {
