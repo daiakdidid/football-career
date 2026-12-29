@@ -3380,8 +3380,18 @@ function scoreRecruitmentCandidate(career, club, playerRating) {
   const positionNeed = getPositionRecruitmentNeed(career, club);
   const squadCompetitionPenalty = Math.max(0, 60 - positionNeed) * 0.22;
   const recruitmentNeedBonus = Math.max(0, positionNeed - 60) * 0.12;
+  const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber) ||
+    career.seasons?.slice(-1)[0];
+  const performanceIndex = getRecruitmentPerformanceIndex(lastSeason, career.player?.position || "Milieu");
+  // Une excellente saison rend les paliers supérieurs plus crédibles ;
+  // une saison faible oriente davantage les clubs modestes vers le joueur.
+  const performanceFit = step >= 4
+    ? performanceIndex * 12
+    : step <= -4
+      ? -performanceIndex * 10
+      : performanceIndex * 3;
   return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty +
-    profileBonus - squadCompetitionPenalty + recruitmentNeedBonus;
+    profileBonus - squadCompetitionPenalty + recruitmentNeedBonus + performanceFit;
 }
 
 function chooseRecruitmentCandidate(career, candidates, playerRating) {
