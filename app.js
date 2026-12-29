@@ -1666,7 +1666,7 @@ function simulateSeasonScreen(careerId) {
         ...details,
         contact: true,
         contactAge: age,
-        trialChance: clamp(0.3 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12, 0.2, 0.78)
+        trialChance: clamp(0.3 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12 + (career.coachTrust - 50) * 0.002, 0.2, 0.8)
       }));
     });
     (career.location.nearbyClubs || []).forEach((details, index) => {
@@ -1683,7 +1683,7 @@ function simulateSeasonScreen(careerId) {
         source: details.source,
         contact: true,
         contactAge: age,
-        trialChance: clamp(0.28 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12, 0.18, 0.75)
+        trialChance: clamp(0.28 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12 + (career.coachTrust - 50) * 0.002, 0.16, 0.78)
       }));
     });
     const eligibleAcademies = (career.location.academies || []).filter(item =>
@@ -1695,7 +1695,7 @@ function simulateSeasonScreen(careerId) {
       localCandidates.push(makeClub(academy.name, career.location, age, index, {
         type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
         reputation: 75, contact: true, contactAge: age,
-        trialChance: clamp(0.2 + (rating - requiredRating) * 0.02 + playingTimeRate * 0.12, 0.12, 0.72)
+        trialChance: clamp(0.2 + (rating - requiredRating) * 0.02 + playingTimeRate * 0.12 + (career.coachTrust - 50) * 0.002, 0.1, 0.75)
       }));
     });
     let requestedCandidate = null;
