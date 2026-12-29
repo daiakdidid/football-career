@@ -111,8 +111,8 @@ const { chromium } = require("playwright");
       const career = { age: 18, seasonNumber: 4, storyEvents: [] };
       const injuredSeason = { rating: 56, appearances: 10, starts: 6, totalTeamMatches: 30, injury: { weeks: 5, severity: "modérée" } };
       const healthySeason = { ...injuredSeason, injury: null };
-      return { eligible: getCareerStoryEventCandidates(career, injuredSeason).some(item => item.id === "injury-return"),
-        healthyEligible: getCareerStoryEventCandidates(career, healthySeason).some(item => item.id === "injury-return"),
+      return { eligible: getInjuryReturnStoryEvent(injuredSeason)?.id === "injury-return",
+        healthyEligible: getInjuryReturnStoryEvent(healthySeason) !== null,
         choices: getCareerStoryChoices("injury-return").length };
     });
     if (!injuryReturnEvent.eligible || injuryReturnEvent.healthyEligible || injuryReturnEvent.choices !== 2) {
