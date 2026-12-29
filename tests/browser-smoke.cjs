@@ -222,6 +222,20 @@ const { chromium } = require("playwright");
         contrastCareer.decisions[1].choice !== "Gagner progressivement du temps de jeu") {
       throw new Error("Les décisions du second parcours ne correspondent pas au scénario de test.");
     }
+    const playingTimeDecision = contrastCareer.decisions[1];
+    const targetSeason = contrastCareer.seasons[0];
+    if (playingTimeDecision.target?.type !== "starts" ||
+        playingTimeDecision.impact?.playingTime !== 1.5 ||
+        !targetSeason.event.includes("Objectif")) {
+      throw new Error("L'objectif de temps de jeu n'est pas transmis puis évalué en fin de saison.");
+    }
+    if (typeof targetSeason.coachTrustChange !== "number") {
+      throw new Error("Les conséquences de la saison ne sont pas répercutées sur la confiance du staff.");
+    }
+    if (finalCareer.decisions[1].impact?.recovery !== 0.5 ||
+        finalCareer.decisions[1].impact?.fatigue !== -0.5) {
+      throw new Error("Le choix de régularité ne conserve pas ses effets sur récupération et fatigue.");
+    }
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
 
     console.log("Deux parcours opposés sur trois saisons : OK");
