@@ -2753,6 +2753,8 @@ function seasonResultScreen(careerId, decisionIndex) {
   const review = hasSeason ? buildSeasonReview(lastSeason, career) : null;
   const careerPath = hasSeason ? getCareerPathAssessment(career, lastSeason) : null;
   const opportunities = career.interests || [];
+  const marketOffers = [...opportunities, ...(career.loanOffers || [])];
+  const marketDecision = lastSeason?.endOfSeasonMarket || null;
   const participation = lastSeason ? lastSeason.appearances / Math.max(1,lastSeason.totalTeamMatches || lastSeason.appearances) : 0;
   const careerAdvice = !hasSeason ? "" : opportunities.length
     ? "Un autre club a remarqué tes performances. Un essai peut ouvrir une porte, mais ne garantit ni une place ni un contrat."
@@ -2793,7 +2795,15 @@ function seasonResultScreen(careerId, decisionIndex) {
         <div class="event-card career-path compact-career-path">
           <h3>Prochaine étape</h3>
           <p>${escapeHtml(careerPath.nextStep.split(/(?<=[.!?])\s+/)[0])}</p>
-          ${opportunities.length ? `<p><strong>Intérêt reçu :</strong> ${escapeHtml(opportunities[0].name)} · essai possible</p>` : ""}
+        </div>
+        <div class="event-card end-season-market">
+          <h3>Décision des clubs</h3>
+          <p>${marketDecision?.stayAvailable === false
+            ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne souhaite pas te conserver pour la saison prochaine.`
+            : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te conserver. Tu peux rester, même si ton temps de jeu n’est pas garanti.`}</p>
+          ${marketOffers.length
+            ? marketOffers.map(offer => `<p class="review-role"><strong>${escapeHtml(offer.name)}</strong> · ${escapeHtml(offer.directOffer ? "Offre directe" : offer.loanOffer ? "Proposition de prêt" : offer.academy ? "Invitation à un essai en centre de formation" : "Invitation à un essai")} · ${escapeHtml([offer.city, offer.country].filter(Boolean).join(" · "))}</p>`).join("")
+            : `<p class="review-role">Aucun autre club ne s’est manifesté cette saison.</p>`}
         </div>
       ` : ""}
       ${completedBoth && !hasSeason
