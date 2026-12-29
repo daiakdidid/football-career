@@ -57,6 +57,14 @@ const { chromium } = require("playwright");
       throw new Error("Le niveau senior doit provenir des données du club sans inventer de division : " + JSON.stringify(seniorCompetitionLabels));
     }
 
+    const stadiumBackgroundRules = await page.evaluate(() => ({
+      cssLoaded: [...document.styleSheets].some(sheet => { try { return [...sheet.cssRules].some(rule => rule.cssText.includes("stadium-background-active") && rule.cssText.includes("background-image")); } catch { return false; } }),
+      helperAvailable: typeof applyStadiumBackground === "function"
+    }));
+    if (!stadiumBackgroundRules.cssLoaded || !stadiumBackgroundRules.helperAvailable) {
+      throw new Error("Le décor de stade doit être disponible pour les carrières seniors : " + JSON.stringify(stadiumBackgroundRules));
+    }
+
     const fiveCountrySeniorDivisions = await page.evaluate(() => {
       const countries = ["France", "Italie", "Allemagne", "Angleterre", "Espagne"];
       return Object.fromEntries(countries.map(country => {
