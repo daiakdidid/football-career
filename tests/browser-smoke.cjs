@@ -46,14 +46,14 @@ const { chromium } = require("playwright");
       const lowMinutes = scene(base);
       const injury = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 8, totalTeamMatches: 24, starts: 4, rating: 56, injury: { weeks: 7 } }] });
       const newClub = scene({ ...base, clubHistory: [{ age: 16, club: "Ancien club", nextClub: "Club actuel" }] });
-      const steady = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 15, totalTeamMatches: 24, starts: 12, rating: 67 }] });
+      const steady = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 16, totalTeamMatches: 24, starts: 12, rating: 67 }] });
       const coachTrust = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 12, totalTeamMatches: 24, starts: 8, rating: 60, coachTrustChange: 7 }] });
       const teammateLink = scene({ ...base, seasons: [{ seasonNumber: 2, appearances: 12, totalTeamMatches: 24, starts: 8, rating: 60, assists: 4 }] });
       return {
         lowMinutes: lowMinutes.lines.some(line => line.line.includes("3 match(s) sur 24")),
         injury: injury.lines.some(line => line.line.includes("7 semaines")),
         newClub: newClub.lines.some(line => line.line.includes("Tu viens d'arriver à Club actuel")),
-        steady: steady.lines.some(line => line.line.includes("15 des 24 matches")),
+        steady: steady.lines.some(line => line.line.includes("16 des 24 matches")),
         coachTrust: coachTrust.lines.some(line => line.line.includes("gagné 7 points de confiance")),
         teammateLink: teammateLink.lines.some(line => line.line.includes("4 passes décisives")),
         distinctIds: new Set([lowMinutes.id, injury.id, newClub.id, steady.id, coachTrust.id, teammateLink.id]).size
