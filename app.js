@@ -512,7 +512,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <strong>${escapeHtml(club.name)}</strong>
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
-            <span class="level">${club.contact && club.type === "academy" ? "Détection" : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
+            <span class="level">${club.contact ? (club.type === "professional" ? "Offre pro / essai" : club.academy ? "Essai formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
+            ${club.contact ? `<small class="club-meta">Invitation reçue · sélection après essai, place non garantie</small>` : ""}
           </button>
         `).join("")}
       </div>
@@ -526,7 +527,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
       // Un essai réussi ne vaut jamais signature : le joueur décide ensuite.
       if (club.contact) {
         const lastSeason = career.seasons[career.seasons.length - 1];
-        const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, lastSeason.appearances) : 0;
+        const appearances = lastSeason?.appearances || 0;
+        const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, appearances) : 0;
         const trialChance = club.trialChance ?? clamp(
           0.28 + (career.stats.rating - 50) * 0.012 +
           (career.talent - 50) * 0.004 + playingTimeRate * 0.12,
@@ -535,21 +537,46 @@ function clubSelectionScreen(careerId, firstClub = false) {
         );
         if (Math.random() >= trialChance) {
           career.interests = [];
+          career.lastTrialOutcome = { club: club.name, result: "refused", age: career.age };
           career.updatedAt = new Date().toISOString();
           saveState();
-          showToast("Essai non concluant. Tu restes dans ton club actuel.");
+          showToast("L'essai n'a pas convaincu le staff. Tu restes dans ton club.");
           clubSelectionScreen(careerId, false);
           return;
         }
-        const wantsToSign = confirm(`Essai réussi avec ${club.name}. Le club souhaite t'accueillir. Veux-tu signer avec lui ?`);
-        if (!wantsToSign) {
+        // Un essai réussi ne garantit pas une place : le club évalue aussi ses besoins et la concurrence.
+        const squadNeed = clamp(0.58 + ((club.reputation || 20) - career.stats.rating) * 0.004, 0.28, 0.78);
+        if (Math.random() > squadNeed) {
           career.interests = [];
+          career.lastTrialOutcome = { club: club.name, result: "encouraging", age: career.age };
           career.updatedAt = new Date().toISOString();
           saveState();
-          showToast("Tu refuses la proposition et restes dans ton club actuel.");
+          showToast("Essai encourageant, mais le club ne propose pas de place cette saison.");
           clubSelectionScreen(careerId, false);
           return;
         }
+        const levelGap = (club.reputation || 20) - career.stats.rating;
+        const proposedRole = levelGap > 22 ? "intégration progressive et concurrence forte" :
+          levelGap > 8 ? "groupe élargi avec objectif de gagner du temps de jeu" :
+          playingTimeRate < 0.35 ? "rotation avec possibilité de gagner une place" :
+          "rôle régulier dans le groupe";
+        const offerType = club.type === "professional" ? "premier contrat professionnel" :
+          club.academy ? "place dans le groupe de formation" : "licence dans le groupe senior ou jeune";
+        const accepts = confirm(
+          `ESSAI CONCLUANT — ${club.name}\n\nLe club te propose : ${offerType}.\nRôle envisagé : ${proposedRole}.\n\nAttention : le temps de jeu n'est pas garanti.\n\nAcceptes-tu cette proposition ?`
+        );
+        if (!accepts) {
+          career.interests = [];
+          career.lastTrialOutcome = { club: club.name, result: "declined", age: career.age };
+          career.updatedAt = new Date().toISOString();
+          saveState();
+          showToast("Tu déclines la proposition et restes dans ton club actuel.");
+          clubSelectionScreen(careerId, false);
+          return;
+        }
+        club.acceptedRole = proposedRole;
+        club.acceptedOfferType = offerType;
+        career.lastTrialOutcome = { club: club.name, result: "accepted", age: career.age, role: proposedRole };
       }
       if (career.currentClub && career.currentClub.id !== club.id) {
         career.clubHistory.push({ age: career.age, year: career.year, club: career.currentClub.name, nextClub: club.name });
