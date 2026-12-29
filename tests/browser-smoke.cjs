@@ -716,6 +716,19 @@ const { chromium } = require("playwright");
         legacyMigration.positioningTraining <= 0) {
       throw new Error("La migration des anciennes sauvegardes ou les entraînements des nouvelles qualités sont incomplets : " + JSON.stringify(legacyMigration));
     }
+    const youthOffence = await page.evaluate(() => ({
+      age7: getYouthOpenGameFactor(7),
+      age10: getYouthOpenGameFactor(10),
+      age14: getYouthOpenGameFactor(14),
+      age17: getYouthOpenGameFactor(17),
+      age18: getYouthOpenGameFactor(18)
+    }));
+    if (!(youthOffence.age7 > youthOffence.age10 &&
+          youthOffence.age10 > youthOffence.age14 &&
+          youthOffence.age14 > youthOffence.age17 &&
+          youthOffence.age17 > youthOffence.age18)) {
+      throw new Error("Le bonus offensif des jeunes doit diminuer progressivement avec l'âge : " + JSON.stringify(youthOffence));
+    }
     const scoringDifficulty = await page.evaluate(() => ({
       young: getScoringDifficultyFactor(8, 15),
       teenager: getScoringDifficultyFactor(16, 15),
