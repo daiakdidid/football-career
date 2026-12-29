@@ -3276,6 +3276,13 @@ function simulateSeasonScreen(careerId) {
   const previousParticipation = previousSeason ? previousSeason.appearances / Math.max(1, previousSeason.totalTeamMatches || previousSeason.appearances) : null;
   const previousStarterShare = previousSeason ? previousSeason.starts / Math.max(1, previousSeason.appearances) : null;
   const competitionPressure = clamp((clubReputation - ratingBefore) / 100, -0.12, 0.16);
+  const clubPositionNeed = getPositionRecruitmentNeed(career, career.currentClub);
+  const positionCompetitionPressure = clamp((58 - clubPositionNeed) / 180, -0.08, 0.20);
+  const squadLevelGap = clamp((clubReputation - ratingBefore) / 120, -0.12, 0.18);
+  const previousRolePenalty = previousSeason
+    ? previousSeason.squadRole === "Hors rotation" ? 0.035
+      : previousSeason.squadRole === "Remplaçant / rotation limitée" ? 0.018 : 0
+    : 0;
   const clubEnvironment = getClubDevelopmentEnvironment(career.currentClub);
   const recentFormAdjustment = previousSeason
     ? clamp((previousParticipation - 0.5) * 0.16 + (previousStarterShare - 0.45) * 0.10 +
@@ -3286,7 +3293,8 @@ function simulateSeasonScreen(careerId) {
   const positionAdaptationPenalty = career.player.positionAdaptationSeasons > 0 ? 0.06 : 0;
   const selectionRate = clamp(
     (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
-    (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure +
+    (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure -
+    positionCompetitionPressure * 0.72 - squadLevelGap * 0.28 - previousRolePenalty +
     coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty +
     clubEnvironment.selection,
     age <= 7 ? 0.42 : 0.12,
@@ -3297,7 +3305,8 @@ function simulateSeasonScreen(careerId) {
     (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 +
     effect("playingTime") / 26 - effect("fatigue") / 42 +
     (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
-    competitionPressure * 0.55 + coachTrustOffset * 0.7 +
+    competitionPressure * 0.55 - positionCompetitionPressure * 0.9 -
+    squadLevelGap * 0.35 - previousRolePenalty * 0.7 + coachTrustOffset * 0.7 +
     getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6 +
     clubEnvironment.selection * 0.65,
     0.08,
@@ -3733,6 +3742,9 @@ function simulateSeasonScreen(careerId) {
       starts / Math.max(1, appearances) >= 0.68 && appearances / baseMatches >= 0.62 ? "Titulaire régulier" :
       starts / Math.max(1, appearances) >= 0.42 ? "Rotation" : "Remplaçant / rotation limitée",
     competitionPressure: Math.round(competitionPressure * 100),
+    positionCompetitionPressure: Math.round(positionCompetitionPressure * 100),
+    positionNeedEstimate: clubPositionNeed,
+    squadLevelGap: Math.round(squadLevelGap * 100),
     substitutes,
     injury: injury ? { ...injury, missedMatches } : null,
     missedMatches,
