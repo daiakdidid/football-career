@@ -519,7 +519,7 @@ window.FOOTBALL_GAME_DATA = {
     "Preston North End": {
       description: "Preston North End, fondé en 1880 et membre fondateur de la Football League en 1888, dispose d'une académie installée à Springfields Training Ground, distincte du site de l'équipe première à Euxton. Le club organise ses activités sur plusieurs sites, avec une structure de formation dédiée et des équipes de développement. Le parcours vers l'équipe première passe par les catégories de l'académie et par la capacité à s'adapter au football senior.",
       source: "https://irecruit.efl.com/popups/displayfile.aspx?StoredFilePathID=N6RWN6GylNUS1vAPFAx6rA"
-    },,
+    },
     "Queens Park Rangers": {
       description: "Fondé en 1882 dans l'ouest londonien, QPR est issu de la fusion de Christchurch Rangers et du St Jude's Institute. Le club est devenu professionnel en 1900 et a rejoint la Football League en 1920. Son histoire comprend une finale de FA Cup et une période en Premier League ; son académie actuelle est classée Category Two, ce qui en fait une structure de formation professionnelle, mais pas du niveau Category One.",
       source: "https://www.qpr.co.uk/club/history/"
