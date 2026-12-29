@@ -2792,7 +2792,7 @@ function careerOverviewScreen(careerId) {
       ${career.age <= 35 ? `<button class="primary-button" data-action="next-clubs">Choisir mon club pour la suite</button>` : `<button class="primary-button" data-action="home">Retour à l'accueil</button>`}
     </section>
   `;
-}}
+}
 
 function savedScreen() {
   app.innerHTML = `
