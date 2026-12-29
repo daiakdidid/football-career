@@ -2281,6 +2281,7 @@ function openCareer(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
   activeCareerId = careerId;
+  if (career.status === "origin-story") return originStoryScreen(careerId);
   if (!career.currentClub) return clubSelectionScreen(careerId, true);
   if (career.status === "decision") {
     const count = career.decisions.filter(item => item.seasonNumber === career.seasonNumber).length;
