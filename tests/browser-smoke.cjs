@@ -198,7 +198,7 @@ const { chromium } = require("playwright");
         !(progressionModel.fastCeiling > progressionModel.baseCeiling) ||
         progressionModel.cappedGain !== 1 || progressionModel.remaining !== 1 ||
         !(progressionModel.attackerOverall > progressionModel.neutralOverall) ||
-        progressionModel.goalkeeperOverall !== null) {
+        !(progressionModel.goalkeeperOverall > 0)) {
       throw new Error("Le modèle de potentiel, de plafond individuel ou de pondération par poste est incohérent : " + JSON.stringify(progressionModel));
     }
     const attributeReview = await page.locator(".attribute-panel").innerText();
