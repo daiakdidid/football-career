@@ -22,6 +22,24 @@ const { chromium } = require("playwright");
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     if (await page.locator("#home-country-choice").count()) throw new Error("Le choix du pays doit être absent de l’accueil.");
 
+    const allCityCoverage = await page.evaluate(() => {
+      const counts = {};
+      const missing = [];
+      for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
+        const cities = cityDirectory[country] || [];
+        counts[country] = cities.length;
+        for (const city of cities) {
+          const location = cityToLocation(city);
+          const clubs = getAmateurClubPool(location);
+          if (!clubs.length) missing.push({ country, city:city.city, region:city.region });
+        }
+      }
+      return { counts, total:Object.values(counts).reduce((sum, count) => sum + count, 0), missing };
+    });
+    if (allCityCoverage.total < 500 || allCityCoverage.missing.length) {
+      throw new Error("Le tirage géographique doit proposer toutes les villes et leur associer un bassin de clubs : " + JSON.stringify(allCityCoverage));
+    }
+
     const idfClubAudit = await page.evaluate(() => {
       const idfCities = locations.filter(item =>
         item.country === "France" && item.amateurRegion === "Île-de-France" &&
