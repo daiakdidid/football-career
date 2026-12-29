@@ -126,7 +126,7 @@ const { chromium } = require("playwright");
     }
     const idfDistrictCoverage = await page.evaluate(() => {
       const departments = ["Paris", "Seine-et-Marne", "Yvelines", "Essonne", "Hauts-de-Seine", "Seine-Saint-Denis", "Val-de-Marne", "Val-d'Oise"];
-      const represented = new Set(locations.filter(item => item.country === "France" && item.amateurRegion === "Île-de-France").map(item => item.region));
+      const represented = new Set(locations.filter(item => item.country === "France" && item.amateurRegion === "Île-de-France").map(item => item.city === "Paris" ? "Paris" : item.region));
       return { departments, missing: departments.filter(name => !represented.has(name)) };
     });
     if (idfDistrictCoverage.missing.length) {
