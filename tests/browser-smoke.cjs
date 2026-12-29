@@ -617,6 +617,12 @@ const { chromium } = require("playwright");
         throw new Error("La fiche joueur ne présente pas correctement la compétence " + label + " pour le poste " + displayedPosition);
       }
     }
+    if (!attributePanel.includes("Atouts de départ") ||
+        !attributePanel.includes("Atout principal :") ||
+        !attributePanel.includes("Rapide") ||
+        !attributePanel.includes("Explosif")) {
+      throw new Error("La fiche compétences doit identifier clairement les atouts choisis et leurs notes principales : " + attributePanel);
+    }
     const scaleCheck = await page.evaluate(() => getAttributeRatings({
       player: { attributes: { pace: 15, stamina: 45, power: 99, control: 35, technique: 50, passing: 20, vision: 45, finishing: 10, defending: 75 } }
     }).map(item => ({ key: item.key, value: item.value })));
