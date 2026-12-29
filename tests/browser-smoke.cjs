@@ -7,8 +7,18 @@ const { chromium } = require("playwright");
   page.on("pageerror", error => pageErrors.push(error.message));
 
   try {
-    const baseUrl = process.env.BASE_URL || "http://127.0.0.1:4173";
-    await page.goto(baseUrl, { waitUntil: "networkidle" });
+    const baseUrl = process.argv[2] || process.env.BASE_URL || "http://127.0.0.1:4173";
+    let loaded = false;
+    for (let attempt = 0; attempt < 5 && !loaded; attempt += 1) {
+      try {
+        const response = await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 20000 });
+        loaded = Boolean(response && response.ok());
+      } catch (error) {
+        if (attempt === 4) throw error;
+      }
+      if (!loaded) await page.waitForTimeout(3000);
+    }
+    if (!loaded) throw new Error("Le site ne répond pas correctement : " + baseUrl);
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     await page.locator("#home-country-choice").waitFor();
 
