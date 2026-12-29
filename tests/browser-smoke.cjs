@@ -85,9 +85,15 @@ const { chromium } = require("playwright");
         position: career.player.position,
         qualities: [...career.player.qualities],
         currentClub: { ...career.currentClub },
+        professional: career.professional,
+        contract: career.contract,
+        academy: career.academy,
         location: { ...career.location }
       };
     });
+    if (baselineProfile.professional || baselineProfile.contract) {
+      throw new Error("Une simple inscription dans le premier club ne doit jamais créer un contrat professionnel.");
+    }
 
     await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
