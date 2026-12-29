@@ -181,12 +181,11 @@ function buildInitialAttributes(career) {
     Object.entries(bonuses[quality] || {}).forEach(([key, amount]) => {
       values[key] += amount;
     });
-    const signature = signatures[quality];
-    if (signature) {
-      // Au moins +20 points bruts (+4/20) sur la compétence signature.
-      // Si deux atouts partagent une compétence, le bonus ne s'empile pas sans limite.
-      values[signature] += Math.max(0, 20 - Number(bonuses[quality]?.[signature] || 0));
-    }
+  });
+  // Chaque compétence signature gagne au moins +20 points bruts (+4/20).
+  // Deux atouts complémentaires peuvent se renforcer, mais le plancher n'est appliqué qu'une fois par compétence.
+  [...new Set(qualities.map(quality => signatures[quality]).filter(Boolean))].forEach(signature => {
+    values[signature] = Math.max(values[signature], base + 20);
   });
   const positionBonuses = {
     "Attaquant": { finishing: 3, pace: 1 },
