@@ -100,7 +100,40 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Lille", region: "Hauts-de-France", country: "France", clubs: ["LOSC Lille", "Iris Club de Croix", "Wasquehal Football"], academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
-    { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Olympique de Marseille", "US Marseille Endoume", "FC Martigues"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
+        { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Olympique de Marseille","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord"], clubDetails: {
+      "ASPTT Marseille": { minAge: 5, youthCompetition: "Accueil dès 5 ans ; loisir 5-13 ans, U6-U9 en animation et équipes jeunes jusqu’aux niveaux régionaux et départementaux", reputation: 32, source: "https://marseille.asptt.com/activity/football/" },
+      "SCO Sainte-Marguerite": { minAge: 5, youthCompetition: "U6-U9 et U10-U12 ; accueil annoncé dès 5 ans sans sélection", reputation: 25, source: "https://www.scostemarguerite.com/nos-sections/football/" },
+      "U.S.C. Minots de Marseille": { minAge: 5, youthCompetition: "École de football U6 à U13 ; accueil annoncé dès 5 ans en U6", reputation: 27, source: "https://minots-marseille.com/ecole-de-foot/" },
+      "US Cheminots Grande Bastide": { minAge: 5, youthCompetition: "Inscriptions annoncées dès 5 ans ; club familial, formateur et ouvert aux débutants", reputation: 26, source: "https://uscgb.fr/inscriptions/" },
+      "US 1er Canton Marseille": { minAge: 5, youthCompetition: "Initiation possible à 4-5 ans en stage ; licences annuelles à partir de U6", reputation: 29, source: "https://us1ercanton.fr/baby-foot/" },
+      "US Marseille Endoume Catalans": { minAge: 5, youthCompetition: "Âge minimum annoncé : 5 ans révolus ; équipes jeunes et seniors", reputation: 34, source: "https://www.marseille-endoume.footeo.com/" },
+      "Marseille Sud Olympique": { minAge: 5, youthCompetition: "École de football U6-U9, puis U11, U13, U15 et U17 ; club familial du Roy d’Espagne", reputation: 25, source: "https://www.marseille-sud-olympique.com/" },
+      "Maccabi Marseille": { minAge: 5, youthCompetition: "Inscription annoncée de U5 à U11 pour 2026-2027 ; pratique enfants et adultes FSGT", reputation: 22, source: "https://www.maccabimarseille.com/produit/inscription-football/" },
+      "FC La Castellane": { minAge: 6, youthCompetition: "Plus de 200 licenciés annoncés de U6 à U18F ; club affilié FFF et partenaire de l’OM / Treizième Homme", reputation: 31, source: "https://fclacastellane.fr/" },
+      "Olympique de Marseille": { minAge: 10, youthCompetition: "Équipes U12 à U19 ; U15 Régional, U17 National et U19 National recensés en 2026-2027", reputation: 90, source: "https://monpetitclub.fr/clubs/olympique-marseille-223/" },
+      "Euga Ardziv": { minAge: 11, youthCompetition: "Équipes de U13 à U19 ; seniors en Régional 1 recensés en 2026-2027", reputation: 37, source: "https://monpetitclub.fr/clubs/euga-ardziv-1640/" },
+      "AS Mazargues": { minAge: 10, youthCompetition: "Équipes U12 à U18 et seniors ; équipe senior en Départemental 1 recensée en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/as-mazargues-573/" },
+      "ASC Batarelle": { minAge: 10, youthCompetition: "U13, U15, U16 Départemental 2 et U17 Régional recensés en 2026-2027 ; section féminine", reputation: 31, source: "https://monpetitclub.fr/clubs/asc-batarelle-12444/" },
+      "FC Burel": { minAge: 10, youthCompetition: "U13, U14, U15 Régional, U16 Régional 1 et U17 National recensés en 2026-2027 ; section féminine", reputation: 42, source: "https://monpetitclub.fr/clubs/fc-burel-3578/" },
+      "CA Gombertois": { minAge: 10, youthCompetition: "U13, U14, U15 et équipes féminines U14-U15 recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/ca-gombertois-232/" },
+      "FCL Malpassé": { minAge: 6, youthCompetition: "22 équipes recensées en 2026-2027, équipes jeunes, féminines et football d’animation ; U15 et U16 régionaux", reputation: 36, source: "https://monpetitclub.fr/clubs/fcl-malpasse-171891/" },
+      "AS Flamants Merlan": { minAge: 10, youthCompetition: "Équipes U12 à U15 et football d’animation recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/as-flamants-merlan-199151/" },
+      "FCB Les Olives": { minAge: 10, youthCompetition: "Équipes U12, U13, U15 et U16 recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/fcb-les-olives-183412/" },
+      "SC Frais Vallon": { minAge: 10, youthCompetition: "Équipes U13 et U16 ; équipes féminines U13 et U15 ; seniors Départemental 1", reputation: 27, source: "https://monpetitclub.fr/clubs/sc-frais-vallon-20992/" },
+      "FC Marseille United": { minAge: 10, youthCompetition: "Équipes U12, U16, U18-U19 et deux équipes seniors recensées en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/fc-marseille-united-171992/" },
+      "U.S.C. Minots Mlle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et seniors recensées en 2026-2027 ; plusieurs terrains", reputation: 27, source: "https://monpetitclub.fr/clubs/u-s-c-minots-mlle-100136/" },
+      "FC Saint-Henri": { minAge: 10, youthCompetition: "U13, U14, U15, U18, équipes féminines et football d’animation recensés en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/fc-saint-henri-127241/" },
+      "AVS Aygalades CAS": { minAge: 10, youthCompetition: "Équipes U12, U13, U14, U15, U17 et seniors recensées en 2026-2027", reputation: 25, source: "https://monpetitclub.fr/clubs/avs-aygalades-cas-7467/" },
+      "JSA Saint-Antoine": { minAge: 12, youthCompetition: "Équipes U14 et U15 ainsi qu’une équipe senior recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/jsa-st-antoine-4564/" },
+      "AEC La Castellane": { minAge: 12, youthCompetition: "Équipes U14, U15 et U16 ; section féminine U13-U18 recensées en 2026-2027", reputation: 26, source: "https://monpetitclub.fr/clubs/aec-la-castellane-195466/" },
+      "Eoures Camoins Treille": { minAge: 10, youthCompetition: "Équipes U12, U14 et U16 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/eoures-camoins-treille-11295/" },
+      "US Michelis": { minAge: 10, youthCompetition: "Équipes U12 à U16, seniors Départemental 3 et plusieurs équipes féminines recensées en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/us-michelis-4649/" },
+      "Cam Phenix": { minAge: 10, youthCompetition: "Équipes U12, U14, U15 et vétérans recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/cam-phenix-200/" },
+      "Team Meteke LV": { minAge: 6, youthCompetition: "Équipes U12-U13 et football d’animation recensés en 2026-2027", reputation: 19, source: "https://monpetitclub.fr/clubs/team-meteke-lv-151221/" },
+      "AS Belle de Mai": { minAge: 10, youthCompetition: "Équipes U12, U13 et U15 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-belle-de-mai-200757/" },
+      "AS La Bombardiere": { minAge: 10, youthCompetition: "Équipes U12 et U14 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-la-bombardiere-25322/" },
+      "Olympique Nord": { minAge: 10, youthCompetition: "Équipes U13, U14 et U15 recensées en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/olympique-nord-199003/" }
+    }, academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
     { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "Maccabi Paris Métropole", "Petits Anges Paris ES", "La Salésienne de Paris", "ES Parisienne", "Enfants de la Goutte d'Or"], clubDetails: {
       "Paris Université Club Football": { minAge: 5, youthCompetition: "École de football garçons U6-U12 ; équipes jeunes et seniors", reputation: 29, source: "https://puc.paris/football/" },
       "Paris 15 AC": { minAge: 10, youthCompetition: "Équipes jeunes ; proposé au Label Jeunes FFF niveau Élite en 2025-2026", reputation: 25, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
@@ -2187,6 +2220,134 @@ window.FOOTBALL_GAME_DATA = {
     "Étoile Sportive du Val-d'Oise": {
       description: "Club amateur du Val-d’Oise signalé par le District 95. Dans une annonce publiée le 23 octobre 2026 pour la saison 2026-2027, le club indiquait des places ouvertes en U7-U9 et recherchait des joueurs U10-U11 pour renforcer son équipe A en Foot à 8, avec entraînements au stade de Moisselles. C’est une piste de football de proximité documentée, mais l’annonce doit être confirmée auprès du club avant toute inscription.",
       source: "https://district-foot95.fff.fr/accueil/les-petites-annonces-des-clubs/"
+    },
+    "ASPTT Marseille": {
+      description: "L’ASPTT Marseille organise une section football entre loisir et compétition. Son site annonce un accueil dès 5 ans, une pratique loisir pour les 5-13 ans et des équipes jeunes jusqu’aux catégories régionales et départementales. Les entraînements sont répartis sur plusieurs stades, notamment Caujolle et Roger-Lebert.",
+      source: "https://marseille.asptt.com/activity/football/"
+    },
+    "SCO Sainte-Marguerite": {
+      description: "La section football de la SCO Sainte-Marguerite annonce accueillir les enfants de 5 à 12 ans, sans sélection, avec des catégories U6-U9 et U10-U12. Une porte d’entrée accessible pour découvrir le football, distincte d’un parcours élite.",
+      source: "https://www.scostemarguerite.com/nos-sections/football/"
+    },
+    "U.S.C. Minots de Marseille": {
+      description: "Les Minots de Marseille possèdent une école de football annoncée de U6 à U13, avec accueil dès 5 ans en U6. Le club décrit une progression adaptée à l’enfant, axée sur la motricité, les gestes techniques, le jeu collectif et le plaisir avant le passage au football à 11 en U14.",
+      source: "https://minots-marseille.com/ecole-de-foot/"
+    },
+    "US Cheminots Grande Bastide": {
+      description: "L’US Cheminots Grande Bastide se présente comme un club familial, formateur et ambitieux du 12e arrondissement. Son site annonce des inscriptions dès 5 ans, des éducateurs diplômés et un accueil de profils débutants ou confirmés. Une place dans une équipe donnée n’est pas garantie.",
+      source: "https://uscgb.fr/inscriptions/"
+    },
+    "US 1er Canton Marseille": {
+      description: "Fondé en 1953, l’US 1er Canton est un club historique du football amateur marseillais, décrit comme familial et formateur. Le club précise que les licences annuelles commencent en U6 ; avant cela, les enfants peuvent découvrir le football par des stages d’initiation.",
+      source: "https://us1ercanton.fr/baby-foot/"
+    },
+    "US Marseille Endoume Catalans": {
+      description: "L’US Marseille Endoume Catalans est un club ancien, historiquement lié au quartier d’Endoume et des Catalans. Son site d’inscription indique un âge minimum de 5 ans révolus. La disponibilité dépend de la catégorie et des effectifs.",
+      source: "https://www.marseille-endoume.footeo.com/"
+    },
+    "Marseille Sud Olympique": {
+      description: "Le Marseille Sud Olympique est un club de quartier du Roy d’Espagne, dans le 8e arrondissement, qui met en avant des valeurs sociales et éducatives. Son site présente une école U6-U9 puis des équipes jeunes jusqu’aux U17. Son profil est familial et éducatif plutôt qu’une filière professionnelle.",
+      source: "https://www.marseille-sud-olympique.com/"
+    },
+    "Maccabi Marseille": {
+      description: "Le Maccabi Marseille propose une activité football enfants et adultes. Pour 2026-2027, sa page d’inscription annonce des enfants de U5 à U11 et des équipes adultes en FSGT. Cette pratique associative ne doit pas être assimilée automatiquement aux championnats FFF.",
+      source: "https://www.maccabimarseille.com/produit/inscription-football/"
+    },
+    "FC La Castellane": {
+      description: "Fondé en 2019 par Treizième Homme, la Fondation de l’OM, et le centre social de La Castellane, le FC La Castellane est affilié à la Ligue Méditerranée et au District de Provence. Il annonce plus de 200 licenciés de U6 à U18F et un accompagnement sportif, administratif et socio-éducatif. Le partenariat avec l’OM ne donne pas un accès direct à son centre de formation.",
+      source: "https://fclacastellane.fr/"
+    },
+    "Olympique de Marseille": {
+      description: "L’Olympique de Marseille dispose d’une structure de formation et d’équipes de jeunes engagées à haut niveau. Les données 2026-2027 recensent notamment des équipes U15 Régional, U17 National et U19 National. C’est une destination très sélective : la présence d’équipes jeunes ne signifie pas qu’un enfant débutant peut intégrer directement l’académie.",
+      source: "https://monpetitclub.fr/clubs/olympique-marseille-223/"
+    },
+    "Euga Ardziv": {
+      description: "Euga Ardziv est un club marseillais du 12e arrondissement, historiquement implanté dans le secteur et doté d’équipes jeunes de U13 à U19. Son équipe senior évolue en Régional 1 dans les données 2026-2027. Le niveau senior ne préjuge pas du niveau de chaque équipe de jeunes.",
+      source: "https://monpetitclub.fr/clubs/euga-ardziv-1640/"
+    },
+    "AS Mazargues": {
+      description: "L’AS Mazargues est un club de proximité du 9e arrondissement, basé au stade Albert-Eynaud-Moricelli. Les données 2026-2027 recensent plusieurs équipes jeunes, de U12 à U18, et une équipe senior en Départemental 1.",
+      source: "https://monpetitclub.fr/clubs/as-mazargues-573/"
+    },
+    "ASC Batarelle": {
+      description: "L’ASC Batarelle est implantée dans le 13e arrondissement et joue au stade de la Batarelle. Les équipes recensées en 2026-2027 comprennent notamment U13, U16 Départemental 2 et U17 Régional, ainsi qu’une section féminine. La présence d’une équipe U17 Régional ne garantit pas une place au nouvel arrivant.",
+      source: "https://monpetitclub.fr/clubs/asc-batarelle-12444/"
+    },
+    "FC Burel": {
+      description: "Le FC Burel est un club amateur du 13e arrondissement qui engage plusieurs équipes jeunes et une section féminine. Les données 2026-2027 recensent des équipes U15 Régional, U16 Régional 1 et U17 National. L’environnement peut être exigeant selon la catégorie et le groupe visé.",
+      source: "https://monpetitclub.fr/clubs/fc-burel-3578/"
+    },
+    "CA Gombertois": {
+      description: "Le CA Gombertois est un club de quartier du secteur Château-Gombert, dans le 13e arrondissement. Les données 2026-2027 recensent plusieurs équipes U13 à U15 et deux équipes féminines U14-U15.",
+      source: "https://monpetitclub.fr/clubs/ca-gombertois-232/"
+    },
+    "FCL Malpassé": {
+      description: "Le FCL Malpassé est une structure amateur importante du 13e arrondissement. Les données 2026-2027 recensent 22 équipes, dont plusieurs équipes de jeunes, une section féminine et du football d’animation ; certaines équipes U15 et U16 évoluent au niveau régional. Toutes les catégories n’ont pas le même niveau ni les mêmes conditions d’accès.",
+      source: "https://monpetitclub.fr/clubs/fcl-malpasse-171891/"
+    },
+    "AS Flamants Merlan": {
+      description: "L’AS Flamants Merlan est un club amateur du 13e arrondissement, dont les équipes utilisent notamment le stade Henri-Lucchesi. Les données 2026-2027 recensent des groupes U12 à U15 et du football d’animation.",
+      source: "https://monpetitclub.fr/clubs/as-flamants-merlan-199151/"
+    },
+    "FCB Les Olives": {
+      description: "Le FCB Les Olives est implanté dans le quartier des Olives, dans le 13e arrondissement, et utilise notamment le stade Amédée-Magnan. Les données 2026-2027 recensent des équipes U12, U13, U15 et U16.",
+      source: "https://monpetitclub.fr/clubs/fcb-les-olives-183412/"
+    },
+    "SC Frais Vallon": {
+      description: "Le SC Frais Vallon est un club de quartier du 13e arrondissement, basé au stade Rose-Frais-Vallon. Les données 2026-2027 recensent des équipes U13 et U16, des équipes féminines U13 et U15, ainsi qu’une équipe senior en Départemental 1.",
+      source: "https://monpetitclub.fr/clubs/sc-frais-vallon-20992/"
+    },
+    "FC Marseille United": {
+      description: "Le FC Marseille United est un club amateur du 15e arrondissement qui utilise plusieurs terrains du secteur, notamment Félix-Weygand, l’Hermitage et Saint-Joseph. Les données 2026-2027 recensent des équipes U12, U16, U18-U19 et seniors.",
+      source: "https://monpetitclub.fr/clubs/fc-marseille-united-171992/"
+    },
+    "U.S.C. Minots Mlle": {
+      description: "L’U.S.C. Minots Mlle est une association marseillaise qui engage plusieurs équipes de jeunes, des seniors et du football d’animation. Les données 2026-2027 recensent des groupes U12 à U18. Il s’agit d’une fiche de club distincte des Minots de Marseille.",
+      source: "https://monpetitclub.fr/clubs/u-s-c-minots-mlle-100136/"
+    },
+    "FC Saint-Henri": {
+      description: "Le FC Saint-Henri est un club du 15e arrondissement qui utilise plusieurs installations du nord de Marseille. Les données 2026-2027 recensent des équipes jeunes, féminines, seniors et vétérans.",
+      source: "https://monpetitclub.fr/clubs/fc-saint-henri-127241/"
+    },
+    "AVS Aygalades CAS": {
+      description: "L’AVS Aygalades CAS est un club du 15e arrondissement, basé au stade Rive-Verte. Les données 2026-2027 recensent des équipes U12 à U17 et une équipe senior.",
+      source: "https://monpetitclub.fr/clubs/avs-aygalades-cas-7467/"
+    },
+    "JSA Saint-Antoine": {
+      description: "La JSA Saint-Antoine est un club amateur du 15e arrondissement, basé au stade Joseph-Boyadjian. Les données 2026-2027 recensent des équipes U14 et U15 ainsi qu’une équipe senior. Le parcours jeunes documenté est plus restreint que dans certains clubs voisins.",
+      source: "https://monpetitclub.fr/clubs/jsa-st-antoine-4564/"
+    },
+    "AEC La Castellane": {
+      description: "L’AEC La Castellane est une association distincte du FC La Castellane. Les données 2026-2027 recensent des équipes U14 à U16 et une section féminine U13 à U18. Le club est implanté dans le 16e arrondissement et utilise le stade de l’Estaque.",
+      source: "https://monpetitclub.fr/clubs/aec-la-castellane-195466/"
+    },
+    "Eoures Camoins Treille": {
+      description: "Eoures Camoins Treille est un club amateur du 11e arrondissement, installé au stade Henri-Pastour, dans le secteur des Camoins. Les données 2026-2027 recensent des équipes U12, U14 et U16 et du football d’animation.",
+      source: "https://monpetitclub.fr/clubs/eoures-camoins-treille-11295/"
+    },
+    "US Michelis": {
+      description: "L’US Michelis est un club amateur du 11e arrondissement, basé au stade Antoine-Eghikian. Les données 2026-2027 recensent plusieurs équipes jeunes, des équipes féminines et une équipe senior en Départemental 3.",
+      source: "https://monpetitclub.fr/clubs/us-michelis-4649/"
+    },
+    "Cam Phenix": {
+      description: "Le CAM Phenix est un club associatif du 11e arrondissement, associé au stade Pierre-d’Acunto, à la Jouvène. Les données 2026-2027 recensent des équipes U12, U14 et U15 ainsi qu’une équipe vétérans.",
+      source: "https://monpetitclub.fr/clubs/cam-phenix-200/"
+    },
+    "Team Meteke LV": {
+      description: "Team Meteke LV est un club du 15e arrondissement, implanté avenue de la Viste et utilisant le stade de l’Estaque. Les données 2026-2027 recensent des équipes U12-U13 et du football d’animation.",
+      source: "https://monpetitclub.fr/clubs/team-meteke-lv-151221/"
+    },
+    "AS Belle de Mai": {
+      description: "L’AS Belle de Mai est un club amateur du 3e arrondissement, avec des terrains utilisés dans les secteurs Belle de Mai et Lucchesi. Les données 2026-2027 recensent des équipes U12, U13, U15 et du football d’animation.",
+      source: "https://monpetitclub.fr/clubs/as-belle-de-mai-200757/"
+    },
+    "AS La Bombardiere": {
+      description: "L’AS La Bombardière est un club du 12e arrondissement, basé au stade de la Bombardière et utilisant aussi d’autres installations du secteur. Les données 2026-2027 recensent des équipes U12, U14 et du football d’animation.",
+      source: "https://monpetitclub.fr/clubs/as-la-bombardiere-25322/"
+    },
+    "Olympique Nord": {
+      description: "Olympique Nord est un club du 14e arrondissement, basé au stade Georges-Philibert. Les données 2026-2027 recensent des équipes U13 à U15. Il s’agit d’une structure locale du nord de Marseille.",
+      source: "https://monpetitclub.fr/clubs/olympique-nord-199003/"
     },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
