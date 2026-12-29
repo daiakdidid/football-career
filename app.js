@@ -3260,9 +3260,9 @@ function seasonResultScreen(careerId, decisionIndex) {
         <div class="event-card season-review compact-review consequence-review">
           <h3>Bilan de la saison</h3>
           <div class="review-stats consequence-stats">
-            <span><strong>${lastSeason.appearances}</strong><small>Matchs joués</small></span>
+            <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
-            <span><strong>${lastSeason.assists}</strong><small>Passes décisives</small></span>
+            <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations · Note ${lastSeason.rating}/100</p>
           ${renderSeasonDecisionImpact(lastSeason)}
