@@ -3089,14 +3089,14 @@ function simulateSeasonScreen(careerId) {
   };
   const specialtyRates = specialtyRateFactors[specialty?.name] || { goals: 1, assists: 1 };
   const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.goals * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
-    (position === "Attaquant" ? paceFactor * accelerationFactor * dribblingFactor * agilityFactor * positioningFactor * composureFactor * powerFactor * aerialFactor : position === "Milieu" ? dribblingFactor * agilityFactor * composureFactor : defendingFactor * aerialFactor) *
+    (position === "Attaquant" ? paceFactor * accelerationFactor * dribblingFactor * agilityFactor * positioningFactor * composureFactor * powerFactor * aerialFactor : position === "Milieu" ? dribblingFactor * agilityFactor * positioningFactor * composureFactor * powerFactor * aerialFactor : defendingFactor * positioningFactor * aerialFactor * powerFactor) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, age <= 7 ? 1.05 : age <= 10 ? 0.95 : age <= 14 ? 0.72 : age <= 17 ? 0.50 : 0.32);
   const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.assists * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
-    (position === "Attaquant" || position === "Milieu" ? dribblingFactor * agilityFactor * accelerationFactor * composureFactor : positioningFactor * composureFactor) *
+    (position === "Attaquant" ? dribblingFactor * agilityFactor * accelerationFactor * composureFactor : position === "Milieu" ? dribblingFactor * agilityFactor * accelerationFactor * positioningFactor * composureFactor : positioningFactor * composureFactor) *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
     traitFactor("Dribbleur", 1.035), 0.001, age <= 7 ? 1.00 : age <= 10 ? 0.90 : age <= 14 ? 0.65 : age <= 17 ? 0.42 : 0.22);
