@@ -1020,33 +1020,32 @@ function getClubMoveAssessment(career, club) {
 
 function getFirstClubOptions(career) {
   const clubs = [...(career.clubs || [])];
-  const rank = club => {
+  // Au premier choix, la proximité réelle passe avant le prestige du club.
+  // Un centre de formation éloigné ne doit pas remonter artificiellement
+  // devant une structure locale simplement parce qu'il est plus réputé.
+  const locationRank = club => {
+    if (club.locationPrecision === "city") return 0;
+    if (club.locationPrecision === "nearby") return 1;
+    if (club.locationPrecision === "regional") return 2;
+    return 3;
+  };
+  const developmentRank = club => {
     if (club.trainingCenterAccredited || club.academy) return 0;
     if (/National|Régional/i.test(club.youthCompetition || "")) return 1;
     if (/préformation|formation|U6-U9/i.test(club.youthCompetition || "")) return 2;
-    if (club.locationPrecision === "city") return 3;
-    if (club.locationPrecision === "nearby") return 4;
-    return 5;
+    return 3;
   };
-  clubs.sort((a, b) => rank(a) - rank(b) ||
-    (a.distanceKm ?? Number.POSITIVE_INFINITY) - (b.distanceKm ?? Number.POSITIVE_INFINITY) ||
-    a.name.localeCompare(b.name, "fr"));
-  const selected = [];
-  const usedRanks = new Set();
-  for (const club of clubs) {
-    const category = rank(club);
-    if (!usedRanks.has(category)) {
-      selected.push(club);
-      usedRanks.add(category);
-    }
-    if (selected.length === 4) break;
-  }
-  for (const club of clubs) {
-    if (selected.length === 4) break;
-    if (!selected.some(item => item.id === club.id)) selected.push(club);
-  }
-  return selected;
+  clubs.sort((a, b) =>
+    locationRank(a) - locationRank(b) ||
+    (a.distanceKm ?? (locationRank(a) === 0 ? 0 : Number.POSITIVE_INFINITY)) -
+      (b.distanceKm ?? (locationRank(b) === 0 ? 0 : Number.POSITIVE_INFINITY)) ||
+    developmentRank(a) - developmentRank(b) ||
+    (Number(b.reputation) || 0) - (Number(a.reputation) || 0) ||
+    a.name.localeCompare(b.name, "fr")
+  );
+  return clubs.slice(0, 4);
 }
+window.getFirstClubOptions = getFirstClubOptions;
 
 function getFirstClubChoiceLabel(club) {
   if (club.trainingCenterAccredited || club.academy) return "Formation structurée";
