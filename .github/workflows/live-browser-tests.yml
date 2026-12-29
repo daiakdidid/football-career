@@ -27,6 +27,4 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.58.2
           npx playwright install --with-deps chromium
       - name: Test the published GitHub Pages site
-        env:
-          BASE_URL: https://daiakdidid.github.io/football-career/
-        run: node tests/browser-smoke.cjs
+        run: node tests/browser-smoke.cjs https://daiakdidid.github.io/football-career/
