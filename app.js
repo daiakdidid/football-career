@@ -1633,38 +1633,55 @@ function decisionTemplates(age, career = null) {
     training.choices = goalkeeperTrainingSets[(season-1)%4].map(choice => ({...choice}));
   }
   const goals=age<=10?2:age<=14?4:6, assists=age<=10?1:age<=14?3:4;
-  const secondSets=[
-    {title:"Quelle place veux-tu prendre dans l'équipe ?",choices:[
-      {id:"target-goals",title:"Essayer de marquer "+goals+" buts",detail:"Peser davantage dans les derniers mètres sans forcer chaque action.",target:{type:"goals",value:goals,label:goals+" buts"},impact:{confidence:.5}},
-      {id:"target-assists",title:"Offrir "+assists+" passes décisives",detail:"Faire jouer les autres et choisir le bon moment pour la dernière passe.",target:{type:"assists",value:assists,label:assists+" passes décisives"},impact:{awareness:1,confidence:.25}},
-      {id:"target-starter",title:"Gagner progressivement du temps de jeu",detail:"Demander au coach ce qu'il faut montrer pour jouer davantage.",target:{type:"starts",value:.55,label:"être titulaire dans au moins 55 % de tes apparitions"},impact:{playingTime:1.5,confidence:.5}},
-      {id:"target-consistency",title:"Être plus régulier",detail:"Enchaîner des prestations sérieuses plutôt que chercher le geste spectaculaire.",impact:{confidence:1,recovery:.5,fatigue:-.5}}
-    ]},
-    {title:"Comment veux-tu aider le collectif ?",choices:[
-      {id:"team-pass",title:"Faire jouer les partenaires",detail:"Lever la tête et privilégier la bonne passe.",target:{type:"assists",value:assists,label:assists+" passes décisives"},impact:{awareness:1,confidence:.25}},
-      {id:"team-defend",title:"Participer aux efforts défensifs",detail:"Faire les courses de replacement et aider l'équipe sans ballon.",skills:{defending:.45,stamina:.35},impact:{awareness:1,fatigue:.4}},
-      {id:"team-talk",title:"Mieux communiquer sur le terrain",detail:"Encourager les partenaires et annoncer ses intentions.",skills:{vision:.35},impact:{confidence:.5,awareness:.5}},
-      {id:"team-reliable",title:"Être fiable dans mon rôle",detail:"Respecter les consignes et limiter les pertes de balle.",impact:{confidence:.6,awareness:.5}}
-    ]},
-    {title:"Un défi personnel pour cette saison",choices:[
-      {id:"challenge-goals",title:"Atteindre "+goals+" buts",detail:"Progresser dans la zone de finition et mieux choisir ses frappes.",target:{type:"goals",value:goals,label:goals+" buts"},impact:{confidence:.5}},
-      {id:"challenge-training",title:"Convaincre le coach à l'entraînement",detail:"Gagner sa place par l'assiduité, l'écoute et la qualité des séances.",target:{type:"starts",value:.55,label:"être titulaire dans au moins 55 % de tes apparitions"},impact:{playingTime:1,training:.5}},
-      {id:"challenge-adapt",title:"Accepter de dépanner à un autre poste",detail:"Découvrir un autre rôle si l'équipe en a besoin.",impact:{awareness:1,confidence:.25}},
-      {id:"challenge-patience",title:"Prendre le temps de progresser",detail:"Consolider ses bases plutôt que réclamer immédiatement des responsabilités.",impact:{recovery:1,confidence:.5,fatigue:-.5}}
-    ]},
-    {title:"Quelle étape veux-tu franchir ?",choices:[
-      {id:"step-goals",title:"Marquer au moins "+goals+" fois",detail:"Un repère personnel pour mesurer tes progrès.",target:{type:"goals",value:goals,label:goals+" buts"},impact:{confidence:.4}},
-      {id:"step-assists",title:"Devenir plus décisif dans la dernière passe",detail:"Mieux voir les appels et donner le ballon dans le bon tempo.",target:{type:"assists",value:assists,label:assists+" passes décisives"},impact:{awareness:1}},
-      {id:"step-ready",title:"Être prêt quand on fait appel à moi",detail:"Accepter que le temps de jeu dépende aussi des besoins de l'équipe.",impact:{recovery:.75,confidence:.5}},
-      {id:"step-level",title:"Me préparer à un niveau supérieur",detail:"Rester attentif aux possibilités sans brûler les étapes.",request:"higher-level",impact:{exposure:2}}
-    ]}
+
+  const previousSeason = career?.seasons?.slice(-1)[0] || null;
+  const previousChoiceIds = (career?.decisions || []).filter(item => item.index === 1).slice(-2).map(item => item.choiceId).filter(Boolean);
+  const participation = previousSeason ? Number(previousSeason.appearances || 0) / Math.max(1, Number(previousSeason.totalTeamMatches || 0)) : null;
+  const startsShare = previousSeason ? Number(previousSeason.starts || 0) / Math.max(1, Number(previousSeason.appearances || 0)) : null;
+  const lowMinutes = participation !== null && participation < 0.35;
+  const strongSeason = participation !== null && participation >= 0.7 && Number(previousSeason.rating || 0) >= 60;
+  const recovering = Boolean(previousSeason?.injury);
+  const choicesPool = [
+    {id:"second-role-minutes",title:"Gagner une place dans la rotation",detail:"Demander un retour précis au coach et travailler les points qui limitent ton temps de jeu.",target:{type:"starts",value:0.5,label:"être titulaire dans au moins la moitié de tes apparitions"},impact:{playingTime:1,training:.5,confidence:.25}},
+    {id:"second-consistency",title:"Enchaîner des prestations régulières",detail:"Privilégier les choix simples et répéter les efforts utiles à l'équipe.",impact:{confidence:.7,awareness:.6,recovery:.4,fatigue:-.35},skills:{composure:.3}},
+    {id:"second-team-defence",title:"Devenir plus utile sans ballon",detail:"Mieux fermer les espaces et participer au replacement collectif.",impact:{awareness:.7,training:.35,fatigue:.35},skills:{defending:.45,stamina:.3,positioning:.3}},
+    {id:"second-build-up",title:"Participer davantage à la construction",detail:"Proposer des solutions, jouer vers l'avant et accélérer au bon moment.",impact:{awareness:.8,confidence:.2},skills:{passing:.45,vision:.45,control:.2}},
+    {id:"second-leadership",title:"Prendre la parole sur le terrain",detail:"Communiquer plus tôt et aider les partenaires à garder leur organisation.",impact:{confidence:.65,awareness:.6},skills:{command:.35,composure:.25}},
+    {id:"second-duels",title:"Mieux répondre aux duels",detail:"Travailler le placement, l'équilibre et le bon timing plutôt que chercher le contact.",impact:{training:.5,fatigue:.4},skills:{power:.3,defending:.35,agility:.25}},
+    {id:"second-final-pass",title:"Faire davantage de différences dans la dernière passe",detail:"Lever la tête avant de recevoir et mieux choisir le moment de servir un partenaire.",target:{type:"assists",value:assists,label:assists+" passe(s) décisive(s)"},impact:{awareness:.7,confidence:.25},skills:{vision:.45,passing:.35}},
+    {id:"second-finishing",title:"Être plus efficace dans les zones décisives",detail:"Mieux choisir entre frappe, conduite et passe à proximité du but.",target:{type:"goals",value:goals,label:goals+" but(s)"},impact:{training:.5,confidence:.25},skills:{finishing:.5,composure:.2}},
+    {id:"second-versatility",title:"Accepter un rôle différent si l'équipe en a besoin",detail:"Découvrir une autre fonction sans abandonner les repères de ton poste.",impact:{awareness:.8,confidence:.2},skills:{vision:.35,control:.25}},
+    {id:"second-recovery",title:"Mieux gérer mon énergie sur la saison",detail:"Adapter les efforts, écouter les signaux de fatigue et privilégier la disponibilité.",impact:{recovery:1.2,fatigue:-.8,confidence:.15},skills:{stamina:.25}},
+    {id:"second-pressure",title:"Mieux réagir après une erreur",detail:"Rester dans le match, retrouver une solution simple et ne pas se cacher.",impact:{confidence:.8,training:.25},skills:{composure:.45,control:.2}},
+    {id:"second-next-level",title:"Me préparer à une concurrence plus forte",detail:"Élever mes exigences à l'entraînement avant d'envisager un nouveau palier.",request:"higher-level",impact:{exposure:1,training:.5,fatigue:.25}}
   ];
-  const second=secondSets[(season-1)%4], choices=second.choices.map(x=>({...x}));
-  if(age>=14&&season%2===0) choices.push({id:"request-abroad-trial",title:"Étudier une possibilité à l'étranger",detail:"Un départ exige un niveau élevé, une structure adaptée et un projet familial réaliste.",request:"abroad",impact:{exposure:2,fatigue:.5}});
+  let eligibleChoices = choicesPool.filter(choice => {
+    if (previousChoiceIds.includes(choice.id)) return false;
+    if (choice.id === "second-finishing") return position === "Attaquant" || (position === "Milieu" && age >= 12);
+    if (choice.id === "second-final-pass") return position !== "Gardien" && age >= 9;
+    if (choice.id === "second-next-level") return age >= 14 && strongSeason;
+    if (choice.id === "second-role-minutes") return age >= 10 && (lowMinutes || !previousSeason || startsShare < .65);
+    if (choice.id === "second-recovery") return age >= 12 || recovering;
+    return true;
+  });
+  if (position === "Gardien") {
+    eligibleChoices = eligibleChoices.filter(choice => !["second-finishing","second-final-pass","second-duels"].includes(choice.id));
+    eligibleChoices.push(
+      {id:"second-keeper-command",title:"Mieux organiser ma défense",detail:"Annoncer les informations tôt et coordonner les placements sur les centres.",impact:{awareness:.8,confidence:.3},skills:{command:.55,positioning:.25}},
+      {id:"second-keeper-distribution",title:"Devenir un premier relanceur fiable",detail:"Choisir la relance courte ou longue selon le pressing adverse.",impact:{training:.4,awareness:.6},skills:{kicking:.5,passing:.25,vision:.25}}
+    );
+  }
+  if (lowMinutes) eligibleChoices.push({id:"second-patience",title:"Consolider mes bases avant de réclamer plus",detail:"Accepter un rôle limité pour progresser et répondre aux attentes du staff.",impact:{recovery:.7,confidence:.45,training:.4},skills:{control:.25,composure:.25}});
+  if (recovering) eligibleChoices.push({id:"second-return-injury",title:"Reprendre progressivement après ma blessure",detail:"Privilégier la disponibilité et retrouver les sensations sans précipiter le retour.",impact:{recovery:1.1,fatigue:-.9,confidence:.2},skills:{stamina:.2,composure:.2}});
+  if (strongSeason && age >= 14) eligibleChoices.push({id:"second-confirm-form",title:"Confirmer ma bonne saison",detail:"Ne pas me satisfaire de mes progrès et maintenir le même niveau d'exigence.",impact:{training:.7,confidence:.45,exposure:.35},skills:{composure:.25,vision:.2}});
+  const shuffled = eligibleChoices.filter((choice,index,list) => list.findIndex(item => item.id === choice.id) === index).sort(() => Math.random() - .5);
+  const choices = shuffled.slice(0,5);
   const advice=getPositionAdvice(career);
-  if(advice&&season%2===0){
-    choices.push({id:"accept-position-change",title:"Tester le poste de "+advice.position,detail:"Le coach remarque certains points forts : "+advice.reason+" Il propose un essai sur quelques séances.",position:advice.position,positionReason:advice.reason,impact:{confidence:.25}});
-    choices.push({id:"keep-current-position",title:"Continuer au poste de "+position,detail:"Tu souhaites d'abord consolider tes repères à ton poste actuel.",impact:{confidence:.1}});
+  if(advice && season%2===0 && age>=12 && !previousChoiceIds.includes("accept-position-change")){
+    choices.push({id:"accept-position-change",title:"Tester le poste de "+advice.position,detail:"Le coach remarque certains points forts : "+advice.reason+". Il propose un essai sur quelques séances.",position:advice.position,positionReason:advice.reason,impact:{confidence:.25,awareness:.2}});
+  }
+  if(age>=16 && season%3===0 && !previousChoiceIds.includes("request-abroad-trial")){
+    choices.push({id:"request-abroad-trial",title:"Étudier une possibilité à l'étranger",detail:"Un départ exige un niveau élevé, une structure adaptée et un projet familial réaliste.",request:"abroad",impact:{exposure:1,fatigue:.25}});
   }
   for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
   return [training,{version:3,title:second.title,choices}];
@@ -1757,6 +1774,7 @@ function seasonDecisionScreen(careerId, decisionIndex) {
         club: career.currentClub.name,
         title: decision.title,
         choice: choice.title,
+        choiceId: choice.id,
         target: choice.target || null,
         request: choice.request || null,
         skills: choice.skills || {},
@@ -2002,6 +2020,8 @@ function seasonResultScreen(careerId, decisionIndex) {
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
           <p class="review-next"><strong>À travailler :</strong> ${escapeHtml(review.weakness)}</p>
+          ${lastSeason.seasonTarget ? `<p class="review-next"><strong>Ton objectif :</strong> ${escapeHtml(lastSeason.seasonTarget.label)} · ${lastSeason.seasonTarget.achieved ? "atteint" : "non atteint"}</p>` : ""}
+          ${lastSeason.decisionChoices?.[1] ? `<p class="review-next"><strong>Ton deuxième choix :</strong> ${escapeHtml(lastSeason.decisionChoices[1].title)}</p>` : ""}
           <p class="review-next"><strong>Parcours :</strong> ${escapeHtml(careerPath.label)}</p>
         </div>
         <div class="event-card career-path compact-career-path">
@@ -2305,17 +2325,17 @@ function simulateSeasonScreen(careerId) {
     if (Math.random() < assistChance * involvement) assists += 1;
   }
   const seasonTarget = career.pendingSeasonTarget;
+  let targetAchieved = null;
   let targetTrustDelta = 0;
   if (seasonTarget) {
-    let achieved = false;
-    if (seasonTarget.type === "goals") achieved = goals >= seasonTarget.value;
-    if (seasonTarget.type === "assists") achieved = assists >= seasonTarget.value;
-    if (seasonTarget.type === "starts") achieved = starts / Math.max(1, appearances) >= seasonTarget.value;
-    eventParts.push(achieved
-      ? `Objectif atteint : ${seasonTarget.label}. Cette réussite renforce ta confiance.`
-      : `Objectif non atteint : ${seasonTarget.label}. Le coach attendra de voir ta réaction la saison prochaine.`);
-    career.pendingEffects.confidence = (career.pendingEffects.confidence || 0) + (achieved ? 0.8 : -0.45);
-    targetTrustDelta = achieved ? 2.2 : -1.4;
+    if (seasonTarget.type === "goals") targetAchieved = goals >= seasonTarget.value;
+    if (seasonTarget.type === "assists") targetAchieved = assists >= seasonTarget.value;
+    if (seasonTarget.type === "starts") targetAchieved = starts / Math.max(1, appearances) >= seasonTarget.value;
+    eventParts.push(targetAchieved
+      ? "Objectif atteint : " + seasonTarget.label + ". Cette réussite renforce ta confiance."
+      : "Objectif non atteint : " + seasonTarget.label + ". Le coach attendra de voir ta réaction la saison prochaine.");
+    career.pendingEffects.confidence = (career.pendingEffects.confidence || 0) + (targetAchieved ? 0.8 : -0.45);
+    targetTrustDelta = targetAchieved ? 2.2 : -1.4;
   }
   const staminaRelief = Math.max(0, (career.player.attributes.stamina - 35) * 0.025);
   const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - staminaRelief -
@@ -2617,7 +2637,9 @@ function simulateSeasonScreen(careerId) {
     attributesAfter: { ...career.player.attributes },
     attributes: { ...career.player.attributes },
     event: eventParts.join(" "),
-    decisions: decisions.map(item => item.choice)
+    decisions: decisions.map(item => item.choice),
+    decisionChoices: decisions.map(item => ({ index:item.index, title:item.choice, choiceId:item.choiceId || null, impact:item.impact || {}, target:item.target || null })),
+    seasonTarget: seasonTarget ? { ...seasonTarget, achieved:targetAchieved } : null
   };
   career.seasons.push(season);
   if (career.contract && career.contract.yearsRemaining > 0) {
