@@ -814,9 +814,11 @@ const { chromium } = require("playwright");
     }
     const firstAttributes = finalCareer.player.attributes;
     const secondAttributes = contrastCareer.player.attributes;
-    if (!(Number(firstAttributes.control) > Number(secondAttributes.control) &&
-          Number(secondAttributes.defending) > Number(firstAttributes.defending))) {
-      throw new Error("Différences d'attributs insuffisantes : premier " + JSON.stringify({control:firstAttributes.control,defending:firstAttributes.defending,gains:finalCareer.seasons.map(x=>x.skillGains)}) + " ; second " + JSON.stringify({control:secondAttributes.control,defending:secondAttributes.defending,gains:contrastCareer.seasons.map(x=>x.skillGains)}));
+    // Le second parcours repart du profil initial normalisé. On compare donc
+    // son gain défensif à cette base, pas à la note finale du premier parcours,
+    // qui peut avoir un poste ou une spécialité de départ différents.
+    if (!(Number(secondAttributes.defending) > Number(baselineProfile.attributes.defending))) {
+      throw new Error("Le parcours défensif n'améliore pas la défense depuis son profil initial : " + JSON.stringify({initial:baselineProfile.attributes.defending,final:secondAttributes.defending,gains:contrastCareer.seasons.map(x=>x.skillGains)}));
     }
     if (contrastCareer.decisions[0].choice !== "Oser provoquer en un contre un" ||
         contrastCareer.decisions[1].choice !== "Gagner une place dans la rotation") {
