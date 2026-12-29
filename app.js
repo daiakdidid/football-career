@@ -2802,17 +2802,8 @@ function careerOverviewScreen(careerId) {
         <h3>${latestSeason ? `Dernière saison · ${latestSeason.year}` : "Ton parcours"}</h3>
         <p>${latestSeason ? `${latestSeason.age} ans · ${latestSeason.clubName} · ${latestSeason.event}` : "Choisis ton premier club pour commencer."}</p>
       </div>
-      <div class="event-card" style="margin-top:8px">
-        <h3>Relation avec le staff</h3>
-        <p>Confiance actuelle : <strong>${Math.round(career.coachTrust)}/100</strong>. ${trustDescription}</p>
-        <p>Axes travaillés : ${escapeHtml(focusSummary)}</p>
-        <p>Identité de jeu : <strong>${escapeHtml(developmentIdentity.label)}</strong>${developmentIdentity.established ? " · orientation " + escapeHtml(developmentIdentity.stage) : ""}.</p>
-        <p>Les qualités travaillées de façon répétée progressent plus vite avec le temps. Ton adéquation aux exigences de ton poste influence aussi tes chances de jouer.</p>
-      </div>
-      <div class="event-card" style="margin-top:8px">
-        <h3>Étapes du parcours</h3>
-        <p>${career.seasons.length} saison(s) simulée(s) · ${career.decisions.length} décision(s) · ${career.clubHistory.length} transfert(s)</p>
-      </div>
+      <div class="event-card compact-career-card"><h3>Mon groupe</h3><p>Confiance du staff : <strong>${trustLabel}</strong> · Profil : <strong>${escapeHtml(developmentIdentity.label)}</strong>.</p></div>
+      
       ${career.age <= 35 ? `<button class="primary-button" data-action="next-clubs">Choisir mon club pour la suite</button>` : `<button class="primary-button" data-action="home">Retour à l'accueil</button>`}
     </section>
   `;
