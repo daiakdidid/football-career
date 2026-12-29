@@ -2743,7 +2743,7 @@ function renderLegendaryMoments(moments, compact = false) {
       '</span><div><small>' + escapeHtml(moment.rarity || "Moment fort") + '</small><strong>' +
       escapeHtml(moment.title) + '</strong><p>' + escapeHtml(moment.description) +
       '</p><span class="legendary-moment-meta">' + escapeHtml(String(moment.age || "") + " ans · " + (moment.clubName || "") + (moment.year ? " · " + moment.year : "")) +
-      '</span></div></article>'
+      '</span><button type="button" class="legendary-share-button" data-action="share-legendary-moment" data-moment-id="' + escapeHtml(moment.id) + '">Partager ce moment</button></div></article>'
     ).join("") + '</div></section>';
 }
 window.renderLegendaryMoments = renderLegendaryMoments;
@@ -3507,6 +3507,54 @@ function getCareerShareCardData(career) {
 }
 window.getCareerShareCardData = getCareerShareCardData;
 
+async function shareLegendaryMoment(careerId, momentId) {
+  const career = state.careers.find(item => item.id === careerId);
+  const moment = career?.legendaryMoments?.find(item => item.id === momentId);
+  if (!career || !moment) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1350;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) { showToast("La création de l’image n’est pas disponible."); return; }
+  const bg = ctx.createLinearGradient(0,0,1080,1350);
+  bg.addColorStop(0,"#071d16"); bg.addColorStop(.58,"#12452e"); bg.addColorStop(1,"#176b40");
+  ctx.fillStyle=bg; ctx.fillRect(0,0,1080,1350);
+  ctx.save(); ctx.globalAlpha=.12; ctx.strokeStyle="#d9f5e2"; ctx.lineWidth=2;
+  for(let x=-250;x<1350;x+=95){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+500,1350);ctx.stroke();}
+  ctx.restore();
+  ctx.fillStyle="#c6f0d2"; ctx.font="800 30px Arial"; ctx.fillText("ZÉRO À PRO",70,88);
+  ctx.fillStyle="rgba(255,255,255,.62)"; ctx.font="700 22px Arial"; ctx.fillText("MOMENT LÉGENDAIRE",72,145);
+  ctx.fillStyle="#fff"; ctx.font="900 150px Arial"; ctx.fillText(moment.icon || "★",70,370);
+  ctx.fillStyle="#c8ead3"; ctx.font="800 24px Arial"; ctx.fillText(String(moment.rarity || "MOMENT FORT").toUpperCase(),72,455);
+  const fit=(value,max,size)=>{ctx.font="900 "+size+"px Arial";while(ctx.measureText(value).width>max&&size>34){size-=2;ctx.font="900 "+size+"px Arial";}return size;};
+  ctx.fillStyle="#fff"; ctx.font="900 "+fit(moment.title,920,76)+"px Arial";
+  const words=String(moment.title).split(" ");let line="",y=570;
+  for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>900){ctx.fillText(line,72,y);line=word;y+=95;}else line=test;}
+  if(line)ctx.fillText(line,72,y);
+  ctx.fillStyle="#e4f2e8";ctx.font="500 34px Arial";
+  const description=String(moment.description || "Une étape marquante de ton parcours.");
+  const descWords=description.split(" ");let descLine="",dy=y+145;
+  for(const word of descWords){const test=descLine?descLine+" "+word:word;if(ctx.measureText(test).width>900){ctx.fillText(descLine,72,dy);descLine=word;dy+=52;}else descLine=test;}
+  if(descLine)ctx.fillText(descLine,72,dy);
+  ctx.fillStyle="#c8ead3";ctx.font="700 28px Arial";
+  ctx.fillText(String(moment.age || career.age)+" ANS  ·  "+String(moment.clubName || career.currentClub?.name || ""),72,1110);
+  if(moment.year)ctx.fillText(String(moment.year),72,1160);
+  ctx.fillStyle="rgba(255,255,255,.72)";ctx.font="700 22px Arial";
+  ctx.fillText(String(career.player?.firstName || "")+" "+String(career.player?.lastName || ""),72,1260);
+  ctx.fillText("ET TOI, QUEL SERA TON MOMENT ?  ·  ZÉRO À PRO",72,1310);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob){showToast("Impossible de générer cette image.");return;}
+  const safe=(career.player?.lastName || "joueur").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+  const file=new File([blob],"zero-a-pro-moment-"+safe+".png",{type:"image/png"});
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({title:moment.title,text:"Mon moment sur Zéro à Pro",files:[file]});return;}
+    catch(error){if(error?.name==="AbortError")return;}
+  }
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  showToast("Ton moment légendaire a été téléchargé.");
+}
+window.shareLegendaryMoment = shareLegendaryMoment;
+
 async function shareCareerCard(careerId) {
   const career = state.careers.find(item => item.id === careerId);
   const data = getCareerShareCardData(career);
@@ -3790,6 +3838,7 @@ app.addEventListener("click", event => {
   }
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
   if (target.dataset.action === "share-career") shareCareerCard(careerId);
+  if (target.dataset.action === "share-legendary-moment") shareLegendaryMoment(careerId, target.dataset.momentId);
   if (target.dataset.action === "renew-contract") {
     const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
     if (career?.contract?.renewalOffer) {
