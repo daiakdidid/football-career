@@ -4367,7 +4367,7 @@ function simulateSeasonScreen(careerId) {
   // Le bilan affiché doit inclure la décision du club, calculée après la construction initiale de la saison.
   season.event = eventParts.join(" ");
   season.coachFeedback = evaluateCoachFeedback(career, season);
-  career.coachTrust = clamp(career.coachTrust + season.coachFeedback.trustDelta, 0, 100);
+  career.coachTrust = clamp(Number(career.coachTrust ?? 50) + season.coachFeedback.trustDelta, 0, 100);
   career.lastCoachTrustChange = Math.round((career.coachTrust - coachTrustBefore) * 10) / 10;
   season.coachTrust = Math.round(career.coachTrust);
   season.coachTrustChange = career.lastCoachTrustChange;
