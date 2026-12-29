@@ -1283,6 +1283,86 @@ window.FOOTBALL_GAME_DATA = {
     "FC Würzburger Kickers": {
       description: "Fondé en 1907, le FC Würzburger Kickers est un club traditionnel de Bavière, qui a connu plusieurs promotions jusqu'à la 2. Bundesliga en 2016 puis en 2020. Après une période de difficultés, il retrouve la 3. Liga en 2026. Sa structure professionnelle est de dimension régionale, dans un environnement où le Bayern, Nuremberg et Ingolstadt captent aussi une partie des talents.",
       source: "https://www.wuerzburger-kickers.de/"
+    },
+    "Atalanta": {
+      description: "Fondée en 1907 à Bergame, l'Atalanta s'est imposée comme une référence du développement de joueurs en Italie. Son centre de formation et son réseau de recrutement régional sont reconnus, avec une politique qui donne régulièrement leur chance à des jeunes. La concurrence reste toutefois forte et l'accès au groupe professionnel demande un niveau technique et physique élevé.",
+      source: "https://www.atalanta.it/"
+    },
+    "Bologna": {
+      description: "Fondé en 1909, le Bologna FC est un club historique d'Émilie-Romagne, sept fois champion d'Italie. Il s'appuie sur un bassin de recrutement régional et une structure professionnelle installée. Les jeunes doivent y franchir plusieurs étapes dans un environnement où la concurrence des clubs du nord de l'Italie est importante.",
+      source: "https://www.bolognafc.it/"
+    },
+    "Cagliari": {
+      description: "Fondé en 1920, Cagliari est le club emblématique de la Sardaigne et le seul club de l'île à avoir remporté le championnat d'Italie, en 1970. Son implantation insulaire lui donne un bassin de recrutement particulier, avec un rôle important dans le développement des talents locaux. Les déplacements et l'éloignement du continent peuvent toutefois peser dans le parcours d'un jeune joueur.",
+      source: "https://www.cagliaricalcio.com/"
+    },
+    "Como": {
+      description: "Fondé en 1907, Como est un club lombard qui a connu une longue période hors de l'élite avant son retour en Serie A en 2024. Son projet récent s'appuie sur des investissements importants et une ambition sportive élevée. La structure est devenue très attractive, mais les recrutements sont sélectifs et peuvent privilégier des profils déjà proches du niveau professionnel.",
+      source: "https://comofootball.com/"
+    },
+    "Fiorentina": {
+      description: "Fondée en 1926, la Fiorentina est l'un des clubs majeurs de Toscane, double championne d'Italie et plusieurs fois finaliste européen. Son secteur de formation est structuré et bénéficie d'un large bassin régional. La concurrence pour intégrer les équipes de jeunes est forte, notamment avec Empoli, Bologna et les clubs professionnels voisins.",
+      source: "https://www.acffiorentina.com/"
+    },
+    "Frosinone": {
+      description: "Fondé en 1912, Frosinone est un club du Latium qui a progressé progressivement jusqu'à la Serie A, qu'il a découverte en 2015. Son ascension récente en fait une structure professionnelle ambitieuse de taille moyenne, située entre Rome et Naples. Le recrutement régional est concurrencé par les grands clubs de ces deux villes, ce qui rend la détection sélective.",
+      source: "https://www.frosinonecalcio.com/"
+    },
+    "Genoa": {
+      description: "Fondé en 1893, le Genoa est le plus ancien club italien encore en activité et a remporté neuf titres de champion national. Son identité est profondément liée à la ville portuaire et au stade Luigi Ferraris. Sa formation évolue dans un bassin partagé avec la Sampdoria et plusieurs clubs du nord-ouest, avec une forte exigence pour accéder aux équipes supérieures.",
+      source: "https://genoacfc.it/"
+    },
+    "Inter": {
+      description: "Fondé en 1908, l'Inter est un géant du football italien, vingt fois champion national et trois fois vainqueur de la Ligue des champions. Son centre de formation est reconnu, mais les places dans les équipes de jeunes sont très disputées et le recrutement est national et international. L'accès à l'équipe première constitue un objectif exceptionnel, même pour les meilleurs joueurs formés au club.",
+      source: "https://www.inter.it/"
+    },
+    "Juventus": {
+      description: "Fondée en 1897 à Turin, la Juventus est le club le plus titré du football italien. Son organisation de formation comprend des équipes de jeunes et une équipe réserve, la Juventus Next Gen, engagée dans le football senior. Cette filière permet une progression structurée, mais la concurrence interne et les exigences du club sont parmi les plus élevées du pays.",
+      source: "https://www.juventus.com/"
+    },
+    "Lazio": {
+      description: "Fondée en 1900, la Lazio est l'un des deux grands clubs de Rome, double championne d'Italie et vainqueur de plusieurs coupes nationales. Son secteur de formation évolue dans un bassin urbain riche mais concurrentiel, notamment face à l'AS Roma. L'intégration dans les équipes de jeunes suppose un niveau déjà élevé et une adaptation à la pression d'un grand club.",
+      source: "https://www.sslazio.it/"
+    },
+    "Lecce": {
+      description: "Fondé en 1908, l'US Lecce est le principal club du Salento et représente une région du sud des Pouilles éloignée des grands centres du nord. Le club s'est installé durablement dans le football professionnel et accorde une place importante au recrutement régional. Sa structure de formation peut constituer une voie pour les jeunes du sud, mais la progression vers la Serie A reste sélective.",
+      source: "https://www.uslecce.it/"
+    },
+    "Milan": {
+      description: "Fondé en 1899, l'AC Milan est l'un des clubs les plus titrés d'Europe, avec dix-neuf championnats d'Italie et sept Coupes d'Europe/Ligues des champions. Son académie recrute à grande échelle et possède une réputation internationale. L'accès aux équipes de jeunes et à l'équipe première est extrêmement compétitif, même pour les joueurs identifiés très tôt.",
+      source: "https://www.acmilan.com/"
+    },
+    "Monza": {
+      description: "Fondé en 1912, l'AC Monza est un club lombard qui a atteint la Serie A pour la première fois en 2022 après une longue histoire dans les divisions inférieures. Son développement récent s'appuie sur une structure professionnelle modernisée et la proximité de Milan. Le bassin est très concurrentiel, avec l'Inter, Milan et l'Atalanta qui attirent les meilleurs jeunes de la région.",
+      source: "https://www.acmonza.com/"
+    },
+    "Napoli": {
+      description: "Fondé en 1926, le SSC Napoli est le club majeur de Campanie, quadruple champion d'Italie et vainqueur de la Coupe UEFA en 1989. Son recrutement s'étend bien au-delà de Naples, mais le club conserve un rôle central dans le développement des joueurs du sud. La pression sportive et l'exigence de résultats rendent l'accès au groupe professionnel particulièrement difficile.",
+      source: "https://sscnapoli.it/"
+    },
+    "Parma": {
+      description: "Fondé en 1913, Parma est un club historique d'Émilie-Romagne, notamment marqué par ses succès européens des années 1990 et le retour en Serie A en 2018 puis 2024. Sa structure de formation a produit plusieurs joueurs de haut niveau. Le club recrute dans une région riche en football, où Bologna, Atalanta et les clubs milanais sont également actifs.",
+      source: "https://www.parmacalcio1913.com/"
+    },
+    "Roma": {
+      description: "Fondée en 1927, l'AS Roma est l'un des deux grands clubs de la capitale, trois fois championne d'Italie et finaliste de plusieurs compétitions européennes. Son secteur de formation est historiquement important et a produit de nombreux joueurs de l'équipe première. Le recrutement est très compétitif dans la région de Rome, notamment face à la Lazio et aux clubs nationaux.",
+      source: "https://www.asroma.com/"
+    },
+    "Sassuolo": {
+      description: "Fondé en 1920, le Sassuolo Calcio est un club d'Émilie-Romagne qui a progressé depuis les divisions régionales jusqu'à la Serie A en 2013. Il s'est distingué par une organisation moderne et un projet de développement ambitieux, avec des infrastructures professionnelles. Sa formation et son recrutement s'inscrivent dans une région où plusieurs clubs historiques se disputent les talents.",
+      source: "https://www.sassuolocalcio.it/"
+    },
+    "Torino": {
+      description: "Fondé en 1906, le Torino FC est un club historique du Piémont, sept fois champion d'Italie et héritier de la grande équipe du Grande Torino, disparue dans la tragédie de Superga en 1949. Il partage la ville avec la Juventus, ce qui crée un bassin de recrutement très concurrentiel. Son centre de formation possède une tradition importante, mais la sélection reste exigeante.",
+      source: "https://www.torinofc.it/"
+    },
+    "Udinese": {
+      description: "Fondé en 1896, l'Udinese est l'un des clubs historiques du Frioul, régulièrement installé en Serie A depuis plusieurs décennies. Son recrutement international est particulièrement développé et son modèle repose sur l'identification de joueurs à fort potentiel. Pour un jeune, l'environnement est professionnel et compétitif, avec une forte exigence d'adaptation et de progression.",
+      source: "https://www.udinese.it/"
+    },
+    "Venezia": {
+      description: "Fondé en 1907, Venezia FC est le club emblématique de la lagune, avec une histoire marquée par plusieurs fusions, changements de nom et retours en Serie A. Sa situation géographique particulière et son identité locale en font une structure distincte. Le club recrute dans le nord-est italien, en concurrence avec Udinese, Verona et les grands centres du nord.",
+      source: "https://www.veneziafc.it/"
     }
   },
   accreditedTrainingCenters: {
