@@ -2310,6 +2310,39 @@ function renderSeasonAttributeProgression(season) {
   `;
 }
 
+function renderSeasonStatDetail(season) {
+  const appearances = Math.max(0, Number(season?.appearances || 0));
+  const starts = Math.max(0, Number(season?.starts || 0));
+  const total = Math.max(0, Number(season?.totalTeamMatches || 0));
+  const goals = Math.max(0, Number(season?.goals || 0));
+  const assists = Math.max(0, Number(season?.assists || 0));
+  const participation = total ? appearances / total * 100 : 0;
+  const starterShare = appearances ? starts / appearances * 100 : 0;
+  const goalsPerMatch = appearances ? goals / appearances : 0;
+  const assistsPerMatch = appearances ? assists / appearances : 0;
+  return '<div class="event-card season-stat-detail"><h3>Lecture des statistiques</h3>' +
+    '<div class="review-stats"><span><strong>' + Math.round(participation) + '%</strong><small>Matchs disputés</small></span>' +
+    '<span><strong>' + Math.round(starterShare) + '%</strong><small>Apparitions comme titulaire</small></span>' +
+    '<span><strong>' + (goals + assists) + '</strong><small>Buts + passes D.</small></span></div>' +
+    '<p class="review-role">Moyenne par match disputé : ' + goalsPerMatch.toFixed(2) + ' but · ' + assistsPerMatch.toFixed(2) + ' passe décisive.</p>' +
+    '<p class="review-role">Titularisations : ' + starts + '/' + appearances + ' · Matchs de l’équipe : ' + appearances + '/' + (total || '—') + '.</p>' +
+    '<small>Les moyennes sont calculées sur les apparitions, pas sur 90 minutes : le jeu ne dispose pas encore d’un relevé complet du temps de jeu réel.</small></div>';
+}
+
+function renderSeasonProgressionDetail(season, career) {
+  const before = season?.attributesBefore || {};
+  const after = season?.attributesAfter || season?.attributes || {};
+  const readinessBefore = getPlayerReadinessProfile({player:{...(career.player || {}),attributes:before}});
+  const readinessAfter = season?.playerReadiness || getPlayerReadinessProfile(career);
+  const dimensions = [{label:'Technique',before:readinessBefore.technical,after:readinessAfter.technical},{label:'Décisions',before:readinessBefore.decisions,after:readinessAfter.decisions},{label:'Tactique',before:readinessBefore.tactical,after:readinessAfter.tactical}];
+  const labels = {control:'Contrôle',technique:'Technique',passing:'Passe',pace:'Vitesse',power:'Puissance',stamina:'Endurance',finishing:'Finition',defending:'Défense',vision:'Vision',acceleration:'Accélération',agility:'Agilité',dribbling:'Dribble',aerial:'Jeu aérien',positioning:'Placement',composure:'Sang-froid',reflexes:'Réflexes',handling:'Prises de balle',diving:'Détente',kicking:'Jeu au pied',command:'Commandement'};
+  const changes = ATTRIBUTE_KEYS.map(key => ({key,delta:Math.round(((Number(after[key] || 0)-Number(before[key] || 0))/5)*10)/10})).filter(item => item.delta !== 0).sort((a,b) => Math.abs(b.delta)-Math.abs(a.delta)).slice(0,5);
+  return '<div class="event-card season-progression-detail"><h3>Progression du joueur</h3><p class="review-role">Évolution du profil global sur la saison (sur 100)</p>' +
+    dimensions.map(item => '<p class="review-role"><strong>' + item.label + '</strong> : ' + item.before + ' → ' + item.after + ' (' + (item.after-item.before>0?'+':'') + (item.after-item.before) + ')</p>').join('') +
+    '<p class="review-role"><strong>Compétences les plus modifiées</strong></p>' +
+    (changes.length ? '<ul>' + changes.map(item => '<li>' + escapeHtml(labels[item.key] || item.key) + ' : ' + (item.delta>0?'+':'') + item.delta + '/20</li>').join('') + '</ul>' : '<p>Aucune variation mesurable sur les compétences cette saison.</p>') +
+    '<small>Les choix d’entraînement orientent les progrès, mais l’âge, le potentiel, la régularité, la fatigue et l’environnement du club limitent ou accélèrent leur évolution.</small></div>';
+}
 function getCareerEnvironment(career) {
   const club = career?.currentClub || {};
   const age = Number(career?.age || 0);
@@ -2853,7 +2886,7 @@ function simulateCareerRivals(career, season) {
     const growth = currentAge <= 12 ? 1.8 : currentAge <= 16 ? 1.1 : currentAge <= 20 ? 0.55 : 0.25;
     rival.level = Math.min(88, Number(rival.level || 40) + growth * (0.65 + rival.consistency * 0.55));
     rival.age = currentAge;
-    advanceRivalPathway(career, rival, currentAge);
+    // La simulation ne développe pas les carrières des concurrents ; ils restent un facteur de concurrence sportive.
     const appearances = Math.round(matches * Math.max(0.42, Math.min(0.96, 0.58 + rival.consistency * 0.28 + (rival.level - 50) * 0.002)));
     const goals = Math.max(0, Math.round(appearances * (rival.position === 'Attaquant' ? 1 : 0.58) * rival.level / 100 * (0.20 + rival.consistency * 0.12) + (Math.random() - 0.5) * 2));
     const assists = Math.max(0, Math.round(appearances * (rival.position === 'Milieu' ? 0.20 : 0.10) * rival.level / 100 + (Math.random() - 0.5) * 2));
@@ -3052,6 +3085,8 @@ function seasonResultScreen(careerId, decisionIndex) {
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
+          ${renderSeasonStatDetail(lastSeason)}
+          ${renderSeasonProgressionDetail(lastSeason, career)}
           ${renderRivalComparison(lastSeason)}
           ${renderRecruitmentHistory(career)}
           ${lastSeason.scoutingAssessment ? `<div class="event-card scouting-assessment"><h3>Lecture des recruteurs</h3><strong>${escapeHtml(lastSeason.scoutingAssessment.verdict)} · ${lastSeason.scoutingAssessment.score}/100</strong><p>Technique : ${lastSeason.scoutingAssessment.technical}/100 · Décisions : ${lastSeason.scoutingAssessment.decisions}/100 · Régularité : ${lastSeason.scoutingAssessment.consistency}/100</p>${lastSeason.scoutingAssessment.concerns.length ? `<small>À améliorer : ${escapeHtml(lastSeason.scoutingAssessment.concerns.join(', '))}</small>` : `<small>Pas de faiblesse majeure détectée sur ces critères.</small>`}</div>` : ''}
