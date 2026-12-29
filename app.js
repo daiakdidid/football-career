@@ -3273,6 +3273,66 @@ function loadStadiumPhotos(club) {
   });
 }
 
+
+function getCareerShareCardData(career) {
+  if (!career?.player) return null;
+  const seasons = Array.isArray(career.seasons) ? career.seasons : [];
+  const clubs = [...new Set([...seasons.map(item => item.clubName), career.currentClub?.name].filter(Boolean))];
+  const bestSeason = seasons.reduce((best, item) => !best || Number(item.rating || 0) > Number(best.rating || 0) ? item : best, null);
+  const goals = seasons.reduce((sum, item) => sum + Number(item.goals || 0), 0);
+  const assists = seasons.reduce((sum, item) => sum + Number(item.assists || 0), 0);
+  const appearances = seasons.reduce((sum, item) => sum + Number(item.appearances || 0), 0);
+  const currentClub = career.currentClub?.name || clubs[clubs.length - 1] || "Carrière en cours";
+  const status = career.freeAgent ? "Sans club" : career.professional ? "Professionnel" : career.academy ? "Centre de formation" : "Amateur";
+  return {playerName:[career.player.firstName,career.player.lastName].filter(Boolean).join(" "),position:career.player.position||"Joueur",age:Number(career.age||career.player.startAge||5),seasons:seasons.length,appearances:Number(career.stats?.appearances??appearances),goals,assists,bestRating:bestSeason?Number(bestSeason.rating||0):Number(career.stats?.rating||0),currentClub,status,clubs};
+}
+window.getCareerShareCardData = getCareerShareCardData;
+
+async function shareCareerCard(careerId) {
+  const career = state.careers.find(item => item.id === careerId);
+  const data = getCareerShareCardData(career);
+  if (!data) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1350;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) { showToast("La création de la carte n’est pas disponible sur cet appareil."); return; }
+  const gradient = ctx.createLinearGradient(0,0,1080,1350);
+  gradient.addColorStop(0,"#102f20"); gradient.addColorStop(1,"#176b40");
+  ctx.fillStyle=gradient; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle="rgba(255,255,255,.07)"; ctx.beginPath(); ctx.arc(930,160,310,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#b9e8c8"; ctx.font="700 30px Arial"; ctx.fillText("ZÉRO À PRO",76,100);
+  ctx.fillStyle="#fff"; ctx.font="800 76px Arial"; ctx.fillText("MON PARCOURS",76,235);
+  ctx.font="700 58px Arial";
+  const name=data.playerName.length>23?data.playerName.slice(0,21)+"…":data.playerName;
+  ctx.fillText(name,76,345);
+  ctx.fillStyle="#c8e8d2"; ctx.font="32px Arial"; ctx.fillText(data.position+"  ·  "+data.age+" ANS",76,405);
+  ctx.fillStyle="rgba(255,255,255,.12)"; ctx.beginPath(); ctx.roundRect(60,485,960,360,28); ctx.fill();
+  [[""+data.appearances,"MATCHS"],[""+data.goals,"BUTS"],[""+data.assists,"PASSES D."],[""+data.seasons,"SAISONS"]].forEach((m,i)=>{
+    const x=105+(i%2)*470, y=610+Math.floor(i/2)*170;
+    ctx.fillStyle="#fff"; ctx.font="800 76px Arial"; ctx.fillText(m[0],x,y);
+    ctx.fillStyle="#b9e8c8"; ctx.font="700 25px Arial"; ctx.fillText(m[1],x,y+42);
+  });
+  ctx.fillStyle="#b9e8c8"; ctx.font="700 27px Arial"; ctx.fillText("CLUB ACTUEL",76,945);
+  ctx.fillStyle="#fff"; ctx.font="700 46px Arial";
+  ctx.fillText(data.currentClub.length>29?data.currentClub.slice(0,27)+"…":data.currentClub,76,1005);
+  ctx.fillStyle="#b9e8c8"; ctx.font="28px Arial"; ctx.fillText(data.status.toUpperCase(),76,1060);
+  ctx.fillStyle="#fff"; ctx.font="700 27px Arial"; ctx.fillText("LES ÉTAPES DU PARCOURS",76,1150);
+  ctx.fillStyle="#dcefe2"; ctx.font="25px Arial";
+  const journey=data.clubs.slice(-4).join("  →  ")||"Le début de l’aventure";
+  ctx.fillText(journey.length>58?journey.slice(0,55)+"…":journey,76,1200);
+  ctx.fillStyle="rgba(255,255,255,.65)"; ctx.font="22px Arial"; ctx.fillText("Chaque carrière est unique. Jusqu’où iras-tu ?",76,1290);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob){showToast("Impossible de générer l’image sur cet appareil.");return;}
+  const file=new File([blob],"zero-a-pro-"+data.playerName.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png",{type:"image/png"});
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({title:"Mon parcours · Zéro à Pro",text:"Voici mon parcours sur Zéro à Pro. Jusqu’où iras-tu ?",files:[file]});return;}
+    catch(error){if(error?.name==="AbortError")return;}
+  }
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  showToast("Ta carte de carrière a été téléchargée.");
+}
+
 function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -3300,6 +3360,7 @@ function careerOverviewScreen(careerId) {
         </div>
         <div class="career-club-history"><strong>Clubs :</strong> ${clubNames.length ? clubNames.map(escapeHtml).join(" · ") : "Aucun club pour le moment"}</div>
       </article>
+      <button class="share-career-button" data-action="share-career">Partager ma carrière</button>
       <section class="career-honours-section">
         <h3>Ton parcours</h3>
         ${seasons.length ? `<div class="career-timeline">${seasons.slice().reverse().map(season => `
@@ -3422,6 +3483,7 @@ app.addEventListener("click", event => {
   }
   if (target.dataset.action === "simulate-season") simulateSeasonScreen(careerId);
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
+  if (target.dataset.action === "share-career") shareCareerCard(careerId);
   if (target.dataset.action === "renew-contract") {
     const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
     if (career?.contract?.renewalOffer) {
