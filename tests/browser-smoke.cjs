@@ -504,12 +504,24 @@ const { chromium } = require("playwright");
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
       const career = state?.careers?.[0];
+      // Le scénario comparatif ci-dessous teste des choix de joueur de champ.
+      // Le premier parcours peut être gardien : on normalise donc explicitement
+      // le profil de référence pour éviter de demander un entraînement de dribble
+      // à un gardien, dont les choix sont volontairement spécifiques.
+      const outfield = {
+        ...career,
+        player: {
+          ...career.player,
+          position: "Attaquant",
+          qualities: [...career.player.qualities]
+        }
+      };
       return {
         talent: career.talent,
-        attributes: { ...career.player.attributes },
+        attributes: buildInitialAttributes(outfield),
         rating: career.stats.rating,
         coachTrust: career.coachTrust,
-        position: career.player.position,
+        position: "Attaquant",
         qualities: [...career.player.qualities],
         currentClub: { ...career.currentClub },
         professional: career.professional,
