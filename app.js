@@ -2778,6 +2778,49 @@ function renderSeasonMatchdayAtmosphere(season, career) {
   return '<section class="event-card matchday-atmosphere"><div class="matchday-kicker">LES JOURS DE MATCH</div><h3>Dans le vestiaire de ' + escapeHtml(club) + '</h3><p class="matchday-competition">' + escapeHtml(competition) + '</p><p>' + escapeHtml(dressingRoom) + '</p><p>' + escapeHtml(matchday) + '</p><p class="matchday-role"><strong>' + escapeHtml(name) + '</strong> · ' + escapeHtml(season.squadRole || 'Rôle non renseigné') + '</p>' + venue + '<p class="matchday-note">Bilan de saison agrégé : aucune affiche ni aucun score individuel n’est inventé.</p></section>';
 }
 window.renderSeasonMatchdayAtmosphere = renderSeasonMatchdayAtmosphere;
+function ensureCareerRivals(career) {
+  career.rivals ||= [];
+  if (Number(career.age || 0) < 8 || career.rivals.length) return career.rivals;
+  career.rivals = [
+    { id: 'youth-rival-1', firstName: 'Adam', lastName: 'Nielsen', position: 'Attaquant', style: 'Très compétitif, efficace devant le but', level: Math.min(82, Number(career.talent || 45) + 5), consistency: 0.78, seasons: [] },
+    { id: 'youth-rival-2', firstName: 'Emil', lastName: 'Larsen', position: 'Milieu', style: 'Technique, régulier et créatif', level: Math.min(82, Number(career.talent || 45) + 1), consistency: 0.86, seasons: [] }
+  ];
+  return career.rivals;
+}
+window.ensureCareerRivals = ensureCareerRivals;
+
+function simulateCareerRivals(career, season) {
+  return ensureCareerRivals(career).map(rival => {
+    const matches = Math.max(8, Number(season.totalTeamMatches || 18));
+    rival.level = Math.min(88, Number(rival.level || 40) + (rival.age <= 12 ? 1.8 : rival.age <= 16 ? 1.1 : 0.45) * (0.65 + rival.consistency * 0.55));
+    rival.age = Number(season.age || career.age || 8);
+    const appearances = Math.round(matches * Math.max(0.42, Math.min(0.96, 0.58 + rival.consistency * 0.28 + (rival.level - 50) * 0.002)));
+    const goals = Math.max(0, Math.round(appearances * (rival.position === 'Attaquant' ? 1 : 0.58) * rival.level / 100 * (0.20 + rival.consistency * 0.12) + (Math.random() - 0.5) * 2));
+    const assists = Math.max(0, Math.round(appearances * (rival.position === 'Milieu' ? 0.20 : 0.10) * rival.level / 100 + (Math.random() - 0.5) * 2));
+    const snapshot = { id: rival.id, name: rival.firstName + ' ' + rival.lastName, position: rival.position, level: Math.round(rival.level), appearances, starts: Math.round(appearances * rival.consistency), goals, assists };
+    rival.seasons ||= []; rival.seasons.push(snapshot); if (rival.seasons.length > 12) rival.seasons.shift();
+    return snapshot;
+  });
+}
+window.simulateCareerRivals = simulateCareerRivals;
+
+function evaluateScoutingProfile(career, season) {
+  const a = career.player.attributes || {};
+  const technical = (Number(a.control || 0) + Number(a.technique || 0) + Number(a.dribbling || 0)) / 3;
+  const decisions = (Number(a.vision || 0) + Number(a.passing || 0) + Number(a.positioning || 0) + Number(a.composure || 0)) / 4;
+  const consistency = Number(season.rating || 0) * 0.55 + Number(season.appearances || 0) / Math.max(1, Number(season.totalTeamMatches || 1)) * 45;
+  const output = Number(season.goals || 0) * (season.position === 'Attaquant' ? 1.1 : 0.7) + Number(season.assists || 0) * (season.position === 'Milieu' ? 1.1 : 0.8);
+  const score = Math.round(technical * 0.28 + decisions * 0.27 + consistency * 0.30 + Math.min(100, output * 2.2) * 0.15);
+  const concerns = []; if (technical < 48) concerns.push('maîtrise technique'); if (decisions < 48) concerns.push('lecture et choix de jeu'); if (consistency < 48) concerns.push('régularité');
+  return { score, verdict: score >= 72 ? 'Profil convaincant' : score >= 58 ? 'À suivre' : score >= 45 ? 'Encore irrégulier' : 'Niveau insuffisant pour cette détection', technical: Math.round(technical), decisions: Math.round(decisions), consistency: Math.round(consistency), concerns };
+}
+window.evaluateScoutingProfile = evaluateScoutingProfile;
+
+function renderRivalComparison(season) {
+  const rivals = season.rivalSnapshots || []; if (!rivals.length) return '';
+  return '<section class="event-card rival-comparison"><h3>La concurrence dans ta génération</h3><p>Les autres joueurs progressent aussi. Les statistiques ne suffisent pas à elles seules pour être repéré.</p><div class="review-stats">' + rivals.map(r => '<span><strong>' + escapeHtml(r.name) + '</strong><small>' + escapeHtml(r.position) + ' · ' + r.goals + ' buts · ' + r.assists + ' passes · ' + r.starts + ' tit.</small></span>').join('') + '</div></section>';
+}
+window.renderRivalComparison = renderRivalComparison;
 function buildSeasonReview(season, career) {
   const appearances = Number(season.appearances || 0);
   const total = Number(season.totalTeamMatches || appearances);
@@ -2899,6 +2942,8 @@ function seasonResultScreen(careerId, decisionIndex) {
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
+          ${renderRivalComparison(lastSeason)}
+          ${lastSeason.scoutingAssessment ? `<div class="event-card scouting-assessment"><h3>Lecture des recruteurs</h3><strong>${escapeHtml(lastSeason.scoutingAssessment.verdict)} · ${lastSeason.scoutingAssessment.score}/100</strong><p>Technique : ${lastSeason.scoutingAssessment.technical}/100 · Décisions : ${lastSeason.scoutingAssessment.decisions}/100 · Régularité : ${lastSeason.scoutingAssessment.consistency}/100</p>${lastSeason.scoutingAssessment.concerns.length ? `<small>À améliorer : ${escapeHtml(lastSeason.scoutingAssessment.concerns.join(', '))}</small>` : `<small>Pas de faiblesse majeure détectée sur ces critères.</small>`}</div>` : ''}
           ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
           ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
           ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
@@ -3889,6 +3934,8 @@ function simulateSeasonScreen(careerId) {
   }
   const clubTenure = consecutiveClubSeasons + 1;
   const season = {
+    rivalSnapshots: [],
+    scoutingAssessment: null,
     seasonNumber: career.seasonNumber,
     clubTenure,
     year: `${career.year}-${career.year + 1}`,
@@ -3956,6 +4003,8 @@ function simulateSeasonScreen(careerId) {
   else if (!contractedToCurrentClub && retentionScore < -5) eventParts.push('Le club accepte de te conserver, mais ton rôle n’est pas garanti. Tu devras convaincre le staff dès la reprise.');
   // Le bilan affiché doit inclure la décision du club, calculée après la construction initiale de la saison.
   season.event = eventParts.join(" ");
+  season.rivalSnapshots = simulateCareerRivals(career, season);
+  season.scoutingAssessment = evaluateScoutingProfile(career, season);
   season.professionalAppearance = career.professional === true && age >= 18 && appearances > 0;
   season.legendaryMoments = getNewLegendaryMoments(career, season);
   career.legendaryMoments ||= [];
