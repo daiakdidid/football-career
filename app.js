@@ -2072,7 +2072,7 @@ function seasonResultScreen(careerId, decisionIndex) {
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
-          <p class="review-role">Projection du modèle : ${Number(lastSeason.expectedGoals || 0).toFixed(1)} but(s) · ${Number(lastSeason.expectedAssists || 0).toFixed(1)} passe(s)</p>
+          ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
           ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
           ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
           <p class="review-next"><strong>À travailler :</strong> ${escapeHtml(review.weakness)}</p>
