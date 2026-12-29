@@ -950,7 +950,7 @@ const { chromium } = require("playwright");
       throw new Error("Les choix opposés n'ont pas produit de différence durable sur le contrôle.");
     }
     if (!(Number(secondFocus.defending || 0) > Number(firstFocus.defending || 0))) {
-      throw new Error("Le parcours défensif n'a pas conservé son orientation.");
+      throw new Error("Le parcours défensif n'a pas conservé son orientation : " + JSON.stringify({first:firstFocus,second:secondFocus,choices:contrastCareer.decisions.map(item=>({choice:item.choice,skills:item.skills}))}));
     }
     if (!(Number(secondFocus.technique || 0) > Number(firstFocus.technique || 0))) {
       throw new Error("Le parcours technique n'a pas conservé son orientation.");
