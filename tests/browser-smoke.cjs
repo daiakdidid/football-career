@@ -39,6 +39,20 @@ const { chromium } = require("playwright");
     if (allCityCoverage.total < 500 || allCityCoverage.missing.length) {
       throw new Error("Le tirage géographique doit proposer toutes les villes et leur associer un bassin de clubs : " + JSON.stringify(allCityCoverage));
     }
+    const randomPoolCoverage = await page.evaluate(() => {
+      const pool = getRandomStartCities("random-big-five");
+      const expected = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]
+        .reduce((sum, country) => sum + (cityDirectory[country] || []).length, 0);
+      return {
+        count: pool.length,
+        expected,
+        countries: [...new Set(pool.map(city => city.country))].sort()
+      };
+    });
+    if (randomPoolCoverage.count !== randomPoolCoverage.expected ||
+        randomPoolCoverage.countries.length !== 5) {
+      throw new Error("Le tirage parmi les cinq pays doit inclure chaque ville une seule fois : " + JSON.stringify(randomPoolCoverage));
+    }
     const ageClubCoverage = await page.evaluate(() => {
       const ages = [5, 8, 12, 16, 18];
       const missing = [];
