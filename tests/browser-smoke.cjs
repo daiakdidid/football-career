@@ -955,6 +955,16 @@ const { chromium } = require("playwright");
         shareCardCheck.data.assists !== 11 || shareCardCheck.data.clubs.length !== 2) {
       throw new Error("La carte partageable ne reprend pas correctement le parcours du joueur : " + JSON.stringify(shareCardCheck));
     }
+    const challengeCheck = await page.evaluate(() => window.getCareerChallenges({
+      age:19, professional:true, academy:false, currentClub:{name:"Club Exemple"},
+      seasons:[{clubName:"Club Exemple",age:19,appearances:12,goals:2,assists:5}]
+    }));
+    if (challengeCheck.length !== 8 || !challengeCheck.find(item => item.id === "debut")?.completed ||
+        !challengeCheck.find(item => item.id === "creator")?.completed ||
+        !challengeCheck.find(item => item.id === "pro")?.completed ||
+        challengeCheck.find(item => item.id === "journeyman")?.completed) {
+      throw new Error("Les défis de carrière ne suivent pas correctement la progression : " + JSON.stringify(challengeCheck));
+    }
     await page.locator(".career-profile-screen .career-details summary").click();
     const overviewProfile = await page.locator(".attribute-panel").innerText();
     if (!overviewProfile.includes("compétences sur 20") ||
