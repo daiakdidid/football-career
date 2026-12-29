@@ -286,27 +286,50 @@ function getStartClubOptions(location, age) {
     youthCompetition: club.youthCompetition,
     source: club.source
   }));
+  const isEligibleAtAge = option => {
+    const minimum = option.details.minAge ?? 5;
+    const maximum = option.details.maxAge ?? 18;
+    const youthText = option.details.youthCompetition || "";
+    // Les catégories U6 accueillent souvent les enfants qui ont encore 5 ans
+    // au début de la saison sportive.
+    const u6Entry = age === 5 && minimum === 6 && /U6|U5|dès 5 ans|5 ans/i.test(youthText);
+    return (age >= minimum || u6Entry) && age <= maximum;
+  };
   const eligible = [...localOptions, ...nearbyOptions]
-    .filter(option => age >= (option.details.minAge ?? 5) && age <= (option.details.maxAge ?? 18))
+    .filter(isEligibleAtAge)
     .filter((option, index, all) => all.findIndex(item => item.name === option.name) === index);
 
   if (eligible.length) return eligible;
 
-  // Si les clubs explicitement recensés dans la commune n'accueillent pas cet
-  // âge, on propose le bassin amateur régional connu plutôt que de forcer un club
-  // local inadapté. Les clubs restent affichés comme régionaux, sans fausse distance.
+  // Si les clubs locaux ne proposent pas cette catégorie, on cherche d'abord
+  // un bassin amateur régional documenté, puis le club-relais réellement situé
+  // dans la ville de référence du secteur. Il est affiché comme régional, jamais
+  // comme un club situé dans la commune du joueur.
   const amateurRegion = location.amateurRegion || getFrenchAmateurRegion(location.region);
   const regionalNames = location.country === "France"
     ? (gameData.amateurClubs?.France?.regions?.[amateurRegion] || [])
     : [];
-  return regionalNames
-    .filter(name => age >= (location.clubDetails?.[name]?.minAge ?? 5) && age <= (location.clubDetails?.[name]?.maxAge ?? 18))
-    .map(name => ({
-      name,
-      details: location.clubDetails?.[name] || {},
-      precision: "regional",
-      city: null
-    }));
+  const regionalOptions = regionalNames.map(name => ({
+    name,
+    details: location.clubDetails?.[name] || {},
+    precision: "regional",
+    city: null
+  })).filter(isEligibleAtAge);
+  if (regionalOptions.length) return regionalOptions;
+
+  const hubName = getCityClubHubName({
+    city: location.city,
+    region: location.region,
+    country: location.country
+  });
+  const hub = locations.find(item => item.country === location.country && item.city === hubName);
+  if (!hub || !hub.clubs?.length) return [];
+  return hub.clubs.map(name => ({
+    name,
+    details: hub.clubDetails?.[name] || {},
+    precision: "regional",
+    city: hub.city
+  })).filter(isEligibleAtAge);
 }
 
 window.getStartClubOptions = getStartClubOptions;
