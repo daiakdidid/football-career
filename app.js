@@ -2345,6 +2345,21 @@ function renderSeasonProgressionDetail(season, career) {
     (changes.length ? '<ul>' + changes.map(item => '<li>' + escapeHtml(labels[item.key] || item.key) + ' : ' + (item.delta>0?'+':'') + item.delta + '/20</li>').join('') + '</ul>' : '<p>Aucune variation mesurable sur les compétences cette saison.</p>') +
     '<small>Les choix d’entraînement orientent les progrès, mais l’âge, le potentiel, la régularité, la fatigue et l’environnement du club limitent ou accélèrent leur évolution.</small></div>';
 }
+function renderSeasonToSeasonComparison(season, career) {
+  const previous = (career.seasons || []).filter(item => Number(item.seasonNumber) < Number(season.seasonNumber)).sort((a,b) => Number(b.seasonNumber)-Number(a.seasonNumber))[0];
+  if (!previous) return '<div class="event-card season-comparison"><h3>Comparaison des saisons</h3><p>Première saison enregistrée : elle servira de référence pour mesurer tes progrès la saison prochaine.</p></div>';
+  const metrics = [{label:'Apparitions',now:Number(season.appearances||0),before:Number(previous.appearances||0)},{label:'Titularisations',now:Number(season.starts||0),before:Number(previous.starts||0)},{label:'Buts',now:Number(season.goals||0),before:Number(previous.goals||0)},{label:'Passes décisives',now:Number(season.assists||0),before:Number(previous.assists||0)},{label:'Note moyenne',now:Number(season.rating||0),before:Number(previous.rating||0),precision:1}];
+  const rows = metrics.map(item => { const diff = Math.round((item.now-item.before)*10)/10; const sign = diff>0?'+':''; const value = n => item.precision ? n.toFixed(1) : String(n); const trend = diff>0?'hausse':diff<0?'baisse':'stable'; return '<tr><td>'+item.label+'</td><td>'+value(item.before)+'</td><td>'+value(item.now)+'</td><td><strong>'+sign+value(diff)+'</strong> · '+trend+'</td></tr>'; }).join('');
+  const before = previous.attributesAfter || previous.attributes || {};
+  const after = season.attributesAfter || season.attributes || {};
+  const attributeDelta = ATTRIBUTE_KEYS.map(key => ({key,delta:Math.round(((Number(after[key]||0)-Number(before[key]||0))/5)*10)/10})).filter(item => item.delta !== 0).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+  const labels = {control:'Contrôle',technique:'Technique',passing:'Passe',pace:'Vitesse',power:'Puissance',stamina:'Endurance',finishing:'Finition',defending:'Défense',vision:'Vision',acceleration:'Accélération',agility:'Agilité',dribbling:'Dribble',aerial:'Jeu aérien',positioning:'Placement',composure:'Sang-froid'};
+  const changeText = attributeDelta.length ? attributeDelta.slice(0,4).map(item=>'<li>'+escapeHtml(labels[item.key]||item.key)+' : '+(item.delta>0?'+':'')+item.delta+'/20</li>').join('') : '<li>Pas de variation mesurable des compétences.</li>';
+  const goalRate = n => Number(n.appearances||0) ? (Number(n.goals||0)/Number(n.appearances||0)) : 0;
+  const assistRate = n => Number(n.appearances||0) ? (Number(n.assists||0)/Number(n.appearances||0)) : 0;
+  const rateText = (label, now, old) => { const d=now-old; return '<p class="review-role">'+label+' par apparition : '+now.toFixed(2)+' contre '+old.toFixed(2)+' la saison précédente ('+(d>0?'+':'')+d.toFixed(2)+').</p>'; };
+  return '<div class="event-card season-comparison"><h3>Comparaison avec la saison précédente</h3><p class="review-role">Saison '+previous.seasonNumber+' → saison '+season.seasonNumber+'</p><div class="table-wrap"><table><thead><tr><th>Indicateur</th><th>Avant</th><th>Cette saison</th><th>Évolution</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+rateText('Buts',goalRate(season),goalRate(previous))+rateText('Passes décisives',assistRate(season),assistRate(previous))+'<p class="review-role"><strong>Évolution technique depuis la saison précédente</strong></p><ul>'+changeText+'</ul><small>Les volumes bruts dépendent aussi du nombre de matchs et du temps de jeu. Les ratios par apparition aident à interpréter les différences, sans remplacer l’analyse du poste et du niveau de compétition.</small></div>';
+}
 function getCareerEnvironment(career) {
   const club = career?.currentClub || {};
   const age = Number(career?.age || 0);
@@ -3089,6 +3104,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
           ${renderSeasonStatDetail(lastSeason)}
           ${renderSeasonProgressionDetail(lastSeason, career)}
+          ${renderSeasonToSeasonComparison(lastSeason, career)}
           ${renderRivalComparison(lastSeason)}
           ${renderRecruitmentHistory(career)}
           ${lastSeason.scoutingAssessment ? `<div class="event-card scouting-assessment"><h3>Lecture des recruteurs</h3><strong>${escapeHtml(lastSeason.scoutingAssessment.verdict)} · ${lastSeason.scoutingAssessment.score}/100</strong><p>Technique : ${lastSeason.scoutingAssessment.technical}/100 · Décisions : ${lastSeason.scoutingAssessment.decisions}/100 · Régularité : ${lastSeason.scoutingAssessment.consistency}/100</p>${lastSeason.scoutingAssessment.concerns.length ? `<small>À améliorer : ${escapeHtml(lastSeason.scoutingAssessment.concerns.join(', '))}</small>` : `<small>Pas de faiblesse majeure détectée sur ces critères.</small>`}</div>` : ''}
