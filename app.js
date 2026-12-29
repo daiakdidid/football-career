@@ -2760,44 +2760,54 @@ function loadStadiumPhotos(club) {
 
 function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  if (!career) return homeScreen();
   activeCareerId = careerId;
-  const latestSeason = career.seasons[career.seasons.length - 1];
-  const trustLabel = career.coachTrust >= 72 ? "élevée" : career.coachTrust >= 50 ? "correcte" : career.coachTrust >= 35 ? "fragile" : "faible";
-  const trustDescription = career.coachTrust >= 72 ? "Le staff te considère comme un joueur sur lequel il peut compter, sans te garantir une place." :
-    career.coachTrust >= 50 ? "Tu as un crédit correct, mais tu dois le confirmer à chaque saison." :
-    career.coachTrust >= 35 ? "La confiance reste fragile : tes prochaines performances pèseront dans les choix du coach." :
-    "Le staff est réservé. Il faudra reconstruire cette confiance sur la durée.";
-  const focusLabels = {control:"contrôle",technique:"technique",passing:"passes",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision"};
-  const focusSummary = Object.entries(career.developmentProfile.focusCounts || {}).sort((a,b)=>b[1]-a[1]).slice(0,3)
-    .map(([skill,value]) => (focusLabels[skill] || skill) + " (" + value.toFixed(1) + ")").join(" · ") || "Ton profil technique se construit encore.";
-  const developmentIdentity = getDevelopmentIdentity(career);
+  const seasons = career.seasons || [];
+  const latestSeason = seasons[seasons.length - 1];
+  const bestSeason = seasons.reduce((best, item) => !best || Number(item.rating || 0) > Number(best.rating || 0) ? item : best, null);
+  const clubNames = [...new Set([...seasons.map(item => item.clubName), career.currentClub?.name].filter(Boolean))];
+  const years = seasons.length ? `${seasons[0].year} – ${seasons[seasons.length - 1].year}` : "Première saison à venir";
+  const status = career.freeAgent ? "Sans club" : career.professional ? "Professionnel" : career.academy ? "Centre de formation" : "Amateur";
+  const trustLabel = career.coachTrust >= 72 ? "Élevée" : career.coachTrust >= 50 ? "Correcte" : career.coachTrust >= 35 ? "Fragile" : "Faible";
+  const milestones = seasons.slice().sort((a,b) => Number(b.rating || 0) - Number(a.rating || 0)).slice(0,3);
   app.innerHTML = `
-    <section class="screen">
+    <section class="screen career-profile-screen">
       ${topbar("Ma carrière")}
-      <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
-      <h2 class="section-title">${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h2>
-      <p class="subtitle">${escapeHtml(career.currentClub?.name || "Sans club")} · ${escapeHtml(career.currentClub?.level || "")} ${career.freeAgent ? "· Sans contrat professionnel" : career.professional ? "· Professionnel" : career.academy ? "· Centre de formation" : "· Amateur"}</p>
+      <article class="career-hero-card">
+        <p class="eyebrow">DOSSIER JOUEUR · ${escapeHtml(status.toUpperCase())}</p>
+        <h2 class="career-player-name">${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h2>
+        <p class="career-period">${escapeHtml(career.player.position)} · ${years}</p>
+        <div class="career-metrics-grid">
+          <div class="career-metric"><strong>${career.age}</strong><span>Âge actuel</span></div>
+          <div class="career-metric"><strong>${bestSeason ? bestSeason.rating : career.stats.rating}</strong><span>Meilleure note</span></div>
+          <div class="career-metric"><strong>${career.stats.appearances}</strong><span>Matchs joués</span></div>
+          <div class="career-metric"><strong>${seasons.length}</strong><span>Saisons</span></div>
+        </div>
+        <div class="career-club-history"><strong>Clubs :</strong> ${clubNames.length ? clubNames.map(escapeHtml).join(" · ") : "Aucun club pour le moment"}</div>
+      </article>
+      <section class="career-honours-section">
+        <h3>Ton parcours</h3>
+        ${seasons.length ? `<div class="career-timeline">${seasons.slice().reverse().map(season => `
+          <article class="career-season-item">
+            <div class="career-season-marker"></div>
+            <div class="career-season-content">
+              <strong>${escapeHtml(season.clubName)}</strong>
+              <span>${escapeHtml(season.year)} · ${season.age} ans · ${escapeHtml(season.position || career.player.position)}</span>
+              <p>${season.appearances} matchs · ${season.goals} buts · ${season.assists} passes décisives</p>
+              <small>${escapeHtml(season.squadRole || "Saison disputée")} · Note ${season.rating}</small>
+            </div>
+          </article>`).join("")}</div>` : `<p class="career-empty-state">Ton histoire commence ici. Tes saisons et tes clubs apparaîtront dans cette rubrique.</p>`}
+      </section>
+      ${milestones.length ? `<section class="career-highlights-section"><h3>Temps forts personnels</h3><ul>${milestones.map(season => `<li><strong>${escapeHtml(season.clubName)}</strong> · ${escapeHtml(season.year)} : meilleure note de ${season.rating}/100.</li>`).join("")}</ul></section>` : ""}
+      <section class="career-current-status"><h3>Situation actuelle</h3><p><strong>${escapeHtml(career.currentClub?.name || "Sans club")}</strong> · ${escapeHtml(status)} · Confiance du staff : ${trustLabel.toLowerCase()}.</p></section>
       <details class="career-details"><summary>Voir mes qualités et ma progression</summary>
         ${renderAttributePanel(career)}
         ${latestSeason ? renderSeasonAttributeProgression(latestSeason) : ""}
       </details>
-      <div class="stats-grid">
-        <div class="stat"><strong>${career.stats.appearances}</strong><span>Matchs</span></div>
-        <div class="stat"><strong>${career.stats.goals}</strong><span>Buts</span></div>
-        <div class="stat"><strong>${career.stats.assists}</strong><span>Passes</span></div>
-        <div class="stat"><strong>${career.stats.rating}</strong><span>Note</span></div>
-      </div>
-      <div class="event-card">
-        <h3>${latestSeason ? `Dernière saison · ${latestSeason.year}` : "Ton parcours"}</h3>
-        <p>${latestSeason ? `${latestSeason.age} ans · ${latestSeason.clubName} · ${latestSeason.event}` : "Choisis ton premier club pour commencer."}</p>
-      </div>
-      <div class="event-card compact-career-card"><h3>Mon groupe</h3><p>Confiance du staff : <strong>${trustLabel}</strong> · Profil : <strong>${escapeHtml(developmentIdentity.label)}</strong>.</p></div>
-      
-      ${career.age <= 35 ? `<button class="primary-button" data-action="next-clubs">Choisir mon club pour la suite</button>` : `<button class="primary-button" data-action="home">Retour à l'accueil</button>`}
+      ${career.age <= 35 ? `<button class="primary-button" data-action="next-clubs">Choisir mon club pour la suite</button>` : `<button class="primary-button" data-action="home">Retour à l’accueil</button>`}
     </section>
   `;
 }
-
 function savedScreen() {
   app.innerHTML = `
     <section class="screen">
