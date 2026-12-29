@@ -476,6 +476,22 @@ window.FOOTBALL_GAME_DATA = {
       description: "Le Football Bourg-en-Bresse Péronnas 01, dit FBBP 01, est un club de l'Ain dont l'association actuelle remonte à 1942. Il évolue en Ligue 3 et s'appuie sur une association ainsi qu'un centre de formation. Son ancrage bressan et ses équipes de jeunes régionales constituent le premier environnement de progression ; rejoindre l'équipe première demande ensuite de franchir le cap du football senior national.",
       source: "https://fbbp01.fr/association/"
     },
+    "RC Strasbourg": {
+      description: "Le Racing Club de Strasbourg dispose d'un centre de formation agréé par la FFF, identifié à Strasbourg dans la liste officielle des structures reconnues. Cette filière est rattachée au club professionnel et doit être distinguée des écoles de football locales. L'accès aux catégories de formation dépend de la détection et des besoins de recrutement ; l'agrément ne constitue pas une garantie de passage en équipe première.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "Stade Brestois 29": {
+      description: "Le Stade Brestois dispose d'un centre de formation agréé par la FFF, situé au centre de l'Armoricaine à Brest. Le club s'appuie sur une association et des équipes de jeunes, tandis que les catégories et structures doivent être distinguées du centre d'entraînement des professionnels. La filière constitue une possibilité de formation régionale, avec une sélection sportive exigeante.",
+      source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html"
+    },
+    "SC Aubagne Air-Bel": {
+      description: "Le SC Aubagne Air-Bel est issu de la fusion-absorption entre Aubagne FC et le SC Air Bel, actée pour la saison 2025-2026. Le club réunit un important vivier local et engage en 2026-2027 des équipes seniors, jeunes et féminines, dont des équipes U17 Nationales. Son intérêt dans une carrière est celui d'un club de territoire en Ligue 3, avec plusieurs étages de compétition interne plutôt qu'une grande académie professionnelle historique.",
+      source: "https://provence.fff.fr/wp-content/uploads/sites/64/bsk-pdf-manager/f38a3f4d41e2ff377d8a4f63ecb34d93.pdf"
+    },
+    "FC Villefranche-Beaujolais": {
+      description: "Le FC Villefranche Beaujolais est un club caladois dont l'association, créée en 1927, regroupe environ 650 licenciés et des équipes évoluant au plus haut niveau régional. Le club indique que plusieurs jeunes ont rejoint des centres professionnels à l'issue de la saison 2025-2026, notamment Lyon, Clermont, Saint-Étienne, Brest et Sochaux. Il constitue donc un environnement de formation amateur structuré et un possible tremplin vers une académie professionnelle.",
+      source: "https://www.fcvb.fr/actualites-du-club/jeunes-fcvb-clubs-professionnels"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
