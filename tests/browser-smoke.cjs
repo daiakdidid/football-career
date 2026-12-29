@@ -38,6 +38,14 @@ const { chromium } = require("playwright");
 
     await page.locator("#home-country-choice").selectOption("France");
     await page.getByRole("button", { name: "Nouvelle carrière" }).click();
+    await page.locator('[data-location-kind="city"]').click();
+    for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
+      await page.locator("#city-country").selectOption(country);
+      if (await page.locator("#start-city option").count() < 1) {
+        throw new Error("Aucune ville sélectionnable pour " + country);
+      }
+    }
+    await page.locator('[data-location-kind="random"]').click();
     await page.locator("#firstName").fill("Test");
     await page.locator("#lastName").fill("Navigateur");
     await page.locator("#startAge").fill("5");
