@@ -941,6 +941,20 @@ const { chromium } = require("playwright");
       throw new Error("Le potentiel individuel n'est pas conservé ou dépasse mal le niveau actuel.");
     }
     await page.evaluate(id => careerOverviewScreen(id), contrastCareer.id);
+    const shareCardCheck = await page.evaluate(() => {
+      const data = window.getCareerShareCardData({
+        player:{firstName:"Robin",lastName:"Test",position:"Milieu"},
+        age:19, currentClub:{name:"Club Exemple"}, professional:true,
+        stats:{appearances:42,rating:76},
+        seasons:[{clubName:"Club Formateur",appearances:20,goals:4,assists:6,rating:72,year:"2024"},{clubName:"Club Exemple",appearances:22,goals:3,assists:5,rating:76,year:"2025"}]
+      });
+      return {data,button:!!document.querySelector('[data-action="share-career"]')};
+    });
+    if (!shareCardCheck.button || shareCardCheck.data.playerName !== "Robin Test" ||
+        shareCardCheck.data.appearances !== 42 || shareCardCheck.data.goals !== 7 ||
+        shareCardCheck.data.assists !== 11 || shareCardCheck.data.clubs.length !== 2) {
+      throw new Error("La carte partageable ne reprend pas correctement le parcours du joueur : " + JSON.stringify(shareCardCheck));
+    }
     await page.locator(".career-profile-screen .career-details summary").click();
     const overviewProfile = await page.locator(".attribute-panel").innerText();
     if (!overviewProfile.includes("compétences sur 20") ||
