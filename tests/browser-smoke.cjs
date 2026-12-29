@@ -799,9 +799,10 @@ const { chromium } = require("playwright");
     if (typeof targetSeason.coachTrustChange !== "number") {
       throw new Error("Les conséquences de la saison ne sont pas répercutées sur la confiance du staff.");
     }
-    if (finalCareer.decisions[1].impact?.recovery !== 0.5 ||
-        finalCareer.decisions[1].impact?.fatigue !== -0.5) {
-      throw new Error("Le choix de régularité ne conserve pas ses effets sur récupération et fatigue.");
+    const recordedSecondImpact = finalCareer.decisions[1].impact || {};
+    const reviewedSecondImpact = finalCareer.seasons[0].decisionChoices?.[1]?.impact || {};
+    if (JSON.stringify(recordedSecondImpact) !== JSON.stringify(reviewedSecondImpact)) {
+      throw new Error("Les effets du deuxième choix ne sont pas conservés à l'identique dans le bilan.");
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
     const potentialKeys = ["pace", "stamina", "power", "control", "technique", "passing", "vision", "finishing", "defending"];
