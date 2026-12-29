@@ -50,6 +50,12 @@ function ensureCareerShape(career) {
   career.decisionSets ||= {};
   career.pendingEffects ||= {};
   career.pendingSkillGains ||= {};
+  career.coachTrust = clamp(Number(career.coachTrust ?? 50), 0, 100);
+  career.developmentProfile ||= { focusCounts: {}, choicesTaken: 0 };
+  career.developmentProfile.focusCounts ||= {};
+  career.developmentProfile.choicesTaken ||= 0;
+  career.player ||= {};
+  career.player.positionAdaptationSeasons ??= 0;
   career.player ||= {};
   career.player.attributes ||= {
     control: 25 + Math.round((career.talent ?? 45) * 0.22),
@@ -687,7 +693,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
         const playingTimeRate = lastSeason ? lastSeason.starts / Math.max(1, appearances) : 0;
         const trialChance = club.trialChance ?? clamp(
           0.28 + (career.stats.rating - 50) * 0.012 +
-          (career.talent - 50) * 0.004 + playingTimeRate * 0.12,
+          (career.talent - 50) * 0.004 + playingTimeRate * 0.12 +
+          (career.coachTrust - 50) * 0.0025,
           0.12,
           0.78
         );
@@ -701,7 +708,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
           return;
         }
         // Un essai réussi ne garantit pas une place : le club évalue aussi ses besoins et la concurrence.
-        const squadNeed = clamp(0.58 + ((club.reputation || 20) - career.stats.rating) * 0.004, 0.28, 0.78);
+        const squadNeed = clamp(0.58 + ((club.reputation || 20) - career.stats.rating) * 0.004 +
+          (career.coachTrust - 50) * 0.0015, 0.28, 0.82);
         if (Math.random() > squadNeed) {
           career.interests = [];
           career.lastTrialOutcome = { club: club.name, result: "encouraging", age: career.age };
@@ -1186,9 +1194,16 @@ function seasonDecisionScreen(careerId, decisionIndex) {
         };
         career.player.position = choice.position;
         career.player.positionAssignedByCoach = true;
+        career.player.positionAdaptationSeasons = 1;
         career.player.positionHistory ||= [];
         career.player.positionHistory.push({ age: career.age, from: career.pendingPositionChange.from, to: choice.position, reason: career.pendingPositionChange.reason });
       }
+      career.developmentProfile.choicesTaken += 1;
+      Object.entries(choice.skills || {}).forEach(([skill, amount]) => {
+        career.developmentProfile.focusCounts[skill] =
+          (career.developmentProfile.focusCounts[skill] || 0) + Number(amount || 0);
+      });
+      career.developmentProfile.lastChoice = choice.title;
       career.decisions.push({
         seasonNumber: career.seasonNumber,
         index: decisionIndex,
@@ -1198,7 +1213,8 @@ function seasonDecisionScreen(careerId, decisionIndex) {
         choice: choice.title,
         target: choice.target || null,
         request: choice.request || null,
-        impact: choice.impact
+        skills: choice.skills || {},
+        impact: choice.impact || {}
       });
       career.status = "decision";
       career.updatedAt = new Date().toISOString();
@@ -1422,9 +1438,13 @@ function simulateSeasonScreen(careerId) {
     ? clamp((previousParticipation - 0.5) * 0.16 + (previousStarterShare - 0.45) * 0.10 +
       (Number(previousSeason.rating || ratingBefore) - ratingBefore) * 0.002, -0.13, 0.13)
     : 0;
+  const coachTrustBefore = clamp(Number(career.coachTrust ?? 50), 0, 100);
+  const coachTrustOffset = (coachTrustBefore - 50) / 400;
+  const positionAdaptationPenalty = career.player.positionAdaptationSeasons > 0 ? 0.06 : 0;
   const selectionRate = clamp(
     (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
-    (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure,
+    (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure +
+    coachTrustOffset - positionAdaptationPenalty,
     age <= 7 ? 0.42 : 0.12,
     0.97
   );
@@ -1433,7 +1453,7 @@ function simulateSeasonScreen(careerId) {
     (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 +
     effect("playingTime") / 26 - effect("fatigue") / 42 +
     (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
-    competitionPressure * 0.55,
+    competitionPressure * 0.55 + coachTrustOffset * 0.7 - positionAdaptationPenalty * 0.6,
     0.08,
     age <= 7 ? 0.82 : 0.88
   );
@@ -1488,6 +1508,7 @@ function simulateSeasonScreen(careerId) {
     if (Math.random() < assistChance * involvement) assists += 1;
   }
   const seasonTarget = career.pendingSeasonTarget;
+  let targetTrustDelta = 0;
   if (seasonTarget) {
     let achieved = false;
     if (seasonTarget.type === "goals") achieved = goals >= seasonTarget.value;
@@ -1496,7 +1517,8 @@ function simulateSeasonScreen(careerId) {
     eventParts.push(achieved
       ? `Objectif atteint : ${seasonTarget.label}. Cette réussite renforce ta confiance.`
       : `Objectif non atteint : ${seasonTarget.label}. Le coach attendra de voir ta réaction la saison prochaine.`);
-    career.pendingEffects.confidence = (career.pendingEffects.confidence || 0) + (achieved ? 0.6 : -0.25);
+    career.pendingEffects.confidence = (career.pendingEffects.confidence || 0) + (achieved ? 0.8 : -0.45);
+    targetTrustDelta = achieved ? 2.2 : -1.4;
   }
   const staminaRelief = Math.max(0, (career.player.attributes.stamina - 35) * 0.025);
   const fatiguePenalty = Math.max(0, effect("fatigue") - effect("recovery") - staminaRelief -
@@ -1535,6 +1557,25 @@ function simulateSeasonScreen(careerId) {
   career.stats.goals += goals;
   career.stats.assists += assists;
   career.stats.rating = rating;
+
+  const participationRate = appearances / Math.max(1, baseMatches);
+  const starterShareForTrust = starts / Math.max(1, appearances);
+  const choiceTrustDelta =
+    effect("confidence") * 1.15 + effect("awareness") * 0.45 +
+    effect("playingTime") * 0.65 + effect("recovery") * 0.2 -
+    Math.max(0, effect("fatigue")) * 0.22;
+  const performanceTrustDelta =
+    (participationRate - 0.45) * 2.5 +
+    (rating - ratingBefore) * 0.35 +
+    (starterShareForTrust - 0.45) * 1.2;
+  const trustDelta = clamp(choiceTrustDelta + performanceTrustDelta + targetTrustDelta, -4, 4);
+  career.coachTrust = clamp(coachTrustBefore + trustDelta, 0, 100);
+  career.lastCoachTrustChange = Math.round((career.coachTrust - coachTrustBefore) * 10) / 10;
+  if (career.lastCoachTrustChange >= 1.5) {
+    eventParts.push("Tes choix et ta régularité renforcent la confiance du staff. Tu pars avec un peu plus de crédit pour la suite.");
+  } else if (career.lastCoachTrustChange <= -1.5) {
+    eventParts.push("Le staff attend davantage de constance. Tu devras regagner sa confiance par tes prochaines séances et tes performances.");
+  }
 
   // Les essais peuvent être proposés dès le plus jeune âge, mais uniquement
   // si les performances observées justifient l'intérêt d'un autre club.
@@ -1601,7 +1642,8 @@ function simulateSeasonScreen(careerId) {
       const foreignLocations = locations.filter(location =>
         location.country !== career.location.country && location.academies?.length
       );
-      if (age >= 14 && rating >= 72 && career.talent >= 68 && starts >= 8 && foreignLocations.length) {
+      if (age >= 14 && rating >= 72 && career.talent >= 68 && starts >= 8 &&
+          career.coachTrust >= 58 && foreignLocations.length) {
         const destination = randomItem(foreignLocations);
         const academy = randomItem(destination.academies);
         requestedCandidate = makeClub(academy.name, destination, age, 0, {
@@ -1611,7 +1653,7 @@ function simulateSeasonScreen(careerId) {
         });
         eventParts.push(`Ta demande a été transmise à ${academy.name} (${destination.country}). Le club étudie ton profil ; un essai reste incertain.`);
       } else {
-        eventParts.push("Ta demande d'essai à l'étranger n'aboutit pas : ton niveau, ton âge ou ton temps de jeu ne suffisent pas encore. Tu continues dans ton club.");
+        eventParts.push("Ta demande d'essai à l'étranger n'aboutit pas : ton niveau, ton âge, ton temps de jeu ou la confiance sportive du moment ne suffisent pas encore. Tu continues dans ton club.");
       }
     }
     if (requestedCandidate) {
@@ -1622,7 +1664,8 @@ function simulateSeasonScreen(careerId) {
       const candidate = randomItem(localCandidates);
       const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
         clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
-        clamp(0.65 + (rating - 38) / 30, 0.35, 1.2), 0.002, 0.035);
+        clamp(0.65 + (rating - 38) / 30, 0.35, 1.2) *
+        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.002, 0.035);
       if (Math.random() < contactChance) {
         career.lastAcademyContactAge = age;
         career.interests.push(candidate);
@@ -1669,7 +1712,8 @@ function simulateSeasonScreen(careerId) {
       const pathwaySeasons = clamp(career.academySeasons, 0, 6);
       const cumulativeChance = 1 - Math.pow(1 - 0.17, pathwaySeasons / 6);
       const performanceFactor = clamp((rating / 70) * (career.talent / 65), 0.35, 1.5);
-      const adjustedChance = clamp(cumulativeChance * performanceFactor, 0, 0.35);
+      const adjustedChance = clamp(cumulativeChance * performanceFactor *
+        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0, 0.35);
       if (!career.interests.some(club => club.type === "professional") && career.academyProRoll < adjustedChance) {
         const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
           type: "professional", professional: true, academy: false,
@@ -1686,7 +1730,9 @@ function simulateSeasonScreen(careerId) {
     const performanceFactor = clamp((rating / 60) * (career.talent / 55) * (1 + contribution / 100), 0.15, 3);
     const localRecruiters = career.location.academies || [];
     // Le seuil historique de 0,05 % devient une probabilité annuelle, pas un seuil fixe à vie.
-    if (localRecruiters.length && Math.random() < 0.0005 * ageProgress * performanceFactor) {
+    if (localRecruiters.length && Math.random() <
+        0.0005 * ageProgress * performanceFactor *
+        clamp(0.82 + career.coachTrust / 280, 0.82, 1.18)) {
       const recruiter = randomItem(localRecruiters);
       const offer = makeClub(recruiter.name, career.location, age, 0, {
         type: "professional", professional: true, academy: false,
@@ -1725,6 +1771,8 @@ function simulateSeasonScreen(careerId) {
     level: career.currentClub.level,
     position,
     positionChange: career.pendingPositionChange || null,
+    coachTrust: Math.round(career.coachTrust),
+    coachTrustChange: career.lastCoachTrustChange,
     totalTeamMatches: baseMatches,
     appearances,
     starts,
@@ -1778,6 +1826,7 @@ function simulateSeasonScreen(careerId) {
   career.year += 1;
   career.pendingEffects = {};
   career.pendingSkillGains = {};
+  career.player.positionAdaptationSeasons = Math.max(0, (career.player.positionAdaptationSeasons || 0) - 1);
   career.pendingSeasonTarget = null;
   career.pendingRecruitmentRequest = null;
   career.pendingPositionChange = null;
