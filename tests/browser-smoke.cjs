@@ -198,6 +198,16 @@ const { chromium } = require("playwright");
     if (!attributeReview.includes("Marge de progression") || !attributeReview.includes("Indice lié au poste")) {
       throw new Error("La fiche joueur ne présente pas les marges de progression et l'indice lié au poste.");
     }
+    const startingProfileCheck = await page.evaluate(() => {
+      const profile = buildInitialAttributes({
+        talent: 50,
+        player: { position: "Milieu", qualities: ["Rapide", "Explosif"] }
+      });
+      return profile;
+    });
+    if (!(startingProfileCheck.pace >= startingProfileCheck.passing + 8)) {
+      throw new Error("Les atouts initiaux ne créent pas un profil de compétences différencié : " + JSON.stringify(startingProfileCheck));
+    }
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
       const career = state?.careers?.[0];
