@@ -22,6 +22,47 @@ const { chromium } = require("playwright");
     if (await page.title() !== "Football Career") throw new Error("Titre de page incorrect.");
     await page.locator("#home-country-choice").waitFor();
 
+    const ileDeFranceClubChecks = await page.evaluate(() => {
+      const expected = [
+        ["Mantes-la-Ville", "FC Mantois 78"],
+        ["Torcy", "US Torcy"],
+        ["Sarcelles", "AAS Sarcelles"],
+        ["Fleury-Mérogis", "FC Fleury 91"],
+        ["Villejuif", "US Villejuif"],
+        ["Montrouge", "Montrouge FC 92"],
+        ["Issy-les-Moulineaux", "FC Issy"],
+        ["Nanterre", "ES Nanterre"],
+        ["Nanterre", "Nanterre AJSC"],
+        ["Sannois", "Entente SSG"],
+        ["Vitry-sur-Seine", "CA Vitry"],
+        ["Vincennes", "CO Vincennes"],
+        ["Le Raincy", "Raincy FA"],
+        ["Pierrefitte-sur-Seine", "Pierrefitte Football Club"],
+        ["Fontenay-en-Parisis", "Fontenay-en-Parisis FC"],
+        ["Villepreux", "Villepreux FC"],
+        ["Chessy", "Val d'Europe FC"]
+      ];
+      const cityNames = new Set((cityDirectory.France || []).map(city => city.city));
+      const missing = [];
+      const results = expected.map(([cityName, clubName]) => {
+        const location = locations.find(item => item.city === cityName && item.country === "France");
+        const profile = gameData.clubProfiles?.[clubName];
+        const clubDetails = location?.clubDetails?.[clubName];
+        const ok = cityNames.has(cityName) &&
+          Boolean(location?.clubsPrecision === "city") &&
+          Boolean(getAmateurClubPool(location).includes(clubName)) &&
+          Boolean(profile?.description && profile?.source) &&
+          Boolean(clubDetails?.source && clubDetails?.youthCompetition) &&
+          typeof clubDetails?.minAge === "number";
+        if (!ok) missing.push(cityName + " / " + clubName);
+        return { cityName, clubName, minAge: clubDetails?.minAge, ok };
+      });
+      return { total: results.length, passed: results.filter(item => item.ok).length, missing };
+    });
+    if (ileDeFranceClubChecks.passed !== ileDeFranceClubChecks.total) {
+      throw new Error("La base francilienne contient des villes ou fiches de clubs incomplètes : " + JSON.stringify(ileDeFranceClubChecks));
+    }
+
     const environmentModel = await page.evaluate(() => ({
       local: getClubDevelopmentEnvironment({ type: "amateur", locationPrecision: "city" }),
       structured: getClubDevelopmentEnvironment({ type: "amateur", academy: true, locationPrecision: "city" }),
