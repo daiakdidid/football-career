@@ -1059,6 +1059,78 @@ window.FOOTBALL_GAME_DATA = {
     "Weston-super-Mare": {
       description: "Weston-super-Mare AFC est un club du Somerset, surnommé les Seagulls, dont les origines remontent à la fin du XIXe siècle. Il s'est installé durablement dans le football non professionnel et a atteint la septième place de la Conference South en 2012-2013, son meilleur classement dans les divisions nationales. Le club a remporté la Southern League Premier South en 2022-2023 et évolue de nouveau en National League South. Son profil est celui d'une structure régionale établie, sans équivalence automatique avec une académie d'EFL.",
       source: "https://wsmafc.co.uk/club/history-honours/"
+    },
+    "FC Bayern München": {
+      description: "Fondé en 1900 à Munich, le Bayern est le club le plus titré du football allemand et dispose d'une des structures de formation les plus puissantes du pays, organisée notamment autour de son Campus. La concurrence interne est extrême : intégrer les jeunes du club suppose déjà un niveau national d'élite, et le passage vers l'équipe première reste très sélectif.",
+      source: "https://fcbayern.com/en/club"
+    },
+    "Borussia Dortmund": {
+      description: "Fondé en 1909 dans le bassin industriel de la Ruhr, le Borussia Dortmund est un grand club allemand connu pour son public et sa capacité à développer de jeunes talents. Son centre de formation et son équipe réserve offrent plusieurs étapes de progression, mais l'accès au groupe professionnel dépend d'une concurrence internationale particulièrement forte.",
+      source: "https://www.bvb.de/"
+    },
+    "RB Leipzig": {
+      description: "Créé en 2009, RB Leipzig a connu une ascension rapide depuis les divisions régionales jusqu'à la Bundesliga. Son projet repose sur un recrutement structuré, une forte exigence athlétique et une filière de développement moderne. Le club est une structure professionnelle récente, très compétitive, où les jeunes sont évalués dans un environnement de haut niveau.",
+      source: "https://rbleipzig.com/"
+    },
+    "VfB Stuttgart": {
+      description: "Fondé en 1893, le VfB Stuttgart est un club historique du Bade-Wurtemberg, cinq fois champion d'Allemagne. Sa formation est reconnue et a produit plusieurs joueurs de haut niveau. L'académie constitue une voie crédible pour les jeunes très prometteurs de la région, mais la concurrence pour rejoindre les équipes supérieures reste élevée.",
+      source: "https://www.vfb.de/"
+    },
+    "TSG Hoffenheim": {
+      description: "Issu du village de Hoffenheim, le club a grandi à partir d'une structure locale fondée en 1899 avant de devenir une organisation professionnelle moderne. Son développement s'appuie sur des infrastructures et un travail de formation importants dans la région du Kraichgau. Son recrutement est sélectif, avec une attention portée au potentiel et à la progression individuelle.",
+      source: "https://www.tsg-hoffenheim.de/"
+    },
+    "Bayer 04 Leverkusen": {
+      description: "Fondé en 1904 par des employés de l'entreprise Bayer, le club est devenu un acteur majeur du football allemand. Leverkusen dispose d'une structure professionnelle et d'un réseau de formation de haut niveau dans la région du Rhin. L'intégration dans ses équipes de jeunes demande un profil déjà très compétitif, dans un bassin où Cologne et Dortmund attirent également les talents.",
+      source: "https://www.bayer04.de/"
+    },
+    "Sport-Club Freiburg": {
+      description: "Fondé en 1904, le SC Freiburg est réputé pour sa stabilité, sa politique sportive cohérente et la place accordée à la formation. Le club travaille avec un bassin régional plus restreint que les géants allemands, mais son exigence de développement est élevée. Il peut offrir un parcours progressif aux joueurs adaptés à son projet collectif.",
+      source: "https://www.scfreiburg.com/"
+    },
+    "Eintracht Frankfurt": {
+      description: "Fondé en 1899, l'Eintracht est un club historique de Francfort, avec une forte base populaire et une expérience régulière des compétitions européennes. Son centre de formation évolue dans un environnement métropolitain très concurrentiel. Les jeunes doivent y démontrer une qualité technique et mentale élevée pour franchir les étapes vers le football professionnel.",
+      source: "https://en.eintracht.de/"
+    },
+    "FC Augsburg": {
+      description: "Le FC Augsburg moderne est né en 1969 de la fusion de plusieurs clubs locaux, dans une ville au passé footballistique plus ancien. Installé durablement en Bundesliga depuis 2011, il représente une structure professionnelle stable de taille moyenne. Sa formation recrute dans une région où le Bayern et Stuttgart sont également présents, ce qui rend la concurrence locale réelle.",
+      source: "https://www.fcaugsburg.de/"
+    },
+    "1. FSV Mainz 05": {
+      description: "Fondé en 1905, Mainz 05 est un club rhénan reconnu pour sa politique sportive pragmatique et son travail de formation. Il a servi de tremplin à plusieurs entraîneurs et joueurs devenus connus au plus haut niveau. Son environnement est exigeant mais peut permettre à des jeunes bien adaptés de progresser vers le groupe professionnel.",
+      source: "https://www.mainz05.de/"
+    },
+    "1. FC Union Berlin": {
+      description: "Fondé en 1966 à Berlin-Est, l'Union s'est construit une identité populaire forte avant de rejoindre la Bundesliga en 2019. Le club a grandi rapidement sur le plan professionnel, tout en conservant une culture collective marquée. Sa formation est en développement dans un bassin berlinois dense, où la concurrence avec le Hertha et d'autres structures est importante.",
+      source: "https://www.fc-union-berlin.de/"
+    },
+    "Borussia Mönchengladbach": {
+      description: "Fondé en 1900, le Borussia Mönchengladbach est un club historique du Rhin inférieur, notamment marqué par ses cinq titres de champion d'Allemagne dans les années 1970. Son centre de formation bénéficie d'une tradition reconnue et d'un bassin régional riche. Le prestige du club ne rend pas l'accès facile : la sélection des jeunes reste compétitive.",
+      source: "https://www.borussia.de/"
+    },
+    "Hamburger SV": {
+      description: "Fondé en 1887, le Hamburger SV est l'un des clubs historiques du football allemand et a remporté la Coupe d'Europe des clubs champions en 1983. Après plusieurs saisons en deuxième division, il retrouve l'élite en 2026-2027. Sa grande base de supporters et son histoire créent une forte attente, tandis que sa structure de formation doit composer avec les autres clubs du nord de l'Allemagne.",
+      source: "https://www.hsv.de/"
+    },
+    "1. FC Köln": {
+      description: "Fondé en 1948, le FC Köln est un club majeur de Rhénanie, premier champion de Bundesliga en 1964. Il bénéficie d'un large bassin de recrutement urbain et régional, mais doit composer avec la concurrence du Bayer Leverkusen, de Mönchengladbach et de Dortmund. Sa formation représente une voie professionnelle crédible pour les profils les plus prometteurs.",
+      source: "https://www.fc.de/"
+    },
+    "SV Werder Bremen": {
+      description: "Fondé en 1899, le Werder Bremen est un club historique du nord de l'Allemagne, quatre fois champion national. Son identité est liée à la ville hanséatique et à une tradition de jeu offensif. Sa formation recrute dans le nord, avec une concurrence forte des autres structures professionnelles régionales, et l'accès à l'équipe première reste réservé aux meilleurs éléments.",
+      source: "https://www.werder.de/"
+    },
+    "FC Schalke 04": {
+      description: "Fondé en 1904 dans la Ruhr, Schalke est un club populaire majeur, sept fois champion d'Allemagne et réputé pour sa tradition de formation. Son académie a produit de nombreux joueurs internationaux. Le club évolue en Bundesliga en 2026-2027 après sa remontée, mais la pression du résultat et la concurrence interne restent très élevées.",
+      source: "https://schalke04.de/"
+    },
+    "SV Elversberg": {
+      description: "Fondé en 1907 dans la Sarre, le SV Elversberg est un club de petite commune qui a progressé progressivement jusqu'au football professionnel, puis à la Bundesliga. Sa réussite récente repose sur un recrutement ciblé et une organisation sportive efficace. La structure est moins prestigieuse que les grands clubs historiques, mais les places dans les équipes professionnelles restent rares et disputées.",
+      source: "https://www.sv07elversberg.de/"
+    },
+    "SC Paderborn 07": {
+      description: "Le SC Paderborn 07 est issu de plusieurs fusions de clubs locaux, la forme actuelle datant de 1985. Le club a connu plusieurs promotions jusqu'à la Bundesliga et représente une structure professionnelle de taille moyenne en Rhénanie-du-Nord-Westphalie. Dans une région très dense en clubs, son recrutement doit être sélectif et ses jeunes doivent progresser dans une concurrence importante.",
+      source: "https://www.scp07.de/"
     }
   },
   accreditedTrainingCenters: {
