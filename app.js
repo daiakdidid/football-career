@@ -1363,13 +1363,6 @@ function buildSeasonChapterScene(career) {
 
   // Chaque scène s'appuie sur un fait sauvegardé. Aucun transfert, blessure ou intérêt
   // de recruteur n'est raconté s'il n'existe pas dans les données de carrière.
-  if (previousSeason.injury && Number(previousSeason.injury.weeks || 0) >= 3 &&
-      available("injury-return", 4)) {
-    candidates.push({ id: "injury-return", title: "Reprendre après une blessure",
-      text: "Après ta période d’indisponibilité, le staff veut éviter une reprise précipitée. Ta disponibilité et tes sensations seront réévaluées progressivement.",
-      impact: { recovery: 1, confidence: -0.5 } });
-  }
-
   const recentMove = career.clubHistory?.slice(-1)[0];
   const changedClubThisSeason = recentMove &&
     recentMove.nextClub === career.currentClub?.name &&
