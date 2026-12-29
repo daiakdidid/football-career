@@ -46,6 +46,17 @@ const { chromium } = require("playwright");
       throw new Error("Les invitations d'essai en centre de formation doivent être identifiables : " + JSON.stringify(trainingCentreLabels));
     }
 
+    const seniorCompetitionLabels = await page.evaluate(() => ({
+      frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
+      frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
+      unknown: getSeniorCompetitionLabel({ name:"Club non documenté", country:"France" })
+    }));
+    if (seniorCompetitionLabels.frenchPro !== "Ligue 1" ||
+        seniorCompetitionLabels.frenchAmateur !== "Seniors D4 District" ||
+        seniorCompetitionLabels.unknown !== "Niveau senior non référencé") {
+      throw new Error("Le niveau senior doit provenir des données du club sans inventer de division : " + JSON.stringify(seniorCompetitionLabels));
+    }
+
     const allCityCoverage = await page.evaluate(() => {
       const counts = {};
       const missing = [];
