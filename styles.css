@@ -507,6 +507,23 @@ fieldset.field {
 }
 .review-role { color: var(--muted); }
 .review-next { font-size: 13px !important; }
+.season-event-note {
+  padding: 10px 12px;
+  border-left: 3px solid var(--primary, #26945f);
+  border-radius: 8px;
+  background: rgba(38, 148, 95, .08);
+  color: var(--text);
+  font-size: 13px !important;
+  line-height: 1.45;
+}
+.season-event-note strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--primary, #237f53);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
 
 
 /* Compact navigation and progressive disclosure for secondary information */
