@@ -466,3 +466,26 @@ fieldset.field {
 }
 .review-role { color: var(--muted); }
 .review-next { font-size: 13px !important; }
+
+
+/* Compact navigation and progressive disclosure for secondary information */
+.compact-intro, .compact-career-card { padding: 14px 16px; }
+.compact-intro p, .compact-career-card p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
+.career-details {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 12px;
+  background: var(--surface, rgba(255,255,255,.035));
+}
+.career-details summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+  list-style-position: inside;
+}
+.career-details[open] { display: block; }
+.dialogue-line { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+.dialogue-line:last-child { margin-bottom: 0; }
+.club-button .club-profile { display: block; margin-top: 5px; font-size: 12px; line-height: 1.35; }
+.career-main-stats { margin: 12px 0; }
