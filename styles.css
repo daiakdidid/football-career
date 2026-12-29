@@ -913,3 +913,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   box-shadow: 0 8px 20px rgba(23,107,64,.16);
 }
 .share-career-button:active { transform: translateY(1px); }
+
+.career-challenges-section { margin: 22px 0; }
+.career-challenges-intro { margin: 5px 0 14px; color: var(--muted, #64746a); font-size: .92rem; }
+.career-challenges-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.career-challenge-card { min-width: 0; padding: 14px; border: 1px solid rgba(32,90,54,.13); border-radius: 14px; background: #fff; }
+.career-challenge-card.is-complete { border-color: rgba(36,133,77,.38); background: #f2faf4; }
+.career-challenge-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.career-challenge-heading strong { font-size: .92rem; }
+.career-challenge-heading span { flex: 0 0 auto; color: #267447; font-size: .76rem; font-weight: 800; }
+.career-challenge-card p { min-height: 36px; margin: 7px 0 10px; color: #65736a; font-size: .8rem; line-height: 1.35; }
+.career-challenge-track { height: 6px; overflow: hidden; border-radius: 99px; background: #e7eee9; }
+.career-challenge-track span { display: block; height: 100%; border-radius: inherit; background: #31935a; }
+.career-challenge-card small { display: block; margin-top: 7px; color: #718078; font-size: .74rem; }
+@media (max-width: 520px) { .career-challenges-grid { grid-template-columns: 1fr; } }
