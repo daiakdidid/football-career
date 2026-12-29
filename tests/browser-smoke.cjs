@@ -46,6 +46,21 @@ const { chromium } = require("playwright");
       throw new Error("Les invitations d'essai en centre de formation doivent être identifiables : " + JSON.stringify(trainingCentreLabels));
     }
 
+    const recruitmentPerformanceImpact = await page.evaluate(() => {
+      const excellent = getRecruitmentPerformanceIndex({
+        rating: 82, appearances: 22, totalTeamMatches: 24, starts: 20, goals: 18, assists: 9
+      }, "Attaquant");
+      const difficult = getRecruitmentPerformanceIndex({
+        rating: 34, appearances: 5, totalTeamMatches: 24, starts: 2, goals: 0, assists: 1
+      }, "Attaquant");
+      return { excellent, difficult };
+    });
+    if (recruitmentPerformanceImpact.excellent <= 0.5 ||
+        recruitmentPerformanceImpact.difficult >= -0.2 ||
+        recruitmentPerformanceImpact.excellent <= recruitmentPerformanceImpact.difficult) {
+      throw new Error("Les notes, le temps de jeu et les statistiques doivent peser clairement sur l'intérêt des clubs : " + JSON.stringify(recruitmentPerformanceImpact));
+    }
+
     const academyAgeWindows = await page.evaluate(() => ({
       tooYoung: getAcademyRecruitmentAgeFactor(7),
       firstWatch: getAcademyRecruitmentAgeFactor(8),
