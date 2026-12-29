@@ -874,6 +874,8 @@ const { chromium } = require("playwright");
         farFromCeilingGain: calculateAttributeProgression({
           talent: 50, player: { attributes: { pace: 40 }, qualities: [], attributePotential: { pace: 80 } }
         }, "pace", 10, 12).gain,
+        weakSkillPriority: getAttributeTrainingPriority({ player: { position: "Attaquant", attributes: { finishing: 30, pace: 70, control: 50, technique: 50, vision: 50, power: 50, passing: 50, acceleration: 50, dribbling: 50, composure: 50, aerial: 50, positioning: 50 } } }, "finishing"),
+        strongSkillPriority: getAttributeTrainingPriority({ player: { position: "Attaquant", attributes: { finishing: 30, pace: 70, control: 50, technique: 50, vision: 50, power: 50, passing: 50, acceleration: 50, dribbling: 50, composure: 50, aerial: 50, positioning: 50 } } }, "pace"),
         neutralOverall: getPositionOverall(neutral),
         attackerOverall: getPositionOverall(strongerFinisher),
         goalkeeperOverall: getPositionOverall({ player: { position: "Gardien", attributes: { reflexes: 50, handling: 50, diving: 50, positioning: 50, command: 50, kicking: 50 } } })
@@ -884,6 +886,8 @@ const { chromium } = require("playwright");
         progressionModel.migratedStrengthCeiling !== 72 ||
         !(progressionModel.cappedGain > 0 && progressionModel.cappedGain < 1) ||
         !(progressionModel.farFromCeilingGain > progressionModel.nearCeilingGain) ||
+        !(progressionModel.weakSkillPriority > progressionModel.strongSkillPriority) ||
+        progressionModel.weakSkillPriority > 1.10 || progressionModel.weakSkillPriority < 0.90 ||
         progressionModel.remaining !== 1 ||
         !(progressionModel.attackerOverall > progressionModel.neutralOverall) ||
         !(progressionModel.goalkeeperOverall > 0)) {
