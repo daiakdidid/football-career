@@ -207,7 +207,8 @@ window.FOOTBALL_GAME_DATA = {
     "Chelsea": {
       description: "Cobham constitue le cœur de la filière de développement de Chelsea. Le club distingue notamment un programme de développement régional pour les 5 à 16 ans et une voie académique de haut niveau, avec un groupe Next Gen qui représente une étape vers le football senior. Il faut donc distinguer une activité de développement ouverte à davantage de profils d'une véritable place dans l'académie élite.",
       source: "https://www.chelseafc.com/en/news/article/introducing-cobham-next-gen"
-    },
+    }
+  },
   leagueDirectory: {
     season: "2026-2027",
     France: [
