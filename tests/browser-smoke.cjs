@@ -1251,8 +1251,11 @@ const { chromium } = require("playwright");
         throw new Error("Historique incomplet pour la compétence " + key);
       }
     }
-    if (!reviewText.includes("À travailler") || !reviewText.includes("Parcours")) {
-      throw new Error("Le bilan compact doit conserver un enseignement et une étape suivante.");
+    if (!reviewText.includes("Bilan de la saison") ||
+        !reviewText.includes("Matchs") || !reviewText.includes("Buts") ||
+        !reviewText.includes("Passes D.") ||
+        !savedCareer.seasons[0]?.developmentPath) {
+      throw new Error("Le bilan compact doit conserver les statistiques essentielles et le profil de progression.");
     }
     if (!savedCareer.seasons[0]?.developmentPath) throw new Error("Development profile missing.");
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
