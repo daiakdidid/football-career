@@ -324,8 +324,8 @@ const { chromium } = require("playwright");
       throw new Error("Les environnements de club ne produisent pas de conséquences sportives distinctes.");
     }
 
-    // Repart d’un écran d’accueil propre après les audits exécutés dans la page.
-    await page.reload();
+    // Réaffiche l’accueil sans recharger le document après les audits en mémoire.
+    await page.evaluate(() => homeScreen());
     await page.locator('[data-action="create"]').waitFor({ state: "visible" });
     await page.locator('[data-action="create"]').click();
     await page.locator('[data-location-kind="city"]').click();
