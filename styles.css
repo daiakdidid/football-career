@@ -1181,3 +1181,40 @@ body.stadium-background-active .career-atmosphere .career-atmosphere-stadium { c
   font-size: 11px;
 }
 .matchday-atmosphere .matchday-note { opacity: .78; }
+
+
+/* Marché de fin de saison : décisions hiérarchisées et lisibles */
+.end-season-market {
+  margin-top: 12px;
+  border: 1px solid var(--line, #dce7df);
+  border-left: 4px solid var(--accent, #218653);
+  background: var(--panel, #fff);
+}
+.end-season-market h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.end-season-market > p {
+  margin: 7px 0;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.end-season-market .review-role {
+  padding: 9px 10px;
+  border: 1px solid var(--line, #dce7df);
+  border-radius: 9px;
+  background: var(--panel-2, #eaf1ec);
+  color: var(--text, #17251e);
+}
+.end-season-market .review-role strong {
+  color: var(--text, #17251e);
+}
+body.stadium-background-active .end-season-market {
+  color: #17251e;
+  background: rgba(255,255,255,.97);
+  border-color: rgba(255,255,255,.7);
+}
+@media (max-width: 420px) {
+  .end-season-market { padding: 13px; }
+  .end-season-market > p { font-size: .84rem; }
+}
