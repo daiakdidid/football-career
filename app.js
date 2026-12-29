@@ -375,15 +375,15 @@ window.getStartClubOptions = getStartClubOptions;
 function getCityClubHubName(city) {
   const groups = {
     France: {
-      Nice:["Alpes-Maritimes","Var","Bouches-du-Rhône","Vaucluse","Corse-du-Sud","Haute-Corse"],
-      Lyon:["Rhône","Métropole de Lyon","Loire","Isère","Savoie","Haute-Savoie","Puy-de-Dôme","Drôme","Doubs","Côte-d'Or"],
-      Lille:["Nord","Somme","Pas-de-Calais"],
-      Nantes:["Maine-et-Loire","Loire-Atlantique","Sarthe"],
-      Bordeaux:["Gironde","Pyrénées-Atlantiques","Haute-Vienne","Charente-Maritime","Lot-et-Garonne","Vienne"],
-      Rennes:["Finistère","Morbihan","Côtes-d'Armor","Ille-et-Vilaine","Calvados","Eure","Seine-Maritime"],
-      Toulouse:["Haute-Garonne","Hérault","Gard","Pyrénées-Orientales","Hautes-Pyrénées","Lozère"],
-      Strasbourg:["Meuse","Meurthe-et-Moselle","Haut-Rhin","Bas-Rhin","Vosges","Moselle","Marne","Aube","Haute-Marne"],
-      Paris:["Paris","Yvelines","Essonne","Seine-Saint-Denis","Val-de-Marne","Val-d'Oise","Hauts-de-Seine","Seine-et-Marne"]
+      Nice:["Alpes-Maritimes","Var","Bouches-du-Rhône","Vaucluse","Alpes-de-Haute-Provence","Hautes-Alpes","Corse-du-Sud","Haute-Corse"],
+      Lyon:["Rhône","Métropole de Lyon","Loire","Isère","Savoie","Haute-Savoie","Ain","Puy-de-Dôme","Drôme","Ardèche","Allier","Cantal","Haute-Loire","Doubs","Côte-d'Or","Saône-et-Loire","Haute-Saône","Territoire de Belfort"],
+      Lille:["Nord","Somme","Pas-de-Calais","Oise","Aisne"],
+      Nantes:["Maine-et-Loire","Loire-Atlantique","Sarthe","Mayenne","Vendée"],
+      Bordeaux:["Gironde","Pyrénées-Atlantiques","Landes","Dordogne","Haute-Vienne","Charente","Charente-Maritime","Lot-et-Garonne","Vienne","Deux-Sèvres","Corrèze","Creuse"],
+      Rennes:["Finistère","Morbihan","Côtes-d'Armor","Ille-et-Vilaine","Manche","Calvados","Orne","Eure","Seine-Maritime"],
+      Toulouse:["Haute-Garonne","Hérault","Gard","Pyrénées-Orientales","Hautes-Pyrénées","Lozère","Ariège","Aude","Gers","Tarn","Tarn-et-Garonne","Aveyron","Lot"],
+      Strasbourg:["Meuse","Meurthe-et-Moselle","Haut-Rhin","Bas-Rhin","Vosges","Moselle","Marne","Aube","Haute-Marne","Ardennes"],
+      Paris:["Paris","Yvelines","Essonne","Seine-Saint-Denis","Val-de-Marne","Val-d'Oise","Hauts-de-Seine","Seine-et-Marne","Eure-et-Loir","Loiret","Loir-et-Cher","Indre-et-Loire","Cher","Indre","Yonne","Nièvre"]
     },
     Angleterre: {
       Manchester:["Greater Manchester","Merseyside","Lancashire","Cheshire West and Chester","Cheshire East","Cumbria","Blackburn with Darwen","Blackpool","Bolton","Warrington"],
@@ -424,16 +424,24 @@ function getCityClubHubName(city) {
       .find(entry => entry.city.toLocaleLowerCase() === item.city.toLocaleLowerCase())?.region || item.region;
     return area === targetArea;
   });
+  // Les bassins explicitement associés à une zone priment sur un choix
+  // alphabétique parmi les villes-relais : cela évite qu'une petite commune
+  // soit rattachée à un club éloigné simplement parce que sa ville commence
+  // plus tôt dans l'alphabet.
+  const countryGroups = groups[city.country] || {};
+  const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
+  if (hubName) return hubName;
+
+  // Si aucune zone n'est cartographiée, on conserve un relais documenté
+  // dans le même département, comté, province ou Land.
   if (sameAreaAnchors.length) {
     sameAreaAnchors.sort((a, b) => a.city.localeCompare(b.city));
     return sameAreaAnchors[0].city;
   }
-  const countryGroups = groups[city.country] || {};
-  const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
-  return hubName || (city.country === "France" ? "Paris" :
+  return city.country === "France" ? "Paris" :
     city.country === "Angleterre" ? "Birmingham" :
     city.country === "Espagne" ? "Madrid" :
-    city.country === "Italie" ? "Milan" : "Frankfurt");
+    city.country === "Italie" ? "Milan" : "Frankfurt";
 }
 
 function getFrenchAmateurRegion(region) {
