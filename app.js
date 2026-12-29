@@ -1376,9 +1376,13 @@ function getAttributeRatings(career) {
 
 function renderAttributePanel(career) {
   const ratings = getAttributeRatings(career);
+  const overall = ratings.length
+    ? Math.round(ratings.reduce((sum, item) => sum + item.value, 0) / ratings.length * 10) / 10
+    : 0;
   return `
     <div class="event-card attribute-panel" style="margin-top:8px">
       <h3>Profil du joueur · compétences sur 20</h3>
+      <p><strong>Moyenne des 9 qualités suivies : ${overall}/20</strong></p>
       <p class="field-hint">Évaluation de tes qualités actuelles. Les notes évoluent progressivement selon ton travail, ton âge et ton environnement.</p>
       <div class="attribute-grid">
         ${ratings.map(item => `
