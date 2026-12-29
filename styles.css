@@ -905,3 +905,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .choice-button { min-height: 68px; }
   .event-card, .career-card { padding: 14px; }
 }
+
+.share-career-button {
+  width: 100%; min-height: 54px; margin: 16px 0 8px; border: 0;
+  border-radius: 14px; background: linear-gradient(110deg, #176b40, #26945b);
+  color: #fff; font: inherit; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(23,107,64,.16);
+}
+.share-career-button:active { transform: translateY(1px); }
