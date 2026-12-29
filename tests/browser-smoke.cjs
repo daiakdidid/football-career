@@ -174,6 +174,10 @@ const { chromium } = require("playwright");
       career.developmentProfile = { focusCounts: {}, choicesTaken: 0 };
       localStorage.setItem("football-career-v1", JSON.stringify(state));
     }, baselineProfile);
+    // Recharge l'état depuis localStorage : le moteur garde sa copie en mémoire
+    // et doit repartir du profil de départ normalisé pour ce test contrôlé.
+    await page.reload();
+    await page.getByRole("button", { name: "Continuer" }).click();
 
     for (let seasonIndex = 0; seasonIndex < 3; seasonIndex += 1) {
       if (seasonIndex > 0) {
