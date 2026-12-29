@@ -492,8 +492,37 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     youthCompetition: extras.youthCompetition || null,
     contact: Boolean(extras.contact),
     contactAge: extras.contactAge ?? null,
-    trialChance: extras.trialChance ?? null
+    trialChance: extras.trialChance ?? null,
+    profileDescription: extras.profileDescription || null
   };
+}
+
+function getClubProfileDescription(career, club) {
+  if (club.profileDescription) return club.profileDescription;
+  if (club.loanOffer) {
+    return "Club d'accueil temporaire : l'intérêt de ce choix est d'obtenir du temps de jeu dans un autre environnement, sans rompre le lien avec ton club d'origine.";
+  }
+  if (club.academy) {
+    return "Structure de formation identifiée dans la base du jeu. Le parcours est sélectif : l'accès aux équipes supérieures dépendra des évaluations, de la progression et des places disponibles.";
+  }
+  if (club.type === "professional" || club.professional) {
+    return "Club doté d'une équipe première professionnelle. Le niveau d'exigence, le rythme de travail et la concurrence y sont nettement plus élevés ; une intégration immédiate n'est pas acquise.";
+  }
+  const youth = club.youthCompetition || "";
+  const senior = club.seniorCompetition || "";
+  if (/National|Régional 1|Régional 2|Régional 3|U19 National|U17 National/i.test(youth)) {
+    return "Club amateur disposant d'équipes de jeunes engagées à un niveau régional ou national recensé. C'est un environnement de formation compétitif, avec une sélection sportive plus exigeante.";
+  }
+  if (/District|County League|provincial|Kreisliga/i.test(youth + " " + senior)) {
+    return "Club de proximité évoluant dans les compétitions locales ou de district recensées. Le cadre est plus ancré dans le football amateur local ; le niveau exact dépend de la catégorie.";
+  }
+  if (club.locationPrecision === "nearby") {
+    return "Club situé dans une commune voisine et référencé comme possibilité de proximité. Les informations disponibles confirment son implantation, mais pas un niveau de formation supérieur.";
+  }
+  if (club.locationPrecision === "regional") {
+    return "Club rattaché au secteur régional de départ. La fiche ne documente pas encore assez précisément ses équipes et ses installations pour lui attribuer un statut de club formateur réputé.";
+  }
+  return "Club recensé dans la ville de départ. Les données disponibles ne permettent pas de confirmer une réputation particulière ou un niveau de formation supérieur : il s'agit d'une option locale, à évaluer d'abord sur le terrain.";
 }
 
 function getClubMoveAssessment(career, club) {
@@ -546,6 +575,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
             <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
+            <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
             <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
             ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
           </button>
