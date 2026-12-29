@@ -3,6 +3,10 @@ const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
 const locations = gameData.locations;
 const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
+// Exposition des données statiques pour les contrôles navigateur automatisés.
+window.gameData = gameData;
+window.locations = locations;
+window.cityDirectory = cityDirectory;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
 const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure", "reflexes", "handling", "diving", "kicking", "command"];
 const qualities = ["Rapide", "Explosif", "Endurant", "Puissant", "Agile", "Technique", "Dribbleur", "Qualité de passe", "Vision du jeu", "Finition", "Sens du placement", "Jeu de tête", "Ambidextre", "Sang-froid", "Intelligent", "Vif d'esprit", "Observateur", "Leadership", "Polyvalent"];
@@ -820,7 +824,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
                 </span>
-                <span class="level">${club.loanOffer ? "Prêt" : club.contact ? "Essai" : club.academy ? "Formation" : club.type === "professional" ? "Pro" : "Amateur"}</span>`
+                <span class="level">${club.loanOffer ? "Prêt" : club.contact ? "Essai" : club.academy ? "Formation" : club.type === "professional" ? "Pro" : "Amateur"}</span>`}
           </button>
         `).join("")}
       </div>
