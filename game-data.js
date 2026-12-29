@@ -312,6 +312,22 @@ window.FOOTBALL_GAME_DATA = {
       description: "Nottingham Forest a été fondé en 1865 par un groupe de joueurs de shinty. Le club tire son nom du Forest Recreation Ground, où il disputait ses premiers matchs, au nord du centre-ville. Son ancienneté et son histoire européenne donnent au club une identité forte, mais ne préjugent pas des places disponibles dans son académie.",
       source: "https://www.premierleague.com/en/news/4592046/what-is-the-history-behind-every-premier-league-clubs-name"
     }
+    "Norwich City": {
+      description: "Norwich City dispose d'une académie de Category One, le niveau le plus élevé du système anglais EPPP. Le club s'appuie sur son Avant Training Centre à Colney et entretient un recrutement régional structuré, avec des scouts chargés d'identifier des joueurs dans les clubs locaux et les zones voisines. Pour un jeune, c'est une voie de formation d'élite, mais l'entrée se fait par détection et la concurrence reste importante.",
+      source: "https://careers.canaries.co.uk/job/919002"
+    },
+    "Hull City": {
+      description: "L'académie de Hull City est basée à Bishop Burton College et accompagne des joueurs de 8 à 21 ans. Le club indique fonctionner en Category Two depuis 2015 et souligne que plusieurs joueurs formés localement ont ensuite disputé des rencontres avec l'équipe première. Le projet est donc structuré, avec une place possible pour les jeunes du territoire, sans garantie de débouché professionnel.",
+      source: "https://www.wearehullcity.co.uk/club/academy"
+    },
+    "Cardiff City": {
+      description: "Cardiff City possède un parcours de formation qui commence par une pré-académie U6-U8, axée sur l'expression technique, le plaisir et l'identification des jeunes à potentiel. Le club met en place des centres de développement avancé pour repérer et accompagner les profils locaux. Dans un document de décembre 2025, Cardiff indiquait que ses joueurs issus de l'académie représentaient 44,4 % des minutes de l'équipe première à cette période : un signal concret d'une passerelle sportive, sans que cela garantisse une place à chaque génération.",
+      source: "https://cdn.cardiffcityfc.co.uk/sites/default/files/2023-11/Academy%20Pre-Academy%20Lead.pdf"
+    },
+    "Coventry City": {
+      description: "Coventry City s'appuie sur une filière de formation implantée à l'Alan Higgs Centre. Son programme communautaire de développement et son académie officielle doivent être distingués : participer à un centre de développement ne signifie pas être recruté ou enregistré comme joueur de l'académie. Le club évolue dans un bassin de recrutement très concurrentiel, entouré de plusieurs structures professionnelles de haut niveau dans les Midlands.",
+      source: "https://www.scout52.com/academies/coventry-city"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
