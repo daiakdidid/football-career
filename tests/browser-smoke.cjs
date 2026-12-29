@@ -618,6 +618,7 @@ const { chromium } = require("playwright");
       }
     }
     if (!attributePanel.includes("Atouts de départ") ||
+        !attributePanel.includes("Style de jeu") ||
         !attributePanel.includes("Atout principal :") ||
         !attributePanel.includes("Rapide") ||
         !attributePanel.includes("Explosif")) {
@@ -666,6 +667,7 @@ const { chromium } = require("playwright");
         dribbling: ratings.find(item => item.key === "dribbling"),
         neutralStyle: getPositionSpecialty("Attaquant", neutralAttacker)?.name,
         boostedStyle: getPositionSpecialty("Attaquant", boostedAttacker)?.name,
+        styleDescription: getPositionStyleDescription(getPositionSpecialty("Attaquant", boostedAttacker)?.name),
         neutralFit: getPositionSkillFit("Attaquant", neutralAttacker),
         boostedFit: getPositionSkillFit("Attaquant", boostedAttacker),
         neutralPerformance: getAttributePerformanceFactors(neutralAttacker),
@@ -683,7 +685,8 @@ const { chromium } = require("playwright");
         startingStrengths.boostedPerformance.pace <= startingStrengths.neutralPerformance.pace ||
         startingStrengths.boostedPerformance.dribbling <= startingStrengths.neutralPerformance.dribbling ||
         startingStrengths.boostedFit <= startingStrengths.neutralFit ||
-        startingStrengths.boostedStyle !== "Ailier") {
+        startingStrengths.boostedStyle !== "Ailier" ||
+        !startingStrengths.styleDescription.includes("Provoque en un contre un")) {
       throw new Error("Chaque atout choisi doit créer une différence visible d'au moins 2,4/20 et être identifié dans la fiche compétences : " + JSON.stringify(startingStrengths));
     }
     const progressionModel = await page.evaluate(() => {
