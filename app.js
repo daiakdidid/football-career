@@ -1288,7 +1288,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Clubs accessibles pour la suite."}</p>
+      <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Voici les décisions réellement ouvertes par ta saison : conservation, essai ou offre directe."}</p>
+      ${!firstClub && !options.length ? `<div class="event-card"><h3>Aucune proposition</h3><p>Aucun club ne t’a fait de proposition et ton club actuel ne prévoit pas de te conserver. Tu dois désormais élargir tes recherches ou tenter une démarche personnelle.</p></div>` : ""}
       ${career.interests.length && !firstClub ? `<p class="transfer-contacts"><strong>Contacts :</strong> ${career.interests.map(club => escapeHtml(club.name)).join(" · ")}</p>` : ""}
       <div class="club-list">
         ${options.map(club => `
@@ -1341,7 +1342,18 @@ function clubSelectionScreen(careerId, firstClub = false) {
         saveState();
         return firstSeasonIntroScreen(career.id);
       }
-      if (club.contact) {
+      if (club.directOffer) {
+        const directAccept = confirm("OFFRE DU CLUB — " + club.name + "\n\nLe club souhaite te recruter directement après avoir évalué ton profil. Il n’exige pas de nouvel essai. La place et le temps de jeu ne sont toutefois pas garantis.\n\nSouhaites-tu accepter cette proposition ?");
+        if (!directAccept) {
+          career.interests = career.interests.filter(item => item.id !== club.id);
+          career.lastTrialOutcome = { club: club.name, result: "declined-direct-offer", age: career.age };
+          saveState();
+          showToast("Tu déclines l’offre. Tu peux étudier les autres possibilités.");
+          return clubSelectionScreen(careerId, false);
+        }
+        club.acceptedOfferType = "recrutement direct";
+        career.lastTrialOutcome = { club: club.name, result: "accepted-direct-offer", age: career.age };
+      } else if (club.contact) {
         const isTrainingCenterTrial = club.recruitmentType === "training-center" || club.academy || club.trainingCenterAccredited;
         if (isTrainingCenterTrial) {
           const attendTrial = confirm(
@@ -1475,6 +1487,8 @@ function getSeniorCompetitionLabel(club) {
 window.getSeniorCompetitionLabel = getSeniorCompetitionLabel;
 
 function getClubOpportunityLabel(club) {
+  if (club.stayOffer) return "Rester · club te conserve";
+  if (club.directOffer) return "Offre directe";
   if (club.loanOffer) return "Prêt";
   if (club.recruitmentType === "training-center" || (club.contact && (club.academy || club.trainingCenterAccredited))) return "Essai · centre de formation";
   if (club.contact) return "Essai";
@@ -1487,10 +1501,13 @@ window.getClubOpportunityLabel = getClubOpportunityLabel;
 function getNextClubOptions(career) {
   const options = [];
   const location = career.location || locations.find(item => item.city === career.currentClub?.city) || locations[0];
-  options.push({
+  const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber);
+  const stayAvailable = lastSeason?.endOfSeasonMarket?.stayAvailable !== false;
+  if (stayAvailable) options.push({
     ...career.currentClub,
     level: ageLevel(career.age, career.currentClub.professional || career.currentClub.type === "professional", location.country),
-    contact: false
+    contact: false,
+    stayOffer: true
   });
 
   // Aucun club n'est proposé spontanément : seules les sollicitations réelles
@@ -3511,7 +3528,7 @@ function simulateSeasonScreen(careerId) {
         clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0, 0.35);
       if (!career.interests.some(club => club.type === "professional") && career.academyProRoll < adjustedChance) {
         const proClub = makeClub(career.currentClub.name, career.location, age, 0, {
-          type: "professional", professional: true, academy: false,
+          type: "professional", professional: true, academy: false, directOffer: true,
           stadium: career.currentClub.stadium,
           level: "Équipe première professionnelle",
           reputation: 95, contact: true, contactAge: age
@@ -3621,6 +3638,17 @@ function simulateSeasonScreen(careerId) {
     decisionChoices: decisions.map(item => ({ index:item.index, title:item.choice, choiceId:item.choiceId || null, impact:item.impact || {}, target:item.target || null })),
     seasonTarget: seasonTarget ? { ...seasonTarget, achieved:targetAchieved } : null
   };
+  const participationForMarket = appearances / Math.max(1, baseMatches);
+  const contractedToCurrentClub = Boolean(career.contract && career.contract.clubId === career.currentClub.id && career.contract.yearsRemaining > 0);
+  const retentionScore = (career.coachTrust - 50) * 0.55 +
+    (participationForMarket - 0.35) * 42 + (rating - (career.currentClub.reputation || 35)) * 0.22 +
+    (starts / Math.max(1, appearances) - 0.4) * 12 - (injury ? 4 : 0);
+  const stayAvailable = contractedToCurrentClub || age < 18
+    ? (contractedToCurrentClub || retentionScore >= -38 || appearances > 0)
+    : retentionScore >= -28 || appearances >= 4;
+  season.endOfSeasonMarket = { stayAvailable, retentionScore: Math.round(retentionScore), clubDecision: stayAvailable ? (contractedToCurrentClub ? 'contract' : 'retain') : 'release' };
+  if (!stayAvailable) eventParts.push('Le club ne prévoit pas de te conserver dans son effectif pour la saison prochaine. Tu devras trouver une autre solution sportive.');
+  else if (!contractedToCurrentClub && retentionScore < -5) eventParts.push('Le club accepte de te conserver, mais ton rôle n’est pas garanti. Tu devras convaincre le staff dès la reprise.');
   season.professionalAppearance = career.professional === true && age >= 18 && appearances > 0;
   season.legendaryMoments = getNewLegendaryMoments(career, season);
   career.legendaryMoments ||= [];
