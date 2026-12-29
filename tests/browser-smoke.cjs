@@ -791,8 +791,11 @@ const { chromium } = require("playwright");
       const strongRivalryEffect = getRivalCompetitionEffect(strongRivalryCareer);
       const weakReadiness = getPlayerReadinessProfile(weakTechnicalCareer);
       const readinessPanel = renderPlayerReadinessPanel(weakReadiness);
+      const weakCoachFeedback = evaluateCoachFeedback(weakTechnicalCareer, { ...prolificSeason, starts: 5 });
+      const strongCoachFeedback = evaluateCoachFeedback(strongTechnicalCareer, { ...prolificSeason, starts: 14 });
+      const coachFeedbackPanel = renderCoachFeedbackPanel(weakCoachFeedback);
       const strongReadiness = getPlayerReadinessProfile(strongTechnicalCareer);
-      return { rivals, assessment, rendered, decisionImpactPanel, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5), weakTechnicalAssessment, strongAssessment, scoutingPanel, rivalryEffect, strongRivalryEffect, weakReadiness, strongReadiness, readinessPanel, statPanel, progressionPanel, comparisonPanel };
+      return { rivals, assessment, rendered, decisionImpactPanel, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5), weakTechnicalAssessment, strongAssessment, scoutingPanel, rivalryEffect, strongRivalryEffect, weakReadiness, strongReadiness, readinessPanel, weakCoachFeedback, strongCoachFeedback, coachFeedbackPanel, statPanel, progressionPanel, comparisonPanel };
     });
     if (!careerSimulationDepth.scoutingPanel.includes('Ton rapport de détection') || !careerSimulationDepth.scoutingPanel.includes('Compréhension tactique') || !careerSimulationDepth.scoutingPanel.includes('Attitude et fiabilité') || !careerSimulationDepth.scoutingPanel.includes('Ce que cela change concrètement') || !careerSimulationDepth.scoutingPanel.includes('17 buts') || !careerSimulationDepth.scoutingPanel.includes('ne compense pas automatiquement')) {
       throw new Error("Le rapport de détection visible doit détailler les cinq dimensions du joueur.");
@@ -812,6 +815,10 @@ const { chromium } = require("playwright");
         careerSimulationDepth.weakReadiness.selectionAdjustment > -0.06 ||
         !careerSimulationDepth.readinessPanel.includes('Effet sur ta sélection') ||
         !careerSimulationDepth.readinessPanel.includes('convocations ou des titularisations') ||
+        careerSimulationDepth.weakCoachFeedback.trustDelta >= careerSimulationDepth.strongCoachFeedback.trustDelta ||
+        !careerSimulationDepth.coachFeedbackPanel.includes('Le regard de ton entraîneur') ||
+        !careerSimulationDepth.coachFeedbackPanel.includes('Axe prioritaire') ||
+        !careerSimulationDepth.coachFeedbackPanel.includes('influencera tes chances de sélection') ||
         !careerSimulationDepth.weakReadiness.concerns.includes('maîtrise technique') ||
         !careerSimulationDepth.statPanel.includes('Lecture des statistiques') ||
         !careerSimulationDepth.statPanel.includes('78%') ||
