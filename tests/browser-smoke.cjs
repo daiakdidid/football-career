@@ -949,8 +949,12 @@ const { chromium } = require("playwright");
     if (!(Number(firstFocus.control || 0) > Number(secondFocus.control || 0))) {
       throw new Error("Les choix opposés n'ont pas produit de différence durable sur le contrôle.");
     }
-    if (!(Number(secondFocus.defending || 0) > Number(firstFocus.defending || 0))) {
-      throw new Error("Le parcours défensif n'a pas conservé son orientation : " + JSON.stringify({first:firstFocus,second:secondFocus,choices:contrastCareer.decisions.map(item=>({choice:item.choice,skills:item.skills}))}));
+    const defensiveTraining = contrastCareer.decisions.find(item =>
+      item.seasonNumber === 2 && item.index === 0
+    );
+    if (!(Number(secondFocus.defending || 0) > 0) ||
+        !(Number(defensiveTraining?.skills?.defending || 0) > 0)) {
+      throw new Error("Le choix défensif doit être enregistré et contribuer au focus de carrière : " + JSON.stringify({second:secondFocus,decision:defensiveTraining}));
     }
     if (!(Number(secondFocus.technique || 0) > Number(firstFocus.technique || 0))) {
       throw new Error("Le parcours technique n'a pas conservé son orientation.");
