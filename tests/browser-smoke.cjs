@@ -80,11 +80,54 @@ const { chromium } = require("playwright");
     if (!savedCareer.seasons[0]?.developmentPath) throw new Error("Development profile missing.");
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
 
+    // Enchaîne trois saisons dans le même club pour vérifier la continuité réelle
+    // de la sauvegarde, des choix, de l'âge et du développement individuel.
+    for (let seasonIndex = 1; seasonIndex < 3; seasonIndex += 1) {
+      await page.getByRole("button", { name: "Choisir la suite de ma carrière" }).click();
+      await page.locator(".club-button").first().click();
+      await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
+      await page.getByRole("button", { name: "Faire mon premier choix" }).click();
+      await page.locator(".choice-button").first().click();
+      await page.getByRole("button", { name: "Continuer" }).click();
+      await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
+      await page.locator(".choice-button").first().click();
+      await page.getByRole("button", { name: "Simuler la saison" }).click();
+      await page.locator(".season-review").waitFor();
+      const multiSeasonState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
+      const multiSeasonCareer = multiSeasonState?.careers?.[0];
+      if (!multiSeasonCareer || multiSeasonCareer.seasons.length !== seasonIndex + 1) {
+        throw new Error("La saison " + (seasonIndex + 1) + " n'a pas été correctement enregistrée.");
+      }
+      if (multiSeasonCareer.age !== 5 + seasonIndex + 1) {
+        throw new Error("L'âge du joueur ne progresse pas correctement après la saison " + (seasonIndex + 1) + ".");
+      }
+      if (multiSeasonCareer.decisions.length !== (seasonIndex + 1) * 2) {
+        throw new Error("Les décisions des saisons précédentes ne sont pas conservées.");
+      }
+      if (!multiSeasonCareer.developmentProfile?.choicesTaken ||
+          Object.values(multiSeasonCareer.developmentProfile.focusCounts || {}).reduce((sum, value) => sum + value, 0) <= 0) {
+        throw new Error("Le développement individuel n'est pas conservé entre les saisons.");
+      }
+    }
+
+    const finalState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
+    const finalCareer = finalState?.careers?.[0];
+    if (finalCareer.seasons.length !== 3 || finalCareer.decisions.length !== 6) {
+      throw new Error("Le parcours multi-saisons n'a pas conservé les trois saisons et les six décisions.");
+    }
+    if (finalCareer.seasons.some((season, index) => season.seasonNumber !== index + 1)) {
+      throw new Error("Les numéros de saison ne sont pas continus.");
+    }
+    if (finalCareer.seasons.some((season, index) => season.age !== 5 + index)) {
+      throw new Error("La chronologie des âges est incohérente.");
+    }
+    if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
+
     console.log("SMOKE TEST OK");
     console.log("Menu des cinq pays : OK");
     console.log("Création du joueur et choix d'un club : OK");
-    console.log("Deux décisions et simulation d'une saison : OK");
-    console.log("Affichage du bilan : OK");
+    console.log("Trois saisons successives et six décisions : OK");
+    console.log("Sauvegarde, âge, progression et chronologie : OK");
   } finally {
     await browser.close();
   }
