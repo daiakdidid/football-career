@@ -1086,3 +1086,40 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .friend-challenge-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .friend-challenge-actions button { flex: 1 1 180px; }
 .viral-tools-note { margin: 12px 0 0 !important; font-size: .82rem; }
+
+
+/* Visualisation immédiate des deux atouts au moment de la création */
+.quality-preview {
+  display: grid;
+  gap: 9px;
+  padding: 13px 14px;
+  border: 1px solid #cfe2d5;
+  border-radius: 12px;
+  background: #f5faf6;
+  color: var(--text);
+  font-size: 13px;
+}
+.quality-preview > strong { font-size: 14px; }
+.quality-preview > span, .quality-preview > small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+.quality-preview-item {
+  display: grid;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.quality-preview-item > b { color: #176b40; }
+.quality-preview-item > span { line-height: 1.4; }
+.quality-preview-item > span strong { color: #176b40; }
+.quality-preview-item > small { color: var(--muted); line-height: 1.35; }
+.quality-origin {
+  display: inline-block;
+  margin-left: 4px;
+  color: #176b40;
+  font-size: 10px;
+  font-weight: 750;
+}
