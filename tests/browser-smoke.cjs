@@ -75,13 +75,15 @@ const { chromium } = require("playwright");
         count: city.clubs.length,
         uniqueCount: new Set(city.clubs).size,
         missing,
-        ageFive: city.clubs.filter(name => (city.clubDetails?.[name]?.minAge ?? 5) <= 5)
+        ageFive: city.clubs.filter(name => (city.clubDetails?.[name]?.minAge ?? 5) <= 5),
+        omSeparated: !city.clubs.includes("Olympique de Marseille") &&
+          city.academies?.some(item => item.name === "Olympique de Marseille")
       };
     });
-    if (marseilleClubAudit.count < 53 ||
+    if (marseilleClubAudit.count < 52 ||
         marseilleClubAudit.uniqueCount !== marseilleClubAudit.count ||
         marseilleClubAudit.missing.length ||
-        marseilleClubAudit.ageFive.length !== 7) {
+        marseilleClubAudit.ageFive.length !== 7 || !marseilleClubAudit.omSeparated) {
       throw new Error("La base des clubs amateurs marseillais est incomplète ou mal sourcée : " + JSON.stringify(marseilleClubAudit));
     }
     if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
