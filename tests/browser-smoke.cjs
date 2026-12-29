@@ -237,6 +237,19 @@ const { chromium } = require("playwright");
       structured: getClubDevelopmentEnvironment({ type: "amateur", academy: true, locationPrecision: "city" }),
       competitive: getClubDevelopmentEnvironment({ type: "amateur", youthCompetition: "Régional U13", locationPrecision: "city" })
     }));
+    const specialtyChecks = await page.evaluate(() => ({
+      striker: getPositionSpecialty("Attaquant", {finishing:85,positioning:78,composure:70,aerial:68,power:60,control:58,pace:55,acceleration:54}).name,
+      winger: getPositionSpecialty("Attaquant", {pace:85,acceleration:82,dribbling:80,technique:75,control:72,passing:65,vision:62,finishing:58}).name,
+      playmaker: getPositionSpecialty("Milieu", {vision:86,passing:84,technique:78,control:76,composure:72,dribbling:65,positioning:58}).name,
+      ballWinner: getPositionSpecialty("Milieu", {defending:85,stamina:82,positioning:80,power:76,agility:72,passing:62,composure:65,vision:55}).name,
+      centreBack: getPositionSpecialty("Défenseur", {defending:86,positioning:84,aerial:82,power:80,composure:70,passing:62,stamina:65,control:58}).name,
+      fullBack: getPositionSpecialty("Défenseur", {pace:85,stamina:82,defending:76,acceleration:84,agility:78,passing:72,control:70,vision:62,dribbling:68}).name
+    }));
+    if (specialtyChecks.striker !== "Buteur" || specialtyChecks.winger !== "Ailier" ||
+        specialtyChecks.playmaker !== "Meneur de jeu" || specialtyChecks.ballWinner !== "Milieu récupérateur" ||
+        specialtyChecks.centreBack !== "Défenseur central" || specialtyChecks.fullBack !== "Latéral") {
+      throw new Error("Les profils spécialisés ne distinguent pas les qualités dominantes : " + JSON.stringify(specialtyChecks));
+    }
     const recruitmentScores = await page.evaluate(() => {
       const career = { age: 15, currentClub: { reputation: 35 }, stats: { rating: 58 } };
       return {
@@ -324,8 +337,8 @@ const { chromium } = require("playwright");
       throw new Error("Les environnements de club ne produisent pas de conséquences sportives distinctes.");
     }
 
-    // Réaffiche l’accueil sans recharger le document après les audits en mémoire.
-    await page.evaluate(() => homeScreen());
+    // Recharge l'application après les audits pour repartir de son écran initial.
+    await page.reload({ waitUntil: "networkidle" });
     await page.locator('[data-action="create"]').waitFor({ state: "visible" });
     await page.locator('[data-action="create"]').click();
     await page.locator('[data-location-kind="city"]').click();
