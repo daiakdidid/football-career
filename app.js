@@ -572,7 +572,7 @@ function cityToLocation(city) {
 window.cityToLocation = cityToLocation;
 window.getAmateurClubPool = getAmateurClubPool;
 
-function topbar(title = "Football Career") {
+function topbar(title = "Zéro à Pro") {
   return `
     <header class="topbar">
       <div class="brand">${escapeHtml(title)}</div>
