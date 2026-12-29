@@ -771,6 +771,46 @@ window.FOOTBALL_GAME_DATA = {
     "York City": {
       description: "Fondé en 1922, York City est un club historique du Yorkshire qui a longtemps évolué entre les divisions professionnelles et le football non professionnel. Le club joue désormais au York Community Stadium, partagé avec d'autres activités sportives. Son statut et son niveau en font une option différente des académies des grands clubs : le contexte local, le temps de jeu envisageable et la qualité de l'encadrement doivent peser dans toute décision.",
       source: "https://yorkcityfootballclub.co.uk/"
+    },
+    "AFC Fylde": {
+      description: "Club du Fylde, dans le Lancashire, AFC Fylde s'est développé jusqu'à atteindre le sommet de la pyramide non professionnelle anglaise. Son environnement est celui d'une structure ambitieuse à l'échelle du non-league, avec un recrutement qui peut attirer des joueurs d'un bassin régional large. Pour un jeune, une intégration ne doit pas être assimilée à une académie de club d'EFL : le cadre exact et les possibilités de progression doivent être vérifiés.",
+      source: "https://www.afcfylde.co.uk/"
+    },
+    "Aldershot Town": {
+      description: "Aldershot Town est le club reformé en 1992 après la disparition de l'ancien Aldershot FC. Il a retrouvé la Football League en 2008 avant d'en sortir en 2013. Ce passé récent entre EFL et National League donne au club une expérience du football professionnel, mais son fonctionnement actuel reste celui d'un club de cinquième niveau : les perspectives de formation et de temps de jeu sont à apprécier au cas par cas.",
+      source: "https://www.aldershottownfc.com/"
+    },
+    "Altrincham": {
+      description: "Installé à Moss Lane, Altrincham est un club traditionnel du football non professionnel du Grand Manchester. Sa présence régulière dans les divisions nationales du non-league lui donne une identité et un réseau régionaux, dans un bassin où la concurrence des clubs professionnels voisins est forte. Pour un jeune, le club peut représenter une voie de progression locale, mais pas une garantie d'accès au football professionnel.",
+      source: "https://altrinchamfc.com/"
+    },
+    "Barrow": {
+      description: "Barrow AFC est un club de Cumbria profondément ancré dans sa ville et son territoire, avec Holker Street comme stade historique. Après une longue période hors de l'EFL, le club avait retrouvé la League Two en 2020 avant de redescendre en National League en 2026. Son éloignement des grands bassins métropolitains peut modifier son recrutement, mais la sélection reste exigeante au niveau national.",
+      source: "https://www.barrowafc.com/"
+    },
+    "Boreham Wood": {
+      description: "Boreham Wood est un club du Hertfordshire installé à Meadow Park, au nord de Londres. Sa situation dans une zone très dense en clubs et en joueurs crée un environnement de recrutement concurrentiel, malgré une dimension plus modeste que les équipes professionnelles londoniennes. Une opportunité pour un jeune dépendrait donc d'un besoin précis et de sa capacité à se distinguer localement.",
+      source: "https://www.borehamwoodfootballclub.co.uk/"
+    },
+    "Boston United": {
+      description: "Boston United représente le football de la ville de Boston, dans le Lincolnshire, et évolue dans le haut du football non professionnel anglais. Le club a déjà connu la Football League au début des années 2000, avant de redescendre dans la pyramide. Son contexte est celui d'un club régional avec une histoire de passages entre divisions : une place de jeune se gagnerait par la régularité et l'adaptation au niveau senior.",
+      source: "https://www.bostonunited.co.uk/"
+    },
+    "Carlisle United": {
+      description: "Carlisle United est le principal club professionnel historique de Cumbria, basé à Brunton Park. Longtemps membre de la Football League, il a connu une relégation en National League en 2025, puis reste un club de forte identité régionale. Sa zone de recrutement est géographiquement particulière, mais l'environnement d'un ancien club d'EFL conserve des exigences sportives élevées.",
+      source: "https://www.carlisleunited.co.uk/"
+    },
+    "Eastleigh": {
+      description: "Eastleigh est un club du Hampshire installé à Ten Acres, dans le sud de l'Angleterre. Il s'est progressivement établi dans les divisions nationales du non-league, au sein d'un bassin de recrutement partagé avec plusieurs clubs professionnels de la côte sud. Pour un jeune, la proximité d'un club de ce niveau peut offrir une étape intermédiaire, sans constituer une voie directe ou garantie vers l'EFL.",
+      source: "https://www.eastleighfc.com/"
+    },
+    "FC Halifax Town": {
+      description: "FC Halifax Town a été créé en 2008 après la disparition de l'ancien Halifax Town et a repris le football senior de la ville au Shay. Le club s'est reconstruit dans la pyramide non professionnelle et s'est installé au niveau national. Son histoire récente est celle d'une relance, et non la continuité juridique de l'ancien club : une candidature doit être jugée sur la structure actuelle et le niveau sportif proposé.",
+      source: "https://fchalifaxtown.com/"
+    },
+    "Forest Green Rovers": {
+      description: "Forest Green Rovers est basé à Nailsworth, dans le Gloucestershire, et s'est fait connaître au-delà de son territoire par son approche environnementale et son passage dans l'EFL. Après plusieurs saisons en divisions professionnelles, le club est revenu dans la National League en 2024. C'est une structure ambitieuse à ce niveau, mais son projet et sa réputation ne rendent pas l'accès à ses groupes de jeunes automatique.",
+      source: "https://www.fgr.co.uk/"
     }
   },
   accreditedTrainingCenters: {
