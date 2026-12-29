@@ -126,31 +126,41 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+function getQualityAttributeBonuses() {
+  return {
+    "Rapide": { pace: 15, acceleration: 7 },
+    "Explosif": { acceleration: 15, pace: 8, power: 3 },
+    "Endurant": { stamina: 16 },
+    "Puissant": { power: 15, defending: 5 },
+    "Agile": { agility: 15, control: 8, technique: 5, reflexes: 4, diving: 3 },
+    "Technique": { technique: 15, control: 8, handling: 4, kicking: 4 },
+    "Dribbleur": { dribbling: 15, control: 9, technique: 5, pace: 4 },
+    "Qualité de passe": { passing: 15, vision: 7, kicking: 4 },
+    "Vision du jeu": { vision: 15, passing: 7, composure: 3 },
+    "Finition": { finishing: 15, composure: 5, positioning: 4 },
+    "Sens du placement": { positioning: 15, defending: 7, finishing: 3 },
+    "Jeu de tête": { aerial: 15, power: 7, finishing: 4, defending: 3 },
+    "Ambidextre": { passing: 9, control: 8, technique: 5 },
+    "Sang-froid": { composure: 15, finishing: 5, vision: 3, handling: 3 },
+    "Intelligent": { vision: 9, passing: 5, composure: 4, positioning: 3 },
+    "Vif d'esprit": { vision: 7, technique: 5, agility: 4, control: 3 },
+    "Observateur": { vision: 8, positioning: 6, composure: 4, reflexes: 4 },
+    "Leadership": { command: 15, defending: 5, vision: 5, composure: 3 },
+    "Polyvalent": { control: 5, passing: 5, defending: 5, stamina: 4, technique: 4, vision: 4 }
+  };
+}
+
+function getSelectedQualityAttributeKeys(qualities = []) {
+  const bonuses = getQualityAttributeBonuses();
+  return [...new Set((qualities || []).flatMap(quality => Object.keys(bonuses[quality] || {})))];
+}
+window.getSelectedQualityAttributeKeys = getSelectedQualityAttributeKeys;
+
 function buildInitialAttributes(career) {
   const base = 25 + Math.round(Number(career?.talent ?? 45) * 0.22);
   const values = Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, base]));
   const qualities = career?.player?.qualities || [];
-  const bonuses = {
-    "Rapide": { pace: 7, acceleration: 3 },
-    "Explosif": { pace: 4, acceleration: 7, power: 1 },
-    "Endurant": { stamina: 7 },
-    "Puissant": { power: 7, defending: 1 },
-    "Agile": { control: 5, technique: 2, agility: 7, reflexes: 3, diving: 2 },
-    "Technique": { technique: 6, control: 2, handling: 2, kicking: 2 },
-    "Dribbleur": { technique: 3, control: 4, pace: 1, dribbling: 7 },
-    "Qualité de passe": { passing: 7, kicking: 2 },
-    "Vision du jeu": { vision: 7, passing: 1 },
-    "Finition": { finishing: 7 },
-    "Sens du placement": { defending: 3, finishing: 2, positioning: 7 },
-    "Jeu de tête": { power: 2, finishing: 2, defending: 1, aerial: 7 },
-    "Ambidextre": { passing: 2, control: 2 },
-    "Sang-froid": { finishing: 3, vision: 1, composure: 7, handling: 2 },
-    "Intelligent": { vision: 3, passing: 2 },
-    "Vif d'esprit": { vision: 2, technique: 1 },
-    "Observateur": { vision: 3, reflexes: 2, positioning: 1 },
-    "Leadership": { defending: 2, vision: 1, command: 5 },
-    "Polyvalent": { control: 1, passing: 1, defending: 1 }
-  };
+  const bonuses = getQualityAttributeBonuses();
   qualities.forEach(quality => Object.entries(bonuses[quality] || {}).forEach(([key, amount]) => {
     values[key] += amount;
   }));
@@ -195,7 +205,7 @@ function getAttributePotential(career, key) {
     finishing: ["Finition", "Sang-froid", "Sens du placement"],
     defending: ["Sens du placement", "Puissant", "Leadership"]
   };
-  const bonus = (relatedTraits[key] || []).reduce((sum, trait) => sum + (qualities.includes(trait) ? 2 : 0), 0);
+  const bonus = (relatedTraits[key] || []).reduce((sum, trait) => sum + (qualities.includes(trait) ? 5 : 0), 0);
   return clamp(Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10, current, 98);
 }
 
@@ -1891,7 +1901,10 @@ function getAttributeRatings(career) {
     const potential = getAttributePotential(career, key);
     const remaining = Math.max(0, potential - raw);
     const margin = remaining >= 20 ? "Importante" : remaining >= 8 ? "Réelle" : remaining >= 3 ? "Réduite" : "Proche du plafond";
-    return { key, label, value: Math.round(raw / 5 * 10) / 10, raw: Math.round(raw * 10) / 10, margin };
+    const chosenBy = (career?.player?.qualities || []).filter(quality =>
+      Object.prototype.hasOwnProperty.call(getQualityAttributeBonuses()[quality] || {}, key)
+    );
+    return { key, label, value: Math.round(raw / 5 * 10) / 10, raw: Math.round(raw * 10) / 10, margin, chosenBy };
   });
 }
 
@@ -1910,12 +1923,13 @@ function renderAttributePanel(career) {
       <h3>Profil du joueur · compétences sur 20</h3>
       <p><strong>${overall === null ? "Évaluation spécifique du gardien non disponible" : "Indice lié au poste (" + escapeHtml(position) + ") : " + overall + "/20"}</strong></p>
       ${specialty ? "<p><strong>Profil dominant :</strong> " + escapeHtml(specialty.name) + (specialty.name === "Profil polyvalent" ? " · plusieurs rôles possibles" : " · qualités naturellement adaptées à ce rôle") + "</p>" : ""}
-      <p class="field-hint">Les notes décrivent ton niveau actuel. L'indice du poste pondère davantage les qualités utiles à ton rôle : il ne remplace pas une note officielle de recruteur.</p>
+      <p class="field-hint">Tes deux atouts de départ créent un vrai avantage dans les compétences correspondantes. Les autres qualités restent perfectibles, mais ne reçoivent pas ce bonus initial.</p>
+      <p class="field-hint">L'indice du poste pondère les qualités utiles à ton rôle ; les notes influencent aussi tes performances, ta sélection et ton style de jeu.</p>
       <div class="attribute-grid">
         ${ratings.map(item => `
           <div class="attribute-row" style="margin:10px 0">
             <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:4px">
-              <span>${escapeHtml(item.label)}</span>
+              <span>${escapeHtml(item.label)}${item.chosenBy.length ? ' <small class="quality-origin">Atout : ' + escapeHtml(item.chosenBy.join(', ')) + '</small>' : ''}</span>
               <strong>${item.value}/20</strong>
             </div>
             <div role="meter" aria-label="${escapeHtml(item.label)}" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${item.value}" style="height:7px;background:var(--line,#e5e7eb);border-radius:8px;overflow:hidden">
