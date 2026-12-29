@@ -155,7 +155,7 @@ const { chromium } = require("playwright");
     if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
     await clubs.first().click();
     const attributePanel = await page.locator(".attribute-panel").innerText();
-    for (const label of ["Vitesse", "Endurance", "Puissance", "Contrôle de balle", "Technique", "Qualité de passe", "Vision du jeu", "Finition", "Défense"]) {
+    for (const label of ["Vitesse", "Endurance", "Puissance", "Contrôle de balle", "Technique", "Qualité de passe", "Vision du jeu", "Finition", "Défense", "Accélération", "Agilité", "Dribble", "Jeu aérien", "Placement", "Sang-froid"]) {
       if (!attributePanel.includes(label) || !attributePanel.includes("/20")) {
         throw new Error("La fiche joueur ne présente pas correctement la compétence " + label);
       }
@@ -208,6 +208,28 @@ const { chromium } = require("playwright");
     });
     if (!(startingProfileCheck.pace >= startingProfileCheck.passing + 8)) {
       throw new Error("Les atouts initiaux ne créent pas un profil de compétences différencié : " + JSON.stringify(startingProfileCheck));
+    }
+    const expandedAttributes = await page.evaluate(() => {
+      const keys = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure"];
+      const player = {
+        talent: 55,
+        player: { position: "Attaquant", qualities: ["Rapide", "Explosif", "Dribbleur", "Sang-froid"] }
+      };
+      const initial = buildInitialAttributes(player);
+      player.player.attributes = { ...initial };
+      const ratings = getAttributeRatings(player);
+      return {
+        keysPresent: keys.every(key => typeof initial[key] === "number" && typeof getAttributePotential(player, key) === "number"),
+        count: ratings.length,
+        dribble: ratings.find(item => item.key === "dribbling")?.value,
+        acceleration: ratings.find(item => item.key === "acceleration")?.value,
+        attackerOverall: getPositionOverall(player)
+      };
+    });
+    if (!expandedAttributes.keysPresent || expandedAttributes.count !== 15 ||
+        !(expandedAttributes.dribble > 0) || !(expandedAttributes.acceleration > 0) ||
+        !(expandedAttributes.attackerOverall > 0)) {
+      throw new Error("Les 15 compétences ne sont pas initialisées, évaluées et pondérées correctement : " + JSON.stringify(expandedAttributes));
     }
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
