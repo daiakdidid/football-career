@@ -1300,6 +1300,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
+                  <div class="club-meta">${escapeHtml(getPositionRecruitmentLabel(career, club))}</div>
                   ${career.age >= 18 ? `<div class="club-meta">Niveau de l’équipe première : ${escapeHtml(getSeniorCompetitionLabel(club))}</div>` : ""}
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
@@ -1392,8 +1393,10 @@ function clubSelectionScreen(careerId, firstClub = false) {
           return;
         }
         // Un essai réussi ne garantit pas une place : le club évalue aussi ses besoins et la concurrence.
-        const squadNeed = clamp(0.58 + ((club.reputation || 20) - career.stats.rating) * 0.004 +
-          (career.coachTrust - 50) * 0.0015, 0.28, 0.82);
+        const positionNeed = getPositionRecruitmentNeed(career, club);
+        const squadNeed = clamp(0.36 + positionNeed * 0.0045 +
+          ((club.reputation || 20) - career.stats.rating) * 0.003 +
+          (career.coachTrust - 50) * 0.0012, 0.22, 0.82);
         if (Math.random() > squadNeed) {
           career.interests = [];
           career.lastTrialOutcome = { club: club.name, result: "encouraging", age: career.age };
@@ -2856,6 +2859,26 @@ function seasonResultScreen(careerId, decisionIndex) {
 }
 
 // Classe les sollicitations selon un palier sportif crédible et le bassin géographique.
+function getPositionRecruitmentNeed(career, club) {
+  // Le jeu ne dispose pas des feuilles d'effectif réelles de chaque club.
+  // Ce besoin est une simulation stable, pas une donnée réelle sur l'effectif.
+  const position = career.player?.position || "Polyvalent";
+  const seedText = [club.name, club.country, position, career.seasonNumber || 1].join("|");
+  let hash = 2166136261;
+  for (let index = 0; index < seedText.length; index += 1) {
+    hash ^= seedText.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return Math.round(25 + ((hash >>> 0) / 4294967295) * 70);
+}
+
+function getPositionRecruitmentLabel(career, club) {
+  const need = getPositionRecruitmentNeed(career, club);
+  return need >= 76 ? "Besoin estimé élevé à ton poste" :
+    need >= 55 ? "Besoin estimé modéré à ton poste" :
+      "Poste estimé déjà bien couvert";
+}
+
 function scoreRecruitmentCandidate(career, club, playerRating) {
   const currentReputation = Number(career.currentClub?.reputation ?? 15);
   const targetReputation = Number(club.reputation ?? 15);
@@ -2871,7 +2894,11 @@ function scoreRecruitmentCandidate(career, club, playerRating) {
   // aussi l'adéquation réelle du joueur à son poste, sans qu'un atout suffise.
   const roleFit = getPositionSkillFit(career.player?.position, career.player?.attributes || {});
   const profileBonus = clamp(roleFit * 55, -2, 3);
-  return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty + profileBonus;
+  const positionNeed = getPositionRecruitmentNeed(career, club);
+  const squadCompetitionPenalty = Math.max(0, 60 - positionNeed) * 0.22;
+  const recruitmentNeedBonus = Math.max(0, positionNeed - 60) * 0.12;
+  return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty +
+    profileBonus - squadCompetitionPenalty + recruitmentNeedBonus;
 }
 
 function chooseRecruitmentCandidate(career, candidates, playerRating) {
