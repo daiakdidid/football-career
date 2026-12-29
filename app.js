@@ -1375,43 +1375,43 @@ function seasonResultScreen(careerId, decisionIndex) {
         ? "Ton niveau progresse. Continue à performer : une opportunité plus exigeante pourra se présenter si un club s'intéresse réellement à toi."
         : "La continuité peut être précieuse. Consolide ton rôle avant de viser un niveau supérieur.";
 
-  app.innerHTML = \`
+  app.innerHTML = `
     <section class="screen">
-      \${topbar("Conséquences")}
-      <p class="eyebrow">Âge \${decision.age} ans · \${escapeHtml(decision.club)} · choix \${decisionIndex + 1}/2</p>
-      <h2 class="section-title">\${escapeHtml(decision.choice)}</h2>
-      <div class="consequence">\${escapeHtml(formatImpact(decision.impact))}</div>
-      \${hasSeason ? \`
+      ${topbar("Conséquences")}
+      <p class="eyebrow">Âge ${decision.age} ans · ${escapeHtml(decision.club)} · choix ${decisionIndex + 1}/2</p>
+      <h2 class="section-title">${escapeHtml(decision.choice)}</h2>
+      <div class="consequence">${escapeHtml(formatImpact(decision.impact))}</div>
+      ${hasSeason ? `
         <div class="event-card season-review">
-          <h3>Bilan de la saison · \${escapeHtml(lastSeason.clubName)}</h3>
-          <p><strong>Résumé de la saison</strong><br>\${escapeHtml(review.summary)}</p>
-          <p>\${lastSeason.appearances} matchs joués sur \${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · \${lastSeason.starts} titularisations · \${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
-          <p><strong>Statut dans le groupe :</strong> \\${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
-          \${lastSeason.injury ? `<p><strong>Infirmerie :</strong> \${escapeHtml(lastSeason.injury.type)} · \${lastSeason.injury.weeks} semaine(s) estimée(s) · \${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
-          <p>\${lastSeason.goals} buts · \${lastSeason.assists} passes décisives · note \${lastSeason.rating}/99</p>
-          <p><strong>Point fort</strong><br>\${escapeHtml(review.strength)}</p>
-          <p><strong>Point faible</strong><br>\${escapeHtml(review.weakness)}</p>
-          <p><strong>Axe d'amélioration</strong><br>\${escapeHtml(review.improvement)}</p>
-          \${lastSeason.skillGains?.length ? \`<p>Progression individuelle : \${escapeHtml(lastSeason.skillGains.join(" · "))}</p>\` : ""}
-          <p>\${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
+          <h3>Bilan de la saison · ${escapeHtml(lastSeason.clubName)}</h3>
+          <p><strong>Résumé de la saison</strong><br>${escapeHtml(review.summary)}</p>
+          <p>${lastSeason.appearances} matchs joués sur ${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · ${lastSeason.starts} titularisations · ${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
+          <p><strong>Statut dans le groupe :</strong> ${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
+          ${lastSeason.injury ? `<p><strong>Infirmerie :</strong> ${escapeHtml(lastSeason.injury.type)} · ${lastSeason.injury.weeks} semaine(s) estimée(s) · ${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
+          <p>${lastSeason.goals} buts · ${lastSeason.assists} passes décisives · note ${lastSeason.rating}/99</p>
+          <p><strong>Point fort</strong><br>${escapeHtml(review.strength)}</p>
+          <p><strong>Point faible</strong><br>${escapeHtml(review.weakness)}</p>
+          <p><strong>Axe d'amélioration</strong><br>${escapeHtml(review.improvement)}</p>
+          ${lastSeason.skillGains?.length ? `<p>Progression individuelle : ${escapeHtml(lastSeason.skillGains.join(" · "))}</p>` : ""}
+          <p>${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
         </div>
         <div class="event-card career-path">
           <h3>Quelle suite pour ta carrière ?</h3>
-          <p>\${escapeHtml(careerAdvice)}</p>
+          <p>${escapeHtml(careerAdvice)}</p>
           <p><strong>Option 1 — Rester dans ton club</strong><br>Tu conserves tes repères et tu peux essayer de gagner davantage de temps de jeu.</p>
-          \${opportunities.length ? opportunities.map(club => \`<p><strong>Option — Essai à \${escapeHtml(club.name)}</strong><br>\${escapeHtml(club.city)}, \${escapeHtml(club.country)} · \${escapeHtml(club.level)}. Le club évaluera ton niveau pendant l'essai.</p>\`).join("") : \`<p><strong>Autre piste</strong><br>Aucune invitation concrète n'est arrivée cette saison. Une demande d'observation dans un club supérieur pourra être envisagée lors des prochains choix si tes performances le justifient.</p>\`}
+          ${opportunities.length ? opportunities.map(club => `<p><strong>Option — Essai à ${escapeHtml(club.name)}</strong><br>${escapeHtml(club.city)}, ${escapeHtml(club.country)} · ${escapeHtml(club.level)}. Le club évaluera ton niveau pendant l'essai.</p>`).join("") : `<p><strong>Autre piste</strong><br>Aucune invitation concrète n'est arrivée cette saison. Une demande d'observation dans un club supérieur pourra être envisagée lors des prochains choix si tes performances le justifient.</p>`}
         </div>
-      \` : ""}
-      \${completedBoth && !hasSeason
-        ? \`<button class="primary-button" data-action="simulate-season">Simuler la saison</button>\`
+      ` : ""}
+      ${completedBoth && !hasSeason
+        ? `<button class="primary-button" data-action="simulate-season">Simuler la saison</button>`
         : decisionIndex === 0
-          ? \`<button class="primary-button" data-action="dialogue" data-index="1">Continuer</button>\`
+          ? `<button class="primary-button" data-action="dialogue" data-index="1">Continuer</button>`
           : hasSeason
-            ? \`<button class="primary-button" data-action="next-clubs">Choisir la suite de ma carrière</button>\`
-            : \`<button class="primary-button" data-action="decision" data-index="1">Voir le deuxième choix</button>\`}
-      \${lastSeason && lastSeason.age >= 16 ? \`<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade · \${escapeHtml(career.currentClub.name)}</h3><p>Recherche de photos vérifiées…</p></div>\` : ""}
+            ? `<button class="primary-button" data-action="next-clubs">Choisir la suite de ma carrière</button>`
+            : `<button class="primary-button" data-action="decision" data-index="1">Voir le deuxième choix</button>`}
+      ${lastSeason && lastSeason.age >= 16 ? `<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade · ${escapeHtml(career.currentClub.name)}</h3><p>Recherche de photos vérifiées…</p></div>` : ""}
     </section>
-  \`;
+  `;
   if (career.contract || career.freeAgent) {
     const card = document.createElement("div");
     card.className = "event-card contract-card";
