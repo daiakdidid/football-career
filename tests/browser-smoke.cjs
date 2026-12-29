@@ -212,7 +212,7 @@ const { chromium } = require("playwright");
     const secondAttributes = contrastCareer.player.attributes;
     if (!(Number(firstAttributes.control) > Number(secondAttributes.control) &&
           Number(secondAttributes.defending) > Number(firstAttributes.defending))) {
-      throw new Error("Les choix opposés n'ont pas créé de différence mesurable dans les attributs.");
+      throw new Error("Différences d'attributs insuffisantes : premier " + JSON.stringify({control:firstAttributes.control,defending:firstAttributes.defending,gains:finalCareer.seasons.map(x=>x.skillGains)}) + " ; second " + JSON.stringify({control:secondAttributes.control,defending:secondAttributes.defending,gains:contrastCareer.seasons.map(x=>x.skillGains)}));
     }
     if (contrastCareer.decisions[0].choice !== "Oser provoquer en un contre un" ||
         contrastCareer.decisions[1].choice !== "Gagner progressivement du temps de jeu") {
