@@ -1142,7 +1142,7 @@ const { chromium } = require("playwright");
         friendCode:code.startsWith("ZAP1-")&&decoded?.player?.name==="Robin Test"&&decoded.player.appearances===40};
     });
     if (viralFeaturesCheck.journey !== 5 || !viralFeaturesCheck.firstStep ||
-        !viralFeaturesCheck.professionalStep || viralFeaturesCheck.proAppearances !== 28 ||
+        !viralFeaturesCheck.professionalStep || viralFeaturesCheck.proAppearances !== 25 ||
         viralFeaturesCheck.rankingScore <= 0 || viralFeaturesCheck.transfer !== 1 ||
         viralFeaturesCheck.transferDestination !== "FC Exemple" || !viralFeaturesCheck.documentary ||
         !viralFeaturesCheck.friendCode) {
