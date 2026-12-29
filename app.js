@@ -494,13 +494,23 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     contactAge: extras.contactAge ?? null,
     trialChance: extras.trialChance ?? null,
     profileDescription: extras.profileDescription || null,
+    leagueInfo: extras.leagueInfo || findLeagueMembership(name, location.country),
     profile: extras.profile || gameData.clubProfiles?.[name] || null
   };
+}
+
+function findLeagueMembership(clubName, country) {
+  const countryLeagues = gameData.leagueDirectory?.[country] || [];
+  for (const league of countryLeagues) {
+    if (league.clubs.includes(clubName)) return league;
+  }
+  return null;
 }
 
 function getClubProfileDescription(career, club) {
   if (club.profileDescription) return club.profileDescription;
   const profile = club.profile || gameData.clubProfiles?.[club.name];
+  const leagueInfo = club.leagueInfo || findLeagueMembership(club.name, club.country);
   if (profile?.description) {
     const ageContext = career.age <= 10
       ? "À cet âge, l'essentiel reste l'apprentissage, le plaisir et l'adaptation au groupe."
@@ -510,6 +520,25 @@ function getClubProfileDescription(career, club) {
           ? "À l'approche du football senior, la concurrence et les perspectives de passage en équipe première deviennent déterminantes."
           : "Pour un joueur senior, le niveau de compétition et la place réellement disponible dans l'effectif priment sur le seul nom du club.";
     return `${profile.description} ${ageContext}`;
+  }
+  if (leagueInfo) {
+    const countryLabel = club.country === "Angleterre" ? "anglais" : "français";
+    const tierDescription = leagueInfo.tier === 1
+      ? "L'élite nationale : effectifs professionnels, exigences quotidiennes élevées et concurrence particulièrement dense. Pour un jeune, une place dans une équipe de catégorie ne signifie pas un accès rapide au groupe senior."
+      : leagueInfo.tier === 2
+        ? "Deuxième échelon professionnel : les clubs disposent d'un environnement senior exigeant, avec des trajectoires différentes entre candidats à la montée, clubs installés et équipes en reconstruction."
+        : leagueInfo.tier === 3 && club.country === "France"
+          ? "Première saison de la nouvelle Ligue 3 professionnelle fédérale (ancien National). Les projets, moyens et statuts des clubs peuvent être hétérogènes ; il faut distinguer le niveau du championnat de la structure de formation proposée."
+          : leagueInfo.tier === 3
+            ? "Troisième échelon professionnel anglais : championnat senior dense, avec une forte exigence physique et tactique. Le statut de joueur de l'équipe première dépendra de l'effectif et du recrutement."
+            : leagueInfo.tier === 4
+              ? "Quatrième échelon professionnel anglais : environnement senior professionnel, mais budgets et ambitions varient sensiblement d'un club à l'autre."
+              : leagueInfo.tier === 5
+                ? "Cinquième niveau national anglais : la National League réunit des clubs aux moyens et statuts variés, du professionnel au semi-professionnel. Les conditions d'entraînement et de contrat doivent être vérifiées club par club."
+                : "Sixième niveau anglais, organisé en deux groupes régionaux. Les structures sont majoritairement semi-professionnelles ou amateures, avec des ressources, horaires d'entraînement et possibilités de rémunération très variables.";
+    const status = leagueInfo.status ? ` Statut de la division : ${leagueInfo.status}.` : "";
+    const tierLabel = leagueInfo.tier === 1 ? "1er" : leagueInfo.tier === 2 ? "2e" : leagueInfo.tier === 3 ? "3e" : leagueInfo.tier === 4 ? "4e" : leagueInfo.tier === 5 ? "5e" : "6e";
+    return `${club.name} évolue en ${leagueInfo.division}, au ${tierLabel} niveau du football ${countryLabel}. ${tierDescription}${status} Le niveau de l'équipe de jeunes, les installations et les conditions d'accueil ne sont pas déduits automatiquement du championnat senior : ils doivent être confirmés pour ce club.`;
   }
   if (club.loanOffer) {
     return "Club d'accueil temporaire : l'intérêt de ce choix est d'obtenir du temps de jeu dans un autre environnement, sans rompre le lien avec ton club d'origine.";
@@ -588,7 +617,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
             </span>
             <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
             <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
-            ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles[club.name].source)}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
+            ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source)}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
             <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
             ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
           </button>
