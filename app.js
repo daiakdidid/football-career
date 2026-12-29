@@ -2719,14 +2719,20 @@ function getNewLegendaryMoments(career, season) {
     {id:"regular-starter",condition:regularStarter&&!previous.some(item=>Number(item.appearances||0)>=20&&Number(item.starts||0)/Math.max(1,Number(item.appearances||0))>=0.85&&Number(item.appearances||0)/Math.max(1,Number(item.totalTeamMatches||item.appearances||1))>=0.7),title:"Un titulaire incontournable",description:"Tu as débuté au moins 85 % de tes apparitions et participé à 70 % des matchs possibles. Tu es devenu un élément majeur de l'équipe.",icon:"🟢",rarity:"Rare",priority:55}
   ];
   const alreadyEarned=new Set((career.legendaryMoments||[]).map(item=>item.id));
-  const eligible=definitions.filter(item=>item.condition&&!alreadyEarned.has(item.id));
-  if(!eligible.length) return [];
-  const moment=eligible.sort((a,b)=>b.priority-a.priority)[0];
+  const currentEligible=definitions.filter(item=>item.condition&&!alreadyEarned.has(item.id)).map(item=>({
+    id:item.id,title:item.title,description:item.description,icon:item.icon,rarity:item.rarity,priority:item.priority,
+    age:Number(season.age||career.age||0),clubName:season.clubName||career.currentClub?.name||"Club non renseigné",year:season.year||""
+  }));
+  const pending=(career.pendingLegendaryMoments||[]).filter(item=>!alreadyEarned.has(item.id));
+  const combined=[...pending,...currentEligible];
+  const unique=[...new Map(combined.map(item=>[item.id,item])).values()].sort((a,b)=>Number(b.priority||0)-Number(a.priority||0));
+  if(!unique.length) return [];
+  const moment=unique[0];
+  career.pendingLegendaryMoments=unique.slice(1);
   return [{
-    id:moment.id,title:moment.title,description:moment.description,icon:moment.icon,
-    rarity:moment.rarity,age:Number(season.age||career.age||0),
-    clubName:season.clubName||career.currentClub?.name||"Club non renseigné",
-    year:season.year||""
+    id:moment.id,title:moment.title,description:moment.description,icon:moment.icon,rarity:moment.rarity,
+    age:Number(moment.age||season.age||career.age||0),clubName:moment.clubName||season.clubName||career.currentClub?.name||"Club non renseigné",
+    year:moment.year||season.year||""
   }];
 }
 window.getNewLegendaryMoments = getNewLegendaryMoments;
