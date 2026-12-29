@@ -595,6 +595,38 @@ window.FOOTBALL_GAME_DATA = {
     "Colchester United": {
       description: "Colchester United possède un programme d'académie qui vise à préparer les joueurs U18 à la transition vers des contrats post-formation. Le travail comprend des plans de développement individuels, un suivi multidisciplinaire et un accompagnement scolaire. Le club évolue en League Two ; la formation peut offrir une voie vers le football professionnel, mais les places et les contrats restent limités.",
       source: "https://irecruit.efl.com/vacancies/2388/lead-under-18-coach.html"
+    },
+    "Barnsley": {
+      description: "Fondé en 1887 sous le nom Barnsley St. Peter's, le club a rejoint la Football League en 1898 et joue à Oakwell. Il a atteint la finale de la FA Cup en 1910 puis remporté la compétition en 1912. Son identité est celle d'un club traditionnel du Yorkshire, avec une longue expérience des divisions professionnelles ; le parcours d'un jeune dépend toutefois des places disponibles dans sa filière de formation.",
+      source: "https://www.barnsleyfc.co.uk/club/history/through-the-years"
+    },
+    "Blackpool": {
+      description: "Blackpool est un club historique de la côte du Lancashire, installé à Bloomfield Road. Son identité est liée à la ville balnéaire et à son surnom de Seasiders. Le club a connu des périodes en première division et une victoire en FA Cup en 1953. Son académie dispose d'un encadrement structuré, notamment pour le développement spécifique des gardiens, mais l'accès aux équipes de jeunes reste sélectif.",
+      source: "https://irecruit.efl.com/popups/displayfile.aspx?StoredFilePathID=cFQIUhjDFuV4reO9GqFapA"
+    },
+    "Bradford City": {
+      description: "Fondé en 1903, Bradford City est un club du West Yorkshire qui joue à Valley Parade. Son histoire comprend le titre de champion de FA Cup en 1911, dans un contexte où le club évoluait alors en deuxième division. Le recrutement d'un jeune s'inscrit dans un bassin de football dense, avec plusieurs clubs professionnels et semi-professionnels dans la région.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Bromley": {
+      description: "Bromley est un club du sud-est de Londres fondé en 1892, longtemps ancré dans le football non-league avant son accession récente à l'EFL. Son arrivée en League One illustre une trajectoire de progression depuis les divisions semi-professionnelles. Le contexte de formation est celui d'un club en développement à ce niveau, différent des académies historiques des grands clubs londoniens.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Burton Albion": {
+      description: "Burton Albion, fondé en 1950, représente la ville de Burton-upon-Trent dans le Staffordshire. Le club s'est installé dans le football professionnel au XXIe siècle et joue au Pirelli Stadium. Son profil est celui d'une structure plus récente dans le paysage de l'EFL, avec un bassin de recrutement régional partagé avec plusieurs clubs des Midlands.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Cambridge United": {
+      description: "Cambridge United représente la ville universitaire de Cambridge et évolue à l'Abbey Stadium. Le club est issu d'une tradition locale de football et a rejoint le championnat professionnel après plusieurs décennies dans les divisions inférieures. Le recrutement d'un jeune s'effectue dans un environnement régional où les clubs professionnels voisins constituent une concurrence réelle.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Doncaster Rovers": {
+      description: "Fondé en 1879, Doncaster Rovers est un club du South Yorkshire qui joue à l'Eco-Power Stadium. Il a alterné entre les divisions professionnelles et le football non-league au fil de son histoire. Cette trajectoire en fait un club professionnel régional, où la progression vers l'équipe première dépend de la concurrence interne et des besoins sportifs.",
+      source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Huddersfield Town": {
+      description: "Fondé en 1908, Huddersfield Town a marqué l'histoire du football anglais en remportant trois championnats consécutifs de première division entre 1924 et 1926. Le club a également remporté la FA Cup en 1922. Son académie s'inscrit dans une tradition professionnelle ancienne du Yorkshire, mais l'accès à ses groupes de formation reste soumis à la détection et aux critères sportifs.",
+      source: "https://fchd.info/HUDDERST.HTM"
     }
   },
   accreditedTrainingCenters: {
