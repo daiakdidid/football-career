@@ -1363,6 +1363,86 @@ window.FOOTBALL_GAME_DATA = {
     "Venezia": {
       description: "Fondé en 1907, Venezia FC est le club emblématique de la lagune, avec une histoire marquée par plusieurs fusions, changements de nom et retours en Serie A. Sa situation géographique particulière et son identité locale en font une structure distincte. Le club recrute dans le nord-est italien, en concurrence avec Udinese, Verona et les grands centres du nord.",
       source: "https://www.veneziafc.it/"
+    },
+    "Arezzo": {
+      description: "Fondé en 1923, l'US Arezzo représente la ville toscane d'Arezzo et joue au stade Città di Arezzo. Le club a longtemps évolué entre Serie B et les divisions inférieures, avec plusieurs périodes de reconstruction. Son retour en Serie B en 2026-2027 marque une étape majeure pour une structure régionale qui doit composer avec la concurrence de clubs toscans mieux établis.",
+      source: "https://www.ssarezzo.it/"
+    },
+    "Ascoli": {
+      description: "Fondé en 1898, Ascoli Calcio est un club historique des Marches, dont l'équipe première a longtemps évolué en Serie A et Serie B. Le club est associé au stade Cino e Lillo Del Duca et à une forte identité locale. Sa présence en Serie B offre un cadre professionnel reconnu, mais les possibilités de formation sont conditionnées par le niveau et les besoins des équipes de jeunes.",
+      source: "https://www.ascolicalcio1898.it/"
+    },
+    "Avellino": {
+      description: "Fondé en 1912, l'US Avellino est le club majeur de la province d'Avellino en Campanie. Il a connu une période remarquable en Serie A dans les années 1980, puis plusieurs saisons de reconstruction. Son bassin de recrutement couvre l'intérieur de la Campanie, mais il reste en concurrence avec Naples, Salernitana et Benevento pour attirer les meilleurs jeunes.",
+      source: "https://www.usavellino1912.com/"
+    },
+    "Benevento": {
+      description: "Fondé en 1929, Benevento Calcio est un club de Campanie qui a atteint la Serie A pour la première fois en 2017. Son ascension récente s'est appuyée sur des investissements et une organisation professionnelle renforcée. Il représente une structure ambitieuse du sud de l'Italie, mais l'accès à ses groupes de formation dépend d'une sélection réelle et de la concurrence locale.",
+      source: "https://www.beneventocalcio.club/"
+    },
+    "Carrarese": {
+      description: "Fondée en 1908, la Carrarese est le club de la ville de Carrare, en Toscane, connue pour ses carrières de marbre. Le club a passé l'essentiel de son histoire dans les divisions inférieures avant son retour en Serie B en 2024. Sa dimension est celle d'un club professionnel régional, où les opportunités peuvent être plus accessibles qu'au sein des géants toscans, sans être garanties.",
+      source: "https://www.carraresecalcio1908.it/"
+    },
+    "Catanzaro": {
+      description: "Fondé en 1929, l'US Catanzaro est un club historique de Calabre, qui a disputé plusieurs saisons en Serie A dans les années 1970 et 1980. Il possède une base de supporters importante et représente une place forte du sud. Sa formation peut attirer des joueurs de toute la Calabre, mais le recrutement reste concurrentiel avec Cosenza, Crotone et les autres clubs régionaux.",
+      source: "https://www.uscatanzaro1929.com/"
+    },
+    "Cesena": {
+      description: "Fondé en 1940, le Cesena FC est un club d'Émilie-Romagne qui a connu plusieurs passages en Serie A et une longue histoire en Serie B. Après une liquidation en 2018, le club a été relancé sous une nouvelle structure et a retrouvé progressivement le football professionnel. Son ancrage local et sa tradition de formation en font une structure importante de la Romagne.",
+      source: "https://www.cesenafc.com/"
+    },
+    "Cremonese": {
+      description: "Fondée en 1903, l'US Cremonese est un club historique de Lombardie, avec plusieurs périodes en Serie A et une finale de Coupe d'Italie en 1987. Son retour dans l'élite en 2025 puis son parcours en Serie B illustrent les fluctuations d'un club professionnel de taille moyenne. Il recrute dans une région très dense en clubs, notamment autour de Milan, Bergame et Brescia.",
+      source: "https://uscremonese.it/"
+    },
+    "Empoli": {
+      description: "Fondé en 1920, Empoli FC est reconnu pour sa politique de formation et sa capacité à lancer de jeunes joueurs en équipe première. Le club toscan a connu plusieurs périodes en Serie A et s'appuie sur un bassin de recrutement régional très actif. Sa structure est particulièrement intéressante pour les jeunes, mais la sélection reste stricte et le temps de jeu doit se gagner.",
+      source: "https://empolifc.com/"
+    },
+    "Hellas Verona": {
+      description: "Fondé en 1903, Hellas Verona est un club historique de Vénétie, champion d'Italie en 1985. Il joue au stade Bentegodi et partage la ville avec Chievo historiquement, tout en recrutant dans un vaste bassin du nord-est. Sa structure professionnelle offre des possibilités de formation, mais la concurrence avec Venezia, Vicenza et les clubs lombards est réelle.",
+      source: "https://www.hellasverona.it/"
+    },
+    "Juve Stabia": {
+      description: "Fondée en 1907, la Juve Stabia représente Castellammare di Stabia, près de Naples. Le club a longtemps évolué dans les divisions inférieures avant de s'installer en Serie B grâce à plusieurs promotions récentes. Son bassin de recrutement est marqué par la proximité du Napoli, de Salernitana et d'Avellino, qui attirent également les jeunes talents de Campanie.",
+      source: "https://www.ssjuvestabia.it/"
+    },
+    "L.R. Vicenza": {
+      description: "Le club actuel est issu de la relance de Vicenza après les difficultés de l'ancien Vicenza Calcio, dont l'histoire remontait à 1902 et comprenait une Coupe d'Italie en 1997. Il représente une place forte de Vénétie et joue au stade Romeo Menti. Son histoire professionnelle et son bassin régional en font une structure de formation reconnue, mais la concurrence avec Verona, Venezia et les clubs lombards est importante.",
+      source: "https://www.lrvicenza.net/"
+    },
+    "Mantova": {
+      description: "Fondé en 1911, le Mantova 1911 est un club de Lombardie qui a connu plusieurs périodes en Serie B et une brève apparition en Serie A dans les années 1960. Après une nouvelle reconstruction, il a retrouvé le deuxième niveau en 2024. Sa structure professionnelle est de dimension moyenne, avec un recrutement régional soumis à la concurrence de Cremonese, Brescia et des clubs de l'axe du Pô.",
+      source: "https://www.mantova1911.club/"
+    },
+    "Modena": {
+      description: "Fondé en 1912, le Modena FC est un club historique d'Émilie-Romagne, qui a disputé de nombreuses saisons en Serie A et Serie B. Il joue au stade Alberto Braglia et bénéficie d'un bassin régional riche en clubs professionnels. Son centre de formation doit se démarquer dans un environnement où Bologna, Parma, Sassuolo et Reggiana recrutent également.",
+      source: "https://modenacalcio.com/"
+    },
+    "Padova": {
+      description: "Fondé en 1910, le Calcio Padova est un club historique de Vénétie, finaliste de la Coupe d'Italie en 1967 et longtemps présent en Serie A et Serie B. Son retour en Serie B en 2026-2027 lui donne une nouvelle visibilité nationale. Le club recrute dans une région où Venezia, Vicenza, Verona et les clubs de l'aire de Milan sont également actifs.",
+      source: "https://www.padovacalcio.it/"
+    },
+    "Palermo": {
+      description: "Fondé en 1900, le Palermo FC est le club majeur de Sicile et a connu plusieurs périodes en Serie A, notamment au milieu des années 2000. Après plusieurs changements de structure juridique et une relance en 2019, le club s'est reconstruit autour d'un projet professionnel ambitieux. Son bassin insulaire est important, mais les déplacements et l'éloignement du continent structurent le recrutement.",
+      source: "https://www.palermofc.com/"
+    },
+    "Pisa": {
+      description: "Fondé en 1909, le Pisa Sporting Club est un club historique de Toscane, qui a disputé plusieurs saisons en Serie A et connu des campagnes européennes dans les années 1980. Il joue à l'Arena Garibaldi et bénéficie d'un bassin universitaire et urbain important. Sa formation est en concurrence avec Empoli, Fiorentina et les autres clubs toscans.",
+      source: "https://pisasportingclub.com/"
+    },
+    "Sampdoria": {
+      description: "Fondée en 1946 par la fusion de Sampierdarenese et Andrea Doria, la Sampdoria est l'un des clubs majeurs de Gênes, championne d'Italie en 1991 et finaliste de la Coupe des champions en 1992. Après une période de difficultés sportives et financières, elle évolue en Serie B en 2026-2027. Son histoire et son bassin ligure restent attractifs, mais la stabilité sportive est un facteur à prendre en compte.",
+      source: "https://www.sampdoria.it/"
+    },
+    "Südtirol": {
+      description: "Le FC Südtirol a été fondé en 1974 à Bressanone et s'est installé à Bolzano en 2000. Il est devenu le principal club professionnel du Haut-Adige et a atteint la Serie B en 2022 pour la première fois. Son environnement bilingue et son bassin alpin lui donnent un profil particulier dans le football italien. Le club privilégie un développement progressif et un recrutement ciblé.",
+      source: "https://www.fc-suedtirol.com/"
+    },
+    "Virtus Entella": {
+      description: "Fondée en 1914, la Virtus Entella représente Chiavari, en Ligurie. Le club a progressé des divisions régionales jusqu'à la Serie B, qu'il a découverte en 2014, avant plusieurs relégations et retours. Sa dimension est celle d'une structure professionnelle locale, avec un bassin de recrutement limité par la géographie côtière et la concurrence de la Sampdoria et du Genoa.",
+      source: "https://www.entella.it/"
     }
   },
   accreditedTrainingCenters: {
