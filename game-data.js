@@ -1847,6 +1847,86 @@ window.FOOTBALL_GAME_DATA = {
     "SD Eibar": {
       description: "Fondé en 1940, la SD Eibar représente une petite ville du Gipuzkoa et a atteint la Liga en 2014, où elle a évolué pendant sept saisons. Son parcours est souvent cité comme celui d'un club de petite commune capable de se maintenir au plus haut niveau grâce à une organisation rigoureuse. Sa formation recrute dans un bassin basque très concurrentiel.",
       source: "https://www.sdeibar.com/"
+    },
+    "AD Mérida": {
+      description: "L'AD Mérida est le club actuel de la capitale d'Estrémadure, créé en 2013 après la disparition du précédent CP Mérida. Il a repris une partie de l'identité footballistique de la ville et a progressé dans les divisions nationales jusqu'à la Primera Federación. Son bassin de recrutement couvre l'Estrémadure, avec des moyens et une exposition inférieurs à ceux des grands clubs professionnels.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Arenas Club": {
+      description: "Fondé en 1909 à Getxo, l'Arenas Club est l'une des institutions historiques du football basque. Il a remporté la Coupe d'Espagne en 1919 et participé aux premières saisons de Liga. Le club évolue aujourd'hui dans les divisions nationales non professionnelles, avec une identité locale ancienne et un bassin de recrutement partagé avec l'Athletic Club, la Real Sociedad et les autres structures de Biscaye.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Athletic Club B": {
+      description: "L'Athletic Club B, ou Bilbao Athletic, est l'équipe réserve de l'Athletic Club et constitue une étape majeure de la filière de Lezama. La politique de recrutement du club étant centrée sur les joueurs basques ou formés dans le territoire, la sélection est particulièrement spécifique. L'équipe réserve permet aux jeunes d'affronter des seniors, mais l'accès passe presque toujours par l'académie du club.",
+      source: "https://www.athletic-club.eus/"
+    },
+    "Barakaldo CF": {
+      description: "Fondé en 1917, le Barakaldo CF est un club historique de Biscaye, basé dans la zone industrielle du Grand Bilbao. Il a longtemps évolué dans les divisions nationales et possède une forte identité locale. Sa proximité avec l'Athletic Club et plusieurs structures basques rend le recrutement concurrentiel, mais il constitue une voie importante pour les joueurs de la région.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "CD Coria": {
+      description: "Le CD Coria représente la ville de Coria, dans la province de Cáceres, et s'est développé dans le football régional d'Estrémadure. Sa présence en Primera Federación en 2026-2027 marque un palier important pour une structure locale qui évoluait jusqu'ici principalement dans les divisions inférieures. Le recrutement reste fortement lié au bassin régional et aux besoins de l'équipe.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "CD Extremadura": {
+      description: "Le CD Extremadura représente Almendralejo et reprend une tradition footballistique locale marquée par l'ancien CF Extremadura, qui a disputé la Liga à la fin des années 1990. La structure actuelle est issue d'une relance récente du football de la ville et a progressé rapidement jusqu'au troisième niveau. Il faut distinguer le projet actuel de l'ancien club disparu et juger ses moyens à partir de sa situation présente.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "CD Lugo": {
+      description: "Fondé en 1953, le CD Lugo est le club principal de la ville de Lugo, en Galice. Il a passé de nombreuses saisons en Segunda División et représente un bassin régional où les clubs de La Corogne, Vigo et Ferrol sont également actifs. Après sa relégation, le club évolue en Primera Federación en 2026-2027 et cherche à retrouver le football professionnel de deuxième niveau.",
+      source: "https://www.cdlugo.com/"
+    },
+    "CD Mirandés": {
+      description: "Fondé en 1927, le CD Mirandés représente Miranda de Ebro, dans la province de Burgos. Le club s'est fait connaître par ses parcours en Coupe du Roi, notamment sa demi-finale en 2012, et par plusieurs saisons en Segunda. Son retour en Primera Federación en 2026-2027 marque une nouvelle étape pour une structure de petite ville qui a déjà démontré sa capacité à rivaliser au niveau national.",
+      source: "https://www.cdmirandes.com/"
+    },
+    "CP Cacereño": {
+      description: "Fondé en 1919, le CP Cacereño est un club historique de Cáceres, en Estrémadure. Il a évolué de nombreuses saisons dans les divisions nationales et représente l'un des principaux pôles de football de la région. Son bassin de recrutement est moins dense que celui des grandes métropoles espagnoles, ce qui lui donne un rôle important dans le développement des joueurs locaux.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Cultural y Deportiva Leonesa": {
+      description: "Fondée en 1923, la Cultural y Deportiva Leonesa est le club historique de León. Elle a connu plusieurs passages en Segunda División et une période en Segunda B, avec une forte identité régionale. Son retour en Primera Federación en 2026-2027 l'inscrit dans un championnat national exigeant, où la concurrence pour les jeunes joueurs vient notamment des clubs de Castille-et-León et du nord de l'Espagne.",
+      source: "https://www.cydleonesa.com/"
+    },
+    "Pontevedra CF": {
+      description: "Fondé en 1941, le Pontevedra CF est un club historique de Galice, qui a connu une période marquante en Primera División dans les années 1960. Il possède une identité locale forte et un bassin de recrutement galicien, en concurrence avec le Deportivo, le Celta et le Racing de Ferrol. Le club représente une structure de troisième niveau où les jeunes doivent gagner leur place face à des joueurs expérimentés.",
+      source: "https://www.pontevedracf.com/"
+    },
+    "Racing de Ferrol": {
+      description: "Fondé en 1919, le Racing de Ferrol est un club historique de Galice, qui a longtemps évolué en Segunda División et a retrouvé ce niveau en 2023. Son implantation dans le nord de la région lui donne un bassin de recrutement spécifique, distinct de Vigo et La Corogne. Sa présence en Primera Federación en 2026-2027 correspond à un nouveau cycle après plusieurs saisons professionnelles.",
+      source: "https://www.racingclubferrol.net/"
+    },
+    "RC Deportivo Fabril": {
+      description: "Deportivo Fabril est l'équipe réserve du RC Deportivo de La Coruña. Elle sert de passerelle entre les catégories de formation du club galicien et le football senior, avec un effectif composé de joueurs en développement. Elle n'est pas une équipe première indépendante : l'accès passe principalement par l'académie du Deportivo et les besoins définis par le staff professionnel.",
+      source: "https://www.rcdeportivo.es/"
+    },
+    "Real Avilés Industrial": {
+      description: "Le Real Avilés Industrial est un club historique des Asturies, dont les origines remontent à 1903 et qui a connu plusieurs saisons dans les divisions nationales. Son identité est liée à la ville industrielle d'Avilés et au stade Román Suárez Puerta. Il évolue dans un bassin régional où le Sporting de Gijón et le Real Oviedo captent également les meilleurs jeunes.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Real Unión Club": {
+      description: "Fondé en 1915 à Irun, le Real Unión est l'un des clubs historiques du Pays basque. Il a remporté quatre Coupes d'Espagne et faisait partie des clubs fondateurs de la Liga en 1929. Son histoire est prestigieuse, mais son niveau actuel est celui de la Primera Federación. Il évolue dans un bassin frontalier où la Real Sociedad, l'Athletic Club et les clubs français voisins sont également présents.",
+      source: "https://www.reunionclub.com/"
+    },
+    "SD Ponferradina": {
+      description: "Fondée en 1922, la SD Ponferradina représente Ponferrada et la région du Bierzo, dans la province de León. Le club a passé plusieurs saisons en Segunda División et possède une base de supporters importante pour sa taille. Après son retour en Primera Federación en 2026-2027, il cherche à retrouver le deuxième niveau, avec un recrutement régional et national.",
+      source: "https://www.sdponferradina.com/"
+    },
+    "UD Logroñés": {
+      description: "L'UD Logroñés a été fondée en 2009 pour représenter la ville de Logroño après les difficultés de l'ancien CD Logroñés. Le club a progressé jusqu'à la Segunda División en 2020, avant de redescendre et de reconstruire son projet. Sa présence en Primera Federación en 2026-2027 en fait un acteur important du football de La Rioja, sans continuité juridique avec l'ancien club.",
+      source: "https://www.udlogrones.com/"
+    },
+    "UD Ourense": {
+      description: "L'Unión Deportiva Ourense a été créée en 2014 par des supporters après la disparition du CD Ourense. Le club a gravi progressivement les divisions régionales et nationales pour atteindre la Primera Federación en 2026-2027. Son modèle communautaire et son ancrage local sont centraux. Il faut distinguer l'entité actuelle du club historique disparu, même si elle revendique la continuité de la tradition footballistique de la ville.",
+      source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+    },
+    "Unionistas de Salamanca": {
+      description: "Fondé en 2013 par des supporters après la disparition de l'UD Salamanca, Unionistas de Salamanca est un club à propriété et fonctionnement communautaires. Il a progressé rapidement depuis les divisions régionales jusqu'à la Primera Federación. Son identité populaire est forte et sa structure est différente de celle d'un club professionnel classique, avec une relation étroite entre l'équipe et ses membres.",
+      source: "https://www.unionistascf.com/"
+    },
+    "Zamora CF": {
+      description: "Fondé en 1969, le Zamora CF représente la ville de Zamora, en Castille-et-León. Le club a connu plusieurs campagnes en Segunda B et s'est installé dans les compétitions nationales non professionnelles. Sa présence en Primera Federación en 2026-2027 marque une étape importante pour une structure régionale qui recrute dans un bassin partagé avec Salamanque, León et Valladolid.",
+      source: "https://www.zamoracf.es/"
     }
   },
   accreditedTrainingCenters: {
