@@ -2691,54 +2691,43 @@ function renderStoryEventPanel(season) {
 function getNewLegendaryMoments(career, season) {
   if (!career || !season) return [];
   const previous = career.seasons || [];
-  const priorAppearances = previous.reduce((sum, item) => sum + Number(item.appearances || 0), 0);
-  const priorGoals = previous.reduce((sum, item) => sum + Number(item.goals || 0), 0);
-  const priorAssists = previous.reduce((sum, item) => sum + Number(item.assists || 0), 0);
-  const priorStarts = previous.reduce((sum, item) => sum + Number(item.starts || 0), 0);
-  const priorSeniorAppearances = previous.reduce((sum, item) =>
-    sum + (Number(item.age || 0) >= 18 ? Number(item.appearances || 0) : 0), 0);
-  const appearances = priorAppearances + Number(season.appearances || 0);
-  const goals = priorGoals + Number(season.goals || 0);
-  const assists = priorAssists + Number(season.assists || 0);
-  const starts = priorStarts + Number(season.starts || 0);
-  const playedBefore = priorAppearances > 0;
-  const scoredBefore = priorGoals > 0;
-  const assistedBefore = priorAssists > 0;
-  const startedBefore = priorStarts > 0;
-  const seniorNow = Number(season.age || 0) >= 18 && Number(season.appearances || 0) > 0;
-  const referenceSeason = Number(season.rating || 0) >= 75 && Number(season.appearances || 0) >= 12;
-  const regularStarter = Number(season.appearances || 0) >= 16 &&
-    Number(season.starts || 0) / Math.max(1, Number(season.appearances || 0)) >= 0.75 &&
-    Number(season.appearances || 0) / Math.max(1, Number(season.totalTeamMatches || season.appearances || 1)) >= 0.6;
+  const priorAppearances = previous.reduce((sum,item)=>sum+Number(item.appearances||0),0);
+  const priorGoals = previous.reduce((sum,item)=>sum+Number(item.goals||0),0);
+  const priorAssists = previous.reduce((sum,item)=>sum+Number(item.assists||0),0);
+  const priorStarts = previous.reduce((sum,item)=>sum+Number(item.starts||0),0);
+  const appearances = priorAppearances + Number(season.appearances||0);
+  const goals = priorGoals + Number(season.goals||0);
+  const assists = priorAssists + Number(season.assists||0);
+  const starts = priorStarts + Number(season.starts||0);
+  const proBefore = previous.some(item=>item.professionalAppearance===true);
+  const proGoalBefore = previous.some(item=>item.professionalAppearance===true&&Number(item.goals||0)>0);
+  const referenceSeason = Number(season.rating||0)>=80 && Number(season.appearances||0)>=16;
+  const regularStarter = Number(season.appearances||0)>=20 &&
+    Number(season.starts||0)/Math.max(1,Number(season.appearances||0))>=0.85 &&
+    Number(season.appearances||0)/Math.max(1,Number(season.totalTeamMatches||season.appearances||1))>=0.7;
   const definitions = [
-    { id:"first-appearance", condition:!playedBefore && Number(season.appearances || 0)>0, title:"La première apparition", description:"Le premier match est une étape à part. Ton parcours a désormais une première ligne officielle.", icon:"⚽", rarity:"Premier pas" },
-    { id:"first-start", condition:!startedBefore && Number(season.starts || 0)>0, title:"La première titularisation", description:"Le staff te fait débuter. Tu ne découvres plus seulement le match depuis le banc : tu en fais partie dès le coup d’envoi.", icon:"👕", rarity:"Étape clé" },
-    { id:"first-goal", condition:!scoredBefore && Number(season.goals || 0)>0, title:"Le premier but", description:"Tu ouvres ton compteur. Le premier but reste un souvenir à part dans une carrière.", icon:"🥅", rarity:"Souvenir" },
-    { id:"first-assist", condition:!assistedBefore && Number(season.assists || 0)>0, title:"La première passe décisive", description:"Tu offres ton premier but à un partenaire. Une autre façon de laisser ton empreinte.", icon:"🎯", rarity:"Souvenir" },
-    { id:"50-appearances", condition:priorAppearances<50 && appearances>=50, title:"Le cap des 50 matchs", description:"Cinquante apparitions : tu construis une vraie expérience de compétition.", icon:"🏟️", rarity:"Régularité" },
-    { id:"100-appearances", condition:priorAppearances<100 && appearances>=100, title:"Le cap des 100 matchs", description:"Cent apparitions au compteur. La régularité devient une partie de ton identité.", icon:"🏆", rarity:"Grande étape" },
-    { id:"10-goals", condition:priorGoals<10 && goals>=10, title:"Les 10 buts en carrière", description:"Tu atteins la barre des dix réalisations. Ton efficacité s’inscrit dans la durée.", icon:"🔥", rarity:"Progression" },
-    { id:"25-goals", condition:priorGoals<25 && goals>=25, title:"Les 25 buts en carrière", description:"Vingt-cinq buts : tu confirmes que tes réalisations ne sont pas un simple accident.", icon:"🌟", rarity:"Grande étape" },
-    { id:"50-starts", condition:priorStarts<50 && starts>=50, title:"50 titularisations", description:"Tu as débuté cinquante rencontres. La confiance du staff s’est construite dans la durée.", icon:"👕", rarity:"Régularité" },
-    { id:"100-starts", condition:priorStarts<100 && starts>=100, title:"100 titularisations", description:"Cent fois choisi au coup d’envoi : tu as pris une place durable dans tes équipes.", icon:"🏅", rarity:"Grande étape" },
-    { id:"250-appearances", condition:priorAppearances<250 && appearances>=250, title:"Le cap des 250 matchs", description:"Deux cent cinquante apparitions : tu as traversé les saisons, les changements de club et les périodes difficiles.", icon:"🏟️", rarity:"Longévité" },
-    { id:"50-goals", condition:priorGoals<50 && goals>=50, title:"Les 50 buts en carrière", description:"Cinquante réalisations au fil des saisons. Un cap qui récompense la régularité devant le but.", icon:"🔥", rarity:"Grande étape" },
-    { id:"25-assists", condition:priorAssists<25 && assists>=25, title:"25 passes décisives", description:"Vingt-cinq fois, ta dernière passe a permis à un partenaire de marquer. Ton influence dépasse le simple but.", icon:"🎯", rarity:"Créateur" },
-    { id:"10-seasons", condition:previous.length<10 && previous.length+1>=10, title:"Dix saisons au compteur", description:"Une décennie de football, d’entraînements et de décisions. Ta carrière a déjà traversé de nombreux chapitres.", icon:"📖", rarity:"Longévité" },
-    { id:"first-senior-goal", condition:seniorNow && Number(season.goals || 0)>0 && !previous.some(item=>Number(item.age || 0)>=18 && Number(item.goals || 0)>0), title:"Premier but chez les seniors", description:"Tu marques pour la première fois au niveau senior. Un repère important dans un environnement plus exigeant.", icon:"⚽", rarity:"Nouveau palier" },
-    { id:"first-pro-goal", condition:season.professionalAppearance===true && Number(season.goals || 0)>0 && !previous.some(item=>item.professionalAppearance && Number(item.goals || 0)>0), title:"Premier but professionnel", description:"Tu trouves le chemin des filets dans une compétition disputée sous statut professionnel. Un souvenir qui compte.", icon:"🌟", rarity:"Moment majeur" },
-    { id:"senior-debut", condition:priorSeniorAppearances===0 && seniorNow, title:"Les premiers pas chez les seniors", description:"À partir de 18 ans, tu découvres la compétition senior. Le rythme et les exigences changent.", icon:"🧭", rarity:"Nouveau chapitre" },
-    { id:"professional-debut", condition:career.professional===true && Number(season.age || 0)>=18 && Number(season.appearances || 0)>0 && !previous.some(item=>item.professionalAppearance), title:"Les débuts professionnels", description:"Tu joues une saison sous statut professionnel. Une étape importante, acquise sur le terrain.", icon:"⭐", rarity:"Moment majeur" },
-    { id:"reference-season", condition:referenceSeason && !previous.some(item=>Number(item.rating || 0)>=75 && Number(item.appearances || 0)>=12), title:"Une saison référence", description:"Une note élevée confirmée par un vrai volume de matchs : tu signes une saison particulièrement aboutie.", icon:"💎", rarity:"Performance" },
-    { id:"regular-starter", condition:regularStarter && !previous.some(item=>Number(item.appearances || 0)>=16 && Number(item.starts || 0)/Math.max(1,Number(item.appearances || 0))>=0.75 && Number(item.appearances || 0)/Math.max(1,Number(item.totalTeamMatches || item.appearances || 1))>=0.6), title:"Tu t’installes comme titulaire", description:"Tu débutes la grande majorité de tes matchs sur une saison complète. Tu as gagné une place importante dans l’équipe.", icon:"🟢", rarity:"Statut confirmé" }
+    {id:"first-pro-goal",condition:season.professionalAppearance===true&&Number(season.goals||0)>0&&!proGoalBefore,title:"Premier but professionnel",description:"Tu marques pour la première fois dans une compétition disputée sous statut professionnel. Un moment rare, au terme d'un parcours qui t'a mené jusque-là.",icon:"🌟",rarity:"Moment exceptionnel",priority:100},
+    {id:"professional-debut",condition:career.professional===true&&Number(season.age||0)>=18&&Number(season.appearances||0)>0&&!proBefore,title:"Les débuts professionnels",description:"Tu fais tes premiers pas en compétition sous statut professionnel. Une étape que beaucoup de joueurs poursuivent sans jamais l'atteindre.",icon:"⭐",rarity:"Moment exceptionnel",priority:95},
+    {id:"250-appearances",condition:priorAppearances<250&&appearances>=250,title:"Le cap des 250 matchs",description:"Deux cent cinquante apparitions officielles : une longévité remarquable, construite saison après saison.",icon:"🏟️",rarity:"Très rare",priority:90},
+    {id:"500-appearances",condition:priorAppearances<500&&appearances>=500,title:"Le cap des 500 matchs",description:"Cinq cents apparitions au compteur. Tu as bâti une carrière d'une longévité exceptionnelle.",icon:"🏆",rarity:"Légendaire",priority:89},
+    {id:"50-goals",condition:priorGoals<50&&goals>=50,title:"Les 50 buts en carrière",description:"Cinquante buts inscrits au fil des saisons : une marque de régularité offensive qui mérite d'être célébrée.",icon:"🔥",rarity:"Très rare",priority:85},
+    {id:"100-goals",condition:priorGoals<100&&goals>=100,title:"Les 100 buts en carrière",description:"Cent buts en carrière. Tu as laissé une empreinte durable dans les défenses que tu as affrontées.",icon:"💯",rarity:"Légendaire",priority:84},
+    {id:"50-assists",condition:priorAssists<50&&assists>=50,title:"Les 50 passes décisives",description:"Cinquante dernières passes décisives : ton influence sur le jeu dépasse largement tes propres buts.",icon:"🎯",rarity:"Très rare",priority:80},
+    {id:"100-starts",condition:priorStarts<100&&starts>=100,title:"100 titularisations",description:"Cent fois choisi au coup d'envoi. Tu as gagné la confiance de plusieurs staffs dans la durée.",icon:"👕",rarity:"Rare",priority:70},
+    {id:"10-seasons",condition:previous.length<10&&previous.length+1>=10,title:"Dix saisons au compteur",description:"Dix saisons de football, de choix et de persévérance. Une carrière déjà riche en chapitres.",icon:"📖",rarity:"Rare",priority:65},
+    {id:"reference-season",condition:referenceSeason&&!previous.some(item=>Number(item.rating||0)>=80&&Number(item.appearances||0)>=16),title:"Une saison référence",description:"Une note d'au moins 80 confirmée par seize apparitions ou plus : une saison de très haut niveau.",icon:"💎",rarity:"Rare",priority:60},
+    {id:"regular-starter",condition:regularStarter&&!previous.some(item=>Number(item.appearances||0)>=20&&Number(item.starts||0)/Math.max(1,Number(item.appearances||0))>=0.85&&Number(item.appearances||0)/Math.max(1,Number(item.totalTeamMatches||item.appearances||1))>=0.7),title:"Un titulaire incontournable",description:"Tu as débuté au moins 85 % de tes apparitions et participé à 70 % des matchs possibles. Tu es devenu un élément majeur de l'équipe.",icon:"🟢",rarity:"Rare",priority:55}
   ];
-  const alreadyEarned = new Set((career.legendaryMoments || []).map(item => item.id));
-  return definitions.filter(item => item.condition && !alreadyEarned.has(item.id)).map(item => ({
-    id:item.id, title:item.title, description:item.description, icon:item.icon,
-    rarity:item.rarity, age:Number(season.age || career.age || 0),
-    clubName:season.clubName || career.currentClub?.name || "Club non renseigné",
-    year:season.year || ""
-  }));
+  const alreadyEarned=new Set((career.legendaryMoments||[]).map(item=>item.id));
+  const eligible=definitions.filter(item=>item.condition&&!alreadyEarned.has(item.id));
+  if(!eligible.length) return [];
+  const moment=eligible.sort((a,b)=>b.priority-a.priority)[0];
+  return [{
+    id:moment.id,title:moment.title,description:moment.description,icon:moment.icon,
+    rarity:moment.rarity,age:Number(season.age||career.age||0),
+    clubName:season.clubName||career.currentClub?.name||"Club non renseigné",
+    year:season.year||""
+  }];
 }
 window.getNewLegendaryMoments = getNewLegendaryMoments;
 
