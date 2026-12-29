@@ -1038,3 +1038,21 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .legendary-moments { padding: 12px; }
   .legendary-moment-card { gap: 8px; }
 }
+
+
+.legendary-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 7px 11px;
+  border: 1px solid #d6e5d9;
+  border-radius: 999px;
+  background: #f5faf6;
+  color: #17613a;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.legendary-share-button:hover { background: #e8f4eb; border-color: #9dc8a8; }
