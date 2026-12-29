@@ -833,3 +833,34 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Consistent hierarchy and spacing throughout every game screen */
+.screen > .eyebrow:first-of-type { margin-top: 2px; }
+.screen > .section-title { margin-bottom: 10px; }
+.screen > .subtitle { max-width: 48ch; }
+.screen > .event-card + .event-card,
+.screen > .career-card + .career-card { margin-top: 10px; }
+.club-list, .choice-list, .career-list { gap: 10px; }
+.club-button, .choice-button, .career-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.club-button > span:first-child { min-width: 0; }
+.club-button .level { flex: 0 0 auto; margin-left: 10px; }
+.event-card p + p, .career-card p + p { margin-top: 8px; }
+.field-hint, .club-meta, .review-next { line-height: 1.45; }
+.stats-grid { gap: 10px; }
+.stat { display: flex; flex-direction: column; justify-content: center; }
+.primary-button { margin-top: auto; }
+.screen > .primary-button:not(:first-child) { margin-top: 18px; }
+@media (max-width: 520px) {
+  .screen { gap: 0; }
+  .topbar { margin-bottom: 20px; }
+  .hero { min-height: 48dvh; }
+  .hero h1 { margin-bottom: 30px; }
+  .club-button { align-items: flex-start; }
+  .club-button .level { white-space: nowrap; }
+  .choice-button { min-height: 68px; }
+  .event-card, .career-card { padding: 14px; }
+}
