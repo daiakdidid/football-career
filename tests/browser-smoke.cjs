@@ -57,6 +57,20 @@ const { chromium } = require("playwright");
     await clubs.first().waitFor();
     if (await clubs.count() < 1) throw new Error("Aucun club proposé au départ.");
     await clubs.first().click();
+    const baselineProfile = await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem("football-career-v1"));
+      const career = state?.careers?.[0];
+      return {
+        talent: career.talent,
+        attributes: { ...career.player.attributes },
+        rating: career.stats.rating,
+        coachTrust: career.coachTrust,
+        position: career.player.position,
+        qualities: [...career.player.qualities],
+        currentClub: { ...career.currentClub },
+        location: { ...career.location }
+      };
+    });
 
     await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
@@ -146,6 +160,20 @@ const { chromium } = require("playwright");
     await page.getByRole("button", { name: "Générer mon départ" }).click();
     await page.locator(".club-button").first().waitFor();
     await page.locator(".club-button").first().click();
+    await page.evaluate(baseline => {
+      const state = JSON.parse(localStorage.getItem("football-career-v1"));
+      const career = state.careers.find(item => item.player?.lastName === "ProfilOppose");
+      career.talent = baseline.talent;
+      career.player.attributes = { ...baseline.attributes };
+      career.stats.rating = baseline.rating;
+      career.coachTrust = baseline.coachTrust;
+      career.player.position = baseline.position;
+      career.player.qualities = [...baseline.qualities];
+      career.currentClub = { ...baseline.currentClub };
+      career.location = { ...baseline.location };
+      career.developmentProfile = { focusCounts: {}, choicesTaken: 0 };
+      localStorage.setItem("football-career-v1", JSON.stringify(state));
+    }, baselineProfile);
 
     for (let seasonIndex = 0; seasonIndex < 3; seasonIndex += 1) {
       if (seasonIndex > 0) {
