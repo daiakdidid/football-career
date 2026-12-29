@@ -7,10 +7,10 @@ const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
 window.gameData = gameData;
 window.locations = locations;
 window.cityDirectory = cityDirectory;
-window.qualities = qualities;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
 const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure", "reflexes", "handling", "diving", "kicking", "command"];
 const qualities = ["Rapide", "Explosif", "Endurant", "Puissant", "Agile", "Technique", "Dribbleur", "Qualité de passe", "Vision du jeu", "Finition", "Sens du placement", "Jeu de tête", "Ambidextre", "Sang-froid", "Intelligent", "Vif d'esprit", "Observateur", "Leadership", "Polyvalent"];
+window.qualities = qualities;
 const qualityDescriptions = {
   "Rapide":"Vitesse de pointe sur les courses longues.",
   "Explosif":"Démarrages et changements de rythme.",
@@ -218,6 +218,35 @@ function getPositionAttributeWeights(position) {
     "Gardien": { reflexes: 0.28, handling: 0.22, diving: 0.18, positioning: 0.12, command: 0.10, kicking: 0.10 }
   };
   return profiles[position] || null;
+}
+
+function getPositionSpecialty(position, attributes = {}) {
+  const profiles = {
+    "Attaquant": [
+      {name:"Buteur",weights:{finishing:.28,positioning:.20,composure:.14,aerial:.12,power:.08,control:.08,pace:.06,acceleration:.04}},
+      {name:"Ailier",weights:{pace:.20,acceleration:.18,dribbling:.20,technique:.12,control:.10,passing:.08,vision:.07,finishing:.05}},
+      {name:"Attaquant de soutien",weights:{control:.14,passing:.16,vision:.18,technique:.14,finishing:.14,dribbling:.10,composure:.08,positioning:.06}}
+    ],
+    "Milieu": [
+      {name:"Meneur de jeu",weights:{vision:.25,passing:.25,technique:.14,control:.12,composure:.12,dribbling:.07,positioning:.05}},
+      {name:"Milieu récupérateur",weights:{defending:.22,stamina:.18,positioning:.18,power:.14,agility:.10,passing:.08,composure:.06,vision:.04}},
+      {name:"Relayeur",weights:{stamina:.18,passing:.16,vision:.14,control:.12,technique:.10,agility:.10,defending:.08,pace:.06,composure:.06}}
+    ],
+    "Défenseur": [
+      {name:"Défenseur central",weights:{defending:.24,positioning:.20,aerial:.16,power:.14,composure:.08,passing:.07,stamina:.06,control:.05}},
+      {name:"Latéral",weights:{pace:.18,stamina:.16,defending:.16,acceleration:.14,agility:.10,passing:.10,control:.08,vision:.04,dribbling:.04}}
+    ]
+  };
+  const options = profiles[position];
+  if (!options) return null;
+  const scored = options.map(profile => ({
+    ...profile,
+    score:Object.entries(profile.weights).reduce((sum,[key,weight]) =>
+      sum + Number(attributes[key] || 0) / 5 * weight,0)
+  })).sort((a,b) => b.score-a.score);
+  const gap = scored.length > 1 ? scored[0].score-scored[1].score : 0;
+  if (gap < 0.55) return {name:"Profil polyvalent",score:scored[0].score,gap,weights:getPositionAttributeWeights(position)};
+  return {...scored[0],gap};
 }
 
 function getPositionOverall(career) {
@@ -1470,6 +1499,7 @@ function renderAttributePanel(career) {
   const ratings = getAttributeRatings(career).sort((a, b) =>
     (positionWeights[b.key] || 0) - (positionWeights[a.key] || 0));
   const overall = getPositionOverall(career);
+  const specialty = getPositionSpecialty(position, career?.player?.attributes || {});
   const relevantRatings = ratings.filter(item => positionWeights[item.key]);
   const strongest = [...relevantRatings].sort((a, b) => b.raw - a.raw)[0] || ratings[0];
   const weakest = [...relevantRatings].sort((a, b) => a.raw - b.raw)[0] || ratings[ratings.length - 1];
@@ -1477,6 +1507,7 @@ function renderAttributePanel(career) {
     <div class="event-card attribute-panel" style="margin-top:8px">
       <h3>Profil du joueur · compétences sur 20</h3>
       <p><strong>${overall === null ? "Évaluation spécifique du gardien non disponible" : "Indice lié au poste (" + escapeHtml(position) + ") : " + overall + "/20"}</strong></p>
+      ${specialty ? "<p><strong>Profil dominant :</strong> " + escapeHtml(specialty.name) + (specialty.name === "Profil polyvalent" ? " · plusieurs rôles possibles" : " · qualités naturellement adaptées à ce rôle") + "</p>" : ""}
       <p class="field-hint">Les notes décrivent ton niveau actuel. L'indice du poste pondère davantage les qualités utiles à ton rôle : il ne remplace pas une note officielle de recruteur.</p>
       <div class="attribute-grid">
         ${ratings.map(item => `
@@ -1902,8 +1933,11 @@ function formatChoiceDetails(choice) {
 function getPositionSkillFit(position, attributes) {
   const profile = getPositionAttributeWeights(position);
   if (!profile) return 0;
-  const score = Object.entries(profile).reduce((sum, [key, weight]) =>
-    sum + Number(attributes[key] || 0) * weight, 0);
+  const specialty = getPositionSpecialty(position, attributes);
+  const weights = specialty?.weights || profile;
+  const generalScore = Object.entries(profile).reduce((sum,[key,weight]) => sum + Number(attributes[key] || 0)*weight,0);
+  const specialtyScore = Object.entries(weights).reduce((sum,[key,weight]) => sum + Number(attributes[key] || 0)*weight,0);
+  const score = generalScore * 0.72 + specialtyScore * 0.28;
   return clamp((score - 35) / 420, -0.035, 0.055);
 }
 
@@ -1944,7 +1978,8 @@ function buildSeasonReview(season, career) {
   else summary += " Le niveau de compétition et la constance des performances pèsent désormais davantage.";
 
   const strengths = [];
-  const positionWeights = getPositionAttributeWeights(position) || {};
+  const specialty = getPositionSpecialty(position, attributes);
+  const positionWeights = specialty?.weights || getPositionAttributeWeights(position) || {};
   const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid"};
   const relevantAttributes = Object.entries(positionWeights)
     .map(([key, weight]) => ({key, weight, value:Number(attributes[key] || 0)}))
@@ -1998,7 +2033,7 @@ function buildSeasonReview(season, career) {
   } else if (season.assists >= 4) {
     narrative += " Ta capacité à faire jouer les autres devient un élément identifiable de ton profil.";
   }
-  return {summary, strength, weakness, improvement, narrative};
+  return {summary, strength, weakness, improvement, narrative, specialty: specialty?.name || null};
 }
 
 function seasonResultScreen(careerId, decisionIndex) {
