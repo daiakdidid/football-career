@@ -52,6 +52,9 @@ const { chromium } = require("playwright");
     await page.locator("[data-quality]").nth(0).click();
     await page.locator("[data-quality]").nth(1).click();
     await page.getByRole("button", { name: "Générer mon départ" }).click();
+    await page.getByText("Test Navigateur", { exact: true }).waitFor();
+    if (!(await page.getByText(/vit à/).count())) throw new Error("La scène de départ ne raconte pas le lieu de vie du joueur.");
+    await page.getByRole("button", { name: "Découvrir les clubs disponibles" }).click();
 
     const clubs = page.locator(".club-button");
     await clubs.first().waitFor();
@@ -158,6 +161,7 @@ const { chromium } = require("playwright");
     await page.locator("[data-quality]").nth(0).click();
     await page.locator("[data-quality]").nth(1).click();
     await page.getByRole("button", { name: "Générer mon départ" }).click();
+    await page.getByRole("button", { name: "Découvrir les clubs disponibles" }).click();
     await page.locator(".club-button").first().waitFor();
     await page.locator(".club-button").first().click();
     await page.evaluate(baseline => {
