@@ -905,14 +905,15 @@ const { chromium } = require("playwright");
         handling: keeper.player.attributes.handling,
         count: ratings.length,
         hasReflexes: ratings.some(item => item.key === "reflexes"),
+        hasSelectedTechnique: ratings.some(item => item.key === "technique"),
         hasOutfieldFinishing: ratings.some(item => item.key === "finishing"),
         reflexTraining: training[0].choices.find(item => item.id === "keeper-reflexes")?.skills?.reflexes || 0,
         handlingTraining: training[0].choices.find(item => item.id === "keeper-handling")?.skills?.handling || 0
       };
     });
     if (!(goalkeeperProfile.overall > 0) || !(goalkeeperProfile.reflexes > 0) ||
-        !(goalkeeperProfile.handling > 0) || goalkeeperProfile.count !== 12 ||
-        !goalkeeperProfile.hasReflexes || goalkeeperProfile.hasOutfieldFinishing ||
+        !(goalkeeperProfile.handling > 0) || goalkeeperProfile.count !== 13 ||
+        !goalkeeperProfile.hasReflexes || !goalkeeperProfile.hasSelectedTechnique || goalkeeperProfile.hasOutfieldFinishing ||
         goalkeeperProfile.reflexTraining <= 0 || goalkeeperProfile.handlingTraining <= 0) {
       throw new Error("Le profil ou les entraînements spécifiques au gardien sont incomplets : " + JSON.stringify(goalkeeperProfile));
     }
