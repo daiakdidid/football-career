@@ -1182,6 +1182,10 @@ function clubSelectionScreen(careerId, firstClub = false) {
             `INVITATION — CENTRE DE FORMATION ${club.name}\\n\\nLe club souhaite te voir lors d'un essai après avoir suivi tes performances. Un essai ne garantit pas une place dans le centre.\\n\\nVeux-tu participer à cet essai ?`
           );
           if (!attendTrial) {
+            career.interests = career.interests.filter(item => item.id !== club.id);
+            career.lastTrialOutcome = { club: club.name, result: "declined", age: career.age };
+            career.updatedAt = new Date().toISOString();
+            saveState();
             showToast("Tu déclines l'essai. Tu restes dans ton club actuel.");
             return clubSelectionScreen(careerId, false);
           }
