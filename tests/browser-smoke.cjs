@@ -513,7 +513,17 @@ const { chromium } = require("playwright");
       await page.locator(".club-button").first().click();
       await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
       await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-      await page.locator('[data-choice^="train-"]').first().click();
+      const trainingChoice = page.locator('[data-choice^="train-"]').first();
+      // Les chapitres narratifs de début de saison peuvent précéder l'affichage
+      // des entraînements : le test les traverse au lieu de supposer un écran fixe.
+      for (let sceneStep = 0; sceneStep < 5; sceneStep += 1) {
+        if (await trainingChoice.isVisible().catch(() => false)) break;
+        const continueButton = page.getByRole("button", { name: "Continuer" });
+        if (!(await continueButton.isVisible().catch(() => false))) break;
+        await continueButton.click();
+      }
+      await trainingChoice.waitFor({ state: "visible", timeout: 5000 });
+      await trainingChoice.click();
       await page.getByRole("button", { name: "Continuer" }).click();
       await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
       await page.locator('[data-choice]').first().click();
