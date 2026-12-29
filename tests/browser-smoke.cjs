@@ -692,6 +692,7 @@ const { chromium } = require("playwright");
         highCeiling: getAttributePotential(highTalent, "pace"),
         fastCeiling: getAttributePotential(fastProfile, "pace"),
         baseCeiling: getAttributePotential({ talent: 50, player: { attributes: { pace: 40 }, qualities: [] } }, "pace"),
+        migratedStrengthCeiling: getAttributePotential({ talent: 50, player: { attributes: { pace: 40 }, qualities: ["Rapide"], attributePotential: { pace: 69 } } }, "pace"),
         cappedGain: calculateAttributeProgression(capped, "pace", 10, 12).gain,
         remaining: calculateAttributeProgression(capped, "pace", 10, 12).remaining,
         neutralOverall: getPositionOverall(neutral),
@@ -701,6 +702,7 @@ const { chromium } = require("playwright");
     });
     if (!(progressionModel.highCeiling > progressionModel.lowCeiling) ||
         !(progressionModel.fastCeiling > progressionModel.baseCeiling) ||
+        progressionModel.migratedStrengthCeiling !== 72 ||
         progressionModel.cappedGain !== 1 || progressionModel.remaining !== 1 ||
         !(progressionModel.attackerOverall > progressionModel.neutralOverall) ||
         !(progressionModel.goalkeeperOverall > 0)) {
