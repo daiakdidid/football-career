@@ -3149,6 +3149,30 @@ function getCareerStoryEventCandidates(career, previousSeason) {
   const available = (id, cooldown = 4) =>
     !history.some(item => item.id === id && Number(career.seasonNumber || 1) - Number(item.seasonNumber || 0) < cooldown);
   const candidates = [];
+  const trajectory = career.trajectory?.id || "classic";
+
+  // Chaque trajectoire reçoit des situations distinctes dès les premières saisons.
+  if (trajectory === "ambitious" && age >= 8 && age <= 13 &&
+      rating >= 60 && appearances >= 10 && participation >= 0.5 &&
+      available("trajectory-early-attention", 4)) {
+    candidates.push({ id: "trajectory-early-attention", title: "Les premières attentes",
+      text: "Tes qualités commencent à se voir dans les rencontres de jeunes. Le club envisage de te confronter à une opposition plus relevée, mais rien n'est acquis : tu dois continuer à progresser sans brûler les étapes.",
+      impact: { exposure: 2, confidence: 1, fatigue: 1 } });
+  }
+  if (trajectory === "classic" && age >= 8 && age <= 14 &&
+      appearances >= 12 && participation >= 0.65 && starterShare >= 0.5 &&
+      available("trajectory-steady-trust", 4)) {
+    candidates.push({ id: "trajectory-steady-trust", title: "La confiance se construit",
+      text: "Ton éducateur remarque surtout ta régularité. Tu n'es pas forcément le joueur le plus spectaculaire, mais tu réponds présent et tu comprends de mieux en mieux le jeu.",
+      impact: { coachTrust: 2, confidence: 1, awareness: 1 } });
+  }
+  if (trajectory === "atypical" && age >= 11 && age <= 16 &&
+      appearances >= 8 && participation >= 0.35 && rating >= 45 &&
+      available("trajectory-late-progress", 4)) {
+    candidates.push({ id: "trajectory-late-progress", title: "Un progrès que tout le monde ne voit pas",
+      text: "Tu n'es pas encore le joueur qui attire les regards. Mais ton éducateur remarque tes progrès dans les déplacements, les efforts et la compréhension des consignes. Il te propose un objectif individuel pour les prochains mois.",
+      impact: { training: 2, confidence: 1, coachTrust: 1 } });
+  }
 
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
     candidates.push({ id: "scout-observation", title: "Un recruteur prend des notes",
@@ -3192,14 +3216,28 @@ function getCareerStoryEventCandidates(career, previousSeason) {
 window.getCareerStoryEventCandidates = getCareerStoryEventCandidates;
 
 function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
-  if (randomValue > 0.14) return null;
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
-  return candidates.length ? randomItem(candidates) : null;
+  if (!candidates.length) return null;
+  const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
+  if (randomValue > (trajectoryEvent ? 0.3 : 0.14)) return null;
+  return randomItem(candidates);
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
 
 function getCareerStoryChoices(eventId) {
   const choices = {
+    "trajectory-early-attention": [
+      { id: "accept-higher-level", title: "Accepter de jouer plus haut", description: "Tu affrontes une opposition plus forte. Tu peux progresser plus vite, mais aussi perdre du temps de jeu.", impact: { exposure: 2, training: 1, fatigue: 1, playingTime: -1 } },
+      { id: "consolidate-first", title: "Consolider ta place actuelle", description: "Tu préfères continuer à jouer régulièrement avant de changer de niveau.", impact: { playingTime: 2, confidence: 1, recovery: 1 } }
+    ],
+    "trajectory-steady-trust": [
+      { id: "ask-more-responsibility", title: "Demander davantage de responsabilités", description: "Tu souhaites prendre progressivement plus de place dans le collectif.", impact: { coachTrust: 2, confidence: 1, playingTime: 1 } },
+      { id: "keep-learning", title: "Continuer à apprendre", description: "Tu privilégies les bases, l'écoute et la régularité.", impact: { training: 1, awareness: 1, recovery: 1 } }
+    ],
+    "trajectory-late-progress": [
+      { id: "follow-individual-plan", title: "Suivre le programme individuel", description: "Tu travailles tes points faibles avec patience. Les progrès seront graduels.", impact: { training: 2, confidence: 1, fatigue: 1 } },
+      { id: "focus-on-playing-time", title: "Chercher davantage de matchs", description: "Tu demandes à jouer plus souvent pour apprendre en compétition.", impact: { playingTime: 2, confidence: 1, recovery: 1 } }
+    ],
     "scout-observation": [
       { id: "request-feedback", title: "Demander un retour au recruteur", description: "Tu montres ton intérêt sans réclamer de promesse. Ton profil gagne en visibilité.", impact: { exposure: 2, confidence: 1 } },
       { id: "stay-focused", title: "Rester concentré sur ton club", description: "Tu privilégies la régularité et la récupération plutôt que de te disperser.", impact: { training: 1, recovery: 1 } }
