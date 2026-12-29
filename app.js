@@ -947,6 +947,13 @@ function buildSeasonChapterScene(career) {
       {speaker:playerName,line:"Je dois d'abord comprendre ce qu'on attend de moi et gagner la confiance du groupe."},
       {speaker:"Entraîneur",line:"Exactement. Ici, personne ne te doit du temps de jeu parce que tu as changé de club."}
     );
+  } else if (previous && Number(previous.clubTenure || 0) === 3 && previous.clubName === clubName) {
+    id += "-third-season-same-club";
+    lines.push(
+      {speaker:"Éducateur",line:"Tu entames ta quatrième saison ici. Tu connais les habitudes du club et les attentes du groupe, mais cela ne te donne aucun droit sur ta place."},
+      {speaker:playerName,line:"Je me sens plus à l'aise dans cet environnement. J'aimerais maintenant montrer que je peux apporter davantage à l'équipe."},
+      {speaker:"Entraîneur",line:"C'est justement le moment de franchir un cap : être plus régulier, aider les nouveaux à trouver leurs repères et rester exigeant avec toi-même."}
+    );
   } else if (previous?.injury) {
     id += "-injury";
     lines.push(
@@ -2326,8 +2333,21 @@ function simulateSeasonScreen(careerId) {
   if (!eventParts.length) {
     eventParts.push("Aucune proposition d'essai cette saison. Sans intérêt sportif concret d'un autre club, tu continues dans ton club actuel.");
   }
+  const currentClubId = career.currentClub.id;
+  const currentClubName = career.currentClub.name;
+  let consecutiveClubSeasons = 0;
+  for (let index = career.seasons.length - 1; index >= 0; index -= 1) {
+    const past = career.seasons[index];
+    const sameClub = currentClubId && past.clubId
+      ? past.clubId === currentClubId
+      : past.clubName === currentClubName;
+    if (!sameClub) break;
+    consecutiveClubSeasons += 1;
+  }
+  const clubTenure = consecutiveClubSeasons + 1;
   const season = {
     seasonNumber: career.seasonNumber,
+    clubTenure,
     year: `${career.year}-${career.year + 1}`,
     age,
     clubId: career.currentClub.id,
