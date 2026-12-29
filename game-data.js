@@ -116,7 +116,7 @@ window.FOOTBALL_GAME_DATA = {
       "ASC Batarelle": { minAge: 10, youthCompetition: "U13, U15, U16 Départemental 2 et U17 Régional recensés en 2026-2027 ; section féminine", reputation: 31, source: "https://monpetitclub.fr/clubs/asc-batarelle-12444/" },
       "FC Burel": { minAge: 10, youthCompetition: "U13, U14, U15 Régional, U16 Régional 1 et U17 National recensés en 2026-2027 ; section féminine", reputation: 42, source: "https://monpetitclub.fr/clubs/fc-burel-3578/" },
       "CA Gombertois": { minAge: 10, youthCompetition: "U13, U14, U15 et équipes féminines U14-U15 recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/ca-gombertois-232/" },
-      "FCL Malpassé": { minAge: 6, youthCompetition: "22 équipes recensées en 2026-2027, équipes jeunes, féminines et football d’animation ; U15 et U16 régionaux", reputation: 36, source: "https://monpetitclub.fr/clubs/fcl-malpasse-171891/" },
+      "FCL Malpassé": { minAge: 10, youthCompetition: "22 équipes recensées en 2026-2027, équipes jeunes, féminines et football d’animation ; U15 et U16 régionaux", reputation: 36, source: "https://monpetitclub.fr/clubs/fcl-malpasse-171891/" },
       "AS Flamants Merlan": { minAge: 10, youthCompetition: "Équipes U12 à U15 et football d’animation recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/as-flamants-merlan-199151/" },
       "FCB Les Olives": { minAge: 10, youthCompetition: "Équipes U12, U13, U15 et U16 recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/fcb-les-olives-183412/" },
       "SC Frais Vallon": { minAge: 10, youthCompetition: "Équipes U13 et U16 ; équipes féminines U13 et U15 ; seniors Départemental 1", reputation: 27, source: "https://monpetitclub.fr/clubs/sc-frais-vallon-20992/" },
@@ -129,7 +129,7 @@ window.FOOTBALL_GAME_DATA = {
       "Eoures Camoins Treille": { minAge: 10, youthCompetition: "Équipes U12, U14 et U16 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/eoures-camoins-treille-11295/" },
       "US Michelis": { minAge: 10, youthCompetition: "Équipes U12 à U16, seniors Départemental 3 et plusieurs équipes féminines recensées en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/us-michelis-4649/" },
       "Cam Phenix": { minAge: 10, youthCompetition: "Équipes U12, U14, U15 et vétérans recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/cam-phenix-200/" },
-      "Team Meteke LV": { minAge: 6, youthCompetition: "Équipes U12-U13 et football d’animation recensés en 2026-2027", reputation: 19, source: "https://monpetitclub.fr/clubs/team-meteke-lv-151221/" },
+      "Team Meteke LV": { minAge: 10, youthCompetition: "Équipes U12-U13 et football d’animation recensés en 2026-2027", reputation: 19, source: "https://monpetitclub.fr/clubs/team-meteke-lv-151221/" },
       "AS Belle de Mai": { minAge: 10, youthCompetition: "Équipes U12, U13 et U15 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-belle-de-mai-200757/" },
       "AS La Bombardiere": { minAge: 10, youthCompetition: "Équipes U12 et U14 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-la-bombardiere-25322/" },
       "Olympique Nord": { minAge: 10, youthCompetition: "Équipes U13, U14 et U15 recensées en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/olympique-nord-199003/" }
