@@ -445,7 +445,7 @@ const { chromium } = require("playwright");
 
     await page.getByRole("button", { name: "Entrer dans le vestiaire" }).click();
     await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-    await page.locator('[data-choice^="train-"]').first().click();
+    await page.locator('[data-choice]').first().click();
     await page.getByRole("button", { name: "Continuer" }).click();
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
     await page.locator('[data-choice="target-consistency"]').click();
