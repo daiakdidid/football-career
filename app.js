@@ -3315,6 +3315,11 @@ function simulateSeasonScreen(careerId) {
   let starts = Math.min(appearances, Math.round(appearances * startingRate));
   let substitutes = Math.max(0, appearances - starts);
   const position = career.player.position;
+  if (positionCompetitionPressure >= 0.12 && squadLevelGap > 0.04) {
+    eventParts.push("La concurrence est dense à ton poste et le niveau attendu dans ce club est élevé. Tu dois encore convaincre le staff pour gagner des titularisations.");
+  } else if (positionCompetitionPressure <= -0.04) {
+    eventParts.push("Le club semble avoir un besoin plus marqué à ton poste. C'est une opportunité, mais tes performances restent déterminantes.");
+  }
 
   // Blessures rares : fatigue et endurance modulent le risque, sans transformer chaque saison en épisode médical.
   const injuryRisk = clamp(0.035 + Math.max(0, effect("fatigue") - effect("recovery")) * 0.003 - Math.max(0, attributes.stamina - 40) * 0.00045 - Math.max(0, attributes.agility - 40) * 0.00012 - (traits.includes("Endurant") ? 0.006 : 0), 0.012, 0.085);
