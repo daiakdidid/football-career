@@ -245,6 +245,10 @@ window.FOOTBALL_GAME_DATA = {
       source: "https://ligue1.com/fr/articles/l1_article_5429-classement-centres-de-formation-2025-2026"
     }
   },
+  accreditedTrainingCenters: {
+    source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
+    clubs: ["AJ Auxerre","Amiens SC","Angers SCO","AS Monaco","AS Nancy-Lorraine","AS Saint-Etienne","Clermont Foot 63","Dijon FCO","En Avant Guingamp","ESTAC Troyes","FC Lorient","FC Metz","FC Nantes","FC Sochaux-Montbéliard","Le Havre AC","LOSC Lille","Montpellier-Hérault SC","OGC Nice","Olympique Lyonnais","Olympique de Marseille","Paris Football Club","Paris-Saint-Germain","Red Star","Racing Club de Lens","Racing Club de Strasbourg","SC Bastia","Stade Brestois","Stade Lavallois","Stade de Reims","Stade Malherbe de Caen","Stade Rennais FC","Toulouse FC","Valenciennes FC"]
+  },
   leagueDirectory: {
     season: "2026-2027",
     France: [
