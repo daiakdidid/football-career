@@ -2007,6 +2007,10 @@ window.FOOTBALL_GAME_DATA = {
     "Villarreal CF B": {
       description: "Villarreal CF B est l'équipe réserve du Villarreal CF et sert de passerelle entre son académie et l'équipe première. Le club a déjà évolué en Segunda División et participe à la formation de joueurs dans un championnat senior exigeant. Ce n'est pas une équipe indépendante : la sélection passe principalement par le centre de formation du Villarreal et les besoins du club professionnel.",
       source: "https://www.villarrealcf.es/"
+    },
+    "FC Andorra": {
+      description: "Fondé en 1942, le FC Andorra est un club de la Principauté d'Andorre qui évolue dans le système des compétitions espagnoles. Il a atteint la Segunda División en 2022 et représente un cas particulier par son implantation hors du territoire espagnol. Son recrutement est international et sa situation géographique, entre les Pyrénées et la Catalogne, influence les déplacements et l'organisation des jeunes.",
+      source: "https://www.fcandorra.com/"
     }
   },
   accreditedTrainingCenters: {
@@ -2041,7 +2045,7 @@ window.FOOTBALL_GAME_DATA = {
     ],
     Espagne: [
       { division: "Primera División", tier: 1, status: "professionnel", clubs: ["FC Barcelona","RCD Espanyol","Valencia CF","Levante UD","Villarreal CF","Elche CF","Deportivo de La Coruña","RC Celta de Vigo","Real Madrid","Atlético de Madrid","Rayo Vallecano","Getafe CF","Sevilla FC","Real Betis","Málaga CF","CA Osasuna","Racing de Santander","Athletic Club","Real Sociedad","Deportivo Alavés"], source: "https://rfef.es/sites/default/files/sanciones/RESOLUCION_2627_01_PROF20260716.pdf" },
-      { division: "Segunda División", tier: 2, status: "professionnel", clubs: ["CE Sabadell","Girona FC","CD Castellón","CD Eldense","RC Celta Fortuna","CD Leganés","UD Almería","Cádiz CF","Córdoba CF","Granada CF","Real Sporting de Gijón","Real Oviedo","RCD Mallorca","AD Ceuta","UD Las Palmas","CD Tenerife","Real Valladolid","Burgos CF","Albacete Balompié","Real Sociedad B","SD Eibar"], source: "https://rfef.es/sites/default/files/sanciones/RESOLUCION_2627_01_PROF20260716.pdf" },
+      { division: "Segunda División", tier: 2, status: "professionnel", clubs: ["CE Sabadell","Girona FC","CD Castellón","CD Eldense","RC Celta Fortuna","CD Leganés","UD Almería","Cádiz CF","Córdoba CF","Granada CF","Real Sporting de Gijón","Real Oviedo","RCD Mallorca","AD Ceuta","UD Las Palmas","CD Tenerife","Real Valladolid","Burgos CF","Albacete Balompié","Real Sociedad B","SD Eibar","FC Andorra"], source: "https://rfef.es/sites/default/files/sanciones/RESOLUCION_2627_01_PROF20260716.pdf" },
       { division: "Primera Federación", tier: 3, status: "non professionnel fédéral · structures variables", clubs: ["AD Mérida","Arenas Club","Athletic Club B","Barakaldo CF","CD Coria","CD Extremadura","CD Lugo","CD Mirandés","CP Cacereño","Cultural y Deportiva Leonesa","Pontevedra CF","Racing de Ferrol","RC Deportivo Fabril","Real Avilés Industrial","Real Unión Club","SD Ponferradina","UD Logroñés","UD Ourense","Unionistas de Salamanca","Zamora CF","AD Alcorcón","Águilas FC","Algeciras CF","Antequera CF","Atlético Madrileño","CD Teruel","CE Europa","CF Rayo Majadahonda","FC Cartagena","Gimnàstic de Tarragona","Hércules CF","Juventud de Torremolinos","Real Jaén CF","Real Madrid Castilla","Real Murcia","Real Zaragoza","SD Huesca","UD Ibiza","UE Sant Andreu","Villarreal CF B"], source: "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627" }
     ]
   },
