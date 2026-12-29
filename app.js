@@ -56,6 +56,7 @@ function ensureCareerShape(career) {
   career.decisionSets ||= {};
   career.pendingEffects ||= {};
   career.pendingSkillGains ||= {};
+  career.storyEvents ||= [];
   career.coachTrust = clamp(Number(career.coachTrust ?? 50), 0, 100);
   career.developmentProfile ||= { focusCounts: {}, choicesTaken: 0 };
   career.developmentProfile.focusCounts ||= {};
@@ -2553,6 +2554,54 @@ function getCareerPathAssessment(career, season) {
   };
 }
 
+function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
+  if (!career || !previousSeason || randomValue > 0.14) return null;
+  const age = Number(career.age || 0);
+  const rating = Number(previousSeason.rating || 0);
+  const appearances = Number(previousSeason.appearances || 0);
+  const totalMatches = Math.max(1, Number(previousSeason.totalTeamMatches || appearances));
+  const starts = Number(previousSeason.starts || 0);
+  const participation = appearances / totalMatches;
+  const starterShare = starts / Math.max(1, appearances);
+  const history = career.storyEvents || [];
+  const available = (id, cooldown = 4) =>
+    !history.some(item => item.id === id && Number(career.seasonNumber || 1) - Number(item.seasonNumber || 0) < cooldown);
+  const candidates = [];
+
+  if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
+    candidates.push({
+      id: "scout-observation", title: "Un recruteur prend des notes",
+      text: "Un observateur assiste à plusieurs de tes matchs. Il ne promet rien, mais ton nom entre dans son suivi.",
+      impact: { exposure: 3, confidence: 1 }
+    });
+  }
+  if (age >= 12 && appearances >= 8 && starterShare >= 0.65 && available("competition-arrival", 4)) {
+    candidates.push({
+      id: "competition-arrival", title: "Un concurrent arrive à ton poste",
+      text: "Le club accueille un joueur qui évolue au même poste. La hiérarchie va être remise en jeu à l'entraînement.",
+      impact: { playingTime: -3, confidence: -1 }
+    });
+  }
+  if (age >= 16 && rating >= 57 && appearances >= 12 &&
+      (career.currentClub?.academy || career.currentClub?.trainingCenterAccredited) &&
+      available("first-team-training", 5)) {
+    candidates.push({
+      id: "first-team-training", title: "Une séance avec les seniors",
+      text: "Le staff t'invite à découvrir une séance du groupe senior. C'est une observation, pas une promotion.",
+      impact: { exposure: 2, awareness: 1, fatigue: 1 }
+    });
+  }
+  if (age >= 13 && rating >= 50 && appearances >= 8 && participation < 0.4 && available("coach-review", 3)) {
+    candidates.push({
+      id: "coach-review", title: "Le coach veut te relancer",
+      text: "Malgré un temps de jeu limité, le staff apprécie ton travail. Une nouvelle occasion pourrait se présenter si tu restes régulier.",
+      impact: { playingTime: 2, confidence: 1, awareness: 1 }
+    });
+  }
+  return candidates.length ? randomItem(candidates) : null;
+}
+window.getCareerStoryEvent = getCareerStoryEvent;
+
 function simulateSeasonScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -2569,17 +2618,14 @@ function simulateSeasonScreen(careerId) {
   if (career.pendingPositionChange) {
     eventParts.push(`Après observation de tes qualités, le coach te fait essayer le poste de ${career.pendingPositionChange.to} (tu jouais ${career.pendingPositionChange.from}).`);
   }
-  if (Math.random() < 0.18) {
-    const eligibleEvents = (gameData.events || []).filter(event =>
-      !event.minAge || age >= event.minAge
-    );
-    const randomEvent = eligibleEvents.length ? randomItem(eligibleEvents) : null;
-    if (randomEvent) {
-      Object.entries(randomEvent.impact || {}).forEach(([key, value]) => {
-        career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
-      });
-      eventParts.push(`${randomEvent.title} : ${randomEvent.text}`);
-    }
+  const previousSeasonForEvent = career.seasons[career.seasons.length - 1] || null;
+  const storyEvent = getCareerStoryEvent(career, previousSeasonForEvent);
+  if (storyEvent) {
+    Object.entries(storyEvent.impact || {}).forEach(([key, value]) => {
+      career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
+    });
+    career.storyEvents.push({ id: storyEvent.id, seasonNumber: career.seasonNumber, age });
+    eventParts.push(`${storyEvent.title} : ${storyEvent.text}`);
   }
   const effects = career.pendingEffects;
   const effect = key => Number(effects[key] || 0);
