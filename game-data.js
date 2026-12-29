@@ -140,6 +140,35 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Melbourne", region: "Victoria", country: "Australie", clubs: ["Melbourne City", "Melbourne Victory", "South Melbourne FC"], academies: [{ name: "Melbourne City", level: "A-League · academy", stadium: "AAMI Park" }] },
     { city: "Toronto", region: "Ontario", country: "Canada", clubs: ["Toronto FC", "York United FC", "CF Montréal"], academies: [{ name: "Toronto FC", level: "MLS · academy", stadium: "BMO Field" }] }
   ],
+  // Descriptions individualisées issues de sources officielles ou institutionnelles.
+  // Les informations historiques ne doivent pas être interprétées comme une garantie
+  // du niveau actuel ni comme une promesse de temps de jeu.
+  clubProfiles: {
+    "Cavigal Nice Sports Football": {
+      description: "Club formateur historique de Nice, né en 1943 de la réunion du Casino, de la Victorine et du Gallia. Sa section football accueille des jeunes de l'école de foot jusqu'aux catégories U19, avec des équipes nationales recensées. Le Cavigal est identifié localement pour la préformation et travaille avec l'OGC Nice dans le cadre d'un partenariat annoncé en 2025.",
+      source: "https://sports.nice.fr/club/cavigal-nice-sports-football/"
+    },
+    "OGC Nice": {
+      description: "Club professionnel majeur de la Côte d'Azur, l'OGC Nice dispose d'une structure de formation distincte des clubs amateurs locaux. Son partenariat avec le Cavigal vise notamment la détection, le suivi et la progression des jeunes joueurs. L'accès à cette structure suppose une sélection exigeante et ne garantit pas une place dans les équipes supérieures.",
+      source: "https://www.ogcnice.com/fr/article/128450/partenariat-historique-entre-logc-nice-et-le-cavigal.html"
+    },
+    "AS Cannes": {
+      description: "Fondée en 1902, l'AS Cannes est un club historique du football français, vainqueur de la Coupe de France en 1932 et passé par l'élite. Le club a longtemps été réputé pour sa formation, avec des joueurs comme Zinédine Zidane et Patrick Vieira. Attention toutefois : son propre historique précise que le centre de formation a perdu son statut en 2006 ; son passé prestigieux ne signifie donc pas qu'il fonctionne aujourd'hui comme un centre professionnel de Ligue 1.",
+      source: "https://www.as-cannes.com/le-club/"
+    },
+    "Olympique Lyonnais": {
+      description: "L'Olympique Lyonnais possède une Academy reconnue au niveau national et européen. Le club met en avant une formation structurée à Meyzieu, des équipes de jeunes titrées et plusieurs joueurs passés du centre à l'équipe professionnelle. La qualité de l'encadrement est élevée, mais l'accès aux équipes de haut niveau est très sélectif.",
+      source: "https://www.ol.fr/fr/academy/centre-de-formation/presentation"
+    },
+    "Manchester United": {
+      description: "Manchester United possède une académie à l'histoire particulièrement longue : le club fait remonter son organisation de formation aux années 1930 et met en avant la présence continue de joueurs issus de son centre dans ses groupes de match depuis 1937. C'est une structure de référence, mais la concurrence pour progresser jusqu'aux équipes U18, U21 puis professionnelles est considérable.",
+      source: "https://www.manutd.com/en/academy/academy-history"
+    },
+    "Borussia Dortmund": {
+      description: "Le Borussia Dortmund dispose d'une académie organisée de U9 à U23, installée à proximité du centre d'entraînement professionnel. Le club décrit un environnement de performance comprenant notamment un centre dédié, des installations sportives et un accompagnement éducatif. La progression vers l'équipe première reste très sélective.",
+      source: "https://www.bvb.de/de/en/teams/football/youth.html"
+    }
+  },
   amateurClubs: {
     France: {
       all: [
