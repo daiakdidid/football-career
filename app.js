@@ -222,6 +222,29 @@ function getYouthOpenGameFactor(age) {
 }
 window.getYouthOpenGameFactor = getYouthOpenGameFactor;
 
+function getYouthProductionFactors(age) {
+  const ageNumber = Math.max(5, Number(age) || 5);
+  if (ageNumber <= 7) return { goals: 2.35, assists: 5.2 };
+  if (ageNumber <= 10) return { goals: 2.05, assists: 4.5 };
+  if (ageNumber <= 14) return { goals: 1.55, assists: 2.65 };
+  if (ageNumber <= 17) return { goals: 1.18, assists: 1.45 };
+  return { goals: 1, assists: 1 };
+}
+window.getYouthProductionFactors = getYouthProductionFactors;
+
+function samplePoissonCount(lambda) {
+  const rate = Math.max(0, Number(lambda) || 0);
+  if (!rate) return 0;
+  const limit = Math.exp(-rate);
+  let product = 1;
+  let count = 0;
+  do {
+    count += 1;
+    product *= Math.random();
+  } while (product > limit);
+  return count - 1;
+}
+
 function getScoringDifficultyFactor(age, clubReputation = 20) {
   const ageNumber = Math.max(5, Number(age) || 5);
   // Les défenses sont moins structurées chez les plus jeunes ; organisation,
@@ -2899,6 +2922,7 @@ function simulateSeasonScreen(careerId) {
             : age <= 21 ? 0.92
               : age <= 28 ? 0.78 : 0.68;
   const youthOpenGameFactor = getYouthOpenGameFactor(age);
+  const youthProductionFactors = getYouthProductionFactors(age);
   const defensiveDifficultyFactor = getScoringDifficultyFactor(age, clubReputation);
   const levelScoringFactor = clamp(0.9 + (ratingBefore - clubReputation) * 0.012, 0.58, 1.28);
   const goalBaseRate = position === "Attaquant" ? 0.15
@@ -2929,17 +2953,17 @@ function simulateSeasonScreen(careerId) {
     "Profil polyvalent": { goals: 1, assists: 1 }
   };
   const specialtyRates = specialtyRateFactors[specialty?.name] || { goals: 1, assists: 1 };
-  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
+  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.goals * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
     (position === "Attaquant" ? paceFactor : 1) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
-    traitFactor("Sang-froid", 1.025), 0.001, age <= 6 ? 0.38 : 0.32);
-  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
+    traitFactor("Sang-froid", 1.025), 0.001, age <= 7 ? 1.05 : age <= 10 ? 0.95 : age <= 14 ? 0.72 : age <= 17 ? 0.50 : 0.32);
+  const assistChance = clamp(assistBaseRate * specialtyRates.assists * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * youthProductionFactors.assists * defensiveDifficultyFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
-    traitFactor("Dribbleur", 1.035), 0.001, age <= 6 ? 0.30 : 0.22);
+    traitFactor("Dribbleur", 1.035), 0.001, age <= 7 ? 1.00 : age <= 10 ? 0.90 : age <= 14 ? 0.65 : age <= 17 ? 0.42 : 0.22);
   let goals = 0;
   let assists = 0;
   let expectedGoals = 0;
@@ -2950,8 +2974,10 @@ function simulateSeasonScreen(careerId) {
     const involvement = match < starts ? 1 : 0.38;
     expectedGoals += goalChance * involvement;
     expectedAssists += assistChance * involvement;
-    if (Math.random() < goalChance * involvement) goals += 1;
-    if (Math.random() < assistChance * involvement) assists += 1;
+    // Un match de jeunes peut produire plusieurs buts et passes : on tire un
+    // nombre d'actions de type Poisson plutôt que de plafonner à une seule.
+    goals += samplePoissonCount(goalChance * involvement);
+    assists += samplePoissonCount(assistChance * involvement);
   }
   // Indice défensif estimé depuis les qualités : pas un décompte d'actions réelles.
   let defensiveContribution = null;
