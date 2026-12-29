@@ -957,7 +957,8 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       const previousFocus = Object.entries(previousTraining?.skills || {}).sort((a, b) => Number(b[1]) - Number(a[1]))[0];
       if (previousFocus) {
         const focusName = focusLabels[previousFocus[0]] || previousFocus[0];
-        const recordedGain = (previous.skillGains || []).find(item => item.toLowerCase().includes(previousFocus[0]));
+        const gainLabels = {control:"contrôle",technique:"technique",passing:"passes",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision"};
+        const recordedGain = (previous.skillGains || []).find(item => item.toLowerCase().includes(gainLabels[previousFocus[0]] || previousFocus[0]));
         scenes.push({id:"training-review-" + previous.seasonNumber,priority:true,lines:[
           {speaker:"Entraîneur",line:"La saison dernière, tu avais choisi de travailler " + focusName + ". J'ai regardé comment tu l'as appliqué en match."},
           {speaker:playerName,line:recordedGain ? "J'ai senti une progression : " + recordedGain + ". Je dois maintenant être capable de le refaire sous pression." : "Je n'ai pas encore transformé tout ce travail en différence visible. Je dois continuer."},
@@ -1389,6 +1390,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p><strong>Statut dans le groupe :</strong> ${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
           ${lastSeason.injury ? `<p><strong>Infirmerie :</strong> ${escapeHtml(lastSeason.injury.type)} · ${lastSeason.injury.weeks} semaine(s) estimée(s) · ${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
           <p>${lastSeason.goals} buts · ${lastSeason.assists} passes décisives · note ${lastSeason.rating}/99</p>
+          <p><strong>Confiance du staff :</strong> ${lastSeason.coachTrust ?? Math.round(career.coachTrust)}/100.</p>
           <p><strong>Point fort</strong><br>${escapeHtml(review.strength)}</p>
           <p><strong>Point faible</strong><br>${escapeHtml(review.weakness)}</p>
           <p><strong>Axe d'amélioration</strong><br>${escapeHtml(review.improvement)}</p>
