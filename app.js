@@ -1363,6 +1363,13 @@ function buildSeasonChapterScene(career) {
 
   // Chaque scène s'appuie sur un fait sauvegardé. Aucun transfert, blessure ou intérêt
   // de recruteur n'est raconté s'il n'existe pas dans les données de carrière.
+  if (previousSeason.injury && Number(previousSeason.injury.weeks || 0) >= 3 &&
+      available("injury-return", 4)) {
+    candidates.push({ id: "injury-return", title: "Reprendre après une blessure",
+      text: "Après ta période d’indisponibilité, le staff veut éviter une reprise précipitée. Ta disponibilité et tes sensations seront réévaluées progressivement.",
+      impact: { recovery: 1, confidence: -0.5 } });
+  }
+
   const recentMove = career.clubHistory?.slice(-1)[0];
   const changedClubThisSeason = recentMove &&
     recentMove.nextClub === career.currentClub?.name &&
@@ -2635,6 +2642,10 @@ function getCareerStoryChoices(eventId) {
     "territorial-detection": [
       { id: "attend-detection", title: "Accepter le rassemblement", description: "Tu te rends disponible pour être observé, avec une charge supplémentaire et aucune garantie de suite.", impact: { exposure: 2, awareness: 1, fatigue: 1 } },
       { id: "prioritize-club", title: "Privilégier ton club", description: "Tu déclines cette fois pour consolider ta place et préserver ta récupération.", impact: { playingTime: 1, recovery: 1 } }
+    ],
+    "injury-return": [
+      { id: "progressive-return", title: "Reprendre progressivement", description: "Tu suis les étapes du staff et privilégies une disponibilité durable plutôt qu’un retour précipité.", impact: { recovery: 2, fatigue: -1, confidence: 1 } },
+      { id: "push-for-minutes", title: "Demander à retrouver du temps de jeu", description: "Tu veux retrouver rapidement la compétition, mais le staff devra juger ta préparation réelle.", impact: { playingTime: 1, fatigue: 1, confidence: 1 } }
     ],
     "new-club-adaptation": [
       { id: "ask-integration-plan", title: "Demander un plan d’intégration", description: "Tu échanges avec le staff pour clarifier ton rôle et les attentes à ton poste.", impact: { awareness: 2, confidence: 1 } },
