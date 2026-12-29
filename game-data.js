@@ -102,7 +102,31 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
     { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Olympique de Marseille", "US Marseille Endoume", "FC Martigues"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
     { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "Maccabi Paris Métropole", "Petits Anges Paris ES", "La Salésienne de Paris", "ES Parisienne", "Enfants de la Goutte d'Or"], clubDetails: {
-      "Paris Université Club Football": { minAge: 5, youthCompetition: "École de football garçons U6-U12 ; équipes jeunes et seniors", reputation: 29, source: "https://puc.paris/football/" },
+      "FCM Aubervilliers": {
+      description: "Le FCM Aubervilliers est une association affiliée à la FFF qui comptait près de 850 adhérents selon l'annuaire sportif municipal. Son école de football accueille les 5-13 ans, avec des équipes de jeunes U14 à U18 et une section féminine. Les équipes seniors évoluent à des niveaux nationaux et régionaux : cette exposition ne signifie pas que les jeunes débutants sont placés dans les groupes les plus compétitifs.",
+      source: "https://aubervilliers.fr/IMG/pdf/2024-07-annuaire-des-sports24-v06-web.pdf"
+    },
+    "AS Bondy Football": {
+      description: "L'AS Bondy est une association omnisports fondée en 1978, forte de plus de 2 000 adhérents toutes disciplines confondues. Sa section football présente des équipes masculines dès U6 et des catégories jeunes. Il faut distinguer l'AS Bondy de la JS Bondy, qui est une autre association de la même commune.",
+      source: "https://www.asbondy.com/copie-de-football-equipes"
+    },
+    "JS Bondy": {
+      description: "La JS Bondy est un club distinct de l'AS Bondy. Son école de football, créée en 2020, accueille les catégories U6 à U10 et participe au critérium du District. Le projet est celui d'une structure de proximité : le joueur découvre les entraînements et les rencontres de jeunes sans intégrer d'emblée une filière élite.",
+      source: "https://www.jsbondy.com/ecole-de-foot"
+    },
+    "FC Montfermeil": {
+      description: "Le FC Montfermeil est une grande association amateur de Seine-Saint-Denis qui annonce plus de 1 500 licenciés. Le club présente une école de formation, une préformation et une filière régionale, avec des équipes U17 et U19 au niveau national. C'est un environnement très structuré et concurrentiel ; les données disponibles ne permettent pas de promettre une entrée dans ses groupes de formation à un jeune débutant.",
+      source: "https://fc-montfermeil.com/"
+    },
+    "FC Massy 91": {
+      description: "Le FC Massy 91 est un club amateur implanté de longue date à Massy. Il propose une pratique allant du baby-foot aux seniors et met en avant une école de football, la formation des éducateurs et un projet associatif ouvert à différents profils. C'est une option de proximité avec plusieurs étapes de pratique, sans garantie d'intégrer les équipes les plus compétitives.",
+      source: "https://fcm91.fr/le-club/"
+    },
+    "Maccabi Massy": {
+      description: "Fondé en 2007, le Maccabi Massy se présente comme un club de quartier où les enfants apprennent et jouent dans un cadre associatif. Son école de football couvre les catégories U8 jusqu'aux seniors. L'environnement est plus local et familial qu'une filière de formation nationale.",
+      source: "https://maccabimassy.fr/"
+    },
+    "Paris Université Club Football": { minAge: 5, youthCompetition: "École de football garçons U6-U12 ; équipes jeunes et seniors", reputation: 29, source: "https://puc.paris/football/" },
       "Paris 15 AC": { minAge: 10, youthCompetition: "Équipes jeunes ; proposé au Label Jeunes FFF niveau Élite en 2025-2026", reputation: 25, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
       "Maccabi Paris Métropole": { minAge: 10, youthCompetition: "Club proposé au Label Jeunes FFF niveau Espoir en 2025-2026", reputation: 21, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
       "Petits Anges Paris ES": { minAge: 10, youthCompetition: "Club proposé au Label Jeunes FFF niveau Espoir en 2025-2026", reputation: 20, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
@@ -132,6 +156,16 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Franconville", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Franconville"], clubDetails: { "FC Franconville": { minAge: 6, youthCompetition: "Baby-foot 3-5 ans en gymnase ; football dès 6 ans", reputation: 26, source: "https://www.ville-franconville.fr/fiche-annuaire/football-club-de-franconville/" } } },
     { city: "Saint-Brice-sous-Forêt", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Saint-Brice FC"], clubDetails: { "Saint-Brice FC": { minAge: 5, youthCompetition: "École de football U6 jusqu'aux seniors et anciens", seniorCompetition: "Régional 1 (équipe fanion, source club)", reputation: 30, source: "https://saintbricefc.fr/club" } } },
     { city: "Cergy", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Cergy-Pontoise FC"], clubDetails: { "Cergy-Pontoise FC": { minAge: 15, youthCompetition: "Équipes U18 et seniors recensées dans les compétitions Ligue 2026-2027", reputation: 25, source: "https://paris-idf.fff.fr/simple/" } } },
+    { city: "Aubervilliers", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FCM Aubervilliers"], clubDetails: { "FCM Aubervilliers": { minAge: 5, youthCompetition: "École de football 5-13 ans ; équipes jeunes U14-U18", seniorCompetition: "National 2 et Régional 2 (équipes seniors)", reputation: 34, source: "https://aubervilliers.fr/IMG/pdf/2024-07-annuaire-des-sports24-v06-web.pdf" } } },
+    { city: "Bondy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AS Bondy Football", "JS Bondy"], clubDetails: {
+      "AS Bondy Football": { minAge: 5, youthCompetition: "Équipes masculines U6 à U11 ; école de football", reputation: 23, source: "https://www.asbondy.com/copie-de-football-equipes" },
+      "JS Bondy": { minAge: 5, youthCompetition: "École de football U6 à U10 ; critérium organisé par le District", reputation: 18, source: "https://www.jsbondy.com/ecole-de-foot" }
+    } },
+    { city: "Montfermeil", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Montfermeil"], clubDetails: { "FC Montfermeil": { minAge: 11, youthCompetition: "Préformation et formation régionales ; équipes U17 et U19 Nationaux", reputation: 36, source: "https://fc-montfermeil.com/" } } },
+    { city: "Massy", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Massy 91", "Maccabi Massy"], clubDetails: {
+      "FC Massy 91": { minAge: 5, youthCompetition: "Baby-foot, école de football et équipes jeunes jusqu'aux seniors", reputation: 25, source: "https://fcm91.fr/le-club/" },
+      "Maccabi Massy": { minAge: 7, youthCompetition: "École de football U8 à seniors ; club de quartier fondé en 2007", reputation: 17, source: "https://maccabimassy.fr/" }
+    } },
     { city: "Mantes-la-Ville", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Mantois 78"], clubDetails: { "FC Mantois 78": { minAge: 11, youthCompetition: "U12 critérium · U17 National · équipes U18 et féminines", reputation: 35, source: "https://fcmantois.fr/" } } },
     { city: "Torcy", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Torcy"], clubDetails: { "US Torcy": { minAge: 5, youthCompetition: "École de foot U6-U11 · U17 National · U18 R2 · équipes jeunes régionales et nationales", seniorCompetition: "National 3 selon saison", reputation: 39, source: "https://ustorcy.com/pages/projet-pedagogique-sportif-us-torcy" } } },
     { city: "Sarcelles", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AAS Sarcelles"], clubDetails: { "AAS Sarcelles": { minAge: 6, youthCompetition: "U6-U20 · U17 National · U13 Régional · équipes féminines et masculines", reputation: 34, source: "https://aassarcelles.fr/" } } },
