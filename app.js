@@ -1805,23 +1805,12 @@ function getConciseChoiceDetail(choice) {
 }
 
 function formatChoiceDetails(choice) {
-  const skillLabels = { control:"contrôle", technique:"technique", passing:"passes", pace:"vitesse", power:"puissance", stamina:"endurance", finishing:"finition", defending:"défense", vision:"vision" };
+  const skillLabels = { control:"contrôle", technique:"technique", passing:"passes", pace:"vitesse", power:"puissance", stamina:"endurance", finishing:"finition", defending:"défense", vision:"vision", reflexes:"réflexes", handling:"prises de balle", diving:"plongeons", positioning:"placement", kicking:"jeu au pied", command:"communication", agility:"agilité", dribbling:"dribble", acceleration:"accélération", composure:"sang-froid", aerial:"jeu aérien" };
   const skills = Object.entries(choice.skills || {}).map(([key, value]) => (skillLabels[key] || key) + " +" + value).join(" · ");
   const impact = formatImpact(choice.impact || {});
-  const effects = choice.impact || {};
-  const consequences = [];
-  if (skills) consequences.push("effet durable sur tes qualités : les axes travaillés régulièrement progressent plus vite et façonnent ton profil");
-  if (effects.playingTime) consequences.push("peut influencer tes chances de débuter les matchs");
-  if (effects.confidence || effects.awareness) consequences.push("pèse sur la confiance du staff et tes prises de décision");
-  if (effects.exposure) consequences.push("peut accroître ta visibilité auprès d'autres clubs, sans garantir un contact");
-  if (effects.recovery || effects.fatigue) consequences.push("modifie ta disponibilité et la gestion de la fatigue");
-  if (choice.target) consequences.push("la réussite ou l'échec de cet objectif modifiera la confiance du staff");
-  if (choice.position) consequences.push("change ton poste et impose une période d'adaptation");
-  return (skills ? '<small class="choice-effect">Développement ciblé : ' + escapeHtml(skills) + '</small>' : '') +
-    (impact ? '<small class="choice-effect">Effets sur la saison : ' + escapeHtml(impact) + '</small>' : '') +
-    (consequences.length ? '<small class="choice-effect">Conséquence possible : ' + escapeHtml(consequences.join(" ; ")) + '.</small>' : '');
+  return (skills ? '<small class="choice-effect">Qualités : ' + escapeHtml(skills) + '</small>' : '') +
+    (impact ? '<small class="choice-effect">Effets : ' + escapeHtml(impact) + '</small>' : '');
 }
-
 function getDevelopmentIdentity(career) {
   const focusLabels = {
     control: "premier contrôle et maîtrise technique",
