@@ -66,7 +66,8 @@ const { chromium } = require("playwright");
         coachTrust: coachTrust.lines.some(line => line.line.includes("gagné 7 points de confiance")),
         teammateLink: teammateLink.lines.some(line => line.line.includes("4 passes décisives")),
         previousChoice: previousChoice.lines.some(line => line.line.includes("Jouer plus juste avec mes partenaires")),
-        distinctIds: new Set([lowMinutes.id, injury.id, newClub.id, steady.id, coachTrust.id, teammateLink.id, previousChoice.id]).size
+        thirdSeasonAtClub: thirdSeasonAtClub.lines.some(line => line.line.includes("Tu entames ta quatrième saison ici")),
+        distinctIds: new Set([lowMinutes.id, injury.id, newClub.id, steady.id, coachTrust.id, teammateLink.id, previousChoice.id, thirdSeasonAtClub.id]).size
       };
     });
     if (!narrativeChecks.lowMinutes || !narrativeChecks.injury ||
