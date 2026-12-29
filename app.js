@@ -908,8 +908,7 @@ function createScreen() {
 }
 
 function ageLevel(age, professional = false, country = "France") {
-  if (professional) return "Équipe professionnelle";
-  if (age <= 6) return `École de foot · U${age + 1}`;
+  const playerAge = Math.max(5, Number(age) || 5);
   const competition = {
     France: "District",
     Angleterre: "County League",
@@ -917,9 +916,13 @@ function ageLevel(age, professional = false, country = "France") {
     Italie: "Ligue provinciale",
     Allemagne: "Kreisliga"
   }[country] || "Ligue locale";
-  if (age <= 18) return `${competition} · U${age}`;
-  return `${competition} · Seniors amateurs`;
+  // Les catégories jeunes suivent l'âge du joueur : 5 ans = U6, 9 ans = U10,
+  // 18 ans = U19. Le statut professionnel du club ne change pas cette règle.
+  if (playerAge <= 6) return `École de foot · U${playerAge + 1}`;
+  if (playerAge <= 18) return `${competition} · U${playerAge + 1}`;
+  return professional ? "Équipe professionnelle" : `${competition} · Seniors amateurs`;
 }
+window.ageLevel = ageLevel;
 
 function makeClub(name, location, age, index = 0, extras = {}) {
   const leagueInfo = extras.leagueInfo || findLeagueMembership(name, location.country);
@@ -1377,19 +1380,23 @@ function getNextClubOptions(career) {
   const location = career.location || locations.find(item => item.city === career.currentClub?.city) || locations[0];
   options.push({
     ...career.currentClub,
-    level: career.currentClub.academy || career.currentClub.type === "professional"
-      ? career.currentClub.level
-      : ageLevel(career.age, false, career.location.country),
+    level: ageLevel(career.age, career.currentClub.professional || career.currentClub.type === "professional", location.country),
     contact: false
   });
 
   // Aucun club n'est proposé spontanément : seules les sollicitations réelles
   // générées après une saison peuvent ouvrir une possibilité de changement.
   career.interests.forEach(club => {
-    if (!options.some(option => option.id === club.id)) options.push(club);
+    if (!options.some(option => option.id === club.id)) options.push({
+      ...club,
+      level: ageLevel(career.age, club.professional || club.type === "professional", club.country || location.country)
+    });
   });
   (career.loanOffers || []).forEach(club => {
-    if (!options.some(option => option.id === club.id)) options.push(club);
+    if (!options.some(option => option.id === club.id)) options.push({
+      ...club,
+      level: ageLevel(career.age, club.professional || club.type === "professional", club.country || location.country)
+    });
   });
 
   // Aucun club professionnel n'est ajouté artificiellement à la liste :
@@ -3384,6 +3391,15 @@ function simulateSeasonScreen(careerId) {
   }
   career.age += 1;
   career.year += 1;
+  // Mise à jour immédiate de la catégorie au changement d'âge, y compris
+  // dans les sauvegardes déjà créées avant cette règle.
+  if (career.currentClub) {
+    career.currentClub.level = ageLevel(
+      career.age,
+      career.currentClub.professional || career.currentClub.type === "professional",
+      career.location?.country || career.currentClub.country || "France"
+    );
+  }
   career.pendingEffects = { ...(career.pendingStoryChoiceEffects || {}) };
   career.pendingStoryChoiceEffects = {};
   career.pendingSkillGains = {};
