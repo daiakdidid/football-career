@@ -4,6 +4,7 @@ const gameData = window.FOOTBALL_GAME_DATA;
 const locations = gameData.locations;
 const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
+const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision"];
 const qualities = ["Rapide", "Explosif", "Endurant", "Puissant", "Agile", "Technique", "Dribbleur", "Qualité de passe", "Vision du jeu", "Finition", "Sens du placement", "Jeu de tête", "Ambidextre", "Sang-froid", "Intelligent", "Vif d'esprit", "Observateur", "Leadership", "Polyvalent"];
 const qualityDescriptions = {
   "Rapide":"Vitesse de pointe sur les courses longues.",
@@ -82,6 +83,10 @@ function ensureCareerShape(career) {
   career.year ??= career.startYear + career.seasons.length;
   career.seasonNumber ??= career.status === "saison-terminee" ? Math.max(1, career.seasons.length) : career.seasons.length + 1;
   career.talent ??= 45;
+  career.player.attributePotential ||= {};
+  ATTRIBUTE_KEYS.forEach(key => {
+    career.player.attributePotential[key] = getAttributePotential(career, key);
+  });
   career.proRoll ??= Math.random();
   career.academyProRoll ??= Math.random();
   career.lastAcademyContactAge ??= -10;
@@ -118,6 +123,59 @@ function randomItem(items) {
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
+}
+
+function getAttributePotential(career, key) {
+  const attributes = career?.player?.attributes || {};
+  const current = clamp(Number(attributes[key] ?? 1), 1, 99);
+  const saved = Number(career?.player?.attributePotential?.[key]);
+  if (Number.isFinite(saved) && saved > 0) return clamp(Math.max(saved, current), current, 98);
+  const talent = clamp(Number(career?.talent ?? 45), 1, 100);
+  const qualities = career?.player?.qualities || [];
+  const relatedTraits = {
+    pace: ["Rapide", "Explosif"],
+    stamina: ["Endurant"],
+    power: ["Puissant"],
+    control: ["Agile", "Technique", "Dribbleur"],
+    technique: ["Technique", "Dribbleur", "Agile"],
+    passing: ["Qualité de passe", "Ambidextre"],
+    vision: ["Vision du jeu", "Intelligent", "Observateur"],
+    finishing: ["Finition", "Sang-froid", "Sens du placement"],
+    defending: ["Sens du placement", "Puissant", "Leadership"]
+  };
+  const bonus = (relatedTraits[key] || []).reduce((sum, trait) => sum + (qualities.includes(trait) ? 2 : 0), 0);
+  return clamp(Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10, current, 98);
+}
+
+function calculateAttributeProgression(career, key, amount, age, previousFocus = 0, environmentGrowth = 1) {
+  const ageFactor = age <= 15 ? 0.7 : age <= 21 ? 0.55 : age <= 28 ? 0.3 : 0.12;
+  const repetitionBonus = clamp(Math.max(0, Number(previousFocus) || 0) * 0.035, 0, 0.30);
+  const current = Number(career?.player?.attributes?.[key] || 0);
+  const ceiling = getAttributePotential(career, key);
+  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1));
+  return {
+    gain: Math.round(Math.max(0, Math.min(1.5, rawGain, ceiling - current)) * 10) / 10,
+    ceiling,
+    remaining: Math.max(0, Math.round((ceiling - current) * 10) / 10)
+  };
+}
+
+function getPositionAttributeWeights(position) {
+  const profiles = {
+    "Attaquant": { finishing: 0.30, pace: 0.20, control: 0.16, technique: 0.14, vision: 0.10, power: 0.06, passing: 0.04 },
+    "Milieu": { passing: 0.25, vision: 0.24, control: 0.16, technique: 0.13, stamina: 0.12, defending: 0.06, pace: 0.04 },
+    "Défenseur": { defending: 0.30, power: 0.16, stamina: 0.14, pace: 0.12, vision: 0.10, control: 0.08, passing: 0.06, technique: 0.04 }
+  };
+  return profiles[position] || null;
+}
+
+function getPositionOverall(career) {
+  const weights = getPositionAttributeWeights(career?.player?.position);
+  if (!weights) return null;
+  const attributes = career?.player?.attributes || {};
+  const score = Object.entries(weights).reduce((sum, [key, weight]) =>
+    sum + Number(attributes[key] || 0) / 5 * weight, 0);
+  return Math.round(score * 10) / 10;
 }
 
 function getAmateurClubPool(location) {
@@ -1370,20 +1428,24 @@ function getAttributeRatings(career) {
   ];
   return definitions.map(([key, label]) => {
     const raw = clamp(Number(attributes[key] ?? 0), 0, 100);
-    return { key, label, value: Math.round(raw / 5), raw: Math.round(raw * 10) / 10 };
+    const potential = getAttributePotential(career, key);
+    const remaining = Math.max(0, potential - raw);
+    const margin = remaining >= 20 ? "Importante" : remaining >= 8 ? "Réelle" : remaining >= 3 ? "Réduite" : "Proche du plafond";
+    return { key, label, value: Math.round(raw / 5), raw: Math.round(raw * 10) / 10, margin };
   });
 }
 
 function renderAttributePanel(career) {
   const ratings = getAttributeRatings(career);
-  const overall = ratings.length
-    ? Math.round(ratings.reduce((sum, item) => sum + item.value, 0) / ratings.length * 10) / 10
-    : 0;
+  const overall = getPositionOverall(career);
+  const strongest = [...ratings].sort((a, b) => b.raw - a.raw)[0];
+  const weakest = [...ratings].sort((a, b) => a.raw - b.raw)[0];
+  const position = career?.player?.position || "Non défini";
   return `
     <div class="event-card attribute-panel" style="margin-top:8px">
       <h3>Profil du joueur · compétences sur 20</h3>
-      <p><strong>Moyenne des 9 qualités suivies : ${overall}/20</strong></p>
-      <p class="field-hint">Évaluation de tes qualités actuelles. Les notes évoluent progressivement selon ton travail, ton âge et ton environnement.</p>
+      <p><strong>${overall === null ? "Évaluation spécifique du gardien non disponible" : "Indice lié au poste (" + escapeHtml(position) + ") : " + overall + "/20"}</strong></p>
+      <p class="field-hint">Les notes décrivent ton niveau actuel. L'indice du poste pondère davantage les qualités utiles à ton rôle : il ne remplace pas une note officielle de recruteur.</p>
       <div class="attribute-grid">
         ${ratings.map(item => `
           <div class="attribute-row" style="margin:10px 0">
@@ -1394,10 +1456,12 @@ function renderAttributePanel(career) {
             <div role="meter" aria-label="${escapeHtml(item.label)}" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${item.value}" style="height:7px;background:var(--line,#e5e7eb);border-radius:8px;overflow:hidden">
               <span style="display:block;width:${item.value * 5}%;height:100%;background:var(--accent,#287a55);border-radius:8px"></span>
             </div>
+            <p class="field-hint" style="margin:3px 0 0">Marge de progression : ${item.margin}</p>
           </div>
         `).join("")}
       </div>
-      <p class="field-hint">Une note faible n'est pas une condamnation : elle indique un axe de travail. Une note élevée ne garantit pas une place de titulaire.</p>
+      <p><strong>Qualité dominante :</strong> ${escapeHtml(strongest.label)} · <strong>Priorité de travail :</strong> ${escapeHtml(weakest.label)}.</p>
+      <p class="field-hint">Le plafond individuel dépend du potentiel caché, des atouts et du profil du joueur. Les progrès ralentissent à mesure qu'une qualité approche de ce plafond.</p>
     </div>
   `;
 }
@@ -1675,12 +1739,7 @@ function getDevelopmentIdentity(career) {
 }
 
 function getPositionSkillFit(position, attributes) {
-  const profiles = {
-    "Attaquant": { finishing: 0.38, pace: 0.22, control: 0.18, technique: 0.12, vision: 0.10 },
-    "Milieu": { passing: 0.30, vision: 0.28, control: 0.18, technique: 0.14, stamina: 0.10 },
-    "Défenseur": { defending: 0.38, power: 0.20, pace: 0.14, control: 0.12, passing: 0.10, stamina: 0.06 }
-  };
-  const profile = profiles[position];
+  const profile = getPositionAttributeWeights(position);
   if (!profile) return 0;
   const score = Object.entries(profile).reduce((sum, [key, weight]) =>
     sum + Number(attributes[key] || 0) * weight, 0);
@@ -2015,13 +2074,12 @@ function simulateSeasonScreen(careerId) {
   }));
   Object.entries(skillGains).forEach(([key, amount]) => {
     if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
-    const ageFactor = age <= 15 ? 0.7 : age <= 21 ? 0.55 : age <= 28 ? 0.3 : 0.12;
     const previousFocus = Math.max(0, Number(career.developmentProfile.focusCounts[key] || 0) - Number(currentSeasonFocus[key] || 0));
-    const repetitionBonus = clamp(previousFocus * 0.035, 0, 0.30);
     const environment = getClubDevelopmentEnvironment(career.currentClub);
-    const gain = Math.max(0, Math.min(1.5, Number(amount) * ageFactor * (1 + repetitionBonus) * environment.growth));
+    const progression = calculateAttributeProgression(career, key, amount, age, previousFocus, environment.growth);
+    const gain = progression.gain;
     const before = career.player.attributes[key];
-    career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, 99);
+    career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, progression.ceiling);
     const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
     if (actualGain > 0) skillGainSummary.push(`+${actualGain} ${skillNames[key] || key}`);
   });
