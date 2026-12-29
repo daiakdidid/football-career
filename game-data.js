@@ -811,6 +811,62 @@ window.FOOTBALL_GAME_DATA = {
     "Forest Green Rovers": {
       description: "Forest Green Rovers est basé à Nailsworth, dans le Gloucestershire, et s'est fait connaître au-delà de son territoire par son approche environnementale et son passage dans l'EFL. Après plusieurs saisons en divisions professionnelles, le club est revenu dans la National League en 2024. C'est une structure ambitieuse à ce niveau, mais son projet et sa réputation ne rendent pas l'accès à ses groupes de jeunes automatique.",
       source: "https://www.fgr.co.uk/"
+    },
+    "Gateshead": {
+      description: "Le Gateshead FC actuel est né en 1977 après la disparition de Gateshead United. Il ne faut pas le confondre avec l'ancien Gateshead AFC, qui avait évolué en Football League avant d'être écarté en 1960. Le club actuel a remporté plusieurs titres dans les divisions non professionnelles et joue au Gateshead International Stadium. Son histoire est celle d'une reconstruction durable dans le non-league, pas celle d'un club d'EFL en activité continue.",
+      source: "https://gateshead-fc.com/our-club/our-history/"
+    },
+    "Harrogate Town": {
+      description: "Fondé en 1914, Harrogate Town a gravi progressivement les divisions régionales avant d'atteindre la National League en 2018. Le club a ensuite obtenu sa première promotion en Football League en 2020 après un succès en barrage à Wembley, puis remporté le FA Trophy la même année. Son ancrage dans le Yorkshire et sa progression récente en font une structure professionnelle de taille modeste, avec une sélection sportive à ne pas sous-estimer.",
+      source: "https://www.harrogatetownafc.com/"
+    },
+    "Hartlepool United": {
+      description: "Fondé en 1908 comme club professionnel, Hartlepool United a rejoint la Football League en 1921 et a passé l'essentiel de son histoire dans les divisions inférieures. Le club est étroitement lié à Victoria Park et à la ville portuaire du nord-est. Son expérience du football professionnel est réelle, mais son retour en National League implique un contexte sportif différent de celui d'un club actuellement en EFL.",
+      source: "https://www.hartlepoolunited.co.uk/club/club-history/"
+    },
+    "Hornchurch": {
+      description: "Basé à Upminster, dans l'est du Grand Londres, Hornchurch est un club dont la progression récente l'a conduit jusqu'à la National League pour la première fois en 2026-2027. Son accession depuis la National League South marque une étape historique pour la structure. Le club reste à distinguer des académies professionnelles londoniennes : pour un jeune, il s'agit d'un environnement de football non-league de haut niveau, où le projet sportif et les possibilités d'encadrement doivent être examinés concrètement.",
+      source: "https://hornchurchfc.com/national-league-our-2026-27-opponents/"
+    },
+    "Kidderminster Harriers": {
+      description: "Fondé en 1886, Kidderminster Harriers est un club historique du Worcestershire, installé à Aggborough. Il a connu une période en Football League entre 2000 et 2005, puis plusieurs campagnes dans les divisions nationales du non-league. Sa promotion en National League pour 2026-2027 le replace au cinquième niveau. Cette histoire donne au club une expérience du haut niveau non professionnel, sans permettre de présumer de l'existence d'une académie comparable à celles des clubs d'EFL.",
+      source: "https://www.harriers.co.uk/"
+    },
+    "Scunthorpe United": {
+      description: "Fondé en 1899, Scunthorpe United est un club du Lincolnshire surnommé The Iron, historiquement lié à l'industrie sidérurgique de la région. Il a passé de nombreuses saisons dans la Football League et a même atteint le Championship à la fin des années 2000. Après une période de difficultés et une relégation hors de l'EFL, le club s'est reconstruit et dispute la National League en 2026-2027. Son passé professionnel ne doit pas être confondu avec son niveau actuel.",
+      source: "https://www.scunthorpe-united.co.uk/"
+    },
+    "Solihull Moors": {
+      description: "Solihull Moors est issu de la fusion, en 2007, de Solihull Borough et Moor Green. Basé dans les West Midlands, le club s'est installé au Damson Park et a progressé jusqu'à la National League. Son histoire récente est celle d'une structure ambitieuse du non-league, avec une identité locale construite autour de cette fusion. Il constitue un environnement différent d'un centre de formation traditionnel d'un club professionnel historique.",
+      source: "https://www.solihullmoorsfc.co.uk/"
+    },
+    "Southend United": {
+      description: "Fondé en 1906, Southend United est un club historique de l'Essex, surnommé les Shrimpers et associé à Roots Hall. Il a connu plusieurs périodes dans les divisions professionnelles, dont des passages en Championship, avant sa relégation hors de l'EFL en 2021. Son histoire et son bassin de supporters sont ceux d'un ancien club professionnel important pour la région, mais son statut actuel en National League impose de juger les opportunités sur les moyens et les besoins présents.",
+      source: "https://www.southendunited.co.uk/"
+    },
+    "Sutton United": {
+      description: "Fondé en 1898, Sutton United est un club du sud de Londres qui a longtemps évolué dans le football non professionnel avant d'atteindre la Football League en 2021. Son parcours en EFL a été bref et le club est revenu en National League en 2024. Cette trajectoire récente montre qu'il peut offrir un cadre structuré au niveau national, tout en restant d'une dimension différente des grands clubs londoniens et de leurs académies.",
+      source: "https://www.suttonunited.net/"
+    },
+    "Tamworth": {
+      description: "Tamworth FC, surnommé The Lambs, est un club du Staffordshire dont l'identité est fortement liée au Lamb Ground. Il a construit son parcours dans les divisions régionales et nationales du non-league, avec plusieurs promotions et retours entre niveaux. Sa présence en National League en 2026-2027 correspond à un club de football non professionnel de haut niveau, et non à une structure de formation d'EFL. La perspective la plus réaliste pour un jeune serait une progression graduelle et un temps de jeu mérité.",
+      source: "https://www.tamworthfc.co.uk/"
+    },
+    "Wealdstone": {
+      description: "Wealdstone est un club historique du football non professionnel londonien, fondé en 1899 et surnommé The Stones. Après avoir longtemps évolué dans les compétitions régionales et nationales, le club a retrouvé la National League en 2020. Il joue à Grosvenor Vale, à Ruislip, et recrute dans un bassin métropolitain très concurrentiel. Une possibilité d'intégration doit donc être liée à un besoin précis du groupe et à une évaluation sportive, pas à la seule proximité géographique.",
+      source: "https://www.wealdstone-fc.com/"
+    },
+    "Woking": {
+      description: "Fondé en 1887, Woking est un club du Surrey connu sous le surnom des Cardinals et installé au Kingfield Stadium. Son histoire comprend plusieurs succès en FA Trophy et une présence durable dans les divisions nationales du non-league. Situé dans un secteur proche de Londres et de nombreux clubs professionnels, il évolue dans un bassin de recrutement très disputé. Il peut constituer une étape senior ou de développement selon le profil, mais ne doit pas être présenté comme une académie professionnelle sans preuve.",
+      source: "https://www.wokingfc.co.uk/"
+    },
+    "Worthing": {
+      description: "Worthing FC est un club du Sussex fondé en 1886, surnommé les Rebels et basé à Woodside Road. Après avoir progressé dans les divisions régionales, il a remporté la National League South en 2026 et accédé pour la première fois au cinquième niveau. Cette promotion représente un changement d'échelle sportif important : le club doit désormais s'adapter à un championnat national plus exigeant. Son profil est celui d'un club en progression, pas d'une institution de formation professionnelle établie.",
+      source: "https://worthingfc.com/"
+    },
+    "Yeovil Town": {
+      description: "Fondé en 1895, Yeovil Town est un club du Somerset surnommé les Glovers et basé à Huish Park. Il a marqué l'histoire récente du football anglais par son ascension jusqu'au Championship en 2013, avant de connaître plusieurs relégations et difficultés. Après son retour dans la National League, le club reste un ancien pensionnaire de l'EFL dont le niveau actuel doit être pris en compte. Son passé ne garantit ni une place dans l'effectif ni une filière de formation équivalente à celle d'un club professionnel de haut niveau.",
+      source: "https://www.ytfc.net/"
     }
   },
   accreditedTrainingCenters: {
