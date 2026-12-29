@@ -46,6 +46,19 @@ const { chromium } = require("playwright");
       throw new Error("Les invitations d'essai en centre de formation doivent être identifiables : " + JSON.stringify(trainingCentreLabels));
     }
 
+    const academyAgeWindows = await page.evaluate(() => ({
+      tooYoung: getAcademyRecruitmentAgeFactor(9),
+      early: getAcademyRecruitmentAgeFactor(11),
+      prime: getAcademyRecruitmentAgeFactor(14),
+      late: getAcademyRecruitmentAgeFactor(16),
+      tooOld: getAcademyRecruitmentAgeFactor(18)
+    }));
+    if (academyAgeWindows.tooYoung !== 0 || academyAgeWindows.early !== 0.55 ||
+        academyAgeWindows.prime !== 1 || academyAgeWindows.late !== 0.72 ||
+        academyAgeWindows.tooOld !== 0) {
+      throw new Error("Les probabilités de contact des centres doivent respecter les fenêtres d'âge réalistes : " + JSON.stringify(academyAgeWindows));
+    }
+
     const contextualStoryEvents = await page.evaluate(() => {
       const strong = {
         age: 15, seasonNumber: 4, storyEvents: [], currentClub: {},
