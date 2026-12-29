@@ -107,6 +107,20 @@ const { chromium } = require("playwright");
       throw new Error("Les nouveaux événements doivent respecter l’âge, les performances et le contexte de transfert : " + JSON.stringify(additionalStoryEvents));
     }
 
+    const storyChoicePersistence = await page.evaluate(() => {
+      const career = { pendingStoryChoiceEffects: { exposure: 1 } };
+      const choice = { impact: { exposure: 2, confidence: 1, recovery: 1 } };
+      const queued = queueStoryChoiceEffects(career, choice);
+      const nextSeasonEffects = { ...(career.pendingStoryChoiceEffects || {}) };
+      career.pendingStoryChoiceEffects = {};
+      return { queued, nextSeasonEffects, cleared: Object.keys(career.pendingStoryChoiceEffects).length === 0 };
+    });
+    if (!storyChoicePersistence.queued || storyChoicePersistence.nextSeasonEffects.exposure !== 3 ||
+        storyChoicePersistence.nextSeasonEffects.confidence !== 1 || storyChoicePersistence.nextSeasonEffects.recovery !== 1 ||
+        !storyChoicePersistence.cleared) {
+      throw new Error("Les conséquences d’un choix narratif doivent être conservées pour la saison suivante : " + JSON.stringify(storyChoicePersistence));
+    }
+
     const seniorCompetitionLabels = await page.evaluate(() => ({
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
