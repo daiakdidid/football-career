@@ -2788,8 +2788,10 @@ function careerOverviewScreen(careerId) {
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
       <h2 class="section-title">${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</h2>
       <p class="subtitle">${escapeHtml(career.currentClub?.name || "Sans club")} · ${escapeHtml(career.currentClub?.level || "")} ${career.freeAgent ? "· Sans contrat professionnel" : career.professional ? "· Professionnel" : career.academy ? "· Centre de formation" : "· Amateur"}</p>
-      ${renderAttributePanel(career)}
-      ${latestSeason ? renderSeasonAttributeProgression(latestSeason) : ""}
+      <details class="career-details"><summary>Voir mes qualités et ma progression</summary>
+        ${renderAttributePanel(career)}
+        ${latestSeason ? renderSeasonAttributeProgression(latestSeason) : ""}
+      </details>
       <div class="stats-grid">
         <div class="stat"><strong>${career.stats.appearances}</strong><span>Matchs</span></div>
         <div class="stat"><strong>${career.stats.goals}</strong><span>Buts</span></div>
