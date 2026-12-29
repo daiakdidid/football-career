@@ -63,6 +63,8 @@ function ensureCareerShape(career) {
     vision: 25 + Math.round((career.talent ?? 45) * 0.22)
   };
   career.interests ||= [];
+  career.loanOffers ||= [];
+  career.loan ||= null;
   career.clubHistory ||= [];
   career.seasons.forEach((season, index) => {
     season.seasonNumber ??= index + 1;
@@ -512,7 +514,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               <strong>${escapeHtml(club.name)}</strong>
               <div class="club-meta">${escapeHtml(club.city)}, ${escapeHtml(club.country)}${club.distanceKm !== null ? ` · ${club.distanceKm.toFixed(1)} km à vol d’oiseau` : ""} · ${escapeHtml(club.level)}${club.contact ? ` · Contact à ${club.contactAge ?? career.age} ans` : ""}${club.seniorCompetition ? ` · Seniors : ${escapeHtml(club.seniorCompetition)}` : ""}${club.youthCompetition ? ` · Jeunes recensés : ${escapeHtml(club.youthCompetition)}` : ""}</div>
             </span>
-            <span class="level">${club.contact ? (club.type === "professional" ? "Offre pro / essai" : club.academy ? "Essai formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
+            <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Offre pro / essai" : club.academy ? "Essai formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club"}</span>
             ${club.contact ? `<small class="club-meta">Invitation reçue · sélection après essai, place non garantie</small>` : ""}
           </button>
         `).join("")}
@@ -525,6 +527,34 @@ function clubSelectionScreen(careerId, firstClub = false) {
       const club = options.find(item => item.id === button.dataset.club);
       // Toute sollicitation extérieure est d'abord un essai.
       // Un essai réussi ne vaut jamais signature : le joueur décide ensuite.
+      if (club.loanOffer) {
+        if (career.loan || !career.currentClub || career.age < 17) return;
+        const parentClub = { ...career.currentClub };
+        const accepted = confirm(
+          `PROPOSITION DE PRÊT — ${club.name}\n\nTon club actuel, ${parentClub.name}, souhaite te prêter pour une saison afin de te donner davantage de temps de jeu.\n\nTu resteras sous contrat / licencié avec ton club d'origine et reviendras à la fin de la saison. Acceptes-tu ?`
+        );
+        if (!accepted) {
+          career.loanOffers = [];
+          saveState();
+          showToast("Tu refuses le prêt et restes dans ton club.");
+          return clubSelectionScreen(careerId, false);
+        }
+        career.loan = {
+          parentClub,
+          hostClub: { ...club },
+          startedAtAge: career.age,
+          seasonNumber: career.seasonNumber,
+          returnAfterSeasonNumber: career.seasonNumber
+        };
+        career.currentClub = { ...club, contact: false, loanOffer: false };
+        career.location = locations.find(location => location.city === club.city && location.country === club.country) || career.location;
+        career.loanOffers = [];
+        career.interests = [];
+        career.status = "debut";
+        career.updatedAt = new Date().toISOString();
+        saveState();
+        return firstSeasonIntroScreen(career.id);
+      }
       if (club.contact) {
         const lastSeason = career.seasons[career.seasons.length - 1];
         const appearances = lastSeason?.appearances || 0;
@@ -613,6 +643,9 @@ function getNextClubOptions(career) {
   // Aucun club n'est proposé spontanément : seules les sollicitations réelles
   // générées après une saison peuvent ouvrir une possibilité de changement.
   career.interests.forEach(club => {
+    if (!options.some(option => option.id === club.id)) options.push(club);
+  });
+  (career.loanOffers || []).forEach(club => {
     if (!options.some(option => option.id === club.id)) options.push(club);
   });
 
@@ -1397,6 +1430,35 @@ function simulateSeasonScreen(careerId) {
     career.pendingRecruitmentRequest = null;
   }
 
+  // Les prêts concernent ici uniquement les joueurs déjà intégrés à une structure
+  // de formation ou professionnelle, à partir de 17 ans, et en manque de temps de jeu.
+  career.loanOffers = [];
+  if (!career.loan && age >= 17 && (career.academy || career.professional) &&
+      appearances < Math.max(8, baseMatches * 0.55) && rating >= 48 &&
+      Math.random() < clamp(0.28 + (baseMatches * 0.55 - appearances) / baseMatches, 0.18, 0.62)) {
+    const destinations = (career.location.nearbyClubs || []).filter(item =>
+      item.name !== career.currentClub.name &&
+      age >= (item.minAge ?? 16) && age <= (item.maxAge ?? 35) &&
+      (item.reputation ?? 20) <= (clubReputation + 12)
+    );
+    if (destinations.length) {
+      const destination = randomItem(destinations);
+      const host = makeClub(destination.name, career.location, age, 0, {
+        locationPrecision: "nearby",
+        clubCity: destination.city,
+        address: destination.address,
+        distanceKm: destination.distanceKm,
+        youthCompetition: destination.youthCompetition,
+        source: destination.source,
+        reputation: destination.reputation ?? Math.max(12, clubReputation - 8),
+        level: destination.level || ageLevel(age, false, career.location.country)
+      });
+      host.loanOffer = true;
+      career.loanOffers.push(host);
+      eventParts.push(`Ton club estime que tu as besoin de jouer davantage. ${host.name} pourrait t'accueillir en prêt pour une saison ; aucune obligation d'accepter.`);
+    }
+  }
+
   if (career.academy) {
     career.academySeasons += 1;
     // Le taux de 17 % représente un ordre de grandeur sur six saisons de formation,
@@ -1474,6 +1536,22 @@ function simulateSeasonScreen(careerId) {
     decisions: decisions.map(item => item.choice)
   };
   career.seasons.push(season);
+  if (career.loan && career.loan.returnAfterSeasonNumber <= career.seasonNumber) {
+    const parent = career.loan.parentClub;
+    eventParts.push(`Ton prêt à ${career.currentClub.name} prend fin. Tu retournes à ${parent.name}, ton club d'origine.`);
+    season.event = eventParts.join(" ");
+    career.currentClub = { ...parent };
+    career.location = locations.find(location => location.city === parent.city && location.country === parent.country) || career.location;
+    career.clubHistory.push({
+      age,
+      year: career.year,
+      club: career.loan.hostClub.name,
+      nextClub: parent.name,
+      type: "loan-return",
+      loanFrom: career.loan.hostClub.name
+    });
+    career.loan = null;
+  }
   career.age += 1;
   career.year += 1;
   career.pendingEffects = {};
