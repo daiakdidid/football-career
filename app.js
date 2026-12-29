@@ -493,12 +493,24 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     contact: Boolean(extras.contact),
     contactAge: extras.contactAge ?? null,
     trialChance: extras.trialChance ?? null,
-    profileDescription: extras.profileDescription || null
+    profileDescription: extras.profileDescription || null,
+    profile: extras.profile || gameData.clubProfiles?.[name] || null
   };
 }
 
 function getClubProfileDescription(career, club) {
   if (club.profileDescription) return club.profileDescription;
+  const profile = club.profile || gameData.clubProfiles?.[club.name];
+  if (profile?.description) {
+    const ageContext = career.age <= 10
+      ? "À cet âge, l'essentiel reste l'apprentissage, le plaisir et l'adaptation au groupe."
+      : career.age <= 15
+        ? "À cet âge, la progression dépendra aussi du niveau de l'équipe de ta catégorie et de la régularité des évaluations."
+        : career.age <= 18
+          ? "À l'approche du football senior, la concurrence et les perspectives de passage en équipe première deviennent déterminantes."
+          : "Pour un joueur senior, le niveau de compétition et la place réellement disponible dans l'effectif priment sur le seul nom du club.";
+    return `${profile.description} ${ageContext}`;
+  }
   if (club.loanOffer) {
     return "Club d'accueil temporaire : l'intérêt de ce choix est d'obtenir du temps de jeu dans un autre environnement, sans rompre le lien avec ton club d'origine.";
   }
