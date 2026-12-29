@@ -893,6 +893,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     youthCompetition: extras.youthCompetition || null,
     contact: Boolean(extras.contact),
     contactAge: extras.contactAge ?? null,
+    recruitmentType: extras.recruitmentType || null,
     trialChance: extras.trialChance ?? null,
     profileDescription: extras.profileDescription || null,
     leagueInfo,
