@@ -573,6 +573,8 @@ window.cityToLocation = cityToLocation;
 window.getAmateurClubPool = getAmateurClubPool;
 
 function topbar(title = "Zéro à Pro") {
+  const active = state?.careers?.find(item => item.id === activeCareerId);
+  applyStadiumBackground(active);
   return `
     <header class="topbar">
       <div class="brand">${escapeHtml(title)}</div>
@@ -3144,6 +3146,58 @@ function nextClubScreen(careerId) {
   activeCareerId = careerId;
   if (career.age > 35) return careerOverviewScreen(careerId);
   clubSelectionScreen(careerId, false);
+}
+
+const stadiumBackgroundCache = new Map();
+let activeStadiumBackgroundKey = "";
+
+function applyStadiumBackground(career) {
+  const age = Number(career?.age || 0);
+  const club = career?.currentClub;
+  if (!club || age < 16) {
+    document.body.classList.remove("stadium-background-active");
+    document.body.style.removeProperty("--stadium-background-image");
+    activeStadiumBackgroundKey = "";
+    return;
+  }
+  const key = club.id || club.name;
+  document.body.classList.add("stadium-background-active");
+  if (activeStadiumBackgroundKey === key) return;
+  activeStadiumBackgroundKey = key;
+  document.body.style.removeProperty("--stadium-background-image");
+  if (stadiumBackgroundCache.has(key)) {
+    const cached = stadiumBackgroundCache.get(key);
+    if (cached) document.body.style.setProperty("--stadium-background-image", `url("${cached}")`);
+    return;
+  }
+  const searchName = club.stadium || club.name;
+  const query = `${searchName} football stadium interior stands`;
+  const url = new URL("https://commons.wikimedia.org/w/api.php");
+  url.search = new URLSearchParams({
+    action: "query", generator: "search", gsrsearch: query,
+    gsrnamespace: "6", gsrlimit: "5", prop: "imageinfo",
+    iiprop: "url|extmetadata", iiurlwidth: "1920",
+    format: "json", origin: "*"
+  });
+  fetch(url).then(response => {
+    if (!response.ok) throw new Error("Stadium image search failed");
+    return response.json();
+  }).then(data => {
+    const pages = Object.values(data.query?.pages || {});
+    const clubTokens = String(club.stadium || club.name).toLowerCase().split(/[^a-z0-9]+/).filter(token => token.length > 3);
+    const match = pages.map(page => ({
+      page,
+      info: page.imageinfo?.[0],
+      title: page.title.toLowerCase()
+    })).find(item => item.info && clubTokens.some(token => item.title.includes(token)));
+    const imageUrl = match?.info?.thumburl || match?.info?.url || null;
+    stadiumBackgroundCache.set(key, imageUrl);
+    if (activeStadiumBackgroundKey === key && imageUrl) {
+      document.body.style.setProperty("--stadium-background-image", `url("${imageUrl}")`);
+    }
+  }).catch(() => {
+    stadiumBackgroundCache.set(key, null);
+  });
 }
 
 function loadStadiumPhotos(club) {
