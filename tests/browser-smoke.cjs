@@ -578,6 +578,7 @@ const { chromium } = require("playwright");
     if (!Object.keys(savedCareer.decisions[0].skills || {}).length) throw new Error("Le choix d entraînement n enregistre pas ses compétences ciblées.");
     if (!savedCareer.developmentProfile?.choicesTaken) throw new Error("Le profil de développement ne conserve pas les choix.");
     if (!savedCareer.seasons[0]?.skillGains?.length) throw new Error("Les compétences choisies ne produisent aucun gain enregistré.");
+    if (!Number.isFinite(savedCareer.seasons[0]?.expectedGoals) || !Number.isFinite(savedCareer.seasons[0]?.expectedAssists) || savedCareer.seasons[0].expectedGoals < 0 || savedCareer.seasons[0].expectedAssists < 0) throw new Error("Les projections statistiques du modèle ne sont pas sauvegardées correctement.");
     if (!savedCareer.seasons[0]?.clubEnvironmentType || !savedCareer.seasons[0]?.clubEnvironment) {
       throw new Error("Le contexte de formation du club n'est pas conservé dans le bilan.");
     }
