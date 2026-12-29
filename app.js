@@ -1133,6 +1133,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
+                  ${career.age >= 18 ? `<div class="club-meta">Niveau de l’équipe première : ${escapeHtml(getSeniorCompetitionLabel(club))}</div>` : ""}
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
           </button>
@@ -1296,6 +1297,17 @@ function clubSelectionScreen(careerId, firstClub = false) {
     });
   });
 }
+
+function getSeniorCompetitionLabel(club) {
+  if (!club) return "Niveau senior non référencé";
+  const competition = typeof club.seniorCompetition === "string" ? club.seniorCompetition.trim() : "";
+  if (competition) return competition;
+  const league = club.leagueInfo || findLeagueMembership(club.name, club.country);
+  if (league?.division) return league.division;
+  if (league?.name) return league.name;
+  return "Niveau senior non référencé";
+}
+window.getSeniorCompetitionLabel = getSeniorCompetitionLabel;
 
 function getClubOpportunityLabel(club) {
   if (club.loanOffer) return "Prêt";
