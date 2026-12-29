@@ -181,6 +181,34 @@ window.FOOTBALL_GAME_DATA = {
       source: "https://www.psg.fr/en/content/50-candles-for-the-parisian-academy-psg-history-academy-2025-2026"
     }
   },
+    "Real Madrid": {
+      description: "La cantera du Real Madrid comprend plusieurs étages de formation, jusqu'à l'équipe réserve Castilla. Les équipes de jeunes évoluent dans les compétitions nationales de leur catégorie. Entrer dans cette structure signifie rejoindre un environnement de très haut niveau, avec une concurrence forte à chaque poste et aucune garantie de débouché en équipe première.",
+      source: "https://www.realmadrid.com/en-US/football/academy/juvenil-a"
+    },
+    "FC Barcelona": {
+      description: "La Masia est l'une des structures de formation les plus connues d'Europe. Le centre actuel, ouvert en 2011 à la Ciutat Esportiva Joan Gamper, associe hébergement, scolarité et accompagnement du développement personnel des jeunes. Sa capacité d'accueil et son niveau d'exigence en font une opportunité rare, mais la concurrence pour intégrer puis franchir les catégories est particulièrement élevée.",
+      source: "https://www.fcbarcelona.com/en/club/facilities/la-masia"
+    },
+    "Juventus": {
+      description: "La Juventus organise sa filière de jeunes autour de plusieurs catégories, avec un parcours qui peut conduire des équipes U18 et U20 à la Next Gen, engagée dans le football senior professionnel. Le club cherche à mieux relier ces niveaux pour préparer les jeunes au football adulte. C'est une voie structurée, mais les places dans les équipes supérieures sont limitées et soumises à une forte sélection.",
+      source: "https://jacademy.juventus.com/en/news/articles/youth-academy-the-launch-of-the-bianconeri-under-18s"
+    },
+    "AC Milan": {
+      description: "Le secteur jeunes de l'AC Milan couvre un parcours étendu, des premières catégories jusqu'à l'équipe Primavera, avec des équipes nationales et régionales selon l'âge. Le club dispose donc de plusieurs étapes de progression, mais intégrer une catégorie ne garantit pas de monter dans la suivante : le niveau de compétition, la régularité et les besoins de l'effectif comptent.",
+      source: "https://www.acmilan.com/en/teams/youth-teams/all-youth-teams"
+    },
+    "Bayern Munich": {
+      description: "Le FC Bayern Campus, ouvert en 2017, regroupe les équipes de jeunes de U11 à U19 sur un vaste site dédié. Le club y rassemble terrains, espaces de préparation physique et de rééducation, hébergement et accompagnement éducatif. C'est une structure de très haut niveau, conçue pour rapprocher les jeunes de l'équipe première ; l'accès et la progression y restent extrêmement sélectifs.",
+      source: "https://fcbayern.com/en/club/fc-bayern-campus/the-fc-bayern-campus"
+    },
+    "Liverpool FC": {
+      description: "L'AXA Training Centre de Kirkby réunit les opérations sportives des équipes premières et de l'académie sur un même site. Cette proximité facilite le lien quotidien entre formation et football professionnel, dans un club dont l'académie possède une réputation importante. Cela ne signifie pas qu'un jeune sera rapidement promu : la sélection et la concurrence restent fortes.",
+      source: "https://www.axa.com/page/axa-liverpool-fc-partnership"
+    },
+    "Chelsea": {
+      description: "Cobham constitue le cœur de la filière de développement de Chelsea. Le club distingue notamment un programme de développement régional pour les 5 à 16 ans et une voie académique de haut niveau, avec un groupe Next Gen qui représente une étape vers le football senior. Il faut donc distinguer une activité de développement ouverte à davantage de profils d'une véritable place dans l'académie élite.",
+      source: "https://www.chelseafc.com/en/news/article/introducing-cobham-next-gen"
+    }
   amateurClubs: {
     France: {
       all: [
