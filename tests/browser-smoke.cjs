@@ -761,7 +761,7 @@ const { chromium } = require("playwright");
       const season = { age: 8, position: 'Attaquant', rating: 56, appearances: 14, totalTeamMatches: 18, goals: 17, assists: 7 };
       const rivals = simulateCareerRivals(career, season);
       const assessment = evaluateScoutingProfile(career, season);
-      const scoutingPanel = renderScoutingReport({ scoutingAssessment: assessment });
+      const scoutingPanel = renderScoutingReport({ scoutingAssessment: assessment, appearances: 18, totalTeamMatches: 22, starts: 11, goals: 17, assists: 7 });
       const statPanel = renderSeasonStatDetail({appearances:14,starts:9,totalTeamMatches:18,goals:17,assists:7});
       const progressionPanel = renderSeasonProgressionDetail({attributesBefore:{control:40,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40},attributesAfter:{control:45,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40},playerReadiness:{technical:42,decisions:40,tactical:40}}, career);
       const comparisonCareer = {seasons:[{seasonNumber:1,appearances:10,starts:5,goals:4,assists:2,rating:6.5,attributesAfter:{control:40,technique:40,dribbling:40,vision:40,passing:40,positioning:40,composure:40}}]};
@@ -793,7 +793,7 @@ const { chromium } = require("playwright");
       const strongReadiness = getPlayerReadinessProfile(strongTechnicalCareer);
       return { rivals, assessment, rendered, decisionImpactPanel, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason, englishNames: englishRivals.map(r => r.firstName + ' ' + r.lastName), olderGrowth: olderCareer.rivals[0].level - (48 + 5), weakTechnicalAssessment, strongAssessment, scoutingPanel, rivalryEffect, strongRivalryEffect, weakReadiness, strongReadiness, statPanel, progressionPanel, comparisonPanel };
     });
-    if (!careerSimulationDepth.scoutingPanel.includes('Ton rapport de détection') || !careerSimulationDepth.scoutingPanel.includes('Compréhension tactique') || !careerSimulationDepth.scoutingPanel.includes('Attitude et fiabilité')) {
+    if (!careerSimulationDepth.scoutingPanel.includes('Ton rapport de détection') || !careerSimulationDepth.scoutingPanel.includes('Compréhension tactique') || !careerSimulationDepth.scoutingPanel.includes('Attitude et fiabilité') || !careerSimulationDepth.scoutingPanel.includes('Ce que cela change concrètement') || !careerSimulationDepth.scoutingPanel.includes('17 buts') || !careerSimulationDepth.scoutingPanel.includes('ne compense pas automatiquement')) {
       throw new Error("Le rapport de détection visible doit détailler les cinq dimensions du joueur.");
     }
     if (careerSimulationDepth.rivals.length !== 2 || careerSimulationDepth.persistentCount !== 2 ||
