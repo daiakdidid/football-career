@@ -1207,6 +1207,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <h3>Bilan de la saison · \${escapeHtml(lastSeason.clubName)}</h3>
           <p><strong>Résumé de la saison</strong><br>\${escapeHtml(review.summary)}</p>
           <p>\${lastSeason.appearances} matchs joués sur \${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · \${lastSeason.starts} titularisations · \${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
+          \${lastSeason.injury ? `<p><strong>Infirmerie :</strong> \${escapeHtml(lastSeason.injury.type)} · \${lastSeason.injury.weeks} semaine(s) estimée(s) · \${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
           <p>\${lastSeason.goals} buts · \${lastSeason.assists} passes décisives · note \${lastSeason.rating}/99</p>
           <p><strong>Point fort</strong><br>\${escapeHtml(review.strength)}</p>
           <p><strong>Point faible</strong><br>\${escapeHtml(review.weakness)}</p>
@@ -1324,15 +1325,31 @@ function simulateSeasonScreen(careerId) {
     age <= 7 ? 0.58 : 0.18,
     0.97
   );
-  const appearances = Math.max(0, Math.min(baseMatches, Math.round(baseMatches * selectionRate * fatigueAvailability)));
+  let appearances = Math.max(0, Math.min(baseMatches, Math.round(baseMatches * selectionRate * fatigueAvailability)));
   const startingRate = clamp(
     (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 + effect("playingTime") / 26 - effect("fatigue") / 42,
     0.12,
     age <= 7 ? 0.82 : 0.88
   );
-  const starts = Math.min(appearances, Math.round(appearances * startingRate));
-  const substitutes = Math.max(0, appearances - starts);
+  let starts = Math.min(appearances, Math.round(appearances * startingRate));
+  let substitutes = Math.max(0, appearances - starts);
   const position = career.player.position;
+
+  // Blessures rares : fatigue et endurance modulent le risque, sans transformer chaque saison en épisode médical.
+  const injuryRisk = clamp(0.035 + Math.max(0, effect("fatigue") - effect("recovery")) * 0.003 - Math.max(0, attributes.stamina - 40) * 0.00045 - (traits.includes("Endurant") ? 0.006 : 0), 0.012, 0.085);
+  let injury = null;
+  let missedMatches = 0;
+  if (appearances > 0 && Math.random() < injuryRisk) {
+    const roll = Math.random();
+    injury = roll < 0.62 ? { type: "Lésion musculaire légère", weeks: 1 + Math.floor(Math.random() * 3), severity: "légère" } : roll < 0.91 ? { type: "Entorse ou contusion", weeks: 3 + Math.floor(Math.random() * 5), severity: "modérée" } : { type: "Blessure sérieuse", weeks: 8 + Math.floor(Math.random() * 9), severity: "sérieuse" };
+    missedMatches = Math.min(appearances, Math.ceil((injury.weeks / 36) * baseMatches));
+    appearances -= missedMatches;
+    starts = Math.min(starts, appearances);
+    substitutes = Math.max(0, appearances - starts);
+    eventParts.push(`Blessure : ${injury.type.toLowerCase()} (${injury.weeks} semaine(s) d’indisponibilité estimée). Tu manques environ ${missedMatches} match(s) et dois respecter la reprise.`);
+    career.injuryHistory ||= [];
+    career.injuryHistory.push({ age, year: career.year, ...injury, missedMatches });
+  }
   const goalBaseRate = position === "Attaquant" ? 0.135
     : position === "Milieu" ? 0.045
       : position === "Défenseur" ? 0.014 : 0.002;
@@ -1606,6 +1623,8 @@ function simulateSeasonScreen(careerId) {
     appearances,
     starts,
     substitutes,
+    injury: injury ? { ...injury, missedMatches } : null,
+    missedMatches,
     goals,
     assists,
     rating,
