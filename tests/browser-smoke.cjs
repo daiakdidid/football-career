@@ -1125,6 +1125,31 @@ const { chromium } = require("playwright");
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
 
+    const youthRatingCurve = await page.evaluate(() => {
+      const profile = age => buildInitialAttributes({
+        age, talent: 65,
+        player: { startAge: age, position: "Attaquant", qualities: ["Rapide", "Finition"] }
+      });
+      const u10 = profile(10);
+      const u14 = profile(14);
+      const u17 = profile(17);
+      const senior = profile(18);
+      return {
+        bonus10: getYouthDreamBonus(10), bonus14: getYouthDreamBonus(14),
+        bonus17: getYouthDreamBonus(17), bonus18: getYouthDreamBonus(18),
+        pace10: u10.pace, pace18: senior.pace,
+        finishing10: u10.finishing, finishing18: senior.finishing,
+        nonSignature10: u10.defending, nonSignature18: senior.defending
+      };
+    });
+    if (youthRatingCurve.bonus10 !== 12 || youthRatingCurve.bonus14 !== 8 ||
+        youthRatingCurve.bonus17 !== 4 || youthRatingCurve.bonus18 !== 0 ||
+        !(youthRatingCurve.pace10 > youthRatingCurve.pace18) ||
+        !(youthRatingCurve.finishing10 > youthRatingCurve.finishing18) ||
+        !(youthRatingCurve.nonSignature10 > youthRatingCurve.nonSignature18)) {
+      throw new Error("Les notes de départ doivent valoriser le rêve chez les jeunes puis revenir progressivement à une base senior : " + JSON.stringify(youthRatingCurve));
+    }
+    console.log("Courbe de notes jeunesse et atouts de départ : OK");
     console.log("SMOKE TEST OK");
     console.log("Menu des cinq pays : OK");
     console.log("Création du joueur et choix d'un club : OK");
