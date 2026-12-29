@@ -269,26 +269,12 @@ function topbar(title = "Football Career") {
 
 function homeScreen() {
   const hasCareers = state.careers.length > 0;
-  const playableCounts = Object.fromEntries(bigFive.map(country => [country, locations.filter(location => location.country === country && Array.isArray(location.clubs) && location.clubs.length > 0).length]));
-  const playableTotal = Object.values(playableCounts).reduce((sum, count) => sum + count, 0);
   const directoryTotal = Object.values(cityDirectory).reduce((sum, cities) => sum + cities.length, 0);
   app.innerHTML = `
     <section class="screen">
       ${topbar()}
       <div class="hero">
         <h1>Football<br>Career</h1>
-        <div class="field" style="max-width:420px;margin:0 auto 18px">
-          <label for="home-country-choice">Pays de départ</label>
-          <select id="home-country-choice">
-            <option value="France" ${homeCountryChoice === "France" ? "selected" : ""}>France — Ligue 1 (${playableCounts["France"]} villes)</option>
-            <option value="Angleterre" ${homeCountryChoice === "Angleterre" ? "selected" : ""}>Angleterre — Premier League (${playableCounts["Angleterre"]} villes)</option>
-            <option value="Italie" ${homeCountryChoice === "Italie" ? "selected" : ""}>Italie — Serie A (${playableCounts["Italie"]} villes)</option>
-            <option value="Espagne" ${homeCountryChoice === "Espagne" ? "selected" : ""}>Espagne — Liga (${playableCounts["Espagne"]} villes)</option>
-            <option value="Allemagne" ${homeCountryChoice === "Allemagne" ? "selected" : ""}>Allemagne — Bundesliga (${playableCounts["Allemagne"]} villes)</option>
-            <option value="big-five" ${homeCountryChoice === "big-five" ? "selected" : ""}>Les cinq grands championnats (${playableTotal} villes)</option>
-          </select>
-          <p class="field-hint">Les clubs proposés dépendent des villes et des données disponibles. Le pays choisi ne garantit pas un départ en première division.</p>
-        </div>
         <nav class="menu" aria-label="Menu principal">
           <button class="menu-button" data-action="create">Nouvelle carrière</button>
           <button class="menu-button" data-action="continue" ${hasCareers ? "" : "disabled"}>Continuer une carrière</button>
@@ -2882,7 +2868,6 @@ function showToast(message) {
 }
 
 app.addEventListener("change", event => {
-  if (event.target?.id === "home-country-choice") homeCountryChoice = event.target.value;
 });
 
 app.addEventListener("click", event => {
