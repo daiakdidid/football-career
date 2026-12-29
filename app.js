@@ -1799,7 +1799,7 @@ function seasonDecisionScreen(careerId, decisionIndex) {
 function getConciseChoiceDetail(choice) {
   const text = String(choice.detail || "").trim();
   if (!text) return "";
-  const firstSentence = text.split(/(?<=[.!?])\\s+/)[0];
+  const firstSentence = text.split(/(?<=[.!?])\s+/)[0];
   if (firstSentence.length <= 78) return firstSentence;
   return firstSentence.slice(0, 75).trimEnd() + "…";
 }
