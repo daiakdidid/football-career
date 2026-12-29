@@ -371,7 +371,11 @@ function cityToLocation(city) {
     location.city.toLocaleLowerCase() === city.city.toLocaleLowerCase() &&
     location.country === city.country
   );
-  if (existing) return { ...existing, region: city.region, amateurRegion: existing.region };
+  if (existing) return {
+    ...existing,
+    region: city.region,
+    amateurRegion: existing.amateurRegion || getFrenchAmateurRegion(city.region) || existing.region
+  };
 
   // Pour une commune sans fiche individuelle, on utilise un bassin de clubs
   // documenté dans le même secteur géographique. Le jeu ne fabrique ni club,
