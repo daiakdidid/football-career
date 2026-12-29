@@ -3646,6 +3646,15 @@ function simulateSeasonScreen(careerId) {
     eventParts.push("Le staff attend davantage de constance. Tu devras regagner sa confiance par tes prochaines séances et tes performances.");
   }
 
+function getAcademyRecruitmentAgeFactor(age) {
+  const value = Number(age || 0);
+  if (value >= 10 && value <= 12) return 0.55;
+  if (value >= 13 && value <= 15) return 1;
+  if (value >= 16 && value <= 17) return 0.72;
+  return 0;
+}
+window.getAcademyRecruitmentAgeFactor = getAcademyRecruitmentAgeFactor;
+
   // Les essais peuvent être proposés dès le plus jeune âge, mais uniquement
   // si les performances observées justifient l'intérêt d'un autre club.
   // Sans niveau suffisant, aucun autre club n'apparaît dans les choix.
@@ -3744,8 +3753,9 @@ function simulateSeasonScreen(careerId) {
       const academyCandidate = academyCandidates.length
         ? chooseRecruitmentCandidate(career, academyCandidates, rating)
         : null;
+      const academyAgeFactor = getAcademyRecruitmentAgeFactor(age);
       const academyContactChance = academyCandidate ? clamp(
-        0.026 * exposure * (career.talent / 60) *
+        0.026 * academyAgeFactor * exposure * (career.talent / 60) *
         clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
         clamp(0.7 + (rating - 44) / 28, 0.35, 1.25) *
         clamp(0.82 + career.coachTrust / 280, 0.82, 1.18),
