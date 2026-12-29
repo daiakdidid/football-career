@@ -420,6 +420,62 @@ window.FOOTBALL_GAME_DATA = {
       description: "L'USL Dunkerque dispose d'un parcours de préformation avec des équipes U12, U13, U14 et U15, puis d'équipes de formation à partir des catégories U16 et U17 Nationaux. Cette organisation permet d'identifier une filière de jeunes au sein du club, sans assimiler automatiquement cette structure à un centre agréé FFF. Le recrutement et les possibilités de progression dépendent du niveau et des places disponibles par génération.",
       source: "https://www.usldunkerque.com/accueil/les-equipes/pre-formation/"
     },
+    "SC Bastia": {
+      description: "Le Sporting Club de Bastia a engagé une transformation de sa filière de formation après son retour en Ligue 2. Son centre est implanté à Borgo et le club a annoncé un investissement initial de 1,2 million d'euros pour des espaces administratifs, médicaux et de réathlétisation. Le recrutement s'appuie aussi sur des journées d'observation destinées aux jeunes Corses et sur les liens avec les clubs amateurs de l'île.",
+      source: "https://sc-bastia.corsica/blogs/equipe-premiere/zoom-sur-le-centre-de-formation-du-sporting"
+    },
+    "SM Caen": {
+      description: "Le Stade Malherbe Caen possède un centre de formation agréé, structuré autour d'un triple projet sportif, scolaire et éducatif. Son parcours a historiquement regroupé U15 régionaux, U16 régionaux, U17 et U19 Nationaux ainsi qu'une réserve senior. Le club dispose d'une filière de formation reconnue, mais la concurrence pour rejoindre puis conserver une place dans les équipes nationales est importante.",
+      source: "https://www.smcaen.fr/node/23"
+    },
+    "US Concarneau": {
+      description: "L'US Concarneau s'appuie sur une filière complète de football amateur et de formation, avec école de foot de U6 à U13, préformation U14-U15 puis formation U16 à U18. Le club met en avant un projet éducatif qui associe les familles, les éducateurs et la scolarité. Son environnement reste celui d'un club breton en développement au niveau national, avec un recrutement et des moyens différents des grandes académies professionnelles.",
+      source: "https://www.usc-concarneau.com/equipes-2/"
+    },
+    "FC Fleury 91": {
+      description: "Le FC Fleury 91 est un club francilien qui place la formation au premier plan de son projet. Son association dispose d'une école de football, d'une préformation et de groupes de formation allant notamment des U16 aux U18, avec des équipes féminines jusqu'au niveau national. Le club offre un environnement de progression structuré en région parisienne, mais les niveaux d'équipes jeunes et les passerelles doivent être évalués catégorie par catégorie.",
+      source: "https://www.fcfleury91.fr/association"
+    },
+    "VFC La Roche-sur-Yon": {
+      description: "Le Vendée Foot Club La Roche-sur-Yon est issu de l'histoire du football local : le club actuel est né en 1989 de la fusion de l'AEPB, créée en 1947, et du FC Yon. Son équipe première a rejoint la Ligue 3 en 2026 après deux saisons en National 2. Le projet revendique une progression collective et une ambition d'installation durable au niveau national ; il ne possède pas le même historique de centre professionnel qu'une académie de Ligue 1.",
+      source: "https://vendeefootclub-ry.fr/le-clubaccueil/le-club-copy/"
+    },
+    "Le Puy-en-Velay FC": {
+      description: "Le Puy Foot 43 est né en 2009 de la fusion de l'USF Le Puy et de l'AS Taulhac. Son projet de formation s'appuie sur une école de football et des équipes jeunes régionales, notamment U14, U15, U16 et U18. Le club constitue une voie de progression ancrée dans le bassin ponot et la région Auvergne, avec une marche importante à franchir pour rejoindre son équipe première en Ligue 3.",
+      source: "https://lepuyenvelayfc.fr/ipsacademy-masculins/formation/"
+    },
+    "US Orléans": {
+      description: "L'US Orléans est un club de la région Centre-Val de Loire qui s'appuie sur une filière de jeunes et une association distincte de la structure professionnelle. Son retour au niveau national et sa présence en Ligue 3 en font un environnement senior exigeant, où la progression vers l'équipe première dépend de la capacité du joueur à s'imposer dans les catégories de formation puis face aux adultes.",
+      source: "https://www.fff.fr/competitions/"
+    },
+    "Paris 13 Atletico": {
+      description: "Fondé en 1968 sous le nom de Football Club des Gobelins, le Paris 13 Atletico est un grand club associatif du sud de Paris, avec plus de 1 500 licenciés, plus de 40 équipes et une centaine d'éducateurs et bénévoles. Le club indique que plusieurs jeunes repérés sous ses couleurs ont rejoint des centres professionnels français depuis 2017. C'est un environnement de détection et de développement local, qui peut servir de tremplin vers une académie professionnelle.",
+      source: "https://paris13atletico.fr/formes-au-paris-13-atletico/"
+    },
+    "Quevilly Rouen Métropole": {
+      description: "Quevilly Rouen Métropole représente l'agglomération rouennaise au niveau national. Son parcours sportif est celui d'un club régional devenu habitué des compétitions nationales, sans que cela suffise à le qualifier de grande académie professionnelle. Pour un jeune, le scénario réaliste dépend de la catégorie disponible, du niveau de l'équipe de jeunes et des besoins de recrutement du club.",
+      source: "https://www.fff.fr/competitions/"
+    },
+    "FC Rouen 1899": {
+      description: "Le Football Club de Rouen a été créé le 10 juillet 1899 sous le nom de Football Club Rouennais. Il s'est construit dans une rivalité historique avec le Havre AC et demeure une institution régionale ancienne. Sa présence en Ligue 3 offre un contexte de football senior national ; elle ne doit pas être confondue avec une garantie d'accès à un centre de formation de haut niveau.",
+      source: "https://fcr1899.com/le-club/"
+    },
+    "US Thionville Lusitanos": {
+      description: "L'US Thionville Lusitanos est un club récent, fondé en 2021, qui a rejoint la Ligue 3 en 2026. Il revendique plus de 19 équipes affiliées à la FFF, de l'école de football aux catégories U19, et structure un pôle formation avec un encadrement spécifique U16-U19. Le club est en phase de construction de son projet national : le niveau de la première équipe ne doit pas être confondu avec une académie déjà installée depuis longtemps.",
+      source: "https://www.ustl.fr/ecole-foot"
+    },
+    "Valenciennes FC": {
+      description: "Le Valenciennes FC possède le Centre Bruno-Plumecocq, ouvert en 2009 et accueillant environ 72 jeunes, principalement issus des Hauts-de-France. Le club met en avant un double projet sportif et scolaire ainsi qu'un encadrement pédagogique, médical et éducatif. Des joueurs comme Dayot Upamecano et Lucas Tousart sont passés par cette filière, mais l'accès reste sélectif et dépend des besoins de chaque génération.",
+      source: "https://va-fc.com/taxe-d%27apprentissage"
+    },
+    "FC Versailles 78": {
+      description: "Le FC Versailles 78 est officiellement fondé en 1989, avec des racines footballistiques locales remontant à 1907. Le club indique former plus de 1 200 jeunes chaque année, des U6 aux catégories seniors, et met en avant une philosophie familiale axée sur l'apprentissage et le collectif. Sa filière comprend des équipes nationales et régionales ; elle offre une progression possible, sans être assimilable à un centre de formation professionnel agréé.",
+      source: "https://fcversailles.com/a-propos-de-nous/"
+    },
+    "Football Bourg-en-Bresse Péronnas 01": {
+      description: "Le Football Bourg-en-Bresse Péronnas 01, dit FBBP 01, est un club de l'Ain dont l'association actuelle remonte à 1942. Il évolue en Ligue 3 et s'appuie sur une association ainsi qu'un centre de formation. Son ancrage bressan et ses équipes de jeunes régionales constituent le premier environnement de progression ; rejoindre l'équipe première demande ensuite de franchir le cap du football senior national.",
+      source: "https://fbbp01.fr/association/"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
