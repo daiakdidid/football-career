@@ -744,6 +744,13 @@ const { chromium } = require("playwright");
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
     const secondDecisionChoices = page.locator(".choice-button");
     if (await secondDecisionChoices.count() < 4) throw new Error("La deuxième décision doit proposer plusieurs choix variés.");
+    const firstSecondChoiceId = await secondDecisionChoices.first().getAttribute("data-choice");
+    await page.evaluate(id => {
+      const career = state.careers[0];
+      const choice = career.decisionSets?.[String(career.seasonNumber)]?.[1]?.choices?.find(item => item.id === id);
+      if (choice) choice.skills = {};
+      saveState();
+    }, firstSecondChoiceId);
     await secondDecisionChoices.first().click();
     await page.getByRole("button", { name: "Simuler la saison" }).click();
 
@@ -918,7 +925,15 @@ const { chromium } = require("playwright");
         });
         await page.locator('[data-choice="second-role-minutes"]').click();
       } else {
-        await page.locator(".choice-button").first().click();
+        const neutralChoice = page.locator(".choice-button").first();
+        const neutralChoiceId = await neutralChoice.getAttribute("data-choice");
+        await page.evaluate(id => {
+          const career = state.careers.find(item => item.player?.lastName === "ProfilOppose");
+          const choice = career?.decisionSets?.[String(career.seasonNumber)]?.[1]?.choices?.find(item => item.id === id);
+          if (choice) choice.skills = {};
+          saveState();
+        }, neutralChoiceId);
+        await neutralChoice.click();
       }
       await page.getByRole("button", { name: "Simuler la saison" }).click();
       await page.locator(".season-review").waitFor();
