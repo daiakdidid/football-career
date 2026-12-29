@@ -694,6 +694,9 @@ const { chromium } = require("playwright");
       const career = state?.careers?.[0];
       career.player.position = baseline.position;
       career.player.attributes = { ...baseline.attributes };
+      // Le scénario remplace le profil initial : recalculer les plafonds
+      // évite de conserver les potentiels d'un poste/profil antérieur.
+      career.player.attributePotential = {};
       localStorage.setItem("football-career-v1", JSON.stringify(state));
     }, baselineProfile);
     await page.reload();
@@ -837,6 +840,8 @@ const { chromium } = require("playwright");
       const career = state.careers.find(item => item.player?.lastName === "ProfilOppose");
       career.talent = baseline.talent;
       career.player.attributes = { ...baseline.attributes };
+      // Même profil de départ contrôlé pour les deux parcours comparés.
+      career.player.attributePotential = {};
       career.stats.rating = baseline.rating;
       career.coachTrust = baseline.coachTrust;
       career.player.position = baseline.position;
