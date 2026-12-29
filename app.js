@@ -359,6 +359,9 @@ function cityToLocation(city) {
   };
 }
 
+window.cityToLocation = cityToLocation;
+window.getAmateurClubPool = getAmateurClubPool;
+
 function topbar(title = "Football Career") {
   return `
     <header class="topbar">
@@ -597,6 +600,7 @@ function createScreen() {
     });
     const clubs = clubPool.map((name, index) => makeClub(name, location, age, index, {
       locationPrecision: location.clubsPrecision === "city" ? "city" : "regional",
+      clubCity: location.regionalClubPool ? undefined : (location.referenceCity || undefined),
       ...(location.clubDetails?.[name] || {})
     }));
     // Les clubs voisins ne sont proposés que si leur accueil à cet âge est documenté.
