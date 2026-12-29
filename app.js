@@ -1465,11 +1465,14 @@ function getAttributeRatings(career) {
 }
 
 function renderAttributePanel(career) {
-  const ratings = getAttributeRatings(career);
-  const overall = getPositionOverall(career);
-  const strongest = [...ratings].sort((a, b) => b.raw - a.raw)[0];
-  const weakest = [...ratings].sort((a, b) => a.raw - b.raw)[0];
   const position = career?.player?.position || "Non défini";
+  const positionWeights = getPositionAttributeWeights(position) || {};
+  const ratings = getAttributeRatings(career).sort((a, b) =>
+    (positionWeights[b.key] || 0) - (positionWeights[a.key] || 0));
+  const overall = getPositionOverall(career);
+  const relevantRatings = ratings.filter(item => positionWeights[item.key]);
+  const strongest = [...relevantRatings].sort((a, b) => b.raw - a.raw)[0] || ratings[0];
+  const weakest = [...relevantRatings].sort((a, b) => a.raw - b.raw)[0] || ratings[ratings.length - 1];
   return `
     <div class="event-card attribute-panel" style="margin-top:8px">
       <h3>Profil du joueur · compétences sur 20</h3>
@@ -1941,22 +1944,33 @@ function buildSeasonReview(season, career) {
   else summary += " Le niveau de compétition et la constance des performances pèsent désormais davantage.";
 
   const strengths = [];
+  const positionWeights = getPositionAttributeWeights(position) || {};
+  const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid"};
+  const relevantAttributes = Object.entries(positionWeights)
+    .map(([key, weight]) => ({key, weight, value:Number(attributes[key] || 0)}))
+    .sort((a,b) => b.weight - a.weight);
+  const best = relevantAttributes.slice().sort((a,b) => b.value - a.value)[0];
+  const weakest = relevantAttributes.slice().sort((a,b) => a.value - b.value)[0];
+  const goalThreshold = Math.max(1, Math.round((position === "Attaquant" ? 0.22 : position === "Milieu" ? 0.12 : 0.04) * appearances));
+  const assistThreshold = Math.max(1, Math.round((position === "Attaquant" ? 0.10 : position === "Milieu" ? 0.18 : 0.06) * appearances));
   if (participation >= 0.65) strengths.push("la confiance accordée par le coach");
   if (starterShare >= 0.65 && appearances >= 5) strengths.push("ta capacité à gagner une place de titulaire");
-  if (goals >= (position === "Attaquant" ? 5 : position === "Milieu" ? 3 : 1)) strengths.push("ton efficacité devant le but");
-  if (assists >= 3) strengths.push("ta qualité dans la dernière passe");
-  const best = Object.entries(attributes).sort((a,b) => Number(b[1])-Number(a[1]))[0];
-  const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente et plongeons",kicking:"jeu au pied",command:"commandement"};
-  if (best && Number(best[1]) >= 35) strengths.push("ton " + (labels[best[0]] || best[0]));
+  if (goals >= goalThreshold && position !== "Défenseur") strengths.push("ton efficacité devant le but");
+  if (assists >= assistThreshold && position !== "Défenseur") strengths.push("ta qualité dans la dernière passe");
+  if (position === "Défenseur" && Number(attributes.defending || 0) >= 45) strengths.push("ta solidité défensive");
+  if (position === "Défenseur" && Number(attributes.positioning || 0) >= 45) strengths.push("ton sens de l'anticipation et du placement");
+  if (position === "Milieu" && Number(attributes.vision || 0) >= 45) strengths.push("ta lecture du jeu");
+  if (position === "Milieu" && Number(attributes.passing || 0) >= 45) strengths.push("ta qualité de distribution");
+  if (best && best.value >= 35) strengths.push("ton " + (labels[best.key] || best.key));
   const strength = strengths[0] || (appearances ? "ton expérience accumulée en match" : "ton investissement à l'entraînement");
 
   let weakness;
   if (!appearances || participation < 0.25) weakness = "gagner la confiance du staff et obtenir davantage de temps de jeu";
   else if (starterShare < 0.35) weakness = "transformer tes entrées en jeu en titularisations";
-  else if (position === "Attaquant" && goals === 0) weakness = "être plus décisif dans la surface";
-  else if (position === "Milieu" && assists === 0) weakness = "créer davantage d'occasions pour tes partenaires";
-  else if (position === "Défenseur" && Number(attributes.defending || 0) < Number(attributes.control || 0)) weakness = "la lecture défensive et le placement";
-  else if (Number(attributes.stamina || 0) < 35) weakness = "l'endurance et la répétition des efforts";
+  else if (position === "Attaquant" && goals < goalThreshold) weakness = "mieux exploiter les occasions et varier les appels";
+  else if (position === "Milieu" && assists < assistThreshold && Number(attributes.vision || 0) < 48) weakness = "lever la tête plus tôt et jouer vers l'avant";
+  else if (position === "Défenseur" && Number(attributes.defending || 0) < 48) weakness = "mieux défendre debout et anticiper les déplacements adverses";
+  else if (weakest && weakest.value < 48) weakness = "renforcer " + (labels[weakest.key] || weakest.key);
   else weakness = "la constance d'un match à l'autre";
   let improvement = weakness;
   if (position === "Attaquant") improvement += " : travailler les appels, le choix du dernier geste et le sang-froid.";
