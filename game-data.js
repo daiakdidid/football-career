@@ -667,6 +667,42 @@ window.FOOTBALL_GAME_DATA = {
     "Reading": {
       description: "Fondé en 1871, Reading est l'un des clubs historiques du Berkshire et évolue au Select Car Leasing Stadium. Le club a connu plusieurs passages en Premier League, dont une période où il a terminé à la huitième place de l'élite. Ses difficultés financières et sportives récentes imposent de distinguer son passé de grand club de sa situation actuelle en League One.",
       source: "https://www.football-stadiums.co.uk/leagues/league-one/"
+    },
+    "Accrington Stanley": {
+      description: "Accrington Stanley est un club du Lancashire, installé au Wham Stadium. Le club actuel a été fondé en 1968 après la disparition de l'ancienne entité portant le même nom. Il s'est bâti une réputation de structure modeste et résiliente, capable de rivaliser avec des clubs aux moyens supérieurs. Pour un jeune, le contexte est celui d'un club professionnel de petite taille, où la proximité avec l'équipe première peut être envisageable mais dépend fortement du niveau sportif.",
+      source: "https://www.accringtonstanley.co.uk/"
+    },
+    "Barnet": {
+      description: "Barnet FC, fondé en 1888, est un club du nord de Londres surnommé les Bees. Après de nombreuses saisons dans les divisions non-league, le club a retrouvé l'EFL et évolue au Hive Stadium. Son environnement est celui d'un club professionnel en développement, avec une identité locale forte et une concurrence de recrutement importante dans la région londonienne.",
+      source: "https://www.barnetfc.com/"
+    },
+    "Cheltenham Town": {
+      description: "Fondé en 1887, Cheltenham Town est un club du Gloucestershire qui joue à Whaddon Road, également appelé EV Charger Points Stadium selon les partenariats. Le club a rejoint la Football League en 1999 après une progression dans les divisions non-league. Son profil est celui d'un club professionnel régional, avec un bassin de recrutement partagé avec plusieurs clubs des Midlands et du sud-ouest.",
+      source: "https://www.cheltenhamtownfc.com/"
+    },
+    "Chesterfield": {
+      description: "Chesterfield FC est un club du Derbyshire fondé en 1866, installé au SMH Group Stadium. Son histoire comprend plusieurs titres dans les divisions inférieures et une demi-finale de FA Cup en 1997. Le club possède un ancrage régional fort et une base de supporters importante pour son niveau ; son équipe première évolue dans un contexte professionnel où la progression d'un jeune dépend des besoins de l'effectif.",
+      source: "https://www.chesterfield-fc.co.uk/"
+    },
+    "Crawley Town": {
+      description: "Crawley Town, fondé en 1896, est le club professionnel de référence du West Sussex. Il a rejoint l'EFL en 2011 après avoir remporté la National League, puis a connu une promotion en League One en 2024. Le club met en avant une identité communautaire et familiale. Sa structure reste de dimension modeste par rapport aux grands centres de formation du sud-est londonien.",
+      source: "https://www.crawleytownfc.com/"
+    },
+    "Crewe Alexandra": {
+      description: "Fondé en 1877, Crewe Alexandra est historiquement reconnu pour sa politique de formation. Le club explique avoir développé une académie réputée, qui a produit plusieurs internationaux anglais et fourni des joueurs à l'équipe première. Il revendique une philosophie centrée sur la progression technique et l'accès des jeunes au football senior : parmi les clubs de League Two, c'est une structure particulièrement intéressante pour un jeune joueur, sans que la sélection soit facile.",
+      source: "https://images.gc.crewealexandrafcservices.co.uk/5c87a060-437d-11ef-97ef-e7575596c7b4.pdf"
+    },
+    "Exeter City": {
+      description: "Exeter City a été fondé en 1901 et joue à St James Park. Le club est détenu par ses supporters depuis 2003, à travers l'Exeter City Supporters' Trust, un modèle de gouvernance rare dans le football professionnel anglais. Son identité repose sur un fort ancrage communautaire et une politique de développement local. La proximité institutionnelle avec les supporters ne signifie pas une entrée facilitée dans l'équipe première.",
+      source: "https://www.exetercityfc.co.uk/"
+    },
+    "Fleetwood Town": {
+      description: "Fleetwood Town est un club du Lancashire, installé au Highbury Stadium. Le club actuel a connu une progression rapide dans la pyramide anglaise, avec plusieurs promotions en une décennie pour atteindre l'EFL. Il met en avant le développement des jeunes et a déjà donné du temps de jeu à plusieurs joueurs issus de son environnement de formation. Il reste toutefois une structure plus petite que les académies des clubs historiques de l'élite.",
+      source: "https://ftifa.global/ftifa-uk-brochure.pdf"
+    },
+    "Gillingham": {
+      description: "Gillingham FC, fondé en 1893, est le principal club professionnel du Kent et joue au Priestfield Stadium. Il a évolué dans les divisions professionnelles anglaises depuis son admission à la Football League en 1920. Son implantation dans le sud-est le place dans une zone de recrutement concurrentielle, proche de nombreuses académies londoniennes et du Kent.",
+      source: "https://www.gillinghamfootballclub.com/"
     }
   },
   accreditedTrainingCenters: {
