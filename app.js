@@ -211,6 +211,17 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
   };
 }
 
+function getYouthOpenGameFactor(age) {
+  const ageNumber = Math.max(5, Number(age) || 5);
+  // Chez les jeunes, les espaces sont plus nombreux et les erreurs défensives
+  // créent davantage d'occasions franches et de passes décisives.
+  return ageNumber <= 7 ? 1.32
+    : ageNumber <= 10 ? 1.24
+      : ageNumber <= 14 ? 1.13
+        : ageNumber <= 17 ? 1.04 : 1;
+}
+window.getYouthOpenGameFactor = getYouthOpenGameFactor;
+
 function getScoringDifficultyFactor(age, clubReputation = 20) {
   const ageNumber = Math.max(5, Number(age) || 5);
   // Les défenses sont moins structurées chez les plus jeunes ; organisation,
@@ -2887,7 +2898,7 @@ function simulateSeasonScreen(careerId) {
           : age <= 17 ? 1.12
             : age <= 21 ? 0.92
               : age <= 28 ? 0.78 : 0.68;
-  const defensiveDifficultyFactor = getScoringDifficultyFactor(age, clubReputation);
+  const youthOpenGameFactor = getYouthOpenGameFactor(age);\n  const defensiveDifficultyFactor = getScoringDifficultyFactor(age, clubReputation);
   const levelScoringFactor = clamp(0.9 + (ratingBefore - clubReputation) * 0.012, 0.58, 1.28);
   const goalBaseRate = position === "Attaquant" ? 0.135
     : position === "Milieu" ? 0.045
@@ -2917,7 +2928,7 @@ function simulateSeasonScreen(careerId) {
     "Profil polyvalent": { goals: 1, assists: 1 }
   };
   const specialtyRates = specialtyRateFactors[specialty?.name] || { goals: 1, assists: 1 };
-  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
+  const goalChance = clamp(goalBaseRate * specialtyRates.goals * teamChanceFactor * ageScoringFactor * youthOpenGameFactor * defensiveDifficultyFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
     (position === "Attaquant" ? paceFactor : 1) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
