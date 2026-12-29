@@ -18,7 +18,7 @@ body.stadium-background-active::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background-image: linear-gradient(rgba(8, 18, 13, .58), rgba(8, 18, 13, .72)), var(--stadium-background-image, linear-gradient(135deg, #1d382b, #101914));
   background-position: center;
   background-size: cover;
@@ -27,7 +27,7 @@ body.stadium-background-active::before {
 }
 body.stadium-background-active #app {
   position: relative;
-  z-index: 0;
+  z-index: 1;
 }
 body.stadium-background-active .screen {
   background: transparent;
