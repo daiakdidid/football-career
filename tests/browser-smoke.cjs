@@ -614,7 +614,7 @@ const { chromium } = require("playwright");
       await page.locator(".club-button").first().click();
       await page.getByRole("button", { name: "Commencer la saison" }).click();
       await page.getByRole("button", { name: "Faire mon premier choix" }).click();
-      const trainingChoiceId = seasonIndex === 1 ? "train-balance" : "train-recovery";
+      const trainingChoiceId = seasonIndex === 1 ? "train-finish" : "train-recovery";
       const trainingChoice = page.locator('[data-choice="' + trainingChoiceId + '"]');
       // Les chapitres narratifs de début de saison peuvent précéder l'affichage
       // des entraînements : le test les traverse au lieu de supposer un écran fixe.
