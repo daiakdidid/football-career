@@ -1068,6 +1068,32 @@ const { chromium } = require("playwright");
         shareCardCheck.data.journey.length !== 2) {
       throw new Error("La carte partageable ne reprend pas correctement le parcours du joueur : " + JSON.stringify(shareCardCheck));
     }
+    const legendaryMomentCheck = await page.evaluate(() => {
+      const firstCareer = { age:16, professional:false, currentClub:{name:"AS Test"}, seasons:[], legendaryMoments:[] };
+      const firstSeason = { age:16, year:"2026-2027", clubName:"AS Test", appearances:20, starts:15,
+        goals:2, assists:1, totalTeamMatches:24, rating:76 };
+      const first = getNewLegendaryMoments(firstCareer, firstSeason);
+      const milestoneCareer = { age:20, professional:false, seasons:[
+        {age:19,appearances:49,starts:30,goals:9,assists:3,totalTeamMatches:30,rating:68}
+      ], legendaryMoments:[] };
+      const milestoneSeason = {age:20,year:"2026-2027",clubName:"FC Test",appearances:12,starts:8,
+        goals:1,assists:2,totalTeamMatches:30,rating:70};
+      const milestones = getNewLegendaryMoments(milestoneCareer,milestoneSeason);
+      const duplicateCareer = {...firstCareer,legendaryMoments:first.map(item=>({id:item.id}))};
+      const duplicate = getNewLegendaryMoments(duplicateCareer,firstSeason);
+      return {first:first.map(item=>item.id),milestones:milestones.map(item=>item.id),duplicate:duplicate.length,
+        rendered:renderLegendaryMoments(first).includes("La première apparition")};
+    });
+    if (!legendaryMomentCheck.first.includes("first-appearance") ||
+        !legendaryMomentCheck.first.includes("first-goal") ||
+        !legendaryMomentCheck.first.includes("first-assist") ||
+        !legendaryMomentCheck.first.includes("first-start") ||
+        !legendaryMomentCheck.first.includes("reference-season") ||
+        !legendaryMomentCheck.milestones.includes("50-appearances") ||
+        !legendaryMomentCheck.milestones.includes("10-goals") ||
+        legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered) {
+      throw new Error("Les moments légendaires doivent être débloqués sur des statistiques réelles et rester uniques : " + JSON.stringify(legendaryMomentCheck));
+    }
     const challengeCheck = await page.evaluate(() => window.getCareerChallenges({
       age:19, professional:true, academy:false, currentClub:{name:"Club Exemple"},
       seasons:[{clubName:"Club Exemple",age:19,appearances:12,goals:2,assists:5}]
