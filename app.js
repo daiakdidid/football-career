@@ -1295,6 +1295,53 @@ function formatChoiceDetails(choice) {
     (impact ? '<small class="choice-effect">Effets sur la saison : ' + escapeHtml(impact) + '</small>' : '');
 }
 
+function getDevelopmentIdentity(career) {
+  const focusLabels = {
+    control: "premier contrôle et maîtrise technique",
+    technique: "créativité et conduite de balle",
+    passing: "qualité de passe et construction",
+    pace: "vitesse et appels en profondeur",
+    power: "impact et résistance dans les duels",
+    stamina: "volume de jeu et répétition des efforts",
+    finishing: "sens du but et finition",
+    defending: "lecture défensive et récupération",
+    vision: "vision du jeu et organisation"
+  };
+  const entries = Object.entries(career.developmentProfile?.focusCounts || {})
+    .map(([skill, points]) => ({ skill, points: Number(points) || 0 }))
+    .sort((a, b) => b.points - a.points);
+  const total = entries.reduce((sum, item) => sum + item.points, 0);
+  const lead = entries[0];
+  if (!lead || lead.points < 2.2) {
+    return { label: "Profil en construction", focus: "", skill: null, points: lead?.points || 0, concentration: 0, established: false };
+  }
+  const concentration = total ? lead.points / total : 0;
+  const label = focusLabels[lead.skill] || lead.skill;
+  const stage = lead.points >= 7.5 ? "affirmé" : lead.points >= 4 ? "visible" : "émergent";
+  return {
+    label: label.charAt(0).toUpperCase() + label.slice(1),
+    focus: label,
+    skill: lead.skill,
+    points: lead.points,
+    concentration,
+    stage,
+    established: lead.points >= 4
+  };
+}
+
+function getPositionSkillFit(position, attributes) {
+  const profiles = {
+    "Attaquant": { finishing: 0.38, pace: 0.22, control: 0.18, technique: 0.12, vision: 0.10 },
+    "Milieu": { passing: 0.30, vision: 0.28, control: 0.18, technique: 0.14, stamina: 0.10 },
+    "Défenseur": { defending: 0.38, power: 0.20, pace: 0.14, control: 0.12, passing: 0.10, stamina: 0.06 }
+  };
+  const profile = profiles[position];
+  if (!profile) return 0;
+  const score = Object.entries(profile).reduce((sum, [key, weight]) =>
+    sum + Number(attributes[key] || 0) * weight, 0);
+  return clamp((score - 35) / 420, -0.035, 0.055);
+}
+
 function formatImpact(impact) {
   const descriptions = {
     training: "travail",
@@ -1394,6 +1441,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p><strong>Point fort</strong><br>${escapeHtml(review.strength)}</p>
           <p><strong>Point faible</strong><br>${escapeHtml(review.weakness)}</p>
           <p><strong>Axe d'amélioration</strong><br>${escapeHtml(review.improvement)}</p>
+          ${lastSeason.developmentPath && lastSeason.developmentPath !== "Profil en construction" ? `<p><strong>Identité de jeu en construction :</strong> ${escapeHtml(lastSeason.developmentPath)}. Cette orientation résulte des choix répétés et peut favoriser ton intégration dans un rôle qui lui correspond.</p>` : ""}
           ${lastSeason.skillGains?.length ? `<p>Progression individuelle : ${escapeHtml(lastSeason.skillGains.join(" · "))}</p>` : ""}
           <p>${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
         </div>
@@ -1486,10 +1534,16 @@ function simulateSeasonScreen(careerId) {
     finishing: "finition", defending: "défense", vision: "vision du jeu"
   };
   const skillGainSummary = [];
+  const currentSeasonFocus = {};
+  decisions.forEach(decision => Object.entries(decision.skills || {}).forEach(([key, amount]) => {
+    currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + Number(amount || 0);
+  }));
   Object.entries(skillGains).forEach(([key, amount]) => {
     if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
     const ageFactor = age <= 15 ? 0.7 : age <= 21 ? 0.55 : age <= 28 ? 0.3 : 0.12;
-    const gain = Math.max(0, Math.min(1.2, Number(amount) * ageFactor));
+    const previousFocus = Math.max(0, Number(career.developmentProfile.focusCounts[key] || 0) - Number(currentSeasonFocus[key] || 0));
+    const repetitionBonus = clamp(previousFocus * 0.035, 0, 0.30);
+    const gain = Math.max(0, Math.min(1.5, Number(amount) * ageFactor * (1 + repetitionBonus)));
     const before = career.player.attributes[key];
     career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, 99);
     const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
@@ -1516,7 +1570,7 @@ function simulateSeasonScreen(careerId) {
   const selectionRate = clamp(
     (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
     (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure +
-    coachTrustOffset - positionAdaptationPenalty,
+    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty,
     age <= 7 ? 0.42 : 0.12,
     0.97
   );
@@ -1525,7 +1579,8 @@ function simulateSeasonScreen(careerId) {
     (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 +
     effect("playingTime") / 26 - effect("fatigue") / 42 +
     (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
-    competitionPressure * 0.55 + coachTrustOffset * 0.7 - positionAdaptationPenalty * 0.6,
+    competitionPressure * 0.55 + coachTrustOffset * 0.7 +
+    getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6,
     0.08,
     age <= 7 ? 0.82 : 0.88
   );
@@ -1615,14 +1670,26 @@ function simulateSeasonScreen(careerId) {
     career.player.attributes.finishing * 0.10 + career.player.attributes.defending * 0.10 +
     career.player.attributes.vision * 0.14;
   const attributeContribution = (attributeAverage - 35) * 0.003;
+  const developmentIdentity = getDevelopmentIdentity(career);
+  const masteryContribution = developmentIdentity.established
+    ? clamp((developmentIdentity.points - 3.5) * 0.012, 0, 0.075)
+    : 0;
   const growth = clamp(
     (0.12 + career.talent / 180 + trainingContribution + learningContribution + attributeContribution +
-      effect("awareness") * 0.035 + effect("recovery") * 0.025 + effect("strength") * 0.04 -
+      masteryContribution + effect("awareness") * 0.035 + effect("recovery") * 0.025 + effect("strength") * 0.04 -
       fatiguePenalty * 0.12) * remainingPotential * ageDevelopment + (Math.random() - 0.5) * 0.42,
     -0.65,
     1.05
   );
   const rating = clamp(Math.round(ratingBefore + growth), 1, potentialCeiling);
+  if (developmentIdentity.established && career.developmentProfile.lastAnnouncedPath !== developmentIdentity.skill) {
+    eventParts.push("Un profil commence à se dessiner : ton travail répété autour de " + developmentIdentity.focus + " devient une vraie caractéristique de ton jeu. Cela peut t'aider à gagner ta place dans un rôle adapté, mais tu devras aussi entretenir les autres aspects de ton football.");
+    career.developmentProfile.lastAnnouncedPath = developmentIdentity.skill;
+  } else if (developmentIdentity.established && developmentIdentity.points >= 7.5 &&
+      !career.developmentProfile.masteryMilestone) {
+    eventParts.push("Le travail accumulé autour de " + developmentIdentity.focus + " atteint un nouveau palier. Les progrès sont plus nets, mais les adversaires chercheront aussi à limiter cette force.");
+    career.developmentProfile.masteryMilestone = true;
+  }
   const contribution = goals * 2 + assists + Math.round(starts / 5) + effect("exposure");
   career.stats.appearances += appearances;
   career.stats.starts += starts;
@@ -1859,6 +1926,9 @@ function simulateSeasonScreen(careerId) {
     assists,
     rating,
     skillGains: skillGainSummary,
+    developmentPath: developmentIdentity.label,
+    developmentFocus: developmentIdentity.focus,
+    developmentMastery: Math.round(developmentIdentity.points * 10) / 10,
     attributes: { ...career.player.attributes },
     event: eventParts.join(" "),
     decisions: decisions.map(item => item.choice)
@@ -1999,6 +2069,7 @@ function careerOverviewScreen(careerId) {
   const focusLabels = {control:"contrôle",technique:"technique",passing:"passes",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision"};
   const focusSummary = Object.entries(career.developmentProfile.focusCounts || {}).sort((a,b)=>b[1]-a[1]).slice(0,3)
     .map(([skill,value]) => (focusLabels[skill] || skill) + " (" + value.toFixed(1) + ")").join(" · ") || "Ton profil technique se construit encore.";
+  const developmentIdentity = getDevelopmentIdentity(career);
   app.innerHTML = `
     <section class="screen">
       ${topbar("Ma carrière")}
@@ -2023,6 +2094,8 @@ function careerOverviewScreen(careerId) {
         <h3>Relation avec le staff</h3>
         <p>Confiance actuelle : <strong>${Math.round(career.coachTrust)}/100</strong>. ${trustDescription}</p>
         <p>Axes travaillés : ${escapeHtml(focusSummary)}</p>
+        <p>Identité de jeu : <strong>${escapeHtml(developmentIdentity.label)}</strong>${developmentIdentity.established ? " · orientation " + escapeHtml(developmentIdentity.stage) : ""}.</p>
+        <p>Les qualités travaillées de façon répétée progressent plus vite avec le temps. Ton adéquation aux exigences de ton poste influence aussi tes chances de jouer.</p>
       </div>
       <div class="event-card" style="margin-top:8px">
         <h3>Étapes du parcours</h3>
