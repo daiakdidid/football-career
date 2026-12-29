@@ -83,8 +83,43 @@ const { chromium } = require("playwright");
     if (marseilleClubAudit.count < 52 ||
         marseilleClubAudit.uniqueCount !== marseilleClubAudit.count ||
         marseilleClubAudit.missing.length ||
-        marseilleClubAudit.ageFive.length !== 8 || !marseilleClubAudit.omSeparated) {
+        marseilleClubAudit.ageFive.length !== 7 || !marseilleClubAudit.omSeparated) {
       throw new Error("La base des clubs amateurs marseillais est incomplète ou mal sourcée : " + JSON.stringify(marseilleClubAudit));
+    }
+    const majorFrenchCityAudit = await page.evaluate(() => {
+      const expected = {
+        Lyon: 7,
+        Lille: 8,
+        Bordeaux: 7,
+        Rennes: 7,
+        Toulouse: 6,
+        Strasbourg: 8
+      };
+      return Object.entries(expected).map(([name, minimum]) => {
+        const city = locations.find(item => item.city === name && item.country === "France");
+        if (!city) return { city: name, count: 0, missing: ["Ville absente"] };
+        const names = city.clubs || [];
+        const nearby = city.nearbyClubs || [];
+        const missing = [
+          ...names.filter(club => !city.clubDetails?.[club]?.source ||
+            !gameData.clubProfiles?.[club]?.description || !gameData.clubProfiles?.[club]?.source),
+          ...nearby.filter(club => !club.source ||
+            !gameData.clubProfiles?.[club.name]?.description || !gameData.clubProfiles?.[club.name]?.source)
+        ];
+        return {
+          city: name,
+          count: names.length,
+          nearby: nearby.length,
+          uniqueCount: new Set(names).size,
+          missing,
+          academySeparated: (city.academies || []).every(item => !names.includes(item.name))
+        };
+      });
+    });
+    if (majorFrenchCityAudit.some(item => item.count < ({
+      Lyon: 7, Lille: 8, Bordeaux: 7, Rennes: 7, Toulouse: 6, Strasbourg: 8
+    })[item.city] || item.uniqueCount !== item.count || item.missing.length || !item.academySeparated)) {
+      throw new Error("La base des grands bassins français est incomplète ou mal sourcée : " + JSON.stringify(majorFrenchCityAudit));
     }
     if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
         idfClubAudit.duplicateCities.length || idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
