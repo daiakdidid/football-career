@@ -58,17 +58,7 @@ function ensureCareerShape(career) {
   career.player ||= {};
   career.player.positionAdaptationSeasons ??= 0;
   career.player ||= {};
-  career.player.attributes ||= {
-    control: 25 + Math.round((career.talent ?? 45) * 0.22),
-    technique: 25 + Math.round((career.talent ?? 45) * 0.22),
-    passing: 25 + Math.round((career.talent ?? 45) * 0.22),
-    pace: 25 + Math.round((career.talent ?? 45) * 0.22),
-    power: 25 + Math.round((career.talent ?? 45) * 0.22),
-    stamina: 25 + Math.round((career.talent ?? 45) * 0.22),
-    finishing: 25 + Math.round((career.talent ?? 45) * 0.22),
-    defending: 25 + Math.round((career.talent ?? 45) * 0.22),
-    vision: 25 + Math.round((career.talent ?? 45) * 0.22)
-  };
+  career.player.attributes ||= buildInitialAttributes(career);
   career.interests ||= [];
   career.loanOffers ||= [];
   career.loan ||= null;
@@ -123,6 +113,45 @@ function randomItem(items) {
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
+}
+
+function buildInitialAttributes(career) {
+  const base = 25 + Math.round(Number(career?.talent ?? 45) * 0.22);
+  const values = Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, base]));
+  const qualities = career?.player?.qualities || [];
+  const bonuses = {
+    "Rapide": { pace: 7 },
+    "Explosif": { pace: 4, power: 1 },
+    "Endurant": { stamina: 7 },
+    "Puissant": { power: 7, defending: 1 },
+    "Agile": { control: 5, technique: 2 },
+    "Technique": { technique: 6, control: 2 },
+    "Dribbleur": { technique: 3, control: 4, pace: 1 },
+    "Qualité de passe": { passing: 7 },
+    "Vision du jeu": { vision: 7, passing: 1 },
+    "Finition": { finishing: 7 },
+    "Sens du placement": { defending: 3, finishing: 2 },
+    "Jeu de tête": { power: 2, finishing: 2, defending: 1 },
+    "Ambidextre": { passing: 2, control: 2 },
+    "Sang-froid": { finishing: 3, vision: 1 },
+    "Intelligent": { vision: 3, passing: 2 },
+    "Vif d'esprit": { vision: 2, technique: 1 },
+    "Observateur": { vision: 3 },
+    "Leadership": { defending: 2, vision: 1 },
+    "Polyvalent": { control: 1, passing: 1, defending: 1 }
+  };
+  qualities.forEach(quality => Object.entries(bonuses[quality] || {}).forEach(([key, amount]) => {
+    values[key] += amount;
+  }));
+  const positionBonuses = {
+    "Attaquant": { finishing: 3, pace: 1 },
+    "Milieu": { passing: 2, vision: 2 },
+    "Défenseur": { defending: 3, power: 1 }
+  };
+  Object.entries(positionBonuses[career?.player?.position] || {}).forEach(([key, amount]) => {
+    values[key] += amount;
+  });
+  return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, clamp(value, 1, 99)]));
 }
 
 function getAttributePotential(career, key) {
