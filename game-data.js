@@ -1443,6 +1443,66 @@ window.FOOTBALL_GAME_DATA = {
     "Virtus Entella": {
       description: "Fondée en 1914, la Virtus Entella représente Chiavari, en Ligurie. Le club a progressé des divisions régionales jusqu'à la Serie B, qu'il a découverte en 2014, avant plusieurs relégations et retours. Sa dimension est celle d'une structure professionnelle locale, avec un bassin de recrutement limité par la géographie côtière et la concurrence de la Sampdoria et du Genoa.",
       source: "https://www.entella.it/"
+    },
+    "Albinoleffe": {
+      description: "L'Union Sportiva Albinoleffe a été créée en 1998 par la fusion de l'Albinese et du Leffe, deux clubs de la province de Bergame. Cette origine explique son identité territoriale particulière, entre plusieurs communes de la vallée. Le club a longtemps évolué en Serie B et reste une structure professionnelle de taille modeste, connue pour son travail de formation et son recrutement régional.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Alcione Milano": {
+      description: "L'Alcione Milano est un club milanais fondé en 1952, historiquement tourné vers le football de jeunes et la formation locale. Sa progression récente jusqu'à la Serie C représente un changement d'échelle pour cette structure, longtemps connue surtout dans le football régional. Dans une ville dominée par l'Inter et Milan, le club occupe une place plus modeste et doit construire son identité professionnelle.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Team Altamura": {
+      description: "Le Team Altamura représente la ville d'Altamura, dans les Pouilles, et a progressé dans les divisions régionales avant de rejoindre la Serie C. Le club s'appuie sur un bassin de recrutement local et sur une forte identité communautaire. Sa présence au troisième niveau est récente : les opportunités pour les jeunes dépendent de la stabilité sportive et des moyens de cette structure professionnelle régionale.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Arzignano Valchiampo": {
+      description: "L'Arzignano Valchiampo représente la zone d'Arzignano, dans la province de Vicence, et s'est construit dans le football régional de Vénétie. Sa progression jusqu'à la Serie C en fait une structure professionnelle de taille limitée, très ancrée dans son territoire. Le recrutement s'effectue dans un bassin où Vicenza, Padova, Verona et les clubs de la région sont également actifs.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Atalanta U23": {
+      description: "Atalanta U23 est l'équipe réserve du club de Bergame, engagée en Serie C depuis 2023 pour offrir aux jeunes de l'académie une transition vers le football senior. Ce n'est pas un club indépendant : la sélection se fait principalement parmi les joueurs formés ou recrutés par Atalanta. Pour un joueur extérieur, intégrer directement cette équipe est très difficile et suppose une identification préalable par le club.",
+      source: "https://www.atalanta.it/"
+    },
+    "Audace Cerignola": {
+      description: "Fondé en 1912, l'Audace Cerignola est un club des Pouilles qui a connu une longue histoire dans les divisions régionales avant de retrouver la Serie C en 2022. Son implantation dans la province de Foggia lui donne un rôle important dans le football local. Le club constitue une structure professionnelle régionale, avec des possibilités de progression qui restent liées à la concurrence et aux besoins de l'effectif.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Bari": {
+      description: "Fondé en 1908, le SSC Bari est l'un des clubs majeurs du sud de l'Italie, avec une longue histoire en Serie A et une base populaire importante. Son stade San Nicola et son bassin de recrutement des Pouilles lui donnent une forte visibilité régionale. Même au troisième niveau, le club conserve une pression sportive et une exigence de résultats supérieures à celles de nombreuses structures de Serie C.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Barletta": {
+      description: "Le Barletta 1922 représente la ville côtière de Barletta, dans les Pouilles. Le club a connu plusieurs périodes de reconstruction et de progression entre les divisions régionales, avant de retrouver la Serie C en 2026-2027. Son retour à ce niveau est un événement important pour son bassin local, mais sa structure reste en phase de consolidation face à des clubs plus expérimentés du championnat.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Campobasso": {
+      description: "Fondé en 1919, le Campobasso FC représente le Molise, une région peu peuplée du centre-sud italien. Le club a connu plusieurs disparitions et relances, puis a retrouvé le football professionnel après une nouvelle reconstruction. Son rôle régional est important, car il constitue l'une des rares structures de haut niveau de la zone. Le recrutement peut donc s'étendre au-delà de la ville, sans garantir une place aux jeunes.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Carpi": {
+      description: "Fondé en 1909, le Carpi FC a connu une ascension remarquable jusqu'à la Serie A en 2015-2016, avant de redescendre et de traverser une période de difficultés. Le club représente une ville de taille moyenne en Émilie-Romagne, au sein d'un bassin riche en clubs professionnels. Son histoire récente montre qu'une progression rapide est possible, mais aussi que la stabilité sportive et financière est essentielle.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Casarano": {
+      description: "Fondé en 1927, le Casarano Calcio est un club du Salento, dans la province de Lecce. Il a longtemps évolué dans les divisions régionales et semi-professionnelles avant de retrouver la Serie C. Son implantation au sud des Pouilles lui donne un bassin de recrutement spécifique, avec une concurrence des clubs de Lecce, Brindisi et des autres villes de la région.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Casertana": {
+      description: "Fondée en 1908, la Casertana est un club historique de Campanie, installé au stade Alberto Pinto. Elle a connu de nombreuses saisons dans les divisions professionnelles et plusieurs périodes de relégation puis de remontée. Sa proximité avec Naples, Avellino et Benevento place le club dans un bassin très concurrentiel pour attirer les jeunes joueurs de la région.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Catania": {
+      description: "Fondé en 1946, le Catania FC est le club majeur de la deuxième ville de Sicile, avec plusieurs passages en Serie A et une base de supporters très importante. Après des difficultés administratives et une relance en 2022, le club a retrouvé le football professionnel. Son potentiel d'attraction régional est élevé, mais les attentes des supporters et la pression des résultats sont importantes.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Cavese": {
+      description: "Fondée en 1919, la Cavese représente Cava de' Tirreni, en Campanie, et possède une longue histoire dans les divisions professionnelles et semi-professionnelles. Le club a connu des périodes de relégation et de reconstruction avant de retrouver la Serie C. Son environnement est celui d'une structure régionale entourée de clubs importants, où le recrutement des jeunes est soumis à une concurrence locale dense.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Cittadella": {
+      description: "Fondé en 1973 de la fusion de deux clubs de Cittadella, l'AS Cittadella est devenu un modèle de stabilité pour une petite ville de Vénétie. Il a passé de nombreuses saisons en Serie B grâce à une organisation sportive réputée pour son efficacité et son recrutement ciblé. Sa descente en Serie C en 2026 marque un changement de niveau, mais le club conserve une culture professionnelle structurée.",
+      source: "https://www.seriec.com/clubs"
     }
   },
   accreditedTrainingCenters: {
