@@ -78,7 +78,7 @@ const { chromium } = require("playwright");
         ageFive: city.clubs.filter(name => (city.clubDetails?.[name]?.minAge ?? 5) <= 5)
       };
     });
-    if (marseilleClubAudit.count < 30 ||
+    if (marseilleClubAudit.count < 40 ||
         marseilleClubAudit.uniqueCount !== marseilleClubAudit.count ||
         marseilleClubAudit.missing.length ||
         marseilleClubAudit.ageFive.length !== 7) {
