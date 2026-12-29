@@ -1072,41 +1072,38 @@ const { chromium } = require("playwright");
       const firstCareer = { age:16, professional:false, currentClub:{name:"AS Test"}, seasons:[], legendaryMoments:[] };
       const firstSeason = { age:16, year:"2026-2027", clubName:"AS Test", appearances:20, starts:15,
         goals:2, assists:1, totalTeamMatches:24, rating:76 };
-      const first = getNewLegendaryMoments(firstCareer, firstSeason);
+      const ordinary = getNewLegendaryMoments(firstCareer, firstSeason);
       const milestoneCareer = { age:20, professional:false, seasons:[
         {age:19,appearances:49,starts:30,goals:9,assists:3,totalTeamMatches:30,rating:68}
       ], legendaryMoments:[] };
       const milestoneSeason = {age:20,year:"2026-2027",clubName:"FC Test",appearances:12,starts:8,
         goals:1,assists:2,totalTeamMatches:30,rating:70};
-      const milestones = getNewLegendaryMoments(milestoneCareer,milestoneSeason);
+      const ordinaryMilestones = getNewLegendaryMoments(milestoneCareer,milestoneSeason);
       const longCareer = { age:24, professional:false, seasons:[
         {age:23,clubName:"FC Test",appearances:238,starts:150,goals:48,assists:23,totalTeamMatches:30,rating:69}
       ], legendaryMoments:[] };
       const longSeason = {age:24,year:"2026-2027",clubName:"FC Test",appearances:12,starts:8,
-        goals:2,assists:2,totalTeamMatches:30,rating:70};
-      const longMoments = getNewLegendaryMoments(longCareer,longSeason).map(item=>item.id);
+        goals:2,assists:27,totalTeamMatches:30,rating:70};
+      const longMoments = getNewLegendaryMoments(longCareer,longSeason);
       const seniorCareer = { age:19, professional:true, seasons:[{age:18,appearances:20,starts:12,goals:0,assists:1,professionalAppearance:true}], legendaryMoments:[] };
       const seniorSeason = {age:19,year:"2026-2027",clubName:"FC Senior",appearances:20,starts:18,goals:2,assists:0,totalTeamMatches:30,rating:70,professionalAppearance:true};
-      const seniorMoments = getNewLegendaryMoments(seniorCareer,seniorSeason).map(item=>item.id);
-      const duplicateCareer = {...firstCareer,legendaryMoments:first.map(item=>({id:item.id}))};
-      const duplicate = getNewLegendaryMoments(duplicateCareer,firstSeason);
-      return {first:first.map(item=>item.id),milestones:milestones.map(item=>item.id),senior:seniorMoments,long:longMoments,duplicate:duplicate.length,
-        rendered:renderLegendaryMoments(first).includes("La première apparition"), shareButton:renderLegendaryMoments(first).includes("share-legendary-moment")};
+      const seniorMoments = getNewLegendaryMoments(seniorCareer,seniorSeason);
+      const duplicateCareer = {...longCareer,legendaryMoments:longMoments.map(item=>({id:item.id}))};
+      const duplicate = getNewLegendaryMoments(duplicateCareer,longSeason);
+      return {ordinary:ordinary.length,milestones:ordinaryMilestones.length,long:longMoments.map(item=>item.id),
+        senior:seniorMoments.map(item=>item.id),duplicate:duplicate.length,
+        rendered:renderLegendaryMoments(longMoments).includes("Le cap des 250 matchs"),
+        shareButton:renderLegendaryMoments(longMoments).includes("share-legendary-moment"),
+        maxPerSeason:longMoments.length};
     });
-    if (!legendaryMomentCheck.first.includes("first-appearance") ||
-        !legendaryMomentCheck.first.includes("first-goal") ||
-        !legendaryMomentCheck.first.includes("first-assist") ||
-        !legendaryMomentCheck.first.includes("first-start") ||
-        !legendaryMomentCheck.first.includes("reference-season") ||
-        !legendaryMomentCheck.milestones.includes("50-appearances") ||
-        !legendaryMomentCheck.milestones.includes("10-goals") ||
-        !legendaryMomentCheck.senior.includes("first-senior-goal") ||
-        !legendaryMomentCheck.senior.includes("first-pro-goal") ||
+    if (legendaryMomentCheck.ordinary !== 0 || legendaryMomentCheck.milestones !== 0 ||
         !legendaryMomentCheck.long.includes("250-appearances") ||
         !legendaryMomentCheck.long.includes("50-goals") ||
-        !legendaryMomentCheck.long.includes("25-assists") ||
-        legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered || !legendaryMomentCheck.shareButton) {
-      throw new Error("Les moments légendaires doivent être débloqués sur des statistiques réelles et rester uniques : " + JSON.stringify(legendaryMomentCheck));
+        !legendaryMomentCheck.long.includes("50-assists") ||
+        !legendaryMomentCheck.senior.includes("first-pro-goal") ||
+        legendaryMomentCheck.duplicate !== 0 || !legendaryMomentCheck.rendered ||
+        !legendaryMomentCheck.shareButton || legendaryMomentCheck.maxPerSeason !== 1) {
+      throw new Error("Les moments légendaires doivent rester rares, uniques et fondés sur des jalons élevés : " + JSON.stringify(legendaryMomentCheck));
     }
     const challengeCheck = await page.evaluate(() => window.getCareerChallenges({
       age:19, professional:true, academy:false, currentClub:{name:"Club Exemple"},
