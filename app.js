@@ -3579,7 +3579,7 @@ function simulateSeasonScreen(careerId) {
   // Les essais peuvent être proposés dès le plus jeune âge, mais uniquement
   // si les performances observées justifient l'intérêt d'un autre club.
   // Sans niveau suffisant, aucun autre club n'apparaît dans les choix.
-  if (!career.academy && age >= 5 && age <= 17 &&
+  if (!career.academy && age >= 5 && age <= 35 &&
       age - (career.lastAcademyContactAge ?? -10) >= 1 && !career.interests.length) {
     const playingTimeRate = starts / Math.max(1, appearances);
     const currentClubEnvironment = getClubDevelopmentEnvironment(career.currentClub);
@@ -3602,8 +3602,11 @@ function simulateSeasonScreen(careerId) {
       }));
     });
     (career.location.nearbyClubs || []).forEach((details, index) => {
+      // Les clubs de proximité peuvent aussi accueillir des seniors :
+      // le parcours amateur ne s'arrête pas artificiellement à 18 ans.
+      const nearbyMaxAge = details.maxAge ?? (age >= 18 ? 35 : 18);
       if (details.name === career.currentClub.name ||
-          age < (details.minAge ?? 5) || age > (details.maxAge ?? 18)) return;
+          age < (details.minAge ?? 5) || age > nearbyMaxAge) return;
       const requiredRating = 40 + Math.max(0, (details.reputation ?? 20) - 20) * 0.35;
       if (rating < requiredRating || starts < 3) return;
       localCandidates.push(makeClub(details.name, career.location, age, index, {
@@ -3685,14 +3688,18 @@ function simulateSeasonScreen(careerId) {
       } else {
         const candidate = chooseRecruitmentCandidate(career, localCandidates.filter(club => !club.academy), rating);
         if (candidate) {
-          const contactChance = clamp(0.018 * exposure * (career.talent / 60) *
+          // Une mobilité amateur ordinaire doit être possible : un joueur régulier
+          // peut être invité par un club voisin sans être un phénomène ni un futur pro.
+          const contactChance = clamp(0.045 * exposure * (career.talent / 60) *
             clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
             clamp(0.65 + (rating - 38) / 30, 0.35, 1.2) *
-            clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.002, 0.035);
+            clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.008, 0.085);
           if (Math.random() < contactChance) {
             career.lastAcademyContactAge = age;
             career.interests.push(candidate);
-            eventParts.push(`${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
+            eventParts.push(age >= 18
+              ? `${candidate.name} t'invite à un essai avec son équipe senior après avoir suivi tes performances. Une opportunité de poursuivre ton parcours amateur dans un nouvel environnement.`
+              : `${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
           }
         }
       }
