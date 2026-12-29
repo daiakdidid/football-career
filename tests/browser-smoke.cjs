@@ -778,6 +778,19 @@ const { chromium } = require("playwright");
         careerSimulationDepth.olderGrowth > 1.5) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
     }
+    const academyHistoryCheck = await page.evaluate(() => {
+      const career = { age: 12, recruitmentHistory: [] };
+      const academy = { id: 'academy-test', name: 'Centre de formation test', academy: true, recruitmentType: 'training-center', scoutingScore: 61 };
+      recordRecruitmentHistory(career, academy, 'invited', { scoutingScore: 61 });
+      const blockedAt13 = hasRecentAcademyContact(career, academy.name, 13);
+      const availableAt14 = hasRecentAcademyContact(career, academy.name, 14);
+      recordRecruitmentHistory(career, academy, 'refused', { scoutingScore: 61, reason: 'Essai non concluant' });
+      return { length: career.recruitmentHistory.length, blockedAt13, availableAt14, storedResult: career.recruitmentHistory[1].result, storedReason: career.recruitmentHistory[1].reason };
+    });
+    if (academyHistoryCheck.length !== 2 || !academyHistoryCheck.blockedAt13 || academyHistoryCheck.availableAt14 ||
+        academyHistoryCheck.storedResult !== 'refused' || academyHistoryCheck.storedReason !== 'Essai non concluant') {
+      throw new Error('Les invitations et résultats de détection doivent être historisés avec un délai de recontact : ' + JSON.stringify(academyHistoryCheck));
+    }
     const progressionModel = await page.evaluate(() => {
       const lowTalent = { talent: 20, player: { attributes: { pace: 40 }, qualities: [] } };
       const highTalent = { talent: 80, player: { attributes: { pace: 40 }, qualities: [] } };
