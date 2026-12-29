@@ -756,6 +756,22 @@ const { chromium } = require("playwright");
         !startingStrengths.styleDescription.includes("Provoque en un contre un")) {
       throw new Error("Chaque atout choisi doit créer une différence visible d'au moins 2,4/20 et être identifié dans la fiche compétences : " + JSON.stringify(startingStrengths));
     }
+    const careerSimulationDepth = await page.evaluate(() => {
+      const career = { age: 8, talent: 52, player: { position: 'Attaquant', attributes: { control: 42, technique: 40, dribbling: 38, vision: 44, passing: 41, positioning: 39, composure: 43 } } };
+      const season = { age: 8, position: 'Attaquant', rating: 56, appearances: 14, totalTeamMatches: 18, goals: 17, assists: 7 };
+      const rivals = simulateCareerRivals(career, season);
+      const assessment = evaluateScoutingProfile(career, season);
+      const rendered = renderRivalComparison({ rivalSnapshots: rivals });
+      const secondSeason = simulateCareerRivals(career, { ...season, age: 9, goals: 8, assists: 5 });
+      return { rivals, assessment, rendered, persistentCount: career.rivals.length, historyLengths: career.rivals.map(r => r.seasons.length), secondSeason };
+    });
+    if (careerSimulationDepth.rivals.length !== 2 || careerSimulationDepth.persistentCount !== 2 ||
+        careerSimulationDepth.historyLengths.some(length => length !== 2) ||
+        !careerSimulationDepth.rendered.includes('Adam Nielsen') || !careerSimulationDepth.rendered.includes('Emil Larsen') ||
+        !['Profil convaincant', 'À suivre', 'Encore irrégulier', 'Niveau insuffisant pour cette détection'].includes(careerSimulationDepth.assessment.verdict) ||
+        careerSimulationDepth.secondSeason.length !== 2) {
+      throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
+    }
     const progressionModel = await page.evaluate(() => {
       const lowTalent = { talent: 20, player: { attributes: { pace: 40 }, qualities: [] } };
       const highTalent = { talent: 80, player: { attributes: { pace: 40 }, qualities: [] } };
