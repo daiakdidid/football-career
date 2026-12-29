@@ -203,15 +203,31 @@ function getAttributePotential(career, key) {
   const attributes = career?.player?.attributes || {};
   const current = clamp(Number(attributes[key] ?? 1), 1, 99);
   const saved = Number(career?.player?.attributePotential?.[key]);
-  // Un plafond déjà enregistré reste la référence : il peut être bas volontairement
-  // (profil limité) et ne doit pas être écrasé par une formule générique.
-  if (Number.isFinite(saved) && saved > 0) return clamp(Math.max(saved, current), current, 98);
   const talent = clamp(Number(career?.talent ?? 45), 1, 100);
   const qualities = career?.player?.qualities || [];
   const qualityBonuses = getQualityAttributeBonuses();
   const bonus = Object.entries(qualityBonuses).reduce((sum, [quality, attributesForQuality]) =>
     sum + (qualities.includes(quality) && Number(attributesForQuality[key]) > 0 ? 5 : 0), 0);
-  return clamp(Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10, current, 98);
+  const legacyQualityLinks = {
+    pace: ["Rapide", "Explosif"], acceleration: ["Rapide", "Explosif"],
+    agility: ["Agile"], dribbling: ["Dribbleur", "Agile"], aerial: ["Jeu de tête"],
+    positioning: ["Sens du placement", "Leadership"], composure: ["Sang-froid"],
+    reflexes: ["Agile", "Observateur"], handling: ["Technique", "Sang-froid"],
+    diving: ["Agile"], kicking: ["Technique", "Qualité de passe"], command: ["Leadership"],
+    stamina: ["Endurant"], power: ["Puissant"], control: ["Agile", "Technique", "Dribbleur"],
+    technique: ["Technique", "Dribbleur", "Agile"], passing: ["Qualité de passe", "Ambidextre"],
+    vision: ["Vision du jeu", "Intelligent", "Observateur"], finishing: ["Finition", "Sang-froid", "Sens du placement"],
+    defending: ["Sens du placement", "Puissant", "Leadership"]
+  };
+  const legacyBonus = (legacyQualityLinks[key] || []).reduce((sum, quality) =>
+    sum + (qualities.includes(quality) ? 2 : 0), 0);
+  const calculated = Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10;
+  // Une sauvegarde conserve son plafond acquis ; seul le différentiel de bonus
+  // lié aux nouveaux atouts lui est ajouté lors de la migration.
+  const migratedSaved = Number.isFinite(saved) && saved > 0
+    ? saved + Math.max(0, bonus - legacyBonus)
+    : current;
+  return clamp(Math.max(calculated, migratedSaved), current, 98);
 }
 
 function calculateAttributeProgression(career, key, amount, age, previousFocus = 0, environmentGrowth = 1) {
