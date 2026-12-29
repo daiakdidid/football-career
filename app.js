@@ -1578,7 +1578,7 @@ function attemptMarketMove(careerId, scope) {
         trialChance: clamp(0.18 + (rating - reputation) * 0.012 + participation * 0.16 + (career.coachTrust - 50) * 0.002, 0.08, 0.68)
       });
       candidate.marketApproach = scope;
-      candidate.directOffer = Boolean(candidate.professional && age >= (candidate.country === 'Angleterre' ? 17 : 16) && rating >= reputation + 8 && participation >= 0.55);
+      candidate.directOffer = Boolean((candidate.professional || candidate.type === 'professional') && age >= (candidate.country === 'Angleterre' ? 17 : 16) && rating >= reputation + 8 && participation >= 0.55);
       candidatePool.push(candidate);
     }));
   if (!candidatePool.length) {
@@ -1588,6 +1588,12 @@ function attemptMarketMove(careerId, scope) {
     return clubSelectionScreen(careerId, false);
   }
   const candidate = chooseRecruitmentCandidate(career, candidatePool, rating);
+  if (!candidate) {
+    career.updatedAt = new Date().toISOString();
+    saveState();
+    showToast('Aucun club adapté ne retient finalement ton profil.');
+    return clubSelectionScreen(careerId, false);
+  }
   const responseChance = clamp((sameCountry ? 0.16 : 0.055) + (rating - Number(candidate.reputation || 20)) * (sameCountry ? 0.009 : 0.006) + participation * 0.14 + (career.coachTrust - 50) * 0.0015 + (starts / Math.max(1, appearances) - 0.4) * 0.06, sameCountry ? 0.04 : 0.015, sameCountry ? 0.58 : 0.28);
   if (!candidate || Math.random() > responseChance) {
     career.lastMarketApproach = { scope, age, result: 'no-response' };
