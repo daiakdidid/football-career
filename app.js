@@ -2022,7 +2022,7 @@ function seasonResultScreen(careerId, decisionIndex) {
       ${hasSeason ? `
         <div class="event-card season-review compact-review">
           <h3>Bilan de saison</h3>
-          <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\\s+/)[0])}</p>
+          <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\s+/)[0]</p>
           <div class="review-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
