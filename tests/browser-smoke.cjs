@@ -35,6 +35,33 @@ const { chromium } = require("playwright");
         nearbyStep: scoreRecruitmentCandidate(career, { reputation: 43, distanceKm: 2 }, 58)
       };
     });
+    const pathwayChecks = await page.evaluate(() => {
+      const assess = (career, season) => getCareerPathAssessment(career, season).label;
+      return {
+        academyLowMinutes: assess(
+          { age: 15, academy: true, currentClub: { academy: true } },
+          { age: 15, appearances: 2, totalTeamMatches: 24, starts: 1, rating: 58 }
+        ),
+        professionalLowMinutes: assess(
+          { age: 19, professional: true, currentClub: { type: "professional" } },
+          { age: 19, appearances: 3, totalTeamMatches: 30, starts: 1, rating: 61 }
+        ),
+        amateurRegular: assess(
+          { age: 12, currentClub: { type: "amateur" } },
+          { age: 12, appearances: 19, totalTeamMatches: 24, starts: 15, rating: 68 }
+        ),
+        injuryRecovery: assess(
+          { age: 16, currentClub: { type: "amateur" } },
+          { age: 16, appearances: 8, totalTeamMatches: 24, starts: 5, rating: 60, injury: { weeks: 8 } }
+        )
+      };
+    });
+    if (pathwayChecks.academyLowMinutes !== "Place à consolider en formation" ||
+        pathwayChecks.professionalLowMinutes !== "Temps de jeu à retrouver" ||
+        pathwayChecks.amateurRegular !== "S'impose dans son équipe" ||
+        pathwayChecks.injuryRecovery !== "Reprise à gérer après blessure") {
+      throw new Error("Les trajectoires de formation ne distinguent pas correctement les situations sportives : " + JSON.stringify(pathwayChecks));
+    }
     if (!(recruitmentScores.realistic > recruitmentScores.distantLeap) ||
         !(recruitmentScores.nearbyStep > recruitmentScores.realistic)) {
       throw new Error("Le classement des sollicitations ne privilégie pas un palier sportif et géographique cohérent.");
@@ -129,6 +156,9 @@ const { chromium } = require("playwright");
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
     if (!reviewText.includes("Dans les coulisses")) throw new Error("Narrative section missing.");
+    if (!reviewText.includes("Lecture du parcours") || !reviewText.includes("Étape conseillée")) {
+      throw new Error("Le bilan ne présente pas la lecture individualisée de la trajectoire.");
+    }
     if (!savedCareer.seasons[0]?.developmentPath) throw new Error("Development profile missing.");
     if (pageErrors.length) throw new Error("Erreurs JavaScript navigateur : " + pageErrors.join(" | "));
 
