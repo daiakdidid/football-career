@@ -101,12 +101,14 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
     { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Olympique de Marseille", "US Marseille Endoume", "FC Martigues"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
-    { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "ES Parisienne", "La Salésienne de Paris", "Enfants de la Goutte d'Or"], clubDetails: {
+    { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "Maccabi Paris Métropole", "Petits Anges Paris ES", "La Salésienne de Paris", "ES Parisienne", "Enfants de la Goutte d'Or"], clubDetails: {
       "Paris Université Club Football": { minAge: 5, youthCompetition: "École de football garçons U6-U12 ; équipes jeunes et seniors", reputation: 29, source: "https://puc.paris/football/" },
-      "Paris 15 AC": { minAge: 6, youthCompetition: "Équipes jeunes et seniors ; compétitions Ligue et District", reputation: 24, source: "https://paris-idf.fff.fr/" },
-      "ES Parisienne": { minAge: 6, youthCompetition: "Équipes de jeunes ; U20 Régional 3 recensé en 2026-2027", reputation: 20, source: "https://paris-idf.fff.fr/" },
-      "La Salésienne de Paris": { minAge: 6, youthCompetition: "Équipes de jeunes et seniors ; compétitions Ligue", reputation: 21, source: "https://paris-idf.fff.fr/" },
-      "Enfants de la Goutte d'Or": { minAge: 6, youthCompetition: "Équipes jeunes et seniors ; compétitions régionales", reputation: 19, source: "https://paris-idf.fff.fr/" }
+      "Paris 15 AC": { minAge: 10, youthCompetition: "Équipes jeunes ; proposé au Label Jeunes FFF niveau Élite en 2025-2026", reputation: 25, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
+      "Maccabi Paris Métropole": { minAge: 10, youthCompetition: "Club proposé au Label Jeunes FFF niveau Espoir en 2025-2026", reputation: 21, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
+      "Petits Anges Paris ES": { minAge: 10, youthCompetition: "Club proposé au Label Jeunes FFF niveau Espoir en 2025-2026", reputation: 20, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
+      "La Salésienne de Paris": { minAge: 9, youthCompetition: "Équipe U11 classée parmi les finalistes de la finale régionale 2026", reputation: 22, source: "https://paris-idf.fff.fr/simple/page/2/" },
+      "ES Parisienne": { minAge: 15, youthCompetition: "Équipes U16 Départemental 2 et U20 recensées en 2026-2027", reputation: 19, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/2b60be984ee00405ba50a01aecab2f24.pdf" },
+      "Enfants de la Goutte d'Or": { minAge: 16, seniorCompetition: "Régional 3 (référence historique Ligue)", reputation: 18, source: "https://paris-idf.fff.fr/" }
     }, academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
     { city: "Manchester", region: "Greater Manchester", country: "Angleterre", clubs: ["Manchester United", "Manchester City", "Stockport County"], academies: [{ name: "Manchester City", level: "Premier League · academy", stadium: "Etihad Stadium" }, { name: "Manchester United", level: "Premier League · academy", stadium: "Old Trafford" }] },
     { city: "Birmingham", region: "West Midlands", country: "Angleterre", clubs: ["Aston Villa", "Birmingham City", "Solihull Moors"], academies: [{ name: "Aston Villa", level: "Premier League · academy", stadium: "Villa Park" }] },
@@ -115,7 +117,7 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Liverpool FC", "Everton", "Tranmere Rovers"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
     { city: "Boulogne-Billancourt", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AC Boulogne-Billancourt"], clubDetails: { "AC Boulogne-Billancourt": { minAge: 6, youthCompetition: "École de football labellisée FFF ; équipes de jeunes, garçons et filles", seniorCompetition: "Régional · compétitions Ligue (selon équipe)", reputation: 31, source: "https://www.acbb.fr/football/" } } },
     { city: "Clamart", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CSM Clamart Football"], clubDetails: { "CSM Clamart Football": { minAge: 6, youthCompetition: "Équipes de jeunes engagées en compétitions District", reputation: 23, source: "https://www.csmclamartfoot.com/" } } },
-    { city: "Rueil-Malmaison", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Rueil-Malmaison"], clubDetails: { "FC Rueil-Malmaison": { minAge: 6, youthCompetition: "Équipes de jeunes et seniors ; club engagé dans les compétitions de la Ligue", reputation: 25, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Rueil-Malmaison", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Rueil-Malmaison"], clubDetails: { "FC Rueil-Malmaison": { minAge: 9, youthCompetition: "Équipes jeunes ; équipe U11 féminine classée en finale régionale 2026", reputation: 26, source: "https://paris-idf.fff.fr/simple/finale-regionale-u11/" } } },
     { city: "Viroflay", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["USM Viroflay"], clubDetails: { "USM Viroflay": { minAge: 6, youthCompetition: "Football de jeunes ; niveaux à confirmer selon catégorie", seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 17, source: "https://paris-idf.fff.fr/" } } },
     { city: "Trappes", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["ES Trappes"], clubDetails: { "ES Trappes": { minAge: 6, youthCompetition: "Équipes de jeunes ; compétitions Ligue et District selon catégorie", reputation: 22, source: "https://paris-idf.fff.fr/" } } },
     { city: "Brétigny-sur-Orge", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CS Brétigny Football"], clubDetails: { "CS Brétigny Football": { minAge: 5, youthCompetition: "École de football U6-U13 ; préformation U14-U15", reputation: 34, source: "https://www.csbretignyfootball.fr/" } } },
@@ -2011,6 +2013,34 @@ window.FOOTBALL_GAME_DATA = {
     "Paris Université Club Football": {
       description: "Le Paris Université Club possède une section football importante, avec une école de football annoncée dès 5 ans pour les garçons et de nombreuses équipes. C'est une association omnisports historique, pas un centre de formation professionnel : le parcours dépend de la catégorie, du niveau de l'équipe et des places disponibles.",
       source: "https://puc.paris/football/"
+    },
+    "Paris 15 AC": {
+      description: "Le Paris 15 AC est un club parisien présent dans les compétitions de la Ligue. Il figurait parmi les clubs proposés au Label Jeunes FFF de niveau Élite pour 2025-2026 et ses équipes de jeunes apparaissent dans les compétitions régionales. Ce niveau de structuration ne garantit pas une place : les catégories et effectifs doivent être vérifiés au moment de l'inscription.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf"
+    },
+    "Maccabi Paris Métropole": {
+      description: "Le Maccabi Paris Métropole est un club parisien recensé par la Ligue de Paris Île-de-France. Il figurait dans les propositions de Label Jeunes FFF au niveau Espoir pour 2025-2026. Cette mention renseigne sur une démarche de structuration des jeunes, sans certifier à elle seule les catégories ouvertes ou les places disponibles.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf"
+    },
+    "Petits Anges Paris ES": {
+      description: "Les Petits Anges Paris ES sont recensés dans les compétitions franciliennes. Le club figurait dans les propositions de Label Jeunes FFF au niveau Espoir pour 2025-2026. Il s'agit d'un indicateur de structuration à considérer avec prudence : les équipes réellement engagées et l'accueil par catégorie restent déterminants.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf"
+    },
+    "La Salésienne de Paris": {
+      description: "La Salésienne de Paris est un club parisien engagé dans les compétitions de la Ligue. Une équipe U11 du club a participé à la finale régionale 2026, ce qui confirme une activité de formation sur cette catégorie. Cela ne permet pas de déduire le niveau des autres générations ni les places disponibles.",
+      source: "https://paris-idf.fff.fr/simple/page/2/"
+    },
+    "ES Parisienne": {
+      description: "L'ES Parisienne est un club du District parisien présent dans les compétitions de jeunes : la Ligue recense notamment ses équipes U16 Départemental 2 et U20 pour 2026-2027. Les données consultées ne permettent pas de confirmer une école de football pour les plus jeunes.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/2b60be984ee00405ba50a01aecab2f24.pdf"
+    },
+    "Enfants de la Goutte d'Or": {
+      description: "Enfants de la Goutte d'Or est un club parisien recensé dans les compétitions de la Ligue de Paris Île-de-France. Les sources consultées confirment son activité en compétition senior, mais ne permettent pas de confirmer une filière de jeunes : le jeu ne le propose donc qu'à partir de l'âge senior.",
+      source: "https://paris-idf.fff.fr/simple/coupe-de-france-les-matchs-du-6e-tour/"
+    },
+    "FC Rueil-Malmaison": {
+      description: "Le FC Rueil-Malmaison est un club des Hauts-de-Seine présent dans les compétitions franciliennes. Une équipe féminine U11 a été classée parmi les finalistes de la finale régionale 2026. Cette donnée confirme une activité jeune à Rueil, mais ne permet pas d'extrapoler le niveau de toutes les catégories.",
+      source: "https://paris-idf.fff.fr/simple/finale-regionale-u11/"
     },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
