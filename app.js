@@ -1207,6 +1207,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <h3>Bilan de la saison · \${escapeHtml(lastSeason.clubName)}</h3>
           <p><strong>Résumé de la saison</strong><br>\${escapeHtml(review.summary)}</p>
           <p>\${lastSeason.appearances} matchs joués sur \${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · \${lastSeason.starts} titularisations · \${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
+          <p><strong>Statut dans le groupe :</strong> \\${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
           \${lastSeason.injury ? `<p><strong>Infirmerie :</strong> \${escapeHtml(lastSeason.injury.type)} · \${lastSeason.injury.weeks} semaine(s) estimée(s) · \${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
           <p>\${lastSeason.goals} buts · \${lastSeason.assists} passes décisives · note \${lastSeason.rating}/99</p>
           <p><strong>Point fort</strong><br>\${escapeHtml(review.strength)}</p>
@@ -1320,15 +1321,27 @@ function simulateSeasonScreen(careerId) {
   const clubReputation = Number(career.currentClub.reputation || 15);
   const teamChanceFactor = clamp(0.78 + (clubReputation - 20) / 140, 0.62, 1.28);
   const fatigueAvailability = clamp(1 - Math.max(0, effect("fatigue") - effect("recovery")) * 0.035, 0.55, 1);
+  const previousSeason = career.seasons[career.seasons.length - 1] || null;
+  const previousParticipation = previousSeason ? previousSeason.appearances / Math.max(1, previousSeason.totalTeamMatches || previousSeason.appearances) : null;
+  const previousStarterShare = previousSeason ? previousSeason.starts / Math.max(1, previousSeason.appearances) : null;
+  const competitionPressure = clamp((clubReputation - ratingBefore) / 100, -0.12, 0.16);
+  const recentFormAdjustment = previousSeason
+    ? clamp((previousParticipation - 0.5) * 0.16 + (previousStarterShare - 0.45) * 0.10 +
+      (Number(previousSeason.rating || ratingBefore) - ratingBefore) * 0.002, -0.13, 0.13)
+    : 0;
   const selectionRate = clamp(
-    (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 + (clubReputation - 20) / 320 + effect("confidence") / 55,
-    age <= 7 ? 0.58 : 0.18,
+    (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
+    (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure,
+    age <= 7 ? 0.42 : 0.12,
     0.97
   );
   let appearances = Math.max(0, Math.min(baseMatches, Math.round(baseMatches * selectionRate * fatigueAvailability)));
   const startingRate = clamp(
-    (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 + effect("playingTime") / 26 - effect("fatigue") / 42,
-    0.12,
+    (age <= 7 ? 0.48 : age <= 10 ? 0.38 : 0.22) + (ratingBefore - 30) / 160 +
+    effect("playingTime") / 26 - effect("fatigue") / 42 +
+    (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
+    competitionPressure * 0.55,
+    0.08,
     age <= 7 ? 0.82 : 0.88
   );
   let starts = Math.min(appearances, Math.round(appearances * startingRate));
@@ -1622,6 +1635,10 @@ function simulateSeasonScreen(careerId) {
     totalTeamMatches: baseMatches,
     appearances,
     starts,
+    squadRole: appearances === 0 ? "Hors rotation" :
+      starts / Math.max(1, appearances) >= 0.68 && appearances / baseMatches >= 0.62 ? "Titulaire régulier" :
+      starts / Math.max(1, appearances) >= 0.42 ? "Rotation" : "Remplaçant / rotation limitée",
+    competitionPressure: Math.round(competitionPressure * 100),
     substitutes,
     injury: injury ? { ...injury, missedMatches } : null,
     missedMatches,
