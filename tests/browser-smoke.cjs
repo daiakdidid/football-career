@@ -107,6 +107,18 @@ const { chromium } = require("playwright");
       throw new Error("Les nouveaux événements doivent respecter l’âge, les performances et le contexte de transfert : " + JSON.stringify(additionalStoryEvents));
     }
 
+    const injuryReturnEvent = await page.evaluate(() => {
+      const career = { age: 18, seasonNumber: 4, storyEvents: [] };
+      const injuredSeason = { rating: 56, appearances: 10, starts: 6, totalTeamMatches: 30, injury: { weeks: 5, severity: "modérée" } };
+      const healthySeason = { ...injuredSeason, injury: null };
+      return { eligible: getCareerStoryEventCandidates(career, injuredSeason).some(item => item.id === "injury-return"),
+        healthyEligible: getCareerStoryEventCandidates(career, healthySeason).some(item => item.id === "injury-return"),
+        choices: getCareerStoryChoices("injury-return").length };
+    });
+    if (!injuryReturnEvent.eligible || injuryReturnEvent.healthyEligible || injuryReturnEvent.choices !== 2) {
+      throw new Error("La reprise après blessure doit dépendre d’une blessure récente et proposer deux choix : " + JSON.stringify(injuryReturnEvent));
+    }
+
     const storyChoicePersistence = await page.evaluate(() => {
       const career = { pendingStoryChoiceEffects: { exposure: 1 } };
       const choice = { impact: { exposure: 2, confidence: 1, recovery: 1 } };
