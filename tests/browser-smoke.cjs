@@ -231,6 +231,34 @@ const { chromium } = require("playwright");
         !(expandedAttributes.attackerOverall > 0)) {
       throw new Error("Les 15 compétences ne sont pas initialisées, évaluées et pondérées correctement : " + JSON.stringify(expandedAttributes));
     }
+    const legacyMigration = await page.evaluate(() => {
+      const legacy = ensureCareerShape({
+        talent: 52,
+        age: 14,
+        player: { position: "Attaquant", qualities: ["Rapide"], attributes: { pace: 61, finishing: 48 } },
+        seasons: [],
+        decisions: []
+      });
+      const trainingOne = decisionTemplates(14, { seasonNumber: 1, player: { position: "Attaquant" } });
+      const trainingThree = decisionTemplates(14, { seasonNumber: 3, player: { position: "Attaquant" } });
+      const trainingFour = decisionTemplates(14, { seasonNumber: 4, player: { position: "Attaquant" } });
+      const findSkill = (sets, id, key) => sets[0].choices.find(choice => choice.id === id)?.skills?.[key] || 0;
+      return {
+        preservedPace: legacy.player.attributes.pace,
+        preservedFinishing: legacy.player.attributes.finishing,
+        migratedDribbling: typeof legacy.player.attributes.dribbling === "number",
+        migratedPotential: typeof legacy.player.attributePotential.dribbling === "number",
+        dribblingTraining: findSkill(trainingOne, "train-dribble", "dribbling"),
+        accelerationTraining: findSkill(trainingThree, "train-pace", "acceleration"),
+        positioningTraining: findSkill(trainingFour, "train-role", "positioning")
+      };
+    });
+    if (legacyMigration.preservedPace !== 61 || legacyMigration.preservedFinishing !== 48 ||
+        !legacyMigration.migratedDribbling || !legacyMigration.migratedPotential ||
+        legacyMigration.dribblingTraining <= 0 || legacyMigration.accelerationTraining <= 0 ||
+        legacyMigration.positioningTraining <= 0) {
+      throw new Error("La migration des anciennes sauvegardes ou les entraînements des nouvelles qualités sont incomplets : " + JSON.stringify(legacyMigration));
+    }
     const baselineProfile = await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem("football-career-v1"));
       const career = state?.careers?.[0];
