@@ -4,7 +4,7 @@ const gameData = window.FOOTBALL_GAME_DATA;
 const locations = gameData.locations;
 const cityDirectory = window.FOOTBALL_CITY_DIRECTORY;
 const positions = ["Gardien", "Défenseur", "Milieu", "Attaquant"];
-const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure"];
+const ATTRIBUTE_KEYS = ["control", "technique", "passing", "pace", "power", "stamina", "finishing", "defending", "vision", "acceleration", "agility", "dribbling", "aerial", "positioning", "composure", "reflexes", "handling", "diving", "kicking", "command"];
 const qualities = ["Rapide", "Explosif", "Endurant", "Puissant", "Agile", "Technique", "Dribbleur", "Qualité de passe", "Vision du jeu", "Finition", "Sens du placement", "Jeu de tête", "Ambidextre", "Sang-froid", "Intelligent", "Vif d'esprit", "Observateur", "Leadership", "Polyvalent"];
 const qualityDescriptions = {
   "Rapide":"Vitesse de pointe sur les courses longues.",
@@ -128,20 +128,20 @@ function buildInitialAttributes(career) {
     "Explosif": { pace: 4, acceleration: 7, power: 1 },
     "Endurant": { stamina: 7 },
     "Puissant": { power: 7, defending: 1 },
-    "Agile": { control: 5, technique: 2, agility: 7 },
-    "Technique": { technique: 6, control: 2 },
+    "Agile": { control: 5, technique: 2, agility: 7, reflexes: 3, diving: 2 },
+    "Technique": { technique: 6, control: 2, handling: 2, kicking: 2 },
     "Dribbleur": { technique: 3, control: 4, pace: 1, dribbling: 7 },
-    "Qualité de passe": { passing: 7 },
+    "Qualité de passe": { passing: 7, kicking: 2 },
     "Vision du jeu": { vision: 7, passing: 1 },
     "Finition": { finishing: 7 },
     "Sens du placement": { defending: 3, finishing: 2, positioning: 7 },
     "Jeu de tête": { power: 2, finishing: 2, defending: 1, aerial: 7 },
     "Ambidextre": { passing: 2, control: 2 },
-    "Sang-froid": { finishing: 3, vision: 1, composure: 7 },
+    "Sang-froid": { finishing: 3, vision: 1, composure: 7, handling: 2 },
     "Intelligent": { vision: 3, passing: 2 },
     "Vif d'esprit": { vision: 2, technique: 1 },
-    "Observateur": { vision: 3 },
-    "Leadership": { defending: 2, vision: 1 },
+    "Observateur": { vision: 3, reflexes: 2, positioning: 1 },
+    "Leadership": { defending: 2, vision: 1, command: 5 },
     "Polyvalent": { control: 1, passing: 1, defending: 1 }
   };
   qualities.forEach(quality => Object.entries(bonuses[quality] || {}).forEach(([key, amount]) => {
@@ -150,7 +150,8 @@ function buildInitialAttributes(career) {
   const positionBonuses = {
     "Attaquant": { finishing: 3, pace: 1 },
     "Milieu": { passing: 2, vision: 2 },
-    "Défenseur": { defending: 3, power: 1 }
+    "Défenseur": { defending: 3, power: 1 },
+    "Gardien": { reflexes: 4, handling: 4, diving: 3, kicking: 2, command: 2 }
   };
   Object.entries(positionBonuses[career?.player?.position] || {}).forEach(([key, amount]) => {
     values[key] += amount;
@@ -173,6 +174,11 @@ function getAttributePotential(career, key) {
     aerial: ["Jeu de tête"],
     positioning: ["Sens du placement", "Leadership"],
     composure: ["Sang-froid"],
+    reflexes: ["Agile", "Observateur"],
+    handling: ["Technique", "Sang-froid"],
+    diving: ["Agile"],
+    kicking: ["Technique", "Qualité de passe"],
+    command: ["Leadership"],
     stamina: ["Endurant"],
     power: ["Puissant"],
     control: ["Agile", "Technique", "Dribbleur"],
@@ -203,7 +209,8 @@ function getPositionAttributeWeights(position) {
   const profiles = {
     "Attaquant": { finishing: 0.24, pace: 0.14, acceleration: 0.12, dribbling: 0.14, technique: 0.10, control: 0.08, vision: 0.08, composure: 0.06, aerial: 0.02, positioning: 0.02 },
     "Milieu": { passing: 0.20, vision: 0.20, control: 0.10, technique: 0.10, dribbling: 0.06, stamina: 0.10, agility: 0.06, positioning: 0.08, composure: 0.05, acceleration: 0.05 },
-    "Défenseur": { defending: 0.22, positioning: 0.18, power: 0.10, stamina: 0.10, pace: 0.08, agility: 0.08, aerial: 0.08, passing: 0.05, control: 0.04, vision: 0.03, composure: 0.02, acceleration: 0.02 }
+    "Défenseur": { defending: 0.22, positioning: 0.18, power: 0.10, stamina: 0.10, pace: 0.08, agility: 0.08, aerial: 0.08, passing: 0.05, control: 0.04, vision: 0.03, composure: 0.02, acceleration: 0.02 },
+    "Gardien": { reflexes: 0.28, handling: 0.22, diving: 0.18, positioning: 0.12, command: 0.10, kicking: 0.10 }
   };
   return profiles[position] || null;
 }
@@ -1454,23 +1461,24 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
 
 function getAttributeRatings(career) {
   const attributes = career?.player?.attributes || {};
-  const definitions = [
-    ["pace", "Vitesse"],
-    ["stamina", "Endurance"],
-    ["power", "Puissance"],
-    ["control", "Contrôle de balle"],
-    ["technique", "Technique"],
-    ["passing", "Qualité de passe"],
-    ["vision", "Vision du jeu"],
-    ["finishing", "Finition"],
-    ["defending", "Défense"],
-    ["acceleration", "Accélération"],
-    ["agility", "Agilité"],
-    ["dribbling", "Dribble"],
-    ["aerial", "Jeu aérien"],
-    ["positioning", "Placement"],
-    ["composure", "Sang-froid"]
+  const outfieldDefinitions = [
+    ["pace", "Vitesse"], ["stamina", "Endurance"], ["power", "Puissance"],
+    ["control", "Contrôle de balle"], ["technique", "Technique"],
+    ["passing", "Qualité de passe"], ["vision", "Vision du jeu"],
+    ["finishing", "Finition"], ["defending", "Défense"],
+    ["acceleration", "Accélération"], ["agility", "Agilité"],
+    ["dribbling", "Dribble"], ["aerial", "Jeu aérien"],
+    ["positioning", "Placement"], ["composure", "Sang-froid"]
   ];
+  const goalkeeperDefinitions = [
+    ["reflexes", "Réflexes"], ["handling", "Prises de balle"],
+    ["diving", "Détente et plongeons"], ["positioning", "Placement"],
+    ["command", "Commandement"], ["kicking", "Jeu au pied"],
+    ["agility", "Agilité"], ["composure", "Sang-froid"],
+    ["passing", "Relance"], ["vision", "Lecture du jeu"],
+    ["power", "Puissance"], ["stamina", "Endurance"]
+  ];
+  const definitions = career?.player?.position === "Gardien" ? goalkeeperDefinitions : outfieldDefinitions;
   return definitions.map(([key, label]) => {
     const raw = clamp(Number(attributes[key] ?? 0), 0, 100);
     const potential = getAttributePotential(career, key);
@@ -1619,6 +1627,36 @@ function decisionTemplates(age, career = null) {
   ];
   const trainingTitles=["Ce que je veux améliorer","Le travail de la semaine","Un point à développer","Mon prochain cap"];
   const training={version:3,title:trainingTitles[(season-1)%4],choices:trainingSets[(season-1)%4].map(x=>({...x}))};
+  if (position === "Gardien") {
+    const goalkeeperTrainingSets = [
+      [
+        {id:"keeper-reflexes",title:"Travailler mes réflexes sur les tirs rapprochés",detail:"Enchaîner des réactions courtes sans multiplier les plongeons inutiles.",skills:{reflexes:.8,agility:.25},impact:{training:1,fatigue:.45}},
+        {id:"keeper-handling",title:"Sécuriser mes prises de balle",detail:"Fixer le ballon et apprendre à choisir entre capter et repousser.",skills:{handling:.8,composure:.2},impact:{training:1,confidence:.3}},
+        {id:"keeper-footwork",title:"Améliorer mes déplacements dans le but",detail:"Ajuster mes appuis avant la frappe et rester équilibré.",skills:{positioning:.55,agility:.45},impact:{training:1,fatigue:.35}},
+        {id:"keeper-distribution",title:"Soigner mon jeu au pied",detail:"Travailler les relances courtes et les dégagements adaptés à la situation.",skills:{kicking:.65,passing:.35,vision:.2},impact:{training:1,awareness:.5}}
+      ],
+      [
+        {id:"keeper-diving",title:"Gagner en qualité sur mes plongeons",detail:"Travailler les impulsions et la coordination sans négliger la sécurité.",skills:{diving:.8,agility:.25},impact:{training:1,fatigue:.6}},
+        {id:"keeper-command",title:"Mieux communiquer avec ma défense",detail:"Annoncer les sorties et organiser le placement sur les phases arrêtées.",skills:{command:.7,positioning:.3},impact:{awareness:1,confidence:.35}},
+        {id:"keeper-handling",title:"Mieux bloquer les ballons difficiles",detail:"Travailler les prises de balle et les secondes interventions.",skills:{handling:.75,reflexes:.25},impact:{training:1,confidence:.25}},
+        {id:"keeper-distribution",title:"Varier mes relances",detail:"Choisir entre jeu court, passe longue et dégagement selon le pressing.",skills:{kicking:.55,vision:.35,passing:.3},impact:{training:1,awareness:.5}}
+      ],
+      [
+        {id:"keeper-positioning",title:"Améliorer mon placement",detail:"Lire l'angle de tir et me replacer avant que l'adversaire frappe.",skills:{positioning:.75,vision:.3},impact:{training:1,awareness:.5}},
+        {id:"keeper-reflexes",title:"Réagir plus vite sur ma ligne",detail:"Travailler les premiers appuis et les réactions après déviation.",skills:{reflexes:.75,agility:.3},impact:{training:1,fatigue:.4}},
+        {id:"keeper-command",title:"Prendre davantage d'informations",detail:"Communiquer tôt et guider les partenaires sans multiplier les consignes.",skills:{command:.65,vision:.3},impact:{confidence:.35,awareness:.5}},
+        {id:"keeper-diving",title:"Mieux gérer les ballons aériens",detail:"Coordonner impulsion, timing et décision de sortie.",skills:{diving:.5,handling:.35,power:.2},impact:{training:1,fatigue:.45}}
+      ],
+      [
+        {id:"keeper-composure",title:"Rester lucide après une erreur",detail:"Reprendre ses repères et choisir la solution simple sous pression.",skills:{composure:.65,handling:.25},impact:{confidence:.5,training:1}},
+        {id:"keeper-footwork",title:"Être prêt avant la frappe",detail:"Répéter les petits ajustements qui facilitent l'intervention.",skills:{positioning:.45,agility:.4,reflexes:.2},impact:{training:1,fatigue:.3}},
+        {id:"keeper-distribution",title:"Participer à la première relance",detail:"Offrir une solution aux défenseurs et jouer juste sous pression.",skills:{kicking:.55,passing:.35,vision:.2},impact:{awareness:1,training:1}},
+        {id:"keeper-handling",title:"Travailler mes sorties",detail:"Décider plus tôt de capter, boxer ou rester sur ma ligne.",skills:{handling:.55,command:.3,diving:.2},impact:{training:1,confidence:.25}}
+      ]
+    ];
+    training.title = ["Les bases du poste","Sécuriser mes interventions","Lire le jeu","Gagner en maîtrise"][(season-1)%4];
+    training.choices = goalkeeperTrainingSets[(season-1)%4].map(choice => ({...choice}));
+  }
   const goals=age<=10?2:age<=14?4:6, assists=age<=10?1:age<=14?3:4;
   const secondSets=[
     {title:"Quelle place veux-tu prendre dans l'équipe ?",choices:[
@@ -1859,7 +1897,7 @@ function buildSeasonReview(season, career) {
   if (goals >= (position === "Attaquant" ? 5 : position === "Milieu" ? 3 : 1)) strengths.push("ton efficacité devant le but");
   if (assists >= 3) strengths.push("ta qualité dans la dernière passe");
   const best = Object.entries(attributes).sort((a,b) => Number(b[1])-Number(a[1]))[0];
-  const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid"};
+  const labels = {control:"contrôle",technique:"technique",passing:"jeu de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente et plongeons",kicking:"jeu au pied",command:"commandement"};
   if (best && Number(best[1]) >= 35) strengths.push("ton " + (labels[best[0]] || best[0]));
   const strength = strengths[0] || (appearances ? "ton expérience accumulée en match" : "ton investissement à l'entraînement");
 
