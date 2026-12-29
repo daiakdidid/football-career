@@ -224,10 +224,11 @@ function getAttributePotential(career, key) {
   const calculated = Math.round(Math.max(current, 43 + talent * 0.48 + bonus) * 10) / 10;
   // Une sauvegarde conserve son plafond acquis ; seul le différentiel de bonus
   // lié aux nouveaux atouts lui est ajouté lors de la migration.
-  const migratedSaved = Number.isFinite(saved) && saved > 0
-    ? saved + Math.max(0, bonus - legacyBonus)
-    : current;
-  return clamp(Math.max(calculated, migratedSaved), current, 98);
+  if (Number.isFinite(saved) && saved > 0) {
+    const migratedSaved = saved + Math.max(0, bonus - legacyBonus);
+    return clamp(Math.max(migratedSaved, current), current, 98);
+  }
+  return clamp(calculated, current, 98);
 }
 
 function calculateAttributeProgression(career, key, amount, age, previousFocus = 0, environmentGrowth = 1) {
