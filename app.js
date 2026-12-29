@@ -821,6 +821,10 @@ function ageLevel(age, professional = false, country = "France") {
 }
 
 function makeClub(name, location, age, index = 0, extras = {}) {
+  const leagueInfo = extras.leagueInfo || findLeagueMembership(name, location.country);
+  const leagueStatus = leagueInfo?.status || "";
+  const inferredProfessional = /professionnel/i.test(leagueStatus) && !/non professionnel/i.test(leagueStatus);
+  const academyListed = (location.academies || []).some(academy => academy.name === name);
   return {
     id: crypto.randomUUID(),
     name,
@@ -830,9 +834,9 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     country: location.country,
     level: extras.level || ageLevel(age, extras.professional, location.country),
     reputation: extras.reputation ?? 8 + index * 3,
-    type: extras.type || "amateur",
-    professional: Boolean(extras.professional || extras.type === "professional"),
-    academy: Boolean(extras.academy),
+    type: extras.type || (extras.professional || inferredProfessional ? "professional" : "amateur"),
+    professional: Boolean(extras.professional || extras.type === "professional" || inferredProfessional),
+    academy: Boolean(extras.academy || academyListed),
     stadium: extras.stadium || null,
     address: extras.address || null,
     distanceKm: extras.distanceKm ?? null,
@@ -843,7 +847,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     contactAge: extras.contactAge ?? null,
     trialChance: extras.trialChance ?? null,
     profileDescription: extras.profileDescription || null,
-    leagueInfo: extras.leagueInfo || findLeagueMembership(name, location.country),
+    leagueInfo,
     trainingCenterAccredited: Boolean(extras.trainingCenterAccredited ?? isFffAccreditedTrainingCenter(name)),
     profile: extras.profile || gameData.clubProfiles?.[name] || null
   };
