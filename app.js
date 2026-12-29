@@ -2828,7 +2828,7 @@ function ensureCareerRivals(career) {
   const startingAge = Number(career.age || 8);
   const startingClub = career.currentClub?.name || "Club local";
   career.rivals = [
-    { id: "youth-rival-1", firstName: names[0][0], lastName: names[0][1], position: "Attaquant", style: "Très compétitif, efficace devant le but", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 5), consistency: 0.78, seasons: [], clubName: startingClub, pathwayStatus: "amateur", pathwayHistory: [], lastPathwayEventAge: startingAge - 1, pendingTrial: false, nextObservationAge: startingAge + 3 },
+    { id: "youth-rival-1", firstName: names[0][0], lastName: names[0][1], position: "Attaquant", style: "Très compétitif, efficace devant le but", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 5), consistency: 0.78, seasons: [] },
     { id: "youth-rival-2", firstName: names[1][0], lastName: names[1][1], position: "Milieu", style: "Technique, régulier et créatif", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 1), consistency: 0.86, seasons: [], clubName: startingClub, pathwayStatus: "amateur", pathwayHistory: [], lastPathwayEventAge: startingAge - 1, pendingTrial: false, nextObservationAge: startingAge + 3 }
   ];
   return career.rivals;
@@ -2846,48 +2846,6 @@ function getRivalCompetitionEffect(career) {
 }
 window.getRivalCompetitionEffect = getRivalCompetitionEffect;
 
-function advanceRivalPathway(career, rival, age) {
-  rival.pathwayHistory ||= [];
-  rival.pathwayStatus ||= "amateur";
-  rival.clubName ||= career.currentClub?.name || "Club local";
-  rival.nextObservationAge ??= age + 2;
-  const addEvent = (type, label, reason) => {
-    rival.pathwayHistory.push({ age, type, label, reason: reason || null });
-    if (rival.pathwayHistory.length > 12) rival.pathwayHistory.shift();
-    rival.lastPathwayEventAge = age;
-    rival.lastPathwayEvent = label;
-  };
-
-  if (rival.pendingTrial) {
-    const successChance = clamp(0.10 + (Number(rival.level || 0) - 48) / 100 + Number(rival.consistency || 0.5) * 0.30, 0.08, 0.68);
-    rival.pendingTrial = false;
-    if (Math.random() < successChance) {
-      rival.pathwayStatus = age < 19 ? "suivi renforcé" : "niveau senior supérieur";
-      addEvent("trial-success", "Essai concluant · suivi renforcé", "Ses qualités ont convaincu, mais il doit encore confirmer sur la durée.");
-    } else {
-      rival.pathwayStatus = "amateur";
-      rival.nextObservationAge = age + 2;
-      addEvent("trial-failed", "Essai non concluant", "Le niveau ou la régularité n'ont pas suffisamment convaincu.");
-    }
-  } else if (age >= 12 && age < 21 && age >= Number(rival.nextObservationAge || 0) &&
-      Number(rival.level || 0) >= 55 && Number(rival.consistency || 0) >= 0.70) {
-    const observationChance = clamp(0.12 + (Number(rival.level || 0) - 55) * 0.012 + (Number(rival.consistency || 0) - 0.70) * 0.5, 0.10, 0.58);
-    if (Math.random() < observationChance) {
-      rival.pathwayStatus = "observé";
-      rival.pendingTrial = true;
-      addEvent("observed", "Repéré · observation proposée", "Un encadrement souhaite le revoir avant de prendre une décision.");
-    } else {
-      rival.nextObservationAge = age + 1;
-    }
-  }
-
-  if (age >= 18 && rival.pathwayStatus === "suivi renforcé" && Number(rival.level || 0) >= 74 && Number(rival.consistency || 0) >= 0.82) {
-    rival.pathwayStatus = "senior amateur ambitieux";
-  }
-  return rival;
-}
-window.advanceRivalPathway = advanceRivalPathway;
-
 function simulateCareerRivals(career, season) {
   return ensureCareerRivals(career).map(rival => {
     const matches = Math.max(8, Number(season.totalTeamMatches || 18));
@@ -2899,13 +2857,29 @@ function simulateCareerRivals(career, season) {
     const appearances = Math.round(matches * Math.max(0.42, Math.min(0.96, 0.58 + rival.consistency * 0.28 + (rival.level - 50) * 0.002)));
     const goals = Math.max(0, Math.round(appearances * (rival.position === 'Attaquant' ? 1 : 0.58) * rival.level / 100 * (0.20 + rival.consistency * 0.12) + (Math.random() - 0.5) * 2));
     const assists = Math.max(0, Math.round(appearances * (rival.position === 'Milieu' ? 0.20 : 0.10) * rival.level / 100 + (Math.random() - 0.5) * 2));
-    const snapshot = { id: rival.id, name: rival.firstName + ' ' + rival.lastName, position: rival.position, level: Math.round(rival.level), appearances, starts: Math.round(appearances * rival.consistency), goals, assists, clubName: rival.clubName, pathwayStatus: rival.pathwayStatus, pathwayEvent: rival.lastPathwayEvent || null };
+    const snapshot = { id: rival.id, name: rival.firstName + ' ' + rival.lastName, position: rival.position, level: Math.round(rival.level), appearances, starts: Math.round(appearances * rival.consistency), goals, assists };
     rival.seasons ||= []; rival.seasons.push(snapshot); if (rival.seasons.length > 12) rival.seasons.shift();
     return snapshot;
   });
 }
 window.simulateCareerRivals = simulateCareerRivals;
 
+function getPlayerReadinessProfile(career) {
+  const attributes = career?.player?.attributes || {};
+  const position = career?.player?.position || "Milieu";
+  const average = keys => keys.reduce((sum, key) => sum + Number(attributes[key] || 0), 0) / keys.length;
+  const technical = average(["control", "technique", "dribbling"]);
+  const decisions = average(["vision", "passing", "positioning", "composure"]);
+  const tacticalKeys = position === "Défenseur" ? ["defending", "positioning", "vision", "aerial"] : position === "Attaquant" ? ["positioning", "vision", "composure", "acceleration"] : ["vision", "positioning", "passing", "stamina"];
+  const tactical = average(tacticalKeys);
+  const overall = technical * 0.34 + decisions * 0.36 + tactical * 0.30;
+  const concerns = [];
+  if (technical < 42) concerns.push("maîtrise technique");
+  if (decisions < 42) concerns.push("prise de décision");
+  if (tactical < 42) concerns.push("compréhension tactique");
+  return { technical: Math.round(technical), decisions: Math.round(decisions), tactical: Math.round(tactical), overall: Math.round(overall), concerns, selectionAdjustment: clamp((overall - 48) * 0.0015, -0.055, 0.045) };
+}
+window.getPlayerReadinessProfile = getPlayerReadinessProfile;
 function evaluateScoutingProfile(career, season) {
   const a = career.player.attributes || {};
   const position = season.position || career.player.position || "Milieu";
@@ -2954,7 +2928,6 @@ function renderRivalComparison(season) {
   const comparison = strongest && playerLevel < Number(strongest.level || 0)
     ? "Un concurrent affiche actuellement une évaluation supérieure. Il peut te passer devant même si tes statistiques offensives sont bonnes."
     : "Ton évaluation globale rivalise avec les meilleurs de ta génération.";
-  const pathwayLabels = { amateur: "Club amateur", observed: "Repéré · observation", "suivi renforcé": "Suivi renforcé", "niveau senior supérieur": "Niveau senior supérieur", "senior amateur ambitieux": "Seniors amateurs ambitieux" };
   return '<section class="event-card rival-comparison"><h3>La concurrence dans ta génération</h3><p>Les autres joueurs progressent aussi. ' + escapeHtml(comparison) + '</p><p><strong>Ton bilan :</strong> ' + Number(season.goals || 0) + ' buts · ' + Number(season.assists || 0) + ' passes décisives</p><div class="review-stats">' + rivals.map(r => '<span><strong>' + escapeHtml(r.name) + '</strong><small>' + escapeHtml(r.position) + ' · niveau ' + Number(r.level || 0) + ' · ' + r.goals + ' buts · ' + r.assists + ' passes · ' + r.starts + ' tit.</small><small>' + escapeHtml(pathwayLabels[r.pathwayStatus] || "Parcours amateur") + (r.pathwayEvent ? ' · ' + escapeHtml(r.pathwayEvent) : '') + '</small></span>').join('') + '</div></section>';
 }
 window.renderRivalComparison = renderRivalComparison;
@@ -3628,13 +3601,14 @@ function simulateSeasonScreen(careerId) {
     : 0;
   const coachTrustBefore = clamp(Number(career.coachTrust ?? 50), 0, 100);
   const coachTrustOffset = (coachTrustBefore - 50) / 400;
+  const playerReadiness = getPlayerReadinessProfile(career);
   const rivalCompetition = getRivalCompetitionEffect(career);
   const positionAdaptationPenalty = career.player.positionAdaptationSeasons > 0 ? 0.06 : 0;
   const selectionRate = clamp(
     (age <= 7 ? 0.70 : age <= 10 ? 0.60 : 0.42) + (ratingBefore - 35) / 180 +
     (clubReputation - 20) / 320 + effect("confidence") / 55 + recentFormAdjustment - competitionPressure -
     positionCompetitionPressure * 0.72 - squadLevelGap * 0.28 - previousRolePenalty +
-    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) - positionAdaptationPenalty -
+    coachTrustOffset + getPositionSkillFit(career.player.position, attributes) + playerReadiness.selectionAdjustment - positionAdaptationPenalty -
     rivalCompetition.selectionPenalty + clubEnvironment.selection,
     age <= 7 ? 0.42 : 0.12,
     0.97
@@ -3646,7 +3620,7 @@ function simulateSeasonScreen(careerId) {
     (previousStarterShare === null ? 0 : (previousStarterShare - 0.45) * 0.20) -
     competitionPressure * 0.55 - positionCompetitionPressure * 0.9 -
     squadLevelGap * 0.35 - previousRolePenalty * 0.7 + coachTrustOffset * 0.7 +
-    getPositionSkillFit(career.player.position, attributes) * 0.7 - positionAdaptationPenalty * 0.6 -
+    getPositionSkillFit(career.player.position, attributes) * 0.7 + playerReadiness.selectionAdjustment * 0.8 - positionAdaptationPenalty * 0.6 -
     rivalCompetition.starterPenalty + clubEnvironment.selection * 0.65,
     0.08,
     age <= 7 ? 0.82 : 0.88
@@ -4084,6 +4058,7 @@ function simulateSeasonScreen(careerId) {
   const season = {
     rivalSnapshots: [],
     scoutingAssessment: null,
+    playerReadiness: { ...playerReadiness },
     seasonNumber: career.seasonNumber,
     clubTenure,
     year: `${career.year}-${career.year + 1}`,
@@ -4155,6 +4130,7 @@ function simulateSeasonScreen(careerId) {
   season.event = eventParts.join(" ");
   season.rivalSnapshots = simulateCareerRivals(career, season);
   season.scoutingAssessment = evaluateScoutingProfile(career, season);
+  season.playerReadiness = getPlayerReadinessProfile(career);
   season.professionalAppearance = career.professional === true && age >= 18 && appearances > 0;
   season.legendaryMoments = getNewLegendaryMoments(career, season);
   career.legendaryMoments ||= [];
