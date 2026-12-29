@@ -922,6 +922,30 @@ const { chromium } = require("playwright");
         legacyMigration.positioningTraining <= 0) {
       throw new Error("La migration des anciennes sauvegardes ou les entraînements des nouvelles qualités sont incomplets : " + JSON.stringify(legacyMigration));
     }
+    const personalizedDecisions = await page.evaluate(() => {
+      const attributes = Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, 78]));
+      attributes.control = 24;
+      attributes.technique = 26;
+      attributes.dribbling = 22;
+      const career = {
+        age: 15,
+        seasonNumber: 1,
+        player: {position:"Attaquant",attributes},
+        seasons: [],
+        decisions: []
+      };
+      const decisions = decisionTemplates(15, career)[1];
+      const profile = getPlayerReadinessProfile(career);
+      return {
+        count: decisions.choices.length,
+        weakest: profile.technical < profile.decisions && profile.technical < profile.tactical,
+        choices: decisions.choices.map(choice => ({id:choice.id,skills:Object.keys(choice.skills||{})}))
+      };
+    });
+    if (personalizedDecisions.count !== 4 || !personalizedDecisions.weakest ||
+        !personalizedDecisions.choices.some(choice => choice.skills.some(skill => ["control","technique","dribbling"].includes(skill)))) {
+      throw new Error("Les choix de saison doivent rester au nombre de quatre et tenir compte des faiblesses réelles du joueur : " + JSON.stringify(personalizedDecisions));
+    }
     const youthOffence = await page.evaluate(() => ({
       age7: getYouthOpenGameFactor(7),
       age10: getYouthOpenGameFactor(10),
