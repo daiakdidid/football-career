@@ -65,6 +65,8 @@ function ensureCareerShape(career) {
   career.interests ||= [];
   career.loanOffers ||= [];
   career.loan ||= null;
+  career.contract ||= null;
+  career.freeAgent ||= false;
   career.clubHistory ||= [];
   career.seasons.forEach((season, index) => {
     season.seasonNumber ??= index + 1;
@@ -84,10 +86,10 @@ function ensureCareerShape(career) {
   career.player.qualities ||= [];
   career.player.position ||= "Milieu";
   // Migration des anciennes sauvegardes : un statut pro non confirmé par le club choisi est annulé.
-  if (career.currentClub?.type === "professional") {
+  if (career.currentClub?.type === "professional" && !career.freeAgent) {
     career.professional = true;
     career.academy = false;
-  } else if (career.professional) {
+  } else if (career.professional && !career.freeAgent) {
     career.professional = false;
   }
   career.decisions = career.decisions.map((decision, index) => ({
@@ -607,6 +609,16 @@ function clubSelectionScreen(careerId, firstClub = false) {
         }
         club.acceptedRole = proposedRole;
         club.acceptedOfferType = offerType;
+        if (club.type === "professional") {
+          career.contract = {
+            clubId: club.id,
+            clubName: club.name,
+            yearsRemaining: career.age < 18 ? 2 : 3,
+            signedAtAge: career.age,
+            renewalDeclined: false
+          };
+          career.freeAgent = false;
+        }
         career.lastTrialOutcome = { club: club.name, result: "accepted", age: career.age, role: proposedRole };
       }
       if (career.currentClub && career.currentClub.id !== club.id) {
@@ -620,6 +632,18 @@ function clubSelectionScreen(careerId, firstClub = false) {
       // Une proposition ne rend pas le joueur professionnel : seul le choix du club compte.
       career.professional = Boolean(club.professional || club.type === "professional");
       career.academy = Boolean(club.academy) && !career.professional;
+      career.freeAgent = false;
+      if (career.professional && (!career.contract || career.contract.clubId !== club.id)) {
+        career.contract = {
+          clubId: club.id,
+          clubName: club.name,
+          yearsRemaining: career.age < 18 ? 2 : 3,
+          signedAtAge: career.age,
+          renewalDeclined: false
+        };
+      } else if (!career.professional) {
+        career.contract = null;
+      }
       // Les autres propositions du même mercato expirent dès que le joueur choisit.
       career.interests = [];
       career.status = "debut";
@@ -1168,6 +1192,19 @@ function seasonResultScreen(careerId, decisionIndex) {
           \${lastSeason.skillGains?.length ? \`<p>Progression individuelle : \${escapeHtml(lastSeason.skillGains.join(" · "))}</p>\` : ""}
           <p>\${escapeHtml(lastSeason.event || "La saison est terminée.")}</p>
         </div>
+        ${career.contract && career.contract.yearsRemaining > 0 ? `
+          <div class="event-card contract-card">
+            <h3>Contrat professionnel</h3>
+            <p>Avec ${escapeHtml(career.contract.clubName)} · ${career.contract.yearsRemaining} saison(s) restante(s).</p>
+            ${career.contract.renewalOffer ? `
+              <p>Ton club souhaite discuter d'une prolongation. Tu peux signer pour deux saisons supplémentaires ou terminer ton engagement actuel.</p>
+              <button class="primary-button" data-action="renew-contract">Prolonger de 2 saisons</button>
+              <button class="menu-button" data-action="decline-renewal">Ne pas prolonger</button>
+            ` : career.contract.renewalDeclined ? `<p>Tu as choisi de ne pas prolonger. Tu termineras ton contrat actuel.</p>` : `<p>Ton engagement court jusqu'à la fin des saisons prévues. Le club pourra proposer une prolongation à l'approche de l'échéance.</p>`}
+          </div>
+        ` : career.freeAgent ? `
+          <div class="event-card contract-card"><h3>Sans contrat professionnel</h3><p>Ton engagement est arrivé à son terme. Tu peux poursuivre ta carrière et étudier les propositions de clubs.</p></div>
+        ` : ""}
         <div class="event-card career-path">
           <h3>Quelle suite pour ta carrière ?</h3>
           <p>\${escapeHtml(careerAdvice)}</p>
@@ -1537,6 +1574,20 @@ function simulateSeasonScreen(careerId) {
     decisions: decisions.map(item => item.choice)
   };
   career.seasons.push(season);
+  if (career.contract && career.contract.yearsRemaining > 0) {
+    career.contract.yearsRemaining -= 1;
+    if (career.contract.yearsRemaining === 1 && !career.contract.renewalDeclined) {
+      career.contract.renewalOffer = true;
+      eventParts.push(`Il te reste une saison de contrat avec ${career.contract.clubName}. Le club ouvre des discussions pour une prolongation.`);
+    }
+    if (career.contract.yearsRemaining === 0) {
+      career.contract = null;
+      career.professional = false;
+      career.freeAgent = true;
+      eventParts.push("Ton contrat professionnel arrive à son terme. Tu es désormais libre de t'engager avec un autre club.");
+    }
+    season.event = eventParts.join(" ");
+  }
   if (career.loan && career.loan.returnAfterSeasonNumber <= career.seasonNumber) {
     const parent = career.loan.parentClub;
     eventParts.push(`Ton prêt à ${career.currentClub.name} prend fin. Tu retournes à ${parent.name}, ton club d'origine.`);
@@ -1771,6 +1822,30 @@ app.addEventListener("click", event => {
   if (target.dataset.action === "dialogue") dialogueInterludeScreen(careerId, Number(target.dataset.index));
   if (target.dataset.action === "simulate-season") simulateSeasonScreen(careerId);
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
+  if (target.dataset.action === "renew-contract") {
+    const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+    if (career?.contract?.renewalOffer) {
+      career.contract.yearsRemaining += 2;
+      career.contract.renewalOffer = false;
+      career.contract.renewalDeclined = false;
+      career.contract.lastRenewalAge = career.age;
+      career.updatedAt = new Date().toISOString();
+      saveState();
+      showToast("Prolongation signée pour deux saisons supplémentaires.");
+      seasonResultScreen(careerId, 1);
+    }
+  }
+  if (target.dataset.action === "decline-renewal") {
+    const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+    if (career?.contract?.renewalOffer) {
+      career.contract.renewalOffer = false;
+      career.contract.renewalDeclined = true;
+      career.updatedAt = new Date().toISOString();
+      saveState();
+      showToast("Tu iras au terme de ton contrat actuel.");
+      seasonResultScreen(careerId, 1);
+    }
+  }
 });
 
 homeScreen();
