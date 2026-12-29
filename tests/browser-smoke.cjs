@@ -791,6 +791,17 @@ const { chromium } = require("playwright");
         academyHistoryCheck.storedResult !== 'refused' || academyHistoryCheck.storedReason !== 'Essai non concluant') {
       throw new Error('Les invitations et résultats de détection doivent être historisés avec un délai de recontact : ' + JSON.stringify(academyHistoryCheck));
     }
+    const recruitmentHistoryRendering = await page.evaluate(() => {
+      const career = { age: 14, recruitmentHistory: [
+        { clubName: 'Centre A', age: 12, result: 'invited' },
+        { clubName: 'Centre B', age: 13, result: 'refused', reason: 'Essai non concluant' }
+      ] };
+      return renderRecruitmentHistory(career);
+    });
+    if (!recruitmentHistoryRendering.includes('Centre B') || !recruitmentHistoryRendering.includes('Essai non concluant') ||
+        !recruitmentHistoryRendering.includes('Centre A')) {
+      throw new Error('L’historique des détections doit être visible dans le bilan : ' + recruitmentHistoryRendering);
+    }
     const progressionModel = await page.evaluate(() => {
       const lowTalent = { talent: 20, player: { attributes: { pace: 40 }, qualities: [] } };
       const highTalent = { talent: 80, player: { attributes: { pace: 40 }, qualities: [] } };
