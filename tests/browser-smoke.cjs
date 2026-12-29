@@ -123,12 +123,24 @@ const { chromium } = require("playwright");
         };
       });
     });
-    if (majorFrenchCityAudit.some(item => item.count < ({
+    const expectedMajorCounts = {
       Lyon: 7, Lille: 8, Bordeaux: 7, Rennes: 7, Toulouse: 6, Strasbourg: 8,
       Nice: 8, Nantes: 5, Montpellier: 3, Grenoble: 3, Reims: 4, "Saint-Étienne": 7
-    })[item.city] || item.uniqueCount !== item.count || item.missing.length || !item.academySeparated ||
-      (item.city === "Nice" ? item.ageFive.length !== 2 : ["Nantes","Montpellier","Grenoble","Reims","Saint-Étienne"].includes(item.city) && item.ageFive.length !== 0))) {
-      throw new Error("La base des grands bassins français est incomplète ou mal sourcée : " + JSON.stringify(majorFrenchCityAudit));
+    };
+    const failedMajorCities = majorFrenchCityAudit.filter(item =>
+      !expectedMajorCounts[item.city] ||
+      item.count < expectedMajorCounts[item.city] ||
+      item.uniqueCount !== item.count ||
+      item.missing.length > 0 ||
+      item.academySeparated !== true
+    );
+    const invalidAgeFiveCities = majorFrenchCityAudit.filter(item =>
+      (item.city === "Nice" && item.ageFive.length !== 2) ||
+      (["Nantes","Montpellier","Grenoble","Reims","Saint-Étienne"].includes(item.city) && item.ageFive.length !== 0)
+    );
+    if (failedMajorCities.length || invalidAgeFiveCities.length) {
+      throw new Error("La base des grands bassins français est incomplète ou mal sourcée : " +
+        JSON.stringify({ failedMajorCities, invalidAgeFiveCities, audit: majorFrenchCityAudit }));
     }
     if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
         idfClubAudit.duplicateCities.length || idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
