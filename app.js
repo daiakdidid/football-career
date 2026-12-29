@@ -3012,7 +3012,13 @@ function getPlayerReadinessProfile(career) {
   if (technical < 42) concerns.push("maîtrise technique");
   if (decisions < 42) concerns.push("prise de décision");
   if (tactical < 42) concerns.push("compréhension tactique");
-  return { technical: Math.round(technical), decisions: Math.round(decisions), tactical: Math.round(tactical), overall: Math.round(overall), concerns, selectionAdjustment: clamp((overall - 48) * 0.0015, -0.055, 0.045) };
+  const age = Number(career?.age || 0);
+  const weakestDimension = Math.min(technical, decisions, tactical);
+  const agePressure = age >= 14 ? 1 : age >= 11 ? 0.78 : age >= 8 ? 0.52 : 0.22;
+  const weaknessPenalty = clamp((45 - weakestDimension) * 0.0025, 0, 0.06) * agePressure;
+  // À mesure que le niveau de compétition augmente, une faiblesse marquée pèse davantage sur la sélection et les titularisations.
+  const selectionAdjustment = clamp((overall - 48) * 0.0022 - weaknessPenalty, -0.12, 0.07);
+  return { technical: Math.round(technical), decisions: Math.round(decisions), tactical: Math.round(tactical), overall: Math.round(overall), concerns, selectionAdjustment: Math.round(selectionAdjustment * 1000) / 1000 };
 }
 window.getPlayerReadinessProfile = getPlayerReadinessProfile;
 function evaluateScoutingProfile(career, season) {
@@ -3064,6 +3070,16 @@ function renderScoutingReport(season) {
   return '<section class="event-card scouting-assessment"><h3>Ton rapport de détection</h3><p><strong>' + escapeHtml(report.verdict) + ' · ' + score + '/100</strong></p><p class="review-role">Cette saison : ' + played + '/' + total + ' matchs · ' + Number(season.starts || 0) + ' titularisations · ' + Number(season.goals || 0) + ' buts · ' + Number(season.assists || 0) + ' passes décisives.</p><div class="scouting-dimensions">' + dimensions.map(([label, value]) => { const rating = clamp(Number(value || 0), 0, 100); return '<div class="scouting-dimension"><span>' + label + '</span><strong>' + rating + '/100</strong><div class="scouting-meter"><i style="width:' + rating + '%"></i></div></div>'; }).join('') + '</div><p>' + explanation + '</p>' + (effects.length ? '<div class="scouting-impact"><strong>Ce que cela change concrètement</strong>' + effects.map(effect => '<p>' + escapeHtml(effect) + '</p>').join('') + '</div>' : '<p><strong>Ce que cela change concrètement :</strong> tes bases actuelles soutiennent ta sélection, mais tu dois confirmer ce niveau dans la durée.</p>') + '<p><strong>Production offensive :</strong> ' + production + ' action(s) décisive(s). Elle compte dans ton dossier, mais ne compense pas automatiquement une faiblesse technique, tactique ou comportementale.</p>' + (concerns.length ? '<p><strong>Priorités identifiées :</strong> ' + escapeHtml(concerns.join(', ')) + '.</p>' : '<p><strong>Profil équilibré :</strong> aucune faiblesse majeure détectée sur les critères évalués.</p>') + '<small>Évaluation indicative du modèle : elle synthétise tes qualités et ta saison, ce n’est ni une note officielle ni une promesse de recrutement.</small></section>';
 }
 window.renderScoutingReport = renderScoutingReport;
+function renderPlayerReadinessPanel(readiness) {
+  if (!readiness) return "";
+  const adjustment = Math.round(Number(readiness.selectionAdjustment || 0) * 100);
+  const effect = (adjustment > 0 ? "+" : "") + adjustment + " points";
+  const explanation = (readiness.concerns || []).length
+    ? "Tes statistiques ne masquent pas tes points faibles : " + readiness.concerns.join(", ") + ". Une faiblesse importante peut réellement te coûter des convocations ou des titularisations, surtout quand le niveau monte."
+    : "Tes bases techniques, tes décisions et ta compréhension tactique soutiennent actuellement ta candidature à une place.";
+  return '<div class="event-card player-readiness"><h3>Ton niveau de jeu réel</h3><p>Technique : ' + readiness.technical + '/100 · Décisions : ' + readiness.decisions + '/100 · Tactique : ' + readiness.tactical + '/100</p><p><strong>Effet sur ta sélection :</strong> ' + effect + ' dans le calcul de sélection, avec un effet associé sur les titularisations.</p><p>' + escapeHtml(explanation) + '</p><small>Ce modificateur s'ajoute aux autres facteurs : niveau du club, concurrence, forme, confiance du coach et disponibilité.</small></div>';
+}
+window.renderPlayerReadinessPanel = renderPlayerReadinessPanel;
 function renderRecruitmentHistory(career) {
   const entries = (career.recruitmentHistory || []).slice(-3).reverse();
   if (!entries.length) return "";
@@ -3213,7 +3229,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           ${renderRivalComparison(lastSeason)}
           ${renderRecruitmentHistory(career)}
           ${renderScoutingReport(lastSeason)}
-          ${lastSeason.playerReadiness ? `<div class="event-card player-readiness"><h3>Ton niveau de jeu réel</h3><p>Technique : ${lastSeason.playerReadiness.technical}/100 · Décisions : ${lastSeason.playerReadiness.decisions}/100 · Tactique : ${lastSeason.playerReadiness.tactical}/100</p><p>${lastSeason.playerReadiness.concerns.length ? 'Tes statistiques ne masquent pas tes points faibles : ' + escapeHtml(lastSeason.playerReadiness.concerns.join(', ')) + '. Ils peuvent limiter ta sélection et tes titularisations.' : 'Tes bases techniques, tes décisions et ta compréhension tactique soutiennent actuellement ta candidature à une place.'}</p></div>` : ''}
+          ${renderPlayerReadinessPanel(lastSeason.playerReadiness)}
           ${Number.isFinite(lastSeason.expectedGoals) && Number.isFinite(lastSeason.expectedAssists) ? `<p class="review-role">Projection du modèle : ${lastSeason.expectedGoals.toFixed(1)} but(s) · ${lastSeason.expectedAssists.toFixed(1)} passe(s)</p>` : ""}
           ${Number.isFinite(lastSeason.defensiveContribution) ? `<p class="review-role">Indice défensif estimé : ${lastSeason.defensiveContribution}/99</p>` : ""}
           ${review.specialty ? `<p class="review-role">Profil de jeu : ${escapeHtml(review.specialty)}</p>` : ""}
