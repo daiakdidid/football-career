@@ -2363,7 +2363,8 @@ function renderSeasonProgressionDetail(season, career) {
     dimensions.map(item => '<p class="review-role"><strong>' + item.label + '</strong> : ' + item.before + ' → ' + item.after + ' (' + (item.after-item.before>0?'+':'') + (item.after-item.before) + ')</p>').join('') +
     '<p class="review-role"><strong>Compétences les plus modifiées</strong></p>' +
     (changes.length ? '<ul>' + changes.map(item => '<li>' + escapeHtml(labels[item.key] || item.key) + ' : ' + (item.delta>0?'+':'') + item.delta + '/20</li>').join('') + '</ul>' : '<p>Aucune variation mesurable sur les compétences cette saison.</p>') +
-    '<small>Les choix d’entraînement orientent les progrès, mais l’âge, le potentiel, la régularité, la fatigue et l’environnement du club limitent ou accélèrent leur évolution.</small></div>';
+    (season?.experienceLearning?.length ? '<p class="review-role"><strong>Apprentissage en match</strong></p><ul>' + season.experienceLearning.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' : '<p class="review-role">Pas de progression liée aux matchs cette saison : le temps de jeu a été insuffisant ou les gains trop faibles pour être mesurés.</p>') +
+    '<small>Les choix d’entraînement orientent les progrès. Les matchs développent aussi les automatismes propres au poste, mais les gains restent modestes et dépendent du niveau de performance, du temps de jeu, de l’âge et du potentiel.</small></div>';
 }
 function renderSeasonDecisionImpact(season) {
   const decisions = (season?.decisionChoices || []).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
