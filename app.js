@@ -1684,7 +1684,8 @@ function decisionTemplates(age, career = null) {
     choices.push({id:"request-abroad-trial",title:"Étudier une possibilité à l'étranger",detail:"Un départ exige un niveau élevé, une structure adaptée et un projet familial réaliste.",request:"abroad",impact:{exposure:1,fatigue:.25}});
   }
   for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
-  return [training,{version:3,title:second.title,choices}];
+  const secondTitle = recovering ? "Comment gérer mon retour ?" : lowMinutes ? "Comment retrouver du temps de jeu ?" : strongSeason ? "Comment confirmer mes progrès ?" : "Quel rôle veux-tu prendre cette saison ?";
+  return [training,{version:4,title:secondTitle,choices}];
 }
 function getSeasonDecisionSet(career) {
   const key = String(career.seasonNumber);
@@ -1702,7 +1703,7 @@ function getSeasonDecisionSet(career) {
   const secondDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 1
   );
-  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.version !== 3) {
+  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.version !== 4) {
     career.decisionSets[key][1] = decisionTemplates(career.age, career)[1];
     saveState();
   }
