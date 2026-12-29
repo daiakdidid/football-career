@@ -780,6 +780,7 @@ function createScreen() {
     const clubs = clubOptions.map((option, index) => makeClub(option.name, location, age, index, {
       locationPrecision: option.precision,
       clubCity: option.city || undefined,
+      clubRegion: option.clubRegion || undefined,
       address: option.address,
       distanceKm: option.distanceKm,
       youthCompetition: option.youthCompetition,
