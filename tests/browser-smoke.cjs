@@ -715,7 +715,7 @@ const { chromium } = require("playwright");
       await page.locator('[data-choice="' + trainingChoice + '"]').click();
       await page.getByRole("button", { name: "Continuer" }).click();
       await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
-      await page.locator(".choice-button").first().click();
+      await page.locator('[data-choice="second-role-minutes"]').click();
       await page.getByRole("button", { name: "Simuler la saison" }).click();
       await page.locator(".season-review").waitFor();
     }
@@ -743,7 +743,7 @@ const { chromium } = require("playwright");
       throw new Error("Différences d'attributs insuffisantes : premier " + JSON.stringify({control:firstAttributes.control,defending:firstAttributes.defending,gains:finalCareer.seasons.map(x=>x.skillGains)}) + " ; second " + JSON.stringify({control:secondAttributes.control,defending:secondAttributes.defending,gains:contrastCareer.seasons.map(x=>x.skillGains)}));
     }
     if (contrastCareer.decisions[0].choice !== "Oser provoquer en un contre un" ||
-        contrastCareer.decisions[1].choice !== "Gagner progressivement du temps de jeu") {
+        contrastCareer.decisions[1].choice !== "Gagner une place dans la rotation") {
       throw new Error("Les décisions du second parcours ne correspondent pas au scénario de test.");
     }
     const playingTimeDecision = contrastCareer.decisions[1];
