@@ -56,10 +56,11 @@ const { chromium } = require("playwright");
     if (parisAgeFive.length !== 1 || parisAgeFive[0] !== "Paris Université Club Football") {
       throw new Error("Les clubs parisiens proposés à 5 ans ne correspondent pas aux catégories documentées : " + JSON.stringify(parisAgeFive));
     }
-    if (idfClubAudit.cityCount < 34 || idfClubAudit.clubCount < 41 ||
+    if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
         idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
         idfClubAudit.missingSources.length || idfClubAudit.parisLocalClubs < 5 ||
-        idfClubAudit.fiveYearOldLocalOptions.length < 5) {
+        idfClubAudit.fiveYearOldLocalOptions.length < 5 ||
+        !["Aubervilliers","Bondy","Montfermeil","Evry-Courcouronnes","Grigny","Massy","Linas","Ris-Orangis","Meaux","Melun","Fontainebleau","Moissy-Cramayel","Joinville-le-Pont","Créteil","Fontenay-sous-Bois","Versailles","Plaisir","Deuil-la-Barre","Saint-Ouen-l'Aumône"].every(city => directoryNames.has(city))) {
       throw new Error("La base amateur Île-de-France est incomplète ou insuffisamment sourcée : " + JSON.stringify(idfClubAudit));
     }
 
