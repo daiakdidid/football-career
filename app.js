@@ -1526,7 +1526,9 @@ function renderSeasonAttributeProgression(season) {
     pace: "Vitesse", power: "Puissance", stamina: "Endurance",
     finishing: "Finition", defending: "Défense", vision: "Vision du jeu",
     acceleration: "Accélération", agility: "Agilité", dribbling: "Dribble",
-    aerial: "Jeu aérien", positioning: "Placement", composure: "Sang-froid"
+    aerial: "Jeu aérien", positioning: "Placement", composure: "Sang-froid",
+    reflexes: "Réflexes", handling: "Prises de balle", diving: "Détente et plongeons",
+    kicking: "Jeu au pied", command: "Commandement"
   };
   const before = season?.attributesBefore || {};
   const after = season?.attributesAfter || season?.attributes || {};
