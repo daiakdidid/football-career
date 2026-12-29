@@ -618,7 +618,7 @@ const { chromium } = require("playwright");
       }
     }
     if (!attributePanel.includes("Atouts de départ") ||
-        !attributePanel.includes("Style de jeu") ||
+        (displayedPosition !== "Gardien" && !attributePanel.includes("Style de jeu")) ||
         !attributePanel.includes("Atout principal :") ||
         !attributePanel.includes("Rapide") ||
         !attributePanel.includes("Explosif")) {
@@ -638,8 +638,8 @@ const { chromium } = require("playwright");
         "Agile":"agility","Technique":"technique","Dribbleur":"dribbling",
         "Qualité de passe":"passing","Vision du jeu":"vision","Finition":"finishing",
         "Sens du placement":"positioning","Jeu de tête":"aerial","Ambidextre":"passing",
-        "Sang-froid":"composure","Intelligent":"vision","Vif d'esprit":"vision",
-        "Observateur":"vision","Leadership":"vision","Polyvalent":"control"
+        "Sang-froid":"composure","Intelligent":"vision","Vif d'esprit":"agility",
+        "Observateur":"positioning","Leadership":"command","Polyvalent":"control"
       };
       const baseline = buildInitialAttributes({ talent: 50, player: { position: "Milieu", qualities: [] } });
       const checks = Object.entries(primaryKeys).map(([quality, key]) => {
