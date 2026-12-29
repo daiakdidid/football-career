@@ -2295,12 +2295,13 @@ function simulateSeasonScreen(careerId) {
   // Les jeunes sont souvent plus directement décisifs dans les petits formats
   // et les championnats de jeunes. À l'âge senior, l'efficacité dépend davantage
   // du niveau réel du joueur par rapport à celui de son environnement.
-  const ageScoringFactor = age <= 7 ? 1.9
-    : age <= 10 ? 1.65
-      : age <= 14 ? 1.35
-        : age <= 17 ? 1.12
-          : age <= 21 ? 0.92
-            : age <= 28 ? 0.78 : 0.68;
+  const ageScoringFactor = age <= 6 ? 2.5
+    : age <= 7 ? 2.05
+      : age <= 10 ? 1.65
+        : age <= 14 ? 1.35
+          : age <= 17 ? 1.12
+            : age <= 21 ? 0.92
+              : age <= 28 ? 0.78 : 0.68;
   const levelScoringFactor = clamp(0.9 + (ratingBefore - clubReputation) * 0.012, 0.58, 1.28);
   const goalBaseRate = position === "Attaquant" ? 0.135
     : position === "Milieu" ? 0.045
@@ -2312,18 +2313,20 @@ function simulateSeasonScreen(careerId) {
   const paceFactor = clamp(0.88 + (attributes.pace - 35) / 180, 0.65, 1.25);
   const passingFactor = clamp(0.78 + (attributes.passing - 35) / 115, 0.45, 1.55);
   const visionFactor = clamp(0.82 + (attributes.vision - 35) / 140, 0.5, 1.4);
+  const controlFactor = clamp(0.88 + (attributes.control - 35) / 190, 0.68, 1.25);
+  const techniqueFactor = clamp(0.9 + (attributes.technique - 35) / 210, 0.72, 1.22);
   const traitFactor = (name, bonus) => traits.includes(name) ? bonus : 1;
-  const goalChance = clamp(goalBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * finishingFactor *
+  const goalChance = clamp(goalBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * finishingFactor * controlFactor * techniqueFactor *
     (position === "Attaquant" ? paceFactor : 1) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
-    traitFactor("Sang-froid", 1.025), 0.001, 0.32);
-  const assistChance = clamp(assistBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * passingFactor * visionFactor *
+    traitFactor("Sang-froid", 1.025), 0.001, age <= 6 ? 0.38 : 0.32);
+  const assistChance = clamp(assistBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * passingFactor * visionFactor * controlFactor * techniqueFactor *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
-    traitFactor("Dribbleur", 1.035), 0.001, 0.22);
+    traitFactor("Dribbleur", 1.035), 0.001, age <= 6 ? 0.30 : 0.22);
   let goals = 0;
   let assists = 0;
   // Chaque apparition est simulée individuellement : une entrée en jeu pèse
