@@ -775,3 +775,61 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .career-hero-card { padding: 28px 30px 22px; }
   .career-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 }
+
+
+/* Accessible finishing touches across every career path */
+::selection { background: #ccebd6; color: #153b25; }
+a { color: #176b40; text-underline-offset: 3px; }
+button, input, select, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid rgba(35, 134, 83, .32);
+  outline-offset: 3px;
+}
+.menu-button, .choice-button, .club-button, .career-card {
+  color: #1b2b21;
+  border-color: #dce8df;
+}
+.menu-button:hover, .choice-button:hover, .club-button:hover, .career-card:hover {
+  border-color: #a9cdb5;
+  background: #f7fbf8;
+}
+.primary-button { color: #fff; }
+.primary-button:hover { background: #176b40; border-color: #176b40; }
+.primary-button:disabled { opacity: .48; }
+.field input::placeholder { color: #8a9a90; opacity: 1; }
+.field input, .field select { accent-color: #238653; }
+.chip.selected { background: #238653; border-color: #238653; color: #fff; }
+.level { color: #176b40; background: #e5f4e9; }
+.choice-effect { color: #176b40; }
+.progress div { background: linear-gradient(90deg, #238653, #54ad76); }
+.career-details summary {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.career-details summary::marker { color: #238653; }
+.career-details[open] { padding: 14px; }
+.career-details[open] summary { margin-bottom: 12px; }
+.career-profile-screen .career-hero-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f0f8f2 100%);
+  border: 1px solid #dce8df;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(27, 74, 45, .06);
+}
+.career-metric {
+  background: rgba(255,255,255,.82);
+  border: 1px solid #e1ece4;
+  border-radius: 12px;
+}
+.career-season-item { border-color: #dce8df; }
+.career-season-marker { background: #238653; box-shadow: 0 0 0 4px #e4f2e8; }
+.career-season-content { background: #fff; border: 1px solid #e1ebe4; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
