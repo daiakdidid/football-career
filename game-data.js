@@ -1203,6 +1203,86 @@ window.FOOTBALL_GAME_DATA = {
     "VfL Osnabrück": {
       description: "Fondé en 1899, le VfL Osnabrück est un club traditionnel de Basse-Saxe, associé au stade Bremer Brücke et à un public très fidèle. Il a évolué de nombreuses saisons dans les divisions professionnelles et connaît régulièrement des changements de niveau. Sa formation et son recrutement s'inscrivent dans le nord-ouest allemand, avec une concurrence de clubs comme Brême, Hanovre et Münster.",
       source: "https://www.vfl.de/"
+    },
+    "Fortuna Düsseldorf": {
+      description: "Fondé en 1895, Fortuna Düsseldorf est un club historique de Rhénanie-du-Nord-Westphalie, champion d'Allemagne en 1933 et vainqueur de la Coupe d'Allemagne en 1979 et 1980. Il possède une grande base de supporters et une structure professionnelle solide. Sa formation recrute dans un bassin très concurrentiel autour de Düsseldorf, Cologne et la Ruhr.",
+      source: "https://www.f95.de/"
+    },
+    "SC Preußen Münster": {
+      description: "Fondé en 1906, Preußen Münster est un club traditionnel de Westphalie, dont le principal fait d'armes reste la finale du championnat d'Allemagne en 1951. Il a connu une longue période hors des divisions professionnelles avant de remonter en 2024. Son identité régionale et son stade historique en font une structure professionnelle à taille humaine, mais la concurrence locale est dense.",
+      source: "https://www.preussen-muenster.de/"
+    },
+    "Rot-Weiss Essen": {
+      description: "Fondé en 1907, Rot-Weiss Essen est un club majeur de la Ruhr, champion d'Allemagne en 1955 et vainqueur de la Coupe en 1953. Il a traversé des difficultés et plusieurs saisons dans les divisions non professionnelles avant de retrouver la 3. Liga. Son histoire et son public donnent une forte exposition, mais les jeunes doivent se faire une place dans un environnement très exigeant.",
+      source: "https://www.rot-weiss-essen.de/"
+    },
+    "MSV Duisburg": {
+      description: "Fondé en 1902, le MSV Duisburg est un club historique de la Ruhr, longtemps présent en Bundesliga et finaliste de la Coupe d'Allemagne en 1966. Surnommé les Zebras, il joue à la Schauinsland-Reisen-Arena. Sa relégation puis son retour en 3. Liga illustrent une structure professionnelle qui doit retrouver de la stabilité, avec un bassin de recrutement très concurrentiel.",
+      source: "https://www.msv-duisburg.de/"
+    },
+    "F.C. Hansa Rostock": {
+      description: "Fondé en 1965, Hansa Rostock est l'un des clubs majeurs de l'ancienne Allemagne de l'Est, avec plusieurs titres de RDA et une présence en Bundesliga après la réunification. Le club représente une vaste région côtière où il joue un rôle central. Sa formation constitue une voie importante pour les jeunes du nord-est allemand, mais les places dans les équipes professionnelles restent limitées.",
+      source: "https://www.fc-hansa.de/"
+    },
+    "SC Verl": {
+      description: "Fondé en 1924, le SC Verl est issu d'une petite commune de Westphalie et a progressé lentement dans les divisions régionales avant de rejoindre la 3. Liga en 2020. Son parcours est celui d'un club bien organisé, ayant grandi sans le poids historique des grandes institutions allemandes. Il peut offrir un contexte de développement professionnel, mais son effectif reste soumis aux exigences du championnat.",
+      source: "https://www.sportclub-verl.de/"
+    },
+    "Alemannia Aachen": {
+      description: "Fondé en 1900, Alemannia Aachen est un club historique de Rhénanie, finaliste de la Coupe d'Allemagne en 2004 et pensionnaire de Bundesliga en 2006-2007. Après une longue période de difficultés sportives et financières, il a retrouvé la 3. Liga en 2024. Son public et son histoire donnent une forte identité au club, dans une région où la concurrence de Cologne, Leverkusen et Mönchengladbach est importante.",
+      source: "https://www.alemannia-aachen.de/"
+    },
+    "SV Wehen Wiesbaden": {
+      description: "Le club a été fondé en 1926 à Wehen, dans la commune de Taunusstein, avant de déplacer son équipe première à Wiesbaden en 2007. Cette évolution explique son double ancrage local. Il a connu plusieurs passages en 2. Bundesliga et possède une structure professionnelle récente, avec une politique de recrutement pragmatique et un bassin régional concurrentiel autour de Francfort et Mainz.",
+      source: "https://svww.de/"
+    },
+    "SV Waldhof Mannheim": {
+      description: "Fondé en 1907, Waldhof Mannheim est un club historique du Bade-Wurtemberg, qui a évolué en Bundesliga à la fin des années 1980. Sa formation a produit plusieurs joueurs internationaux, dont Hakan Çalhanoğlu. Le club bénéficie d'un bassin urbain important mais doit composer avec la concurrence de Hoffenheim, Karlsruhe et d'autres structures régionales.",
+      source: "https://www.svw07.de/"
+    },
+    "FC Viktoria Köln": {
+      description: "Le FC Viktoria Köln actuel est né en 2010 après la disparition de l'ancien club du même nom, dont l'histoire remontait à 1904. Il a progressé rapidement dans les divisions régionales et nationales avant d'atteindre la 3. Liga en 2019. Dans une ville dominée par le FC Köln et à proximité de Leverkusen, le club doit se différencier pour attirer et développer les jeunes joueurs.",
+      source: "https://www.viktoria1904.de/"
+    },
+    "FC Ingolstadt 04": {
+      description: "Fondé en 2004 par la fusion des sections football de deux clubs locaux, le FC Ingolstadt est étroitement lié à la ville industrielle et à Audi. Il a atteint la Bundesliga en 2015 et possède une structure professionnelle moderne. Son académie recrute dans une région où le Bayern et Augsburg sont également très présents, ce qui rend l'accès aux équipes de jeunes compétitif.",
+      source: "https://www.fcingolstadt.de/"
+    },
+    "SSV Jahn Regensburg": {
+      description: "Fondé en 1907, le SSV Jahn Regensburg est un club de Bavière orientale, dont l'histoire est marquée par plusieurs promotions et retours dans les divisions professionnelles. Il joue à la Jahnstadion Regensburg et représente un bassin régional distinct des grands centres de Munich. Le club offre un cadre professionnel de taille moyenne, avec des opportunités qui dépendent du poste et des besoins de l'effectif.",
+      source: "https://www.ssv-jahn.de/"
+    },
+    "VfB Stuttgart II": {
+      description: "L'équipe réserve du VfB Stuttgart évolue dans le championnat senior avec un objectif prioritaire de développement des joueurs formés au club. Elle n'est pas une équipe première indépendante : l'accès dépend du parcours dans l'académie du VfB et les places sont réservées aux profils identifiés par le club. Pour un joueur extérieur, une intégration directe est particulièrement difficile.",
+      source: "https://www.vfb.de/"
+    },
+    "1. FC Saarbrücken": {
+      description: "Fondé en 1903, le 1. FC Saarbrücken est un club historique de la Sarre, qui a disputé la Bundesliga et atteint les demi-finales de la Coupe d'Allemagne en 2024. Son public et son ancrage régional sont importants. La structure professionnelle recrute dans une zone proche de la France et du Luxembourg, ce qui élargit son bassin de joueurs mais augmente aussi la concurrence.",
+      source: "https://www.fc-saarbruecken.de/"
+    },
+    "TSG Hoffenheim II": {
+      description: "L'équipe réserve de Hoffenheim sert de passerelle entre l'académie et le football professionnel. Elle évolue dans le championnat senior pour confronter les jeunes joueurs à des adultes, mais n'est pas une équipe première autonome. Les recrutements extérieurs sont très ciblés : la voie habituelle passe par l'académie du club et une progression interne.",
+      source: "https://www.tsg-hoffenheim.de/"
+    },
+    "TSV Havelse": {
+      description: "Fondé en 1912 dans la région de Hanovre, le TSV Havelse est un club de petite commune qui a déjà connu des passages en 3. Liga. Sa promotion pour 2026-2027 marque son retour à ce niveau après plusieurs saisons dans les divisions régionales. Le club possède une dimension locale et des moyens plus limités que les grands clubs de la division, avec une exigence senior néanmoins élevée.",
+      source: "https://www.tsv-havelse.de/"
+    },
+    "SV Meppen": {
+      description: "Fondé en 1912, le SV Meppen est un club traditionnel de Basse-Saxe, longtemps connu pour ses années en 2. Bundesliga entre 1987 et 1998. Il représente une zone rurale éloignée des grands centres urbains et bénéficie d'un soutien régional fidèle. Sa remontée en 3. Liga en 2026 lui redonne une exposition nationale, mais les possibilités de formation restent liées aux moyens du club.",
+      source: "https://www.svmeppen.de/"
+    },
+    "SC Fortuna Köln": {
+      description: "Fondé en 1948, SC Fortuna Köln est un club historique du sud de Cologne, longtemps pensionnaire de la 2. Bundesliga et finaliste de la Coupe d'Allemagne en 1983. Il a connu une période de reconstruction dans les divisions régionales avant de revenir au niveau national. Sa présence dans une grande ville le place en concurrence directe avec le FC Köln et Viktoria Köln pour les jeunes talents.",
+      source: "https://www.fortuna-koeln.de/"
+    },
+    "SG Sonnenhof Großaspach": {
+      description: "Le SG Sonnenhof Großaspach est né en 1994 de la fusion de plusieurs clubs locaux et représente une petite commune du Bade-Wurtemberg. Il a atteint la 3. Liga pour la première fois en 2014 et y a passé plusieurs saisons avant de redescendre. Son retour en 2026 correspond à une nouvelle étape pour une structure de taille modeste, dont le recrutement s'appuie surtout sur le bassin régional.",
+      source: "https://www.sg94.de/"
+    },
+    "FC Würzburger Kickers": {
+      description: "Fondé en 1907, le FC Würzburger Kickers est un club traditionnel de Bavière, qui a connu plusieurs promotions jusqu'à la 2. Bundesliga en 2016 puis en 2020. Après une période de difficultés, il retrouve la 3. Liga en 2026. Sa structure professionnelle est de dimension régionale, dans un environnement où le Bayern, Nuremberg et Ingolstadt captent aussi une partie des talents.",
+      source: "https://www.wuerzburger-kickers.de/"
     }
   },
   accreditedTrainingCenters: {
