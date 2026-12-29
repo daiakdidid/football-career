@@ -2022,15 +2022,15 @@ function seasonResultScreen(careerId, decisionIndex) {
       ${hasSeason ? `
         <div class="event-card season-review compact-review">
           <h3>Bilan de saison</h3>
-          <p class="review-summary">${escapeHtml(review.summary)}</p>
+          <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\\s+/)[0])}</p>
           <div class="review-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
           <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations</p>
-          <p class="review-next"><strong>À retenir :</strong> ${escapeHtml(review.improvement)}</p>
-          <p class="review-next"><strong>Pour la suite :</strong> ${escapeHtml(careerPath.nextStep)}</p>
+          <p class="review-next"><strong>À travailler :</strong> ${escapeHtml(review.weakness)}</p>
+          <p class="review-next"><strong>Parcours :</strong> ${escapeHtml(careerPath.label)}</p>
         </div>
         <div class="event-card career-path compact-career-path">
           <h3>La suite</h3>
