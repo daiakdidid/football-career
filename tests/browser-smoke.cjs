@@ -846,11 +846,17 @@ const { chromium } = require("playwright");
         noMatches: getMatchExperienceLearning(base, 0, 0, 22, 65, 12),
         limited: getMatchExperienceLearning(base, 5, 1, 22, 65, 12),
         regular: getMatchExperienceLearning(base, 18, 12, 22, 65, 12),
+        mostlyStarts: getMatchExperienceLearning(base, 12, 12, 22, 65, 12),
+        mostlySubstitutions: getMatchExperienceLearning(base, 12, 2, 22, 65, 12),
+        poorRating: getMatchExperienceLearning(base, 12, 8, 22, 35, 12),
+        strongRating: getMatchExperienceLearning(base, 12, 8, 22, 78, 12),
         midfielder: getMatchExperienceLearning({ player: { position: "Milieu" } }, 18, 12, 22, 65, 12)
       };
     });
     if (Object.keys(matchExperienceModel.noMatches).length !== 0 ||
         !(matchExperienceModel.regular.finishing > matchExperienceModel.limited.finishing) ||
+        !(matchExperienceModel.mostlyStarts.finishing > matchExperienceModel.mostlySubstitutions.finishing) ||
+        !(matchExperienceModel.strongRating.finishing > matchExperienceModel.poorRating.finishing) ||
         !Object.prototype.hasOwnProperty.call(matchExperienceModel.midfielder, "passing") ||
         Object.prototype.hasOwnProperty.call(matchExperienceModel.midfielder, "finishing")) {
       throw new Error("L'apprentissage par le temps de jeu est incohérent : " + JSON.stringify(matchExperienceModel));
