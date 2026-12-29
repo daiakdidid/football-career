@@ -495,8 +495,26 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     trialChance: extras.trialChance ?? null,
     profileDescription: extras.profileDescription || null,
     leagueInfo: extras.leagueInfo || findLeagueMembership(name, location.country),
+    trainingCenterAccredited: Boolean(extras.trainingCenterAccredited ?? isFffAccreditedTrainingCenter(name)),
     profile: extras.profile || gameData.clubProfiles?.[name] || null
   };
+}
+
+function isFffAccreditedTrainingCenter(clubName) {
+  const aliases = {
+    "Paris FC": "Paris Football Club",
+    "Paris Saint-Germain": "Paris-Saint-Germain",
+    "RC Lens": "Racing Club de Lens",
+    "RC Strasbourg": "Racing Club de Strasbourg",
+    "Stade Rennais": "Stade Rennais FC",
+    "Stade Brestois 29": "Stade Brestois",
+    "SM Caen": "Stade Malherbe de Caen",
+    "EA Guingamp": "En Avant Guingamp",
+    "Montpellier HSC": "Montpellier-Hérault SC",
+    "AS Saint-Étienne": "AS Saint-Etienne"
+  };
+  const canonicalName = aliases[clubName] || clubName;
+  return Boolean(gameData.accreditedTrainingCenters?.clubs?.includes(canonicalName));
 }
 
 function findLeagueMembership(clubName, country) {
@@ -520,6 +538,9 @@ function getClubProfileDescription(career, club) {
           ? "À l'approche du football senior, la concurrence et les perspectives de passage en équipe première deviennent déterminantes."
           : "Pour un joueur senior, le niveau de compétition et la place réellement disponible dans l'effectif priment sur le seul nom du club.";
     return `${profile.description} ${ageContext}`;
+  }
+  if (club.trainingCenterAccredited || isFffAccreditedTrainingCenter(club.name)) {
+    return `${club.name} dispose d'un centre de formation agréé recensé par la FFF. Ces structures encadrent la formation des jeunes joueurs, avec un projet sportif et un accompagnement scolaire et éducatif. Cela confirme l'existence d'une filière structurée, mais ne renseigne pas à lui seul sur le niveau de chaque équipe, les places disponibles ni les chances de rejoindre le groupe professionnel.`;
   }
   if (leagueInfo) {
     const countryLabel = club.country === "Angleterre" ? "anglais" : "français";
@@ -617,7 +638,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
             </span>
             <span class="level">${club.loanOffer ? "Prêt · 1 saison" : club.contact ? (club.type === "professional" ? "Projet professionnel / essai" : club.academy ? "Essai en formation" : "Invitation à l'essai") : club.academy ? "Centre" : club.type === "professional" ? "Pro" : "Club actuel"}</span>
             <small class="club-profile">${escapeHtml(getClubProfileDescription(career, club))}</small>
-            ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source)}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
+            ${(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null)) ? `<small class="club-meta"><a class="club-source" href="${escapeHtml(club.profile?.source || gameData.clubProfiles?.[club.name]?.source || club.leagueInfo?.source || (club.trainingCenterAccredited ? gameData.accreditedTrainingCenters?.source : null))}" target="_blank" rel="noopener noreferrer">Source officielle / référence du descriptif</a></small>` : ""}
             <small class="club-meta">${escapeHtml(getClubMoveAssessment(career, club))}</small>
             ${club.contact ? `<small class="club-meta">Prise de contact uniquement · décision après évaluation, aucune place garantie</small>` : ""}
           </button>
