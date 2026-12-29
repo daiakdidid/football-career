@@ -1226,6 +1226,7 @@ function seasonDecisionScreen(careerId, decisionIndex) {
           <button class="choice-button" data-choice="${choice.id}">
             <strong>${escapeHtml(choice.title)}</strong>
             <span>${escapeHtml(choice.detail)}</span>
+            ${formatChoiceDetails(choice)}
           </button>
         `).join("")}
       </div>
@@ -1283,6 +1284,14 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       seasonResultScreen(career.id, decisionIndex);
     });
   });
+}
+
+function formatChoiceDetails(choice) {
+  const skillLabels = { control:"contrôle", technique:"technique", passing:"passes", pace:"vitesse", power:"puissance", stamina:"endurance", finishing:"finition", defending:"défense", vision:"vision" };
+  const skills = Object.entries(choice.skills || {}).map(([key, value]) => (skillLabels[key] || key) + " +" + value).join(" · ");
+  const impact = formatImpact(choice.impact || {});
+  return (skills ? '<small class="choice-effect">Développement ciblé : ' + escapeHtml(skills) + '</small>' : '') +
+    (impact ? '<small class="choice-effect">Effets sur la saison : ' + escapeHtml(impact) + '</small>' : '');
 }
 
 function formatImpact(impact) {
@@ -1981,6 +1990,13 @@ function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
   const latestSeason = career.seasons[career.seasons.length - 1];
+  const trustDescription = career.coachTrust >= 72 ? "Le staff te considère comme un joueur sur lequel il peut compter, sans te garantir une place." :
+    career.coachTrust >= 50 ? "Tu as un crédit correct, mais tu dois le confirmer à chaque saison." :
+    career.coachTrust >= 35 ? "La confiance reste fragile : tes prochaines performances pèseront dans les choix du coach." :
+    "Le staff est réservé. Il faudra reconstruire cette confiance sur la durée.";
+  const focusLabels = {control:"contrôle",technique:"technique",passing:"passes",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision"};
+  const focusSummary = Object.entries(career.developmentProfile.focusCounts || {}).sort((a,b)=>b[1]-a[1]).slice(0,3)
+    .map(([skill,value]) => (focusLabels[skill] || skill) + " (" + value.toFixed(1) + ")").join(" · ") || "Ton profil technique se construit encore.";
   app.innerHTML = `
     <section class="screen">
       ${topbar("Ma carrière")}
@@ -2000,6 +2016,11 @@ function careerOverviewScreen(careerId) {
       <div class="event-card">
         <h3>${latestSeason ? `Dernière saison · ${latestSeason.year}` : "Ton parcours"}</h3>
         <p>${latestSeason ? `${latestSeason.age} ans · ${latestSeason.clubName} · ${latestSeason.event}` : "Choisis ton premier club pour commencer."}</p>
+      </div>
+      <div class="event-card" style="margin-top:8px">
+        <h3>Relation avec le staff</h3>
+        <p>Confiance actuelle : <strong>${Math.round(career.coachTrust)}/100</strong>. ${trustDescription}</p>
+        <p>Axes travaillés : ${escapeHtml(focusSummary)}</p>
       </div>
       <div class="event-card" style="margin-top:8px">
         <h3>Étapes du parcours</h3>
