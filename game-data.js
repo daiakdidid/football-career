@@ -1003,6 +1003,46 @@ window.FOOTBALL_GAME_DATA = {
     "Farnborough": {
       description: "Farnborough FC est un club du Hampshire dont l'histoire moderne est liée à la progression de Farnborough Town dans les compétitions régionales puis nationales. Il a connu des périodes de haut niveau non-league, notamment une présence en Conference, avant de traverser des difficultés et de se reconstruire. Le club joue à Cherrywood Road et évolue dans un bassin partagé avec plusieurs clubs du sud de l'Angleterre. Il faut évaluer ses moyens et son projet actuels plutôt que se fier uniquement à ses anciennes saisons au sommet du non-league.",
       source: "https://farnboroughfc.co.uk/"
+    },
+    "Farnham Town": {
+      description: "Farnham Town a été établi en 1906 par la fusion de Farnham Bungs et Farnham Star. Le club a longtemps évolué dans les ligues locales du Surrey avant une accélération récente : promotion en 2024 vers le niveau 4, puis titre d'Isthmian South Central en 2024-2025 et accession à la Southern League Premier South. Sa promotion en National League South en 2026 représente un saut sportif majeur. Le club reste une structure en forte croissance, qui doit s'adapter à un niveau national supérieur.",
+      source: "https://farnhamtownfc.co.uk/club-history/"
+    },
+    "Folkestone Invicta": {
+      description: "Folkestone Invicta est un club du Kent installé à Cheriton Road, qui a progressé au fil des compétitions régionales et de l'Isthmian League. Son accession à la National League South en 2026-2027, après une promotion depuis la Premier Division de l'Isthmian League, marque une nouvelle étape pour le club. Son recrutement se situe dans un bassin du sud-est anglais où les clubs non-league et professionnels se disputent les joueurs.",
+      source: "https://www.folkestoneinvicta.co.uk/"
+    },
+    "Hampton & Richmond Borough": {
+      description: "Hampton & Richmond Borough, surnommé les Beavers, est un club du sud-ouest londonien fondé en 1921 sous le nom de Hampton FC. Il joue à Beveree et a construit son histoire dans les ligues locales avant de s'installer dans les divisions nationales du non-league. Sa situation dans la grande région londonienne signifie une concurrence importante pour attirer et conserver les jeunes joueurs. Une intégration dépendrait du niveau requis et des besoins de l'effectif.",
+      source: "https://www.hamptonfc.net/"
+    },
+    "Hemel Hempstead Town": {
+      description: "Hemel Hempstead Town, surnommé les Tudors, revendique une histoire remontant à 1885. Le club a connu plusieurs changements de nom et une fusion en 1972 avec Hemel Hempstead United, qui l'a conduit à s'installer à Vauxhall Road. Il a progressé entre les ligues régionales et la National League South, qu'il retrouve en 2026-2027. C'est un club établi du non-league du Hertfordshire, sans que cela permette de le présenter comme une académie professionnelle d'EFL.",
+      source: "https://www.hemelfc.com/"
+    },
+    "Horsham": {
+      description: "Horsham FC est un club du Sussex, surnommé les Hornets, dont l'histoire est liée au football local et à son stade de Hop Oast. Le club a remporté l'Isthmian League Premier Division en 2024-2025 pour atteindre la National League South, avant de retrouver le niveau national en 2026-2027 après son passage au niveau inférieur. Sa progression récente illustre une structure régionale ambitieuse, mais qui reste distincte des centres de formation des clubs professionnels.",
+      source: "https://www.horshamfc.co.uk/"
+    },
+    "Maidenhead United": {
+      description: "Fondé en 1870, Maidenhead United est l'un des clubs les plus anciens du football anglais. Les Magpies jouent à York Road, terrain utilisé par le club depuis 1871, ce qui en fait l'un des sites historiques du football mondial. Après une longue période dans les divisions nationales, le club a quitté la National League en 2025 et évolue en National League South en 2026-2027. Son histoire est remarquable, mais son niveau sportif actuel doit primer dans l'évaluation d'une opportunité.",
+      source: "https://www.maidenheadunitedfc.org/"
+    },
+    "Maidstone United": {
+      description: "Le Maidstone United actuel a été formé en 1992 comme club successeur après la disparition de l'ancien Maidstone United. Parti des divisions du Kent, il a progressé jusqu'à la National League et a notamment atteint le quatrième tour de la FA Cup en 2024. Le club joue au Gallagher Stadium et possède une identité locale forte. Cette trajectoire montre une structure capable de franchir plusieurs paliers, mais une place de jeune dépendrait du niveau et du projet sportif du moment.",
+      source: "https://maidstoneunited.co.uk/"
+    },
+    "Salisbury": {
+      description: "Salisbury FC a été créé en 2015 après la liquidation de Salisbury City. Le nouveau club a repris le football senior de la ville et a progressé dans la pyramide non professionnelle jusqu'à rejoindre la National League South en 2026-2027. Il joue au Ray Mac, au cœur d'un bassin régional où plusieurs clubs se partagent les joueurs. Il faut distinguer cette nouvelle entité du club disparu et ne pas lui attribuer automatiquement l'ensemble de son histoire juridique.",
+      source: "https://www.salisburyfc.co.uk/"
+    },
+    "Slough Town": {
+      description: "Slough Town, surnommé les Rebels, est un club du Berkshire dont les origines remontent à 1890. Il a connu une longue histoire dans les compétitions non professionnelles et joue à Arbour Park, son stade moderne ouvert en 2016. Le club évolue régulièrement dans les divisions nationales du non-league et reste un acteur établi de la région. Son profil correspond à une structure semi-professionnelle, pas à un club disposant automatiquement des moyens d'une académie EFL.",
+      source: "https://www.sloughtownfc.com/"
+    },
+    "Tonbridge Angels": {
+      description: "Tonbridge Angels a été fondé en 1947 et a rejoint la Southern League dès la saison 1948-1949. Le club doit son surnom aux Angel Ground, son premier stade, et évolue aujourd'hui à Longmead. Il a passé de nombreuses saisons dans les divisions non professionnelles du sud-est anglais et possède une identité régionale bien installée. Sa proximité avec plusieurs clubs du Kent et du Grand Londres rend le recrutement concurrentiel, et toute possibilité doit correspondre à un besoin réel de catégorie.",
+      source: "https://www.tonbridgeangels.co.uk/"
     }
   },
   accreditedTrainingCenters: {
