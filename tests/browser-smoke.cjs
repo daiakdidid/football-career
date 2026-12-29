@@ -39,6 +39,25 @@ const { chromium } = require("playwright");
     if (allCityCoverage.total < 500 || allCityCoverage.missing.length) {
       throw new Error("Le tirage géographique doit proposer toutes les villes et leur associer un bassin de clubs : " + JSON.stringify(allCityCoverage));
     }
+    const ageClubCoverage = await page.evaluate(() => {
+      const ages = [5, 8, 12, 16, 18];
+      const missing = [];
+      const totals = {};
+      for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
+        for (const city of cityDirectory[country] || []) {
+          const location = cityToLocation(city);
+          for (const age of ages) {
+            const options = getStartClubOptions(location, age);
+            totals[age] = (totals[age] || 0) + options.length;
+            if (!options.length) missing.push({country, city:city.city, region:city.region, age});
+          }
+        }
+      }
+      return {totals, missing};
+    });
+    if (ageClubCoverage.missing.length) {
+      throw new Error("Certaines villes ne proposent aucun club adapté à l'âge de départ : " + JSON.stringify(ageClubCoverage));
+    }
 
     const idfClubAudit = await page.evaluate(() => {
       const idfCities = locations.filter(item =>
