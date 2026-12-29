@@ -2394,6 +2394,7 @@ function seasonResultScreen(careerId, decisionIndex) {
           <p class="review-summary">${escapeHtml(review.summary.split(/(?<=[.!?])\s+/)[0])}</p>
           ${lastSeason.event ? `<p class="season-event-note"><strong>Dans les coulisses :</strong> ${escapeHtml(lastSeason.event)}</p>` : ""}
           ${renderStoryEventPanel(lastSeason)}
+          ${renderLegendaryMoments(lastSeason.legendaryMoments, true)}
           <div class="review-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
@@ -2681,6 +2682,66 @@ function renderStoryEventPanel(season) {
     (selected ? '<p class="story-choice-confirmation">Ta décision : <strong>' + escapeHtml(selected.title) + '</strong></p>' : '<p class="story-choice-prompt">Comment souhaites-tu réagir ?</p><div class="story-choice-actions">' + buttons + '</div>') +
     '</div>';
 }
+
+function getNewLegendaryMoments(career, season) {
+  if (!career || !season) return [];
+  const previous = career.seasons || [];
+  const priorAppearances = previous.reduce((sum, item) => sum + Number(item.appearances || 0), 0);
+  const priorGoals = previous.reduce((sum, item) => sum + Number(item.goals || 0), 0);
+  const priorAssists = previous.reduce((sum, item) => sum + Number(item.assists || 0), 0);
+  const priorStarts = previous.reduce((sum, item) => sum + Number(item.starts || 0), 0);
+  const priorSeniorAppearances = previous.reduce((sum, item) =>
+    sum + (Number(item.age || 0) >= 18 ? Number(item.appearances || 0) : 0), 0);
+  const appearances = priorAppearances + Number(season.appearances || 0);
+  const goals = priorGoals + Number(season.goals || 0);
+  const assists = priorAssists + Number(season.assists || 0);
+  const starts = priorStarts + Number(season.starts || 0);
+  const playedBefore = priorAppearances > 0;
+  const scoredBefore = priorGoals > 0;
+  const assistedBefore = priorAssists > 0;
+  const startedBefore = priorStarts > 0;
+  const seniorNow = Number(season.age || 0) >= 18 && Number(season.appearances || 0) > 0;
+  const referenceSeason = Number(season.rating || 0) >= 75 && Number(season.appearances || 0) >= 12;
+  const regularStarter = Number(season.appearances || 0) >= 16 &&
+    Number(season.starts || 0) / Math.max(1, Number(season.appearances || 0)) >= 0.75 &&
+    Number(season.appearances || 0) / Math.max(1, Number(season.totalTeamMatches || season.appearances || 1)) >= 0.6;
+  const definitions = [
+    { id:"first-appearance", condition:!playedBefore && Number(season.appearances || 0)>0, title:"La première apparition", description:"Le premier match est une étape à part. Ton parcours a désormais une première ligne officielle.", icon:"⚽", rarity:"Premier pas" },
+    { id:"first-start", condition:!startedBefore && Number(season.starts || 0)>0, title:"La première titularisation", description:"Le staff te fait débuter. Tu ne découvres plus seulement le match depuis le banc : tu en fais partie dès le coup d’envoi.", icon:"👕", rarity:"Étape clé" },
+    { id:"first-goal", condition:!scoredBefore && Number(season.goals || 0)>0, title:"Le premier but", description:"Tu ouvres ton compteur. Le premier but reste un souvenir à part dans une carrière.", icon:"🥅", rarity:"Souvenir" },
+    { id:"first-assist", condition:!assistedBefore && Number(season.assists || 0)>0, title:"La première passe décisive", description:"Tu offres ton premier but à un partenaire. Une autre façon de laisser ton empreinte.", icon:"🎯", rarity:"Souvenir" },
+    { id:"50-appearances", condition:priorAppearances<50 && appearances>=50, title:"Le cap des 50 matchs", description:"Cinquante apparitions : tu construis une vraie expérience de compétition.", icon:"🏟️", rarity:"Régularité" },
+    { id:"100-appearances", condition:priorAppearances<100 && appearances>=100, title:"Le cap des 100 matchs", description:"Cent apparitions au compteur. La régularité devient une partie de ton identité.", icon:"🏆", rarity:"Grande étape" },
+    { id:"10-goals", condition:priorGoals<10 && goals>=10, title:"Les 10 buts en carrière", description:"Tu atteins la barre des dix réalisations. Ton efficacité s’inscrit dans la durée.", icon:"🔥", rarity:"Progression" },
+    { id:"25-goals", condition:priorGoals<25 && goals>=25, title:"Les 25 buts en carrière", description:"Vingt-cinq buts : tu confirmes que tes réalisations ne sont pas un simple accident.", icon:"🌟", rarity:"Grande étape" },
+    { id:"senior-debut", condition:priorSeniorAppearances===0 && seniorNow, title:"Les premiers pas chez les seniors", description:"À partir de 18 ans, tu découvres la compétition senior. Le rythme et les exigences changent.", icon:"🧭", rarity:"Nouveau chapitre" },
+    { id:"professional-debut", condition:career.professional===true && Number(season.age || 0)>=18 && Number(season.appearances || 0)>0 && !previous.some(item=>item.professionalAppearance), title:"Les débuts professionnels", description:"Tu joues une saison sous statut professionnel. Une étape importante, acquise sur le terrain.", icon:"⭐", rarity:"Moment majeur" },
+    { id:"reference-season", condition:referenceSeason && !previous.some(item=>Number(item.rating || 0)>=75 && Number(item.appearances || 0)>=12), title:"Une saison référence", description:"Une note élevée confirmée par un vrai volume de matchs : tu signes une saison particulièrement aboutie.", icon:"💎", rarity:"Performance" },
+    { id:"regular-starter", condition:regularStarter && !previous.some(item=>Number(item.appearances || 0)>=16 && Number(item.starts || 0)/Math.max(1,Number(item.appearances || 0))>=0.75 && Number(item.appearances || 0)/Math.max(1,Number(item.totalTeamMatches || item.appearances || 1))>=0.6), title:"Tu t’installes comme titulaire", description:"Tu débutes la grande majorité de tes matchs sur une saison complète. Tu as gagné une place importante dans l’équipe.", icon:"🟢", rarity:"Statut confirmé" }
+  ];
+  const alreadyEarned = new Set((career.legendaryMoments || []).map(item => item.id));
+  return definitions.filter(item => item.condition && !alreadyEarned.has(item.id)).map(item => ({
+    id:item.id, title:item.title, description:item.description, icon:item.icon,
+    rarity:item.rarity, age:Number(season.age || career.age || 0),
+    clubName:season.clubName || career.currentClub?.name || "Club non renseigné",
+    year:season.year || ""
+  }));
+}
+window.getNewLegendaryMoments = getNewLegendaryMoments;
+
+function renderLegendaryMoments(moments, compact = false) {
+  if (!moments?.length) return "";
+  return '<section class="legendary-moments' + (compact ? ' is-compact' : '') + '">' +
+    '<div class="legendary-moments-heading"><span>✦</span><div><h3>Moments légendaires</h3><p>Des étapes réellement franchies dans ta carrière.</p></div></div>' +
+    '<div class="legendary-moments-grid">' + moments.map(moment =>
+      '<article class="legendary-moment-card"><span class="legendary-moment-icon">' + escapeHtml(moment.icon || "★") +
+      '</span><div><small>' + escapeHtml(moment.rarity || "Moment fort") + '</small><strong>' +
+      escapeHtml(moment.title) + '</strong><p>' + escapeHtml(moment.description) +
+      '</p><span class="legendary-moment-meta">' + escapeHtml(String(moment.age || "") + " ans · " + (moment.clubName || "") + (moment.year ? " · " + moment.year : "")) +
+      '</span></div></article>'
+    ).join("") + '</div></section>';
+}
+window.renderLegendaryMoments = renderLegendaryMoments;
 
 function simulateSeasonScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
@@ -3224,6 +3285,10 @@ function simulateSeasonScreen(careerId) {
     decisionChoices: decisions.map(item => ({ index:item.index, title:item.choice, choiceId:item.choiceId || null, impact:item.impact || {}, target:item.target || null })),
     seasonTarget: seasonTarget ? { ...seasonTarget, achieved:targetAchieved } : null
   };
+  season.professionalAppearance = career.professional === true && age >= 18 && appearances > 0;
+  season.legendaryMoments = getNewLegendaryMoments(career, season);
+  career.legendaryMoments ||= [];
+  career.legendaryMoments.push(...season.legendaryMoments);
   career.seasons.push(season);
   if (career.contract && career.contract.yearsRemaining > 0) {
     career.contract.yearsRemaining -= 1;
@@ -3581,6 +3646,7 @@ function careerOverviewScreen(careerId) {
             </article>`).join("")}
         </div>
       </section>
+      ${renderLegendaryMoments((career.legendaryMoments || []).slice().reverse())}
       <section class="career-honours-section">
         <h3>Ton parcours</h3>
         ${seasons.length ? `<div class="career-timeline">${seasons.slice().reverse().map(season => `
