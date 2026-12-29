@@ -63,6 +63,27 @@ const { chromium } = require("playwright");
     if (parisAgeFive.length !== 1 || parisAgeFive[0] !== "Paris Université Club Football") {
       throw new Error("Les clubs parisiens proposés à 5 ans ne correspondent pas aux catégories documentées : " + JSON.stringify(parisAgeFive));
     }
+    const marseilleClubAudit = await page.evaluate(() => {
+      const city = locations.find(item => item.city === "Marseille" && item.country === "France");
+      if (!city) return { count: 0, missing: ["Marseille location missing"], ageFive: [] };
+      const missing = city.clubs.filter(name =>
+        !city.clubDetails?.[name]?.source ||
+        !gameData.clubProfiles?.[name]?.description ||
+        !gameData.clubProfiles?.[name]?.source
+      );
+      return {
+        count: city.clubs.length,
+        uniqueCount: new Set(city.clubs).size,
+        missing,
+        ageFive: city.clubs.filter(name => (city.clubDetails?.[name]?.minAge ?? 5) <= 5)
+      };
+    });
+    if (marseilleClubAudit.count < 30 ||
+        marseilleClubAudit.uniqueCount !== marseilleClubAudit.count ||
+        marseilleClubAudit.missing.length ||
+        marseilleClubAudit.ageFive.length !== 8) {
+      throw new Error("La base des clubs amateurs marseillais est incomplète ou mal sourcée : " + JSON.stringify(marseilleClubAudit));
+    }
     if (idfClubAudit.cityCount < 38 || idfClubAudit.clubCount < 45 ||
         idfClubAudit.duplicateCities.length || idfClubAudit.missingCities.length || idfClubAudit.missingProfiles.length ||
         idfClubAudit.missingSources.length || idfClubAudit.parisLocalClubs < 5 ||
