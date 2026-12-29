@@ -342,6 +342,22 @@ function getPositionOverall(career) {
   return Math.round(score * 10) / 10;
 }
 
+function getPositionStyleDescription(specialtyName) {
+  const descriptions = {
+    "Buteur": "Attaque la surface, se démarque et cherche à conclure les actions.",
+    "Ailier": "Provoque en un contre un, accélère balle au pied et crée des décalages.",
+    "Attaquant de soutien": "Décroche, combine et libère des espaces pour ses partenaires.",
+    "Meneur de jeu": "Organise les attaques, oriente les passes et cherche les espaces.",
+    "Milieu récupérateur": "Protège l'axe, récupère le ballon et sécurise les transitions.",
+    "Relayeur": "Multiplie les courses et relie le travail défensif aux attaques.",
+    "Défenseur central": "Protège l'axe, anticipe et s'impose dans les duels.",
+    "Latéral": "Couvre son couloir, défend en mouvement et accompagne les attaques.",
+    "Profil polyvalent": "Profil équilibré, sans spécialité nettement dominante pour le moment."
+  };
+  return descriptions[specialtyName] || "Ton style se précisera avec tes performances et ton évolution.";
+}
+window.getPositionStyleDescription = getPositionStyleDescription;
+
 function findKnownClubLocation(clubName, country) {
   const direct = locations.find(item =>
     item.country === country && item.clubs?.includes(clubName)
@@ -1984,7 +2000,7 @@ function renderAttributePanel(career) {
     <div class="event-card attribute-panel" style="margin-top:8px">
       <h3>Profil du joueur · compétences sur 20</h3>
       <p><strong>${overall === null ? "Évaluation spécifique du gardien non disponible" : "Indice lié au poste (" + escapeHtml(position) + ") : " + overall + "/20"}</strong></p>
-      ${specialty ? "<p><strong>Profil dominant :</strong> " + escapeHtml(specialty.name) + (specialty.name === "Profil polyvalent" ? " · plusieurs rôles possibles" : " · qualités naturellement adaptées à ce rôle") + "</p>" : ""}
+      ${specialty ? "<p><strong>Profil dominant :</strong> " + escapeHtml(specialty.name) + (specialty.name === "Profil polyvalent" ? " · plusieurs rôles possibles" : " · qualités naturellement adaptées à ce rôle") + "</p><p><strong>Style de jeu :</strong> " + escapeHtml(getPositionStyleDescription(specialty.name)) + "</p>" : ""}
       <p><strong>Atouts de départ :</strong> ${(career?.player?.qualities || []).map(escapeHtml).join(" · ") || "Aucun"}</p>
       <p class="field-hint">Chaque atout donne au moins +4/20 sur sa compétence signature au départ, puis des bonus plus modestes sur des compétences liées. Les compétences non choisies gardent leur niveau naturel : elles ne sont pas artificiellement alignées sur tes spécialités.</p>
       <p class="field-hint">L'indice du poste pondère les qualités utiles à ton rôle ; les notes influencent aussi tes performances, ta sélection et ton style de jeu.</p>
