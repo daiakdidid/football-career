@@ -287,6 +287,30 @@ window.FOOTBALL_GAME_DATA = {
     "Southampton": {
       description: "Staplewood est le campus d'entraînement de Southampton et accueille les équipes premières ainsi que les équipes de l'académie. Le club s'appuie aussi sur des Talent Centres régionaux qui alimentent le campus. En septembre 2026, un joueur de 17 ans recruté hors du système académique a signé un premier contrat professionnel et rejoint les U18 : cela illustre une voie de recrutement possible, sans en faire une règle générale.",
       source: "https://www.southamptonfc.com/en/our-locations"
+    },
+    "AFC Bournemouth": {
+      description: "Le club est issu du Boscombe St John's Institute et a été fondé en 1899 sous le nom de Boscombe FC, avant de prendre le nom de Bournemouth puis AFC Bournemouth. Son histoire est celle d'un club longtemps éloigné des plus hauts niveaux avant son installation récente dans l'élite. Une intégration dans son environnement professionnel ne doit pas être confondue avec un accès automatique à une académie de catégorie supérieure.",
+      source: "https://www.premierleague.com/en/news/4592046"
+    },
+    "Brentford": {
+      description: "Brentford FC est né en 1889 après un vote local en faveur du football plutôt que du rugby sur un nouveau terrain de loisirs. Le club a conservé une identité fortement liée à son quartier de l'ouest londonien. Son statut en Premier League décrit le niveau de l'équipe première, mais ne suffit pas à déduire le niveau de l'académie ni les chances d'intégration d'un jeune.",
+      source: "https://www.premierleague.com/en/news/4592046"
+    },
+    "Brighton & Hove Albion": {
+      description: "Brighton & Hove Albion a été fondé en 1901, après plusieurs clubs locaux qui se sont succédé dans les villes de Brighton et Hove. Le club représente aujourd'hui un projet professionnel établi sur la côte sud. Pour un jeune, il faut distinguer la visibilité de l'équipe première de la place réellement disponible dans les catégories de formation.",
+      source: "https://www.premierleague.com/en/news/4592046/what-is-the-history-behind-every-premier-league-clubs-name"
+    },
+    "Manchester United": {
+      description: "Manchester United trouve son origine en 1878 avec Newton Heath, une équipe créée par des employés du dépôt ferroviaire Lancashire and Yorkshire Railway. Le nom Manchester United est adopté en 1902. Cette histoire de grand club ne doit pas être assimilée à une voie d'accès facile : la concurrence sportive y est particulièrement forte à tous les étages.",
+      source: "https://www.premierleague.com/en/news/4592046"
+    },
+    "Newcastle United": {
+      description: "Newcastle United naît en 1892 de l'union de deux clubs de la ville, Newcastle East End et Newcastle West End. East End reprend notamment le bail de St James' Park avant que le nouveau nom ne symbolise cette fusion. Le club est profondément ancré dans son territoire, mais l'accès à son environnement professionnel reste soumis à une sélection de haut niveau.",
+      source: "https://www.premierleague.com/en/news/4592046"
+    },
+    "Nottingham Forest": {
+      description: "Nottingham Forest a été fondé en 1865 par un groupe de joueurs de shinty. Le club tire son nom du Forest Recreation Ground, où il disputait ses premiers matchs, au nord du centre-ville. Son ancienneté et son histoire européenne donnent au club une identité forte, mais ne préjugent pas des places disponibles dans son académie.",
+      source: "https://www.premierleague.com/en/news/4592046/what-is-the-history-behind-every-premier-league-clubs-name"
     }
   },
   accreditedTrainingCenters: {
