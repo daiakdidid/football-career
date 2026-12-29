@@ -1370,12 +1370,6 @@ function buildSeasonChapterScene(career) {
       impact: { recovery: 1, confidence: -0.5 } });
   }
 
-  if (previousSeason.injury && Number(previousSeason.injury.weeks || 0) >= 3 &&
-      available("injury-return", 4)) {
-    candidates.push({ id: "injury-return", title: "Reprendre après une blessure",
-      text: "Après plusieurs semaines d’indisponibilité, le staff veut éviter une reprise précipitée. Tes sensations et ta disponibilité seront réévaluées progressivement.",
-      impact: { recovery: 1, confidence: -0.5 } });
-  }
   const recentMove = career.clubHistory?.slice(-1)[0];
   const changedClubThisSeason = recentMove &&
     recentMove.nextClub === career.currentClub?.name &&
@@ -2613,6 +2607,12 @@ function getCareerStoryEventCandidates(career, previousSeason) {
     candidates.push({ id: "territorial-detection", title: "Un rassemblement de détection territorial",
       text: "Tes performances régulières attirent l’attention d’un encadrement local. Une invitation à un rassemblement d’observation est évoquée, sans garantie de sélection.",
       impact: { exposure: 2, confidence: 1, fatigue: 1 } });
+  }
+  if (previousSeason.injury && Number(previousSeason.injury.weeks || 0) >= 3 &&
+      available("injury-return", 4)) {
+    candidates.push({ id: "injury-return", title: "Reprendre après une blessure",
+      text: "Après plusieurs semaines d’indisponibilité, le staff veut éviter une reprise précipitée. Tes sensations et ta disponibilité seront réévaluées progressivement.",
+      impact: { recovery: 1, confidence: -0.5 } });
   }
   const recentMove = career.clubHistory?.slice(-1)[0];
   const arrivedThisSeason = recentMove && recentMove.nextClub === career.currentClub?.name && Number(recentMove.age) === age;
