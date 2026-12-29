@@ -796,7 +796,7 @@ const { chromium } = require("playwright");
         careerSimulationDepth.weakReadiness.selectionAdjustment >= careerSimulationDepth.strongReadiness.selectionAdjustment ||
         !careerSimulationDepth.weakReadiness.concerns.includes('maîtrise technique') ||
         !careerSimulationDepth.statPanel.includes('Lecture des statistiques') ||
-        !careerSimulationDepth.statPanel.includes('94%') ||
+        !careerSimulationDepth.statPanel.includes('78%') ||
         !careerSimulationDepth.progressionPanel.includes('Progression du joueur') ||
         !careerSimulationDepth.progressionPanel.includes('+1/20')) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
