@@ -2292,6 +2292,16 @@ function simulateSeasonScreen(careerId) {
     career.injuryHistory ||= [];
     career.injuryHistory.push({ age, year: career.year, ...injury, missedMatches });
   }
+  // Les jeunes sont souvent plus directement décisifs dans les petits formats
+  // et les championnats de jeunes. À l'âge senior, l'efficacité dépend davantage
+  // du niveau réel du joueur par rapport à celui de son environnement.
+  const ageScoringFactor = age <= 7 ? 1.9
+    : age <= 10 ? 1.65
+      : age <= 14 ? 1.35
+        : age <= 17 ? 1.12
+          : age <= 21 ? 0.92
+            : age <= 28 ? 0.78 : 0.68;
+  const levelScoringFactor = clamp(0.9 + (ratingBefore - clubReputation) * 0.012, 0.58, 1.28);
   const goalBaseRate = position === "Attaquant" ? 0.135
     : position === "Milieu" ? 0.045
       : position === "Défenseur" ? 0.014 : 0.002;
@@ -2303,14 +2313,14 @@ function simulateSeasonScreen(careerId) {
   const passingFactor = clamp(0.78 + (attributes.passing - 35) / 115, 0.45, 1.55);
   const visionFactor = clamp(0.82 + (attributes.vision - 35) / 140, 0.5, 1.4);
   const traitFactor = (name, bonus) => traits.includes(name) ? bonus : 1;
-  const goalChance = clamp(goalBaseRate * teamChanceFactor * finishingFactor *
+  const goalChance = clamp(goalBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * finishingFactor *
     (position === "Attaquant" ? paceFactor : 1) *
     traitFactor("Rapide", 1.04) * traitFactor("Explosif", 1.03) *
     traitFactor("Finition", 1.08) * traitFactor("Sens du placement", 1.04) *
     traitFactor("Dribbleur", position === "Attaquant" || position === "Milieu" ? 1.025 : 1) *
     traitFactor("Jeu de tête", position === "Attaquant" || position === "Défenseur" ? 1.035 : 1) *
     traitFactor("Sang-froid", 1.025), 0.001, 0.32);
-  const assistChance = clamp(assistBaseRate * teamChanceFactor * passingFactor * visionFactor *
+  const assistChance = clamp(assistBaseRate * teamChanceFactor * ageScoringFactor * levelScoringFactor * passingFactor * visionFactor *
     traitFactor("Ambidextre", 1.04) * traitFactor("Qualité de passe", 1.08) *
     traitFactor("Vision du jeu", 1.07) * traitFactor("Technique", 1.025) *
     traitFactor("Dribbleur", 1.035), 0.001, 0.22);
@@ -2627,6 +2637,10 @@ function simulateSeasonScreen(careerId) {
     missedMatches,
     goals,
     assists,
+    scoringContext: {
+      ageFactor: ageScoringFactor,
+      levelFactor: levelScoringFactor
+    },
     rating,
     skillGains: skillGainSummary,
     developmentPath: developmentIdentity.label,
