@@ -633,7 +633,7 @@ function getFirstClubOptions(career) {
     return 4;
   };
   clubs.sort((a, b) => rank(a) - rank(b) ||
-    (a.distanceKm ?? 0) - (b.distanceKm ?? 0) ||
+    (a.distanceKm ?? Number.POSITIVE_INFINITY) - (b.distanceKm ?? Number.POSITIVE_INFINITY) ||
     a.name.localeCompare(b.name, "fr"));
   const selected = [];
   const usedRanks = new Set();
