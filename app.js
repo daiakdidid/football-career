@@ -2774,6 +2774,7 @@ function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
   const latestSeason = career.seasons[career.seasons.length - 1];
+  const trustLabel = career.coachTrust >= 72 ? "élevée" : career.coachTrust >= 50 ? "correcte" : career.coachTrust >= 35 ? "fragile" : "faible";
   const trustDescription = career.coachTrust >= 72 ? "Le staff te considère comme un joueur sur lequel il peut compter, sans te garantir une place." :
     career.coachTrust >= 50 ? "Tu as un crédit correct, mais tu dois le confirmer à chaque saison." :
     career.coachTrust >= 35 ? "La confiance reste fragile : tes prochaines performances pèseront dans les choix du coach." :
@@ -2807,11 +2808,7 @@ function careerOverviewScreen(careerId) {
       ${career.age <= 35 ? `<button class="primary-button" data-action="next-clubs">Choisir mon club pour la suite</button>` : `<button class="primary-button" data-action="home">Retour à l'accueil</button>`}
     </section>
   `;
-  if (latestSeason?.age >= 16) {
-    app.querySelector(".event-card").insertAdjacentHTML("afterend", '<div class="event-card stadium-gallery" id="stadium-gallery"><h3>Stade</h3><p>Recherche de photos vérifiées…</p></div>');
-    loadStadiumPhotos(career.currentClub);
-  }
-}
+}}
 
 function savedScreen() {
   app.innerHTML = `
