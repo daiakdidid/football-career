@@ -840,6 +840,21 @@ const { chromium } = require("playwright");
         !recruitmentHistoryRendering.includes('Centre A')) {
       throw new Error('L’historique des détections doit être visible dans le bilan : ' + recruitmentHistoryRendering);
     }
+    const matchExperienceModel = await page.evaluate(() => {
+      const base = { player: { position: "Attaquant" } };
+      return {
+        noMatches: getMatchExperienceLearning(base, 0, 0, 22, 65, 12),
+        limited: getMatchExperienceLearning(base, 5, 1, 22, 65, 12),
+        regular: getMatchExperienceLearning(base, 18, 12, 22, 65, 12),
+        midfielder: getMatchExperienceLearning({ player: { position: "Milieu" } }, 18, 12, 22, 65, 12)
+      };
+    });
+    if (Object.keys(matchExperienceModel.noMatches).length !== 0 ||
+        !(matchExperienceModel.regular.finishing > matchExperienceModel.limited.finishing) ||
+        !Object.prototype.hasOwnProperty.call(matchExperienceModel.midfielder, "passing") ||
+        Object.prototype.hasOwnProperty.call(matchExperienceModel.midfielder, "finishing")) {
+      throw new Error("L'apprentissage par le temps de jeu est incohérent : " + JSON.stringify(matchExperienceModel));
+    }
     const progressionModel = await page.evaluate(() => {
       const lowTalent = { talent: 20, player: { attributes: { pace: 40 }, qualities: [] } };
       const highTalent = { talent: 80, player: { attributes: { pace: 40 }, qualities: [] } };
