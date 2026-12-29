@@ -322,14 +322,28 @@ function getStartClubOptions(location, age) {
     region: location.region,
     country: location.country
   });
-  const hub = locations.find(item => item.country === location.country && item.city === hubName);
-  if (!hub || !hub.clubs?.length) return [];
-  return hub.clubs.map(name => ({
+  let hub = locations.find(item => item.country === location.country && item.city === hubName)
+    || starterLocationOverrides[location.country]?.[hubName];
+  let hubOptions = hub?.clubs?.map(name => ({
     name,
     details: hub.clubDetails?.[name] || {},
     precision: "regional",
     city: hub.city
-  })).filter(isEligibleAtAge);
+  })).filter(isEligibleAtAge) || [];
+  if (!hubOptions.length && hub) {
+    const nextHubName = getCityClubHubName({city:hub.city,region:hub.region,country:hub.country});
+    if (nextHubName !== hubName) {
+      hub = locations.find(item => item.country === location.country && item.city === nextHubName)
+        || starterLocationOverrides[location.country]?.[nextHubName];
+      hubOptions = hub?.clubs?.map(name => ({
+        name,
+        details: hub.clubDetails?.[name] || {},
+        precision: "regional",
+        city: hub.city
+      })).filter(isEligibleAtAge) || [];
+    }
+  }
+  return hubOptions;
 }
 
 window.getStartClubOptions = getStartClubOptions;
@@ -340,7 +354,7 @@ function getCityClubHubName(city) {
       Nice:["Alpes-Maritimes","Var","Bouches-du-Rhône","Vaucluse","Corse-du-Sud","Haute-Corse"],
       Lyon:["Rhône","Métropole de Lyon","Loire","Isère","Savoie","Haute-Savoie","Puy-de-Dôme","Drôme","Doubs","Côte-d'Or"],
       Lille:["Nord","Somme","Pas-de-Calais"],
-      Nantes:["Maine-et-Loire","Loire-Atlantique","Sarthe","Indre-et-Loire","Indre","Eure-et-Loir","Loiret"],
+      Nantes:["Maine-et-Loire","Loire-Atlantique","Sarthe"],
       Bordeaux:["Gironde","Pyrénées-Atlantiques","Haute-Vienne","Charente-Maritime","Lot-et-Garonne","Vienne"],
       Rennes:["Finistère","Morbihan","Côtes-d'Armor","Ille-et-Vilaine","Calvados","Eure","Seine-Maritime"],
       Toulouse:["Haute-Garonne","Hérault","Gard","Pyrénées-Orientales","Hautes-Pyrénées","Lozère"],
@@ -369,6 +383,12 @@ function getCityClubHubName(city) {
       Frankfurt:["Hessen","Hesse","Baden-Württemberg"]
     }
   };
+  if (city.country === "France") {
+    if (city.region === "Eure-et-Loir") return city.city === "Vert-en-Drouais" ? "Dreux" : "Chartres";
+    if (city.region === "Indre-et-Loire") return city.city === "Chargé" ? "Amboise" : "Tours";
+    if (city.region === "Indre") return "Châteauroux";
+    if (city.region === "Loiret") return "Orléans";
+  }
   const countryGroups = groups[city.country] || {};
   const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
   return hubName || (city.country === "France" ? "Paris" :
@@ -415,11 +435,64 @@ function getFirstClubLocationLabel(club, career) {
   return `Bassin régional : ${career.location?.region || "non précisé"}`;
 }
 
+const starterLocationOverrides = {
+  France: {
+    Chartres: {
+      city:"Chartres", region:"Eure-et-Loir", country:"France", clubsPrecision:"city",
+      clubs:["C'Chartres Football","Chartres Horizon Football","FC Fulbert Chartres"],
+      clubDetails:{
+        "C'Chartres Football":{minAge:5,youthCompetition:"École de football U6-U7 à U18 ; recrutement sur évaluation",reputation:43,source:"https://cchartresfootball.com/2026/06/11/recrutement-portesouvertes/"},
+        "Chartres Horizon Football":{minAge:5,youthCompetition:"École de football U6-U7, U8-U9 et U10-U11 ; label FFF Prestige",reputation:32,source:"https://chartreshorizon-football.com/ecole-de-foot/"},
+        "FC Fulbert Chartres":{minAge:5,youthCompetition:"École de football U6 à U13 ; club amateur régional",reputation:27,source:"https://www.fcfulbert.com/"}
+      }
+    },
+    Dreux: {
+      city:"Dreux", region:"Eure-et-Loir", country:"France", clubsPrecision:"city",
+      clubs:["FC Drouais","AS des Oriels"],
+      clubDetails:{
+        "FC Drouais":{minAge:5,youthCompetition:"Foot animation U6 à U9 ; équipes de jeunes et seniors",reputation:34,source:"https://fcdrouais.fr/"},
+        "AS des Oriels":{minAge:5,youthCompetition:"Équipes jeunes U6 à U13 ; club amateur de proximité",reputation:22,source:"https://monpetitclub.fr/clubs/as-des-oriels-199467/"}
+      }
+    },
+    Tours: {
+      city:"Tours", region:"Indre-et-Loire", country:"France", clubsPrecision:"city",
+      clubs:["AS Tours Sud","ACP Tours"],
+      clubDetails:{
+        "AS Tours Sud":{minAge:5,youthCompetition:"École de football ; catégories jeunes U6 à U19",reputation:31,source:"https://www.astoursud.fr/"},
+        "ACP Tours":{minAge:11,youthCompetition:"Équipes de jeunes U12 à U13 et seniors",reputation:27,source:"https://monpetitclub.fr/clubs/acp-tours-8539/"}
+      }
+    },
+    Amboise: {
+      city:"Amboise", region:"Indre-et-Loire", country:"France", clubsPrecision:"city",
+      clubs:["AC Amboise Football"],
+      clubDetails:{
+        "AC Amboise Football":{minAge:6,youthCompetition:"Club local fondé en 1920 ; formation des jeunes et équipes féminines et masculines",reputation:30,source:"https://acamboisefootball.fr/le-club/"}
+      }
+    },
+    Châteauroux: {
+      city:"Châteauroux", region:"Indre", country:"France", clubsPrecision:"city",
+      clubs:["La Berrichonne de Châteauroux"],
+      clubDetails:{
+        "La Berrichonne de Châteauroux":{minAge:5,youthCompetition:"École de football U6 à U11 ; parcours de formation sélectif",reputation:48,source:"https://www.berrichonne.net/actualites/saison-2023-2024/actu/4825/billetterie.berrichonne.net",type:"professional",professional:true,academy:true}
+      }
+    },
+    Orléans: {
+      city:"Orléans", region:"Loiret", country:"France", clubsPrecision:"city",
+      clubs:["US Orléans Loiret Football","ASPTT Orléans Football","ESCALE Orléans"],
+      clubDetails:{
+        "US Orléans Loiret Football":{minAge:5,youthCompetition:"École de football U6-U7 à U11 ; parcours de préformation ensuite",reputation:45,source:"https://orleansloiretfoot.com/ecole-de-foot/",type:"professional",professional:true,academy:true},
+        "ASPTT Orléans Football":{minAge:5,youthCompetition:"Football d'animation U6-U7 et U8-U9 ; pratique ouverte aux jeunes",reputation:27,source:"https://orleans-football.asptt.com/activity/jeunes/"},
+        "ESCALE Orléans":{minAge:5,youthCompetition:"École de football accueillant les enfants de 5 à 11 ans ; groupes U6-U7 et U8-U9",reputation:23,source:"https://assoescaleorleans.fr/ecole-de-foot"}
+      }
+    }
+  }
+};
+
 function cityToLocation(city) {
   const existing = locations.find(location =>
     location.city.toLocaleLowerCase() === city.city.toLocaleLowerCase() &&
     location.country === city.country
-  );
+  ) || starterLocationOverrides[city.country]?.[city.city];
   if (existing) return {
     ...existing,
     region: city.region,
@@ -430,7 +503,8 @@ function cityToLocation(city) {
   // documenté dans le même secteur géographique. Le jeu ne fabrique ni club,
   // ni adresse, ni distance : la ville de référence reste distincte du joueur.
   const hubName = getCityClubHubName(city);
-  const hub = locations.find(location => location.country === city.country && location.city === hubName);
+  const hub = locations.find(location => location.country === city.country && location.city === hubName)
+    || starterLocationOverrides[city.country]?.[hubName];
   const amateurRegion = city.country === "France" ? getFrenchAmateurRegion(city.region) : null;
   const regionalClubs = amateurRegion ? gameData.amateurClubs?.France?.regions?.[amateurRegion] : null;
   return {
