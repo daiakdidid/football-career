@@ -3791,6 +3791,8 @@ function simulateSeasonScreen(careerId) {
   season.endOfSeasonMarket = { stayAvailable, retentionScore: Math.round(retentionScore), clubDecision: stayAvailable ? (contractedToCurrentClub ? 'contract' : 'retain') : 'release' };
   if (!stayAvailable) eventParts.push('Le club ne prévoit pas de te conserver dans son effectif pour la saison prochaine. Tu devras trouver une autre solution sportive.');
   else if (!contractedToCurrentClub && retentionScore < -5) eventParts.push('Le club accepte de te conserver, mais ton rôle n’est pas garanti. Tu devras convaincre le staff dès la reprise.');
+  // Le bilan affiché doit inclure la décision du club, calculée après la construction initiale de la saison.
+  season.event = eventParts.join(" ");
   season.professionalAppearance = career.professional === true && age >= 18 && appearances > 0;
   season.legendaryMoments = getNewLegendaryMoments(career, season);
   career.legendaryMoments ||= [];
