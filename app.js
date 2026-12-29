@@ -314,8 +314,15 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
 }
 
 function getMatchExperienceLearning(career, appearances, starts, totalMatches, rating, age) {
-  const playedShare = clamp((Number(appearances || 0) + Number(starts || 0) * 0.25) / Math.max(1, Number(totalMatches || 1)), 0, 1);
-  if (playedShare <= 0) return {};
+  const total = Math.max(1, Number(totalMatches || 1));
+  const played = clamp(Number(appearances || 0), 0, total);
+  const started = clamp(Number(starts || 0), 0, played);
+  if (played <= 0) return {};
+  const participation = played / total;
+  // Une titularisation représente généralement davantage de temps d'apprentissage
+  // qu'une entrée en cours de match ; le bonus reste volontairement modéré.
+  const starterShare = started / played;
+  const exposure = clamp(participation * (0.78 + starterShare * 0.22), 0, 1);
   const position = career?.player?.position || "Milieu";
   const focusByPosition = {
     "Attaquant": ["positioning", "composure", "finishing"],
@@ -324,7 +331,8 @@ function getMatchExperienceLearning(career, appearances, starts, totalMatches, r
     "Gardien": ["positioning", "handling", "command"]
   };
   const quality = clamp(Number(rating || 30) / 70, 0.55, 1.12);
-  const amount = Math.round(0.45 * playedShare * quality * 100) / 100;
+  const ageFactor = Number(age || 16) <= 14 ? 1.08 : Number(age || 16) <= 21 ? 1 : 0.88;
+  const amount = Math.round(0.45 * exposure * quality * ageFactor * 100) / 100;
   return Object.fromEntries((focusByPosition[position] || focusByPosition["Milieu"]).map(key => [key, amount]));
 }
 window.getMatchExperienceLearning = getMatchExperienceLearning;
