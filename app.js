@@ -2177,7 +2177,11 @@ function simulateSeasonScreen(careerId) {
   const skillNames = {
     control: "contrôle", technique: "technique", passing: "passes",
     pace: "vitesse", power: "puissance", stamina: "endurance",
-    finishing: "finition", defending: "défense", vision: "vision du jeu"
+    finishing: "finition", defending: "défense", vision: "vision du jeu",
+    acceleration: "accélération", agility: "agilité", dribbling: "dribble",
+    aerial: "jeu aérien", positioning: "placement", composure: "sang-froid",
+    reflexes: "réflexes", handling: "prises de balle", diving: "détente",
+    kicking: "jeu au pied", command: "commandement"
   };
   const skillGainSummary = [];
   const attributesBefore = { ...career.player.attributes };
@@ -2313,12 +2317,9 @@ function simulateSeasonScreen(careerId) {
     (traits.includes("Observateur") ? 0.06 : 0) +
     (traits.includes("Technique") ? 0.015 : 0) +
     (traits.includes("Polyvalent") ? 0.015 : 0);
-  const attributeAverage =
-    career.player.attributes.control * 0.12 + career.player.attributes.technique * 0.14 +
-    career.player.attributes.passing * 0.12 + career.player.attributes.pace * 0.10 +
-    career.player.attributes.power * 0.08 + career.player.attributes.stamina * 0.10 +
-    career.player.attributes.finishing * 0.10 + career.player.attributes.defending * 0.10 +
-    career.player.attributes.vision * 0.14;
+  const attributeAverage = getPositionOverall(career) === null
+    ? 35
+    : getPositionOverall(career) * 5;
   const attributeContribution = (attributeAverage - 35) * 0.003;
   const developmentIdentity = getDevelopmentIdentity(career);
   const masteryContribution = developmentIdentity.established
