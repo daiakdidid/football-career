@@ -830,6 +830,24 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
     const rating = previous?.rating ?? null;
     const teammate = age <= 10 ? "Un coéquipier" : "Un partenaire de l'équipe";
     const scenes = [];
+    const developmentIdentity = getDevelopmentIdentity(career);
+
+    if (decisionIndex === 0 && developmentIdentity.established) {
+      scenes.push({id:"development-identity-" + developmentIdentity.skill,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Je commence à reconnaître une vraie signature dans ton jeu : tu travailles beaucoup " + developmentIdentity.focus + ". C'est une force qui se construit, pas une étiquette définitive."},
+        {speaker:playerName,line:"J'aime progresser dans ce domaine, mais je ne veux pas devenir prévisible."},
+        {speaker:"Entraîneur",line:"Bonne réflexion. Les joueurs qui durent savent s'appuyer sur leur point fort sans négliger le reste."}
+      ]});
+    }
+    if (decisionIndex === 0 && previous && previous.developmentPath &&
+        previous.developmentPath !== "Profil en construction" &&
+        previous.developmentPath !== developmentIdentity.label) {
+      scenes.push({id:"development-shift-" + career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"J'ai remarqué que ton travail évolue. Tu ne mets plus exactement l'accent sur les mêmes qualités que la saison dernière."},
+        {speaker:playerName,line:"Je veux compléter mon jeu. Je ne veux pas dépendre d'une seule qualité."},
+        {speaker:"Entraîneur",line:"C'est intéressant, mais changer de priorité demande de la patience. Il faut laisser le temps aux nouveaux automatismes de s'installer."}
+      ]});
+    }
 
     if (decisionIndex === 1 && firstChoice) {
 
@@ -859,6 +877,13 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:playerName,line:training.includes("passes") ? "Oui, je veux mieux voir les appels avant de donner le ballon." : training.includes("vitesse") ? "Oui, mais il faut aussi que je choisisse mieux quand accélérer." : "Oui. J'essaie surtout de progresser sans brûler les étapes."},
         {speaker:"Entraîneur",line:"C'est ce qu'on évaluera sur le terrain."}
       ]});
+      if (developmentIdentity.established && selectedFocus?.[0] === developmentIdentity.skill) {
+        scenes.push({id:"specialist-work-" + developmentIdentity.skill,priority:true,lines:[
+          {speaker:"Entraîneur",line:"Tu as encore choisi de travailler " + developmentIdentity.focus + ". La répétition commence à porter ses fruits, mais je veux que tu saches aussi reconnaître les situations où une autre solution est meilleure."},
+          {speaker:playerName,line:"Je veux en faire une force, pas une habitude que les adversaires pourront anticiper."},
+          {speaker:teammate,line:"Si tu progresses là-dessus, ça peut aussi nous aider à mieux jouer ensemble."}
+        ]});
+      }
     }
 
     if (previous && appearances !== null) {
@@ -891,6 +916,11 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
     }
 
     if (age <= 10) {
+      scenes.push({id:"young-rainy-session",lines:[
+        {speaker:"Éducateur",line:"Le terrain est lourd aujourd'hui. On va faire plus simple et privilégier les contrôles et les passes au sol."},
+        {speaker:playerName,line:"Le ballon ne roule pas pareil. Je vais essayer de mieux doser."},
+        {speaker:teammate,line:"Si on se rapproche, ce sera plus facile de se trouver."}
+      ]});
       scenes.push({id:"young-friendship",lines:[
         {speaker:teammate,line:"Tu veux être dans mon équipe pour le petit match ?"},
         {speaker:playerName,line:"Oui, mais on essaie de se faire des passes."},
@@ -905,6 +935,11 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:playerName,line:"Le match. Mais l'exercice m'a aidé à mieux contrôler le ballon."}
       ]});
     } else if (age <= 15) {
+      scenes.push({id:"youth-selection-pressure",lines:[
+        {speaker:"Entraîneur",line:"Le groupe sera réduit pour le prochain match. Je ne peux pas promettre que tout le monde jouera, même si les séances sont bonnes."},
+        {speaker:playerName,line:"Je préfère savoir ce que je dois améliorer plutôt que de deviner."},
+        {speaker:"Entraîneur",line:"Alors observe aussi les détails : replacement, écoute et réaction après une erreur."}
+      ]});
       scenes.push({id:"youth-school",lines:[
         {speaker:"Parent",line:"Tu as un contrôle à préparer et deux entraînements cette semaine. Tu as organisé ton travail ?"},
         {speaker:playerName,line:"Je vais m'y mettre ce soir. Je ne veux pas laisser l'école de côté."}
@@ -935,6 +970,11 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:playerName,line:"Je ne peux pas contrôler les décisions du club. Je peux contrôler mon travail."}
       ]});
     } else {
+      scenes.push({id:"senior-video-review",lines:[
+        {speaker:"Entraîneur",line:"On a revu quelques séquences du dernier match. Tu as parfois gagné ton duel, mais tu as aussi laissé un espace derrière toi."},
+        {speaker:playerName,line:"Je me suis surtout concentré sur le ballon. Je dois mieux regarder ce qui se passe autour."},
+        {speaker:"Entraîneur",line:"C'est ce genre de détail qui fait la différence quand le rythme augmente."}
+      ]});
       scenes.push({id:"senior-contract",lines:[
         {speaker:"Entraîneur",line:"Le club a besoin de joueurs disponibles, fiables et capables de respecter le plan de jeu."},
         {speaker:playerName,line:"Je veux être jugé sur ce que j'apporte au collectif, pas sur une seule action."}
@@ -1401,7 +1441,28 @@ function buildSeasonReview(season, career) {
   else if (position === "Défenseur") improvement += " : travailler l'anticipation, le placement et la relance.";
   else if (position === "Gardien") improvement += " : travailler les prises de balle, le placement et la communication.";
   else improvement += " : travailler la prise d'information, le jeu vers l'avant et la justesse technique.";
-  return {summary, strength, weakness, improvement};
+  let narrative;
+  if (season.injury) {
+    narrative = "La blessure a coupé ton rythme au moment où tu cherchais à t'installer. Le staff attend une reprise progressive : retrouver les sensations compte davantage que vouloir récupérer immédiatement le temps perdu.";
+  } else if (appearances === 0) {
+    narrative = "Les semaines ont passé sans véritable occasion de te montrer en match. Les progrès réalisés à l'entraînement n'ont pas encore convaincu le staff de te donner une place dans la rotation.";
+  } else if (participation >= 0.72 && starterShare >= 0.6) {
+    narrative = season.coachTrust >= 65
+      ? "Tu as gagné une vraie place dans le fonctionnement de l'équipe. Le staff commence à savoir ce qu'il peut attendre de toi, mais cette confiance devra être confirmée face à une concurrence qui évolue."
+      : "Tu as beaucoup joué, sans que cela signifie que ta place soit acquise. Le staff attend encore davantage de constance dans tes choix et ton implication.";
+  } else if (participation < 0.3) {
+    narrative = "Tu as surtout vécu la saison depuis le bord du terrain. Les entraînements restent importants, mais il faudra peut-être envisager un environnement où tu pourrais retrouver des minutes de jeu si la situation ne change pas.";
+  } else if (season.positionChange) {
+    narrative = "Le changement de poste t'a obligé à réapprendre certains déplacements. Les automatismes ne viennent pas immédiatement : le staff évaluera ta capacité à remplir les nouvelles tâches, pas seulement tes qualités naturelles.";
+  } else {
+    narrative = "Ta saison a alterné des périodes encourageantes et des moments plus discrets. Tu as montré que tu pouvais contribuer, mais la prochaine étape sera de répéter ces prestations sans attendre que le match tourne en ta faveur.";
+  }
+  if (season.goals >= 5 && position === "Attaquant") {
+    narrative += " Ton efficacité devant le but a aussi modifié la façon dont les adversaires te surveillent : il faudra apprendre à créer des espaces même lorsque tu es marqué de près.";
+  } else if (season.assists >= 4) {
+    narrative += " Ta capacité à faire jouer les autres devient un élément identifiable de ton profil.";
+  }
+  return {summary, strength, weakness, improvement, narrative};
 }
 
 function seasonResultScreen(careerId, decisionIndex) {
@@ -1433,6 +1494,7 @@ function seasonResultScreen(careerId, decisionIndex) {
         <div class="event-card season-review">
           <h3>Bilan de la saison · ${escapeHtml(lastSeason.clubName)}</h3>
           <p><strong>Résumé de la saison</strong><br>${escapeHtml(review.summary)}</p>
+          <p><strong>Dans les coulisses</strong><br>${escapeHtml(review.narrative)}</p>
           <p>${lastSeason.appearances} matchs joués sur ${lastSeason.totalTeamMatches || lastSeason.appearances} possibles · ${lastSeason.starts} titularisations · ${lastSeason.substitutes ?? Math.max(0,lastSeason.appearances-lastSeason.starts)} entrées en jeu</p>
           <p><strong>Statut dans le groupe :</strong> ${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")}.</p>
           ${lastSeason.injury ? `<p><strong>Infirmerie :</strong> ${escapeHtml(lastSeason.injury.type)} · ${lastSeason.injury.weeks} semaine(s) estimée(s) · ${lastSeason.missedMatches || 0} match(s) manqué(s).</p>` : ""}
