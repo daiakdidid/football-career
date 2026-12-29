@@ -658,6 +658,12 @@ const { chromium } = require("playwright");
       };
       profile.player.attributes = buildInitialAttributes(profile);
       const ratings = getAttributeRatings(profile);
+      const goalkeeperProfile = {
+        talent: 50,
+        player: { position: "Gardien", qualities: ["Rapide", "Explosif"], attributes: null }
+      };
+      goalkeeperProfile.player.attributes = buildInitialAttributes(goalkeeperProfile);
+      const goalkeeperRatings = getAttributeRatings(goalkeeperProfile);
       const neutralAttacker = { pace: 40, acceleration: 40, dribbling: 40, agility: 40, finishing: 40, control: 40, technique: 40, passing: 40, vision: 40, positioning: 40, composure: 40, power: 40, aerial: 40, defending: 40 };
       const boostedAttacker = buildInitialAttributes({ talent: 50, player: { position: "Attaquant", qualities: ["Rapide", "Dribbleur"] } });
       return {
@@ -665,6 +671,8 @@ const { chromium } = require("playwright");
         selectedRows: ratings.filter(item => item.chosenBy.length > 0).map(item => item.key),
         pace: ratings.find(item => item.key === "pace"),
         dribbling: ratings.find(item => item.key === "dribbling"),
+        goalkeeperPace: goalkeeperRatings.find(item => item.key === "pace"),
+        goalkeeperAcceleration: goalkeeperRatings.find(item => item.key === "acceleration"),
         neutralStyle: getPositionSpecialty("Attaquant", neutralAttacker)?.name,
         boostedStyle: getPositionSpecialty("Attaquant", boostedAttacker)?.name,
         styleDescription: getPositionStyleDescription(getPositionSpecialty("Attaquant", boostedAttacker)?.name),
@@ -682,6 +690,8 @@ const { chromium } = require("playwright");
         !startingStrengths.pace.primaryFor.includes("Rapide") ||
         !startingStrengths.dribbling.chosenBy.includes("Dribbleur") ||
         !startingStrengths.dribbling.primaryFor.includes("Dribbleur") ||
+        !startingStrengths.goalkeeperPace?.primaryFor.includes("Rapide") ||
+        !startingStrengths.goalkeeperAcceleration?.primaryFor.includes("Explosif") ||
         startingStrengths.boostedPerformance.pace <= startingStrengths.neutralPerformance.pace ||
         startingStrengths.boostedPerformance.dribbling <= startingStrengths.neutralPerformance.dribbling ||
         startingStrengths.boostedFit <= startingStrengths.neutralFit ||
