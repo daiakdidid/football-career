@@ -1063,7 +1063,9 @@ const { chromium } = require("playwright");
     });
     if (!shareCardCheck.button || shareCardCheck.data.playerName !== "Robin Test" ||
         shareCardCheck.data.appearances !== 42 || shareCardCheck.data.goals !== 7 ||
-        shareCardCheck.data.assists !== 11 || shareCardCheck.data.clubs.length !== 2) {
+        shareCardCheck.data.assists !== 11 || shareCardCheck.data.clubs.length !== 2 ||
+        shareCardCheck.data.bestSeasonText !== "Meilleure saison : Club Exemple · 76/100" ||
+        shareCardCheck.data.journey.length !== 2) {
       throw new Error("La carte partageable ne reprend pas correctement le parcours du joueur : " + JSON.stringify(shareCardCheck));
     }
     const challengeCheck = await page.evaluate(() => window.getCareerChallenges({
