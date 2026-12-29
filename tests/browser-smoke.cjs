@@ -682,7 +682,7 @@ const { chromium } = require("playwright");
         boostedPerformance: getAttributePerformanceFactors(boostedAttacker)
       };
     });
-    const weakStartingAtouts = startingStrengths.checks.filter(item => item.gainOn20 < 2.4 || item.potentialGainOn20 < 0.9);
+    const weakStartingAtouts = startingStrengths.checks.filter(item => item.gainOn20 < 3.8 || item.potentialGainOn20 < 0.9);
     if (weakStartingAtouts.length ||
         !startingStrengths.selectedRows.includes("pace") ||
         !startingStrengths.selectedRows.includes("dribbling") ||
