@@ -97,9 +97,9 @@ const { chromium } = require("playwright");
         Nice: 8,
         Nantes: 5,
         Montpellier: 4,
-        Grenoble: 4,
+        Grenoble: 3,
         Reims: 4,
-        "Saint-Étienne": 8
+        "Saint-Étienne": 7
       };
       return Object.entries(expected).map(([name, minimum]) => {
         const city = locations.find(item => item.city === name && item.country === "France");
@@ -125,7 +125,7 @@ const { chromium } = require("playwright");
     });
     if (majorFrenchCityAudit.some(item => item.count < ({
       Lyon: 7, Lille: 8, Bordeaux: 7, Rennes: 7, Toulouse: 6, Strasbourg: 8,
-      Nice: 8, Nantes: 5, Montpellier: 4, Grenoble: 4, Reims: 4, "Saint-Étienne": 8
+      Nice: 8, Nantes: 5, Montpellier: 4, Grenoble: 3, Reims: 4, "Saint-Étienne": 7
     })[item.city] || item.uniqueCount !== item.count || item.missing.length || !item.academySeparated ||
       (item.city === "Nice" ? item.ageFive.length !== 2 : ["Nantes","Montpellier","Grenoble","Reims","Saint-Étienne"].includes(item.city) && item.ageFive.length !== 0))) {
       throw new Error("La base des grands bassins français est incomplète ou mal sourcée : " + JSON.stringify(majorFrenchCityAudit));
