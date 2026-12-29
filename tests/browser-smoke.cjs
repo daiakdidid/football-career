@@ -165,7 +165,7 @@ const { chromium } = require("playwright");
     }).map(item => ({ key: item.key, value: item.value })));
     if (scaleCheck.find(item => item.key === "pace")?.value !== 3 ||
         scaleCheck.find(item => item.key === "vision")?.value !== 9 ||
-        scaleCheck.find(item => item.key === "power")?.value !== 19.8) {
+        Math.abs(Number(scaleCheck.find(item => item.key === "power")?.value) - 19.8) > 0.001) {
       throw new Error("La conversion des attributs sur 20 est incorrecte : " + JSON.stringify(scaleCheck));
     }
     const progressionModel = await page.evaluate(() => {
