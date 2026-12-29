@@ -148,6 +148,25 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Fontenay-en-Parisis", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Fontenay-en-Parisis FC"], clubDetails: { "Fontenay-en-Parisis FC": { minAge: 5, youthCompetition: "Baby dès 5 ans · U6-U7 à U16-U17 · équipe U13 féminine", seniorCompetition: "District", reputation: 18, source: "https://www.fontenayenparisisfootballclub.fr/" } } },
     { city: "Villepreux", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Villepreux FC"], clubDetails: { "Villepreux FC": { minAge: 5, youthCompetition: "École de foot U6-U11 · préformation U12-U14 · équipes U16/U18 et seniors", reputation: 19, source: "https://villepreuxfc.fr/equipe" } } },
     { city: "Chessy", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Val d'Europe FC"], clubDetails: { "Val d'Europe FC": { minAge: 5, youthCompetition: "Baby-foot · U6-U7 · U8-U9 · U10-U11 · U12-U13 ; inscription après essai et validation de l'éducateur", reputation: 25, source: "https://www.valdeuropefc.com/?page_id=2090" } } },
+    { city: "Aubervilliers", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Jeunesse Aubervilliers AS"], clubDetails: { "Jeunesse Aubervilliers AS": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Bondy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Bondy AS"], clubDetails: { "Bondy AS": { minAge: 13, youthCompetition: "Équipes U13 et U15 engagées dans les compétitions régionales recensées en 2025-2026", reputation: 28, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf" } } },
+    { city: "Montfermeil", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Montfermeil FC"], clubDetails: { "Montfermeil FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026 ; U17 D1 recensée en 2026-2027", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/b2bdb1a387d9a68c4cc14a0db0b31474.pdf" } } },
+    { city: "Evry-Courcouronnes", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Evry FC"], clubDetails: { "Evry FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026 ; parcours jeunes à vérifier par génération", reputation: 33, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Grigny", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Grigny Football 91"], clubDetails: { "Grigny Football 91": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Massy", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Massy 91 FC"], clubDetails: { "Massy 91 FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 30, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Linas", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["ESA Linas-Montlhéry"], clubDetails: { "ESA Linas-Montlhéry": { minAge: 14, youthCompetition: "Équipe U16 Régional 2 recensée en 2026-2027", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/b2bdb1a387d9a68c4cc14a0db0b31474.pdf" } } },
+    { city: "Ris-Orangis", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Ris-Orangis"], clubDetails: { "US Ris-Orangis": { minAge: 12, youthCompetition: "Équipe U14 Régional 2 recensée en 2026-2027", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/6c40eab300b80fb88fc46a4f31304de2.pdf" } } },
+    { city: "Meaux", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CS Meaux Academy Football"], clubDetails: { "CS Meaux Academy Football": { minAge: 13, youthCompetition: "Équipe U13 interdistrict et équipes de jeunes recensées en 2025-2026", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf" } } },
+    { city: "Melun", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Melun FC"], clubDetails: { "Melun FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; U15 R2 signalée dans les compétitions 2026-2027", reputation: 32, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Fontainebleau", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["RCP Fontainebleau"], clubDetails: { "RCP Fontainebleau": { minAge: 13, youthCompetition: "Équipe U13 interdistrict recensée en 2025-2026", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf" } } },
+    { city: "Moissy-Cramayel", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Sénart-Moissy"], clubDetails: { "Sénart-Moissy": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; club présent dans les groupes régionaux 2026-2027", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Joinville-le-Pont", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Joinville RC"], clubDetails: { "Joinville RC": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026", reputation: 33, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Créteil", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Créteil Lusitanos"], clubDetails: { "US Créteil Lusitanos": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; plusieurs équipes de jeunes", reputation: 37, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Fontenay-sous-Bois", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Fontenay-sous-Bois"], clubDetails: { "US Fontenay-sous-Bois": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; U16/U18 régionaux dans les publications 2026-2027", reputation: 31, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/6c40eab300b80fb88fc46a4f31304de2.pdf" } } },
+    { city: "Versailles", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Versailles 78 FC"], clubDetails: { "Versailles 78 FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; plusieurs catégories jeunes", reputation: 38, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Plaisir", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Plaisir FO"], clubDetails: { "Plaisir FO": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 28, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Deuil-la-Barre", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Deuil-Enghien FC"], clubDetails: { "Deuil-Enghien FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
+    { city: "Saint-Ouen-l'Aumône", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AS Saint-Ouen-l'Aumône"], clubDetails: { "AS Saint-Ouen-l'Aumône": { minAge: 13, youthCompetition: "Équipes de jeunes et seniors recensées par le District du Val-d'Oise ; niveau à vérifier selon catégorie", reputation: 30, source: "https://district-foot95.fff.fr/simple/le-val-doise-au-rendez-vous-des-competitions-nationales/" } } },
     { city: "Madrid", region: "Communauté de Madrid", country: "Espagne", clubs: ["Real Madrid", "Atlético de Madrid", "Rayo Vallecano"], academies: [{ name: "Real Madrid", level: "La Liga · cantera", stadium: "Santiago Bernabéu" }, { name: "Atlético de Madrid", level: "La Liga · cantera", stadium: "Riyadh Air Metropolitano" }] },
     { city: "Barcelona", region: "Catalogne", country: "Espagne", clubs: ["FC Barcelona", "RCD Espanyol"], nearbyClubs: [{ name: "CE Sabadell", city: "Sabadell", minAge: 5 }], academies: [{ name: "FC Barcelona", level: "La Liga · cantera", stadium: "Spotify Camp Nou" }] },
     { city: "Turin", region: "Piémont", country: "Italie", clubs: ["Juventus", "Torino FC"], nearbyClubs: [{ name: "Novara FC", city: "Novara", minAge: 5 }], academies: [{ name: "Juventus", level: "Serie A · settore giovanile", stadium: "Allianz Stadium" }] },
@@ -2056,6 +2075,82 @@ window.FOOTBALL_GAME_DATA = {
     "FC Rueil-Malmaison": {
       description: "Fondé en 1992, le FC Rueil-Malmaison est un grand club amateur des Hauts-de-Seine qui annonce une école de football dès 5 ans, des pôles masculin, féminin, avenir et foot adapté. Pour 2026-2027, ses créneaux recensent des équipes U16 Régional 2 et U18 Régional 3, mais aussi des groupes départementaux. Les places et l'affectation dépendent de la catégorie et des évaluations.",
       source: "https://fcrueil92.fr/"
+    },
+    "Jeunesse Aubervilliers AS": {
+      description: "Jeunesse Aubervilliers AS est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 1 recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "Bondy AS": {
+      description: "Bondy AS est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipes u13 et u15 engagées dans les compétitions régionales recensées en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf"
+    },
+    "Montfermeil FC": {
+      description: "Montfermeil FC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 1 recensée en 2025-2026 ; u17 d1 recensée en 2026-2027. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/b2bdb1a387d9a68c4cc14a0db0b31474.pdf"
+    },
+    "Evry FC": {
+      description: "Evry FC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 1 recensée en 2025-2026 ; parcours jeunes à vérifier par génération. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "Grigny Football 91": {
+      description: "Grigny Football 91 est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "Massy 91 FC": {
+      description: "Massy 91 FC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "ESA Linas-Montlhéry": {
+      description: "ESA Linas-Montlhéry est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u16 régional 2 recensée en 2026-2027. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/b2bdb1a387d9a68c4cc14a0db0b31474.pdf"
+    },
+    "US Ris-Orangis": {
+      description: "US Ris-Orangis est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u14 régional 2 recensée en 2026-2027. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/6c40eab300b80fb88fc46a4f31304de2.pdf"
+    },
+    "CS Meaux Academy Football": {
+      description: "CS Meaux Academy Football est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u13 interdistrict et équipes de jeunes recensées en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf"
+    },
+    "Melun FC": {
+      description: "Melun FC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026 ; u15 r2 signalée dans les compétitions 2026-2027. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "RCP Fontainebleau": {
+      description: "RCP Fontainebleau est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u13 interdistrict recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf"
+    },
+    "Sénart-Moissy": {
+      description: "Sénart-Moissy est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026 ; club présent dans les groupes régionaux 2026-2027. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "Joinville RC": {
+      description: "Joinville RC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 1 recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "US Créteil Lusitanos": {
+      description: "US Créteil Lusitanos est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026 ; plusieurs équipes de jeunes. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "US Fontenay-sous-Bois": {
+      description: "US Fontenay-sous-Bois est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026 ; u16/u18 régionaux dans les publications 2026-2027. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/6c40eab300b80fb88fc46a4f31304de2.pdf"
+    },
+    "Versailles 78 FC": {
+      description: "Versailles 78 FC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026 ; plusieurs catégories jeunes. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "Plaisir FO": {
+      description: "Plaisir FO est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "Deuil-Enghien FC": {
+      description: "Deuil-Enghien FC est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipe u15 régional 2 recensée en 2025-2026. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf"
+    },
+    "AS Saint-Ouen-l'Aumône": {
+      description: "AS Saint-Ouen-l'Aumône est un club amateur francilien engagé dans les compétitions de la Ligue. Les publications officielles recensent équipes de jeunes et seniors recensées par le district du val-d'oise ; niveau à vérifier selon catégorie. Cette information concerne une catégorie précise et ne permet pas de déduire le niveau de toutes les équipes, ni une disponibilité immédiate pour un nouvel arrivant.",
+      source: "https://district-foot95.fff.fr/simple/le-val-doise-au-rendez-vous-des-competitions-nationales/"
     },
     "AC Boulogne-Billancourt": {
       description: "L’ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football compte plus de 1 000 adhérents, dispose d’une école de football labellisée FFF, de pratiques féminines et de nombreuses équipes départementales, régionales et parfois nationales. L’accueil commence à 6 ans ; la taille de la structure ne garantit ni une place dans l’équipe la plus compétitive ni un temps de jeu élevé.",
