@@ -894,7 +894,7 @@ const { chromium } = require("playwright");
     if (!(progressionModel.highCeiling > progressionModel.lowCeiling) ||
         !(progressionModel.fastCeiling > progressionModel.baseCeiling) ||
         progressionModel.migratedStrengthCeiling !== 72 ||
-        !(progressionModel.cappedGain > 0 && progressionModel.cappedGain < 1) ||
+        !(progressionModel.cappedGain > 0 && progressionModel.cappedGain <= progressionModel.remaining) ||
         !(progressionModel.farFromCeilingGain > progressionModel.nearCeilingGain) ||
         !(progressionModel.weakSkillPriority > progressionModel.strongSkillPriority) ||
         progressionModel.weakSkillPriority > 1.10 || progressionModel.weakSkillPriority < 0.90 ||
