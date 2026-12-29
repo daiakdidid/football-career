@@ -3666,6 +3666,95 @@ function getCareerChallenges(career) {
 }
 window.getCareerChallenges = getCareerChallenges;
 
+function getZeroToProJourneyChallenge(career) {
+  const seasons=career?.seasons||[];
+  const appearances=seasons.reduce((n,x)=>n+Number(x.appearances||0),0);
+  const senior=seasons.filter(x=>Number(x.age||0)>=18).reduce((n,x)=>n+Number(x.appearances||0),0);
+  const pro=seasons.filter(x=>x.professionalAppearance===true).reduce((n,x)=>n+Number(x.appearances||0),0);
+  const goals=seasons.reduce((n,x)=>n+Number(x.goals||0),0);
+  return [
+    {id:"first-match",title:"Trouver sa place",description:"Disputer ses 10 premiers matchs.",value:Math.min(appearances,10),target:10},
+    {id:"first-goal",title:"Faire trembler les filets",description:"Inscrire son premier but.",value:goals>0?1:0,target:1},
+    {id:"senior",title:"Franchir le cap senior",description:"Jouer 10 matchs à partir de 18 ans.",value:Math.min(senior,10),target:10},
+    {id:"professional",title:"Décrocher le statut professionnel",description:"Atteindre le statut professionnel.",value:career?.professional?1:0,target:1},
+    {id:"pro-minutes",title:"S'installer chez les pros",description:"Disputer 25 matchs professionnels.",value:Math.min(pro,25),target:25}
+  ].map(x=>({...x,completed:x.value>=x.target,progress:Math.round(Math.min(1,x.value/x.target)*100)}));
+}
+window.getZeroToProJourneyChallenge=getZeroToProJourneyChallenge;
+
+function getCareerRankingSnapshot(career) {
+  const seasons=career?.seasons||[];
+  const appearances=seasons.reduce((n,x)=>n+Number(x.appearances||0),0);
+  const goals=seasons.reduce((n,x)=>n+Number(x.goals||0),0);
+  const assists=seasons.reduce((n,x)=>n+Number(x.assists||0),0);
+  const bestRating=seasons.reduce((n,x)=>Math.max(n,Number(x.rating||0)),0);
+  const proAppearances=seasons.filter(x=>x.professionalAppearance===true).reduce((n,x)=>n+Number(x.appearances||0),0);
+  const score=Math.round((career?.professional?10000:0)+proAppearances*18+appearances*3+goals*2+assists+bestRating*2+seasons.length*5);
+  return {id:career?.id,name:[career?.player?.firstName,career?.player?.lastName].filter(Boolean).join(" ")||"Joueur",club:career?.currentClub?.name||"Sans club",age:Number(career?.age||0),professional:!!career?.professional,appearances,goals,assists,bestRating,proAppearances,seasons:seasons.length,score};
+}
+window.getCareerRankingSnapshot=getCareerRankingSnapshot;
+
+function getCareerTransferStories(career) {
+  return (career?.clubHistory||[]).map((move,index)=>{
+    const next=(career.seasons||[]).find(x=>x.clubName===move.nextClub&&Number(x.age)>=Number(move.age||0));
+    let reason="Nouveau chapitre : il faut découvrir un autre environnement et gagner sa place.";
+    if(next&&Number(next.appearances||0)>=10) reason="L'intégration a porté ses fruits : tu as obtenu du temps de jeu dans ton nouveau club.";
+    else if(next&&Number(next.appearances||0)<5) reason="L'adaptation a été difficile : la concurrence a limité tes apparitions.";
+    return {id:index,age:move.age,year:move.year,from:move.club,to:move.nextClub,reason};
+  }).reverse();
+}
+window.getCareerTransferStories=getCareerTransferStories;
+
+function buildCareerDocumentary(career) {
+  const p=career.player||{}, seasons=career.seasons||[];
+  const name=[p.firstName,p.lastName].filter(Boolean).join(" ")||"Le joueur";
+  const clubs=[...new Set([...seasons.map(x=>x.clubName),career.currentClub?.name].filter(Boolean))];
+  const appearances=seasons.reduce((n,x)=>n+Number(x.appearances||0),0);
+  const goals=seasons.reduce((n,x)=>n+Number(x.goals||0),0);
+  const assists=seasons.reduce((n,x)=>n+Number(x.assists||0),0);
+  const best=seasons.reduce((a,b)=>!a||Number(b.rating||0)>Number(a.rating||0)?b:a,null);
+  const moments=career.legendaryMoments||[];
+  return [
+    "ZÉRO À PRO — LE DOCUMENTAIRE",name.toUpperCase(),(p.position||"Footballeur")+" · "+career.age+" ans","",
+    "LE POINT DE DÉPART",name+" a commencé son parcours à "+(p.startAge||career.age)+" ans. Son histoire s'est construite saison après saison.",
+    "Clubs traversés : "+(clubs.length?clubs.join(" → "):"Aucun club enregistré."),"",
+    "LES CHIFFRES",seasons.length+" saison(s) · "+appearances+" matchs · "+goals+" buts · "+assists+" passes décisives.",
+    "Statut : "+(career.professional?"Professionnel":career.academy?"Centre de formation":career.freeAgent?"Sans club":"Amateur")+".",
+    "Meilleure note : "+(best?best.rating+"/100 avec "+best.clubName:"Aucune saison évaluée."),"",
+    "LES SAISONS",...seasons.map(x=>x.year+" — "+x.clubName+" · "+x.age+" ans : "+x.appearances+" matchs, "+x.goals+" buts, "+x.assists+" passes. Note "+x.rating+"/100."),
+    "","LES MOMENTS MARQUANTS",...(moments.length?moments.map(x=>(x.title||x.id)+" — "+(x.description||x.text||"Étape marquante.")):["Aucun moment légendaire enregistré."]),
+    "","ÉPILOGUE",career.professional?"Le pari du professionnalisme est devenu réalité. La suite s'écrit au plus haut niveau accessible.":"Le parcours continue. Le professionnalisme reste un objectif, jamais une promesse.",
+    "","Document généré depuis les données sauvegardées dans Zéro à Pro."
+  ].join("\n");
+}
+window.buildCareerDocumentary=buildCareerDocumentary;
+
+function buildFriendChallengeCode(career) {
+  const p=career.player||{}, seasons=career.seasons||[];
+  const snapshot=getCareerRankingSnapshot(career);
+  const payload={game:"zero-a-pro",version:1,player:snapshot,challenge:"De zéro à pro"};
+  return "ZAP1-"+btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/,"").replace(/\+/g,"-").replace(/\//g,"_");
+}
+window.buildFriendChallengeCode=buildFriendChallengeCode;
+
+function decodeFriendChallengeCode(code) {
+  try {
+    const raw=String(code||"").trim().replace(/^ZAP1-/,"").replace(/-/g,"+").replace(/_/g,"/");
+    const data=JSON.parse(decodeURIComponent(escape(atob(raw))));
+    return data.game==="zero-a-pro"&&data.version===1&&data.player?.name?data:null;
+  } catch(error) { return null; }
+}
+window.decodeFriendChallengeCode=decodeFriendChallengeCode;
+
+function downloadCareerDocumentary(careerId) {
+  const career=state.careers.find(x=>x.id===careerId);
+  if(!career) return;
+  const blob=new Blob([buildCareerDocumentary(career)],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="zero-a-pro-"+(career.player?.lastName||"carriere").toLowerCase()+".txt";
+  document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
+
 function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -3694,6 +3783,11 @@ function careerOverviewScreen(careerId) {
         <div class="career-club-history"><strong>Clubs :</strong> ${clubNames.length ? clubNames.map(escapeHtml).join(" · ") : "Aucun club pour le moment"}</div>
       </article>
       <button class="share-career-button" data-action="share-career">Partager ma carrière</button>
+      <section class="viral-tools-section"><h3>Le défi « De zéro à pro »</h3><p>Cinq étapes exigeantes, calculées sur tes performances réelles.</p><div class="career-challenges-grid">${getZeroToProJourneyChallenge(career).map(x=>'<article class="career-challenge-card '+(x.completed?'is-complete':'')+'"><div class="career-challenge-heading"><strong>'+escapeHtml(x.title)+'</strong><span>'+(x.completed?'Validé':x.progress+'%')+'</span></div><p>'+escapeHtml(x.description)+'</p><div class="career-challenge-track"><span style="width:'+x.progress+'%"></span></div><small>'+x.value+'/'+x.target+'</small></article>').join('')}</div></section>
+      <section class="viral-tools-section"><h3>Classement des carrières</h3><p>Classement local des sauvegardes présentes sur cet appareil. Ce n'est pas encore un classement mondial connecté.</p>${(()=>{const rows=state.careers.map(getCareerRankingSnapshot).sort((a,b)=>b.score-a.score);const rank=rows.findIndex(x=>x.id===career.id)+1;return '<div class="local-ranking-summary"><strong>'+rank+' <small>/ '+rows.length+'</small></strong><span>Ta position parmi tes carrières sauvegardées</span></div><ol class="local-ranking-list">'+rows.slice(0,5).map((x,i)=>'<li><b>#'+(i+1)+' '+escapeHtml(x.name)+'</b><span>'+(x.professional?'Pro':'Amateur')+' · '+x.appearances+' matchs · '+x.score+' pts</span></li>').join('')+'</ol>'})()}</section>
+      <section class="viral-tools-section"><h3>Les transferts qui font parler</h3><p>Les changements de club sont racontés selon le temps de jeu obtenu ensuite.</p>${(()=>{const moves=getCareerTransferStories(career);return moves.length?'<div class="transfer-story-list">'+moves.map(x=>'<article><small>'+escapeHtml(String(x.age||'—'))+' ans · '+escapeHtml(String(x.year||''))+'</small><strong>'+escapeHtml(x.from)+' → '+escapeHtml(x.to)+'</strong><p>'+escapeHtml(x.reason)+'</p></article>').join('')+'</div>':'<p class="career-empty-state">Tes changements de club et leurs conséquences apparaîtront ici.</p>'})()}</section>
+      <section class="viral-tools-section"><h3>Défie ton ami</h3><p>Partage ton bilan. Ton ami joue sa carrière puis vous comparez vos résultats réels.</p><div class="friend-challenge-actions"><button class="secondary-button" data-action="copy-friend-challenge">Copier mon code défi</button><button class="secondary-button" data-action="compare-friend-challenge">Comparer un code reçu</button></div><p class="viral-tools-note">Le code contient les statistiques de cette carrière. La comparaison est manuelle tant qu'un serveur partagé n'existe pas.</p></section>
+      <section class="viral-tools-section"><h3>Le documentaire de ta carrière</h3><p>Une biographie créée depuis tes saisons, tes clubs, tes statistiques et tes moments marquants.</p><button class="secondary-button" data-action="download-career-documentary">Générer mon documentaire</button></section>
       <section class="career-challenges-section">
         <h3>Défis de carrière</h3>
         <p class="career-challenges-intro">Des objectifs qui se débloquent au fil de ton histoire.</p>
@@ -3846,6 +3940,15 @@ app.addEventListener("click", event => {
   }
   if (target.dataset.action === "next-clubs") nextClubScreen(careerId);
   if (target.dataset.action === "share-career") shareCareerCard(careerId);
+  if(target.dataset.action==="copy-friend-challenge"){
+    const career=state.careers.find(x=>x.id===careerId);
+    if(career){const code=buildFriendChallengeCode(career);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>showToast("Code défi copié. Envoie-le à ton ami.")).catch(()=>prompt("Copie ce code :",code));else prompt("Copie ce code :",code);}
+  }
+  if(target.dataset.action==="compare-friend-challenge"){
+    const code=prompt("Colle le code défi reçu de ton ami :");
+    if(code!==null){const data=decodeFriendChallengeCode(code);if(!data)showToast("Code invalide ou incompatible.");else{const own=getCareerRankingSnapshot(state.careers.find(x=>x.id===careerId)),other=data.player;const winner=own.score===other.score?"Égalité":own.score>other.score?own.name:other.name;alert("DÉFI DE ZÉRO À PRO\n\n"+own.name+" : "+own.score+" pts · "+own.appearances+" matchs · "+own.goals+" buts\n"+other.name+" : "+other.score+" pts · "+other.appearances+" matchs · "+other.goals+" buts\n\n"+(winner==="Égalité"?"Vous êtes à égalité !":"Avantage : "+winner));}}
+  }
+  if(target.dataset.action==="download-career-documentary") downloadCareerDocumentary(careerId);
   if (target.dataset.action === "share-legendary-moment") shareLegendaryMoment(careerId, target.dataset.momentId);
   if (target.dataset.action === "renew-contract") {
     const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
