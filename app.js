@@ -2030,18 +2030,18 @@ function decisionTemplates(age, career = null) {
   if (lowMinutes) eligibleChoices.push({id:"second-patience",title:"Consolider mes bases avant de réclamer plus",detail:"Accepter un rôle limité pour progresser et répondre aux attentes du staff.",impact:{recovery:.7,confidence:.45,training:.4},skills:{control:.25,composure:.25}});
   if (recovering) eligibleChoices.push({id:"second-return-injury",title:"Reprendre progressivement après ma blessure",detail:"Privilégier la disponibilité et retrouver les sensations sans précipiter le retour.",impact:{recovery:1.1,fatigue:-.9,confidence:.2},skills:{stamina:.2,composure:.2}});
   if (strongSeason && age >= 14) eligibleChoices.push({id:"second-confirm-form",title:"Confirmer ma bonne saison",detail:"Ne pas me satisfaire de mes progrès et maintenir le même niveau d'exigence.",impact:{training:.7,confidence:.45,exposure:.35},skills:{composure:.25,vision:.2}});
-  const shuffled = eligibleChoices.filter((choice,index,list) => list.findIndex(item => item.id === choice.id) === index).sort(() => Math.random() - .5);
-  const choices = shuffled.slice(0,5);
   const advice=getPositionAdvice(career);
   if(advice && season%2===0 && age>=12 && !previousChoiceIds.includes("accept-position-change")){
-    choices.push({id:"accept-position-change",title:"Tester le poste de "+advice.position,detail:"Le coach remarque certains points forts : "+advice.reason+". Il propose un essai sur quelques séances.",position:advice.position,positionReason:advice.reason,impact:{confidence:.25,awareness:.2}});
+    eligibleChoices.push({id:"accept-position-change",title:"Tester le poste de "+advice.position,detail:"Le coach propose un essai sur quelques séances.",position:advice.position,positionReason:advice.reason,impact:{confidence:.25,awareness:.2}});
   }
   if(age>=16 && season%3===0 && !previousChoiceIds.includes("request-abroad-trial")){
-    choices.push({id:"request-abroad-trial",title:"Étudier une possibilité à l'étranger",detail:"Un départ exige un niveau élevé, une structure adaptée et un projet familial réaliste.",request:"abroad",impact:{exposure:1,fatigue:.25}});
+    eligibleChoices.push({id:"request-abroad-trial",title:"Étudier une piste à l'étranger",detail:"Seulement si ton niveau et ton projet le permettent.",request:"abroad",impact:{exposure:1,fatigue:.25}});
   }
-  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
+  const uniqueChoices=eligibleChoices.filter((choice,index,list)=>list.findIndex(item=>item.id===choice.id)===index);
+  for(let i=uniqueChoices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[uniqueChoices[i],uniqueChoices[j]]=[uniqueChoices[j],uniqueChoices[i]];}
+  const choices=uniqueChoices.slice(0,4);
   const secondTitle = recovering ? "Comment gérer mon retour ?" : lowMinutes ? "Comment retrouver du temps de jeu ?" : strongSeason ? "Comment confirmer mes progrès ?" : "Quel rôle veux-tu prendre cette saison ?";
-  return [training,{version:4,title:secondTitle,choices}];
+  return [training,{version:5,title:secondTitle,choices}];
 }
 function getSeasonDecisionSet(career) {
   const key = String(career.seasonNumber);
@@ -2059,7 +2059,7 @@ function getSeasonDecisionSet(career) {
   const secondDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 1
   );
-  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.version !== 4) {
+  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.version !== 5) {
     career.decisionSets[key][1] = decisionTemplates(career.age, career)[1];
     saveState();
   }
@@ -2084,7 +2084,6 @@ function seasonDecisionScreen(careerId, decisionIndex) {
           <button class="choice-button" data-choice="${choice.id}">
             <strong>${escapeHtml(choice.title)}</strong>
             <span>${escapeHtml(getConciseChoiceDetail(choice))}</span>
-            ${formatChoiceDetails(choice)}
           </button>
         `).join("")}
       </div>
