@@ -492,6 +492,30 @@ window.FOOTBALL_GAME_DATA = {
       description: "Le FC Villefranche Beaujolais est un club caladois dont l'association, créée en 1927, regroupe environ 650 licenciés et des équipes évoluant au plus haut niveau régional. Le club indique que plusieurs jeunes ont rejoint des centres professionnels à l'issue de la saison 2025-2026, notamment Lyon, Clermont, Saint-Étienne, Brest et Sochaux. Il constitue donc un environnement de formation amateur structuré et un possible tremplin vers une académie professionnelle.",
       source: "https://www.fcvb.fr/actualites-du-club/jeunes-fcvb-clubs-professionnels"
     },
+    "Crystal Palace": {
+      description: "Crystal Palace a rénové en profondeur son académie, qui a obtenu le statut Category One à l'été 2020. Elle a formé plusieurs joueurs devenus internationaux ou titulaires en Premier League, dont Wilfried Zaha et Aaron Wan-Bissaka. Le club précise qu'il ne tient pas de détections ouvertes régulières : son réseau de scouts observe les joueurs dans les clubs, écoles et compétitions de la région, notamment autour de Londres.",
+      source: "https://www.cpfc.co.uk/information/academy/"
+    },
+    "Fulham": {
+      description: "L'académie de Fulham possède le statut Category One depuis 2012 et s'appuie sur le centre d'entraînement de Motspur Park. Le club indique que plus de quarante joueurs formés ont débuté avec l'équipe première depuis 2011-2012. Son recrutement mêle observation locale, nationale et internationale ; des essais ouverts peuvent être organisés ponctuellement, mais la majorité des joueurs sont repérés par les scouts.",
+      source: "https://www.fulhamfc.com/club/the-fulham-academy"
+    },
+    "Ipswich Town": {
+      description: "Ipswich Town a obtenu le statut Category One pour son académie en juillet 2025. Sa filière est basée autour de Playford Road et propose un parcours des jeunes jusqu'aux U21, avec une attention particulière portée au recrutement dans le Suffolk et les régions voisines. Le club a également investi dans le football de base local : l'accès à l'académie reste cependant un processus de détection et de sélection.",
+      source: "https://www.itfc.co.uk/news/2025/july/11/academy-awarded-category-one-status/"
+    },
+    "Liverpool": {
+      description: "L'académie de Liverpool, créée en 1998, accueille des joueurs de la pré-académie U6 jusqu'aux U21. Elle est installée à Kirkby, au sein de l'AXA Training Centre, où les opérations de formation et l'équipe première partagent le même campus. Des joueurs comme Steven Gerrard, Jamie Carragher, Trent Alexander-Arnold et Curtis Jones sont passés par la filière. L'environnement est de très haut niveau et la concurrence pour atteindre l'équipe première est considérable.",
+      source: "https://www.liverpoolfc.com/news/liverpool-fc-and-axa-celebrate-continued-growth-successful-partnership-until-2029"
+    },
+    "Sunderland": {
+      description: "Sunderland s'appuie sur l'Academy of Light, structure de Category One qui accueille les équipes représentatives du club, des catégories U9 jusqu'aux U21. L'académie accompagne aussi les jeunes dans leur développement éducatif et personnel. Le passage d'un jeune dans cette structure peut être long : le club a par exemple annoncé en décembre 2026 la signature professionnelle d'un joueur arrivé à l'âge de neuf ans.",
+      source: "https://www.safc.com/news/2026/december/14/alex-lienard-signs-first-professional-sunderland-contract/"
+    },
+    "Tottenham Hotspur": {
+      description: "Tottenham Hotspur regroupe son équipe première et son académie sur le site de Hotspur Way, ouvert en 2012. Le complexe compte quinze terrains en herbe, dont quatre réservés à l'équipe première, ainsi que des surfaces artificielles. Le club possède aussi des programmes de développement plus larges, qu'il faut distinguer de l'intégration dans l'académie officielle : une participation à un programme de développement ne vaut pas recrutement.",
+      source: "https://www.tottenhamhotspur.com/the-club/hotspur-way/"
+    },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
