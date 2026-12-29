@@ -1844,7 +1844,7 @@ function getConciseChoiceDetail(choice) {
   if (conciseDetails[choice.id]) return conciseDetails[choice.id];
   const text = String(choice.detail || "").trim();
   if (!text) return "";
-  const firstSentence = text.split(/(?<=[.!?])\\s+/)[0];
+  const firstSentence = text.split(/(?<=[.!?])\s+/)[0];
   if (firstSentence.length <= 66) return firstSentence;
   const words = firstSentence.split(/\\s+/);
   let result = "";
