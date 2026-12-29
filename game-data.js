@@ -1623,6 +1623,66 @@ window.FOOTBALL_GAME_DATA = {
     "Pro Vercelli": {
       description: "Fondée en 1892, la Pro Vercelli est l'une des institutions historiques du football italien, avec sept titres de champion national remportés avant 1922. Le club représente une petite ville du Piémont et a connu plusieurs périodes en Serie A et Serie B. Son passé prestigieux contraste avec ses moyens actuels de troisième niveau ; la formation doit s'inscrire dans la réalité sportive et économique présente.",
       source: "https://www.seriec.com/clubs"
+    },
+    "Ravenna": {
+      description: "Fondé en 1913, le Ravenna FC est un club historique de Romagne, qui a connu plusieurs passages en Serie B et une présence en Serie A en 1997-1998. Après des difficultés et une relance, il a progressé dans les divisions nationales avant de retrouver la Serie C en 2026-2027. Son bassin de recrutement est partagé avec Cesena, Forlì, Bologna et les autres clubs d'Émilie-Romagne.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Reggiana": {
+      description: "Fondée en 1919, l'AC Reggiana représente Reggio Emilia et possède une longue histoire en Serie A et Serie B. Le club a connu plusieurs faillites et relances, puis a reconstruit sa place dans le football professionnel. Sa descente en Serie C en 2026-2027 marque un nouveau cycle, mais son histoire et son public lui donnent une dimension supérieure à celle de nombreux clubs du championnat.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Renate": {
+      description: "L'AC Renate représente la petite commune de Renate, en Lombardie, et a progressé depuis les divisions amateurs jusqu'à la Serie C en 2010. Le club s'est maintenu durablement au troisième niveau grâce à une organisation stable et un recrutement pragmatique. Dans une région très dense en clubs, il offre un cadre professionnel de petite dimension, où les places sont limitées.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Salernitana": {
+      description: "Fondée en 1919, l'US Salernitana est le club majeur de Salerne et a connu plusieurs passages en Serie A, notamment entre 2021 et 2024. Après des difficultés sportives et une relégation, le club évolue en Serie C en 2026-2027. Son histoire, son public et ses infrastructures lui donnent une forte visibilité, mais son niveau actuel et la pression du résultat doivent être pris en compte.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Sambenedettese": {
+      description: "Fondée en 1923, la Sambenedettese représente San Benedetto del Tronto, dans les Marches. Le club a connu de nombreuses saisons en Serie B et Serie C, mais aussi plusieurs difficultés administratives et relances. Son retour en Serie C en 2026-2027 est important pour une ville où le football possède une forte identité populaire. Le projet doit toutefois être évalué à partir de sa structure actuelle.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Savoia": {
+      description: "Fondé en 1908, le Savoia représente Torre Annunziata, près de Naples. Le club a connu une histoire marquée par une finale du championnat d'Italie en 1924 et plusieurs périodes dans les divisions nationales. Après de nombreuses relances et changements de structure, il retrouve la Serie C en 2026-2027. Son identité historique est forte, mais son organisation actuelle doit être distinguée de ses périodes les plus prestigieuses.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Scafatese": {
+      description: "La Scafatese représente la ville de Scafati, en Campanie, et possède une histoire qui remonte à 1922. Le club a évolué principalement dans les compétitions régionales et semi-professionnelles avant de rejoindre la Serie C en 2026-2027. Cette accession constitue une progression importante pour une structure locale, qui doit désormais adapter son recrutement, son encadrement et ses moyens aux exigences du football professionnel.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Sorrento": {
+      description: "Fondé en 1945, le Sorrento Calcio représente la péninsule de Sorrente, en Campanie. Le club a connu une période marquante en Serie B au début des années 1970, puis plusieurs décennies dans les divisions inférieures. Son retour en Serie C s'inscrit dans une reconstruction récente. Son bassin de recrutement est limité par la géographie locale et concurrencé par les clubs de Naples et de Salerne.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Spezia": {
+      description: "Fondé en 1906, le Spezia Calcio est le club majeur de la Ligurie orientale et a découvert la Serie A en 2020. Après plusieurs saisons au plus haut niveau, il évolue en Serie C en 2026-2027. Son infrastructure et son histoire récente en font une structure professionnelle importante pour le troisième niveau, mais la relégation implique une réorganisation sportive et une concurrence accrue pour les places.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Torres": {
+      description: "Fondée en 1903, la Torres est le club historique de Sassari, en Sardaigne. Elle a connu plusieurs périodes dans les divisions nationales et représente l'un des principaux pôles de football de l'île avec Cagliari et Olbia. L'insularité façonne son recrutement et ses déplacements, tandis que le club offre une voie professionnelle importante aux joueurs du nord de la Sardaigne.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Trento": {
+      description: "Fondé en 1921, l'AC Trento représente la ville de Trente et le Trentin-Haut-Adige. Le club a connu plusieurs promotions et relégations avant de retrouver la Serie C en 2021. Il constitue une structure professionnelle régionale dans une zone alpine où les clubs de Bolzano, Vicence et du nord-est italien sont également actifs. Son recrutement est ciblé et fortement lié au bassin local.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Treviso": {
+      description: "Fondé en 1909, le Treviso FBC est un club historique de Vénétie qui a connu une période en Serie A en 2005-2006. Après des difficultés administratives et plusieurs relances, le club a reconstruit son parcours dans les divisions régionales avant de retrouver la Serie C en 2026-2027. Son passé professionnel est important, mais il faut distinguer l'histoire du club de ses moyens actuels.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Union Brescia": {
+      description: "Union Brescia est une nouvelle entité créée en 2025 pour maintenir une équipe de haut niveau à Brescia après la crise du club historique. Le projet reprend une partie de l'identité et du soutien populaire du football brescian, mais il ne faut pas le confondre juridiquement avec l'ancien Brescia Calcio. Sa première présence en Serie C constitue une phase de reconstruction et de définition de sa structure sportive.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Vado": {
+      description: "Fondé en 1913, le Vado FC représente une petite commune de Ligurie et possède une place particulière dans l'histoire du football italien : il a remporté la première édition de la Coppa Italia en 1922. Le club a longtemps évolué dans les divisions régionales avant d'atteindre la Serie C en 2026-2027. Son accession est une étape historique pour une structure de taille modeste.",
+      source: "https://www.seriec.com/clubs"
+    },
+    "Vis Pesaro": {
+      description: "Fondée en 1898, la Vis Pesaro est un club historique des Marches, implanté sur la côte adriatique. Elle a évolué de nombreuses saisons en Serie C et représente un bassin régional partagé avec Ancona, Rimini et les clubs d'Émilie-Romagne. Sa structure professionnelle est de taille moyenne, avec un recrutement régional et une concurrence importante pour les jeunes joueurs.",
+      source: "https://www.seriec.com/clubs"
     }
   },
   accreditedTrainingCenters: {
