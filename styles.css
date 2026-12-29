@@ -1,12 +1,12 @@
 :root {
-  color-scheme: dark;
-  --bg: #0d0d0d;
-  --panel: #171717;
-  --panel-2: #202020;
-  --text: #f5f5f5;
-  --muted: #a0a0a0;
-  --line: #303030;
-  --accent: #f2f2f2;
+  color-scheme: light;
+  --bg: #f3f7f4;
+  --panel: #ffffff;
+  --panel-2: #eaf1ec;
+  --text: #17251e;
+  --muted: #66766d;
+  --line: #dce7df;
+  --accent: #218653;
 }
 
 * { box-sizing: border-box; }
@@ -489,3 +489,87 @@ fieldset.field {
 .dialogue-line:last-child { margin-bottom: 0; }
 .club-button .club-profile { display: block; margin-top: 5px; font-size: 12px; line-height: 1.35; }
 .career-main-stats { margin: 12px 0; }
+
+
+/* Bright football-inspired visual identity */
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(33, 134, 83, .11), transparent 48%),
+    var(--bg);
+  color: var(--text);
+}
+.screen { color: var(--text); }
+.brand { color: #176b40; }
+.icon-button {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 2px 8px rgba(22, 54, 35, .06);
+}
+.menu-button, .choice-button, .club-button, .career-card {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 2px 9px rgba(22, 54, 35, .045);
+}
+.menu-button:hover, .choice-button:hover, .club-button:hover, .career-card:hover {
+  background: #f6fbf7;
+  border-color: #a9cdb6;
+}
+.primary-button {
+  background: #218653;
+  border-color: #218653;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(33, 134, 83, .18);
+}
+.primary-button:hover { background: #176b40; }
+.section-title { color: #14251b; }
+.eyebrow { color: #218653; }
+.field input, .field select, .chip {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--text);
+}
+.field input:focus, .field select:focus {
+  border-color: #218653;
+  box-shadow: 0 0 0 3px rgba(33, 134, 83, .12);
+}
+.chip.selected {
+  background: #218653;
+  border-color: #218653;
+  color: #fff;
+}
+.level {
+  background: #e4f3e9;
+  color: #176b40;
+}
+.choice-effect { color: #218653; }
+.stat, .event-card, .career-card {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 3px 12px rgba(22, 54, 35, .045);
+}
+.consequence {
+  border-left-color: #218653;
+  background: #e9f5ed;
+  color: #193e2a;
+}
+.progress { background: #e0e9e3; }
+.progress div { background: #218653; }
+.review-stats span { background: #eef5f0; }
+.career-details {
+  border-color: var(--line);
+  background: #fff;
+}
+.career-details summary { color: #176b40; }
+.club-profile { border-top-color: var(--line); }
+.stadium-photo img { background: #eaf1ec; }
+.stadium-photo a { color: #176b40; }
+.toast {
+  border-color: #cfe2d5;
+  background: #fff;
+  color: #17251e;
+  box-shadow: 0 8px 24px rgba(22, 54, 35, .12);
+}
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid rgba(33, 134, 83, .35);
+  outline-offset: 3px;
+}
