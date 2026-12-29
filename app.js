@@ -2569,8 +2569,27 @@ function decisionTemplates(age, career = null) {
     eligibleChoices.push({id:"request-abroad-trial",title:"Étudier une piste à l'étranger",detail:"Seulement si ton niveau et ton projet le permettent.",request:"abroad",impact:{exposure:1,fatigue:.25}});
   }
   const uniqueChoices=eligibleChoices.filter((choice,index,list)=>list.findIndex(item=>item.id===choice.id)===index);
-  for(let i=uniqueChoices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[uniqueChoices[i],uniqueChoices[j]]=[uniqueChoices[j],uniqueChoices[i]];}
-  const choices=uniqueChoices.slice(0,4);
+  // Idée 1 : les décisions doivent répondre au parcours réel du protagoniste,
+  // pas seulement sortir d'un tirage aléatoire.
+  const readiness = getPlayerReadinessProfile(career);
+  const weakestDimension = [
+    {key:"technical",value:Number(readiness.technical||0),skills:["control","technique","dribbling"]},
+    {key:"decisions",value:Number(readiness.decisions||0),skills:["vision","passing","positioning","composure"]},
+    {key:"tactical",value:Number(readiness.tactical||0),skills:position==="Défenseur"?["defending","positioning","vision","aerial"]:position==="Attaquant"?["positioning","vision","composure","acceleration"]:["vision","positioning","passing","stamina"]}
+  ].sort((a,b)=>a.value-b.value)[0];
+  const choicePriority = choice => {
+    const skills = Object.keys(choice.skills||{});
+    let score = skills.reduce((sum,key)=>sum+(weakestDimension.skills.includes(key)?1.35:0),0);
+    if (lowMinutes && ["second-role-minutes","second-patience","second-recovery"].includes(choice.id)) score += 2.2;
+    if (recovering && ["second-return-injury","second-recovery","second-patience"].includes(choice.id)) score += 2.5;
+    if (strongSeason && ["second-confirm-form","second-next-level"].includes(choice.id)) score += 1.4;
+    if (previousSeason && Number(previousSeason.goals||0) < Math.max(1,goals-1) && skills.includes("finishing")) score += position==="Attaquant"?1.5:.5;
+    if (previousSeason && Number(previousSeason.assists||0) < Math.max(1,assists-1) && (skills.includes("vision")||skills.includes("passing"))) score += .8;
+    if (choice.target && choice.target.type==="starts" && lowMinutes) score += 1;
+    return score + Math.random()*.45;
+  };
+  const rankedChoices=uniqueChoices.map(choice=>({choice,score:choicePriority(choice)})).sort((a,b)=>b.score-a.score);
+  const choices=rankedChoices.slice(0,4).map(item=>item.choice);
   const secondTitle = recovering ? "Comment gérer mon retour ?" : lowMinutes ? "Comment retrouver du temps de jeu ?" : strongSeason ? "Comment confirmer mes progrès ?" : "Quel rôle veux-tu prendre cette saison ?";
   return [training,{version:5,title:secondTitle,choices}];
 }
