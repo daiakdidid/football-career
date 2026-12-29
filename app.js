@@ -433,7 +433,7 @@ function createScreen() {
       startYear: currentYear,
       year: currentYear,
       seasonNumber: 1,
-      status: "club-selection",
+      status: "origin-story",
       talent,
       proRoll: Math.random(),
       academyProRoll: Math.random(),
@@ -459,7 +459,7 @@ function createScreen() {
     state.careers.push(career);
     activeCareerId = career.id;
     saveState();
-    clubSelectionScreen(career.id, true);
+    originStoryScreen(career.id);
   };
 }
 
@@ -620,6 +620,80 @@ function getClubMoveAssessment(career, club) {
     return "Niveau sportif plus accessible : tu pourrais avoir davantage de responsabilités, à condition de confirmer à l'entraînement.";
   }
   return "Niveau relativement proche du tien : le changement peut être cohérent, mais ta place dépendra des performances et de la concurrence à ton poste.";
+}
+
+
+function getFirstClubOptions(career) {
+  const clubs = [...(career.clubs || [])];
+  const rank = club => {
+    if (club.trainingCenterAccredited || club.academy) return 0;
+    if (/National|Régional/i.test(club.youthCompetition || "")) return 1;
+    if (club.locationPrecision === "city") return 2;
+    if (club.locationPrecision === "nearby") return 3;
+    return 4;
+  };
+  clubs.sort((a, b) => rank(a) - rank(b) ||
+    (a.distanceKm ?? 0) - (b.distanceKm ?? 0) ||
+    a.name.localeCompare(b.name, "fr"));
+  const selected = [];
+  const usedRanks = new Set();
+  for (const club of clubs) {
+    const category = rank(club);
+    if (!usedRanks.has(category)) {
+      selected.push(club);
+      usedRanks.add(category);
+    }
+    if (selected.length === 4) break;
+  }
+  for (const club of clubs) {
+    if (selected.length === 4) break;
+    if (!selected.some(item => item.id === club.id)) selected.push(club);
+  }
+  return selected;
+}
+
+function getFirstClubChoiceLabel(club) {
+  if (club.trainingCenterAccredited || club.academy) return "Filière de formation structurée";
+  if (/National|Régional/i.test(club.youthCompetition || "")) return "Club local à exigence sportive élevée";
+  if (club.locationPrecision === "nearby") return "Club voisin, déplacement à prévoir";
+  if (club.locationPrecision === "city") return "Club de proximité";
+  return "Club du secteur";
+}
+
+function getFirstClubChoiceConsequence(club) {
+  if (club.trainingCenterAccredited || club.academy) return "Environnement de formation plus structuré, avec une sélection et une concurrence potentiellement plus fortes. L'accès à une équipe supérieure n'est jamais automatique.";
+  if (/National|Régional/i.test(club.youthCompetition || "")) return "Les équipes de jeunes recensées évoluent à un niveau compétitif. Tu pourrais être davantage stimulé, mais les places se gagneront à l'entraînement.";
+  if (club.locationPrecision === "nearby") return "Un trajet supplémentaire pour la famille, en échange d'une autre ambiance et d'un autre encadrement. Le temps de jeu dépendra de ta catégorie.";
+  return "Un premier cadre pour découvrir le football près de chez toi. La priorité sera l'apprentissage, le plaisir et la régularité, pas le résultat immédiat.";
+}
+
+function originStoryScreen(careerId) {
+  const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
+  if (!career) return homeScreen();
+  activeCareerId = careerId;
+  const fullName = career.player.firstName + " " + career.player.lastName;
+  const age = career.age;
+  const city = career.location?.city || career.player.birthCity;
+  const country = career.location?.country || "France";
+  const opening = age <= 7
+    ? fullName + " a " + age + " ans et vit à " + city + ", en " + country + ". Il commence à s'intéresser au ballon et demande à essayer le football dans un vrai club."
+    : age <= 12
+      ? fullName + " a " + age + " ans et vit à " + city + ", en " + country + ". L'envie de jouer ne se limite plus aux parties improvisées : il veut rejoindre une équipe et apprendre à jouer en club."
+      : fullName + " a " + age + " ans et vit à " + city + ", en " + country + ". Il souhaite commencer le football en club. Il sait qu'il devra apprendre vite et trouver sa place dans un groupe où certains jouent déjà depuis plusieurs années.";
+  const parentLine = age <= 7
+    ? "Ses parents lui proposent de regarder les clubs du coin. Ils veulent trouver un endroit où il pourra découvrir le football, se faire des copains et progresser à son rythme."
+    : "Ses parents lui proposent de choisir un club adapté à son envie et à son niveau. Ils discutent aussi des trajets, du rythme des entraînements et de l'équilibre avec l'école.";
+  app.innerHTML = '<section class="screen">' +
+    topbar("Le début d'une histoire") +
+    '<p class="eyebrow">Chapitre 1 · ' + age + ' ans · ' + escapeHtml(city) + '</p>' +
+    '<h2 class="section-title">Tout commence par une envie</h2>' +
+    '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3>' +
+    '<p>' + escapeHtml(opening) + '</p><p>À la maison, la discussion arrive naturellement. ' + escapeHtml(parentLine) + '</p>' +
+    '<p><strong>Parent :</strong> « On va regarder les possibilités autour de nous. Tu choisiras le club dans lequel tu veux commencer. »</p>' +
+    '<p><strong>' + escapeHtml(career.player.firstName) + ' :</strong> « J\'ai envie d\'y aller. Je veux apprendre à jouer avec une équipe. »</p></div>' +
+    '<div class="event-card"><h3>Un premier choix qui compte</h3>' +
+    '<p>Le club choisi déterminera ton premier environnement : proximité, niveau des équipes de jeunes, concurrence et conditions d\'apprentissage. À cet âge, aucun club ne peut garantir une carrière professionnelle.</p></div>' +
+    '<button class="primary-button" data-action="show-first-clubs">Découvrir les clubs disponibles</button></section>';
 }
 
 function clubSelectionScreen(careerId, firstClub = false) {
