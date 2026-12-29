@@ -369,6 +369,7 @@ const { chromium } = require("playwright");
       throw new Error("La première sélection de club doit afficher uniquement « nom : caractéristique », de façon concise. Reçu : " + firstClubSummary);
     }
     await clubs.first().click();
+    await page.locator(".career-details summary").click();
     const attributePanel = await page.locator(".attribute-panel").innerText();
     const displayedPosition = await page.evaluate(() => {
       const saved = JSON.parse(localStorage.getItem("football-career-v1"));
