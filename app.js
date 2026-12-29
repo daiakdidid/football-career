@@ -1134,7 +1134,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
                 </span>
-                <span class="level">${club.loanOffer ? "Prêt" : club.recruitmentType === "training-center" || (club.contact && (club.academy || club.trainingCenterAccredited)) ? "Essai · centre de formation" : club.contact ? "Essai" : club.academy ? "Formation" : club.type === "professional" ? "Pro" : "Amateur"}</span>`}
+                <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
           </button>
         `).join("")}
       </div>
@@ -1292,6 +1292,16 @@ function clubSelectionScreen(careerId, firstClub = false) {
     });
   });
 }
+
+function getClubOpportunityLabel(club) {
+  if (club.loanOffer) return "Prêt";
+  if (club.recruitmentType === "training-center" || (club.contact && (club.academy || club.trainingCenterAccredited))) return "Essai · centre de formation";
+  if (club.contact) return "Essai";
+  if (club.academy) return "Formation";
+  if (club.type === "professional") return "Pro";
+  return "Amateur";
+}
+window.getClubOpportunityLabel = getClubOpportunityLabel;
 
 function getNextClubOptions(career) {
   const options = [];
