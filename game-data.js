@@ -101,12 +101,35 @@ window.FOOTBALL_GAME_DATA = {
     { city: "Nantes", region: "Pays de la Loire", country: "France", clubs: ["FC Nantes", "USSA Vertou", "FC Rezé"], academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Stade de la Beaujoire" }] },
     { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubs: ["FC Girondins de Bordeaux", "Stade Bordelais", "Bergerac Périgord FC"], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · centre de formation", stadium: "Matmut Atlantique" }] },
     { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["Olympique de Marseille", "US Marseille Endoume", "FC Martigues"], academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
-    { city: "Paris", region: "Île-de-France", country: "France", clubs: ["Paris Saint-Germain", "Red Star FC", "US Créteil-Lusitanos"], academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
+    { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "ES Parisienne", "La Salésienne de Paris", "Enfants de la Goutte d'Or"], clubDetails: {
+      "Paris Université Club Football": { minAge: 5, youthCompetition: "École de football garçons U6-U12 ; équipes jeunes et seniors", reputation: 29, source: "https://puc.paris/football/" },
+      "Paris 15 AC": { minAge: 6, youthCompetition: "Équipes jeunes et seniors ; compétitions Ligue et District", reputation: 24, source: "https://paris-idf.fff.fr/" },
+      "ES Parisienne": { minAge: 6, youthCompetition: "Équipes de jeunes ; U20 Régional 3 recensé en 2026-2027", reputation: 20, source: "https://paris-idf.fff.fr/" },
+      "La Salésienne de Paris": { minAge: 6, youthCompetition: "Équipes de jeunes et seniors ; compétitions Ligue", reputation: 21, source: "https://paris-idf.fff.fr/" },
+      "Enfants de la Goutte d'Or": { minAge: 6, youthCompetition: "Équipes jeunes et seniors ; compétitions régionales", reputation: 19, source: "https://paris-idf.fff.fr/" }
+    }, academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
     { city: "Manchester", region: "Greater Manchester", country: "Angleterre", clubs: ["Manchester United", "Manchester City", "Stockport County"], academies: [{ name: "Manchester City", level: "Premier League · academy", stadium: "Etihad Stadium" }, { name: "Manchester United", level: "Premier League · academy", stadium: "Old Trafford" }] },
     { city: "Birmingham", region: "West Midlands", country: "Angleterre", clubs: ["Aston Villa", "Birmingham City", "Solihull Moors"], academies: [{ name: "Aston Villa", level: "Premier League · academy", stadium: "Villa Park" }] },
     { city: "Bristol", region: "South West", country: "Angleterre", clubs: ["Bristol City", "Bristol Rovers", "Bath City"], academies: [{ name: "Bristol City", level: "Championship · academy", stadium: "Ashton Gate" }] },
     { city: "London", region: "Greater London", country: "Angleterre", clubs: ["Arsenal", "Chelsea", "West Ham United"], academies: [{ name: "Arsenal", level: "Premier League · academy", stadium: "Emirates Stadium" }, { name: "Chelsea", level: "Premier League · academy", stadium: "Stamford Bridge" }] },
     { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Liverpool FC", "Everton", "Tranmere Rovers"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
+    { city: "Boulogne-Billancourt", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AC Boulogne-Billancourt"], clubDetails: { "AC Boulogne-Billancourt": { minAge: 5, youthCompetition: "École de football et équipes de jeunes ; parcours garçons et filles", seniorCompetition: "Régional · compétitions Ligue (selon équipe)", reputation: 31, source: "https://www.acbb.fr/" } } },
+    { city: "Clamart", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CSM Clamart Football"], clubDetails: { "CSM Clamart Football": { minAge: 6, youthCompetition: "Équipes de jeunes engagées en compétitions District", reputation: 23, source: "https://www.csmclamartfootball.fr/" } } },
+    { city: "Rueil-Malmaison", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Rueil-Malmaison"], clubDetails: { "FC Rueil-Malmaison": { minAge: 6, youthCompetition: "Équipes de jeunes et seniors ; club engagé dans les compétitions de la Ligue", reputation: 25, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Viroflay", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["USM Viroflay"], clubDetails: { "USM Viroflay": { minAge: 6, youthCompetition: "Football de jeunes ; niveaux à confirmer selon catégorie", seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 17, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Trappes", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["ES Trappes"], clubDetails: { "ES Trappes": { minAge: 6, youthCompetition: "Équipes de jeunes ; compétitions Ligue et District selon catégorie", reputation: 22, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Brétigny-sur-Orge", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CS Brétigny Football"], clubDetails: { "CS Brétigny Football": { minAge: 5, youthCompetition: "École de football et filière jeunes ; club formateur", reputation: 34, source: "https://www.csbrétigny-football.fr/" } } },
+    { city: "Palaiseau", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Palaiseau"], clubDetails: { "US Palaiseau": { minAge: 6, youthCompetition: "Équipes de jeunes engagées en compétitions District", reputation: 22, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Morangis", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Morangis Chilly"], clubDetails: { "FC Morangis Chilly": { minAge: 6, youthCompetition: "Équipes jeunes et seniors ; compétitions régionales et départementales", reputation: 23, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Bobigny", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC93 Bobigny"], clubDetails: { "FC93 Bobigny": { minAge: 6, youthCompetition: "Équipes de jeunes engagées dans les compétitions de la Ligue", reputation: 29, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Drancy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Jeanne d'Arc de Drancy"], clubDetails: { "Jeanne d'Arc de Drancy": { minAge: 6, youthCompetition: "Équipes de jeunes et compétitions départementales", reputation: 27, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Gagny", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Gagny"], clubDetails: { "FC Gagny": { minAge: 6, youthCompetition: "Équipes jeunes ; U20 Régional 3 recensé en 2026-2027", seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 22, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Ivry-sur-Seine", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Ivry Football"], clubDetails: { "US Ivry Football": { minAge: 6, youthCompetition: "École de football et équipes de jeunes ; club associatif", reputation: 27, source: "https://www.usivryfootball.com/" } } },
+    { city: "Saint-Maur-des-Fossés", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["VGA Saint-Maur Football"], clubDetails: { "VGA Saint-Maur Football": { minAge: 6, youthCompetition: "Équipes jeunes et féminines ; compétitions Ligue et District", reputation: 28, source: "https://www.vga-fr.org/" } } },
+    { city: "Pontault-Combault", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["UMS Pontault-Combault"], clubDetails: { "UMS Pontault-Combault": { minAge: 6, youthCompetition: "Équipes de jeunes ; compétitions Ligue et District", reputation: 23, source: "https://paris-idf.fff.fr/" } } },
+    { city: "Franconville", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Franconville"], clubDetails: { "FC Franconville": { minAge: 5, youthCompetition: "École de football et filière jeunes jusqu'aux seniors", reputation: 26, source: "https://www.fcfranconville.com/" } } },
+    { city: "Saint-Brice-sous-Forêt", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Saint-Brice FC"], clubDetails: { "Saint-Brice FC": { minAge: 5, youthCompetition: "École de football jusqu'aux seniors et anciens", seniorCompetition: "Régional 1 (équipe fanion, source club)", reputation: 30, source: "https://www.saintbricefc.fr/" } } },
+    { city: "Cergy", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Cergy-Pontoise FC"], clubDetails: { "Cergy-Pontoise FC": { minAge: 6, youthCompetition: "Équipes de jeunes et seniors ; compétitions Ligue et District", reputation: 25, source: "https://paris-idf.fff.fr/" } } },
     { city: "Madrid", region: "Communauté de Madrid", country: "Espagne", clubs: ["Real Madrid", "Atlético de Madrid", "Rayo Vallecano"], academies: [{ name: "Real Madrid", level: "La Liga · cantera", stadium: "Santiago Bernabéu" }, { name: "Atlético de Madrid", level: "La Liga · cantera", stadium: "Riyadh Air Metropolitano" }] },
     { city: "Barcelona", region: "Catalogne", country: "Espagne", clubs: ["FC Barcelona", "RCD Espanyol"], nearbyClubs: [{ name: "CE Sabadell", city: "Sabadell", minAge: 5 }], academies: [{ name: "FC Barcelona", level: "La Liga · cantera", stadium: "Spotify Camp Nou" }] },
     { city: "Turin", region: "Piémont", country: "Italie", clubs: ["Juventus", "Torino FC"], nearbyClubs: [{ name: "Novara FC", city: "Novara", minAge: 5 }], academies: [{ name: "Juventus", level: "Serie A · settore giovanile", stadium: "Allianz Stadium" }] },
@@ -1985,6 +2008,75 @@ window.FOOTBALL_GAME_DATA = {
       source: "https://www.villarrealcf.es/"
     }
   },
+    "Paris Université Club Football": {
+      description: "Le Paris Université Club possède une section football importante, avec une école de football annoncée dès 5 ans pour les garçons et de nombreuses équipes. C'est une association omnisports historique, pas un centre de formation professionnel : le parcours dépend de la catégorie, du niveau de l'équipe et des places disponibles.",
+      source: "https://puc.paris/football/"
+    },
+    "AC Boulogne-Billancourt": {
+      description: "L'ACBB est une grande association sportive de Boulogne-Billancourt. Sa section football présente un effectif important de licenciés et de nombreuses équipes, des jeunes aux seniors, avec des pratiques féminines et inclusives. La taille de la structure ne garantit ni une place dans l'équipe la plus compétitive ni un temps de jeu élevé.",
+      source: "https://www.acbb.fr/"
+    },
+    "CSM Clamart Football": {
+      description: "Le CSM Clamart Football est un club amateur affilié à la FFF dans les Hauts-de-Seine. Il s'appuie sur le complexe sportif de Clamart et participe aux compétitions de la Ligue de Paris Île-de-France et du District. Le niveau et l'accueil doivent être appréciés catégorie par catégorie.",
+      source: "https://www.csmclamartfootball.fr/"
+    },
+    "CS Brétigny Football": {
+      description: "Le CS Brétigny est un club historique de l'Essonne, fondé en 1905 et reconnu pour son travail de formation des jeunes. Sa filière offre un environnement plus structuré qu'une petite association de quartier, avec une concurrence réelle entre joueurs. Une réputation de club formateur ne signifie pas qu'un nouvel arrivant sera immédiatement titulaire.",
+      source: "https://www.csbrétigny-football.fr/"
+    },
+    "US Ivry Football": {
+      description: "L'US Ivry Football est un club amateur implanté à Ivry-sur-Seine, avec une présence dans les compétitions franciliennes. Le club s'inscrit dans un bassin de recrutement dense au sud-est de Paris. L'intégration et le temps de jeu dépendent de la catégorie et des effectifs de la saison.",
+      source: "https://www.usivryfootball.com/"
+    },
+    "Saint-Brice FC": {
+      description: "Fondé en 1973, le Saint-Brice FC est un club amateur du Val-d'Oise qui annonce un parcours allant de l'école de football aux seniors et aux anciens. Son équipe fanion évolue en Régional 1 selon les informations du club : cela décrit le niveau senior, pas celui de toutes les équipes de jeunes.",
+      source: "https://www.saintbricefc.fr/"
+    },
+    "FC Franconville": {
+      description: "Le FC Franconville est un club amateur du Val-d'Oise, basé autour du stade Jean-Rolland. Il propose une structure de club avec école de football, équipes de jeunes et équipes seniors. Le volume d'équipes peut offrir plusieurs niveaux de pratique, mais l'affectation dépend des besoins et évaluations de chaque catégorie.",
+      source: "https://www.fcfranconville.com/"
+    },
+    "FC Gagny": {
+      description: "Le FC Gagny est un club de Seine-Saint-Denis présent dans les compétitions de district et de Ligue. Les documents officiels de la Ligue recensent notamment une équipe U20 en Régional 3 et une équipe senior en District 2 pour 2026-2027. Ces niveaux concernent des équipes précises et ne préjugent pas du niveau des plus jeunes.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "FC93 Bobigny": {
+      description: "Le FC93 Bobigny est un club de Seine-Saint-Denis engagé dans les compétitions de la Ligue de Paris Île-de-France. Son équipe senior a été recensée en Régional 3 dans les publications de la Ligue ; ce classement senior ne doit pas être confondu avec le niveau des équipes de jeunes.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "Jeanne d'Arc de Drancy": {
+      description: "La Jeanne d'Arc de Drancy est un club de football de Seine-Saint-Denis identifié dans les compétitions franciliennes. Les publications de la Ligue recensent des équipes du club dans les compétitions départementales. Le parcours d'un jeune dépend de la catégorie proposée et de la concurrence locale.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "USM Viroflay": {
+      description: "L'USM Viroflay est un club des Yvelines présent dans les compétitions organisées par la Ligue de Paris Île-de-France. Les documents 2026-2027 recensent son équipe senior en District 2. Les données publiques consultées ne suffisent pas à caractériser précisément le niveau de chaque équipe de jeunes.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "ES Trappes": {
+      description: "L'ES Trappes est un club des Yvelines identifié dans les compétitions régionales franciliennes. Son environnement sportif doit être évalué par catégorie : la présence d'une équipe dans un championnat régional ne signifie pas que toutes les catégories évoluent au même niveau.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "US Palaiseau": {
+      description: "L'US Palaiseau est un club de l'Essonne recensé dans les compétitions de la Ligue de Paris Île-de-France. Le club évolue dans un bassin de football dense autour du plateau de Saclay ; le niveau des équipes et les places disponibles varient selon les générations.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "FC Morangis Chilly": {
+      description: "Le FC Morangis Chilly est un club de l'Essonne présent dans les compétitions régionales franciliennes. Les publications de la Ligue recensent plusieurs équipes dans ses championnats ; le niveau senior et celui des jeunes doivent être distingués.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "VGA Saint-Maur Football": {
+      description: "La VGA Saint-Maur est une association sportive historique du Val-de-Marne, avec une section football et des équipes engagées dans les compétitions franciliennes. La structure propose plusieurs catégories et pratiques ; l'accès à une équipe dépend du niveau et des effectifs de la génération.",
+      source: "https://www.vga-fr.org/"
+    },
+    "UMS Pontault-Combault": {
+      description: "L'UMS Pontault-Combault est un club de Seine-et-Marne recensé dans les compétitions de la Ligue de Paris Île-de-France. Son ancrage local en fait une option de proximité pour les joueurs du secteur, sans présumer du niveau de chaque catégorie.",
+      source: "https://paris-idf.fff.fr/"
+    },
+    "Cergy-Pontoise FC": {
+      description: "Le Cergy-Pontoise FC est un club du Val-d'Oise présent dans les compétitions franciliennes. Il évolue dans un bassin urbain important où plusieurs clubs se partagent le recrutement des jeunes. Les perspectives dépendent des équipes réellement engagées et des places disponibles.",
+      source: "https://paris-idf.fff.fr/"
+    }
+  },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
     clubs: ["AJ Auxerre","Amiens SC","Angers SCO","AS Monaco","AS Nancy-Lorraine","AS Saint-Etienne","Clermont Foot 63","Dijon FCO","En Avant Guingamp","ESTAC Troyes","FC Lorient","FC Metz","FC Nantes","FC Sochaux-Montbéliard","Le Havre AC","LOSC Lille","Montpellier-Hérault SC","OGC Nice","Olympique Lyonnais","Olympique de Marseille","Paris Football Club","Paris-Saint-Germain","Red Star","Racing Club de Lens","Racing Club de Strasbourg","SC Bastia","Stade Brestois","Stade Lavallois","Stade de Reims","Stade Malherbe de Caen","Stade Rennais FC","Toulouse FC","Valenciennes FC"]
@@ -2054,9 +2146,9 @@ window.FOOTBALL_GAME_DATA = {
           "US Chauvigny", "Limoges FC"
         ],
         "Île-de-France": [
-          "Red Star FC", "US Créteil-Lusitanos", "Paris 13 Atletico", "FC Versailles",
-          "Entente SSG", "Racing Club de France", "US Lusitanos Saint-Maur",
-          "AS Poissy", "FCM Aubervilliers", "Cergy-Pontoise FC"
+          "Paris Université Club Football", "AC Boulogne-Billancourt", "CSM Clamart Football",
+          "USM Viroflay", "US Palaiseau", "CS Brétigny Football",
+          "FC Gagny", "US Ivry Football", "VGA Saint-Maur Football", "FC Franconville"
         ]
       }
     },
