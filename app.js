@@ -1,4 +1,4 @@
-const APP_VERSION = "0.7.0";
+const APP_VERSION = "0.8.0";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -4949,6 +4949,77 @@ function downloadCareerDocumentary(careerId) {
   document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
 }
 
+
+function getCareerJerseyClubs(career) {
+  const seen = new Map();
+  (career.seasons || []).forEach(season => {
+    const name = season.clubName || season.club?.name;
+    if (name && !seen.has(name)) seen.set(name, { name, year: season.year || "", clubId: season.clubId || season.club?.id || null });
+  });
+  (career.clubHistory || []).forEach(entry => {
+    const name = entry.clubName || entry.name;
+    if (name && !seen.has(name)) seen.set(name, { name, year: entry.year || "", clubId: entry.clubId || entry.id || null });
+  });
+  return [...seen.values()];
+}
+function renderCareerJerseyMemory(career) {
+  const clubs = getCareerJerseyClubs(career);
+  if (!clubs.length) return "";
+  const memory = career.jerseyMemory || {};
+  const selected = clubs.find(x => x.name === memory.clubName)?.name || clubs[clubs.length - 1].name;
+  const number = Math.max(1, Math.min(99, Number(memory.number || career.player.number || 10)));
+  const options = clubs.map(club => '<option value="' + escapeHtml(club.name) + '"' + (club.name === selected ? " selected" : "") + '>' + escapeHtml(club.name) + '</option>').join("");
+  return '<section class="career-jersey-memory"><p class="eyebrow">SOUVENIR DE CARRIÈRE</p><h3>Le maillot qui raconte ton histoire</h3><p>Choisis un club de ton parcours et personnalise le flocage pour garder un souvenir à partager.</p><div class="jersey-memory-controls"><label>Club<select id="career-jersey-club">' + options + '</select></label><label>Numéro<input id="career-jersey-number" type="number" min="1" max="99" value="' + number + '"></label></div><div class="jersey-memory-preview" id="career-jersey-preview"><div class="jersey-memory-shirt"><span class="jersey-memory-club">' + escapeHtml(selected) + '</span><strong>' + number + '</strong><span class="jersey-memory-name">' + escapeHtml((career.player.lastName || career.player.firstName || "JOUEUR").toUpperCase()) + '</span></div><div class="jersey-memory-caption">' + escapeHtml(career.player.firstName + " " + career.player.lastName) + ' · Souvenir de carrière</div></div><div class="jersey-memory-actions"><button class="primary-button" data-action="share-career-jersey">Partager mon maillot souvenir</button><button class="secondary-button" data-action="download-career-jersey">Télécharger le visuel</button></div></section>';
+}
+function updateCareerJerseyPreview(career) {
+  const club = document.querySelector("#career-jersey-club")?.value;
+  const number = Math.max(1, Math.min(99, Number(document.querySelector("#career-jersey-number")?.value || 10)));
+  const preview = document.querySelector("#career-jersey-preview");
+  if (!club || !preview) return;
+  career.jerseyMemory = { clubName: club, number };
+  saveState();
+  preview.querySelector(".jersey-memory-club").textContent = club;
+  preview.querySelector(".jersey-memory-shirt strong").textContent = number;
+}
+function buildCareerJerseyBlob(careerId) {
+  const career = state.careers.find(item => item.id === careerId);
+  if (!career) return;
+  const clubs = getCareerJerseyClubs(career);
+  const memory = career.jerseyMemory || {};
+  const club = clubs.find(item => item.name === memory.clubName)?.name || clubs[clubs.length - 1]?.name || "Mon club";
+  const number = Math.max(1, Math.min(99, Number(memory.number || 10)));
+  const player = ((career.player.firstName || "") + " " + (career.player.lastName || "")).trim() || "Joueur";
+  const safe = value => String(value).replace(/[&<>"]/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[char]));
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10251a"/><stop offset="1" stop-color="#07130d"/></linearGradient><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#d9f99d"/><stop offset="1" stop-color="#6ea83d"/></linearGradient></defs><rect width="1080" height="1350" fill="url(#bg)"/><text x="540" y="130" fill="#d9f99d" font-family="Arial,sans-serif" font-size="38" text-anchor="middle" letter-spacing="8">SOUVENIR DE CARRIÈRE</text><path d="M330 300 L430 220 Q540 280 650 220 L750 300 L900 440 L790 570 L720 500 L720 1040 L360 1040 L360 500 L290 570 L180 440 Z" fill="url(#shirt)" stroke="#efffe0" stroke-width="12"/><path d="M430 220 Q540 360 650 220" fill="none" stroke="#10251a" stroke-width="26"/><text x="540" y="430" fill="#10251a" font-family="Arial,sans-serif" font-size="38" font-weight="bold" text-anchor="middle">' + safe(club.toUpperCase()) + '</text><text x="540" y="760" fill="#10251a" font-family="Arial,sans-serif" font-size="230" font-weight="bold" text-anchor="middle">' + number + '</text><text x="540" y="900" fill="#10251a" font-family="Arial,sans-serif" font-size="66" font-weight="bold" text-anchor="middle">' + safe((career.player.lastName || player).toUpperCase()) + '</text><text x="540" y="1170" fill="#f3f7f1" font-family="Arial,sans-serif" font-size="48" text-anchor="middle">' + safe(player) + '</text><text x="540" y="1240" fill="#a9c5ae" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">Football Career · De zéro à pro</text></svg>';
+  return new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+}
+function downloadCareerJersey(careerId) {
+  const blob = buildCareerJerseyBlob(careerId);
+  if (!blob) return;
+  const career = state.careers.find(item => item.id === careerId);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = "maillot-souvenir-" + (career.player.lastName || "joueur").toLowerCase().replace(/[^a-z0-9-]/g, "-") + ".svg";
+  document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+async function shareCareerJersey(careerId) {
+  const blob = buildCareerJerseyBlob(careerId);
+  if (!blob) return;
+  const career = state.careers.find(item => item.id === careerId);
+  const filename = "maillot-souvenir-" + (career.player.lastName || "joueur").toLowerCase().replace(/[^a-z0-9-]/g, "-") + ".svg";
+  const file = new File([blob], filename, { type: "image/svg+xml" });
+  if (navigator.share && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ title: "Mon maillot souvenir · Zéro à Pro", text: "Le maillot qui raconte ma carrière.", files: [file] });
+      return;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+    }
+  }
+  downloadCareerJersey(careerId);
+  showToast("Le partage de fichier n'est pas disponible ici : le visuel a été téléchargé.");
+}
+
 function careerOverviewScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -4977,6 +5048,7 @@ function careerOverviewScreen(careerId) {
         <div class="career-club-history"><strong>Clubs :</strong> ${clubNames.length ? clubNames.map(escapeHtml).join(" · ") : "Aucun club pour le moment"}</div>
       </article>
       <button class="share-career-button" data-action="share-career">Partager ma carrière</button>
+      ${career.age > 35 ? renderCareerJerseyMemory(career) : ""}
       <section class="viral-tools-section"><h3>Le défi « De zéro à pro »</h3><p>Cinq étapes exigeantes, calculées sur tes performances réelles.</p><div class="career-challenges-grid">${getZeroToProJourneyChallenge(career).map(x=>'<article class="career-challenge-card '+(x.completed?'is-complete':'')+'"><div class="career-challenge-heading"><strong>'+escapeHtml(x.title)+'</strong><span>'+(x.completed?'Validé':x.progress+'%')+'</span></div><p>'+escapeHtml(x.description)+'</p><div class="career-challenge-track"><span style="width:'+x.progress+'%"></span></div><small>'+x.value+'/'+x.target+'</small></article>').join('')}</div></section>
       <section class="viral-tools-section"><h3>Classement des carrières</h3><p>Classement local des sauvegardes présentes sur cet appareil. Le score valorise le statut professionnel, les matchs pros, l'expérience, les buts, les passes, la meilleure note et la longévité. Ce n'est pas encore un classement mondial connecté.</p>${(()=>{const rows=state.careers.map(getCareerRankingSnapshot).sort((a,b)=>b.score-a.score);const rank=rows.findIndex(x=>x.id===career.id)+1;return '<div class="local-ranking-summary"><strong>'+rank+' <small>/ '+rows.length+'</small></strong><span>Ta position parmi tes carrières sauvegardées</span></div><ol class="local-ranking-list">'+rows.slice(0,5).map((x,i)=>'<li><b>#'+(i+1)+' '+escapeHtml(x.name)+'</b><span>'+(x.professional?'Pro':'Amateur')+' · '+x.appearances+' matchs · '+x.score+' pts</span></li>').join('')+'</ol>'})()}</section>
       <section class="viral-tools-section"><h3>Les transferts qui font parler</h3><p>Les changements de club sont racontés selon le temps de jeu obtenu ensuite.</p>${(()=>{const moves=getCareerTransferStories(career);return moves.length?'<div class="transfer-story-list">'+moves.map(x=>'<article><small>'+escapeHtml(String(x.age||'—'))+' ans · '+escapeHtml(String(x.year||''))+'</small><strong>'+escapeHtml(x.from)+' → '+escapeHtml(x.to)+'</strong><p>'+escapeHtml(x.reason)+'</p></article>').join('')+'</div>':'<p class="career-empty-state">Tes changements de club et leurs conséquences apparaîtront ici.</p>'})()}</section>
@@ -5094,6 +5166,10 @@ function showToast(message) {
 }
 
 app.addEventListener("change", event => {
+  if (event.target.matches("#career-jersey-club, #career-jersey-number")) {
+    const career = state.careers.find(item => item.id === activeCareerId);
+    if (career) updateCareerJerseyPreview(career);
+  }
 });
 
 app.addEventListener("click", event => {
@@ -5144,6 +5220,8 @@ app.addEventListener("click", event => {
     if(code!==null){const data=decodeFriendChallengeCode(code);if(!data)showToast("Code invalide ou incompatible.");else{const own=getCareerRankingSnapshot(state.careers.find(x=>x.id===careerId)),other=data.player;const winner=own.score===other.score?"Égalité":own.score>other.score?own.name:other.name;alert("DÉFI DE ZÉRO À PRO\n\n"+own.name+" : "+own.score+" pts · "+own.appearances+" matchs · "+own.goals+" buts\n"+other.name+" : "+other.score+" pts · "+other.appearances+" matchs · "+other.goals+" buts\n\n"+(winner==="Égalité"?"Vous êtes à égalité !":"Avantage : "+winner));}}
   }
   if(target.dataset.action==="download-career-documentary") downloadCareerDocumentary(careerId);
+  if(target.dataset.action==="download-career-jersey") downloadCareerJersey(careerId);
+  if(target.dataset.action==="share-career-jersey") shareCareerJersey(careerId);
   if (target.dataset.action === "share-legendary-moment") shareLegendaryMoment(careerId, target.dataset.momentId);
   if (target.dataset.action === "renew-contract") {
     const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
