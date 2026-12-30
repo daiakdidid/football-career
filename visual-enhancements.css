@@ -34,7 +34,8 @@ body { background: radial-gradient(ellipse at 50% -10%, #1c3c29 0, #0b1b13 42%, 
 .chip.selected { background:var(--accent); color:#13200e; border-color:var(--accent); }
 .club-list,.choice-list,.career-list { gap:11px; }
 .club-button { min-height:84px; padding:13px 14px; gap:12px; text-align:left; }
-.club-button > span:not(.level) { flex:1; min-width:0; }
+.club-button > span:not(.level):not(.club-crest) { flex:1; min-width:0; }
+.club-button > .club-crest { flex:0 0 48px; }
 .club-button .level { flex:0 0 auto; background:rgba(183,243,107,.14); color:var(--accent); border:1px solid rgba(183,243,107,.25); padding:7px 10px; }
 .club-crest {
   width:48px; height:52px; flex:0 0 48px; display:grid; place-items:center; position:relative; overflow:hidden;
