@@ -675,6 +675,24 @@ const { chromium } = require("playwright");
       throw new Error("Le rôle actuel doit refléter les titularisations et le temps de jeu du club actuel : " + JSON.stringify(squadRoleChecks));
     }
 
+    const injuryRiskChecks = await page.evaluate(() => ({
+      noExposure: calculateSeasonInjuryRisk({ age: 20, appearances: 0, totalMatches: 24 }),
+      lowExposure: calculateSeasonInjuryRisk({ age: 20, appearances: 5, totalMatches: 24 }),
+      highExposure: calculateSeasonInjuryRisk({ age: 20, appearances: 22, totalMatches: 24 }),
+      fatigued: calculateSeasonInjuryRisk({ age: 20, appearances: 22, totalMatches: 24, fatigue: 8 }),
+      recovered: calculateSeasonInjuryRisk({ age: 20, appearances: 22, totalMatches: 24, recovery: 8 }),
+      recentInjury: calculateSeasonInjuryRisk({ age: 20, appearances: 22, totalMatches: 24, injuryHistory: [{ age: 19, weeks: 8 }] })
+    }));
+    if (injuryRiskChecks.noExposure !== 0 ||
+        !(injuryRiskChecks.lowExposure > injuryRiskChecks.noExposure) ||
+        !(injuryRiskChecks.highExposure > injuryRiskChecks.lowExposure) ||
+        !(injuryRiskChecks.fatigued > injuryRiskChecks.highExposure) ||
+        !(injuryRiskChecks.recovered < injuryRiskChecks.highExposure) ||
+        !(injuryRiskChecks.recentInjury > injuryRiskChecks.highExposure) ||
+        injuryRiskChecks.recentInjury > 0.10) {
+      throw new Error("Le risque de blessure doit suivre l'exposition, la fatigue, la récupération et les antécédents : " + JSON.stringify(injuryRiskChecks));
+    }
+
     if (!(recruitmentScores.realistic > recruitmentScores.distantLeap) ||
         !(recruitmentScores.nearbyStep > recruitmentScores.realistic)) {
       throw new Error("Le classement des sollicitations ne privilégie pas un palier sportif et géographique cohérent.");
