@@ -4481,179 +4481,156 @@ function nextClubScreen(careerId) {
 const stadiumBackgroundCache = new Map();
 let activeStadiumBackgroundKey = "";
 
+function normalizeVenueSearchText(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function isTrainingVenueName(value) {
+  return /centre d entrainement|centre de formation|centre sportif|complexe d entrainement|training ground|training centre|training complex|academy training/i
+    .test(normalizeVenueSearchText(value));
+}
+
+function getVerifiedVenueTokens(venueName) {
+  return normalizeVenueSearchText(venueName).split(/\s+/)
+    .filter(token => token.length > 2 && !["stadium", "football", "ground", "arena", "stade", "sportif"].includes(token));
+}
+
+async function findVerifiedVenueImage(venueName, view = "exterior") {
+  const tokens = getVerifiedVenueTokens(venueName);
+  if (!tokens.length) return null;
+  const viewTerms = view === "interior"
+    ? ["interior", "stands", "stand", "tribune", "inside", "terrace"]
+    : ["exterior", "outside", "facade", "aerial", "panorama"];
+  const query = '"' + venueName + '" football stadium ' + (view === "interior" ? "interior stands" : "exterior");
+  const url = new URL("https://commons.wikimedia.org/w/api.php");
+  url.search = new URLSearchParams({
+    action: "query", generator: "search", gsrsearch: query,
+    gsrnamespace: "6", gsrlimit: "20", prop: "imageinfo",
+    iiprop: "url|extmetadata", iiurlwidth: "960",
+    format: "json", origin: "*"
+  });
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Wikimedia Commons venue lookup failed");
+  const data = await response.json();
+  const candidates = Object.values(data.query?.pages || {}).map(page => {
+    const title = normalizeVenueSearchText(page.title);
+    const info = page.imageinfo?.[0];
+    const matchedTokens = tokens.filter(token => title.split(/\s+/).includes(token));
+    const hasViewClue = viewTerms.some(term => title.split(/\s+/).includes(term));
+    const hasStadiumClue = /\b(stadium|stadion|stadio|stade|arena|ground|football)\b/.test(title);
+    return { page, info, title, score: matchedTokens.length * 5 + Number(hasViewClue) * 2 + Number(hasStadiumClue) };
+  }).filter(item => item.info && (item.info.thumburl || item.info.url) &&
+    item.title.startsWith("file ") && item.score > 0 &&
+    tokens.every(token => item.title.split(/\s+/).includes(token)));
+  candidates.sort((a, b) => b.score - a.score);
+  const chosen = candidates[0];
+  if (!chosen) return null;
+  const info = chosen.info;
+  return {
+    title: chosen.page.title,
+    url: info.thumburl || info.url,
+    artist: info.extmetadata?.Artist?.value?.replace(/<[^>]*>/g, "") || "Auteur non indiqué",
+    license: info.extmetadata?.LicenseShortName?.value || "Licence indiquée sur Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/" + encodeURIComponent(chosen.page.title.replace(/ /g, "_"))
+  };
+}
+
 function applyStadiumBackground(career) {
   const age = Number(career?.age || 0);
   const club = career?.currentClub;
-  if (!club || age < 16) {
+  if (!club || age < 16 || !club.stadium || isTrainingVenueName(club.stadium)) {
     document.body.classList.remove("stadium-background-active");
     document.body.style.removeProperty("--stadium-background-image");
     activeStadiumBackgroundKey = "";
     return;
   }
-  const key = club.id || club.name;
+  const key = (club.id || club.name) + "|" + club.stadium;
   document.body.classList.add("stadium-background-active");
   if (activeStadiumBackgroundKey === key) return;
   activeStadiumBackgroundKey = key;
   document.body.style.removeProperty("--stadium-background-image");
   if (stadiumBackgroundCache.has(key)) {
     const cached = stadiumBackgroundCache.get(key);
-    if (cached) document.body.style.setProperty("--stadium-background-image", `url("${cached}")`);
+    if (cached) document.body.style.setProperty("--stadium-background-image", 'url("' + cached + '")');
     return;
   }
-
-  // On identifie d'abord le vrai stade du club sur Wikipédia, puis on utilise
-  // la photo principale de sa page. Le nom de la ville seul ne suffit pas :
-  // Birmingham City et Aston Villa n'ont évidemment pas le même stade.
-  const languageByCountry = {
-    France: ["fr", "stade"], England: ["en", "stadium"], Angleterre: ["en", "stadium"],
-    Italy: ["it", "stadio"], Italie: ["it", "stadio"],
-    Germany: ["de", "stadion"], Allemagne: ["de", "stadion"],
-    Spain: ["es", "estadio"], Espagne: ["es", "estadio"]
-  };
-  const countryKey = String(club.country || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-  const countryLanguage = {
-    france: ["fr", "stade"], england: ["en", "stadium"], angleterre: ["en", "stadium"],
-    italy: ["it", "stadio"], italie: ["it", "stadio"],
-    germany: ["de", "stadion"], allemagne: ["de", "stadion"],
-    spain: ["es", "estadio"], espagne: ["es", "estadio"]
-  };
-  const [wikiLanguage, stadiumWord] = countryLanguage[countryKey] || languageByCountry[club.country] || ["en", "stadium"];
-  // Certaines fiches d'équipes de jeunes indiquent leur centre d'entraînement
-  // plutôt que le terrain où l'équipe dispute ses matches : on ne le prend
-  // jamais pour le stade du club.
-  const listedVenue = String(club.stadium || "").trim();
-  const isTrainingGround = /centre d'entraînement|centre de formation|centre sportif|training ground|training centre|academy training|complexe/i.test(listedVenue);
-  const stadiumName = listedVenue && !isTrainingGround ? listedVenue : "";
-  const cityName = String(club.city || club.town || "").trim();
-  const searchTerm = stadiumName
-    ? `"${stadiumName}"`
-    : `"${club.name}" ${cityName} ${stadiumWord}`;
-  const wikiUrl = new URL(`https://${wikiLanguage}.wikipedia.org/w/api.php`);
-  wikiUrl.search = new URLSearchParams({
-    action: "query", generator: "search", gsrsearch: searchTerm,
-    gsrnamespace: "0", gsrlimit: "8", prop: "pageimages",
-    piprop: "thumbnail", pithumbsize: "1920", format: "json", origin: "*"
-  });
-
-  const findWikipediaStadiumImage = async () => {
-    const response = await fetch(wikiUrl);
-    if (!response.ok) throw new Error("Wikipedia stadium lookup failed");
-    const data = await response.json();
-    const pages = Object.values(data.query?.pages || {});
-    const stadiumTokens = String(stadiumName || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
-      .split(/[^a-z0-9]+/).filter(token => token.length > 2);
-    const stadiumTerms = ["stadium", "stadion", "stadio", "stade", "estadio", "arena", "park", "ground"];
-    const ranked = pages.map(page => {
-      const title = String(page.title || "").toLowerCase();
-      const titleMatch = stadiumTokens.filter(token => title.includes(token)).length;
-      const isStadiumArticle = stadiumTerms.some(term => title.includes(term));
-      return { page, score: titleMatch * 4 + (isStadiumArticle ? 3 : 0) };
-    }).filter(item => item.page.thumbnail?.source)
-      .sort((a, b) => b.score - a.score);
-    return ranked[0]?.page.thumbnail?.source || null;
-  };
-
-  const findCommonsFallback = async () => {
-    const query = `${stadiumName || club.name} ${cityName} football ground stadium interior stands`;
-    const url = new URL("https://commons.wikimedia.org/w/api.php");
-    url.search = new URLSearchParams({
-      action: "query", generator: "search", gsrsearch: query,
-      gsrnamespace: "6", gsrlimit: "8", prop: "imageinfo",
-      iiprop: "url", iiurlwidth: "1920", format: "json", origin: "*"
-    });
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Wikimedia Commons image lookup failed");
-    const data = await response.json();
-    const clubTokens = String(stadiumName || club.name).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
-      .split(/[^a-z0-9]+/).filter(token => token.length > 3);
-    const match = Object.values(data.query?.pages || {}).map(page => ({
-      page, title: String(page.title || "").toLowerCase(),
-      image: page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url
-    })).find(item => item.image && clubTokens.some(token => item.title.includes(token)));
-    return match?.image || null;
-  };
-
-  findWikipediaStadiumImage().catch(() => null).then(async imageUrl => {
-    if (!imageUrl) imageUrl = await findCommonsFallback().catch(() => null);
+  findVerifiedVenueImage(club.stadium, "exterior").then(result => {
+    const imageUrl = result?.url || null;
     stadiumBackgroundCache.set(key, imageUrl);
     if (activeStadiumBackgroundKey === key && imageUrl) {
-      document.body.style.setProperty("--stadium-background-image", `url("${imageUrl}")`);
+      document.body.style.setProperty("--stadium-background-image", 'url("' + imageUrl + '")');
     }
-  }).catch(() => {
-    stadiumBackgroundCache.set(key, null);
-  });
+  }).catch(() => stadiumBackgroundCache.set(key, null));
 }
 
 function loadStadiumPhotos(club) {
   const gallery = document.querySelector("#stadium-gallery");
   if (!gallery) return;
-  if (!club.stadium) {
-    gallery.innerHTML = "<h3>Stade</h3><p>Aucune photo vérifiée n’est disponible pour ce club local.</p>";
+  gallery.replaceChildren();
+  const heading = document.createElement("h3");
+  const note = document.createElement("p");
+  const venueName = String(club?.stadium || "").trim();
+  if (!venueName) {
+    heading.textContent = "Installations · " + (club?.name || "club");
+    note.textContent = "Le stade de l’équipe première n’est pas renseigné dans les données vérifiées. Aucune photo n’est affichée plutôt que de risquer une mauvaise association.";
+    gallery.append(heading, note);
     return;
   }
-  const labels = ["Extérieur", "Intérieur"];
-  const queries = [`${club.stadium} football stadium exterior`, `${club.stadium} football stadium interior stands`];
-  Promise.all(queries.map(async (query, index) => {
-    const url = new URL("https://commons.wikimedia.org/w/api.php");
-    url.search = new URLSearchParams({
-      action: "query",
-      generator: "search",
-      gsrsearch: query,
-      gsrnamespace: "6",
-      gsrlimit: "1",
-      prop: "imageinfo",
-      iiprop: "url|extmetadata",
-      iiurlwidth: "720",
-      format: "json",
-      origin: "*"
-    });
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Wikimedia Commons returned ${response.status}`);
-    const data = await response.json();
-    const file = Object.values(data.query?.pages || {})[0];
-    const info = file?.imageinfo?.[0];
-    if (!info) return { label: labels[index], info: null };
-    return {
-      label: labels[index],
-      title: file.title,
-      info,
-      artist: info.extmetadata?.Artist?.value?.replace(/<[^>]*>/g, "") || "Auteur non indiqué",
-      license: info.extmetadata?.LicenseShortName?.value || "Licence indiquée sur Wikimedia Commons"
-    };
-  })).then(results => {
+  if (isTrainingVenueName(venueName)) {
+    heading.textContent = "Centre d’entraînement · " + club.name;
+    note.textContent = venueName + ". Cette installation est identifiée comme un lieu d’entraînement ou de formation, pas comme le stade où l’équipe dispute nécessairement ses matches.";
+    gallery.append(heading, note);
+    if (club.sourceUrl) {
+      const source = document.createElement("a");
+      source.href = club.sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "Consulter la source du club";
+      gallery.appendChild(source);
+    }
+    return;
+  }
+  heading.textContent = "Stade · " + venueName;
+  note.textContent = "Recherche de photos dont le nom de fichier correspond précisément à ce stade…";
+  gallery.append(heading, note);
+  Promise.all([
+    findVerifiedVenueImage(venueName, "exterior"),
+    findVerifiedVenueImage(venueName, "interior")
+  ]).then(results => {
     gallery.replaceChildren();
-    const heading = document.createElement("h3");
-    heading.textContent = `Stade · ${club.stadium}`;
     gallery.appendChild(heading);
-    results.forEach(result => {
+    results.forEach((result, index) => {
       const card = document.createElement("div");
       card.className = "stadium-photo";
       const title = document.createElement("strong");
-      title.textContent = result.label;
+      title.textContent = index === 0 ? "Extérieur" : "Intérieur";
       card.appendChild(title);
-      if (result.info) {
+      if (result) {
         const image = document.createElement("img");
-        image.src = result.info.thumburl || result.info.url;
-        image.alt = `${result.label} du stade ${club.stadium}`;
+        image.src = result.url;
+        image.alt = title.textContent + " du stade " + venueName;
         image.loading = "lazy";
         const credit = document.createElement("small");
-        credit.textContent = `${result.title.replace(/^File:/, "")} · ${result.artist} · ${result.license}`;
+        credit.textContent = result.title.replace(/^File:/, "") + " · " + result.artist + " · " + result.license;
         const link = document.createElement("a");
-        link.href = `https://commons.wikimedia.org/wiki/${encodeURIComponent(result.title.replace(/ /g, "_"))}`;
+        link.href = result.source;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = "Source et licence";
         card.append(image, credit, link);
       } else {
         const missing = document.createElement("p");
-        missing.textContent = "Aucune photo correspondante trouvée.";
+        missing.textContent = "Aucune photo suffisamment identifiable trouvée pour cette vue.";
         card.appendChild(missing);
       }
       gallery.appendChild(card);
     });
-  }).catch(error => {
-    console.error("Impossible de charger les photos du stade.", error);
-    gallery.innerHTML = `<h3>Stade · ${escapeHtml(club.stadium)}</h3><p>Les photos ne sont pas disponibles pour le moment.</p>`;
+  }).catch(() => {
+    gallery.replaceChildren(heading);
+    const unavailable = document.createElement("p");
+    unavailable.textContent = "La recherche d’images est momentanément indisponible. Le nom du stade est conservé, sans photo non vérifiée.";
+    gallery.appendChild(unavailable);
   });
 }
 
