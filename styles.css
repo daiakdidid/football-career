@@ -1305,3 +1305,40 @@ textarea {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+
+/* End-of-career personalized jersey keepsake */
+.career-jersey-memory {
+  margin: 22px 0;
+  padding: 20px;
+  color: #f3f7f1;
+  background: linear-gradient(145deg, #172b20, #0d1b13);
+  border: 1px solid rgba(183,243,107,.28);
+  border-radius: 20px;
+}
+.career-jersey-memory h3 { color: #f3f7f1; margin: 4px 0 8px; }
+.career-jersey-memory p { color: #b6c8ba; }
+.jersey-memory-controls { display: grid; grid-template-columns: minmax(0,1fr) 100px; gap: 12px; margin: 16px 0; }
+.jersey-memory-controls label { display: grid; gap: 6px; color: #dce9dd; font-weight: 650; }
+.jersey-memory-controls select,
+.jersey-memory-controls input {
+  width: 100%; min-width: 0; padding: 11px 12px; border-radius: 10px;
+  color: #f3f7f1; background: #20382a; border: 1px solid rgba(209,232,214,.24);
+}
+.jersey-memory-preview { display: grid; justify-items: center; gap: 10px; margin: 16px 0; }
+.jersey-memory-shirt {
+  width: min(100%, 300px); min-height: 330px; padding: 30px 18px 22px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  color: #10251a; background: linear-gradient(145deg,#d9f99d,#78b84a);
+  clip-path: polygon(27% 0,40% 7%,60% 7%,73% 0,100% 22%,86% 42%,77% 35%,77% 100%,23% 100%,23% 35%,14% 42%,0 22%);
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.25));
+  text-align: center;
+}
+.jersey-memory-club { font-size: 15px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+.jersey-memory-shirt strong { font-size: 104px; line-height: 1; font-weight: 900; }
+.jersey-memory-name { font-size: 22px; font-weight: 900; letter-spacing: .08em; }
+.jersey-memory-caption { color: #c5d4c7; font-size: 13px; text-align: center; }
+@media (max-width: 420px) {
+  .career-jersey-memory { padding: 15px; }
+  .jersey-memory-shirt { width: min(100%,260px); min-height: 290px; }
+}
