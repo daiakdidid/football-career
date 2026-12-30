@@ -27,7 +27,7 @@
           const matchCount = tokens.filter(token=>title.includes(token)).length;
           const logoWord = /logo|crest|badge|emblem|escudo|wappen/.test(title);
           return {info,matchCount,logoWord,title:page.title};
-        }).filter(item=>item.info && item.matchCount >= Math.min(1,tokens.length) && item.logoWord);
+        }).filter(item=>item.info && item.matchCount >= Math.max(1,Math.ceil(tokens.length * 0.6)) && item.logoWord);
         candidates.sort((a,b)=>(b.matchCount*3+Number(b.logoWord))-(a.matchCount*3+Number(a.logoWord)));
         const chosen = candidates[0];
         if (!chosen) return null;
@@ -58,7 +58,7 @@
       image.loading = "lazy";
       image.referrerPolicy = "no-referrer";
       image.onerror = () => { image.remove(); };
-      image.title = "Source Wikimedia Commons : "+logo.title;
+      image.title = "Source Wikimedia Commons : "+logo.title+" (voir la page du fichier pour les crédits et la licence)";
       crest.replaceChildren(image);
       crest.dataset.source = logo.source;
     });
