@@ -4493,7 +4493,7 @@ function simulateSeasonScreen(careerId) {
     const before = career.player.attributes[key];
     career.player.attributes[key] = Math.max(1, Math.round((before - amount) * 10) / 10);
     const actualLoss = Math.round((before - career.player.attributes[key]) * 10) / 10;
-    if (actualLoss > 0) skillGainSummary.push(-`${actualLoss} ${skillNames[key] || key} (déclin physique lié à l'âge)`);
+    if (actualLoss > 0) skillGainSummary.push(`-${actualLoss} ${skillNames[key] || key} (déclin physique lié à l'âge)`);
   });
 
   const season = {
