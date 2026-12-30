@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.1";
+const APP_VERSION = "0.8.2";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -158,6 +158,27 @@ function randomItem(items) {
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
+function calculateSeasonInjuryRisk({ age = 18, appearances = 0, totalMatches = 1, stamina = 40, agility = 40, fatigue = 0, recovery = 0, injuryHistory = [] } = {}) {
+  const total = Math.max(1, Number(totalMatches) || 1);
+  const played = clamp(Number(appearances) || 0, 0, total);
+  if (!played) return 0;
+  const exposure = played / total;
+  const ageNumber = Math.max(5, Number(age) || 18);
+  const ageLoad = ageNumber >= 31 ? 0.004 : ageNumber >= 27 ? 0.002 : 0;
+  const recentInjury = (injuryHistory || []).reduce((mostRecent, item) => {
+    const injuryAge = Number(item.age);
+    if (!Number.isFinite(injuryAge) || injuryAge > ageNumber) return mostRecent;
+    return Math.max(mostRecent, injuryAge);
+  }, -Infinity);
+  const seasonsSinceInjury = ageNumber - recentInjury;
+  const recurrenceLoad = seasonsSinceInjury <= 1 ? 0.012 : seasonsSinceInjury <= 2 ? 0.006 : 0;
+  const fatigueLoad = Math.max(0, Number(fatigue || 0) - Number(recovery || 0)) * 0.003;
+  const staminaProtection = Math.max(0, Number(stamina || 40) - 40) * 0.00045;
+  const agilityProtection = Math.max(0, Number(agility || 40) - 40) * 0.00012;
+  return clamp(0.008 + exposure * 0.027 + ageLoad + recurrenceLoad + fatigueLoad - staminaProtection - agilityProtection, 0.008, 0.10);
+}
+window.calculateSeasonInjuryRisk = calculateSeasonInjuryRisk;
+
 
 function getQualityAttributeBonuses() {
   return {
@@ -3937,8 +3958,14 @@ function simulateSeasonScreen(careerId) {
     eventParts.push("Le club semble avoir un besoin plus marqué à ton poste. C'est une opportunité, mais tes performances restent déterminantes.");
   }
 
-  // Blessures rares : fatigue et endurance modulent le risque, sans transformer chaque saison en épisode médical.
-  const injuryRisk = clamp(0.035 + Math.max(0, effect("fatigue") - effect("recovery")) * 0.003 - Math.max(0, attributes.stamina - 40) * 0.00045 - Math.max(0, attributes.agility - 40) * 0.00012 - (traits.includes("Endurant") ? 0.006 : 0), 0.012, 0.085);
+  // Le risque suit l'exposition réelle, la charge de fatigue et les antécédents récents.
+  const injuryRisk = calculateSeasonInjuryRisk({
+    age, appearances, totalMatches: baseMatches,
+    stamina: attributes.stamina + (traits.includes("Endurant") ? 13 : 0),
+    agility: attributes.agility,
+    fatigue: effect("fatigue"), recovery: effect("recovery"),
+    injuryHistory: career.injuryHistory || []
+  });
   let injury = null;
   let missedMatches = 0;
   if (appearances > 0 && Math.random() < injuryRisk) {
