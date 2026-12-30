@@ -1413,10 +1413,8 @@ function clubSelectionScreen(careerId, firstClub = false) {
       ${topbar(firstClub ? "Premier club" : "Transfert")}
       <p class="eyebrow">${firstClub ? `Âge ${career.age} ans · premier engagement` : `À ${career.age} ans · choisis la suite`}</p>
       <h2 class="section-title">${escapeHtml(career.location?.city || career.currentClub?.city)}, ${escapeHtml(career.location?.country || career.currentClub?.country)}</h2>
-      <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Voici les décisions réellement ouvertes par ta saison : conservation, essai ou offre directe."}</p>
-      ${!firstClub && !options.length ? `<div class="event-card"><h3>Aucune proposition</h3><p>Aucun club ne t’a fait de proposition et ton club actuel ne prévoit pas de te conserver. Tu dois désormais élargir tes recherches ou tenter une démarche personnelle.</p></div>` : ""}
-${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche personnelle</h3><p>Tu peux tenter ta chance auprès de clubs référencés. Tes performances, ton temps de jeu, ton niveau, ton poste et la confiance du staff déterminent les portes qui peuvent s’ouvrir. Un essai n’est jamais une signature garantie.</p>${career.location?.country === "Angleterre" && career.age >= 16 ? `<p><strong>La pyramide anglaise :</strong> une progression est possible par paliers, de la National League North/South (D6) vers la National League (D5), la League Two (D4), la League One (D3), puis le Championship (D2). Un saut de deux divisions reste exceptionnel et réservé à une saison vraiment dominante.</p>` : ""}<div class="market-action-buttons"><button class="menu-button" data-action="market-attempt" data-scope="country">Tenter dans mon pays</button><button class="menu-button" data-action="market-attempt" data-scope="abroad">Tenter à l’étranger</button></div></div>` : ""}
-      ${career.interests.length && !firstClub ? `<p class="transfer-contacts"><strong>Contacts :</strong> ${career.interests.map(club => escapeHtml(club.name)).join(" · ")}</p>` : ""}
+      <p class="subtitle">${firstClub ? "Choisis le club où tu veux commencer." : "Les clubs intéressés par tes performances."}</p>
+      ${!firstClub && !options.length ? `<div class="event-card"><strong>Aucun intérêt pour le moment.</strong><p>Continue à performer : de nouvelles opportunités pourront arriver.</p></div>` : ""}
       <div class="club-list">
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
@@ -1425,11 +1423,7 @@ ${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche p
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
-                  <div class="club-meta">${escapeHtml(getPositionRecruitmentLabel(career, club))}</div>
-                  <div class="club-profile-note">${escapeHtml(getClubProfileDescription(career, club))}</div>
-                  ${club.stayOffer ? `<div class="club-meta">Continuité : tu conserves tes repères et ton encadrement.</div>` : club.directOffer ? `<div class="club-meta">Le club souhaite te recruter directement ; le temps de jeu reste à gagner.</div>` : club.loanOffer ? `<div class="club-meta">Prêt temporaire : retour prévu dans ton club d’origine à la fin de la saison.</div>` : `<div class="club-meta">Essai à réussir avant toute éventuelle signature.</div>`}
-                  ${Number.isFinite(Number(club.distanceKm)) ? `<div class="club-meta">Distance indicative : ${Number(club.distanceKm).toFixed(1)} km</div>` : ""}
-                  ${career.age >= 18 ? `<div class="club-meta">Niveau de l’équipe première : ${escapeHtml(getSeniorCompetitionLabel(club))}</div>` : ""}
+                  <div class="club-meta">${escapeHtml(getClubOpportunityLabel(club))}</div>
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
           </button>
@@ -4151,6 +4145,35 @@ function simulateSeasonScreen(careerId) {
         trialChance: clamp(0.28 + (rating - requiredRating) * 0.025 + playingTimeRate * 0.12 + (career.coachTrust - 50) * 0.002, 0.16, 0.78)
       }));
     });
+    // Détection internationale automatique, réservée aux saisons vraiment solides.
+    if (age >= 14 && rating >= 62 && appearances >= 8 &&
+        appearances / Math.max(1, baseMatches) >= 0.55 && starts >= 6 &&
+        career.talent >= 52 && career.coachTrust >= 50) {
+      const foreignSeen = new Set(localCandidates.map(club => club.name + "|" + club.country));
+      locations.filter(location => location.country !== career.location.country && (location.nearbyClubs || []).length)
+        .forEach(location => (location.nearbyClubs || []).forEach((details, index) => {
+          const key = details.name + "|" + location.country;
+          if (!details.name || foreignSeen.has(key) ||
+              age < (details.minAge ?? 14) || age > (details.maxAge ?? 35)) return;
+          const reputation = Number(details.reputation ?? 35);
+          const requiredRating = Math.max(62, 48 + reputation * 0.42);
+          if (rating < requiredRating) return;
+          foreignSeen.add(key);
+          const foreignClub = makeClub(details.name, location, age, index, {
+            ...details, locationPrecision: "city", clubCity: details.city || location.city,
+            contact: true, contactAge: age, reputation, internationalInterest: true,
+            trialChance: clamp(0.08 + (rating - requiredRating) * 0.012 +
+              (appearances / Math.max(1, baseMatches)) * 0.10 +
+              (career.coachTrust - 50) * 0.0015, 0.06, 0.30)
+          });
+          foreignClub.internationalInterest = true;
+          foreignClub.positionNeed = getPositionRecruitmentNeed(career, foreignClub);
+          foreignClub.directOffer = Boolean((foreignClub.professional || foreignClub.type === "professional") &&
+            age >= 17 && rating >= requiredRating + 12 &&
+            appearances / Math.max(1, baseMatches) >= 0.75 && career.coachTrust >= 60);
+          localCandidates.push(foreignClub);
+        }));
+    }
     const eligibleAcademies = (career.location.academies || []).filter(item =>
       age >= (item.minContactAge ?? 8) && age <= (item.maxContactAge ?? 17) &&
       !hasRecentAcademyContact(career, item.name, age)
@@ -4234,15 +4257,22 @@ function simulateSeasonScreen(careerId) {
           const levelFit = candidateIsLowerLevel
             ? clamp(0.72 - recruitmentPerformance * 0.16 + (rating < 42 ? 0.12 : 0), 0.55, 1.05)
             : clamp(0.72 + recruitmentPerformance * 0.58, 0.25, 1.5);
-          const contactChance = candidateIsLowerLevel
-            ? clamp(0.055 * exposure * levelFit * clamp(0.65 + playingTimeRate * 0.45, 0.55, 1.05) * clamp(0.82 + career.coachTrust / 300, 0.75, 1.15), 0.012, 0.13)
-            : clamp(0.065 * exposure * (career.talent / 60) * levelFit * clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) * clamp(0.65 + (rating - 38) / 30, 0.35, 1.3) * clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.01, 0.19);
+          const contactChance = candidate.internationalInterest
+              ? clamp(0.012 * exposure * levelFit * (career.talent / 60) *
+                clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) *
+                clamp(0.65 + (rating - 62) / 28, 0.35, 1.3) *
+                clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.003, 0.075)
+              : candidateIsLowerLevel
+                ? clamp(0.055 * exposure * levelFit * clamp(0.65 + playingTimeRate * 0.45, 0.55, 1.05) * clamp(0.82 + career.coachTrust / 300, 0.75, 1.15), 0.012, 0.13)
+                : clamp(0.065 * exposure * (career.talent / 60) * levelFit * clamp(0.55 + playingTimeRate * 0.65, 0.45, 1.1) * clamp(0.65 + (rating - 38) / 30, 0.35, 1.3) * clamp(0.82 + career.coachTrust / 280, 0.82, 1.18), 0.01, 0.19);
           if (Math.random() < contactChance) {
             career.lastAcademyContactAge = age;
             career.interests.push(candidate);
-            eventParts.push(age >= 18
-              ? `${candidate.name} t'invite à un essai avec son équipe senior après avoir suivi tes performances. Une opportunité de poursuivre ton parcours amateur dans un nouvel environnement.`
-              : `${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
+            eventParts.push(candidate.internationalInterest
+              ? `${candidate.name} (${candidate.country}) s'intéresse à toi après tes performances. Le club te propose ${candidate.directOffer ? "un recrutement" : "un essai"}.`
+              : age >= 18
+                ? `${candidate.name} t'invite à un essai avec son équipe senior après avoir suivi tes performances. Une opportunité de poursuivre ton parcours amateur dans un nouvel environnement.`
+                : `${candidate.name} te propose un essai après avoir observé tes performances. Tu restes libre de l'accepter ou de le refuser.`);
           }
         }
       }
