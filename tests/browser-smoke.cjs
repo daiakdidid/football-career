@@ -1252,7 +1252,7 @@ const { chromium } = require("playwright");
         throw new Error("Historique incomplet pour la compétence " + key);
       }
     }
-    if (!reviewText.includes("Bilan de la saison") ||
+    if (!reviewText.includes("Bilan de saison") ||
         !reviewText.includes("Matchs") || !reviewText.includes("Buts") ||
         !reviewText.includes("Passes D.") ||
         !savedCareer.seasons[0]?.developmentPath) {
