@@ -2402,14 +2402,10 @@ function renderSeasonProgressionDetail(season, career) {
 }
 function renderSeasonDecisionImpact(season) {
   const decisions = (season?.decisionChoices || []).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
-  if (!decisions.length) return '<div class="event-card season-decision-impact"><h3>Tes choix</h3><small>Aucun effet détaillé enregistré.</small></div>';
-  const labels = {control:"contrôle",technique:"technique",passing:"passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente",kicking:"jeu au pied",command:"commandement"};
+  if (!decisions.length) return '<div class="event-card season-decision-impact"><h3>Tes choix</h3><small>Aucun impact particulier à signaler.</small></div>';
   const cards = decisions.map((decision,index) => {
-    const skills = Object.keys(decision.skills || {});
-    const focus = skills.length ? skills.slice(0,3).map(key=>labels[key]||key).join(' · ') : '';
     const impact = formatImpact(decision.impact || {});
     return '<div class="decision-impact-row"><strong>Choix '+(index+1)+'</strong><span>'+escapeHtml(decision.choice||decision.title||'Choix enregistré')+'</span>'+
-      (focus ? '<small>Axes : '+escapeHtml(focus)+'</small>' : '')+
       (impact ? '<small>'+escapeHtml(impact)+'</small>' : '')+'</div>';
   }).join('');
   return '<div class="event-card season-decision-impact"><h3>Effet de tes choix</h3>'+cards+'</div>';
