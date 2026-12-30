@@ -61,6 +61,28 @@ const { chromium } = require("playwright");
       throw new Error("Les notes, le temps de jeu et les statistiques doivent peser clairement sur l'intérêt des clubs : " + JSON.stringify(recruitmentPerformanceImpact));
     }
 
+    const scoutingRecruitmentImpact = await page.evaluate(() => {
+      const career = {
+        age:17, coachTrust:60, currentClub:{reputation:30},
+        player:{position:"Milieu",attributes:{passing:65,vision:66,control:64,technique:65}},
+        seasons:[{seasonNumber:3, rating:68, appearances:18, totalTeamMatches:24, starts:13,
+          goals:3, assists:6, scoutingAssessment:{score:82}}],
+        seasonNumber:4
+      };
+      const club = {name:"Club test",reputation:42,distanceKm:12};
+      const strong = scoreRecruitmentCandidate(career,club,68);
+      career.seasons[0].scoutingAssessment.score = 35;
+      const weak = scoreRecruitmentCandidate(career,club,68);
+      career.seasons[0].scoutingAssessment = undefined;
+      const legacy = scoreRecruitmentCandidate(career,club,68);
+      return {strong,weak,legacy};
+    });
+    if (!(scoutingRecruitmentImpact.strong > scoutingRecruitmentImpact.legacy &&
+          scoutingRecruitmentImpact.legacy > scoutingRecruitmentImpact.weak) ||
+        Math.abs(scoutingRecruitmentImpact.legacy - scoutingRecruitmentImpact.strong) > 4) {
+      throw new Error("Le rapport de détection doit peser modérément dans l'intérêt des clubs et rester neutre pour les anciennes sauvegardes : " + JSON.stringify(scoutingRecruitmentImpact));
+    }
+
     const internationalScouting = await page.evaluate(() => {
       const strongCareer = { age:18, talent:50, coachTrust:65, player:{position:"Attaquant"} };
       const standoutSeason = { rating:86, appearances:20, totalTeamMatches:22, starts:16, goals:15, assists:8 };

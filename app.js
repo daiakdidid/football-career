@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.3";
+const APP_VERSION = "0.8.4";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -3493,6 +3493,10 @@ function scoreRecruitmentCandidate(career, club, playerRating) {
   const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber) ||
     career.seasons?.slice(-1)[0];
   const performanceIndex = getRecruitmentPerformanceIndex(lastSeason, career.player?.position || "Milieu");
+  // Le rapport de détection synthétise technique, décisions, tactique,
+  // régularité et comportement. Les anciennes sauvegardes sans rapport restent neutres.
+  const scoutingScore = Number(lastSeason?.scoutingAssessment?.score ?? 55);
+  const scoutingFit = clamp((scoutingScore - 55) * 0.08, -4, 4);
   // Une excellente saison rend les paliers supérieurs plus crédibles ;
   // une saison faible oriente davantage les clubs modestes vers le joueur.
   const performanceFit = step >= 4
@@ -3501,7 +3505,7 @@ function scoreRecruitmentCandidate(career, club, playerRating) {
       ? -performanceIndex * 10
       : performanceIndex * 3;
   return 100 - stepPenalty - abilityPenalty - distancePenalty - agePenalty +
-    profileBonus - squadCompetitionPenalty + recruitmentNeedBonus + performanceFit;
+    profileBonus - squadCompetitionPenalty + recruitmentNeedBonus + performanceFit + scoutingFit;
 }
 
 function chooseRecruitmentCandidate(career, candidates, playerRating) {
