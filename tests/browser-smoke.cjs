@@ -61,6 +61,28 @@ const { chromium } = require("playwright");
       throw new Error("Les notes, le temps de jeu et les statistiques doivent peser clairement sur l'intérêt des clubs : " + JSON.stringify(recruitmentPerformanceImpact));
     }
 
+    const internationalScouting = await page.evaluate(() => {
+      const strongCareer = { age:18, talent:50, coachTrust:65, player:{position:"Attaquant"} };
+      const standoutSeason = { rating:86, appearances:20, totalTeamMatches:22, starts:16, goals:15, assists:8 };
+      const lowTalentCareer = { ...strongCareer, talent:35 };
+      const weakSeason = { rating:75, appearances:8, totalTeamMatches:24, starts:3, goals:1, assists:0 };
+      return {
+        strong: getInternationalRecruitmentChance(strongCareer, standoutSeason, 86, 18),
+        lowerTalent: getInternationalRecruitmentChance(lowTalentCareer, standoutSeason, 86, 18),
+        weak: getInternationalRecruitmentChance(strongCareer, weakSeason, 75, 18),
+        tooYoung: getInternationalRecruitmentChance({ ...strongCareer, age:15 }, standoutSeason, 86, 15),
+        capped: getInternationalRecruitmentChance(strongCareer,
+          { rating:95, appearances:30, totalTeamMatches:30, starts:30, goals:28, assists:12 }, 95, 18)
+      };
+    });
+    if (!(internationalScouting.strong > 0.01 && internationalScouting.strong <= 0.045) ||
+        !(internationalScouting.lowerTalent > 0) ||
+        !(internationalScouting.lowerTalent < internationalScouting.strong) ||
+        internationalScouting.weak !== 0 || internationalScouting.tooYoung !== 0 ||
+        internationalScouting.capped !== 0.045) {
+      throw new Error("Les intérêts étrangers doivent dépendre des performances et du temps de jeu, sans exiger un potentiel exceptionnel : " + JSON.stringify(internationalScouting));
+    }
+
     const academyAgeWindows = await page.evaluate(() => ({
       tooYoung: getAcademyRecruitmentAgeFactor(7),
       firstWatch: getAcademyRecruitmentAgeFactor(8),
@@ -1220,7 +1242,16 @@ const { chromium } = require("playwright");
     await secondDecisionChoices.first().click();
     await page.getByRole("button", { name: "Simuler la saison" }).click();
 
-    await page.locator(".season-review").waitFor();
+    try {
+      await page.locator(".season-review").waitFor({ timeout: 10000 });
+    } catch (error) {
+      const diagnostic = await page.evaluate(() => ({
+        heading: document.querySelector("h1,h2")?.innerText || "",
+        body: document.body.innerText.slice(0, 1800)
+      }));
+      throw new Error("Le bilan de saison ne s'affiche pas après simulation : " +
+        JSON.stringify({ diagnostic, pageErrors }) + " | " + error.message);
+    }
     const reviewText = await page.locator(".season-review").innerText();
     const savedState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
     const savedCareer = savedState?.careers?.[0];
