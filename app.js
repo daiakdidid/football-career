@@ -1423,7 +1423,6 @@ function clubSelectionScreen(careerId, firstClub = false) {
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
-                  <div class="club-meta">${escapeHtml(getClubOpportunityLabel(club))}</div>
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
           </button>
@@ -4150,29 +4149,42 @@ function simulateSeasonScreen(careerId) {
         appearances / Math.max(1, baseMatches) >= 0.55 && starts >= 6 &&
         career.talent >= 52 && career.coachTrust >= 50) {
       const foreignSeen = new Set(localCandidates.map(club => club.name + "|" + club.country));
-      locations.filter(location => location.country !== career.location.country && (location.nearbyClubs || []).length)
-        .forEach(location => (location.nearbyClubs || []).forEach((details, index) => {
-          const key = details.name + "|" + location.country;
-          if (!details.name || foreignSeen.has(key) ||
-              age < (details.minAge ?? 14) || age > (details.maxAge ?? 35)) return;
-          const reputation = Number(details.reputation ?? 35);
-          const requiredRating = Math.max(62, 48 + reputation * 0.42);
-          if (rating < requiredRating) return;
-          foreignSeen.add(key);
-          const foreignClub = makeClub(details.name, location, age, index, {
-            ...details, locationPrecision: "city", clubCity: details.city || location.city,
-            contact: true, contactAge: age, reputation, internationalInterest: true,
-            trialChance: clamp(0.08 + (rating - requiredRating) * 0.012 +
-              (appearances / Math.max(1, baseMatches)) * 0.10 +
-              (career.coachTrust - 50) * 0.0015, 0.06, 0.30)
+      locations.filter(location => location.country !== career.location.country)
+        .forEach(location => {
+          const entries = [
+            ...getAmateurClubPool(location).map((name, index) => ({
+              name, details: location.clubDetails?.[name] || {}, index
+            })),
+            ...(location.nearbyClubs || []).map((details, index) => ({
+              name: details.name, details, index: index + 1000
+            }))
+          ];
+          entries.forEach(({ name, details, index }) => {
+            const key = name + "|" + location.country;
+            if (!name || foreignSeen.has(key) ||
+                age < (details.minAge ?? 14) || age > (details.maxAge ?? 35)) return;
+            const reputation = Number(details.reputation ?? 35);
+            const requiredRating = Math.max(62, 48 + reputation * 0.42);
+            if (rating < requiredRating) return;
+            foreignSeen.add(key);
+            const knownLocation = findKnownClubLocation(name, location.country);
+            const foreignClub = makeClub(name, location, age, index, {
+              ...details,
+              locationPrecision: details.city ? "city" : (knownLocation ? "city" : "regional"),
+              clubCity: details.city || knownLocation?.city || location.city,
+              contact: true, contactAge: age, reputation, internationalInterest: true,
+              trialChance: clamp(0.08 + (rating - requiredRating) * 0.012 +
+                (appearances / Math.max(1, baseMatches)) * 0.10 +
+                (career.coachTrust - 50) * 0.0015, 0.06, 0.30)
+            });
+            foreignClub.internationalInterest = true;
+            foreignClub.positionNeed = getPositionRecruitmentNeed(career, foreignClub);
+            foreignClub.directOffer = Boolean((foreignClub.professional || foreignClub.type === "professional") &&
+              age >= 17 && rating >= requiredRating + 12 &&
+              appearances / Math.max(1, baseMatches) >= 0.75 && career.coachTrust >= 60);
+            localCandidates.push(foreignClub);
           });
-          foreignClub.internationalInterest = true;
-          foreignClub.positionNeed = getPositionRecruitmentNeed(career, foreignClub);
-          foreignClub.directOffer = Boolean((foreignClub.professional || foreignClub.type === "professional") &&
-            age >= 17 && rating >= requiredRating + 12 &&
-            appearances / Math.max(1, baseMatches) >= 0.75 && career.coachTrust >= 60);
-          localCandidates.push(foreignClub);
-        }));
+        });
     }
     const eligibleAcademies = (career.location.academies || []).filter(item =>
       age >= (item.minContactAge ?? 8) && age <= (item.maxContactAge ?? 17) &&
