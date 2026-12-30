@@ -4981,7 +4981,7 @@ function updateCareerJerseyPreview(career) {
   preview.querySelector(".jersey-memory-club").textContent = club;
   preview.querySelector(".jersey-memory-shirt strong").textContent = number;
 }
-function downloadCareerJersey(careerId) {
+function buildCareerJerseyBlob(careerId) {
   const career = state.careers.find(item => item.id === careerId);
   if (!career) return;
   const clubs = getCareerJerseyClubs(career);
