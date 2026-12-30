@@ -1,3 +1,4 @@
+const APP_VERSION = "0.7.0";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -770,7 +771,7 @@ function topbar(title = "Zéro à Pro") {
   applyStadiumBackground(active);
   return `
     <header class="topbar">
-      <div class="brand">${escapeHtml(title)}</div>
+      <div class="brand">${escapeHtml(title)} <span class="app-version" aria-label="Version ${APP_VERSION}">v${APP_VERSION}</span></div>
       <button class="icon-button" data-action="home" aria-label="Accueil">⌂</button>
     </header>
   `;
