@@ -1242,7 +1242,16 @@ const { chromium } = require("playwright");
     await secondDecisionChoices.first().click();
     await page.getByRole("button", { name: "Simuler la saison" }).click();
 
-    await page.locator(".season-review").waitFor();
+    try {
+      await page.locator(".season-review").waitFor({ timeout: 10000 });
+    } catch (error) {
+      const diagnostic = await page.evaluate(() => ({
+        heading: document.querySelector("h1,h2")?.innerText || "",
+        body: document.body.innerText.slice(0, 1800)
+      }));
+      throw new Error("Le bilan de saison ne s'affiche pas après simulation : " +
+        JSON.stringify({ diagnostic, pageErrors }) + " | " + error.message);
+    }
     const reviewText = await page.locator(".season-review").innerText();
     const savedState = await page.evaluate(() => JSON.parse(localStorage.getItem("football-career-v1")));
     const savedCareer = savedState?.careers?.[0];
