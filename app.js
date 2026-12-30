@@ -4186,6 +4186,34 @@ function simulateSeasonScreen(careerId) {
           });
         });
     }
+    // Détection internationale automatique, rare et fondée sur une saison solide.
+    if (age >= 14 && rating >= 62 && appearances >= 8 &&
+        appearances / Math.max(1, baseMatches) >= 0.55 && starts >= 6 &&
+        career.talent >= 52 && career.coachTrust >= 50) {
+      const foreignSeen = new Set(localCandidates.map(club => club.name + "|" + club.country));
+      locations.filter(location => location.country !== career.location.country)
+        .forEach(location => (location.nearbyClubs || []).forEach((details, index) => {
+          const key = details.name + "|" + location.country;
+          if (!details.name || foreignSeen.has(key) ||
+              age < (details.minAge ?? 14) || age > (details.maxAge ?? 35)) return;
+          const reputation = Number(details.reputation ?? 35);
+          const requiredRating = Math.max(62, 48 + reputation * 0.42);
+          if (rating < requiredRating) return;
+          foreignSeen.add(key);
+          const foreignClub = makeClub(details.name, location, age, index, {
+            ...details, locationPrecision: "city", clubCity: details.city || location.city,
+            contact: true, contactAge: age, reputation, internationalInterest: true,
+            trialChance: clamp(0.08 + (rating - requiredRating) * 0.012 +
+              (appearances / Math.max(1, baseMatches)) * 0.10 +
+              (career.coachTrust - 50) * 0.0015, 0.06, 0.30)
+          });
+          foreignClub.internationalInterest = true;
+          foreignClub.directOffer = Boolean((foreignClub.professional || foreignClub.type === "professional") &&
+            age >= 17 && rating >= requiredRating + 12 &&
+            appearances / Math.max(1, baseMatches) >= 0.75 && career.coachTrust >= 60);
+          localCandidates.push(foreignClub);
+        }));
+    }
     const eligibleAcademies = (career.location.academies || []).filter(item =>
       age >= (item.minContactAge ?? 8) && age <= (item.maxContactAge ?? 17) &&
       !hasRecentAcademyContact(career, item.name, age)
