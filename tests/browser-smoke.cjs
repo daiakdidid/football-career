@@ -846,8 +846,9 @@ const { chromium } = require("playwright");
         !careerSimulationDepth.comparisonPanel.includes('Comparaison avec la saison précédente') ||
         !careerSimulationDepth.comparisonPanel.includes('+3') ||
         !careerSimulationDepth.decisionImpactPanel.includes('Effet de tes choix') ||
-        !careerSimulationDepth.decisionImpactPanel.includes('Axes : contrôle') ||
-        !careerSimulationDepth.decisionImpactPanel.includes('Mieux réagir après une erreur')) {
+        !careerSimulationDepth.decisionImpactPanel.includes('Améliorer mon contrôle') ||
+        !careerSimulationDepth.decisionImpactPanel.includes('Mieux réagir après une erreur') ||
+        careerSimulationDepth.decisionImpactPanel.includes('Axes :')) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
     }
     const academyHistoryCheck = await page.evaluate(() => {
@@ -1234,7 +1235,7 @@ const { chromium } = require("playwright");
     if (!savedCareer.seasons[0]?.decisionChoices?.[1]?.choiceId) throw new Error("Le deuxième choix n’est pas conservé dans le bilan.");
     if (savedCareer.seasons[0]?.seasonTarget && typeof savedCareer.seasons[0].seasonTarget.achieved !== "boolean") throw new Error("Le résultat de l’objectif n’est pas conservé.");
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
-    if (!reviewText.includes("Bilan de la saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
+    if (!reviewText.includes("Bilan de saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
     if (!reviewText.includes("Matchs") || !reviewText.includes("Buts") || !reviewText.includes("Passes D.")) {
       throw new Error("Le bilan compact doit afficher les trois statistiques essentielles.");
     }
@@ -1251,7 +1252,7 @@ const { chromium } = require("playwright");
         throw new Error("Historique incomplet pour la compétence " + key);
       }
     }
-    if (!reviewText.includes("Bilan de la saison") ||
+    if (!reviewText.includes("Bilan de saison") ||
         !reviewText.includes("Matchs") || !reviewText.includes("Buts") ||
         !reviewText.includes("Passes D.") ||
         !savedCareer.seasons[0]?.developmentPath) {
