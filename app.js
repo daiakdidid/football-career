@@ -2650,10 +2650,28 @@ function decisionTemplates(age, career = null) {
     if (choice.target && choice.target.type==="starts" && lowMinutes) score += 1;
     return score + Math.random()*.45;
   };
-  const rankedChoices=uniqueChoices.map(choice=>({choice,score:choicePriority(choice)})).sort((a,b)=>b.score-a.score);
+  // La seconde décision complète la première : éviter de proposer deux fois
+  // le même axe de progression au cours d'une saison.
+  const firstDecision = (career?.decisions || []).find(item =>
+    item.seasonNumber === season && item.index === 0
+  );
+  const firstSkills = new Set(Object.keys(firstDecision?.skills || {}));
+  const distinctChoices = uniqueChoices.filter(choice => {
+    const overlap = Object.keys(choice.skills || {}).filter(skill => firstSkills.has(skill)).length;
+    return overlap < 2;
+  });
+  const candidateChoices = distinctChoices.length >= 4 ? distinctChoices : uniqueChoices;
+  const rankedChoices=candidateChoices.map(choice=>({choice,score:choicePriority(choice)})).sort((a,b)=>b.score-a.score);
   const choices=rankedChoices.slice(0,4).map(item=>item.choice);
-  const secondTitle = recovering ? "Comment gérer mon retour ?" : lowMinutes ? "Comment retrouver du temps de jeu ?" : strongSeason ? "Comment confirmer mes progrès ?" : "Quel rôle veux-tu prendre cette saison ?";
-  return [training,{version:5,title:secondTitle,choices}];
+  const firstChoiceId = firstDecision?.choiceId || "";
+  const firstWasTechnical = firstChoiceId.startsWith("train-") || firstChoiceId.startsWith("keeper-");
+  const secondTitle = recovering ? "Comment gérer mon retour ?" :
+    lowMinutes ? "Comment retrouver du temps de jeu ?" :
+    strongSeason ? "Comment confirmer mes progrès ?" :
+    firstWasTechnical ? "Quel autre défi relever cette saison ?" :
+    season % 3 === 0 ? "Quelle dimension de mon jeu faire évoluer ?" :
+    "Quel rôle veux-tu prendre cette saison ?";
+  return [training,{version:6,title:secondTitle,choices}];
 }
 function getSeasonDecisionSet(career) {
   const key = String(career.seasonNumber);
@@ -2671,8 +2689,17 @@ function getSeasonDecisionSet(career) {
   const secondDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 1
   );
-  if (!secondDecisionAlreadyMade && career.decisionSets[key][1]?.version !== 5) {
-    career.decisionSets[key][1] = decisionTemplates(career.age, career)[1];
+  const firstDecisionAlreadyMadeForSeason = career.decisions.some(item =>
+    item.seasonNumber === career.seasonNumber && item.index === 0
+  );
+  if (!secondDecisionAlreadyMade && (
+    career.decisionSets[key][1]?.version !== 6 ||
+    (firstDecisionAlreadyMadeForSeason && !career.decisionSets[key][1]?.basedOnFirstChoice)
+  )) {
+    career.decisionSets[key][1] = {
+      ...decisionTemplates(career.age, career)[1],
+      basedOnFirstChoice: firstDecisionAlreadyMadeForSeason
+    };
     saveState();
   }
   return career.decisionSets[key];
