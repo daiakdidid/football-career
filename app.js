@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.0";
+const APP_VERSION = "0.8.1";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -3418,6 +3418,32 @@ function getPositionRecruitmentLabel(career, club) {
       "Poste estimé déjà bien couvert";
 }
 
+function getInternationalRecruitmentChance(career, season, rating = career?.stats?.rating, age = career?.age) {
+  const playerAge = Number(age || 0);
+  const playerRating = Number(rating || 0);
+  const appearances = Number(season?.appearances || 0);
+  const totalMatches = Math.max(1, Number(season?.totalTeamMatches || appearances || 1));
+  const participation = appearances / totalMatches;
+  const performance = getRecruitmentPerformanceIndex(season, career?.player?.position || "Milieu");
+
+  if (playerAge < 16 || playerAge > 23 || playerRating < 76 ||
+      appearances < 10 || participation < 0.45 || performance < 0.4) return 0;
+
+  const ageFactor = playerAge <= 18 ? 1 : playerAge <= 20 ? 0.82 : 0.58;
+  const ratingFactor = clamp((playerRating - 72) / 18, 0, 1.2);
+  const performanceFactor = clamp((performance - 0.35) / 0.65, 0, 1.2);
+  const playingTimeFactor = clamp((participation - 0.4) / 0.5, 0, 1);
+  const talentFactor = clamp(0.9 + (Number(career?.talent || 50) - 50) * 0.002, 0.8, 1.1);
+  const trustFactor = clamp(0.85 + Number(career?.coachTrust ?? 50) / 300, 0.85, 1.18);
+
+  return Math.round(clamp(
+    0.002 + 0.035 * ratingFactor * performanceFactor * playingTimeFactor *
+      ageFactor * talentFactor * trustFactor,
+    0.002, 0.045
+  ) * 10000) / 10000;
+}
+window.getInternationalRecruitmentChance = getInternationalRecruitmentChance;
+
 function scoreRecruitmentCandidate(career, club, playerRating) {
   const currentReputation = Number(career.currentClub?.reputation ?? 15);
   const targetReputation = Number(club.reputation ?? 15);
@@ -4369,18 +4395,25 @@ function simulateSeasonScreen(careerId) {
     }
   }
 
-  // Les sollicitations étrangères restent exceptionnelles et exigent un niveau déjà très élevé.
-  if (age >= 16 && rating >= 82 && career.talent >= 80 && !career.interests.length && Math.random() < 0.01) {
-    const abroad = locations.filter(location => location.country !== career.location.country && location.academies?.length);
-    const destination = randomItem(abroad);
-    const academy = destination && randomItem(destination.academies);
+  // Un club étranger peut repérer une saison réellement dominante, même si le potentiel
+  // théorique du joueur n'est pas exceptionnel. Le niveau, le temps de jeu et la régularité
+  // restent déterminants ; le talent n'est qu'un facteur secondaire.
+  const internationalChance = getInternationalRecruitmentChance(career, season, rating, age);
+  if (internationalChance > 0 && !career.interests.length && Math.random() < internationalChance) {
+    const abroad = locations.filter(location =>
+      location.country !== career.location.country && location.academies?.length
+    );
+    const destination = abroad.length ? randomItem(abroad) : null;
+    const academy = destination?.academies?.length ? randomItem(destination.academies) : null;
     if (academy) {
       const offer = makeClub(academy.name, destination, age, 0, {
-        type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
-        reputation: 82, contact: true, contactAge: age
+        type: "academy", academy: true, recruitmentType: "training-center",
+        trainingCenterAccredited: true, stadium: academy.stadium, level: academy.level,
+        reputation: 82, contact: true, contactAge: age,
+        internationalInterest: true
       });
       career.interests.push(offer);
-      eventParts.push(`${offer.name} (${destination.country}) prend contact après tes performances.`);
+      eventParts.push(offer.name + " (" + destination.country + ") t'invite à un essai après une saison remarquée.");
     }
   }
 
