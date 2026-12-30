@@ -675,6 +675,23 @@ const { chromium } = require("playwright");
       throw new Error("Le rôle actuel doit refléter les titularisations et le temps de jeu du club actuel : " + JSON.stringify(squadRoleChecks));
     }
 
+    const ageRelatedDeclineChecks = await page.evaluate(() => {
+      const young = calculateAgeRelatedDecline({ age: 22, position: "Attaquant", appearances: 24, totalMatches: 24 });
+      const veteran = calculateAgeRelatedDecline({ age: 34, position: "Attaquant", appearances: 24, totalMatches: 24 });
+      const lowExposure = calculateAgeRelatedDecline({ age: 34, position: "Attaquant", appearances: 6, totalMatches: 24 });
+      const older = calculateAgeRelatedDecline({ age: 37, position: "Attaquant", appearances: 24, totalMatches: 24 });
+      const goalkeeper = calculateAgeRelatedDecline({ age: 35, position: "Gardien", appearances: 24, totalMatches: 24 });
+      return { young, veteran, lowExposure, older, goalkeeper };
+    });
+    if (Object.keys(ageRelatedDeclineChecks.young).length !== 0 ||
+        !(ageRelatedDeclineChecks.veteran.pace > 0) ||
+        !(ageRelatedDeclineChecks.older.pace > ageRelatedDeclineChecks.veteran.pace) ||
+        !(ageRelatedDeclineChecks.lowExposure.pace < ageRelatedDeclineChecks.veteran.pace) ||
+        ageRelatedDeclineChecks.goalkeeper.reflexes <= 0 ||
+        ageRelatedDeclineChecks.goalkeeper.pace !== undefined) {
+      throw new Error("Le déclin physique doit être progressif, dépendre de l'exposition et respecter le poste : " + JSON.stringify(ageRelatedDeclineChecks));
+    }
+
     const injuryRiskChecks = await page.evaluate(() => ({
       noExposure: calculateSeasonInjuryRisk({ age: 20, appearances: 0, totalMatches: 24 }),
       lowExposure: calculateSeasonInjuryRisk({ age: 20, appearances: 5, totalMatches: 24 }),
