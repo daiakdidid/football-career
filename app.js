@@ -1155,6 +1155,7 @@ function makeClub(name, location, age, index = 0, extras = {}) {
   const leagueStatus = leagueInfo?.status || "";
   const inferredProfessional = /professionnel/i.test(leagueStatus) && !/non professionnel/i.test(leagueStatus);
   const academyListed = (location.academies || []).some(academy => academy.name === name);
+  const venueInfo = gameData.venueDirectory?.[name] || {};
   return {
     id: crypto.randomUUID(),
     name,
@@ -1167,7 +1168,10 @@ function makeClub(name, location, age, index = 0, extras = {}) {
     type: extras.type || (extras.professional || inferredProfessional ? "professional" : "amateur"),
     professional: Boolean(extras.professional || extras.type === "professional" || inferredProfessional),
     academy: Boolean(extras.academy || academyListed),
-    stadium: extras.stadium || null,
+    stadium: extras.stadium || venueInfo.stadium || null,
+    stadiumAddress: extras.stadiumAddress || venueInfo.stadiumAddress || null,
+    stadiumSourceUrl: extras.stadiumSourceUrl || venueInfo.venueSource || null,
+    venueType: extras.venueType || venueInfo.venueType || null,
     address: extras.address || null,
     distanceKm: extras.distanceKm ?? null,
     sourceUrl: extras.source || null,
@@ -2949,7 +2953,11 @@ function renderSeasonMatchdayAtmosphere(season, career) {
   }
   if (season.injury) dressingRoom += ' La blessure a aussi perturbé ta préparation et ta présence dans le groupe.';
   const competition = age >= 18 ? (season.seniorCompetition || season.level || 'Compétition senior') : (career.currentClub?.youthCompetition || season.level || 'Compétition de jeunes');
-  const venue = age >= 16 && career.currentClub?.stadium ? '<p class="matchday-venue">Ton cadre : ' + escapeHtml(career.currentClub.stadium) + ' · ' + escapeHtml(club) + '</p>' : '';
+  const venue = age >= 16 && career.currentClub?.stadium && career.currentClub?.venueType === "match"
+    ? '<p class="matchday-venue">Stade des matchs : <strong>' + escapeHtml(career.currentClub.stadium) + '</strong> · ' + escapeHtml(club) +
+      (career.currentClub.stadiumAddress ? '<br><small>' + escapeHtml(career.currentClub.stadiumAddress) + '</small>' : '') +
+      (career.currentClub.stadiumSourceUrl ? '<br><a href="' + escapeHtml(career.currentClub.stadiumSourceUrl) + '" target="_blank" rel="noopener noreferrer">Source de l’enceinte</a>' : '') + '</p>'
+    : '';
   return '<section class="event-card matchday-atmosphere"><div class="matchday-kicker">LES JOURS DE MATCH</div><h3>Dans le vestiaire de ' + escapeHtml(club) + '</h3><p class="matchday-competition">' + escapeHtml(competition) + '</p><p>' + escapeHtml(dressingRoom) + '</p><p>' + escapeHtml(matchday) + '</p><p class="matchday-role"><strong>' + escapeHtml(name) + '</strong> · ' + escapeHtml(season.squadRole || 'Rôle non renseigné') + '</p>' + venue + '<p class="matchday-note">Bilan de saison agrégé : aucune affiche ni aucun score individuel n’est inventé.</p></section>';
 }
 window.renderSeasonMatchdayAtmosphere = renderSeasonMatchdayAtmosphere;
