@@ -654,6 +654,27 @@ const { chromium } = require("playwright");
         pathwayChecks.injuryRecovery !== "Reprise à gérer après blessure") {
       throw new Error("Les trajectoires de formation ne distinguent pas correctement les situations sportives : " + JSON.stringify(pathwayChecks));
     }
+    const squadRoleChecks = await page.evaluate(() => ({
+      undisputed: getSquadRoleFromStats(23, 20, 24),
+      regular: getSquadRoleFromStats(20, 14, 24),
+      rotation: getSquadRoleFromStats(12, 5, 24),
+      substitute: getSquadRoleFromStats(3, 0, 24),
+      currentClubOnly: getCurrentSquadRole({
+        currentClub: { id: "club-b", name: "Club B" },
+        seasons: [
+          { clubId: "club-a", clubName: "Club A", appearances: 22, starts: 20, totalTeamMatches: 24 },
+          { clubId: "club-b", clubName: "Club B", appearances: 12, starts: 5, totalTeamMatches: 24 }
+        ]
+      })
+    }));
+    if (squadRoleChecks.undisputed !== "Titulaire indiscutable" ||
+        squadRoleChecks.regular !== "Titulaire régulier" ||
+        squadRoleChecks.rotation !== "Rotation" ||
+        squadRoleChecks.substitute !== "Remplaçant" ||
+        squadRoleChecks.currentClubOnly !== "Rotation") {
+      throw new Error("Le rôle actuel doit refléter les titularisations et le temps de jeu du club actuel : " + JSON.stringify(squadRoleChecks));
+    }
+
     if (!(recruitmentScores.realistic > recruitmentScores.distantLeap) ||
         !(recruitmentScores.nearbyStep > recruitmentScores.realistic)) {
       throw new Error("Le classement des sollicitations ne privilégie pas un palier sportif et géographique cohérent.");
