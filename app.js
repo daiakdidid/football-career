@@ -1421,7 +1421,7 @@ ${!firstClub ? `<div class="event-card market-actions"><h3>Faire une démarche p
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             ${firstClub
-              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong><span class="first-club-location">${escapeHtml(getFirstClubLocationLabel(club, career))}</span><span class="club-profile-note">${escapeHtml(getClubProfileDescription(career, club))}</span></span>`
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
