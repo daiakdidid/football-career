@@ -846,8 +846,9 @@ const { chromium } = require("playwright");
         !careerSimulationDepth.comparisonPanel.includes('Comparaison avec la saison précédente') ||
         !careerSimulationDepth.comparisonPanel.includes('+3') ||
         !careerSimulationDepth.decisionImpactPanel.includes('Effet de tes choix') ||
-        !careerSimulationDepth.decisionImpactPanel.includes('Axes : contrôle') ||
-        !careerSimulationDepth.decisionImpactPanel.includes('Mieux réagir après une erreur')) {
+        !careerSimulationDepth.decisionImpactPanel.includes('Améliorer mon contrôle') ||
+        !careerSimulationDepth.decisionImpactPanel.includes('Mieux réagir après une erreur') ||
+        careerSimulationDepth.decisionImpactPanel.includes('Axes :')) {
       throw new Error('La concurrence doit persister entre les saisons et les recruteurs doivent évaluer technique, décisions et régularité : ' + JSON.stringify(careerSimulationDepth));
     }
     const academyHistoryCheck = await page.evaluate(() => {
