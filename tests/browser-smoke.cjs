@@ -655,28 +655,6 @@ const { chromium } = require("playwright");
       throw new Error("Les trajectoires de formation ne distinguent pas correctement les situations sportives : " + JSON.stringify(pathwayChecks));
     }
     const squadRoleChecks = await page.evaluate(() => ({
-      undisputed: getSquadRoleFromStats(22, 20, 24),
-      regular: getSquadRoleFromStats(16, 11, 24),
-      rotation: getSquadRoleFromStats(9, 3, 24),
-      substitute: getSquadRoleFromStats(3, 1, 24),
-      noAppearances: getSquadRoleFromStats(0, 0, 24),
-      currentClub: getCurrentSquadRole({
-        currentClub: { id: "club-current", name: "Club actuel" },
-        seasons: [
-          { clubId: "club-old", clubName: "Ancien club", appearances: 24, starts: 24, totalTeamMatches: 24 },
-          { clubId: "club-current", clubName: "Club actuel", appearances: 12, starts: 8, totalTeamMatches: 24 }
-        ]
-      })
-    }));
-    if (squadRoleChecks.undisputed !== "Titulaire indiscutable" ||
-        squadRoleChecks.regular !== "Titulaire régulier" ||
-        squadRoleChecks.rotation !== "Rotation" ||
-        squadRoleChecks.substitute !== "Remplaçant" ||
-        squadRoleChecks.noAppearances !== "Remplaçant" ||
-        squadRoleChecks.currentClub !== "Titulaire régulier") {
-      throw new Error("Le rôle actuel doit refléter les matchs et titularisations du joueur dans son club actuel : " + JSON.stringify(squadRoleChecks));
-    }
-    const squadRoleChecks = await page.evaluate(() => ({
       undisputed: getSquadRoleFromStats(23, 20, 24),
       regular: getSquadRoleFromStats(20, 14, 24),
       rotation: getSquadRoleFromStats(12, 5, 24),
