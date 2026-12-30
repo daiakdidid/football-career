@@ -2144,7 +2144,7 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:playerName,line:"C'est frustrant de regarder les autres jouer. Mais je préfère revenir correctement plutôt que rechuter."},
         {speaker:"Préparateur",line:"On va augmenter la charge progressivement. La première victoire, c'est de pouvoir enchaîner les séances."}
       ]});
-      if (previous.squadRole === "Hors rotation" || (previous.appearances || 0) <= 4) scenes.push({id:"fight-for-minutes-" + previous.seasonNumber,priority:true,lines:[
+      if (["Hors rotation", "Remplaçant", "Remplaçant / rotation limitée"].includes(previous.squadRole) || (previous.appearances || 0) <= 4) scenes.push({id:"fight-for-minutes-" + previous.seasonNumber,priority:true,lines:[
         {speaker:"Entraîneur",line:"Tu as peu joué. Je ne vais pas te promettre une place, mais je peux te dire ce qui bloque : régularité, intensité et compréhension du rôle."},
         {speaker:playerName,line:"Je veux une chance, mais je comprends que je dois d'abord te donner des raisons de me sélectionner."},
         {speaker:"Entraîneur",line:"Alors on fixe un objectif concret à l'entraînement. La concurrence ne disparaîtra pas, mais tu peux changer ta place dans le groupe."}
@@ -2937,44 +2937,34 @@ function formatImpact(impact) {
   ).join(" · ");
 }
 
-function renderSeasonMatchdayAtmosphere(season, career) {
-  if (!season || !career) return '';
-  const age = Number(season.age || career.age || 0);
-  const name = career.player?.firstName || 'Le joueur';
-  const club = season.clubName || career.currentClub?.name || 'ton club';
-  const appearances = Number(season.appearances || 0);
-  const starts = Number(season.starts || 0);
-  const total = Math.max(1, Number(season.totalTeamMatches || appearances || 1));
-  const participation = appearances / total;
-  const starterShare = starts / Math.max(1, appearances);
-  let dressingRoom = '';
-  let matchday = '';
-  if (age <= 10) {
-    dressingRoom = appearances ? 'Dans le vestiaire, les éducateurs rappellent les consignes simples : prendre du plaisir, regarder autour de soi et jouer avec les autres.' : 'Tu observes encore beaucoup depuis le bord du terrain. Les éducateurs privilégient ton apprentissage.';
-    matchday = appearances ? 'Tu as participé à ' + appearances + ' rencontre(s) sur ' + total + '. À cet âge, les expériences vécues comptent plus que le résultat.' : 'Aucune apparition cette saison. Il faut continuer à apprendre et gagner progressivement la confiance des éducateurs.';
-  } else if (!appearances) {
-    dressingRoom = 'Tu as souvent préparé les rencontres avec le groupe sans entrer sur le terrain. La concurrence et les choix du staff ont limité tes occasions.';
-    matchday = 'Aucune apparition sur les ' + total + ' rencontres comptabilisées. Le prochain objectif est d’obtenir une première opportunité.';
-  } else if (starterShare >= 0.65 && participation >= 0.55) {
-    dressingRoom = 'Tu fais régulièrement partie du onze de départ. Le rituel d’avant-match devient familier, mais chaque titularisation reste à confirmer.';
-    matchday = 'Tu as débuté ' + starts + ' rencontre(s) et participé à ' + appearances + ' sur ' + total + '. Tu as pris une place importante.';
-  } else if (participation >= 0.35) {
-    dressingRoom = 'Tu alternes entre titularisations et entrées en jeu. Tu dois rester prêt, même lorsque tu ne débutes pas.';
-    matchday = 'Tu as participé à ' + appearances + ' rencontre(s), dont ' + starts + ' comme titulaire. Ton rôle reste à consolider.';
-  } else {
-    dressingRoom = 'Tu dois souvent patienter avant d’avoir une occasion. Le staff attend de voir ce que tu peux apporter lorsque ton nom est appelé.';
-    matchday = 'Tu as disputé ' + appearances + ' rencontre(s) sur ' + total + '. Le temps de jeu reste limité et la concurrence est réelle.';
-  }
-  if (season.injury) dressingRoom += ' La blessure a aussi perturbé ta préparation et ta présence dans le groupe.';
-  const competition = age >= 18 ? (season.seniorCompetition || season.level || 'Compétition senior') : (career.currentClub?.youthCompetition || season.level || 'Compétition de jeunes');
-  const venue = age >= 16 && career.currentClub?.stadium && career.currentClub?.venueType === "match"
-    ? '<p class="matchday-venue">Stade des matchs : <strong>' + escapeHtml(career.currentClub.stadium) + '</strong> · ' + escapeHtml(club) +
-      (career.currentClub.stadiumAddress ? '<br><small>' + escapeHtml(career.currentClub.stadiumAddress) + '</small>' : '') +
-      (career.currentClub.stadiumSourceUrl ? '<br><a href="' + escapeHtml(career.currentClub.stadiumSourceUrl) + '" target="_blank" rel="noopener noreferrer">Source de l’enceinte</a>' : '') + '</p>'
-    : '';
-  return '<section class="event-card matchday-atmosphere"><div class="matchday-kicker">LES JOURS DE MATCH</div><h3>Dans le vestiaire de ' + escapeHtml(club) + '</h3><p class="matchday-competition">' + escapeHtml(competition) + '</p><p>' + escapeHtml(dressingRoom) + '</p><p>' + escapeHtml(matchday) + '</p><p class="matchday-role"><strong>' + escapeHtml(name) + '</strong> · ' + escapeHtml(season.squadRole || 'Rôle non renseigné') + '</p>' + venue + '<p class="matchday-note">Bilan de saison agrégé : aucune affiche ni aucun score individuel n’est inventé.</p></section>';
+function getSquadRoleFromStats(appearances, starts, totalTeamMatches) {
+  const played = Math.max(0, Number(appearances || 0));
+  const started = Math.max(0, Number(starts || 0));
+  const total = Math.max(1, Number(totalTeamMatches || played || 1));
+  if (!played) return "Remplaçant";
+  const participation = played / total;
+  const starterShare = started / played;
+  if (starterShare >= 0.78 && participation >= 0.70) return "Titulaire indiscutable";
+  if (starterShare >= 0.58 && participation >= 0.50) return "Titulaire régulier";
+  if (participation >= 0.22) return "Rotation";
+  return "Remplaçant";
 }
-window.renderSeasonMatchdayAtmosphere = renderSeasonMatchdayAtmosphere;
+window.getSquadRoleFromStats = getSquadRoleFromStats;
+
+function getCurrentSquadRole(career) {
+  const club = career?.currentClub || {};
+  const seasons = career?.seasons || [];
+  const currentClubSeasons = seasons.filter(season => {
+    if (club.id && season.clubId) return season.clubId === club.id;
+    return Boolean(club.name && season.clubName === club.name);
+  });
+  const latest = currentClubSeasons[currentClubSeasons.length - 1];
+  return latest
+    ? getSquadRoleFromStats(latest.appearances, latest.starts, latest.totalTeamMatches)
+    : "Remplaçant";
+}
+window.getCurrentSquadRole = getCurrentSquadRole;
+
 function ensureCareerRivals(career) {
   career.rivals ||= [];
   if (Number(career.age || 0) < 8) return career.rivals;
@@ -3904,8 +3894,8 @@ function simulateSeasonScreen(careerId) {
   const positionCompetitionPressure = clamp((58 - clubPositionNeed) / 180, -0.08, 0.20);
   const squadLevelGap = clamp((clubReputation - ratingBefore) / 120, -0.12, 0.18);
   const previousRolePenalty = previousSeason
-    ? previousSeason.squadRole === "Hors rotation" ? 0.035
-      : previousSeason.squadRole === "Remplaçant / rotation limitée" ? 0.018 : 0
+    ? ["Hors rotation", "Remplaçant"].includes(previousSeason.squadRole) ? 0.035
+      : ["Remplaçant / rotation limitée", "Rotation"].includes(previousSeason.squadRole) ? 0.018 : 0
     : 0;
   const clubEnvironment = getClubDevelopmentEnvironment(career.currentClub);
   const recentFormAdjustment = previousSeason
@@ -4472,9 +4462,7 @@ function simulateSeasonScreen(careerId) {
     totalTeamMatches: baseMatches,
     appearances,
     starts,
-    squadRole: appearances === 0 ? "Hors rotation" :
-      starts / Math.max(1, appearances) >= 0.68 && appearances / baseMatches >= 0.62 ? "Titulaire régulier" :
-      starts / Math.max(1, appearances) >= 0.42 ? "Rotation" : "Remplaçant / rotation limitée",
+    squadRole: getSquadRoleFromStats(appearances, starts, baseMatches),
     competitionPressure: Math.round(competitionPressure * 100),
     positionCompetitionPressure: Math.round(positionCompetitionPressure * 100),
     positionNeedEstimate: clubPositionNeed,
@@ -5166,7 +5154,7 @@ function careerOverviewScreen(careerId) {
           </article>`).join("")}</div>` : `<p class="career-empty-state">Ton histoire commence ici. Tes saisons et tes clubs apparaîtront dans cette rubrique.</p>`}
       </section>
       ${milestones.length ? `<section class="career-highlights-section"><h3>Temps forts personnels</h3><ul>${milestones.map(season => `<li><strong>${escapeHtml(season.clubName)}</strong> · ${escapeHtml(season.year)} : meilleure note de ${season.rating}/100.</li>`).join("")}</ul></section>` : ""}
-      <section class="career-current-status"><h3>Situation actuelle</h3><p><strong>${escapeHtml(career.currentClub?.name || "Sans club")}</strong> · ${escapeHtml(status)} · Confiance du staff : ${trustLabel.toLowerCase()}.</p></section>
+      <section class="career-current-status"><h3>Situation actuelle</h3><p><strong>${escapeHtml(career.currentClub?.name || "Sans club")}</strong> · ${escapeHtml(status)} · Rôle actuel : <strong>${escapeHtml(getCurrentSquadRole(career))}</strong> · Confiance du staff : ${trustLabel.toLowerCase()}.</p></section>
       <details class="career-details"><summary>Voir mes qualités et ma progression</summary>
         ${renderAttributePanel(career)}
         ${latestSeason ? renderSeasonAttributeProgression(latestSeason) : ""}
