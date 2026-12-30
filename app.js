@@ -3296,28 +3296,31 @@ function seasonResultScreen(careerId, decisionIndex) {
       ${topbar("Conséquences")}
       <p class="eyebrow">Âge ${decision.age} ans · ${escapeHtml(decision.club)} · choix ${decisionIndex + 1}/2</p>
       <h2 class="section-title">${escapeHtml(decision.choice)}</h2>
-      <div class="consequence choice-impact"><strong>Impact du choix</strong><span>${escapeHtml(formatImpact(decision.impact))}</span></div>
+      <div class="consequence choice-impact consequence-choice-impact">
+        <strong>Impact</strong>
+        <span>${escapeHtml(formatImpact(decision.impact) || "Effet intégré à ta progression.")}</span>
+      </div>
       ${hasSeason ? `
         <div class="event-card season-review compact-review consequence-review">
-          <h3>Bilan de la saison</h3>
+          <div class="consequence-section-heading"><h3>Bilan de saison</h3><span>${escapeHtml(lastSeason.squadRole || "Effectif")}</span></div>
           <div class="review-stats consequence-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
             <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
           </div>
-          <p class="review-role">${escapeHtml(lastSeason.squadRole || "Rôle non renseigné")} · ${lastSeason.starts} titularisations · Note ${lastSeason.rating}/100</p>
+          <p class="review-role">${lastSeason.starts} titularisations · Note moyenne ${lastSeason.rating}/100</p>
           ${renderSeasonDecisionImpact(lastSeason)}
         </div>
         <div class="event-card end-season-market compact-market">
-          <h3>Pour la suite</h3>
+          <h3>Prochaine étape</h3>
           <p>${!marketDecision
-            ? "Décision du club non renseignée."
+            ? "Situation du club non précisée."
             : marketDecision.stayAvailable === false
-              ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne souhaite pas te conserver.`
-              : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te conserver.`}</p>
+              ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne te conserve pas.`
+              : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te garder.`}</p>
           ${marketOffers.length
-            ? marketOffers.map(offer => `<p class="review-role"><strong>${escapeHtml(offer.name)}</strong> · ${escapeHtml(offer.directOffer ? "Offre directe" : offer.loanOffer ? "Prêt" : offer.academy ? "Essai en centre de formation" : "Essai")}</p>`).join("")
-            : `<small>Aucune autre proposition cette saison.</small>`}
+            ? `<div class="consequence-offers">${marketOffers.map(offer => `<div class="consequence-offer"><strong>${escapeHtml(offer.name)}</strong><span>${escapeHtml(offer.directOffer ? "Offre" : offer.loanOffer ? "Prêt" : offer.academy ? "Essai · centre de formation" : "Essai")}</span></div>`).join("")}</div>`
+            : `<small>Aucune proposition extérieure.</small>`}
         </div>
       ` : ""}
       ${completedBoth && !hasSeason
