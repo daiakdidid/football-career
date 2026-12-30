@@ -4522,6 +4522,7 @@ async function findVerifiedVenueImage(venueName, view = "exterior") {
     return { page, info, title, score: matchedTokens.length * 5 + Number(hasViewClue) * 2 + Number(hasStadiumClue) };
   }).filter(item => item.info && (item.info.thumburl || item.info.url) &&
     item.title.startsWith("file ") && item.score > 0 &&
+    viewTerms.some(term => item.title.split(/\s+/).includes(term)) &&
     tokens.every(token => item.title.split(/\s+/).includes(token)));
   candidates.sort((a, b) => b.score - a.score);
   const chosen = candidates[0];
