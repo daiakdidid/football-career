@@ -4398,7 +4398,9 @@ function simulateSeasonScreen(careerId) {
   // Un club étranger peut repérer une saison réellement dominante, même si le potentiel
   // théorique du joueur n'est pas exceptionnel. Le niveau, le temps de jeu et la régularité
   // restent déterminants ; le talent n'est qu'un facteur secondaire.
-  const internationalChance = getInternationalRecruitmentChance(career, season, rating, age);
+  const internationalChance = getInternationalRecruitmentChance(career, {
+    rating, appearances, totalTeamMatches: baseMatches, starts, goals, assists
+  }, rating, age);
   if (internationalChance > 0 && !career.interests.length && Math.random() < internationalChance) {
     const abroad = locations.filter(location =>
       location.country !== career.location.country && location.academies?.length
