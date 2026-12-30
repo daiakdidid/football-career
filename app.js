@@ -172,10 +172,11 @@ function calculateSeasonInjuryRisk({ age = 18, appearances = 0, totalMatches = 1
   }, -Infinity);
   const seasonsSinceInjury = ageNumber - recentInjury;
   const recurrenceLoad = seasonsSinceInjury <= 1 ? 0.012 : seasonsSinceInjury <= 2 ? 0.006 : 0;
-  const fatigueLoad = Math.max(0, Number(fatigue || 0) - Number(recovery || 0)) * 0.003;
+  const fatigueLoad = Math.max(0, Number(fatigue || 0)) * 0.003;
+  const recoveryProtection = Math.max(0, Number(recovery || 0)) * 0.0015;
   const staminaProtection = Math.max(0, Number(stamina || 40) - 40) * 0.00045;
   const agilityProtection = Math.max(0, Number(agility || 40) - 40) * 0.00012;
-  return clamp(0.008 + exposure * 0.027 + ageLoad + recurrenceLoad + fatigueLoad - staminaProtection - agilityProtection, 0.008, 0.10);
+  return clamp(0.008 + exposure * 0.027 + ageLoad + recurrenceLoad + fatigueLoad - recoveryProtection - staminaProtection - agilityProtection, 0.008, 0.10);
 }
 window.calculateSeasonInjuryRisk = calculateSeasonInjuryRisk;
 
