@@ -816,11 +816,11 @@ const { chromium } = require("playwright");
     if (!careerSimulationDepth.scoutingPanel.includes('Ton rapport de détection') || !careerSimulationDepth.scoutingPanel.includes('Compréhension tactique') || !careerSimulationDepth.scoutingPanel.includes('Attitude et fiabilité') || !careerSimulationDepth.scoutingPanel.includes('Ce que cela change concrètement') || !careerSimulationDepth.scoutingPanel.includes('17 buts') || !careerSimulationDepth.scoutingPanel.includes('ne compense pas automatiquement')) {
       throw new Error("Le rapport de détection visible doit détailler les cinq dimensions du joueur.");
     }
-    if (careerSimulationDepth.rivals.length !== 2 || careerSimulationDepth.persistentCount !== 2 ||
-        careerSimulationDepth.historyLengths.some(length => length !== 2) ||
+    if (careerSimulationDepth.rivals.length !== 5 || careerSimulationDepth.persistentCount !== 5 ||
+        careerSimulationDepth.historyLengths.length !== 5 || careerSimulationDepth.historyLengths.some(length => length !== 2) ||
         !careerSimulationDepth.rendered.includes('Adam Nielsen') || !careerSimulationDepth.rendered.includes('Emil Larsen') ||
         !['Profil convaincant', 'À suivre', 'Encore irrégulier', 'Niveau insuffisant pour cette détection'].includes(careerSimulationDepth.assessment.verdict) ||
-        careerSimulationDepth.secondSeason.length !== 2 ||
+        careerSimulationDepth.secondSeason.length !== 5 ||
         !careerSimulationDepth.englishNames.includes('Ethan Walker') ||
         careerSimulationDepth.olderGrowth > 1.5 ||
         careerSimulationDepth.weakTechnicalAssessment.score >= careerSimulationDepth.strongAssessment.score ||
