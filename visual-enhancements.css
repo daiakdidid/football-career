@@ -127,3 +127,29 @@ body { background: radial-gradient(ellipse at 50% -10%, #1c3c29 0, #0b1b13 42%, 
   text-decoration:underline;
   text-underline-offset:3px;
 }
+
+
+/* Effectifs simulés : fiches comparatives lisibles et compactes. */
+.rival-comparison .review-stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:9px;
+  margin:12px 0;
+}
+.rival-player-card {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+}
+.rival-player-card strong { color:var(--text); font-size:13px; }
+.rival-player-card small { color:var(--muted); line-height:1.35; font-size:11px; }
+.rival-comparison > small { display:block; color:var(--muted); line-height:1.45; margin-top:10px; }
+@media (max-width:380px) {
+  .rival-comparison .review-stats { grid-template-columns:1fr 1fr; }
+  .rival-player-card { padding:9px; }
+}
