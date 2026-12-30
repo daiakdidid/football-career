@@ -4,6 +4,10 @@ Application web statique de simulation de carrière footballistique, responsive 
 
 Tes choix influencent ton destin : tu peux devenir une star, signer professionnel, intégrer un centre de formation ou rester amateur. Bonne chance !
 
+## Version
+
+Version actuelle de l'application : **0.8.0** (voir `APP_VERSION` dans `app.js`).
+
 ## Fonctionnalités
 
 - Création du joueur avec âge de départ, poste choisi ou confié au coach, pied fort et deux atouts maximum
