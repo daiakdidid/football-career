@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.2";
+const APP_VERSION = "0.8.3";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -359,6 +359,22 @@ function getMatchExperienceLearning(career, appearances, starts, totalMatches, r
   return Object.fromEntries((focusByPosition[position] || focusByPosition["Milieu"]).map(key => [key, amount]));
 }
 window.getMatchExperienceLearning = getMatchExperienceLearning;
+
+function calculateAgeRelatedDecline({ age = 18, position = "Milieu", appearances = 0, totalMatches = 1 } = {}) {
+  const ageNumber = Math.max(5, Number(age) || 18);
+  const total = Math.max(1, Number(totalMatches) || 1);
+  const exposure = clamp((Number(appearances) || 0) / total, 0, 1);
+  if (ageNumber < (position === "Gardien" ? 34 : 30) || exposure <= 0) return {};
+  const baseDecline = ageNumber >= 36 ? 0.28 : ageNumber >= 33 ? 0.18 : 0.12;
+  const exposureFactor = 0.65 + exposure * 0.35;
+  const decline = Math.round(baseDecline * exposureFactor * 10) / 10;
+  if (decline <= 0) return {};
+  const physicalAttributes = position === "Gardien"
+    ? ["agility", "reflexes", "diving"]
+    : ["pace", "acceleration", "agility", "stamina", "power"];
+  return Object.fromEntries(physicalAttributes.map(key => [key, decline]));
+}
+window.calculateAgeRelatedDecline = calculateAgeRelatedDecline;
 
 function getYouthOpenGameFactor(age) {
   const ageNumber = Math.max(5, Number(age) || 5);
@@ -4469,6 +4485,17 @@ function simulateSeasonScreen(careerId) {
     }
   });
 
+  const ageRelatedDecline = calculateAgeRelatedDecline({
+    age, position, appearances, totalMatches: baseMatches
+  });
+  Object.entries(ageRelatedDecline).forEach(([key, amount]) => {
+    if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
+    const before = career.player.attributes[key];
+    career.player.attributes[key] = Math.max(1, Math.round((before - amount) * 10) / 10);
+    const actualLoss = Math.round((before - career.player.attributes[key]) * 10) / 10;
+    if (actualLoss > 0) skillGainSummary.push(`-${actualLoss} ${skillNames[key] || key} (déclin physique lié à l'âge)`);
+  });
+
   const season = {
     rivalSnapshots: [],
     scoutingAssessment: null,
@@ -4500,6 +4527,7 @@ function simulateSeasonScreen(careerId) {
     substitutes,
     injury: injury ? { ...injury, missedMatches } : null,
     missedMatches,
+    ageRelatedDecline: { ...ageRelatedDecline },
     goals,
     assists,
     expectedGoals: Math.round(expectedGoals * 100) / 100,
