@@ -2634,10 +2634,7 @@ function decisionTemplates(age, career = null) {
   if(advice && season%2===0 && age>=12 && !previousChoiceIds.includes("accept-position-change")){
     eligibleChoices.push({id:"accept-position-change",title:"Tester le poste de "+advice.position,detail:"Le coach propose un essai sur quelques séances.",position:advice.position,positionReason:advice.reason,impact:{confidence:.25,awareness:.2}});
   }
-  if(age>=16 && season%3===0 && !previousChoiceIds.includes("request-abroad-trial")){
-    eligibleChoices.push({id:"request-abroad-trial",title:"Étudier une piste à l'étranger",detail:"Seulement si ton niveau et ton projet le permettent.",request:"abroad",impact:{exposure:1,fatigue:.25}});
-  }
-  const uniqueChoices=eligibleChoices.filter((choice,index,list)=>list.findIndex(item=>item.id===choice.id)===index);
+    const uniqueChoices=eligibleChoices.filter((choice,index,list)=>list.findIndex(item=>item.id===choice.id)===index);
   // Idée 1 : les décisions doivent répondre au parcours réel du protagoniste,
   // pas seulement sortir d'un tirage aléatoire.
   const readiness = getPlayerReadinessProfile(career);
@@ -4216,23 +4213,6 @@ function simulateSeasonScreen(careerId) {
         requestedCandidate = chooseRecruitmentCandidate(career, betterOptions, rating);
       } else {
         eventParts.push("Tu as demandé un essai dans un club supérieur, mais aucun club adapté n'a donné suite cette saison. Tu restes dans ton club.");
-      }
-    } else if (career.pendingRecruitmentRequest === "abroad") {
-      const foreignLocations = locations.filter(location =>
-        location.country !== career.location.country && location.academies?.length
-      );
-      if (age >= 14 && rating >= 72 && career.talent >= 68 && starts >= 8 &&
-          career.coachTrust >= 58 && foreignLocations.length) {
-        const destination = randomItem(foreignLocations);
-        const academy = randomItem(destination.academies);
-        requestedCandidate = makeClub(academy.name, destination, age, 0, {
-          type: "academy", academy: true, stadium: academy.stadium, level: academy.level,
-          reputation: 78, contact: true, contactAge: age,
-          trialChance: clamp(0.08 + (rating - 72) * 0.012 + (career.talent - 68) * 0.004, 0.08, 0.28)
-        });
-        eventParts.push(`Ta demande a été transmise à ${academy.name} (${destination.country}). Le club étudie ton profil ; un essai reste incertain.`);
-      } else {
-        eventParts.push("Ta demande d'essai à l'étranger n'aboutit pas : ton niveau, ton âge, ton temps de jeu ou la confiance sportive du moment ne suffisent pas encore. Tu continues dans ton club.");
       }
     }
     if (requestedCandidate) {
