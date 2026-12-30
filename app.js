@@ -3016,7 +3016,7 @@ function simulateCareerRivals(career, season) {
     const assists = Math.max(0,Math.round(appearances*creativeRole*rival.level/100+(Math.random()-.5)*2));
     const cleanSheets = rival.position === "Gardien" || rival.position === "Défenseur"
       ? Math.max(0,Math.round(appearances*(.18+rival.level/260)+(Math.random()-.5)*2)) : 0;
-    const rating = Math.round(clamp(48+rival.level*.34+rival.consistency*9+(Math.random()-.5)*8,42,88)*10)/10;
+    const rating = Math.round(clamp(48+rival.level*.34+rival.consistency*9+(Math.random()-.5)*8,42,88))/10;
     const snapshot = {
       id:rival.id,name:rival.firstName+" "+rival.lastName,position:rival.position,
       level:Math.round(rival.level),appearances,starts,goals,assists,cleanSheets,rating,
