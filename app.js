@@ -365,7 +365,7 @@ function calculateAgeRelatedDecline({ age = 18, position = "Milieu", appearances
   const total = Math.max(1, Number(totalMatches) || 1);
   const exposure = clamp((Number(appearances) || 0) / total, 0, 1);
   if (ageNumber < (position === "Gardien" ? 34 : 30) || exposure <= 0) return {};
-  const baseDecline = ageNumber >= 36 ? 0.22 : ageNumber >= 33 ? 0.14 : 0.08;
+  const baseDecline = ageNumber >= 36 ? 0.28 : ageNumber >= 33 ? 0.18 : 0.12;
   const exposureFactor = 0.65 + exposure * 0.35;
   const decline = Math.round(baseDecline * exposureFactor * 10) / 10;
   if (decline <= 0) return {};
