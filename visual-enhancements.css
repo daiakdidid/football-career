@@ -171,3 +171,41 @@ body { background: radial-gradient(ellipse at 50% -10%, #1c3c29 0, #0b1b13 42%, 
   font-weight:800;
   letter-spacing:.04em;
 }
+
+
+/* Responsive theme guard: landscape phones cross the desktop-width breakpoint.
+   Keep the dark palette on the outer screen at every orientation and viewport. */
+@media (min-width: 700px) {
+  body {
+    background: radial-gradient(ellipse at 50% -10%, #1c3c29 0, #0b1b13 42%, #07130f 78%);
+    color: #f3f7f1;
+  }
+  .screen {
+    background: linear-gradient(160deg, #101f18 0%, #0b1912 100%);
+    border-color: rgba(209, 232, 214, .13);
+    color: #f3f7f1;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .28);
+  }
+  .screen :where(h1,h2,h3,h4,p,span,small,label,strong,em,li,dt,dd) {
+    color: inherit;
+  }
+  .screen .eyebrow,
+  .screen .app-version,
+  .screen .choice-effect {
+    color: #b7f36b;
+  }
+  .screen .subtitle,
+  .screen .club-meta,
+  .screen .event-card p,
+  .screen .career-card p {
+    color: #9aab9e;
+  }
+}
+/* Explicit orientation rule protects against landscape-specific browser sizing. */
+@media (orientation: landscape) and (min-width: 560px) {
+  .screen {
+    background: linear-gradient(160deg, #101f18 0%, #0b1912 100%);
+    border-color: rgba(209, 232, 214, .13);
+    color: #f3f7f1;
+  }
+}
