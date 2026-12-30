@@ -2955,22 +2955,37 @@ function renderSeasonMatchdayAtmosphere(season, career) {
 window.renderSeasonMatchdayAtmosphere = renderSeasonMatchdayAtmosphere;
 function ensureCareerRivals(career) {
   career.rivals ||= [];
-  if (Number(career.age || 0) < 8 || career.rivals.length) return career.rivals;
+  if (Number(career.age || 0) < 8) return career.rivals;
   const country = career.location?.country || career.currentClub?.country || "France";
   const namePools = {
-    France: [["Adam", "Nielsen"], ["Emil", "Larsen"]],
-    Angleterre: [["Adam", "Taylor"], ["Ethan", "Walker"]],
-    Italie: [["Luca", "Rossi"], ["Matteo", "Bianchi"]],
-    Espagne: [["Adrián", "García"], ["Pablo", "Martín"]],
-    Allemagne: [["Lukas", "Müller"], ["Jonas", "Weber"]]
+    France: [["Adam","Nielsen"],["Emil","Larsen"],["Noah","Bernard"],["Lucas","Moreau"],["Hugo","Petit"]],
+    Angleterre: [["Adam","Taylor"],["Ethan","Walker"],["Noah","Clarke"],["Oliver","Bennett"],["Jack","Turner"]],
+    Italie: [["Luca","Rossi"],["Matteo","Bianchi"],["Leonardo","Romano"],["Gabriele","Conti"],["Tommaso","Greco"]],
+    Espagne: [["Adrián","García"],["Pablo","Martín"],["Hugo","López"],["Daniel","Sánchez"],["Álvaro","Ruiz"]],
+    Allemagne: [["Lukas","Müller"],["Jonas","Weber"],["Felix","Schneider"],["Leon","Fischer"],["Ben","Wagner"]]
   };
   const names = namePools[country] || namePools.France;
   const startingAge = Number(career.age || 8);
   const startingClub = career.currentClub?.name || "Club local";
-  career.rivals = [
-    { id: "youth-rival-1", firstName: names[0][0], lastName: names[0][1], position: "Attaquant", style: "Très compétitif, efficace devant le but", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 5), consistency: 0.78, seasons: [] },
-    { id: "youth-rival-2", firstName: names[1][0], lastName: names[1][1], position: "Milieu", style: "Technique, régulier et créatif", age: startingAge, level: Math.min(82, Number(career.talent || 45) + 1), consistency: 0.86, seasons: [], clubName: startingClub, pathwayStatus: "amateur", pathwayHistory: [], lastPathwayEventAge: startingAge - 1, pendingTrial: false, nextObservationAge: startingAge + 3 }
+  const templates = [
+    ["Attaquant","Percutant, cherche la profondeur",5,.78],
+    ["Milieu","Technique, régulier et créatif",1,.86],
+    ["Défenseur","Solide dans les duels et discipliné",0,.81],
+    ["Gardien","Réactif, bon sur sa ligne",2,.76],
+    ["Attaquant","Rapide, irrégulier mais dangereux", -2,.68]
   ];
+  templates.forEach((template,index) => {
+    const id = "youth-rival-"+(index+1);
+    if (career.rivals.some(rival => rival.id === id)) return;
+    career.rivals.push({
+      id, firstName:names[index][0], lastName:names[index][1], position:template[0],
+      style:template[1], age:startingAge,
+      level:Math.max(18,Math.min(82,Number(career.talent||45)+template[2])),
+      consistency:template[3], seasons:[], clubName:startingClub,
+      pathwayStatus:"amateur", pathwayHistory:[], lastPathwayEventAge:startingAge-1,
+      pendingTrial:false, nextObservationAge:startingAge+3
+    });
+  });
   return career.rivals;
 }
 window.ensureCareerRivals = ensureCareerRivals;
@@ -2993,12 +3008,23 @@ function simulateCareerRivals(career, season) {
     const growth = currentAge <= 12 ? 1.8 : currentAge <= 16 ? 1.1 : currentAge <= 20 ? 0.55 : 0.25;
     rival.level = Math.min(88, Number(rival.level || 40) + growth * (0.65 + rival.consistency * 0.55));
     rival.age = currentAge;
-    // La simulation ne développe pas les carrières des concurrents ; ils restent un facteur de concurrence sportive.
-    const appearances = Math.round(matches * Math.max(0.42, Math.min(0.96, 0.58 + rival.consistency * 0.28 + (rival.level - 50) * 0.002)));
-    const goals = Math.max(0, Math.round(appearances * (rival.position === 'Attaquant' ? 1 : 0.58) * rival.level / 100 * (0.20 + rival.consistency * 0.12) + (Math.random() - 0.5) * 2));
-    const assists = Math.max(0, Math.round(appearances * (rival.position === 'Milieu' ? 0.20 : 0.10) * rival.level / 100 + (Math.random() - 0.5) * 2));
-    const snapshot = { id: rival.id, name: rival.firstName + ' ' + rival.lastName, position: rival.position, level: Math.round(rival.level), appearances, starts: Math.round(appearances * rival.consistency), goals, assists };
-    rival.seasons ||= []; rival.seasons.push(snapshot); if (rival.seasons.length > 12) rival.seasons.shift();
+    const appearances = Math.round(matches * Math.max(0.28, Math.min(0.96, 0.54 + rival.consistency * 0.30 + (rival.level - 50) * 0.002)));
+    const starts = Math.min(appearances,Math.round(appearances * rival.consistency));
+    const attackingRole = rival.position === "Attaquant" ? 1 : rival.position === "Milieu" ? .62 : rival.position === "Défenseur" ? .18 : .03;
+    const creativeRole = rival.position === "Milieu" ? .22 : rival.position === "Attaquant" ? .12 : .055;
+    const goals = Math.max(0,Math.round(appearances*attackingRole*rival.level/100*(.20+rival.consistency*.12)+(Math.random()-.5)*2));
+    const assists = Math.max(0,Math.round(appearances*creativeRole*rival.level/100+(Math.random()-.5)*2));
+    const cleanSheets = rival.position === "Gardien" || rival.position === "Défenseur"
+      ? Math.max(0,Math.round(appearances*(.18+rival.level/260)+(Math.random()-.5)*2)) : 0;
+    const rating = Math.round(clamp(48+rival.level*.34+rival.consistency*9+(Math.random()-.5)*8,42,88)*10)/10;
+    const snapshot = {
+      id:rival.id,name:rival.firstName+" "+rival.lastName,position:rival.position,
+      level:Math.round(rival.level),appearances,starts,goals,assists,cleanSheets,rating,
+      clubName:rival.clubName || career.currentClub?.name || "Club local"
+    };
+    rival.seasons ||= [];
+    rival.seasons.push(snapshot);
+    if(rival.seasons.length>12) rival.seasons.shift();
     return snapshot;
   });
 }
@@ -3156,13 +3182,17 @@ function renderRecruitmentHistory(career) {
 window.renderRecruitmentHistory = renderRecruitmentHistory;
 
 function renderRivalComparison(season) {
-  const rivals = season.rivalSnapshots || []; if (!rivals.length) return '';
-  const strongest = [...rivals].sort((a, b) => Number(b.level || 0) - Number(a.level || 0))[0];
+  const rivals = season.rivalSnapshots || [];
+  if (!rivals.length) return '';
+  const strongest = [...rivals].sort((a,b)=>Number(b.level||0)-Number(a.level||0))[0];
   const playerLevel = Number(season.scoutingAssessment?.score || season.rating || 0);
   const comparison = strongest && playerLevel < Number(strongest.level || 0)
-    ? "Un concurrent affiche actuellement une évaluation supérieure. Il peut te passer devant même si tes statistiques offensives sont bonnes."
-    : "Ton évaluation globale rivalise avec les meilleurs de ta génération.";
-  return '<section class="event-card rival-comparison"><h3>La concurrence dans ta génération</h3><p>Les autres joueurs progressent aussi. ' + escapeHtml(comparison) + '</p><p><strong>Ton bilan :</strong> ' + Number(season.goals || 0) + ' buts · ' + Number(season.assists || 0) + ' passes décisives</p><div class="review-stats">' + rivals.map(r => '<span><strong>' + escapeHtml(r.name) + '</strong><small>' + escapeHtml(r.position) + ' · niveau ' + Number(r.level || 0) + ' · ' + r.goals + ' buts · ' + r.assists + ' passes · ' + r.starts + ' tit.</small></span>').join('') + '</div></section>';
+    ? "Un concurrent affiche une évaluation supérieure : la concurrence peut te faire perdre ta place."
+    : "Ton évaluation rivalise avec les meilleurs de ta génération.";
+  const cards = [...rivals].sort((a,b)=>Number(b.rating||0)-Number(a.rating||0)).map(r =>
+    '<span class="rival-player-card"><strong>'+escapeHtml(r.name)+'</strong><small>'+escapeHtml(r.position)+' · '+escapeHtml(r.clubName||'Club local')+'</small><small>'+Number(r.appearances||0)+' matchs · '+Number(r.starts||0)+' tit. · '+Number(r.goals||0)+' buts · '+Number(r.assists||0)+' passes</small><small>Note '+Number(r.rating||0).toFixed(1)+'/10'+((r.cleanSheets||0)?' · '+Number(r.cleanSheets)+' clean sheets':'')+'</small></span>'
+  ).join('');
+  return '<section class="event-card rival-comparison"><h3>Les joueurs de ta génération</h3><p>'+escapeHtml(comparison)+'</p><p><strong>Ton bilan :</strong> '+Number(season.appearances||0)+' matchs · '+Number(season.goals||0)+' buts · '+Number(season.assists||0)+' passes décisives · note '+Number(season.rating||0).toFixed(1)+'/10</p><div class="review-stats">'+cards+'</div><small>Les concurrents ont leur propre évolution et leurs statistiques de saison. Leurs notes restent des estimations simulées, pas des données réelles de joueurs licenciés.</small></section>';
 }
 window.renderRivalComparison = renderRivalComparison;
 function buildSeasonReview(season, career) {
