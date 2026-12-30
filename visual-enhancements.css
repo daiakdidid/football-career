@@ -153,3 +153,21 @@ body { background: radial-gradient(ellipse at 50% -10%, #1c3c29 0, #0b1b13 42%, 
   .rival-comparison .review-stats { grid-template-columns:1fr 1fr; }
   .rival-player-card { padding:9px; }
 }
+
+
+/* Version de l'application : visible dans la barre supérieure pour identifier le build testé. */
+.app-version {
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  margin-left:8px;
+  padding:3px 7px;
+  border:1px solid rgba(183,243,107,.32);
+  border-radius:999px;
+  background:rgba(183,243,107,.10);
+  color:var(--accent);
+  font-size:10px;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:.04em;
+}
