@@ -2922,6 +2922,17 @@ window.FOOTBALL_GAME_DATA = {
       ]
     }
   },
+  // Enceintes de match documentées par une source officielle ou institutionnelle.
+  // Les centres d'entraînement et de formation restent séparés de ces stades.
+  venueDirectory: {
+    "OGC Nice": { stadium:"Allianz Riviera", stadiumAddress:"Boulevard des Jardiniers, 06200 Nice", venueType:"match", venueSource:"https://www.ogcnice.com/fr/stade/allianz-riviera.html", addressSource:"https://www.nice.fr/lieux/allianz-riviera/" },
+    "Olympique Lyonnais": { stadium:"Groupama Stadium", stadiumAddress:"10 avenue Simone Veil, 69150 Décines-Charpieu", venueType:"match", venueSource:"https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/groupama-stadium" },
+    "LOSC Lille": { stadium:"Decathlon Arena - Stade Pierre-Mauroy", stadiumAddress:"261 boulevard de Tournai, 59650 Villeneuve-d'Ascq", venueType:"match", venueSource:"https://www.stade-pierre-mauroy.com/infos-pratiques/acces" },
+    "FC Nantes": { stadium:"Stade de la Beaujoire - Louis Fonteneau", stadiumAddress:"5 boulevard de la Beaujoire, 44300 Nantes", venueType:"match", venueSource:"https://billetterie.fcnantes.com/media/2026/09/cgv_billetterie_2026_2027.pdf" },
+    "Paris Saint-Germain": { stadium:"Parc des Princes", stadiumAddress:"24 rue du Commandant Guilbaud, 75016 Paris", venueType:"match", venueSource:"https://www.psg.fr/le-club/installations/parc-des-princes/infos-pratiques" },
+    "Olympique de Marseille": { stadium:"Orange Vélodrome", stadiumAddress:"3 boulevard Michelet, 13008 Marseille", venueType:"match", venueSource:"https://billetterie.om.fr/fr/accessibilite-stade" },
+    "AS Monaco": { stadium:"Stade Louis-II", venueType:"match", venueSource:"https://www.asmonaco.com/fr/club/stade-louis-ii" }
+  },
   decisions: {
     child: [
       {
