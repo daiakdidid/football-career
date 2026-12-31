@@ -1275,6 +1275,7 @@ function findLeagueMembership(clubName, country) {
     "internazionale": "Inter",
     "ac milan": "Milan",
     "barca": "FC Barcelona",
+    "barça": "FC Barcelona",
     "barcelona": "FC Barcelona",
     "atleti": "Atlético de Madrid",
     "atletico madrid": "Atlético de Madrid"
