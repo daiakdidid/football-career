@@ -450,6 +450,80 @@ const { chromium } = require("playwright");
       throw new Error("Les Alpes-Maritimes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(alpesMaritimesTwentyClubCoverage));
     }
 
+    const ardecheTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "Entente Sarras Sports Saint-Vallier","AV.S Sud Ardèche Football","O. Centre Ardèche",
+        "US Bas Vivarais","FC Cheylarois","USPHC","US du Val d'Ay","Racing Club Malvinois",
+        "AS Vallée du Doux","ES Boulieu les Annonay","FC Eyrieux Embroye","US Davézieux Vidalon",
+        "US Rochemaure","Sporting Club Bourguésan","FC des Jeunes de Vinezac","FC Muzolais",
+        "FC Rhône Vallées","FC du Plateau Ardéchois","AS Berg Helvie","AS Cornas"
+      ];
+      const expectedCities = [
+        "Sarras","Aubenas","Veyras","Saint-Didier-sous-Aubenas","Le Cheylard","Lalevade-d'Ardèche",
+        "Satillieu","Mauves","Lamastre","Boulieu-lès-Annonay","Charmes-sur-Rhône","Davézieux",
+        "Rochemaure","Bourg-Saint-Andéol","Vinezac","Saint-Jean-de-Muzols","La Voulte-sur-Rhône",
+        "Étables","Villeneuve-de-Berg","Cornas"
+      ];
+      const expectedCityByName = {
+        "Entente Sarras Sports Saint-Vallier":"Sarras",
+        "AV.S Sud Ardèche Football":"Aubenas",
+        "O. Centre Ardèche":"Veyras",
+        "US Bas Vivarais":"Saint-Didier-sous-Aubenas",
+        "FC Cheylarois":"Le Cheylard",
+        "USPHC":"Lalevade-d'Ardèche",
+        "US du Val d'Ay":"Satillieu",
+        "Racing Club Malvinois":"Mauves",
+        "AS Vallée du Doux":"Lamastre",
+        "ES Boulieu les Annonay":"Boulieu-lès-Annonay",
+        "FC Eyrieux Embroye":"Charmes-sur-Rhône",
+        "US Davézieux Vidalon":"Davézieux",
+        "US Rochemaure":"Rochemaure",
+        "Sporting Club Bourguésan":"Bourg-Saint-Andéol",
+        "FC des Jeunes de Vinezac":"Vinezac",
+        "FC Muzolais":"Saint-Jean-de-Muzols",
+        "FC Rhône Vallées":"La Voulte-sur-Rhône",
+        "FC du Plateau Ardéchois":"Étables",
+        "AS Berg Helvie":"Villeneuve-de-Berg",
+        "AS Cornas":"Cornas"
+      };
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Ardèche")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "07" &&
+          location.region === "Auvergne-Rhône-Alpes" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        missingEvidence: clubs.filter(club => !club.details.source || !club.details.locationSource).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (ardecheTwentyClubCoverage.count !== 20 ||
+        ardecheTwentyClubCoverage.uniqueCount !== 20 ||
+        ardecheTwentyClubCoverage.missing.length ||
+        ardecheTwentyClubCoverage.unexpected.length ||
+        ardecheTwentyClubCoverage.missingEvidence.length ||
+        ardecheTwentyClubCoverage.wrongCity.length ||
+        ardecheTwentyClubCoverage.missingCityDirectory.length ||
+        ardecheTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Ardèche doit proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
