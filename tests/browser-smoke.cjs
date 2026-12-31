@@ -979,6 +979,111 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs en Dordogne : OK");
 
+    const dromeTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["O. DE VALENCE","Valence"],
+        ["ENTENTE CREST AOUSTE","Crest"],
+        ["FOOTBALL CLUB MONTELIMAR","Montélimar"],
+        ["U. MONTILIENNE S.","Montélimar"],
+        ["AS VEORE MONTOISON","Étoile-sur-Rhône"],
+        ["ATOM'SPORTS FOOTBALL PIERRELATTE","Pierrelatte"],
+        ["FC PEAGEOIS","Bourg-de-Péage"],
+        ["FC CHABEUILLOIS","Chabeuil"],
+        ["FC HAUTERIVE US GRAND SERRE","Hauterives"],
+        ["US MONTELIER","Montélier"],
+        ["US MONTMEYRAN","Montmeyran"],
+        ["PERSEVERANTE S. ROMANAISE","Romans-sur-Isère"],
+        ["FC SAUZET","Sauzet"],
+        ["AS PORTUGAISE VALENCE","Valence"],
+        ["AM.S. DONATIENNE","Saint-Donat-sur-l'Herbasse"],
+        ["ET.S. MALISSARDOISE","Malissard"],
+        ["FC LARNAGE SERVES","Larnage"],
+        ["FC RAMBERTOIS","Saint-Rambert-d'Albon"],
+        ["FC TRICASTIN","Saint-Paul-Trois-Châteaux"],
+        ["US BEAUFORT-AOUSTE","Beaufort-sur-Gervanne"]
+      ];
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "26" &&
+        location.region === "Auvergne-Rhône-Alpes" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Drôme");
+      const affiliations = clubs.map(club=>club.details.affiliationNumber).filter(Boolean);
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        uniqueAffiliations: new Set(affiliations).size,
+        affiliationCount: affiliations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName ||
+          club.details.city!==club.city ||
+          club.details.departmentNumber!=="26" ||
+          club.details.districtGroup!=="District Drôme-Ardèche de Football" ||
+          club.details.clubType!=="11-a-side" ||
+          !club.details.activity2026_27 ||
+          !club.details.seniorCompetition ||
+          !club.details.affiliationNumber ||
+          !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialClubDirectorySource ||
+          club.details.officialClubDirectorySourceType!=="official" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !Array.isArray(club.details.officialCompetitionSources) ||
+          !club.details.officialCompetitionSources.length ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        duplicateExpectedDirectoryCities: requiredCities.filter(city=>directory.filter(entry=>entry.city===city).length!==1),
+        requiredCityCount: requiredCities.length,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="26").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (dromeTwentyClubCoverage.count!==20 ||
+        dromeTwentyClubCoverage.uniqueCount!==20 ||
+        dromeTwentyClubCoverage.uniqueCities!==18 ||
+        dromeTwentyClubCoverage.locationCount!==18 ||
+        dromeTwentyClubCoverage.uniqueAffiliations!==20 ||
+        dromeTwentyClubCoverage.affiliationCount!==20 ||
+        dromeTwentyClubCoverage.missing.length ||
+        dromeTwentyClubCoverage.unexpected.length ||
+        dromeTwentyClubCoverage.wrongCity.length ||
+        dromeTwentyClubCoverage.missingEvidence.length ||
+        dromeTwentyClubCoverage.unsupportedAgeGates.length ||
+        dromeTwentyClubCoverage.missingCityDirectory.length ||
+        dromeTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
+        dromeTwentyClubCoverage.requiredCityCount!==18 ||
+        dromeTwentyClubCoverage.untaggedLocations.length ||
+        dromeTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        dromeTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("La Drôme doit proposer 20 associations autonomes documentées dans 18 communes, avec 20 affiliations distinctes et sans verrouillage U13 artificiel : "+JSON.stringify(dromeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans la Drôme : OK");
+
     const cotesArmorTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["LANNION FC","Lannion"],["CS ROSPEZ","Rospez"],["JA PENVENAN","Penvénan"],
