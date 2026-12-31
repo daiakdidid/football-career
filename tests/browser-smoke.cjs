@@ -835,6 +835,12 @@ const { chromium } = require("playwright");
         ).map(club => club.name),
         missingCityDirectory,
         staleLegacyRecords,
+        unsupportedAgeGates: clubs.filter(club =>
+          club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)
+        ).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club =>
+          club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)
+        ).map(club => club.name),
         cityDirectoryAveyronCount: aveyronDirectoryEntries.length,
         uniqueCityDirectoryAveyron: new Set(aveyronDirectoryEntries.map(entry => entry.city)).size,
         excludedGroupements: clubs.some(club => [
@@ -861,6 +867,8 @@ const { chromium } = require("playwright");
         aveyronTwentyClubCoverage.missingEvidence.length ||
         aveyronTwentyClubCoverage.missingCityDirectory.length ||
         aveyronTwentyClubCoverage.staleLegacyRecords.length ||
+        aveyronTwentyClubCoverage.unsupportedAgeGates.length ||
+        aveyronTwentyClubCoverage.unsupportedMaximumAge.length ||
         aveyronTwentyClubCoverage.cityDirectoryAveyronCount !== 19 ||
         aveyronTwentyClubCoverage.uniqueCityDirectoryAveyron !== 19 ||
         aveyronTwentyClubCoverage.excludedGroupements ||
