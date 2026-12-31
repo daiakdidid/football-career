@@ -1805,7 +1805,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026",
           "reputation": 42,
           "source": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026"
@@ -1832,7 +1832,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026",
           "reputation": 48,
           "source": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026"
@@ -1859,7 +1859,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026",
           "reputation": 42,
           "source": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026"
@@ -1886,7 +1886,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/en/clubs/berre-spc",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/en/clubs/berre-spc",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/en/clubs/berre-spc",
           "reputation": 45,
           "source": "https://thefootdata.com/en/clubs/berre-spc"
@@ -1913,7 +1913,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/carnoux-fc?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/carnoux-fc?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/carnoux-fc?saison=2026",
           "reputation": 38,
           "source": "https://thefootdata.com/clubs/carnoux-fc?saison=2026"
@@ -1940,7 +1940,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif",
           "reputation": 33,
           "source": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif"
@@ -1967,7 +1967,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5",
           "reputation": 30,
           "source": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5"
@@ -1994,7 +1994,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026",
           "reputation": 40,
           "source": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026"
@@ -2021,7 +2021,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/istres-f-c?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/istres-f-c?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/istres-f-c?saison=2026",
           "reputation": 55,
           "source": "https://thefootdata.com/clubs/istres-f-c?saison=2026"
@@ -2048,7 +2048,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau",
           "reputation": 33,
           "source": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau"
@@ -2075,7 +2075,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif",
           "reputation": 50,
           "source": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif"
@@ -2102,7 +2102,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif",
           "reputation": 95,
           "source": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif"
@@ -2136,7 +2136,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/fc-martigues?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/fc-martigues?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/fc-martigues?saison=2026",
           "reputation": 58,
           "source": "https://thefootdata.com/clubs/fc-martigues?saison=2026"
@@ -2163,7 +2163,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/en/clubs/us-miramas",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/en/clubs/us-miramas",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/en/clubs/us-miramas",
           "reputation": 31,
           "source": "https://thefootdata.com/en/clubs/us-miramas"
@@ -2190,7 +2190,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6",
           "reputation": 38,
           "source": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6"
@@ -2217,7 +2217,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/as-rognac?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/as-rognac?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/as-rognac?saison=2026",
           "reputation": 35,
           "source": "https://thefootdata.com/clubs/as-rognac?saison=2026"
@@ -2244,7 +2244,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026",
           "reputation": 42,
           "source": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026"
@@ -2298,7 +2298,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats",
           "reputation": 32,
           "source": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats"
@@ -2325,7 +2325,7 @@ window.FOOTBALL_GAME_DATA = {
           "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "locationSource": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2",
           "locationSourceType": "secondary-club-profile",
-          "currentActivitySource": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
           "clubProfileSource": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2",
           "reputation": 32,
           "source": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2"
