@@ -684,6 +684,94 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs en Côte-d'Or : OK");
 
+    const creuseTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["US Auzances","Auzances"],
+        ["Avenir Gouzon","Gouzon"],
+        ["AS Bussière-Dunoise","Bussière-Dunoise"],
+        ["CA Peyrat-la-Nonière","Peyrat-la-Nonière"],
+        ["CO Chénérailles","Chénérailles"],
+        ["CS Boussac","Boussac"],
+        ["EF Aubussonnais","Aubusson"],
+        ["ES Bénévent-Marsac","Bénévent-l'Abbaye"],
+        ["ES Dun-Naillat","Dun-le-Palestel"],
+        ["ES Évaux-Budelière","Évaux-les-Bains"],
+        ["ESM La Souterraine","La Souterraine"],
+        ["FC Guéret","Guéret"],
+        ["FC Sainte-Feyre Rapid","Sainte-Feyre"],
+        ["JS Chambonnaise","Chambon-sur-Voueize"],
+        ["Mérinchal USS","Mérinchal"],
+        ["SC Sardentais","Sardent"],
+        ["ES Saint-Silvain-Montaigut","Saint-Silvain-Montaigut"],
+        ["St-Sébastien-Azérables","Saint-Sébastien"],
+        ["US Saint-Fiel","Saint-Fiel"],
+        ["US Versillacoise","Saint-Agnant-de-Versillat"]
+      ];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "23" &&
+        location.region === "Nouvelle-Aquitaine" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name, city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = window.cityDirectory?.France || [];
+      const creuseDirectory = directory.filter(entry=>entry.region==="Creuse");
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName || club.details.city!==club.city ||
+          club.details.districtGroup!=="District de la Creuse" ||
+          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
+          !club.details.seniorCompetition ||
+          !club.details.locationSource || club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource || club.details.currentActivitySourceType!=="official" ||
+          !club.details.officialCompetitionSource || club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.clubProfileSource || !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!creuseDirectory.some(entry=>entry.city===city)),
+        cityDirectoryCount: creuseDirectory.length,
+        uniqueCityDirectory: new Set(creuseDirectory.map(entry=>entry.city)).size,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="23").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (creuseTwentyClubCoverage.count!==20 ||
+        creuseTwentyClubCoverage.uniqueCount!==20 ||
+        creuseTwentyClubCoverage.uniqueCities!==20 ||
+        creuseTwentyClubCoverage.locationCount!==20 ||
+        creuseTwentyClubCoverage.missing.length ||
+        creuseTwentyClubCoverage.unexpected.length ||
+        creuseTwentyClubCoverage.wrongCity.length ||
+        creuseTwentyClubCoverage.missingEvidence.length ||
+        creuseTwentyClubCoverage.unsupportedAgeGates.length ||
+        creuseTwentyClubCoverage.missingCityDirectory.length ||
+        creuseTwentyClubCoverage.cityDirectoryCount!==25 ||
+        creuseTwentyClubCoverage.uniqueCityDirectory!==25 ||
+        creuseTwentyClubCoverage.untaggedLocations.length ||
+        creuseTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        creuseTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("La Creuse doit proposer exactement 20 clubs distincts dans 20 communes, avec 25 communes dans le répertoire et des sources fiables : "+JSON.stringify(creuseTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans la Creuse : OK");
+
     const cotesArmorTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["LANNION FC","Lannion"],["CS ROSPEZ","Rospez"],["JA PENVENAN","Penvénan"],
