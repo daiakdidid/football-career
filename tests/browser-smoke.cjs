@@ -296,6 +296,99 @@ const { chromium } = require("playwright");
       throw new Error("Les Alpes-de-Haute-Provence doivent proposer 20 clubs actifs, documentés et correctement localisés : " + JSON.stringify(alpes04TwentyClubCoverage));
     }
 
+    const hautesAlpes20ClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "AS de Football Tallard","Académie Futsal 05","Alliance F. Champsaur Valgaudemar",
+        "AS Embrunaise","Chorges Olympique","L'Avance FC","FC la Saulce","Gap Foot 05",
+        "Futsal Gap United","Association Foot Loisirs Gapençais","St Crepin Eygliers Sp.",
+        "L'argentiere Sp.","La Roche Sports","Laragne Sp.","Laragne Futsal",
+        "Amicale des Anciens du Laragne Sports","O. Briancon Serre Chevalier",
+        "US Veynes Serres Football","Lazer FC","Association Sportive de la Faurie"
+      ];
+      const expectedCities = [
+        "Tallard","Tallard","Chabottes","Embrun","Chorges","Chorges","La Saulce","Gap",
+        "Gap","Gap","Eygliers","L'Argentière-la-Bessée","La Roche-des-Arnauds",
+        "Laragne-Montéglin","Laragne-Montéglin","Laragne-Montéglin","Briançon",
+        "Veynes","Lazer","La Faurie"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const requiredCities = [...new Set(expectedCities)];
+      const missingCityDirectory = requiredCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Hautes-Alpes")
+      );
+      const locations = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France");
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
+      const adultNames = [
+        "Futsal Gap United",
+        "Association Foot Loisirs Gapençais",
+        "Amicale des Anciens du Laragne Sports"
+      ];
+      const incorrectAdultMinimums = adultNames.filter(name => {
+        const club = clubs.find(item => item.name === name);
+        return club?.details.verifiedMinAge !== 18 ||
+          isClubEligibleAtAge(club.details, 17) !== false ||
+          isClubEligibleAtAge(club.details, 18) !== true;
+      });
+      const nonStandardTypes = [
+        ["Académie Futsal 05","youth-futsal-academy"],
+        ["Futsal Gap United","adult-futsal"],
+        ["Association Foot Loisirs Gapençais","adult-leisure-football"],
+        ["Laragne Futsal","futsal-association"],
+        ["Amicale des Anciens du Laragne Sports","adult-veteran-football"],
+        ["Lazer FC","local-amateur-football"],
+        ["Association Sportive de la Faurie","local-amateur-11-a-side"]
+      ];
+      const incorrectTypes = nonStandardTypes.filter(([name,type]) =>
+        clubs.find(item => item.name === name)?.details.clubType !== type
+      ).map(([name]) => name);
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.city ||
+          !club.details.locationSource ||
+          !club.details.source ||
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.clubType
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        elevenAsideCount: clubs.filter(club => club.details.clubType === "11-a-side").length,
+        nonStandardCount: nonStandardTypes.length,
+        incorrectAdultMinimums,
+        incorrectTypes,
+        removedGirlsGroup: locations.some(location => (location.clubs || []).includes("Groupement Feminin des Alpes")),
+        dissolvedPoetClubIncluded: locations.some(location => (location.clubs || []).includes("Association Sportive du Poët")),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({ minAge: 18 }, 5),
+          isClubEligibleAtAge({ youthCompetition: "non documentée" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (hautesAlpes20ClubCoverage.count !== 20 ||
+        hautesAlpes20ClubCoverage.uniqueCount !== 20 ||
+        hautesAlpes20ClubCoverage.missing.length ||
+        hautesAlpes20ClubCoverage.missingLocationEvidence.length ||
+        hautesAlpes20ClubCoverage.wrongCity.length ||
+        hautesAlpes20ClubCoverage.missingCityDirectory.length ||
+        hautesAlpes20ClubCoverage.elevenAsideCount !== 13 ||
+        hautesAlpes20ClubCoverage.incorrectAdultMinimums.length ||
+        hautesAlpes20ClubCoverage.incorrectTypes.length ||
+        hautesAlpes20ClubCoverage.removedGirlsGroup ||
+        hautesAlpes20ClubCoverage.dissolvedPoetClubIncluded ||
+        hautesAlpes20ClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Hautes-Alpes doivent proposer 20 structures football réelles, typées et correctement localisées : " + JSON.stringify(hautesAlpes20ClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
