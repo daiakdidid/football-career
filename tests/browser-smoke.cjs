@@ -208,6 +208,83 @@ const { chromium } = require("playwright");
       throw new Error("L'Allier doit proposer 20 clubs documentés, bien localisés et distincts des groupements de jeunes : " + JSON.stringify(allierTwentyClubCoverage));
     }
 
+    const alpes04TwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "CA Digne 04","EP Manosque","US Moyenne Durance","FC Sisteron","AS Forcalquier",
+        "AFC Sainte-Tulle Pierrevert","US VIVO 04","Association SCR Riezois",
+        "AS Saint-André Alpes Castellane","Barcelonnette FC","FC Volonnais","FC Malijai",
+        "Oraison Sport","Alliance Sportive Valensole Gréoux","US Aiglun F.",
+        "US La Blanche Seyne Les Alpes","FC Céreste Reillanne",
+        "US Châteauneuf Aubignosc Peipin","CO St Martinois St Martin Brom","AS Dauphinoise"
+      ];
+      const expectedCities = [
+        "Digne-les-Bains","Manosque","Château-Arnoux-Saint-Auban","Sisteron","Forcalquier",
+        "Pierrevert","Villeneuve","Riez","Saint-André-les-Alpes","Barcelonnette","Volonne",
+        "Malijai","Oraison","Gréoux-les-Bains","Aiglun","Seyne",
+        "Saint-Michel-l'Observatoire","Peipin","Saint-Martin-de-Brômes","Saint-Maime"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Alpes-de-Haute-Provence")
+      );
+      const locations = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France");
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
+      const legacyNames = [
+        "Groupement Jeune Villeneuve Volx Oraison",
+        "Groupement Jeunesse du Bassin du Largue",
+        "Groupement Aiglun - Le Brusquet",
+        "Entente Sportive Banonaise",
+        "FC Misonnais"
+      ];
+      const pathwayChecks = [
+        ["US VIVO 04","GJ VIVOR"],
+        ["Association SCR Riezois","GJ Bassin du Largue"],
+        ["US Aiglun F.","GJ Aiglun-Le Brusquet"]
+      ];
+      const incorrectYouthPathways = pathwayChecks.filter(([name, expected]) => {
+        const club = clubs.find(item => item.name === name);
+        return !club?.details.youthPathway?.includes(expected);
+      }).map(([name]) => name);
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.city ||
+          !club.details.locationSource ||
+          !club.details.source ||
+          !club.details.officialName ||
+          !club.details.districtGroup
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        legacyEntriesPresent: legacyNames.filter(name => locations.some(location => (location.clubs || []).includes(name))),
+        incorrectYouthPathways,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({ minAge: 6, maxAge: 18 }, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (alpes04TwentyClubCoverage.count !== 20 ||
+        alpes04TwentyClubCoverage.uniqueCount !== 20 ||
+        alpes04TwentyClubCoverage.missing.length ||
+        alpes04TwentyClubCoverage.missingLocationEvidence.length ||
+        alpes04TwentyClubCoverage.wrongCity.length ||
+        alpes04TwentyClubCoverage.missingCityDirectory.length ||
+        alpes04TwentyClubCoverage.legacyEntriesPresent.length ||
+        alpes04TwentyClubCoverage.incorrectYouthPathways.length ||
+        alpes04TwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Alpes-de-Haute-Provence doivent proposer 20 clubs actifs, documentés et correctement localisés : " + JSON.stringify(alpes04TwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
