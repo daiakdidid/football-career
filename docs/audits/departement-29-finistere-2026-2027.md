@@ -1,6 +1,6 @@
 # Département 29 — Finistère : audit du vivier de 20 clubs seniors 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné dans main et publié le 31 décembre 2026.**
 
 ## Périmètre et méthode
 
@@ -60,10 +60,10 @@ Le District a publié officiellement les groupes D1/D2 le 22 juillet 2026. Le PD
 - [x] Réserves et équipes premières différenciées.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Suppression des barrières d'âge U13 non prouvées.
-- [ ] Test navigateur sur la branche.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main`.
-- [ ] Déploiement GitHub Pages.
-- [ ] Vérification du site publié.
+- [x] Test navigateur sur la branche réussi (run 53035222188).
+- [x] Fusion dans `main` via PR #164 (commit 2c7cb1a3023f192272f96e957a6aa13bb9d84fef).
+- [x] Test navigateur sur `main` réussi (run 53035323066).
+- [x] Déploiement GitHub Pages réussi (run 53035323082).
+- [x] Vérification du site publié réussie (run 53035364718).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : validé, fusionné et publié.**
