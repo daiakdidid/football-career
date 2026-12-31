@@ -109,7 +109,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Péronnas", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Football Bourg-en-Bresse Péronnas 01"],
       clubDetails: {
-        "Football Bourg-en-Bresse Péronnas 01": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 Critérium régional niveau A (proposition 2026-2027, engagement final à confirmer)", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Football Bourg-en-Bresse Péronnas 01": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 Critérium régional niveau A (proposition 2026-2027, engagement final à confirmer)", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
