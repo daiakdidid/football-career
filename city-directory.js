@@ -3171,6 +3171,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Taden",
+      "region": "Côtes-d'Armor",
+      "country": "France"
+    },
+    {
       "city": "Trébeurden",
       "region": "Côtes-d'Armor",
       "country": "France"
