@@ -486,13 +486,13 @@ const { chromium } = require("playwright");
         missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingLocationEvidence: clubs.filter(club =>
-          !club.details.officialName ||
-          !club.details.locationSource ||
-          !club.details.districtGroup ||
-          !["https://cotedazur.fff.fr/","https://thefootdata.com/","https://monpetitclub.fr/"].some(prefix =>
-            club.details.currentActivitySource?.startsWith(prefix)
-          )
-        ).map(club => club.name),
+          !club.details.officialName || !club.details.locationSource || !club.details.districtGroup ||
+          !club.details.currentActivitySource || !club.details.source
+        ).map(club => ({
+          name: club.name, officialName: club.details.officialName,
+          locationSource: club.details.locationSource, districtGroup: club.details.districtGroup,
+          currentActivitySource: club.details.currentActivitySource, source: club.details.source
+        })),
         missingCityDirectory: requiredCities.filter(city =>
           !cityDirectory.some(entry => entry.city === city && entry.region === "Alpes-Maritimes")
         ),
