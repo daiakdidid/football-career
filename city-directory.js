@@ -101,6 +101,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Arcachon",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Arcey",
       "region": "Doubs",
       "country": "France"
@@ -113,6 +118,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Arpajon-sur-Cère",
       "region": "Cantal",
+      "country": "France"
+    },
+    {
+      "city": "Artigues-près-Bordeaux",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -213,6 +223,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bart",
       "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Bassens",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -591,6 +606,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Cestas",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Chabeuil",
       "region": "Drôme",
       "country": "France"
@@ -741,6 +761,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Coutras",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Creney-près-Troyes",
       "region": "Aube",
       "country": "France"
@@ -753,6 +778,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Créteil",
       "region": "Val-de-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Cubnezais",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -1061,6 +1091,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Gradignan",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Grans",
       "region": "Bouches-du-Rhône",
       "country": "France"
@@ -1176,6 +1211,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "La Brède",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "La Chapelle-Saint-Luc",
       "region": "Aube",
       "country": "France"
@@ -1261,6 +1301,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Langon",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Langueux",
       "region": "Côtes-d'Armor",
       "country": "France"
@@ -1311,6 +1356,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Le Pian-Médoc",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Le Raincy",
       "region": "Seine-Saint-Denis",
       "country": "France"
@@ -1318,6 +1368,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Le Rove",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Le Taillan-Médoc",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
+      "city": "Le Teich",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -1333,6 +1393,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Lectoure",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Lège-Cap-Ferret",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -1396,6 +1461,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Libourne",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Lille",
       "region": "Nord",
       "country": "France"
@@ -1438,6 +1508,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Lorient",
       "region": "Morbihan",
+      "country": "France"
+    },
+    {
+      "city": "Lormont",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -1916,6 +1991,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Pessac",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Pibrac",
       "region": "Haute-Garonne",
       "country": "France"
@@ -2256,6 +2336,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-André-de-Cubzac",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
       "city": "Saint-André-les-Vergers",
       "region": "Aube",
       "country": "France"
@@ -2278,6 +2363,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Brice-sous-Forêt",
       "region": "Val-d'Oise",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Denis-de-Pile",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -2368,6 +2458,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Maur-des-Fossés",
       "region": "Val-de-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Médard-en-Jalles",
+      "region": "Gironde",
       "country": "France"
     },
     {
@@ -2883,6 +2978,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Villemur-sur-Tarn",
       "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
+      "city": "Villenave-d'Ornon",
+      "region": "Gironde",
       "country": "France"
     },
     {

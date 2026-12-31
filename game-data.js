@@ -3873,6 +3873,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Arcachon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC BASSIN D'ARCACHON"],
+      clubDetails: {
+        "FC BASSIN D'ARCACHON": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Artigues-près-Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ARTIGUES FOOTBALL CLUB HERITAGE"],
+      clubDetails: {
+        "ARTIGUES FOOTBALL CLUB HERITAGE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Bassens", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["CMO BASSENS"],
+      clubDetails: {
+        "CMO BASSENS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Cestas", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["SAG CESTAS"],
+      clubDetails: {
+        "SAG CESTAS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Coutras", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US COUTRAS"],
+      clubDetails: {
+        "US COUTRAS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Cubnezais", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FOOTBALL CLUB CUBNEZAIS"],
+      clubDetails: {
+        "FOOTBALL CLUB CUBNEZAIS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Gradignan", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC GRADIGNAN"],
+      clubDetails: {
+        "FC GRADIGNAN": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Langon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["JEUNES DE LANGON"],
+      clubDetails: {
+        "JEUNES DE LANGON": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "La Brède", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["LA BREDE FC"],
+      clubDetails: {
+        "LA BREDE FC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Le Pian-Médoc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC ARSAC LEPIAN MEDOC"],
+      clubDetails: {
+        "FC ARSAC LEPIAN MEDOC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Le Taillan-Médoc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AMS TAILLANAISE"],
+      clubDetails: {
+        "AMS TAILLANAISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Le Teich", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["JS TEICHOISE"],
+      clubDetails: {
+        "JS TEICHOISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Lège-Cap-Ferret", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US LEGE CAP FERRET"],
+      clubDetails: {
+        "US LEGE CAP FERRET": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Libourne", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["LIBOURNE FOOTBALL ASSOCIATION 2024"],
+      clubDetails: {
+        "LIBOURNE FOOTBALL ASSOCIATION 2024": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Lormont", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US LORMONT"],
+      clubDetails: {
+        "US LORMONT": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Pessac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ST PESSACAIS UC"],
+      clubDetails: {
+        "ST PESSACAIS UC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Saint-André-de-Cubzac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC ST ANDRE CUBZAC"],
+      clubDetails: {
+        "FC ST ANDRE CUBZAC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Saint-Denis-de-Pile", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US ST DENIS DE PILE"],
+      clubDetails: {
+        "US ST DENIS DE PILE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Saint-Médard-en-Jalles", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC DE ST MEDARD EN JALLES"],
+      clubDetails: {
+        "FC DE ST MEDARD EN JALLES": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
+      city: "Villenave-d'Ornon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["J. VILLENAVAISE"],
+      clubDetails: {
+        "J. VILLENAVAISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
