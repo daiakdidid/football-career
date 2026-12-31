@@ -1558,6 +1558,128 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Ally Mauriac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
     },
     {
+      city: "Saint-Yrieix-sur-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS St Yrieix 16"],
+      clubDetails: {
+        "AS St Yrieix 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Linars", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ Linars Nersac Fléac"],
+      clubDetails: {
+        "GJ Linars Nersac Fléac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Ambernac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ LAC 16"],
+      clubDetails: {
+        "GJ LAC 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "La Rochefoucauld", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC La Roche-Rivières"],
+      clubDetails: {
+        "FC La Roche-Rivières": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Angoulême", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["JS Angoulême Basseau","Angoulême Charente FC","JA Bel-Air","CS Angoulême Leroy"],
+      clubDetails: {
+        "JS Angoulême Basseau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
+        "Angoulême Charente FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
+        "JA Bel-Air": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
+        "CS Angoulême Leroy": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Jarnac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Jarnac Sports"],
+      clubDetails: {
+        "Jarnac Sports": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Ruelle-sur-Touvre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["OFC Ruelle"],
+      clubDetails: {
+        "OFC Ruelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Châteaubernard", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["UA Cognac Football"],
+      clubDetails: {
+        "UA Cognac Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Claix", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ M2CR"],
+      clubDetails: {
+        "GJ M2CR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Soyaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Soyaux"],
+      clubDetails: {
+        "AS Soyaux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Mornac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Mornac"],
+      clubDetails: {
+        "ES Mornac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Bouëx", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Entente Bouëx / EJPP"],
+      clubDetails: {
+        "Entente Bouëx / EJPP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Aigre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Aigre"],
+      clubDetails: {
+        "AS Aigre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
+      }
+    },
+    {
+      city: "Ruffec", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Stade Ruffécois"],
+      clubDetails: {
+        "Stade Ruffécois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
+      }
+    },
+    {
+      city: "Montmoreau", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AJ Montmoreau"],
+      clubDetails: {
+        "AJ Montmoreau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Saint-Brice", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AL St-Brice 16"],
+      clubDetails: {
+        "AL St-Brice 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
+      city: "Saint-Michel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["CS Saint-Michel"],
+      clubDetails: {
+        "CS Saint-Michel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
