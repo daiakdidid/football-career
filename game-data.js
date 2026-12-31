@@ -6502,143 +6502,523 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Fleurance", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS FLEURANCE LA SAUVETAT"],
-      clubDetails: {
-        "AS FLEURANCE LA SAUVETAT": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-fleurance-la-sauvetat" }
-      }
-    },
-    {
-      city: "Manciet", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS MANCIET"],
-      clubDetails: {
-        "AS MANCIET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-manciet" }
-      }
-    },
-    {
-      city: "Monferran-Savès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS MONFERRAN SAVES"],
-      clubDetails: {
-        "AS MONFERRAN SAVES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-monferran-saves" }
-      }
-    },
-    {
-      city: "Auch", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Auch", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
       clubs: ["AUCH FOOTBALL"],
       clubDetails: {
-        "AUCH FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/auch-football" }
+        "AUCH FOOTBALL": {
+          officialName: "Auch Football",
+          city: "Auch",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 2 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 2 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/auch-football?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/auch-football?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/wp-content/uploads/sites/69/bsk-pdf-manager/d8ca668aed3cd7d784d4606d71fbc3b9.pdf#page=4",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/auch-football?saison=2026",
+          source: "https://thefootdata.com/clubs/auch-football?saison=2026"
+        }
       }
     },
     {
-      city: "L'Isle-Jourdain", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC L'ISLE JOURDAIN"],
+      city: "Cologne", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["COLOGNE F.C."],
       clubDetails: {
-        "FC L'ISLE JOURDAIN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-lisle-jourdain" }
+        "COLOGNE F.C.": {
+          officialName: "Cologne F.C.",
+          city: "Cologne",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/cologne-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/cologne-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/cologne-fc?saison=2026",
+          source: "https://thefootdata.com/clubs/cologne-fc?saison=2026"
+        }
       }
     },
     {
-      city: "Pavie", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC PAVIEN"],
+      city: "Gimont", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["ET.S. GIMONTOISE"],
       clubDetails: {
-        "FC PAVIEN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-pavien" }
+        "ET.S. GIMONTOISE": {
+          officialName: "Et.S. Gimontoise",
+          city: "Gimont",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/ets-gimontoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ets-gimontoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ets-gimontoise?saison=2026",
+          source: "https://thefootdata.com/clubs/ets-gimontoise?saison=2026"
+        }
       }
     },
     {
-      city: "Riscle", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC RISCLOIS"],
+      city: "Lombez", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["LOMBEZ OLYMPIC F.C."],
       clubDetails: {
-        "FC RISCLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-risclois" }
+        "LOMBEZ OLYMPIC F.C.": {
+          officialName: "Lombez Olympic F.C.",
+          city: "Lombez",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/lombez-olympic-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/lombez-olympic-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/lombez-olympic-fc?saison=2026",
+          source: "https://thefootdata.com/clubs/lombez-olympic-fc?saison=2026"
+        }
       }
     },
     {
-      city: "Labejan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FORZA LABEJAN SAINT JEAN LE COMTAL"],
+      city: "Mauvezin", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["MAUVEZIN F.C."],
       clubDetails: {
-        "FORZA LABEJAN SAINT JEAN LE COMTAL": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/forza-labejan-saint-jean-le-comtal" }
+        "MAUVEZIN F.C.": {
+          officialName: "Mauvezin F.C.",
+          city: "Mauvezin",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/mauvezin-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/mauvezin-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/mauvezin-fc?saison=2026",
+          source: "https://thefootdata.com/clubs/mauvezin-fc?saison=2026"
+        }
       }
     },
     {
-      city: "Gimont", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ETS GIMONTOISE"],
+      city: "Monferran-Savès", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["A.S. MONFERRAN SAVES"],
       clubDetails: {
-        "ETS GIMONTOISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ets-gimontoise" }
+        "A.S. MONFERRAN SAVES": {
+          officialName: "A.S. Monferran Saves",
+          city: "Monferran-Savès",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/as-monferran-saves?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-monferran-saves?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-monferran-saves?saison=2026",
+          source: "https://thefootdata.com/clubs/as-monferran-saves?saison=2026"
+        }
       }
     },
     {
-      city: "Castéra-Verduzan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC CASTERA VERDUZAN"],
+      city: "Pavie", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["F.C. PAVIEN"],
       clubDetails: {
-        "FC CASTERA VERDUZAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-castera-verduzan" }
+        "F.C. PAVIEN": {
+          officialName: "F.C. Pavien",
+          city: "Pavie",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/fc-pavien?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-pavien?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-pavien?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-pavien?saison=2026"
+        }
       }
     },
     {
-      city: "Mirande", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC MIRANDAIS"],
+      city: "Aignan", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["U.S. AIGNANAISE"],
       clubDetails: {
-        "FC MIRANDAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-mirandais" }
+        "U.S. AIGNANAISE": {
+          officialName: "U.S. Aignanaise",
+          city: "Aignan",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 1 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 1 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/us-aignanaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-aignanaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/wp-content/uploads/sites/69/bsk-pdf-manager/d8ca668aed3cd7d784d4606d71fbc3b9.pdf#page=4",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-aignanaise?saison=2026",
+          source: "https://thefootdata.com/clubs/us-aignanaise?saison=2026"
+        }
       }
     },
     {
-      city: "Aignan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US AIGNANAISE"],
+      city: "Aubiet", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["U.S. AUBIETAINE-USA"],
       clubDetails: {
-        "US AIGNANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-aignanaise" }
+        "U.S. AUBIETAINE-USA": {
+          officialName: "U.S. Aubietaine-Usa",
+          city: "Aubiet",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-aubietaine-usa?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-aubietaine-usa?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-aubietaine-usa?saison=2026",
+          source: "https://thefootdata.com/clubs/us-aubietaine-usa?saison=2026"
+        }
       }
     },
     {
-      city: "Aubiet", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US AUBIETAINE USA"],
+      city: "Duran", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["U.S. DURANNAISE"],
       clubDetails: {
-        "US AUBIETAINE USA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-aubietaine-usa" }
+        "U.S. DURANNAISE": {
+          officialName: "U.S. Durannaise",
+          city: "Duran",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-durannaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-durannaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-durannaise?saison=2026",
+          source: "https://thefootdata.com/clubs/us-durannaise?saison=2026"
+        }
       }
     },
     {
-      city: "Duran", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US DURANNAISE"],
+      city: "Pauilhac", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["U.S. PAUILHAC STE RADEGONDE"],
       clubDetails: {
-        "US DURANNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-durannaise" }
+        "U.S. PAUILHAC STE RADEGONDE": {
+          officialName: "U.S. Pauilhac Ste Radegonde",
+          city: "Pauilhac",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/us-pauilhac-ste-radegonde?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-pauilhac-ste-radegonde?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-pauilhac-ste-radegonde?saison=2026",
+          source: "https://thefootdata.com/clubs/us-pauilhac-ste-radegonde?saison=2026"
+        }
       }
     },
     {
-      city: "Lectoure", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US LECTOUROISE"],
+      city: "Touget", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["J. TOUGETOISE"],
       clubDetails: {
-        "US LECTOUROISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-lectouroise" }
+        "J. TOUGETOISE": {
+          officialName: "J. Tougetoise",
+          city: "Touget",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/j-tougetoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/j-tougetoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/j-tougetoise?saison=2026",
+          source: "https://thefootdata.com/clubs/j-tougetoise?saison=2026"
+        }
       }
     },
     {
-      city: "Ju-Belloc", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["VAL D'ARROS ADOUR"],
+      city: "Castéra-Verduzan", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["F.C. CASTERA VERDUZAN"],
       clubDetails: {
-        "VAL D'ARROS ADOUR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/val-d-arros-adour" }
+        "F.C. CASTERA VERDUZAN": {
+          officialName: "F.C. Castera Verduzan",
+          city: "Castéra-Verduzan",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/fc-castera-verduzan?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-castera-verduzan?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-castera-verduzan?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-castera-verduzan?saison=2026"
+        }
       }
     },
     {
-      city: "Vic-Fezensac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["UA VIC FEZENSAC"],
+      city: "Solomiac", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["S.C. SOLOMIACAIS"],
       clubDetails: {
-        "UA VIC FEZENSAC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ua-vic-fezensac" }
+        "S.C. SOLOMIACAIS": {
+          officialName: "S.C. Solomiacais",
+          city: "Solomiac",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/sc-solomiacais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/sc-solomiacais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/sc-solomiacais?saison=2026",
+          source: "https://thefootdata.com/clubs/sc-solomiacais?saison=2026"
+        }
       }
     },
     {
-      city: "Simorre", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Saint-Clar", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["S.C. ST CLARAIS"],
+      clubDetails: {
+        "S.C. ST CLARAIS": {
+          officialName: "S.C. St Clarais",
+          city: "Saint-Clar",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/sc-st-clarais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/sc-st-clarais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/sc-st-clarais?saison=2026",
+          source: "https://thefootdata.com/clubs/sc-st-clarais?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Mirande", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["F.C. MIRANDAIS"],
+      clubDetails: {
+        "F.C. MIRANDAIS": {
+          officialName: "F.C. Mirandais",
+          city: "Mirande",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/fc-mirandais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-mirandais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-mirandais?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-mirandais?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Saramon", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["SPORTING CLUB SARAMONAIS"],
+      clubDetails: {
+        "SPORTING CLUB SARAMONAIS": {
+          officialName: "Sporting Club Saramonais",
+          city: "Saramon",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/sporting-club-saramonais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/sporting-club-saramonais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/sporting-club-saramonais?saison=2026",
+          source: "https://thefootdata.com/clubs/sporting-club-saramonais?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Simorre", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
       clubs: ["UNION SPORTIVE SIMORRAINE"],
       clubDetails: {
-        "UNION SPORTIVE SIMORRAINE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/union-sportive-simorraine" }
+        "UNION SPORTIVE SIMORRAINE": {
+          officialName: "Union Sportive Simorraine",
+          city: "Simorre",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/union-sportive-simorraine?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/union-sportive-simorraine?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/union-sportive-simorraine?saison=2026",
+          source: "https://thefootdata.com/clubs/union-sportive-simorraine?saison=2026"
+        }
       }
     },
     {
-      city: "Lombez", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["LOMBEZ OLYMPIC FC"],
+      city: "Riscle", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["F.C. RISCLOIS"],
       clubDetails: {
-        "LOMBEZ OLYMPIC FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/lombez-olympic-fc" }
+        "F.C. RISCLOIS": {
+          officialName: "F.C. Risclois",
+          city: "Riscle",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 4 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 4 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/fc-risclois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-risclois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-risclois?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-risclois?saison=2026"
+        }
       }
     },
     {
-      city: "Noilhan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ECOLE DE FOOTBALL LLM DU SAVES"],
+      city: "Lectoure", region: "Occitanie", country: "France", departmentNumber: "32", clubsPrecision: "city",
+      clubs: ["U.S. LECTOUROISE"],
       clubDetails: {
-        "ECOLE DE FOOTBALL LLM DU SAVES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ecole-de-football-llm-du-saves" }
+        "U.S. LECTOUROISE": {
+          officialName: "U.S. Lectouroise",
+          city: "Lectoure",
+          districtGroup: "District Gers Football",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 4 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 4 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/us-lectouroise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-lectouroise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://districtfootgers.fff.fr/simple/divisions-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/32-gers",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-lectouroise?saison=2026",
+          source: "https://thefootdata.com/clubs/us-lectouroise?saison=2026"
+        }
       }
     },
     {
