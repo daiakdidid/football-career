@@ -4466,6 +4466,17 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Gard",
       "country": "France"
     }
+,
+    {
+      "city": "L'Union",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
+      "city": "Balma",
+      "region": "Haute-Garonne",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {

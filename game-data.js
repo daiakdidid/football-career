@@ -5982,143 +5982,523 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-city: "Carbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Carbonne", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["J.S. CARBONNAISE"],
       clubDetails: {
-        "J.S. CARBONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "J.S. CARBONNAISE": {
+          officialName: "J.S. Carbonnaise",
+          city: "Carbonne",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/js-carbonnaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/js-carbonnaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/js-carbonnaise?saison=2026",
+          source: "https://thefootdata.com/clubs/js-carbonnaise?saison=2026"
+        }
       }
     },
     {
-      city: "Fonsorbes", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Fonsorbes", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["AV. FONSORBAIS"],
       clubDetails: {
-        "AV. FONSORBAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "AV. FONSORBAIS": {
+          officialName: "Av. Fonsorbais",
+          city: "Fonsorbes",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/av-fonsorbais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/av-fonsorbais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/av-fonsorbais?saison=2026",
+          source: "https://thefootdata.com/clubs/av-fonsorbais?saison=2026"
+        }
       }
     },
     {
-      city: "Muret", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Muret", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["AM.S. MURETAINE"],
       clubDetails: {
-        "AM.S. MURETAINE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "AM.S. MURETAINE": {
+          officialName: "Am.S. Muretaine",
+          city: "Muret",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 2 (équipe 2) / Départemental 5 (équipe 4) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 2 (équipe 2) / Départemental 5 (équipe 4)",
+          locationSource: "https://thefootdata.com/clubs/ams-muretaine?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ams-muretaine?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ams-muretaine?saison=2026",
+          source: "https://thefootdata.com/clubs/ams-muretaine?saison=2026"
+        }
       }
     },
     {
-      city: "Frouzins", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Frouzins", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. SEYSSES FROUZINS"],
       clubDetails: {
-        "U.S. SEYSSES FROUZINS": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. SEYSSES FROUZINS": {
+          officialName: "U.S. Seysses Frouzins",
+          city: "Frouzins",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 2 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 2 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/us-seysses-frouzins?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-seysses-frouzins?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-seysses-frouzins?saison=2026",
+          source: "https://thefootdata.com/clubs/us-seysses-frouzins?saison=2026"
+        }
       }
     },
     {
-      city: "Cazères", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Cazères", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. DE CAZERES"],
       clubDetails: {
-        "U.S. DE CAZERES": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. DE CAZERES": {
+          officialName: "U.S. De Cazeres",
+          city: "Cazères",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 5 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 5 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/us-de-cazeres?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-de-cazeres?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-de-cazeres?saison=2026",
+          source: "https://thefootdata.com/clubs/us-de-cazeres?saison=2026"
+        }
       }
     },
     {
-      city: "Cugnaux", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Cugnaux", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["J.S. CUGNAUX"],
       clubDetails: {
-        "J.S. CUGNAUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "J.S. CUGNAUX": {
+          officialName: "J.S. Cugnaux",
+          city: "Cugnaux",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 4 (équipe 2) / Départemental 3 (équipe 4) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 4 (équipe 2) / Départemental 3 (équipe 4)",
+          locationSource: "https://thefootdata.com/clubs/js-cugnaux?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/js-cugnaux?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/js-cugnaux?saison=2026",
+          source: "https://thefootdata.com/clubs/js-cugnaux?saison=2026"
+        }
       }
     },
     {
-      city: "Portet-sur-Garonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Portet-sur-Garonne", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["A.S. PORTET CARREFOUR RECEBEDOU"],
       clubDetails: {
-        "A.S. PORTET CARREFOUR RECEBEDOU": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "A.S. PORTET CARREFOUR RECEBEDOU": {
+          officialName: "A.S. Portet Carrefour Recebedou",
+          city: "Portet-sur-Garonne",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/as-portet-carrefour-recebedou?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-portet-carrefour-recebedou?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-portet-carrefour-recebedou?saison=2026",
+          source: "https://thefootdata.com/clubs/as-portet-carrefour-recebedou?saison=2026"
+        }
       }
     },
     {
-      city: "Pinsaguel", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["CONFLUENT LACROIX SAUBENS PINSAGUEL"],
-      clubDetails: {
-        "CONFLUENT LACROIX SAUBENS PINSAGUEL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Tournefeuille", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Tournefeuille", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["A.S. DE TOURNEFEUILLE"],
       clubDetails: {
-        "A.S. DE TOURNEFEUILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "A.S. DE TOURNEFEUILLE": {
+          officialName: "A.S. De Tournefeuille",
+          city: "Tournefeuille",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/as-de-tournefeuille?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-de-tournefeuille?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-de-tournefeuille?saison=2026",
+          source: "https://thefootdata.com/clubs/as-de-tournefeuille?saison=2026"
+        }
       }
     },
     {
-      city: "Colomiers", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Colomiers", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. COLOMIERS FOOTBALL"],
       clubDetails: {
-        "U.S. COLOMIERS FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. COLOMIERS FOOTBALL": {
+          officialName: "US Colomiers Football",
+          city: "Colomiers",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-colomiers-football?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-colomiers-football?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-colomiers-football?saison=2026",
+          source: "https://thefootdata.com/clubs/us-colomiers-football?saison=2026"
+        }
       }
     },
     {
-      city: "Pibrac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Pibrac", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. PIBRACAISE"],
       clubDetails: {
-        "U.S. PIBRACAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. PIBRACAISE": {
+          officialName: "U.S. Pibracaise",
+          city: "Pibrac",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 2 (équipe 3) / Départemental 5 (équipe 4) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 2 (équipe 3) / Départemental 5 (équipe 4)",
+          locationSource: "https://thefootdata.com/clubs/us-pibracaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-pibracaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-pibracaise?saison=2026",
+          source: "https://thefootdata.com/clubs/us-pibracaise?saison=2026"
+        }
       }
     },
     {
-      city: "Plaisance-du-Touch", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Plaisance-du-Touch", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. PLAISANCE DU TOUCH"],
       clubDetails: {
-        "U.S. PLAISANCE DU TOUCH": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. PLAISANCE DU TOUCH": {
+          officialName: "U.S. Plaisance Du Touch",
+          city: "Plaisance-du-Touch",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-plaisance-du-touch?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-plaisance-du-touch?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-plaisance-du-touch?saison=2026",
+          source: "https://thefootdata.com/clubs/us-plaisance-du-touch?saison=2026"
+        }
       }
     },
     {
-      city: "Blagnac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Blagnac", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["BLAGNAC F.C."],
       clubDetails: {
-        "BLAGNAC F.C.": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "BLAGNAC F.C.": {
+          officialName: "Blagnac F.C.",
+          city: "Blagnac",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/blagnac-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/blagnac-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/blagnac-fc?saison=2026",
+          source: "https://thefootdata.com/clubs/blagnac-fc?saison=2026"
+        }
       }
     },
     {
-      city: "Fronton", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Fronton", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. FRONTONNAISE"],
       clubDetails: {
-        "U.S. FRONTONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. FRONTONNAISE": {
+          officialName: "U.S. Frontonnaise",
+          city: "Fronton",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 4 (équipe 1) / Départemental 5 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 4 (équipe 1) / Départemental 5 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-frontonnaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-frontonnaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-frontonnaise?saison=2026",
+          source: "https://thefootdata.com/clubs/us-frontonnaise?saison=2026"
+        }
       }
     },
     {
-      city: "Bessières", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC BESSIERES-BUZET"],
-      clubDetails: {
-        "FC BESSIERES-BUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Labège", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Labège", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["LABEGE FOOTBALL CLUB"],
       clubDetails: {
-        "LABEGE FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+        "LABEGE FOOTBALL CLUB": {
+          officialName: "Labege Football Club",
+          city: "Labège",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) / Départemental 5 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2) / Départemental 5 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/labege-football-club?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/labege-football-club?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/labege-football-club?saison=2026",
+          source: "https://thefootdata.com/clubs/labege-football-club?saison=2026"
+        }
       }
     },
     {
-      city: "Castanet-Tolosan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Castanet-Tolosan", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. CASTANEENNE"],
       clubDetails: {
-        "U.S. CASTANEENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+        "U.S. CASTANEENNE": {
+          officialName: "U.S. Castaneenne",
+          city: "Castanet-Tolosan",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 1 (équipe 2) / Régional 3 (équipe 3) / Départemental 3 (équipe 4) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 1 (équipe 2) / Régional 3 (équipe 3) / Départemental 3 (équipe 4)",
+          locationSource: "https://thefootdata.com/clubs/us-castaneenne?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-castaneenne?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-castaneenne?saison=2026",
+          source: "https://thefootdata.com/clubs/us-castaneenne?saison=2026"
+        }
       }
     },
     {
-      city: "Villemur-sur-Tarn", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Villemur-sur-Tarn", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["A.S. VILLEMURIENNE"],
       clubDetails: {
-        "A.S. VILLEMURIENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+        "A.S. VILLEMURIENNE": {
+          officialName: "A.S. Villemurienne",
+          city: "Villemur-sur-Tarn",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 5 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 5 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/as-villemurienne?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-villemurienne?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-villemurienne?saison=2026",
+          source: "https://thefootdata.com/clubs/as-villemurienne?saison=2026"
+        }
       }
     },
     {
-      city: "Fenouillet", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.AV. FENOUILLET"],
+      city: "Fenouillet", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
+      clubs: ["U.Av. FENOUILLET"],
       clubDetails: {
-        "U.AV. FENOUILLET": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+        "U.Av. FENOUILLET": {
+          officialName: "U.Av. Fenouillet",
+          city: "Fenouillet",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/uav-fenouillet?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/uav-fenouillet?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/uav-fenouillet?saison=2026",
+          source: "https://thefootdata.com/clubs/uav-fenouillet?saison=2026"
+        }
       }
     },
     {
-      city: "Revel", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Revel", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
       clubs: ["U.S. REVEL"],
       clubDetails: {
-        "U.S. REVEL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+        "U.S. REVEL": {
+          officialName: "U.S. Revel",
+          city: "Revel",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 5 (équipe 4) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 5 (équipe 4)",
+          locationSource: "https://thefootdata.com/clubs/us-revel?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-revel?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://haute-garonne.fff.fr/wp-content/uploads/sites/74/bsk-pdf-manager/b98c53e554b50f76deb4d7a7423044e1.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-revel?saison=2026",
+          source: "https://thefootdata.com/clubs/us-revel?saison=2026"
+        }
+      }
+    },
+    {
+      city: "L'Union", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
+      clubs: ["L'UNION ST JEAN F.C."],
+      clubDetails: {
+        "L'UNION ST JEAN F.C.": {
+          officialName: "L'Union St Jean F.C.",
+          city: "L'Union",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Régional 2 (équipe 2) / Départemental 2 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Régional 2 (équipe 2) / Départemental 2 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/lunion-st-jean-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/lunion-st-jean-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/lunion-st-jean-fc?saison=2026",
+          source: "https://thefootdata.com/clubs/lunion-st-jean-fc?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Balma", region: "Occitanie", country: "France", departmentNumber: "31", clubsPrecision: "city",
+      clubs: ["BALMA S.C."],
+      clubDetails: {
+        "BALMA S.C.": {
+          officialName: "Balma S.C.",
+          city: "Balma",
+          districtGroup: "District Haute-Garonne",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Régional 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Régional 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/balma-sc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/balma-sc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://occitanie.fff.fr/wp-content/uploads/sites/18/bsk-pdf-manager/53fcdcd884eb11f4cbb17c7e44cae151.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/31-haute-garonne",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/balma-sc?saison=2026",
+          source: "https://thefootdata.com/clubs/balma-sc?saison=2026"
+        }
       }
     },
     {
