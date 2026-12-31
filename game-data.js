@@ -6223,6 +6223,10 @@ window.FOOTBALL_GAME_DATA = {
           "Trélissac FC", "Aviron Bayonnais FC", "Pau FC 2", "Poitiers FC",
           "US Chauvigny", "Limoges FC"
         ],
+        "Centre-Val de Loire": [
+          "C'CHARTRES FOOTBALL", "FC DROUAIS", "FC LUCE OUEST", "LUISANT AC", "CS MAINVILLIERS",
+          "AM. EPERNON", "ES MAINTENON PIERRES", "ES NOGENT LE ROI", "FC ST GEORGES SUR EURE", "FC REMOIS ST REMY SUR AVRE"
+        ],
         "Île-de-France": [
           "Paris Université Club Football", "AC Boulogne-Billancourt", "CSM Clamart Football",
           "USM Viroflay", "US Palaiseau", "CS Brétigny Football",
