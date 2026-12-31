@@ -18,7 +18,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Misérieux", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Misérieux Trévoux"],
       clubDetails: {
-        "AS Misérieux Trévoux": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 listés par le District ; présence au Festival U13 du 28/11/2026 ; aucune preuve U15-U20 dans les pièces examinées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
+        "AS Misérieux Trévoux": { city: "Trévoux", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 listés par le District ; présence au Festival U13 du 28/11/2026 ; aucune preuve U15-U20 dans les pièces examinées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
