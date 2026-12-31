@@ -3033,6 +3033,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Aviron", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC PLATEAU NORD AVIRON"],
+      clubDetails: {
+        "FC PLATEAU NORD AVIRON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-plateau-nord-aviron" }
+      }
+    },
+    {
+      city: "Beuzeville", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["AC BEUZEVILLE"],
+      clubDetails: {
+        "AC BEUZEVILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/ac-beuzeville" }
+      }
+    },
+    {
+      city: "Breteuil", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["AS BRETOLIENNE"],
+      clubDetails: {
+        "AS BRETOLIENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-bretolienne" }
+      }
+    },
+    {
+      city: "Brionne", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC BRIONNE"],
+      clubDetails: {
+        "FC BRIONNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-brionne" }
+      }
+    },
+    {
+      city: "Bourg-Achard", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC DU ROUMOIS NORD"],
+      clubDetails: {
+        "FC DU ROUMOIS NORD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-du-roumois-nord" }
+      }
+    },
+    {
+      city: "Évreux", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["ESJM"],
+      clubDetails: {
+        "ESJM": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/esjm" }
+      }
+    },
+    {
+      city: "Étrépagny", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["US ETREPAGNY"],
+      clubDetails: {
+        "US ETREPAGNY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/us-etrepagny" }
+      }
+    },
+    {
+      city: "Ézy-sur-Eure", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC EZY SUR EURE"],
+      clubDetails: {
+        "FC EZY SUR EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-ezy-s-eure" }
+      }
+    },
+    {
+      city: "Fleury-sur-Andelle", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["AS VALLEE DE L'ANDELLE"],
+      clubDetails: {
+        "AS VALLEE DE L'ANDELLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/as-la-vallee-de-landelle" }
+      }
+    },
+    {
+      city: "Harcourt", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC HARCOURT"],
+      clubDetails: {
+        "FC HARCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-harcourt" }
+      }
+    },
+    {
+      city: "Léry", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["RC LERY"],
+      clubDetails: {
+        "RC LERY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/rc-lery" }
+      }
+    },
+    {
+      city: "Louviers", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC SEINE-EURE"],
+      clubDetails: {
+        "FC SEINE-EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-seine-eure" }
+      }
+    },
+    {
+      city: "Ménilles", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["PACY MENILLES RC"],
+      clubDetails: {
+        "PACY MENILLES RC": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/pacy-menilles-racing-club" }
+      }
+    },
+    {
+      city: "Nonancourt", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC AVRAIS NONANCOURT"],
+      clubDetails: {
+        "FC AVRAIS NONANCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-avrais-nonancourt" }
+      }
+    },
+    {
+      city: "Normanville", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["ES NORMANVILLE"],
+      clubDetails: {
+        "ES NORMANVILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/ent-s-normanville" }
+      }
+    },
+    {
+      city: "Pont-Audemer", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["CA PONT-AUDEMER"],
+      clubDetails: {
+        "CA PONT-AUDEMER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/cerc-a-pont-audemer" }
+      }
+    },
+    {
+      city: "Rugles", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["US RUGLES LYRE"],
+      clubDetails: {
+        "US RUGLES LYRE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-rugles-lyre" }
+      }
+    },
+    {
+      city: "Saint-Sébastien-de-Morsent", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["SAINT SEBASTIEN FOOT"],
+      clubDetails: {
+        "SAINT SEBASTIEN FOOT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/saint-sebastien-f" }
+      }
+    },
+    {
+      city: "Val-de-Reuil", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC VAL DE REUIL"],
+      clubDetails: {
+        "FC VAL DE REUIL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-val-de-reuil" }
+      }
+    },
+    {
+      city: "Vexin-sur-Epte", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC HENNEZIS VEXIN SUD"],
+      clubDetails: {
+        "FC HENNEZIS VEXIN SUD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/football-club-hennezis-vexin-sud" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
