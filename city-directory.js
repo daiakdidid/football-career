@@ -216,6 +216,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bergerac",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Berre-l'Étang",
       "region": "Bouches-du-Rhône",
       "country": "France"
@@ -268,6 +273,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bouëx",
       "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Boulazac Isle Manoire",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -431,6 +441,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Champcevinel",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Champigny-sur-Marne",
       "region": "Val-de-Marne",
       "country": "France"
@@ -523,6 +538,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Coulonces",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Coulounieix-Chamiers",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Coursac",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -648,6 +673,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Evry-Courcouronnes",
       "region": "Essonne",
+      "country": "France"
+    },
+    {
+      "city": "Excideuil",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Faux",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -981,6 +1016,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Limeuil",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Limoges",
       "region": "Haute-Vienne",
       "country": "France"
@@ -1058,6 +1098,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Marignane",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Marsac-sur-l'Isle",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -1171,6 +1216,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Montpon-Ménestérol",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Montrouge",
       "region": "Hauts-de-Seine",
       "country": "France"
@@ -1208,6 +1258,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Murat",
       "region": "Cantal",
+      "country": "France"
+    },
+    {
+      "city": "Mussidan",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -1253,6 +1308,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Nogent-sur-Seine",
       "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Nontron",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Notre-Dame-de-Sanilhac",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -1416,6 +1481,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Prigonrieux",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Propriano",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -1463,6 +1533,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Réquista",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Ribérac",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
@@ -1651,6 +1726,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Léon-sur-l'Isle",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Saint-Malo",
       "region": "Ille-et-Vilaine",
       "country": "France"
@@ -1781,6 +1861,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Sarlat-la-Canéda",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Sartène",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -1866,6 +1951,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Tocane-Saint-Apre",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Tonnay-Charente",
       "region": "Charente-Maritime",
       "country": "France"
@@ -1918,6 +2008,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Trégueux",
       "region": "Côtes-d'Armor",
+      "country": "France"
+    },
+    {
+      "city": "Trélissac",
+      "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
     {
