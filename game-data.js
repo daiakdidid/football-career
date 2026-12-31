@@ -1468,6 +1468,96 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Inter Odon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
     },
     {
+      city: "Arpajon-sur-Cère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["CS Arpajon"],
+      clubDetails: { "CS Arpajon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Aurillac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Aurillac FC", "AM.S. Belbexoise"],
+      clubDetails: { "Aurillac FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" }, "AM.S. Belbexoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Saint-Simon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC Jordanne"],
+      clubDetails: { "FC Jordanne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Jussac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Vallée de l'Authre"],
+      clubDetails: { "Vallée de l'Authre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Massiac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC Massiac M. Blesle"],
+      clubDetails: { "FC Massiac M. Blesle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Champs-sur-Tarentaine-Marchal", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["GRP Sumène Artense"],
+      clubDetails: { "GRP Sumène Artense": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Murat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US Murat"],
+      clubDetails: { "US Murat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Riom-ès-Montagnes", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Stade Riomois Ent."],
+      clubDetails: { "Stade Riomois Ent.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Thiézac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US de la Cère"],
+      clubDetails: { "US de la Cère": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Ytrac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["AS Espinat F."],
+      clubDetails: { "AS Espinat F.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Lacapelle-Viescamp", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US Cère et Landes"],
+      clubDetails: { "US Cère et Landes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Montsalvy", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["EF Châtaigneraie Veinazès"],
+      clubDetails: { "EF Châtaigneraie Veinazès": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Raulhac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Carladez Goul S."],
+      clubDetails: { "Carladez Goul S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Maurs", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Sud Cantal Foot"],
+      clubDetails: { "Sud Cantal Foot": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Vézac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["CS Vézac"],
+      clubDetails: { "CS Vézac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Saint-Flour", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["GJ PTF", "US St-Flour"],
+      clubDetails: { "GJ PTF": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" }, "US St-Flour": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Saint-Georges", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["St-Georges SP"],
+      clubDetails: { "St-Georges SP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
+      city: "Mauriac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC Ally Mauriac"],
+      clubDetails: { "FC Ally Mauriac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
