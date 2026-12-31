@@ -1725,6 +1725,153 @@ const { chromium } = require("playwright");
     console.log("Couverture de 20 clubs dans le Gers : OK");
 
 
+    const girondeTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        [
+                "F.C. BASSIN D'ARCACHON",
+                "Arcachon"
+        ],
+        [
+                "F.C. ECUREUILS MERIGNAC ARLAC",
+                "Mérignac"
+        ],
+        [
+                "C. MUNICIPAL OM. BASSENS",
+                "Bassens"
+        ],
+        [
+                "S.A.G. CESTAS",
+                "Cestas"
+        ],
+        [
+                "FOOTBALL CLUB CUBNEZAIS",
+                "Cubnezais"
+        ],
+        [
+                "F.C. GRADIGNAN",
+                "Gradignan"
+        ],
+        [
+                "ENT.S. BRUGES",
+                "Bruges"
+        ],
+        [
+                "LA BREDE F.C.",
+                "La Brède"
+        ],
+        [
+                "F.C. ARSAC LEPIAN MEDOC",
+                "Le Pian-Médoc"
+        ],
+        [
+                "AM.S. TAILLANAISE",
+                "Le Taillan-Médoc"
+        ],
+        [
+                "J.S. TEICHOISE",
+                "Le Teich"
+        ],
+        [
+                "LIBOURNE FOOTBALL ASSOCIATION 2024",
+                "Libourne"
+        ],
+        [
+                "F.C. PESSAC ALOUETTE",
+                "Pessac"
+        ],
+        [
+                "F.C. ST ANDRE CUBZAC",
+                "Saint-André-de-Cubzac"
+        ],
+        [
+                "F.C. DE ST MEDARD EN JALLES",
+                "Saint-Médard-en-Jalles"
+        ],
+        [
+                "J. VILLENAVAISE",
+                "Villenave-d'Ornon"
+        ],
+        [
+                "U.S. COUTRAS",
+                "Coutras"
+        ],
+        [
+                "U.S. LEGE CAP FERRET",
+                "Lège-Cap-Ferret"
+        ],
+        [
+                "U.S. LORMONT",
+                "Lormont"
+        ],
+        [
+                "U.S. ST DENIS DE PILE",
+                "Saint-Denis-de-Pile"
+        ]
+];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "33" &&
+        location.region === "Nouvelle-Aquitaine" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name, city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Gironde");
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&club.city===city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName || club.details.city!==club.city ||
+          club.details.districtGroup!=="District de la Gironde" ||
+          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
+          !club.details.seniorCompetition || !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.officialCommuneSource ||
+          club.details.officialCommuneSourceType!=="official" ||
+          !club.details.clubProfileSource || !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (girondeTwentyClubCoverage.count!==20 ||
+        girondeTwentyClubCoverage.uniqueCount!==20 ||
+        girondeTwentyClubCoverage.uniqueCities!==20 ||
+        girondeTwentyClubCoverage.missing.length ||
+        girondeTwentyClubCoverage.unexpected.length ||
+        girondeTwentyClubCoverage.wrongCity.length ||
+        girondeTwentyClubCoverage.missingEvidence.length ||
+        girondeTwentyClubCoverage.unsupportedAgeGates.length ||
+        girondeTwentyClubCoverage.missingCityDirectory.length ||
+        girondeTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        girondeTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Gironde must contain 20 documented autonomous senior clubs across 20 communes, without unsupported U13 age gates: "+JSON.stringify(girondeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans la Gironde : OK");
+
+
+
 
 
 
