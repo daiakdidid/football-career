@@ -703,7 +703,7 @@ const { chromium } = require("playwright");
         ["Mérinchal USS","Mérinchal"],
         ["SC Sardentais","Sardent"],
         ["ES Saint-Silvain-Montaigut","Saint-Silvain-Montaigut"],
-        ["AS Saint-Sébastien-Azérables","Saint-Sébastien"],
+        ["St-Sébastien-Azérables","Saint-Sébastien"],
         ["US Saint-Fiel","Saint-Fiel"],
         ["US Versillacoise","Saint-Agnant-de-Versillat"]
       ];
