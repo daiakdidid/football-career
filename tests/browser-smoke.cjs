@@ -473,11 +473,14 @@ const { chromium } = require("playwright");
         city: location.clubDetails?.[name]?.city || location.city,
         location,
         details: location.clubDetails?.[name] || {}
-      }))).filter(club => expectedNames.includes(club.name));
+      })));
       const requiredCities = [...new Set(expectedCities)];
       const cityDirectory = window.cityDirectory?.France || [];
       return {
         count: clubs.length,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        locationCount: locations.length,
         uniqueCount: new Set(clubs.map(club => club.name)).size,
         missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
@@ -495,6 +498,9 @@ const { chromium } = require("playwright");
     });
     if (alpesMaritimesTwentyClubCoverage.count !== 20 ||
         alpesMaritimesTwentyClubCoverage.uniqueCount !== 20 ||
+        alpesMaritimesTwentyClubCoverage.uniqueCities !== 15 ||
+        alpesMaritimesTwentyClubCoverage.unexpected.length ||
+        alpesMaritimesTwentyClubCoverage.locationCount !== 15 ||
         alpesMaritimesTwentyClubCoverage.missing.length ||
         alpesMaritimesTwentyClubCoverage.wrongCity.length ||
         alpesMaritimesTwentyClubCoverage.missingLocationEvidence.length ||
