@@ -1821,23 +1821,14 @@ window.FOOTBALL_GAME_DATA = {
     },
     {
       city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Bourges FC"],
+      clubs: ["Bourges FC", "Bourges Gazélec S.", "Bourges Portugais AS", "ASIE du Cher", "ES du Moulon", "ES Justices"],
       clubDetails: {
-        "Bourges FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Bourges Gazélec S."],
-      clubDetails: {
-        "Bourges Gazélec S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Bourges Portugais AS"],
-      clubDetails: {
-        "Bourges Portugais AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "Bourges FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
+        "Bourges Gazélec S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
+        "Bourges Portugais AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
+        "ASIE du Cher": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
+        "ES du Moulon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
+        "ES Justices": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
       }
     },
     {
@@ -1845,13 +1836,6 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["FC Saint-Doulchard"],
       clubDetails: {
         "FC Saint-Doulchard": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ASIE du Cher"],
-      clubDetails: {
-        "ASIE du Cher": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
       }
     },
     {
@@ -1883,13 +1867,6 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES du Moulon"],
-      clubDetails: {
-        "ES du Moulon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
       city: "Savigny-en-Sancerre", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
       clubs: ["EBSV"],
       clubDetails: {
@@ -1911,17 +1888,11 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES Justices"],
-      clubDetails: {
-        "ES Justices": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
       city: "Vierzon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Vierzon FC"],
+      clubs: ["Vierzon FC", "SL Chaillot Vierzon"],
       clubDetails: {
-        "Vierzon FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "Vierzon FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
+        "SL Chaillot Vierzon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
       }
     },
     {
@@ -1950,13 +1921,6 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["US Dun"],
       clubDetails: {
         "US Dun": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Vierzon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["SL Chaillot Vierzon"],
-      clubDetails: {
-        "SL Chaillot Vierzon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
       }
     },
     {
