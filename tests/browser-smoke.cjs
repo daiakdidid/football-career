@@ -789,6 +789,76 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans l'Aude : OK");
 
+
+    const aveyronTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = ["St. Villefranchois","S.O. Millavois","Rodez Aveyron Football","Onet Le Château Football","Luc Primaube FC","FC Monastérien","Druelle FC","ES Combes","Ouest Aveyron Football","AS Olemps","AS Saint-Geniez-d'Olt","AS Aguessac","St. St Affricain","ASC Mahorais","US Bas Rouergue","FC Naucellois","JS Rance et Rougier","FC Sources de l'Aveyron","Foot Rouergue","US Rives du Lot"];
+      const expectedCities = ["Villefranche-de-Rouergue","Millau","Onet-le-Château","Onet-le-Château","Luc-la-Primaube","Le Monastère","Druelle-Balsac","Aubin","Villeneuve","Olemps","Saint-Geniez-d'Olt-et-d'Aubrac","Aguessac","Saint-Affrique","Rodez","La Fouillade","Naucelle","Belmont-sur-Rance","Sévérac-d'Aveyron","Savignac","Saint-Parthem"];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const aveyronDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aveyron");
+      const missingCityDirectory = [...new Set(expectedCities)].filter(city =>
+        !aveyronDirectoryEntries.some(entry => entry.city === city)
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "12" &&
+          location.region === "Occitanie" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.activity2026_27 ||
+          !club.details.youthCompetition ||
+          !club.details.locationSource ||
+          !club.details.districtDirectorySource ||
+          !club.details.currentActivitySource ||
+          !club.details.officialCompetitionSource ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club => club.name),
+        missingCityDirectory,
+        cityDirectoryAveyronCount: aveyronDirectoryEntries.length,
+        uniqueCityDirectoryAveyron: new Set(aveyronDirectoryEntries.map(entry => entry.city)).size,
+        excludedGroupements: clubs.some(club => [
+          "Montbazens Rignac Grpt",
+          "Rieupeyroux Salvetat",
+          "Espoir Foot 88 Grpt",
+          "Comtal Grpt",
+          "Espalion/Bozouls",
+          "Réquista(/Pareloup?)"
+        ].includes(club.name)),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (aveyronTwentyClubCoverage.count !== 20 ||
+        aveyronTwentyClubCoverage.uniqueCount !== 20 ||
+        aveyronTwentyClubCoverage.uniqueCities !== 19 ||
+        aveyronTwentyClubCoverage.missing.length ||
+        aveyronTwentyClubCoverage.unexpected.length ||
+        aveyronTwentyClubCoverage.wrongCity.length ||
+        aveyronTwentyClubCoverage.missingEvidence.length ||
+        aveyronTwentyClubCoverage.missingCityDirectory.length ||
+        aveyronTwentyClubCoverage.cityDirectoryAveyronCount !== 19 ||
+        aveyronTwentyClubCoverage.uniqueCityDirectoryAveyron !== 19 ||
+        aveyronTwentyClubCoverage.excludedGroupements ||
+        aveyronTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Aveyron doit proposer 20 clubs autonomes dans 19 communes, avec sources et implantations correctes : " + JSON.stringify(aveyronTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Aveyron : OK");
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
