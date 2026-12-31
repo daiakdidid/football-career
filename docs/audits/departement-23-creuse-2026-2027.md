@@ -1,6 +1,6 @@
 # Département 23 — Creuse : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 **Périmètre :** 20 clubs distincts dans 20 communes. Le vivier est établi à partir des calendriers officiels Seniors 2026-2027 du District de la Creuse (D1, D2 poules A et B), puis recoupé avec le répertoire départemental des clubs et les fiches publiques FFF.
 
@@ -61,10 +61,10 @@ Les clubs sont comptés une seule fois, même lorsque le calendrier mentionne un
 - [x] Sources officielles de compétition et source secondaire de localisation enregistrées dans les fiches.
 - [x] Aucun groupement de jeunes compté comme club autonome supplémentaire.
 - [x] Aucun seuil d'âge U13 générique appliqué aux clubs seniors.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Test navigateur sur la branche réussi (run 53028840239).
+- [x] Fusion dans `main` (PR #145, commit `e22b5a47daa44877af7f4aa5a94f903c6256aeeb`).
+- [x] Tests navigateur sur `main` réussis (run 53028963161).
+- [x] Déploiement GitHub Pages réussi (run 53028963202).
+- [x] Test navigateur du site réellement publié réussi (run 53029023420).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 23 validé, fusionné, déployé et vérifié sur le site publié.**
