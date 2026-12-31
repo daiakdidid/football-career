@@ -3780,6 +3780,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Ariège",
       "country": "France"
     },
+    {
+      "city": "Payns",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Lyé",
+      "region": "Aube",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
