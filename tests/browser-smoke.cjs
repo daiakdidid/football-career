@@ -208,13 +208,20 @@ const { chromium } = require("playwright");
 
     const seniorCompetitionLabels = await page.evaluate(() => ({
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
+      psgAlias: getSeniorCompetitionLabel({ name:"PSG", country:"France" }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
-      unknown: getSeniorCompetitionLabel({ name:"Club non documenté", country:"France" })
+      localAmateur: getSeniorCompetitionLabel({ name:"Stade Laurentin Football", country:"France", type:"amateur", professional:false }),
+      unknown: getSeniorCompetitionLabel({ name:"Club non documenté", country:"France" }),
+      playerLevel: getClubCompetitionDisplay({ name:"Paris Saint-Germain", country:"France" }, 16)
     }));
     if (seniorCompetitionLabels.frenchPro !== "Ligue 1" ||
+        seniorCompetitionLabels.psgAlias !== "Ligue 1" ||
         seniorCompetitionLabels.frenchAmateur !== "Seniors D4 District" ||
-        seniorCompetitionLabels.unknown !== "Niveau senior non référencé") {
-      throw new Error("Le niveau senior doit provenir des données du club sans inventer de division : " + JSON.stringify(seniorCompetitionLabels));
+        seniorCompetitionLabels.localAmateur !== "Football amateur · division exacte non renseignée" ||
+        seniorCompetitionLabels.unknown !== "Niveau senior non référencé" ||
+        !seniorCompetitionLabels.playerLevel.includes("Équipe première : Ligue 1") ||
+        !seniorCompetitionLabels.playerLevel.includes("Ta catégorie : U17")) {
+      throw new Error("Le niveau senior doit correspondre au club réel, distinguer la catégorie du joueur et ne jamais inventer une division : " + JSON.stringify(seniorCompetitionLabels));
     }
 
     const stadiumBackgroundRules = await page.evaluate(() => ({
