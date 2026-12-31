@@ -4477,6 +4477,42 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Haute-Garonne",
       "country": "France"
     }
+,
+    {
+      "city": "Cologne",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Mauvezin",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Pauilhac",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Touget",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Solomiac",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Clar",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Saramon",
+      "region": "Gers",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
