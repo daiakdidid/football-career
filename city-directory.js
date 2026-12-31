@@ -3780,6 +3780,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Aube",
       "country": "France"
     },
+    {
+      "city": "Naucelle",
+      "region": "Aveyron",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
