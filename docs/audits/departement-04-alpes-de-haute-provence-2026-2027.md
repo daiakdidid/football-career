@@ -1,6 +1,7 @@
 # Département 04 — Alpes-de-Haute-Provence : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue et du déploiement.**  
+**État : fusionné dans main ; tests navigateur main réussis ; publication Pages en attente d'une nouvelle tentative.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/79 — fusionnée dans `main` (commit `316169f6697f79caf8db474061d366f7436d5c22`).  
 **Périmètre :** 20 clubs réels du département 04, référencés dans `game-data.js` ; 19 disposent d'un relevé d'équipe 2026-2027, et le dernier relevé détaillé d'AS Saint-André est 2025-2026.
 
 ## Méthode de sélection
@@ -112,8 +113,9 @@ Les trois groupements de jeunes restent des structures distinctes : le jeu conse
 - [ ] Chaque club possède une commune de référence et une source de localisation.
 - [ ] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [ ] Les groupements de jeunes et les fiches obsolètes sont retirés du vivier senior.
-- [ ] Test navigateur sur la branche de travail et sur `main` réussi.
-- [ ] Pull request revue, fusionnée et déploiement GitHub Pages vérifié.
-- [ ] Test navigateur du site publié réussi.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 53002055236).
+- [x] Test navigateur sur `main` réussi (Actions run 53002263618).
+- [x] Pull request revue et fusionnée dans `main`.
+- [ ] Déploiement GitHub Pages et test du site publié à confirmer. La première tentative a téléversé l'artefact, mais l'action de déploiement n'a pas récupéré ses métadonnées (Actions run 53002263699) ; une nouvelle exécution est requise.
 
-**Statut final : non validé tant que tous les contrôles ci-dessus ne sont pas concluants.**
+**Statut final : validation du code acquise ; publication finale en attente.**
