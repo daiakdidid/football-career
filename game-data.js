@@ -286,140 +286,140 @@ window.FOOTBALL_GAME_DATA = {
       city: "Montluçon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Montluçon Football"],
       clubDetails: {
-        "Montluçon Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "Montluçon Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Moulins", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Moulins Foot"],
       clubDetails: {
-        "AS Moulins Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "AS Moulins Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Yzeure", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Moulins Yzeure Foot"],
       clubDetails: {
-        "Moulins Yzeure Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "Moulins Yzeure Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Vichy", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["RC Vichy"],
       clubDetails: {
-        "RC Vichy": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "RC Vichy": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Cusset", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["SCA Cusset"],
       clubDetails: {
-        "SCA Cusset": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "SCA Cusset": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Domérat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Domérat"],
       clubDetails: {
-        "AS Domérat": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "AS Domérat": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Commentry", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC Commentry"],
       clubDetails: {
-        "FC Commentry": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "FC Commentry": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Gannat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["SC Gannat"],
       clubDetails: {
-        "SC Gannat": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "SC Gannat": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Lapalisse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Pays de Lapalisse"],
       clubDetails: {
-        "Pays de Lapalisse": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "Pays de Lapalisse": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Bellerive-sur-Allier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US Vendat Bellerive Brugheas"],
       clubDetails: {
-        "US Vendat Bellerive Brugheas": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "US Vendat Bellerive Brugheas": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Cosne-d'Allier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Centre Allier Foot"],
       clubDetails: {
-        "Centre Allier Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "Centre Allier Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Trévol", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC Haut d'Allier"],
       clubDetails: {
-        "FC Haut d'Allier": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "FC Haut d'Allier": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Bourbon-l'Archambault", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Bourbon Sportif"],
       clubDetails: {
-        "Bourbon Sportif": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "Bourbon Sportif": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Ébreuil", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC Ebreuil"],
       clubDetails: {
-        "FC Ebreuil": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "FC Ebreuil": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Bézenet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Bezenet Doyet Foot"],
       clubDetails: {
-        "Bezenet Doyet Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "Bezenet Doyet Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Huriel", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["UST Huriel"],
       clubDetails: {
-        "UST Huriel": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "UST Huriel": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Lusigny", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US Lusigny"],
       clubDetails: {
-        "US Lusigny": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "US Lusigny": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Avermes", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["SC Avermes"],
       clubDetails: {
-        "SC Avermes": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "SC Avermes": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Néris-les-Bains", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Néris"],
       clubDetails: {
-        "AS Néris": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "AS Néris": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
     {
       city: "Vallon-en-Sully", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US Vallon"],
       clubDetails: {
-        "US Vallon": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Poules-U13-3eme-Phase-version-du-20-01-2026.pdf" }
+        "US Vallon": { minAge: 6, maxAge: 18, youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf" }
       }
     },
 
