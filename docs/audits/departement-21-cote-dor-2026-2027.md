@@ -1,6 +1,7 @@
 # Département 21 — Côte-d'Or : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR de données :** [#139](https://github.com/daiakdidid/football-career/pull/139), fusionnée dans `main` (commit `0aec1e07c48861528d84ee0fbbcf099c059a713e`).
 
 **Périmètre :** 20 clubs distincts dans 18 communes de référence. Les 19 premiers disposent d'une activité U13 attestée dans le procès-verbal officiel du District du 9 décembre 2026 (Festival U13 2026-2027). Montbard Venarey Football est retenu sur la base de son engagement senior D1 2026-2027.
 
@@ -56,10 +57,10 @@ Les clubs de Dijon sont trois associations distinctes. Les clubs de Neuilly-Crim
 - [x] Répertoire des villes aligné sur les 18 communes ; correction de Montbard vers Venarey-les-Laumes pour Montbard Venarey Football.
 - [x] Sources officielles de compétition et source secondaire de localisation enregistrées dans les fiches.
 - [x] Suppression des bornes d'âge U13 génériques non justifiées.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Test navigateur sur la branche réussi (run 53027374885).
+- [x] Fusion dans `main` (PR #139).
+- [x] Tests navigateur sur `main` réussis (run 53027487669).
+- [x] Déploiement GitHub Pages réussi (run 53027487677).
+- [x] Test navigateur du site réellement publié réussi (run 53027538366).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 21 validé, fusionné, déployé et vérifié sur le site publié.**
