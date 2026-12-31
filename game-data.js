@@ -5048,7 +5048,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://fcbeausoleil.com/"
         }
       ],
-      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "USONAC St Roch Vieux Nice", "Montet Bornala Club de Nice", "AS des Moulins", "Cercle Artistique Sportif des Eaux"],
+      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "Montet Bornala Club de Nice", "AS des Moulins"],
       // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
       // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
       clubDetails: {
