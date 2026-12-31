@@ -5,7 +5,7 @@
 
 ## Méthode de sélection
 
-Le District Drôme-Ardèche publie un répertoire officiel des clubs par secteur géographique. Il confirme l'implantation de la grande majorité des clubs retenus et permet de distinguer les communes ardéchoises des clubs situés dans la Drôme ou dans les départements voisins.
+Le District Drôme-Ardèche publie un répertoire officiel des clubs par secteur géographique. Il confirme l'implantation de la grande majorité des clubs retenus et permet de distinguer les communes ardéchoises des clubs situés dans la Drôme ou dans les départements voisins. Le FC du Plateau Ardéchois, issu d'une fusion en 2021, n'apparaît pas sous son nom actuel dans cette liste sectorielle : il est donc vérifié séparément par son site officiel et par le répertoire TheFootData, sans lui attribuer à tort une présence dans la liste du District.
 
 Le répertoire du District de TheFootData recense les clubs et leurs communes, avec un contrôle complémentaire de leur activité récente. Les fiches de club de la saison 2026-2027 et les sites officiels des clubs sont utilisés pour vérifier les équipes effectivement recensées, les limites d'âge utiles et les parcours possibles.
 
