@@ -62,8 +62,11 @@ Les 20 anciennes fiches Aveyron du bloc historique ont été supprimées de `gam
 - [x] 20 clubs dotés d'une source de localisation et d'une source d'activité.
 - [x] Les groupements historiques sont exclus du décompte.
 - [x] Les seuils d'âge non vérifiés ne bloquent pas l'accès au vivier.
-- [x] Test navigateur sur la branche réussi (Actions run 53012051118).
-- [x] Fusion dans `main` (PR #103, commit `7acd22e2031026a8ed79c9ec292f16f8baede0c8`).
-- [x] Tests navigateur sur `main` réussis (Actions run 53012174682).\n- [x] Déploiement GitHub Pages réussi (Actions run 53012174628).\n- [x] Test navigateur du site publié réussi (Actions run 53012232423).
+- [x] Tests navigateur sur les branches réussis (PR #103, run 53012051118 ; PR #106, run 53012505519).
+- [x] Vivier de 20 clubs fusionné dans `main` (PR #103, commit `7acd22e2031026a8ed79c9ec292f16f8baede0c8`).
+- [x] Suppression des 20 anciennes fiches en doublon et des seuils U13 génériques (PR #106, commit `b9b9038f8b2b0f63257fd4da4a063e71e37f0010`).
+- [x] Tests navigateur sur `main` réussis (Actions run 53012613066).
+- [x] Déploiement GitHub Pages réussi (Actions run 53012613219).
+- [x] Test navigateur du site publié réussi (Actions run 53012661762).
 
-**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : département 12 validé, fusionné, déployé et vérifié sur le site publié.**
