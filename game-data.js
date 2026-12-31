@@ -426,102 +426,102 @@ window.FOOTBALL_GAME_DATA = {
     {
             city: "Digne-les-Bains", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["CA Digne 04"],
-      clubDetails: { "CA Digne 04": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U14 D1 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "CA Digne 04": { minAge: 6, maxAge: 18, city: "Digne-les-Bains", officialName: "C.A. Digne 04 F.", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U14 D1 et U16 D1 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
       city: "Manosque", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["EP Manosque"],
-      clubDetails: { "EP Manosque": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 D1 et U18 D1 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "EP Manosque": { minAge: 6, maxAge: 18, city: "Manosque", officialName: "Ent. Provencale de Manosque", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U14 D1, U16 D2 et U18 D1 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
       city: "Château-Arnoux-Saint-Auban", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["US Moyenne Durance"],
-      clubDetails: { "US Moyenne Durance": { minAge: 6, maxAge: 18, youthCompetition: "U14 D1, U16 D1 et D2, U18 D1 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "US Moyenne Durance": { minAge: 6, maxAge: 18, city: "Château-Arnoux-Saint-Auban", officialName: "Union Sportive Moyenne Durance", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U14 D1, U16 D1/D2 et U18 D1 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
       city: "Sisteron", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["FC Sisteron"],
-      clubDetails: { "FC Sisteron": { minAge: 6, maxAge: 18, youthCompetition: "U16 D1 et U18 D1 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "FC Sisteron": { minAge: 6, maxAge: 18, city: "Sisteron", officialName: "FC de Sisteron", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U16 D1 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
       city: "Forcalquier", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["AS Forcalquier"],
-      clubDetails: { "AS Forcalquier": { minAge: 6, maxAge: 18, youthCompetition: "U14 D2, U16 D1 et U18 D1 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "AS Forcalquier": { minAge: 6, maxAge: 18, city: "Forcalquier", officialName: "AS Forcalquier", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U14 D2, U16 D1 et U18 D1 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
-      city: "Sainte-Tulle", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Pierrevert", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["AFC Sainte-Tulle Pierrevert"],
-      clubDetails: { "AFC Sainte-Tulle Pierrevert": { minAge: 6, maxAge: 18, youthCompetition: "U14 D2, U16 D1 et U18 D1 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "AFC Sainte-Tulle Pierrevert": { minAge: 6, maxAge: 18, city: "Pierrevert", officialName: "Am. F.C. Sainte Tulle Pierrevert", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U14 D2, U16 D1 et U18 D1 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
       city: "Villeneuve", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Groupement Jeune Villeneuve Volx Oraison"],
-      clubDetails: { "Groupement Jeune Villeneuve Volx Oraison": { minAge: 6, maxAge: 18, youthCompetition: "Groupement de jeunes · équipes U13 à U18 selon saison ; engagements 2026-2027 à confirmer", source: "https://www.sportcorico.com/clubs/groupement-jeune-villeneuve-volx-oraison" } }
+      clubs: ["US VIVO 04"],
+      clubDetails: { "US VIVO 04": { minAge: 6, maxAge: 18, city: "Villeneuve", officialName: "U.S. Vivo 04", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif en 2026-2027 ; GJ VIVOR apparaît dans les groupes U14/U16/U18, sans être confondu avec le club senior.", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/", youthPathway: "GJ VIVOR est un groupement de jeunes distinct ; ne pas assimiler automatiquement son identité à celle du club senior US VIVO 04." } } }
     },
     {
-      city: "Reillanne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Groupement Jeunesse du Bassin du Largue"],
-      clubDetails: { "Groupement Jeunesse du Bassin du Largue": { minAge: 6, maxAge: 18, youthCompetition: "U14 D2 et U16 D2 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      city: "Riez", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Association SCR Riezois"],
+      clubDetails: { "Association SCR Riezois": { minAge: 6, maxAge: 18, city: "Riez", officialName: "Association SCR Riezois", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Saint-André-les-Alpes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["AS Saint-André Alpes Castellane"],
-      clubDetails: { "AS Saint-André Alpes Castellane": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://www.sportcorico.com/championnat/alpes-de-haute-provence-u13-departemental/phase-brassage/poule-d" } }
+      clubDetails: { "AS Saint-André Alpes Castellane": { minAge: 6, maxAge: 18, city: "Saint-André-les-Alpes", officialName: "A.S. St Andre Alpes Castellane", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Barcelonnette", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["Barcelonnette FC"],
-      clubDetails: { "Barcelonnette FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://www.sportcorico.com/championnat/alpes-de-haute-provence-u13-departemental/phase-brassage/poule-c" } }
+      clubDetails: { "Barcelonnette FC": { minAge: 6, maxAge: 18, city: "Barcelonnette", officialName: "Barcelonnette F.C.", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Volonne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["FC Volonnais"],
-      clubDetails: { "FC Volonnais": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · engagement attesté en 2025-2026 ; niveau 2026-2027 à confirmer", source: "https://www.sportcorico.com/championnat/alpes-de-haute-provence-u13-departemental/phase-brassage/poule-c" } }
+      clubDetails: { "FC Volonnais": { minAge: 6, maxAge: 18, city: "Volonne", officialName: "F.C. Volonnais", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Malijai", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["FC Malijai"],
-      clubDetails: { "FC Malijai": { minAge: 6, maxAge: 18, youthCompetition: "U16 D2 · saison 2026-2027", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "FC Malijai": { minAge: 6, maxAge: 18, city: "Malijai", officialName: "F.C. Malijai", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "U16 D2 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } } }
     },
     {
       city: "Oraison", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["Oraison Sport"],
-      clubDetails: { "Oraison Sport": { minAge: 6, maxAge: 18, youthCompetition: "Club engagé dans le groupement jeune Villeneuve-Volx-Oraison ; équipes 2026-2027 à confirmer", source: "https://www.sportcorico.com/clubs/groupement-jeune-villeneuve-volx-oraison" } }
+      clubDetails: { "Oraison Sport": { minAge: 6, maxAge: 18, city: "Oraison", officialName: "Oraison Sp.", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Gréoux-les-Bains", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["Alliance Sportive Valensole Gréoux"],
-      clubDetails: { "Alliance Sportive Valensole Gréoux": { minAge: 6, maxAge: 18, youthCompetition: "Groupement de jeunes ; U13 départemental attesté en 2025-2026, niveau 2026-2027 à confirmer", source: "https://www.sportcorico.com/championnat/alpes-de-haute-provence-u13-departemental/phase-brassage/poule-e" } }
+      clubDetails: { "Alliance Sportive Valensole Gréoux": { minAge: 6, maxAge: 18, city: "Gréoux-les-Bains", officialName: "Alliance S. Valensole Greoux", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 ; les équipes ESVVG des groupes jeunes sont conservées comme libellé de compétition distinct.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Aiglun", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Groupement Aiglun - Le Brusquet"],
-      clubDetails: { "Groupement Aiglun - Le Brusquet": { minAge: 6, maxAge: 18, youthCompetition: "Groupement de jeunes référencé dans le District ; catégories 2026-2027 à confirmer", source: "https://www.sportcorico.com/clubs-par-region/football/provence-alpes-cote-dazur/alpes-de-haute-provence" } }
+      clubs: ["US Aiglun F."],
+      clubDetails: { "US Aiglun F.": { minAge: 6, maxAge: 18, city: "Aiglun", officialName: "U.S. Aiglun F.", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Senior D2 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://www.sportcorico.com/clubs/us-aiglun-f" } } }
     },
     {
-      city: "Banon", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Entente Sportive Banonaise"],
-      clubDetails: { "Entente Sportive Banonaise": { minAge: 6, maxAge: 18, youthCompetition: "Club affilié au District des Alpes ; équipes jeunes 2026-2027 à confirmer", source: "https://www.sportcorico.com/clubs-par-region/football/provence-alpes-cote-dazur/alpes-de-haute-provence" } }
+      city: "Seyne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["US La Blanche Seyne Les Alpes"],
+      clubDetails: { "US La Blanche Seyne Les Alpes": { minAge: 6, maxAge: 18, city: "Seyne", officialName: "U.S. La Blanche Seyne Les Alpes", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
-      city: "Céreste-en-Luberon", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Saint-Michel-l'Observatoire", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["FC Céreste Reillanne"],
-      clubDetails: { "FC Céreste Reillanne": { minAge: 6, maxAge: 18, youthCompetition: "Club affilié au District des Alpes ; équipes jeunes 2026-2027 à confirmer", source: "https://www.sportcorico.com/clubs-par-region/football/provence-alpes-cote-dazur/alpes-de-haute-provence" } }
+      clubDetails: { "FC Céreste Reillanne": { minAge: 6, maxAge: 18, city: "Saint-Michel-l'Observatoire", officialName: "Football Club Cereste Reillanne", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Peipin", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["US Châteauneuf Aubignosc Peipin"],
-      clubDetails: { "US Châteauneuf Aubignosc Peipin": { minAge: 6, maxAge: 18, youthCompetition: "Club engagé en championnat départemental senior ; filière jeunes 2026-2027 à confirmer", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
+      clubDetails: { "US Châteauneuf Aubignosc Peipin": { minAge: 6, maxAge: 18, city: "Peipin", officialName: "U.S. Chateauneuf Aubignosc Peipi", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
-      city: "Mison", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["FC Misonnais"],
-      clubDetails: { "FC Misonnais": { minAge: 6, maxAge: 18, youthCompetition: "Club affilié au District des Alpes ; équipes jeunes 2026-2027 à confirmer", source: "https://www.sportcorico.com/clubs-par-region/football/provence-alpes-cote-dazur/alpes-de-haute-provence" } }
+      city: "Saint-Martin-de-Brômes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["CO St Martinois St Martin Brom"],
+      clubDetails: { "CO St Martinois St Martin Brom": { minAge: 6, maxAge: 18, city: "Saint-Martin-de-Brômes", officialName: "C.O. St Martinois St Martin Brom", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
     },
     {
       city: "Saint-Maime", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["AS Dauphinoise"],
-      clubDetails: { "AS Dauphinoise": { minAge: 16, maxAge: 18, youthCompetition: "Équipe senior D2 · aucune équipe jeune identifiée en 2026-2027 ; accès jeune à confirmer", source: "https://www.sportcorico.com/clubs/as-dauphinoise" } }
+      clubDetails: { "AS Dauphinoise": { minAge: 6, maxAge: 18, city: "Saint-Maime", officialName: "Association Sportive Dauphin Football", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Senior D2 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://www.sportcorico.com/clubs/as-dauphinoise" } } }
     },
     {
       city: "Tallard", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
