@@ -564,6 +564,80 @@ const { chromium } = require("playwright");
       throw new Error("Les Ardennes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardennesTwentyClubCoverage));
     }
 
+    const ariegeTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "FC de Foix","FC Pamiers","FC Saint-Girons","FC Laroque-d'Olmes","FC Coussa-Hers",
+        "AS Foix-Vernajoul","ASM Auzat","ES Le Fossat","US Mas-d'Azil","US Montaut",
+        "AS Rieux-de-Pelleport","Luzenac Ariège Pyrénées","FC du Séronais","US Verniolle",
+        "FC Pays d'Olmes","FC Saverdun","FC Mirepoix","FC Le Vernet","FC Escosse","US Lescure"
+      ];
+      const expectedCities = [
+        "Foix","Pamiers","Saint-Girons","Laroque-d'Olmes","Les Pujols","Vernajoul","Auzat",
+        "Le Fossat","Le Mas-d'Azil","Montaut","Rieux-de-Pelleport","Luzenac","La Bastide-de-Sérou",
+        "Verniolle","Lavelanet","Saverdun","Mirepoix","Le Vernet","Escosse","Lescure"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Ariège")
+      );
+      const allLocations = window.FOOTBALL_GAME_DATA.locations;
+      const clubs = allLocations
+        .filter(location => location.departmentNumber === "09" &&
+          location.region === "Occitanie" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      const groupmentNames = [
+        "Groupement Pays Basse Ariège",
+        "Basse Ariège Lauragais École Football Club",
+        "Entente Football SPAM",
+        "Pyrénées Ariégeoises Football",
+        "Entente La Varilhoise - Saint-Jean-de-Verges"
+      ];
+      const groupments = allLocations.flatMap(location => (location.clubs || []).map(name => ({
+        name, details: location.clubDetails?.[name] || {}, departmentNumber: location.departmentNumber
+      }))).filter(club => groupmentNames.includes(club.name));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.source ||
+          !club.details.locationSource ||
+          !club.details.locationSourceType ||
+          !club.details.districtGroup ||
+          !club.details.currentActivitySource
+        ).map(club => club.name),
+        missingCityDirectory,
+        groupmentCount: groupments.length,
+        incorrectlyCountedGroupments: groupments.filter(club => club.departmentNumber === "09").map(club => club.name),
+        untypedGroupments: groupments.filter(club => club.details.clubType !== "youth-groupement").map(club => club.name),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (ariegeTwentyClubCoverage.count !== 20 ||
+        ariegeTwentyClubCoverage.uniqueCount !== 20 ||
+        ariegeTwentyClubCoverage.missing.length ||
+        ariegeTwentyClubCoverage.unexpected.length ||
+        ariegeTwentyClubCoverage.wrongCity.length ||
+        ariegeTwentyClubCoverage.missingEvidence.length ||
+        ariegeTwentyClubCoverage.missingCityDirectory.length ||
+        ariegeTwentyClubCoverage.groupmentCount !== 5 ||
+        ariegeTwentyClubCoverage.incorrectlyCountedGroupments.length ||
+        ariegeTwentyClubCoverage.untypedGroupments.length ||
+        ariegeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Ariège doit proposer 20 clubs indépendants documentés et distinguer les groupements de jeunes : " + JSON.stringify(ariegeTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
