@@ -3804,137 +3804,137 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Arcey", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Arcey", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US ARCEY"],
       clubDetails: {
-        "US ARCEY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "US ARCEY": { officialName: "U.S. Arcey", city: "Arcey", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 / D3 / D4 · U13 phase automne 2026-2027", seniorCompetition: "Départemental 1 / D3 / D4", locationSource: "https://thefootdata.com/en/clubs/us-arcey", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-arcey", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-arcey", source: "https://thefootdata.com/en/clubs/us-arcey" }
       }
     },
     {
-      city: "Audincourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Audincourt", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["AS AUDINCOURT"],
       clubDetails: {
-        "AS AUDINCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "AS AUDINCOURT": { officialName: "A.S. Audincourt", city: "Audincourt", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 / Régional 3 / Départemental 4 · U13 phase automne 2026-2027", seniorCompetition: "Régional 2 / Régional 3 / Départemental 4", locationSource: "https://thefootdata.com/en/clubs/as-audincourt", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/as-audincourt", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/as-audincourt", source: "https://thefootdata.com/en/clubs/as-audincourt" }
       }
     },
     {
-      city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC BART"],
       clubDetails: {
-        "FC BART": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC BART": { officialName: "F.C. Bart", city: "Bart", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 1 / D2 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 3 / Départemental 1 / D2 / D3", locationSource: "https://thefootdata.com/en/clubs/fc-bart", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-bart", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-bart", source: "https://thefootdata.com/en/clubs/fc-bart" }
       }
     },
     {
-      city: "Besançon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Besançon", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["BESANÇON FOOTBALL", "RACING BESANÇON"],
       clubDetails: {
-        "BESANÇON FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" },
-        "RACING BESANÇON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "BESANÇON FOOTBALL": { officialName: "Besançon Football", city: "Besançon", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 / Régional 2 / Régional 3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 1 / Régional 2 / Régional 3", locationSource: "https://thefootdata.com/en/clubs/besancon-football", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/besancon-football", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/besancon-football", source: "https://thefootdata.com/en/clubs/besancon-football" },
+        "RACING BESANÇON": { officialName: "Racing Besançon", city: "Besançon", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · National 2 / Régional 1 · U13 phase automne 2026-2027", seniorCompetition: "National 2 / Régional 1", locationSource: "https://thefootdata.com/en/clubs/racing-besancon", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/racing-besancon", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/racing-besancon", source: "https://thefootdata.com/en/clubs/racing-besancon" }
       }
     },
     {
-      city: "Frasne", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Frasne", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["CS FRASNE"],
       clubDetails: {
-        "CS FRASNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "CS FRASNE": { officialName: "C.S. de Frasne", city: "Frasne", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 2 / D4 · U13 phase automne 2026-2027", seniorCompetition: "Régional 3 / Départemental 2 / D4", locationSource: "https://thefootdata.com/en/clubs/cs-de-frasne", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/cs-de-frasne", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/cs-de-frasne", source: "https://thefootdata.com/en/clubs/cs-de-frasne" }
       }
     },
     {
-      city: "La Rivière-Drugeon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "La Rivière-Drugeon", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US LAVERON"],
       clubDetails: {
-        "US LAVERON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "US LAVERON": { officialName: "U.S. Laveron", city: "La Rivière-Drugeon", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 3 · U13 phase automne 2026-2027", seniorCompetition: "Départemental 3", locationSource: "https://thefootdata.com/en/clubs/u-s-laveron", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/u-s-laveron", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/u-s-laveron", source: "https://thefootdata.com/en/clubs/u-s-laveron" }
       }
     },
     {
-      city: "Levier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Levier", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["AS LEVIER"],
       clubDetails: {
-        "AS LEVIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "AS LEVIER": { officialName: "A.S. Levier", city: "Levier", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 / Départemental 1 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 2 / Départemental 1 / D3", locationSource: "https://thefootdata.com/en/clubs/as-levier", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/as-levier", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/as-levier", source: "https://thefootdata.com/en/clubs/as-levier" }
       }
     },
     {
-      city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US LES ECORCES"],
       clubDetails: {
-        "US LES ECORCES": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "US LES ECORCES": { officialName: "U.S. des Écorces", city: "Les Écorces", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 2 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 3 / Départemental 2 / D3", locationSource: "https://thefootdata.com/en/clubs/us-des-ecorces", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-des-ecorces", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-des-ecorces", source: "https://thefootdata.com/en/clubs/us-des-ecorces" }
       }
     },
     {
-      city: "Les Fins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Les Fins", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US LES FINS"],
       clubDetails: {
-        "US LES FINS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "US LES FINS": { officialName: "U.S. Les Fins", city: "Les Fins", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 / D3 / D4 · U13 phase automne 2026-2027", seniorCompetition: "Départemental 2 / D3 / D4", locationSource: "https://thefootdata.com/en/clubs/us-les-fins", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-les-fins", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-les-fins", source: "https://thefootdata.com/en/clubs/us-les-fins" }
       }
     },
     {
-      city: "Morteau", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Morteau", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC MORTEAU-MONTLEBON"],
       clubDetails: {
-        "FC MORTEAU-MONTLEBON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC MORTEAU-MONTLEBON": { officialName: "F.C. Morteau-Montlebon", city: "Morteau", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 / Régional 2 / Départemental 2 · U13 phase automne 2026-2027", seniorCompetition: "Régional 1 / Régional 2 / Départemental 2", locationSource: "https://thefootdata.com/en/clubs/fc-morteau-montlebon", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-morteau-montlebon", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-morteau-montlebon", source: "https://thefootdata.com/en/clubs/fc-morteau-montlebon" }
       }
     },
     {
-      city: "Montbéliard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Montbéliard", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC SOCHAUX-MONTBÉLIARD"],
       clubDetails: {
-        "FC SOCHAUX-MONTBÉLIARD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC SOCHAUX-MONTBÉLIARD": { officialName: "F.C. Sochaux-Montbéliard", city: "Montbéliard", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Ligue 2 / National 2 · U13 phase automne 2026-2027", seniorCompetition: "Ligue 2 / National 2", locationSource: "https://thefootdata.com/en/clubs/fc-sochaux-montbeliard", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-sochaux-montbeliard", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-sochaux-montbeliard", source: "https://thefootdata.com/en/clubs/fc-sochaux-montbeliard" }
       }
     },
     {
-      city: "Ornans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Ornans", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["AS ORNANS"],
       clubDetails: {
-        "AS ORNANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "AS ORNANS": { officialName: "A.S. d'Ornans", city: "Ornans", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 / Régional 3 / Départemental 2 · U13 phase automne 2026-2027", seniorCompetition: "Régional 1 / Régional 3 / Départemental 2", locationSource: "https://thefootdata.com/en/clubs/as-dornans", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/as-dornans", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/as-dornans", source: "https://thefootdata.com/en/clubs/as-dornans" }
       }
     },
     {
-      city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["CA PONTARLIER"],
       clubDetails: {
-        "CA PONTARLIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "CA PONTARLIER": { officialName: "C.A. de Pontarlier", city: "Pontarlier", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · National 2 / Régional 1 / Régional 3 · U13 phase automne 2026-2027", seniorCompetition: "National 2 / Régional 1 / Régional 3", locationSource: "https://thefootdata.com/en/clubs/ca-de-pontarlier", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ca-de-pontarlier", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ca-de-pontarlier", source: "https://thefootdata.com/en/clubs/ca-de-pontarlier" }
       }
     },
     {
-      city: "Pont-de-Roide-Vermondans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Pont-de-Roide-Vermondans", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US PONT-DE-ROIDE-VERMONDANS"],
       clubDetails: {
-        "US PONT-DE-ROIDE-VERMONDANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "US PONT-DE-ROIDE-VERMONDANS": { officialName: "U.S. Pont-de-Roide-Vermondans", city: "Pont-de-Roide-Vermondans", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 / Départemental 1 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 1 / Départemental 1 / D3", locationSource: "https://thefootdata.com/en/clubs/us-pont-de-roide-vermondans", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-pont-de-roide-vermondans", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-pont-de-roide-vermondans", source: "https://thefootdata.com/en/clubs/us-pont-de-roide-vermondans" }
       }
     },
     {
-      city: "Seloncourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Seloncourt", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC SELONCOURT"],
       clubDetails: {
-        "FC SELONCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC SELONCOURT": { officialName: "F.C. Seloncourt", city: "Seloncourt", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 / D3 / D4 · U13 phase automne 2026-2027", seniorCompetition: "Départemental 1 / D3 / D4", locationSource: "https://thefootdata.com/en/clubs/fc-seloncourt", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-seloncourt", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-seloncourt", source: "https://thefootdata.com/en/clubs/fc-seloncourt" }
       }
     },
     {
-      city: "Serre-les-Sapins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Serre-les-Sapins", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC GRAND BESANÇON"],
       clubDetails: {
-        "FC GRAND BESANÇON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC GRAND BESANÇON": { officialName: "F.C. Grand Besançon", city: "Serre-les-Sapins", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 2 / D4 · U13 phase automne 2026-2027", seniorCompetition: "Régional 3 / Départemental 2 / D4", locationSource: "https://thefootdata.com/en/clubs/f-c-grand-besancon", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/f-c-grand-besancon", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/f-c-grand-besancon", source: "https://thefootdata.com/en/clubs/f-c-grand-besancon" }
       }
     },
     {
-      city: "Saint-Vit", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Saint-Vit", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US SAINT-VIT"],
       clubDetails: {
-        "US SAINT-VIT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "US SAINT-VIT": { officialName: "U.S. Saint-Vit", city: "Saint-Vit", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 / Régional 2 / Départemental 3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 1 / Régional 2 / Départemental 3", locationSource: "https://thefootdata.com/en/clubs/us-st-vit", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-st-vit", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-st-vit", source: "https://thefootdata.com/en/clubs/us-st-vit" }
       }
     },
     {
-      city: "Valdahon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Valdahon", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC VALDAHON-VERCEL"],
       clubDetails: {
-        "FC VALDAHON-VERCEL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC VALDAHON-VERCEL": { officialName: "F.C. Valdahon-Vercel", city: "Valdahon", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 / Départemental 1 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 2 / Départemental 1 / D3", locationSource: "https://thefootdata.com/en/clubs/fc-valdahon-vercel", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-valdahon-vercel", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-valdahon-vercel", source: "https://thefootdata.com/en/clubs/fc-valdahon-vercel" }
       }
     },
     {
-      city: "Villars-sous-Écot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Villars-sous-Écot", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS"],
       clubDetails: {
-        "FC VILLARS L'ISLE SAINT MAURICE BLUSSANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+        "FC VILLARS L'ISLE SAINT MAURICE BLUSSANS": { officialName: "F.C. Villars-l'Isle-Saint-Maurice-Blussans", city: "Villars-sous-Écot", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 / Départemental 1 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 2 / Départemental 1 / D3", locationSource: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans", source: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans" }
       }
     },
     {
