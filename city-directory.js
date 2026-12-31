@@ -3885,6 +3885,27 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Aveyron",
       "country": "France"
     },
+    {
+      "city": "Abzac",
+      "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Agris",
+      "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Etagnac",
+      "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Exideuil",
+      "region": "Charente",
+      "country": "France"
+    }
+
   ],
   "Angleterre": [
     {
