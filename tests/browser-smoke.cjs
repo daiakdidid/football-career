@@ -153,11 +153,14 @@ const { chromium } = require("playwright");
           locationSourceMatch: Boolean(details?.city === city && details?.locationSource && ["club-official","official-registry","secondary-fff-derived"].includes(details?.locationSourceType)),
           youthContactSourceMatch: Boolean(details?.youthContactSource && /^https:\/\//.test(details.youthContactSource)),
           secondaryCommunesMatch: name !== "AS Misérieux Trévoux" || location?.secondaryCommunes?.includes("Misérieux"),
-          u6: details ? isClubEligibleAtAge(details, 5) : false,
-          u7: details ? isClubEligibleAtAge(details, 6) : false,
-          u8u9: details ? isClubEligibleAtAge(details, 7) && isClubEligibleAtAge(details, 8) : false,
-          u10u11: details ? isClubEligibleAtAge(details, 9) && isClubEligibleAtAge(details, 10) : false,
-          u12u13: details ? isClubEligibleAtAge(details, 11) && isClubEligibleAtAge(details, 12) : false,
+          u6: details ? isClubEligibleAtAge(details, 5) === groups.includes("U7") : false,
+          u7: details ? isClubEligibleAtAge(details, 6) === groups.includes("U7") : false,
+          u8u9: details ? isClubEligibleAtAge(details, 7) === groups.includes("U9") &&
+            isClubEligibleAtAge(details, 8) === groups.includes("U9") : false,
+          u10u11: details ? isClubEligibleAtAge(details, 9) === groups.includes("U11") &&
+            isClubEligibleAtAge(details, 10) === groups.includes("U11") : false,
+          u12u13: details ? isClubEligibleAtAge(details, 11) === groups.includes("U13") &&
+            isClubEligibleAtAge(details, 12) === groups.includes("U13") : false,
           u14u15: details ? isClubEligibleAtAge(details, 13) === (competitions.includes("U14") || competitions.includes("U15")) && isClubEligibleAtAge(details, 14) === competitions.includes("U15") : false,
           u16u17: details ? isClubEligibleAtAge(details, 15) === (competitions.includes("U16") || competitions.includes("U17")) && isClubEligibleAtAge(details, 16) === competitions.includes("U17") : false,
           u18u19: details ? isClubEligibleAtAge(details, 17) === (competitions.includes("U18") || competitions.includes("U20")) && isClubEligibleAtAge(details, 18) === (competitions.includes("U19") || competitions.includes("U20")) : false
