@@ -1786,2977 +1786,552 @@ window.FOOTBALL_GAME_DATA = {
     },
 
     {
-      city: "Septèmes-les-Vallons", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["FC Septèmes-Consolat"],
-      clubDetails: { "FC Septèmes-Consolat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Grans", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["AS Grans"],
-      clubDetails: { "AS Grans": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Gardanne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Gardanne-Biver FC"],
-      clubDetails: { "Gardanne-Biver FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Gémenos", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["AS Gémenos"],
-      clubDetails: { "AS Gémenos": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Rognac", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["AS Rognac"],
-      clubDetails: { "AS Rognac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Cabriès", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Olympique Cabriès-Calas"],
-      clubDetails: { "Olympique Cabriès-Calas": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Berre-l'Étang", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Berre SPC"],
-      clubDetails: { "Berre SPC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Plan-de-Cuques", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["CA Plan-de-Cuques"],
-      clubDetails: { "CA Plan-de-Cuques": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Venelles", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["US Venelles"],
-      clubDetails: { "US Venelles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Les Pennes-Mirabeau", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["JS des Pennes Mirabeau"],
-      clubDetails: { "JS des Pennes Mirabeau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Marignane", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["MGCB FC"],
-      clubDetails: { "MGCB FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Auriol", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["FC Étoile Huveaune"],
-      clubDetails: { "FC Étoile Huveaune": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Carnoux-en-Provence", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Carnoux FC"],
-      clubDetails: { "Carnoux FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Martigues", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["CA Croix-Sainte", "FC Martigues"],
-      clubDetails: { "CA Croix-Sainte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" }, "FC Martigues": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Éguilles", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["US Eguilles"],
-      clubDetails: { "US Eguilles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Le Rove", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Olympique Rovenain"],
-      clubDetails: { "Olympique Rovenain": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Miramas", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["US Miramas"],
-      clubDetails: { "US Miramas": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Port-de-Bouc", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["AC Port-de-Bouc"],
-      clubDetails: { "AC Port-de-Bouc": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Arles", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["AC Arles"],
-      clubDetails: { "AC Arles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
-    },
-    {
-      city: "Caen", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ASL Chemin Vert", "ASPTT Caen", "Caen Foot Training"],
-      clubDetails: { "ASL Chemin Vert": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" }, "ASPTT Caen": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" }, "Caen Foot Training": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Bayeux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Bayeux"],
-      clubDetails: { "FC Bayeux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Dives-sur-Mer", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["SU Dives Cabourg FB"],
-      clubDetails: { "SU Dives Cabourg FB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Honfleur", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["CS Honfleur"],
-      clubDetails: { "CS Honfleur": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Coulonces", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS Coulonces Campag."],
-      clubDetails: { "AS Coulonces Campag.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Saint-Vigor-le-Grand", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS St-Vigor-le-Grand"],
-      clubDetails: { "AS St-Vigor-le-Grand": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Verson", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS Verson"],
-      clubDetails: { "AS Verson": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Hérouville-Saint-Clair", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["SCH Football"],
-      clubDetails: { "SCH Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Condé-en-Normandie", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FM Condé en Normandie"],
-      clubDetails: { "FM Condé en Normandie": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Démouville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Vital ACDC"],
-      clubDetails: { "FC Vital ACDC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Noues-de-Sienne", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["UA St Sever"],
-      clubDetails: { "UA St Sever": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Mondeville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["USON Mondeville"],
-      clubDetails: { "USON Mondeville": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Moyaux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Moyaux"],
-      clubDetails: { "FC Moyaux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Moult", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Muance"],
-      clubDetails: { "FC Muance": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Bourguébus", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["Bourguébus Soliers FC"],
-      clubDetails: { "Bourguébus Soliers FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Le Tronquay", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ES du Tronquay"],
-      clubDetails: { "ES du Tronquay": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Thaon", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Thaon Bretteville"],
-      clubDetails: { "FC Thaon Bretteville": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Vieux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Inter Odon"],
-      clubDetails: { "FC Inter Odon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
-    },
-    {
-      city: "Arpajon-sur-Cère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["CS Arpajon"],
-      clubDetails: { "CS Arpajon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Aurillac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Aurillac FC", "AM.S. Belbexoise"],
-      clubDetails: { "Aurillac FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" }, "AM.S. Belbexoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Saint-Simon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC Jordanne"],
-      clubDetails: { "FC Jordanne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Jussac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Vallée de l'Authre"],
-      clubDetails: { "Vallée de l'Authre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Massiac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC Massiac M. Blesle"],
-      clubDetails: { "FC Massiac M. Blesle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Champs-sur-Tarentaine-Marchal", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["GRP Sumène Artense"],
-      clubDetails: { "GRP Sumène Artense": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Murat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US Murat"],
-      clubDetails: { "US Murat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Riom-ès-Montagnes", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Stade Riomois Ent."],
-      clubDetails: { "Stade Riomois Ent.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Thiézac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US de la Cère"],
-      clubDetails: { "US de la Cère": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Ytrac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["AS Espinat F."],
-      clubDetails: { "AS Espinat F.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Lacapelle-Viescamp", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US Cère et Landes"],
-      clubDetails: { "US Cère et Landes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Montsalvy", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["EF Châtaigneraie Veinazès"],
-      clubDetails: { "EF Châtaigneraie Veinazès": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Raulhac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Carladez Goul S."],
-      clubDetails: { "Carladez Goul S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Maurs", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Sud Cantal Foot"],
-      clubDetails: { "Sud Cantal Foot": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Vézac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["CS Vézac"],
-      clubDetails: { "CS Vézac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Saint-Flour", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["GJ PTF", "US St-Flour"],
-      clubDetails: { "GJ PTF": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" }, "US St-Flour": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Saint-Georges", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["St-Georges SP"],
-      clubDetails: { "St-Georges SP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Mauriac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC Ally Mauriac"],
-      clubDetails: { "FC Ally Mauriac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Saint-Yrieix-sur-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS St Yrieix 16"],
-      clubDetails: {
-        "AS St Yrieix 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Linars", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Linars Nersac Fléac"],
-      clubDetails: {
-        "GJ Linars Nersac Fléac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Ambernac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ LAC 16"],
-      clubDetails: {
-        "GJ LAC 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "La Rochefoucauld", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC La Roche-Rivières"],
-      clubDetails: {
-        "FC La Roche-Rivières": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Angoulême", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JS Angoulême Basseau","Angoulême Charente FC","JA Bel-Air","CS Angoulême Leroy"],
-      clubDetails: {
-        "JS Angoulême Basseau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
-        "Angoulême Charente FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
-        "JA Bel-Air": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
-        "CS Angoulême Leroy": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Jarnac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Jarnac Sports"],
-      clubDetails: {
-        "Jarnac Sports": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Ruelle-sur-Touvre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["OFC Ruelle"],
-      clubDetails: {
-        "OFC Ruelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Châteaubernard", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["UA Cognac Football"],
-      clubDetails: {
-        "UA Cognac Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Claix", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ M2CR"],
-      clubDetails: {
-        "GJ M2CR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Soyaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Soyaux"],
-      clubDetails: {
-        "AS Soyaux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Mornac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Mornac"],
-      clubDetails: {
-        "ES Mornac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Bouëx", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Entente Bouëx / EJPP"],
-      clubDetails: {
-        "Entente Bouëx / EJPP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Aigre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Aigre"],
-      clubDetails: {
-        "AS Aigre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
-      }
-    },
-    {
-      city: "Ruffec", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Stade Ruffécois"],
-      clubDetails: {
-        "Stade Ruffécois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
-      }
-    },
-    {
-      city: "Montmoreau", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AJ Montmoreau"],
-      clubDetails: {
-        "AJ Montmoreau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Saint-Brice", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AL St-Brice 16"],
-      clubDetails: {
-        "AL St-Brice 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Saint-Michel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CS Saint-Michel"],
-      clubDetails: {
-        "CS Saint-Michel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "La Rochelle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES La Rochelle"],
-      clubDetails: {
-        "ES La Rochelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Périgny", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Périgny"],
-      clubDetails: {
-        "FC Périgny": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Palais-sur-Mer", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Saint Palais Sport Football"],
-      clubDetails: {
-        "Saint Palais Sport Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Pons", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Pons"],
-      clubDetails: {
-        "US Pons": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Puilboreau", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Aunis Avenir FC"],
-      clubDetails: {
-        "Aunis Avenir FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Aulnay", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Aulnay de Saintonge"],
-      clubDetails: {
-        "US Aulnay de Saintonge": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saujon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Saujon"],
-      clubDetails: {
-        "US Saujon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Thénac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Thenacaise"],
-      clubDetails: {
-        "ES Thenacaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Hippolyte", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES St Hippolyte"],
-      clubDetails: {
-        "ES St Hippolyte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Agnant", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ESAB 96 FC"],
-      clubDetails: {
-        "ESAB 96 FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Doeuil-sur-le-Mignon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Espoir Haut Vals de Saintonge"],
-      clubDetails: {
-        "Espoir Haut Vals de Saintonge": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Pierre-d'Oléron", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Ile d'Oléron Football"],
-      clubDetails: {
-        "Ile d'Oléron Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Jean-d'Angély", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SC St Jean d'Angély"],
-      clubDetails: {
-        "SC St Jean d'Angély": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Cabariot", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Cabariotaise"],
-      clubDetails: {
-        "AS Cabariotaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Marennes", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Marennaise"],
-      clubDetails: {
-        "US Marennaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Les Gonds", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Les Gonds"],
-      clubDetails: {
-        "ES Les Gonds": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Chaniers", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Chaniers"],
-      clubDetails: {
-        "AS Chaniers": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Fontcouverte", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Fontcouverte"],
-      clubDetails: {
-        "FC Fontcouverte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Tonnay-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Tonnacquois"],
-      clubDetails: {
-        "FC Tonnacquois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Aigrefeuille-d'Aunis", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Aigrefeuille"],
-      clubDetails: {
-        "US Aigrefeuille": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Bourges FC", "Bourges Gazélec S.", "Bourges Portugais AS", "ASIE du Cher", "ES du Moulon", "ES Justices"],
-      clubDetails: {
-        "Bourges FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "Bourges Gazélec S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "Bourges Portugais AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "ASIE du Cher": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "ES du Moulon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "ES Justices": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Saint-Doulchard", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Saint-Doulchard"],
-      clubDetails: {
-        "FC Saint-Doulchard": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Henrichemont", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Henrichont Menetou"],
-      clubDetails: {
-        "US Henrichont Menetou": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Saint-Florent-sur-Cher", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Saint-Florent"],
-      clubDetails: {
-        "US Saint-Florent": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "La Chapelle-Saint-Ursin", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS Chapelloise"],
-      clubDetails: {
-        "AS Chapelloise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Trouy", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES Trouy"],
-      clubDetails: {
-        "ES Trouy": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Savigny-en-Sancerre", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["EBSV"],
-      clubDetails: {
-        "EBSV": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Les Aix-d'Angillon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Les Aix Rians"],
-      clubDetails: {
-        "US Les Aix Rians": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Saint-Amand-Montrond", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Saint-Amand Orval"],
-      clubDetails: {
-        "FC Saint-Amand Orval": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Vierzon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Vierzon FC", "SL Chaillot Vierzon"],
-      clubDetails: {
-        "Vierzon FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "SL Chaillot Vierzon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Vignoux-sous-les-Aix", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Fussy Saint-Martin Vignoux"],
-      clubDetails: {
-        "FC Fussy Saint-Martin Vignoux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Avord", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Avord"],
-      clubDetails: {
-        "FC Avord": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Beffes", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["OLVA"],
-      clubDetails: {
-        "OLVA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Dun-sur-Auron", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Dun"],
-      clubDetails: {
-        "US Dun": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
-      }
-    },
-    {
-      city: "Saint-Pantaléon-de-Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Saint-Pantaléon-de-Larche"],
-      clubDetails: {
-        "AS Saint-Pantaléon-de-Larche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Malemort", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ASV Malemort"],
-      clubDetails: {
-        "ASV Malemort": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Brive-la-Gaillarde", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Aiglons Brive", "ASPO Brive", "ASF Brive Chapélies", "Brive ESA"],
-      clubDetails: {
-        "ES Aiglons Brive": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" },
-        "ASPO Brive": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" },
-        "ASF Brive Chapélies": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" },
-        "Brive ESA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
-      }
-    },
-    {
-      city: "Lubersac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Entente des Vergers Foot 19"],
-      clubDetails: {
-        "GJ Entente des Vergers Foot 19": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Sadroc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Entente du Barreau"],
-      clubDetails: {
-        "Entente du Barreau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Sainte-Féréole", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SS Sainte-Féréole"],
-      clubDetails: {
-        "SS Sainte-Féréole": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Cosnac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Sud Corrèze"],
-      clubDetails: {
-        "FC Sud Corrèze": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Tulle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Tulle Football Corrèze"],
-      clubDetails: {
-        "Tulle Football Corrèze": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Voutezac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JS Vézère Ardoise"],
-      clubDetails: {
-        "JS Vézère Ardoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
-      }
-    },
-    {
-      city: "Le Pescher", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Midi Corrézien"],
-      clubDetails: {
-        "GJ Midi Corrézien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
-      }
-    },
-    {
-      city: "Varetz", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AC Varetz"],
-      clubDetails: {
-        "AC Varetz": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
-      }
-    },
-    {
-      city: "Ussel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Ussel"],
-      clubDetails: {
-        "ES Ussel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
-      }
-    },
-    {
-      city: "Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Olympique Larchois La Feuillade"],
-      clubDetails: {
-        "Olympique Larchois La Feuillade": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://monpetitclub.fr/clubs/larchois-la-feuillade-16155/" }
-      }
-    },
-    {
-      city: "Brignac-la-Plaine", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CA Brignacois"],
-      clubDetails: {
-        "CA Brignacois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
-      }
-    },
-    {
-      city: "Ussac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Ussac"],
-      clubDetails: {
-        "ES Ussac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
-      }
-    },
-    {
-      city: "Égletons", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CA Égletons"],
-      clubDetails: {
-        "CA Égletons": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-3&saison=2026" }
-      }
-    },
-    {
-      city: "Sainte-Fortunade", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Cornil Sainte-Fortunade"],
-      clubDetails: {
-        "FC Cornil Sainte-Fortunade": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-3&saison=2026" }
-      }
-    },
-    {
-      city: "Ajaccio", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AC Ajaccien", "Gazelec FC Ajaccio", "JS Ajaccio", "AS et C. des Cannes", "Ent. Gallia Salines Ajaccio"],
-      clubDetails: {
-        "AC Ajaccien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "Gazelec FC Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "JS Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "AS et C. des Cannes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "Ent. Gallia Salines Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Afa", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["Afa."],
-      clubDetails: {
-        "Afa.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Alata", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["Olympique Alatais"],
-      clubDetails: {
-        "Olympique Alatais": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Propriano", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["SVARR"],
-      clubDetails: {
-        "SVARR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Porto-Vecchio", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Porto-Vecchio"],
-      clubDetails: {
-        "AS Porto-Vecchio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Bonifacio", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["JS Bonifacio"],
-      clubDetails: {
-        "JS Bonifacio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Sainte-Lucie-de-Porto-Vecchio", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Sud"],
-      clubDetails: {
-        "FC Sud": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Pietrosella", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Pietrosella"],
-      clubDetails: {
-        "AS Pietrosella": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Bastelicaccia", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Bastelicaccia"],
-      clubDetails: {
-        "FC Bastelicaccia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Eccica-Suarella", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Eccica Suarella"],
-      clubDetails: {
-        "FC Eccica Suarella": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Bocognano", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["SC Bocognano Gravona"],
-      clubDetails: {
-        "SC Bocognano Gravona": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Sartène", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AJO Sartene"],
-      clubDetails: {
-        "AJO Sartene": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Cauro", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Saint Jean"],
-      clubDetails: {
-        "FC Saint Jean": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Cargèse", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Cargesienne"],
-      clubDetails: {
-        "AS Cargesienne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Bastia", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["SC Bastia","TFCB","ECBS","SCB Féminine"],
-      clubDetails: {
-        "SC Bastia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "TFCB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "ECBS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "SCB Féminine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Biguglia", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FJE Biguglia"],
-      clubDetails: {
-        "FJE Biguglia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Borgo", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Borgo","FJEB Borgo Féminine"],
-      clubDetails: {
-        "FC Borgo": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "FJEB Borgo Féminine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium départemental 2026-2027", source: "https://www.sportcorico.com/championnat/corse-departemental-u13-criterium" }
-      }
-    },
-    {
-      city: "Lucciana", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["Gallia Club de Lucciana"],
-      clubDetails: {
-        "Gallia Club de Lucciana": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Vescovato", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Casinca"],
-      clubDetails: {
-        "AS Casinca": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "San-Nicolao", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Costa Verde"],
-      clubDetails: {
-        "FC Costa Verde": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Furiani", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Furiani-Agliani"],
-      clubDetails: {
-        "AS Furiani-Agliani": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Santa Maria di Lota", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["ASC Pieve di Lota"],
-      clubDetails: {
-        "ASC Pieve di Lota": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Corte", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["USC Corte"],
-      clubDetails: {
-        "USC Corte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Calvi", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["JS Calvi"],
-      clubDetails: {
-        "JS Calvi": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Calenzana", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["ASC Calenzana"],
-      clubDetails: {
-        "ASC Calenzana": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Oletta", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Nebbiu Conca d'Oru"],
-      clubDetails: {
-        "AS Nebbiu Conca d'Oru": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Prunelli-di-Fiumorbo", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["AS Ghiso Prunelli"],
-      clubDetails: {
-        "AS Ghiso Prunelli": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Aléria", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Oriente"],
-      clubDetails: {
-        "FC Oriente": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Santa-Reparata-di-Balagna", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["UMSR"],
-      clubDetails: {
-        "UMSR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "L'Île-Rousse", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Balagne"],
-      clubDetails: {
-        "FC Balagne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
-      }
-    },
-    {
-      city: "Pouilly-en-Auxois", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS de Pouilly-en-Auxois"],
-      clubDetails: {
-        "AS de Pouilly-en-Auxois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Talant", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Cercle Football Talant"],
-      clubDetails: {
-        "Cercle Football Talant": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Varois-et-Chaignot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Tilles FC"],
-      clubDetails: {
-        "Tilles FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Pontailler-sur-Saône", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC Mirebellois Pontailler Lamarche"],
-      clubDetails: {
-        "FC Mirebellois Pontailler Lamarche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Dijon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Dijon ULFE","US Cheminots Dijonnais","AS Fontaine d'Ouche"],
-      clubDetails: {
-        "Dijon ULFE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" },
-        "US Cheminots Dijonnais": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" },
-        "AS Fontaine d'Ouche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Quetigny", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS Quetigny"],
-      clubDetails: {
-        "AS Quetigny": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Marsannay-la-Côte", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Cercle Laïque Marsannay"],
-      clubDetails: {
-        "Cercle Laïque Marsannay": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Neuilly-Crimolois", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC Neuilly-Crimolois-Sennecey"],
-      clubDetails: {
-        "FC Neuilly-Crimolois-Sennecey": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Gevrey-Chambertin", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS Gevrey-Chambertin"],
-      clubDetails: {
-        "AS Gevrey-Chambertin": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Beaune", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS Beaunoise"],
-      clubDetails: {
-        "AS Beaunoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Genlis", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS Genlis"],
-      clubDetails: {
-        "AS Genlis": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Seurre", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS Seurre PB"],
-      clubDetails: {
-        "AS Seurre PB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Saint-Apollinaire", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS Saint-Apollinaire"],
-      clubDetails: {
-        "AS Saint-Apollinaire": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Chevigny-Saint-Sauveur", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Chevigny Saint-Sauveur Football"],
-      clubDetails: {
-        "Chevigny Saint-Sauveur Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Selongey", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["IS-Selongey Football"],
-      clubDetails: {
-        "IS-Selongey Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Fontaine-lès-Dijon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Fontaine-lès-Dijon FC"],
-      clubDetails: {
-        "Fontaine-lès-Dijon FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Daix", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["ASFC Daix"],
-      clubDetails: {
-        "ASFC Daix": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Montbard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["Montbard Venarey Football"],
-      clubDetails: {
-        "Montbard Venarey Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
-      }
-    },
-    {
-      city: "Lannion", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LANNION FC"],
-      clubDetails: {
-        "LANNION FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Rospez", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["CS ROSPEZ"],
-      clubDetails: {
-        "CS ROSPEZ": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Penvénan", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["JA PENVENAN"],
-      clubDetails: {
-        "JA PENVENAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Grâces", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS GRÂCES"],
-      clubDetails: {
-        "AS GRÂCES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Trébeurden", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["FC TREBEURDEN/PLEUMEUR-BODOU"],
-      clubDetails: {
-        "FC TREBEURDEN/PLEUMEUR-BODOU": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Bégard", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["CS BÉGARD"],
-      clubDetails: {
-        "CS BÉGARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Guingamp", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["EN AVANT GUINGAMP"],
-      clubDetails: {
-        "EN AVANT GUINGAMP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Plestin-les-Grèves", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS PLESTIN"],
-      clubDetails: {
-        "AS PLESTIN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Rostrenen", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["ROSTRENEN FC"],
-      clubDetails: {
-        "ROSTRENEN FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Loudéac", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LOUDEAC OSC"],
-      clubDetails: {
-        "LOUDEAC OSC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Plémet", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["FC CENTRE BRETAGNE PLEMET"],
-      clubDetails: {
-        "FC CENTRE BRETAGNE PLEMET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Dinan", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["RACING CLUB DE DINAN", "DINAN LÉHON FOOTBALL CLUB"],
-      clubDetails: {
-        "RACING CLUB DE DINAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" },
-        "DINAN LÉHON FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Pleudihen-sur-Rance", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["STADE PLEUDIHENNAIS"],
-      clubDetails: {
-        "STADE PLEUDIHENNAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Trélivan", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS TRELIVAN"],
-      clubDetails: {
-        "AS TRELIVAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Plouër-sur-Rance", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["STADE PLOUERAIS"],
-      clubDetails: {
-        "STADE PLOUERAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Erquy", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["US ERQUY"],
-      clubDetails: {
-        "US ERQUY": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Lamballe-Armor", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LAMBALLE FC"],
-      clubDetails: {
-        "LAMBALLE FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Trégueux", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS TREGUEUX"],
-      clubDetails: {
-        "AS TREGUEUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Langueux", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["US LANGUEUX"],
-      clubDetails: {
-        "US LANGUEUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Gouzon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Groupement Foot Géné 23"],
-      clubDetails: {
-        "Groupement Foot Géné 23": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Guéret", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Guérétoise"],
-      clubDetails: {
-        "ES Guérétoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Auzances", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Entente Auzances-Mainsat"],
-      clubDetails: {
-        "Entente Auzances-Mainsat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Sulpice-le-Guérétois", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Saint-Sulpice-le-Guérétois"],
-      clubDetails: {
-        "AS Saint-Sulpice-le-Guérétois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Aubusson", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Pôle Sud Creuse GJ"],
-      clubDetails: {
-        "Pôle Sud Creuse GJ": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Dun-le-Palestel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Dun-Naillat"],
-      clubDetails: {
-        "ES Dun-Naillat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "La Souterraine", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ESM La Souterraine"],
-      clubDetails: {
-        "ESM La Souterraine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Bourganeuf", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US des Clubs de Bourganeuf"],
-      clubDetails: {
-        "US des Clubs de Bourganeuf": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Bénévent-l'Abbaye", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Bénévent-Marsac"],
-      clubDetails: {
-        "ES Bénévent-Marsac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Sainte-Feyre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Rapid FC Sainte-Feyre"],
-      clubDetails: {
-        "Rapid FC Sainte-Feyre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Boussac-Bourg", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Nord Est Creuse"],
-      clubDetails: {
-        "AS Nord Est Creuse": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Chambon-sur-Voueize", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Espoirs Combrailles"],
-      clubDetails: {
-        "GJ Espoirs Combrailles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Bellegarde-en-Marche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Foyer Rural de Bellegarde"],
-      clubDetails: {
-        "Foyer Rural de Bellegarde": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Vallière", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Vallière"],
-      clubDetails: {
-        "US Vallière": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Fiel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Saint-Fiel"],
-      clubDetails: {
-        "US Saint-Fiel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Bergerac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["BERGERAC PERIGORD FC", "BERGERAC LA CATTE"],
-      clubDetails: {
-        "BERGERAC PERIGORD FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" },
-        "BERGERAC LA CATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Boulazac Isle Manoire", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["BOULAZAC ES"],
-      clubDetails: {
-        "BOULAZAC ES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Champcevinel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CHAMPCEVINEL AS"],
-      clubDetails: {
-        "CHAMPCEVINEL AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Coulounieix-Chamiers", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["COULOUNIEIX CHAMIERS"],
-      clubDetails: {
-        "COULOUNIEIX CHAMIERS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Coursac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["COURSAC FOOT AS"],
-      clubDetails: {
-        "COURSAC FOOT AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Excideuil", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["EXCIDEUIL ST MEDARD"],
-      clubDetails: {
-        "EXCIDEUIL ST MEDARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Faux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FAUX FC"],
-      clubDetails: {
-        "FAUX FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Limeuil", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["LIMEUIL FC"],
-      clubDetails: {
-        "LIMEUIL FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Marsac-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["PERIGUEUX FOOT"],
-      clubDetails: {
-        "PERIGUEUX FOOT": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Montpon-Ménestérol", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["MONTPON MENESPLET FC"],
-      clubDetails: {
-        "MONTPON MENESPLET FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Mussidan", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["MUSSIDAN ST MEDARD"],
-      clubDetails: {
-        "MUSSIDAN ST MEDARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Nontron", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["NONTRON ST PARDOUX"],
-      clubDetails: {
-        "NONTRON ST PARDOUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Notre-Dame-de-Sanilhac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SANILHACOIS SA"],
-      clubDetails: {
-        "SANILHACOIS SA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Prigonrieux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["PRIGONRIEUX FC"],
-      clubDetails: {
-        "PRIGONRIEUX FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Ribérac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["RIBERACOIS CA"],
-      clubDetails: {
-        "RIBERACOIS CA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Saint-Léon-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ PERIGORD BLANC"],
-      clubDetails: {
-        "GJ PERIGORD BLANC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Sarlat-la-Canéda", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SARLAT MARCILLAC FC"],
-      clubDetails: {
-        "SARLAT MARCILLAC FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Tocane-Saint-Apre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["TOCANE ST APRE US"],
-      clubDetails: {
-        "TOCANE ST APRE US": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Trélissac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["TRELISSAC APFC"],
-      clubDetails: {
-        "TRELISSAC APFC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Arcey", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["US ARCEY"],
-      clubDetails: {
-        "US ARCEY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Audincourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS AUDINCOURT"],
-      clubDetails: {
-        "AS AUDINCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC BART"],
-      clubDetails: {
-        "FC BART": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Besançon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["BESANÇON FOOTBALL", "RACING BESANÇON"],
-      clubDetails: {
-        "BESANÇON FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" },
-        "RACING BESANÇON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Frasne", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["CS FRASNE"],
-      clubDetails: {
-        "CS FRASNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "La Rivière-Drugeon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["US LAVERON"],
-      clubDetails: {
-        "US LAVERON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Levier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS LEVIER"],
-      clubDetails: {
-        "AS LEVIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["US LES ECORCES"],
-      clubDetails: {
-        "US LES ECORCES": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Les Fins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["US LES FINS"],
-      clubDetails: {
-        "US LES FINS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Morteau", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC MORTEAU-MONTLEBON"],
-      clubDetails: {
-        "FC MORTEAU-MONTLEBON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Montbéliard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC SOCHAUX-MONTBÉLIARD"],
-      clubDetails: {
-        "FC SOCHAUX-MONTBÉLIARD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Ornans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["AS ORNANS"],
-      clubDetails: {
-        "AS ORNANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["CA PONTARLIER"],
-      clubDetails: {
-        "CA PONTARLIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Pont-de-Roide-Vermondans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["US PONT-DE-ROIDE-VERMONDANS"],
-      clubDetails: {
-        "US PONT-DE-ROIDE-VERMONDANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Seloncourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC SELONCOURT"],
-      clubDetails: {
-        "FC SELONCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Serre-les-Sapins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC GRAND BESANÇON"],
-      clubDetails: {
-        "FC GRAND BESANÇON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Saint-Vit", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["US SAINT-VIT"],
-      clubDetails: {
-        "US SAINT-VIT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Valdahon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC VALDAHON-VERCEL"],
-      clubDetails: {
-        "FC VALDAHON-VERCEL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Villars-sous-Écot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS"],
-      clubDetails: {
-        "FC VILLARS L'ISLE SAINT MAURICE BLUSSANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
-    {
-      city: "Beaumont-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["ENTENTE SPORTIVE BEAUMONTELEGER"],
-      clubDetails: {
-        "ENTENTE SPORTIVE BEAUMONTELEGER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-sportive-beaumonteleger" }
-      }
-    },
-    {
-      city: "Bourg-de-Péage", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC PEAGEOIS"],
-      clubDetails: {
-        "FC PEAGEOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-peageois" }
-      }
-    },
-    {
-      city: "Bourg-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC BOURG LES VALENCE"],
-      clubDetails: {
-        "FC BOURG LES VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-bourg-les-valence" }
-      }
-    },
-    {
-      city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC CHABEUILLOIS"],
-      clubDetails: {
-        "FC CHABEUILLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-chabeuillois" }
-      }
-    },
-    {
-      city: "Chatuzange-le-Goubet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC GOUBETOIS"],
-      clubDetails: {
-        "FC GOUBETOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-goubetois" }
-      }
-    },
-    {
-      city: "Crest", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["ENTENTE CREST AOUSTE"],
-      clubDetails: {
-        "ENTENTE CREST AOUSTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-crest-aouste" }
-      }
-    },
-    {
-      city: "Donzère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["C.O. DONZEROIS"],
-      clubDetails: {
-        "C.O. DONZEROIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/co-donzerois" }
-      }
-    },
-    {
-      city: "Étoile-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["AS VEORE MONTOISON"],
-      clubDetails: {
-        "AS VEORE MONTOISON": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-veore-montoison" }
-      }
-    },
-    {
-      city: "Grignan", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US DROME-PROVENCE"],
-      clubDetails: {
-        "US DROME-PROVENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/us-drome-provence" }
-      }
-    },
-    {
-      city: "Hauterives", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC HAUTERIVE US GRAND SERRE"],
-      clubDetails: {
-        "FC HAUTERIVE US GRAND SERRE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre" }
-      }
-    },
-    {
-      city: "Livron-sur-Drôme", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["JS LIVRONNAISE"],
-      clubDetails: {
-        "JS LIVRONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/j-s-livronnaise" }
-      }
-    },
-    {
-      city: "Montélimar", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FOOTBALL CLUB MONTELIMAR", "U. MONTILIENNE S."],
-      clubDetails: {
-        "FOOTBALL CLUB MONTELIMAR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/football-club-montelimar" },
-        "U. MONTILIENNE S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/u-montilienne-s" }
-      }
-    },
-    {
-      city: "Montélier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US MONTELIER"],
-      clubDetails: {
-        "US MONTELIER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-montelier" }
-      }
-    },
-    {
-      city: "Montmeyran", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US MONTMEYRAN"],
-      clubDetails: {
-        "US MONTMEYRAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-montmeyran" }
-      }
-    },
-    {
-      city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["ATOM'SPORTS FOOTBALL PIERRELATTE"],
-      clubDetails: {
-        "ATOM'SPORTS FOOTBALL PIERRELATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/atomsports-football-pierrelatte" }
-      }
-    },
-    {
-      city: "Portes-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC PORTOIS"],
-      clubDetails: {
-        "FC PORTOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-portois" }
-      }
-    },
-    {
-      city: "Romans-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["PERSEVERANTE S. ROMANAISE"],
-      clubDetails: {
-        "PERSEVERANTE S. ROMANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/perseverante-s-romanaise" }
-      }
-    },
-    {
-      city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC SAUZET"],
-      clubDetails: {
-        "FC SAUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-sauzet" }
-      }
-    },
-    {
-      city: "Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["O. DE VALENCE"],
-      clubDetails: {
-        "O. DE VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/o-de-valence" }
-      }
-    },
-    {
-      city: "Aviron", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC PLATEAU NORD AVIRON"],
-      clubDetails: {
-        "FC PLATEAU NORD AVIRON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-plateau-nord-aviron" }
-      }
-    },
-    {
-      city: "Beuzeville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AC BEUZEVILLE"],
-      clubDetails: {
-        "AC BEUZEVILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/ac-beuzeville" }
-      }
-    },
-    {
-      city: "Breteuil", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS BRETOLIENNE"],
-      clubDetails: {
-        "AS BRETOLIENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-bretolienne" }
-      }
-    },
-    {
-      city: "Brionne", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC BRIONNE"],
-      clubDetails: {
-        "FC BRIONNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-brionne" }
-      }
-    },
-    {
-      city: "Bourg-Achard", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC DU ROUMOIS NORD"],
-      clubDetails: {
-        "FC DU ROUMOIS NORD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-du-roumois-nord" }
-      }
-    },
-    {
-      city: "Évreux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ESJM"],
-      clubDetails: {
-        "ESJM": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/esjm" }
-      }
-    },
-    {
-      city: "Étrépagny", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["US ETREPAGNY"],
-      clubDetails: {
-        "US ETREPAGNY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/us-etrepagny" }
-      }
-    },
-    {
-      city: "Ézy-sur-Eure", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC EZY SUR EURE"],
-      clubDetails: {
-        "FC EZY SUR EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-ezy-s-eure" }
-      }
-    },
-    {
-      city: "Fleury-sur-Andelle", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS VALLEE DE L'ANDELLE"],
-      clubDetails: {
-        "AS VALLEE DE L'ANDELLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/as-la-vallee-de-landelle" }
-      }
-    },
-    {
-      city: "Harcourt", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC HARCOURT"],
-      clubDetails: {
-        "FC HARCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-harcourt" }
-      }
-    },
-    {
-      city: "Léry", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["RC LERY"],
-      clubDetails: {
-        "RC LERY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/rc-lery" }
-      }
-    },
-    {
-      city: "Louviers", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC SEINE-EURE"],
-      clubDetails: {
-        "FC SEINE-EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-seine-eure" }
-      }
-    },
-    {
-      city: "Ménilles", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["PACY MENILLES RC"],
-      clubDetails: {
-        "PACY MENILLES RC": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/pacy-menilles-racing-club" }
-      }
-    },
-    {
-      city: "Nonancourt", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC AVRAIS NONANCOURT"],
-      clubDetails: {
-        "FC AVRAIS NONANCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-avrais-nonancourt" }
-      }
-    },
-    {
-      city: "Normanville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ES NORMANVILLE"],
-      clubDetails: {
-        "ES NORMANVILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/ent-s-normanville" }
-      }
-    },
-    {
-      city: "Pont-Audemer", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["CA PONT-AUDEMER"],
-      clubDetails: {
-        "CA PONT-AUDEMER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/cerc-a-pont-audemer" }
-      }
-    },
-    {
-      city: "Rugles", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["US RUGLES LYRE"],
-      clubDetails: {
-        "US RUGLES LYRE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-rugles-lyre" }
-      }
-    },
-    {
-      city: "Saint-Sébastien-de-Morsent", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["SAINT SEBASTIEN FOOT"],
-      clubDetails: {
-        "SAINT SEBASTIEN FOOT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/saint-sebastien-f" }
-      }
-    },
-    {
-      city: "Val-de-Reuil", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC VAL DE REUIL"],
-      clubDetails: {
-        "FC VAL DE REUIL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-val-de-reuil" }
-      }
-    },
-    {
-      city: "Vexin-sur-Epte", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC HENNEZIS VEXIN SUD"],
-      clubDetails: {
-        "FC HENNEZIS VEXIN SUD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/football-club-hennezis-vexin-sud" }
-      }
-    },
-    {
-      city: "Brou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ETOILE DE BROU"],
-      clubDetails: {
-        "ETOILE DE BROU": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/et-brou" }
-      }
-    },
-    {
-      city: "Bû", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["RCBU ABONDANT"],
-      clubDetails: {
-        "RCBU ABONDANT": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/racing-club-bu-abondant" }
-      }
-    },
-    {
-      city: "Chartres", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["C'CHARTRES FOOTBALL"],
-      clubDetails: {
-        "C'CHARTRES FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/cchartres-football" }
-      }
-    },
-    {
-      city: "Châteauneuf-en-Thymerais", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS CHATEAUNEUF EN THYMERAIS"],
-      clubDetails: {
-        "AS CHATEAUNEUF EN THYMERAIS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais" }
-      }
-    },
-    {
-      city: "Dreux", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC DROUAIS"],
-      clubDetails: {
-        "FC DROUAIS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-drouais-dreux" }
-      }
-    },
-    {
-      city: "Épernon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM. EPERNON"],
-      clubDetails: {
-        "AM. EPERNON": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/am-epernon" }
-      }
-    },
-    {
-      city: "Illiers-Combray", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["UNI.POP. ILLIERS COMBRAY"],
-      clubDetails: {
-        "UNI.POP. ILLIERS COMBRAY": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/unipop-illiers-combray" }
-      }
-    },
-    {
-      city: "Janville", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS TOURY-JANVILLE"],
-      clubDetails: {
-        "AS TOURY-JANVILLE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/as-toury-janville" }
-      }
-    },
-    {
-      city: "Lucé", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC LUCE OUEST"],
-      clubDetails: {
-        "FC LUCE OUEST": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-luce-ouest" }
-      }
-    },
-    {
-      city: "Luisant", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["LUISANT AC"],
-      clubDetails: {
-        "LUISANT AC": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/luisant-ac" }
-      }
-    },
-    {
-      city: "Maintenon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES MAINTENON PIERRES"],
-      clubDetails: {
-        "ES MAINTENON PIERRES": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ents-maintenon-pierres-f" }
-      }
-    },
-    {
-      city: "Mainvilliers", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["CS MAINVILLIERS"],
-      clubDetails: {
-        "CS MAINVILLIERS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/cs-mainvilliers-football" }
-      }
-    },
-    {
-      city: "Nogent-le-Roi", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES NOGENT LE ROI"],
-      clubDetails: {
-        "ES NOGENT LE ROI": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ents-nogent-le-roi" }
-      }
-    },
-    {
-      city: "Nogent-le-Rotrou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM.S. NOGENT LE ROTROU"],
-      clubDetails: {
-        "AM.S. NOGENT LE ROTROU": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou" }
-      }
-    },
-    {
-      city: "Saint-Georges-sur-Eure", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC ST GEORGES SUR EURE"],
-      clubDetails: {
-        "FC ST GEORGES SUR EURE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-st-georges-s-eure" }
-      }
-    },
-    {
-      city: "Saint-Rémy-sur-Avre", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC REMOIS ST REMY SUR AVRE"],
-      clubDetails: {
-        "FC REMOIS ST REMY SUR AVRE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre" }
-      }
-    },
-    {
-      city: "Sours", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM. SOURS"],
-      clubDetails: {
-        "AM. SOURS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/am-sours" }
-      }
-    },
-    {
-      city: "Tréon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM.S. TREON"],
-      clubDetails: {
-        "AM.S. TREON": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ams-treon" }
-      }
-    },
-    {
-      city: "Villemeux-sur-Eure", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS VILLEMEUX"],
-      clubDetails: {
-        "AS VILLEMEUX": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/as-villemeux-s-eure" }
-      }
-    },
-    {
-      city: "Ymonville", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AV. YMONVILLE"],
-      clubDetails: {
-        "AV. YMONVILLE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/av-ymonville" }
-      }
-    },
-    {
-      city: "Brest", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS BRESTOISE"],
-      clubDetails: {
-        "AS BRESTOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Carhaix-Plouguer", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["DERNIERES CARTOUCHES CARHAIX"],
-      clubDetails: {
-        "DERNIERES CARTOUCHES CARHAIX": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Châteaulin", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["CHATEAULIN FC"],
-      clubDetails: {
-        "CHATEAULIN FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Concarneau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["US CONCARNEAU"],
-      clubDetails: {
-        "US CONCARNEAU": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Douarnenez", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["STELLA MARIS DE DOUARNENEZ"],
-      clubDetails: {
-        "STELLA MARIS DE DOUARNENEZ": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Ergué-Gabéric", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["PAOTRED DISPOUNT ERGUE GABERIC"],
-      clubDetails: {
-        "PAOTRED DISPOUNT ERGUE GABERIC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Guipavas", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["GARS DU REUN FOOTBALL GUIPAVAS"],
-      clubDetails: {
-        "GARS DU REUN FOOTBALL GUIPAVAS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Landivisiau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LANDI FC"],
-      clubDetails: {
-        "LANDI FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Landerneau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LANDERNEAU FC"],
-      clubDetails: {
-        "LANDERNEAU FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Le Folgoët", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["CHEVALIERS NOTRE DAME LE FOLGOET"],
-      clubDetails: {
-        "CHEVALIERS NOTRE DAME LE FOLGOET": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Melgven", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS MELGVEN"],
-      clubDetails: {
-        "AS MELGVEN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Morlaix", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["SC MORLAIX"],
-      clubDetails: {
-        "SC MORLAIX": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Pont-l'Abbé", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["FC PONT L'ABBE"],
-      clubDetails: {
-        "FC PONT L'ABBE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Plouzévédé", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["HAUT LEON FOOTBALL CLUB PLOUGAR"],
-      clubDetails: {
-        "HAUT LEON FOOTBALL CLUB PLOUGAR": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Plouguerneau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["ESPE PLOUGUERNEAU"],
-      clubDetails: {
-        "ESPE PLOUGUERNEAU": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Plouzané", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["PLOUZANE ATHLETIC CF"],
-      clubDetails: {
-        "PLOUZANE ATHLETIC CF": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Plouvorn", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AVT G PLOUVORN"],
-      clubDetails: {
-        "AVT G PLOUVORN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Quimper", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["QUIMPER KERFEUNTEUN FC"],
-      clubDetails: {
-        "QUIMPER KERFEUNTEUN FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Quimperlé", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["STADE QUIMPERLOIS"],
-      clubDetails: {
-        "STADE QUIMPERLOIS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Renan", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["EN AVT DE ST RENAN"],
-      clubDetails: {
-        "EN AVT DE ST RENAN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Le Grau-du-Roi", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["EMULATION S. LE GRAU DU ROI"],
-      clubDetails: {
-        "EMULATION S. LE GRAU DU ROI": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Vestric-et-Candiac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US VESTRICOISE"],
-      clubDetails: {
-        "US VESTRICOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Beaucaire", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["STADE BEAUCAIROIS FOOTBALL CLUB"],
-      clubDetails: {
-        "STADE BEAUCAIROIS FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Alès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["O. ALES EN CEVENNES"],
-      clubDetails: {
-        "O. ALES EN CEVENNES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Marguerittes", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ENT.S. MARGUERITTOISE"],
-      clubDetails: {
-        "ENT.S. MARGUERITTOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Vergèze", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ENT. PERRIER VERGEZE"],
-      clubDetails: {
-        "ENT. PERRIER VERGEZE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Vauvert", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC VAUVERDOIS"],
-      clubDetails: {
-        "FC VAUVERDOIS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Aimargues", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ST.O. AIMARGUES"],
-      clubDetails: {
-        "ST.O. AIMARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Bouillargues", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US BOUILLARGUES"],
-      clubDetails: {
-        "US BOUILLARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Gilles", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["A. ESP. ET CULTURE"],
-      clubDetails: {
-        "A. ESP. ET CULTURE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Beauvoisin", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS BEAUVOISIN"],
-      clubDetails: {
-        "AS BEAUVOISIN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Caissargues", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS DE CAISSARGUES"],
-      clubDetails: {
-        "AS DE CAISSARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Langlade", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC LANGLADE"],
-      clubDetails: {
-        "FC LANGLADE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Sommières", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["UNION SPORTIVE DE SOMMIERES"],
-      clubDetails: {
-        "UNION SPORTIVE DE SOMMIERES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Bagard", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS DE BAGARD"],
-      clubDetails: {
-        "AS DE BAGARD": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Cendras", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS DE CENDRAS"],
-      clubDetails: {
-        "AS DE CENDRAS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Salindres", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["SALINDRES FOOTBALL CLUB"],
-      clubDetails: {
-        "SALINDRES FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Calvisson", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["CALVISSON FC"],
-      clubDetails: {
-        "CALVISSON FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Le Vigan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC PAYS VIGANAIS AIGOUAL"],
-      clubDetails: {
-        "FC PAYS VIGANAIS AIGOUAL": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Uzès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FOOTBALL CLUB PAYS D'UZES"],
-      clubDetails: {
-        "FOOTBALL CLUB PAYS D'UZES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
-      }
-    },
-    {
-      city: "Carbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["J.S. CARBONNAISE"],
-      clubDetails: {
-        "J.S. CARBONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Fonsorbes", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AV. FONSORBAIS"],
-      clubDetails: {
-        "AV. FONSORBAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Muret", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AM.S. MURETAINE"],
-      clubDetails: {
-        "AM.S. MURETAINE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Frouzins", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. SEYSSES FROUZINS"],
-      clubDetails: {
-        "U.S. SEYSSES FROUZINS": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Cazères", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. DE CAZERES"],
-      clubDetails: {
-        "U.S. DE CAZERES": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Cugnaux", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["J.S. CUGNAUX"],
-      clubDetails: {
-        "J.S. CUGNAUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Portet-sur-Garonne", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["A.S. PORTET CARREFOUR RECEBEDOU"],
-      clubDetails: {
-        "A.S. PORTET CARREFOUR RECEBEDOU": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Pinsaguel", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["CONFLUENT LACROIX SAUBENS PINSAGUEL"],
-      clubDetails: {
-        "CONFLUENT LACROIX SAUBENS PINSAGUEL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Tournefeuille", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["A.S. DE TOURNEFEUILLE"],
-      clubDetails: {
-        "A.S. DE TOURNEFEUILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Colomiers", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. COLOMIERS FOOTBALL"],
-      clubDetails: {
-        "U.S. COLOMIERS FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Pibrac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. PIBRACAISE"],
-      clubDetails: {
-        "U.S. PIBRACAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Plaisance-du-Touch", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. PLAISANCE DU TOUCH"],
-      clubDetails: {
-        "U.S. PLAISANCE DU TOUCH": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Blagnac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["BLAGNAC F.C."],
-      clubDetails: {
-        "BLAGNAC F.C.": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Fronton", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. FRONTONNAISE"],
-      clubDetails: {
-        "U.S. FRONTONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Bessières", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC BESSIERES-BUZET"],
-      clubDetails: {
-        "FC BESSIERES-BUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Labège", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["LABEGE FOOTBALL CLUB"],
-      clubDetails: {
-        "LABEGE FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
-      }
-    },
-    {
-      city: "Castanet-Tolosan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. CASTANEENNE"],
-      clubDetails: {
-        "U.S. CASTANEENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
-      }
-    },
-    {
-      city: "Villemur-sur-Tarn", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["A.S. VILLEMURIENNE"],
-      clubDetails: {
-        "A.S. VILLEMURIENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
-      }
-    },
-    {
-      city: "Fenouillet", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.AV. FENOUILLET"],
-      clubDetails: {
-        "U.AV. FENOUILLET": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
-      }
-    },
-    {
-      city: "Revel", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["U.S. REVEL"],
-      clubDetails: {
-        "U.S. REVEL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
-      }
-    },
-    {
-      city: "Fleurance", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS FLEURANCE LA SAUVETAT"],
-      clubDetails: {
-        "AS FLEURANCE LA SAUVETAT": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-fleurance-la-sauvetat" }
-      }
-    },
-    {
-      city: "Manciet", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS MANCIET"],
-      clubDetails: {
-        "AS MANCIET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-manciet" }
-      }
-    },
-    {
-      city: "Monferran-Savès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS MONFERRAN SAVES"],
-      clubDetails: {
-        "AS MONFERRAN SAVES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-monferran-saves" }
-      }
-    },
-    {
-      city: "Auch", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AUCH FOOTBALL"],
-      clubDetails: {
-        "AUCH FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/auch-football" }
-      }
-    },
-    {
-      city: "L'Isle-Jourdain", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC L'ISLE JOURDAIN"],
-      clubDetails: {
-        "FC L'ISLE JOURDAIN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-lisle-jourdain" }
-      }
-    },
-    {
-      city: "Pavie", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC PAVIEN"],
-      clubDetails: {
-        "FC PAVIEN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-pavien" }
-      }
-    },
-    {
-      city: "Riscle", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC RISCLOIS"],
-      clubDetails: {
-        "FC RISCLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-risclois" }
-      }
-    },
-    {
-      city: "Labejan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FORZA LABEJAN SAINT JEAN LE COMTAL"],
-      clubDetails: {
-        "FORZA LABEJAN SAINT JEAN LE COMTAL": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/forza-labejan-saint-jean-le-comtal" }
-      }
-    },
-    {
-      city: "Gimont", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ETS GIMONTOISE"],
-      clubDetails: {
-        "ETS GIMONTOISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ets-gimontoise" }
-      }
-    },
-    {
-      city: "Castéra-Verduzan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC CASTERA VERDUZAN"],
-      clubDetails: {
-        "FC CASTERA VERDUZAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-castera-verduzan" }
-      }
-    },
-    {
-      city: "Mirande", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC MIRANDAIS"],
-      clubDetails: {
-        "FC MIRANDAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-mirandais" }
-      }
-    },
-    {
-      city: "Aignan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US AIGNANAISE"],
-      clubDetails: {
-        "US AIGNANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-aignanaise" }
-      }
-    },
-    {
-      city: "Aubiet", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US AUBIETAINE USA"],
-      clubDetails: {
-        "US AUBIETAINE USA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-aubietaine-usa" }
-      }
-    },
-    {
-      city: "Duran", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US DURANNAISE"],
-      clubDetails: {
-        "US DURANNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-durannaise" }
-      }
-    },
-    {
-      city: "Lectoure", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US LECTOUROISE"],
-      clubDetails: {
-        "US LECTOUROISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-lectouroise" }
-      }
-    },
-    {
-      city: "Ju-Belloc", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["VAL D'ARROS ADOUR"],
-      clubDetails: {
-        "VAL D'ARROS ADOUR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/val-d-arros-adour" }
-      }
-    },
-    {
-      city: "Vic-Fezensac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["UA VIC FEZENSAC"],
-      clubDetails: {
-        "UA VIC FEZENSAC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ua-vic-fezensac" }
-      }
-    },
-    {
-      city: "Simorre", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["UNION SPORTIVE SIMORRAINE"],
-      clubDetails: {
-        "UNION SPORTIVE SIMORRAINE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/union-sportive-simorraine" }
-      }
-    },
-    {
-      city: "Lombez", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["LOMBEZ OLYMPIC FC"],
-      clubDetails: {
-        "LOMBEZ OLYMPIC FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/lombez-olympic-fc" }
-      }
-    },
-    {
-      city: "Noilhan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ECOLE DE FOOTBALL LLM DU SAVES"],
-      clubDetails: {
-        "ECOLE DE FOOTBALL LLM DU SAVES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ecole-de-football-llm-du-saves" }
-      }
-    },
-    {
-      city: "Arcachon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC BASSIN D'ARCACHON"],
-      clubDetails: {
-        "FC BASSIN D'ARCACHON": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Artigues-près-Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ARTIGUES FOOTBALL CLUB HERITAGE"],
-      clubDetails: {
-        "ARTIGUES FOOTBALL CLUB HERITAGE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Bassens", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CMO BASSENS"],
-      clubDetails: {
-        "CMO BASSENS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Cestas", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SAG CESTAS"],
-      clubDetails: {
-        "SAG CESTAS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Coutras", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US COUTRAS"],
-      clubDetails: {
-        "US COUTRAS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Cubnezais", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FOOTBALL CLUB CUBNEZAIS"],
-      clubDetails: {
-        "FOOTBALL CLUB CUBNEZAIS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Gradignan", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC GRADIGNAN"],
-      clubDetails: {
-        "FC GRADIGNAN": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Langon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JEUNES DE LANGON"],
-      clubDetails: {
-        "JEUNES DE LANGON": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "La Brède", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["LA BREDE FC"],
-      clubDetails: {
-        "LA BREDE FC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Le Pian-Médoc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC ARSAC LEPIAN MEDOC"],
-      clubDetails: {
-        "FC ARSAC LEPIAN MEDOC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Le Taillan-Médoc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AMS TAILLANAISE"],
-      clubDetails: {
-        "AMS TAILLANAISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Le Teich", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JS TEICHOISE"],
-      clubDetails: {
-        "JS TEICHOISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Lège-Cap-Ferret", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US LEGE CAP FERRET"],
-      clubDetails: {
-        "US LEGE CAP FERRET": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Libourne", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["LIBOURNE FOOTBALL ASSOCIATION 2024"],
-      clubDetails: {
-        "LIBOURNE FOOTBALL ASSOCIATION 2024": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Lormont", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US LORMONT"],
-      clubDetails: {
-        "US LORMONT": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Pessac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ST PESSACAIS UC"],
-      clubDetails: {
-        "ST PESSACAIS UC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Saint-André-de-Cubzac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC ST ANDRE CUBZAC"],
-      clubDetails: {
-        "FC ST ANDRE CUBZAC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Saint-Denis-de-Pile", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US ST DENIS DE PILE"],
-      clubDetails: {
-        "US ST DENIS DE PILE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Saint-Médard-en-Jalles", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC DE ST MEDARD EN JALLES"],
-      clubDetails: {
-        "FC DE ST MEDARD EN JALLES": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Villenave-d'Ornon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["J. VILLENAVAISE"],
-      clubDetails: {
-        "J. VILLENAVAISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "06",
-      // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
-      // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
-      clubsPrecision: "city",
-      // Clubs voisins réellement situés hors de Nice. Distances à vol d'oiseau
-      // depuis la place Masséna (centre de référence), calculées à partir des coordonnées des stades.
-      nearbyClubs: [
-        {
-          name: "Stade Laurentin Football",
-          city: "Saint-Laurent-du-Var",
-          address: "Stade Léon Bérenger, 212 avenue du 11 novembre, 06700 Saint-Laurent-du-Var",
-          distanceKm: 6.8,
-          minAge: 5,
-          seniorCompetition: "Seniors 1 : Départemental 4 (D4) · Seniors 2 : Départemental 5 (D5)",
-          youthCompetition: "U13 D1 · U15 D1/D3 · U17 D1 · U20 Régional 1",
-          source: "https://thefootdata.com/clubs/st-laurentin-st-laurent-du-var?equipe=1694-SEM-1&saison=2026"
-        },
-        {
-          name: "AS Cagnes Le Cros Football",
-          city: "Cagnes-sur-Mer",
-          address: "Stade Pierre Sauvaigo, 20 avenue Marcel Pagnol, 06800 Cagnes-sur-Mer",
-          distanceKm: 10.2,
-          minAge: 5,
-          youthCompetition: "Accueil dès 5 ans ; U13 · U14/U15 · U17 · U18/U19, niveaux District et Régionaux",
-          source: "https://www.sportcorico.com/clubs/as-cagnes-le-cros-football"
-        },
-        {
-          name: "Trinité Sports FC",
-          city: "La Trinité",
-          address: "Stade du Rostit, boulevard de l'Avenir, 06340 La Trinité",
-          minAge: 11,
-          youthCompetition: "U13 D1 · U15 D3 · U17 D2 · U19",
-          source: "https://www.sportcorico.com/clubs/trinite-sports-football-club"
-        },
-        {
-          name: "Riviera FC",
-          city: "Saint-Jean-Cap-Ferrat",
-          address: "2 boulevard du Général de Gaulle, 06230 Saint-Jean-Cap-Ferrat (club intercommunal, terrain également à Villefranche-sur-Mer)",
-          minAge: 11,
-          youthCompetition: "U13 Critérium · U15 D1 · U16 Régional 2 · U17 D1/D2 · U19",
-          source: "https://www.villefranche-sur-mer.fr/association/riviera-fc/"
-        },
-        {
-          name: "FC Beausoleil",
-          city: "Beausoleil",
-          address: "Parc des sports et de loisirs André Vanco, avenue des Anciens Combattants d'AFN, 06240 Beausoleil",
-          minAge: 5,
-          youthCompetition: "École de football U6-U9 · préformation U10-U13 · formation U14-U19",
-          source: "https://fcbeausoleil.com/"
-        }
+      "city": "Aix-en-Provence",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "AS Aix-en-Provence"
       ],
-      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "USONAC St Roch Vieux Nice", "Montet Bornala Club de Nice", "AS des Moulins", "Cercle Artistique Sportif des Eaux"],
-      // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
-      // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
-      clubDetails: {
-        "Cavigal Nice Sports Football": { officialName: "Cavigal Nice Sports Football", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
-          minAge: 5, maxAge: 19, seniorCompetition: null,
-          youthCompetition: "École de football U5 à U19 ; équipes féminines, régionales et nationales. Club formateur niçois reconnu",
-          reputation: 48, source: "https://associations.nicecotedazur.org/organizations/cavigal-nice-sports-football?sub_city_key=reset"
-        },
-        "ASPTT Nice": { officialName: "ASPTT Nice", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
-          minAge: 6, seniorCompetition: "Seniors D4 District",
-          youthCompetition: "École de football ; accueil des joueurs extérieurs ; U10, U11, U12 et U14 en 2026-2027 ; section féminine",
-          reputation: 31, source: "https://nice.asptt.com/activity/football/"
-        },
-        "Gazelec Sports Nice": { officialName: "Gazelec Sports Nice", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
-          minAge: 5, seniorCompetition: "Seniors D3 District",
-          youthCompetition: "Accueil dès 5 ans ; débutants U6 à U9, jeunes jusqu'aux seniors ; plus de 350 licenciés annoncés",
-          reputation: 34, source: "https://www.gazelec06.org/les-activites/football/"
-        },
-        "Entente Saint-Sylvestre Nice Nord": { officialName: "Entente Saint-Sylvestre Nice Nord", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
-          minAge: 11,
-          maxAge: 18,
-          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
-          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
-        },
-        "USONAC St Roch Vieux Nice": {
-          minAge: 11,
-          maxAge: 18,
-          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
-          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
-        },
-        "Montet Bornala Club de Nice": { officialName: "Montet Bornala Club de Nice", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
-          minAge: 11, maxAge: 18, reputation: 26,
-          youthCompetition: "U12 et U13 recensés en 2026-2027 ; club niçois historique fondé en 1927",
-          source: "https://sports.nice.fr/club/montet-bornala-club-football/"
-        },
-        "AS des Moulins": { officialName: "AS des Moulins", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
-          minAge: 11, reputation: 27,
-          youthCompetition: "U12/U13 et U14 en 2026-2027 ; six équipes engagées dont une section féminine",
-          source: "https://monpetitclub.fr/clubs/as-des-moulins-123318/"
-        },
-        "Cercle Artistique Sportif des Eaux": {
-          minAge: 11, reputation: 31,
-          youthCompetition: "U12 à U16 en 2026-2027 ; treize équipes dont des catégories féminines",
-          source: "https://monpetitclub.fr/clubs/cerc-art-s-des-eaux-21325/"
+      "clubDetails": {
+        "AS Aix-en-Provence": {
+          "officialName": "Association Sportive d'Aix-en-Provence",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule E ; U13 Niveau 1 Poule B (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule E ; U13 Niveau 1 Poule B (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026",
+          "reputation": 42,
+          "source": "https://thefootdata.com/clubs/association-sportive-daix-en-provence?onglet=effectif&saison_effectif=2026"
+        }
+      }
+    },
+    {
+      "city": "Arles",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "AC Arles"
+      ],
+      "clubDetails": {
+        "AC Arles": {
+          "officialName": "Athletic Club Arlesien",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Niveau 1 Poule B",
+          "youthCompetition": "U13 Niveau 1 Poule B",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026",
+          "reputation": 48,
+          "source": "https://thefootdata.com/clubs/athletic-club-arlesien?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Aubagne",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "SC Aubagne Air-Bel"
+      ],
+      "clubDetails": {
+        "SC Aubagne Air-Bel": {
+          "officialName": "Sporting Club Aubagne Air Bel",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule C",
+          "youthCompetition": "U13 Critérium Poule C",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026",
+          "reputation": 42,
+          "source": "https://thefootdata.com/clubs/sporting-club-aubagne-air-bel?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Berre-l'Étang",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "Berre SPC"
+      ],
+      "clubDetails": {
+        "Berre SPC": {
+          "officialName": "Berre Sporting Club",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule B",
+          "youthCompetition": "U13 Critérium Poule B",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/en/clubs/berre-spc",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/en/clubs/berre-spc",
+          "clubProfileSource": "https://thefootdata.com/en/clubs/berre-spc",
+          "reputation": 45,
+          "source": "https://thefootdata.com/en/clubs/berre-spc"
+        }
+      }
+    },
+    {
+      "city": "Carnoux-en-Provence",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "Carnoux FC"
+      ],
+      "clubDetails": {
+        "Carnoux FC": {
+          "officialName": "Carnoux F.C.",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule E ; U13 Niveau 1 Poule J (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule E ; U13 Niveau 1 Poule J (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/carnoux-fc?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/carnoux-fc?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/carnoux-fc?saison=2026",
+          "reputation": 38,
+          "source": "https://thefootdata.com/clubs/carnoux-fc?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Châteauneuf-les-Martigues",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "FC Châteauneuf"
+      ],
+      "clubDetails": {
+        "FC Châteauneuf": {
+          "officialName": "F.C. Chateauneuf La Mede",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Niveau 1 Poule D",
+          "youthCompetition": "U13 Niveau 1 Poule D",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif",
+          "clubProfileSource": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif",
+          "reputation": 33,
+          "source": "https://thefootdata.com/clubs/fc-chateauneuf-la-mede?onglet=effectif"
+        }
+      }
+    },
+    {
+      "city": "Éguilles",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "US Eguilles"
+      ],
+      "clubDetails": {
+        "US Eguilles": {
+          "officialName": "U.S. Eguillenne",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule F ; U13 Niveau 1 Poule B (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule F ; U13 Niveau 1 Poule B (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5",
+          "clubProfileSource": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5",
+          "reputation": 30,
+          "source": "https://thefootdata.com/clubs/us-eguillenne?equipe=7563-FA-5"
+        }
+      }
+    },
+    {
+      "city": "Gémenos",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "AS Gémenos"
+      ],
+      "clubDetails": {
+        "AS Gémenos": {
+          "officialName": "A.S. Gemenosienne",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule B",
+          "youthCompetition": "U13 Critérium Poule B",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026",
+          "reputation": 40,
+          "source": "https://thefootdata.com/clubs/as-gemenosienne?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Istres",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "Istres FC"
+      ],
+      "clubDetails": {
+        "Istres FC": {
+          "officialName": "Istres F.C.",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule D",
+          "youthCompetition": "U13 Critérium Poule D",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/istres-f-c?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/istres-f-c?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/istres-f-c?saison=2026",
+          "reputation": 55,
+          "source": "https://thefootdata.com/clubs/istres-f-c?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Les Pennes-Mirabeau",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "JS des Pennes-Mirabeau"
+      ],
+      "clubDetails": {
+        "JS des Pennes-Mirabeau": {
+          "officialName": "J.S. des Pennes Mirabeau",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule D ; U13 Niveau 1 Poule A (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule D ; U13 Niveau 1 Poule A (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau",
+          "clubProfileSource": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau",
+          "reputation": 33,
+          "source": "https://www.sportcorico.com/clubs/js-des-pennes-mirabeau"
+        }
+      }
+    },
+    {
+      "city": "Marignane",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "MGCB FC"
+      ],
+      "clubDetails": {
+        "MGCB FC": {
+          "officialName": "Marignane Gignac Côte Bleue FC",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule E ; U13 Niveau 1 Poule E (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule E ; U13 Niveau 1 Poule E (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif",
+          "clubProfileSource": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif",
+          "reputation": 50,
+          "source": "https://thefootdata.com/clubs/marignane-gignac-cote-bleue-fc?onglet=effectif"
+        }
+      }
+    },
+    {
+      "city": "Marseille",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "Olympique de Marseille"
+      ],
+      "clubDetails": {
+        "Olympique de Marseille": {
+          "officialName": "Olympique de Marseille",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule A ; centre de formation professionnel",
+          "youthCompetition": "U13 Critérium Poule A ; centre de formation professionnel",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif",
+          "clubProfileSource": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif",
+          "reputation": 95,
+          "source": "https://thefootdata.com/clubs/o-de-marseille-om?onglet=effectif"
         }
       },
-      // L'OGC Nice est une structure de formation distincte des clubs amateurs.
-      academies: [{
-        name: "OGC Nice",
-        level: "École de football U5-U11 · préformation U12-U15",
-        minContactAge: 12,
-        maxContactAge: 15,
-        stadium: "Centre d'entraînement et de formation · complexe André Donati"
-      }]
+      "academies": [
+        {
+          "name": "Olympique de Marseille",
+          "level": "Ligue 1 · centre de formation",
+          "stadium": "Orange Vélodrome"
+        }
+      ]
     },
     {
-      city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "06", clubsPrecision: "city",
-      clubs: ["AS Cannes"],
-      clubDetails: { "AS Cannes": { officialName: "AS Cannes", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/", minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · pré-engagement officiel 2026-2027 ; autres catégories jusqu'aux U19", source: "https://www.sportcorico.com/clubs/as-cannes" } }
+      "city": "Martigues",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "FC Martigues"
+      ],
+      "clubDetails": {
+        "FC Martigues": {
+          "officialName": "F.C. Martigues",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule G ; U13 Niveau 1 Poule E (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule G ; U13 Niveau 1 Poule E (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/fc-martigues?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/fc-martigues?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/fc-martigues?saison=2026",
+          "reputation": 58,
+          "source": "https://thefootdata.com/clubs/fc-martigues?saison=2026"
+        }
+      }
     },
-    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Lyon", "Lyon-La Duchère", "FC Lyon Croix Rousse", "Football Club Gerland", "Sporting Lyon Confluence", "AS de Montchat Lyon", "Eveil de Lyon"], clubDetails: {
-      "FC Lyon": { minAge: 5, youthCompetition: "Foot initiation U5-U9 ; école de foot U10-U13 ; foot à 11 dès U14. U5-U9 sans critère sportif dans la limite des places ; catégories supérieures sur test", reputation: 45, source: "https://fclyon.fr/devenir-joueur-joueuse/" },
-      "Lyon-La Duchère": { minAge: 5, youthCompetition: "Pratique jeunes et seniors ; équipes U13 à seniors recensées, section féminine", reputation: 42, source: "https://www.oslyon.com/sports-pratiques/football/" },
-      "FC Lyon Croix Rousse": { minAge: 4, youthCompetition: "École de football ; équipes jeunes, féminines et seniors. 21 équipes recensées en 2026-2027", reputation: 34, source: "https://www.oslyon.com/sports-pratiques/football/" },
-      "Football Club Gerland": { minAge: 5, youthCompetition: "École de football structurée, section féminine et futsal seniors ; équipes District et Régional", reputation: 38, source: "https://www.oslyon.com/listing/football-club-gerland/" },
-      "Sporting Lyon Confluence": { minAge: 6, youthCompetition: "Club amateur de quartier ; école de football et pratique jeunes/seniors", reputation: 26, source: "https://www.oslyon.com/sports-pratiques/football/" },
-      "AS de Montchat Lyon": { minAge: 6, youthCompetition: "Club affilié au District de Lyon et du Rhône ; équipes jeunes et seniors", reputation: 30, source: "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/2026/10/Montant-des-aides-par-Club.pdf" },
-      "Eveil de Lyon": { minAge: 6, youthCompetition: "Club affilié au District de Lyon et du Rhône ; niveau des catégories à confirmer selon l'âge", reputation: 25, source: "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/2026/10/Montant-des-aides-par-Club.pdf" }
-    }, academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
-    { city: "Lille", region: "Hauts-de-France", country: "France", clubsPrecision: "city", clubs: ["Lille O.S. Fives Football", "Lille Université Club Football", "Football Club Lille Sud", "Union Sportive des Antillais de Lille", "Entente Sportive Lille Louvière-Pellevoisin", "US Lille Moulins Carrel", "Racing Club Lille Bois Blancs", "Association Sportive du Vieux Lille"], clubDetails: {
-      "Lille O.S. Fives Football": { minAge: 5, youthCompetition: "Football de jeunes ; accueil municipal annoncé dès 5 ans", reputation: 28, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Lille Université Club Football": { minAge: 5, youthCompetition: "Section football universitaire et associative ; accueil municipal annoncé dès 5 ans", reputation: 27, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Football Club Lille Sud": { minAge: 4, youthCompetition: "Club de quartier ; accueil municipal annoncé dès 4 ans", reputation: 32, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Union Sportive des Antillais de Lille": { minAge: 5, youthCompetition: "Club amateur de Lille-Sud ; accueil municipal annoncé dès 5 ans", reputation: 26, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Entente Sportive Lille Louvière-Pellevoisin": { minAge: 5, youthCompetition: "Club de quartier Saint-Maurice Pellevoisin ; accueil municipal annoncé dès 5 ans", reputation: 29, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "US Lille Moulins Carrel": { minAge: 6, youthCompetition: "Club amateur du quartier Moulins ; accueil municipal annoncé dès 6 ans", reputation: 28, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Racing Club Lille Bois Blancs": { minAge: 6, youthCompetition: "Club de quartier Bois-Blancs ; accueil municipal annoncé dès 6 ans", reputation: 24, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Association Sportive du Vieux Lille": { minAge: 6, youthCompetition: "Club amateur de quartier ; accueil municipal annoncé dès 6 ans", reputation: 24, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" }
-    }, academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
-    { city: "Nantes", region: "Pays de la Loire", country: "France", clubsPrecision: "city", clubs: ["Nantes FCTA", "Nantes Saint-Pierre", "Nantes Saint-Médard Doulon", "Nantes Sporting Club", "Nantes Saint-Félix CCS"], clubDetails: {
-      "Nantes FCTA": { minAge: 11, youthCompetition: "U12 à U19 ; équipes jeunes engagées en Départemental et accès Ligue U14 ; seniors D2/D5 en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/nantes-fcta-8753/" },
-      "Nantes Saint-Pierre": { minAge: 11, youthCompetition: "U12 à U19 ; plusieurs équipes U13 et U15 en Départemental ; seniors D3/D4 en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/nantes-st-pierre-1413/" },
-      "Nantes Saint-Médard Doulon": { minAge: 11, youthCompetition: "U12 à U17 ; seniors R3/D2/D3 en 2026-2027 ; plusieurs équipes jeunes départementales", reputation: 36, source: "https://monpetitclub.fr/clubs/nantes-st-med-doulon-7373/" },
-      "Nantes Sporting Club": { minAge: 11, youthCompetition: "U12/U13 et équipes jeunes ; seniors départementaux en 2026-2027", reputation: 27, source: "https://monpetitclub.fr/clubs/nantes-sporting-club-172885/" },
-      "Nantes Saint-Félix CCS": { minAge: 11, youthCompetition: "U12/U13, U14/U15 et U18 ; club amateur de quartier engagé en compétition", reputation: 28, source: "https://monpetitclub.fr/clubs/nantes-st-felix-ccs-3656/" }
-    }, academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Centre sportif José-Arribas, La Jonelière" }] },
-    { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city", clubs: ["Stade Bordelais", "FC Girondins de Bordeaux", "Bordeaux Athletic Club", "Chantecler Bordeaux", "US Chartrons", "Union Saint-Bruno", "AGJA Caudéran"], clubDetails: {
-      "Stade Bordelais": { minAge: 6, youthCompetition: "Club affilié au District de la Gironde ; équipes jeunes et seniors, niveau senior régional documenté", reputation: 42, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "FC Girondins de Bordeaux": { minAge: 6, youthCompetition: "Club engagé dans les compétitions fédérales ; parcours jeunes à distinguer du centre de formation", reputation: 58, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "Bordeaux Athletic Club": { minAge: 6, youthCompetition: "Club amateur recensé par le District de la Gironde dans le secteur métropolitain ouest", reputation: 24, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "Chantecler Bordeaux": { minAge: 6, youthCompetition: "Club amateur recensé par le District de la Gironde dans le secteur métropolitain ouest", reputation: 25, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "US Chartrons": { minAge: 6, youthCompetition: "Club amateur recensé par le District de la Gironde dans le secteur métropolitain ouest", reputation: 25, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "Union Saint-Bruno": { minAge: 6, youthCompetition: "Association sportive bordelaise recensée dans les secteurs du District de la Gironde", reputation: 27, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "AGJA Caudéran": { minAge: 6, youthCompetition: "Club amateur du secteur de Caudéran recensé par le District de la Gironde", reputation: 27, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" }
-    }, nearbyClubs: [
-      { name: "US Bouscat Football", city: "Le Bouscat", address: "76 rue des Écus, 33110 Le Bouscat", minAge: 6, youthCompetition: "École de football et catégories jeunes ; club de la métropole bordelaise", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      { name: "FCE Mérignac Arlac", city: "Mérignac", address: "98 avenue de Bon Air, 33700 Mérignac", minAge: 6, youthCompetition: "Club amateur de la métropole ; équipes jeunes et seniors", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      { name: "CA Béglais Football", city: "Bègles", address: "Stade du Haut Verduc, avenue Pierre Mendès France, 33130 Bègles", minAge: 6, youthCompetition: "École U6-U9 ; équipes U10 à U17", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" }
-    ], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · structure de formation", stadium: "Centre d'entraînement du Haillan" }] },
-        { city: "Rennes", region: "Bretagne", country: "France", clubsPrecision: "city", clubs: ["CPB Bréquigny", "TA Rennes", "Espérance de Rennes FC", "Cadets de Bretagne Rennes", "CPB Gayeulles", "Rennes Beauregard FC", "AS Cheminots Rennais"], clubDetails: {
-      "CPB Bréquigny": { minAge: 6, youthCompetition: "U6 à vétérans ; équipes masculines et féminines, équipes seniors R1/R2 et jeunes régionaux", reputation: 43, source: "https://cpbbrequignyfoot.com/" },
-      "TA Rennes": { minAge: 6, youthCompetition: "Club fondé en 1907 ; équipes jeunes et seniors, seniors en National 3 selon les données fédérales récentes", reputation: 48, source: "https://www.tafoot.com/" },
-      "Espérance de Rennes FC": { minAge: 9, youthCompetition: "Accueil annoncé des U9 aux vétérans ; environ 250 adhérents déclarés par la structure", reputation: 31, source: "https://www.sortir-rennesmetropole.fr/partenaire/esperance-de-rennes" },
-      "Cadets de Bretagne Rennes": { minAge: 6, youthCompetition: "Club associatif de quartier ; équipes jeunes et futsal, accueil des enfants souhaitant découvrir ou progresser", reputation: 28, source: "https://www.cadets.fr/activites/football" },
-      "CPB Gayeulles": { minAge: 6, youthCompetition: "Club de football de quartier du réseau Cercle Paul Bert ; équipes de jeunes", reputation: 28, source: "https://foot35.fff.fr/simple/labels-federaux-credit-agricole-2025-2028/" },
-      "Rennes Beauregard FC": { minAge: 6, youthCompetition: "Club rennais recensé par le District d'Ille-et-Vilaine ; équipe jeune U13 documentée", reputation: 24, source: "https://foot35.fff.fr/wp-content/uploads/sites/92/bsk-pdf-manager/7f1c7503333aca43f707d65914266551.pdf" },
-      "AS Cheminots Rennais": { minAge: 6, youthCompetition: "Club rennais recensé par le District d'Ille-et-Vilaine ; équipes de compétition départementale", reputation: 25, source: "https://foot35.fff.fr/wp-content/uploads/sites/92/bsk-pdf-manager/0c14822c43046fc1dfa4f4f7218ef218.pdf" }
-    }, academies: [{ name: "Stade Rennais FC", level: "Ligue 1 · centre de formation", stadium: "Centre d'entraînement de la Piverdière" }] },
-    { city: "Toulouse", region: "Occitanie", country: "France", clubsPrecision: "city", clubs: ["FC Bagatelle Toulouse", "Jeune Entente Toulousaine", "Toulouse Métropole FC", "AS Toulouse Lardenne", "Racing Club Toulousain", "Toulouse Athletic Club Football"], clubDetails: {
-      "Toulouse Athletic Club Football": { minAge: 6, youthCompetition: "Pratique du football et formation des jeunes et des adultes ; quartiers Saint-Simon, Lafourguette et Oncopole", reputation: 26, source: "https://metropole.toulouse.fr/associations/annuaire/toulouse-athletic-club-football" },
-    "FC Bagatelle Toulouse": { minAge: 6, youthCompetition: "École U6-U12 ; formation U13-U18 ; U17 Régional 1 recensé pour 2026-2027", reputation: 35, source: "https://www.fcbagatelle.fr/" },
-      "Jeune Entente Toulousaine": { minAge: 6, youthCompetition: "Association de football intervenant dans plusieurs quartiers du nord de Toulouse : Trois Cocus, Borderouge, Croix-Daurade, Paleficat et Grand Selve", reputation: 29, source: "https://metropole.toulouse.fr/associations/annuaire/jeune-entente-toulousaine" },
-      "Toulouse Métropole FC": { minAge: 6, youthCompetition: "Club amateur toulousain ; pratique jeunes et seniors, développement du football féminin", reputation: 31, source: "https://toulouse-metropole-fc.footeo.com/" },
-      "AS Toulouse Lardenne": { minAge: 6, youthCompetition: "Club amateur implanté à Lardenne ; école de football, équipes jeunes et féminines", reputation: 29, source: "https://footlardenne31.fr/" },
-      "Racing Club Toulousain": { minAge: 6, youthCompetition: "Association de football amateur à Toulouse, avec projet éducatif et de proximité", reputation: 24, source: "https://metropole.toulouse.fr/associations/annuaire/racing-club-toulousain" }
-    }, academies: [{ name: "Toulouse FC", level: "Ligue 1 · centre de formation", stadium: "Centre de formation du Toulouse FC" }] },
-    { city: "Strasbourg", region: "Grand Est", country: "France", clubsPrecision: "city", clubs: ["FCOSK 06", "AS Neudorf 1925", "AS Strasbourg", "AS Musau", "FC Kronenbourg Football", "FC Egalité Strasbourg", "ASPTT Strasbourg", "Sporting Club Red Star Strasbourg"], clubDetails: {
-      "FCOSK 06": { minAge: 5, youthCompetition: "École de football 5-13 ans ; pratique loisir et compétition ; club implanté à Koenigshoffen", reputation: 40, source: "https://ods67.com/club/fcsk-06-2/" },
-      "AS Neudorf 1925": { minAge: 6, youthCompetition: "Club historique de Neudorf ; pratique compétition, accueil annoncé dès 6 ans", reputation: 30, source: "https://ods67.com/club/as-neudorf-2/" },
-      "AS Strasbourg": { minAge: 6, youthCompetition: "Club de quartier à Cronenbourg ; football en compétition, accueil annoncé dès 6 ans", reputation: 28, source: "https://ods67.com/club/ass/" },
-      "AS Musau": { minAge: 5, youthCompetition: "Club de Neudorf-Musau ; pratique compétition, accueil annoncé dès 5 ans", reputation: 27, source: "https://ods67.com/club/as-musau/" },
-      "FC Kronenbourg Football": { minAge: 6, youthCompetition: "Section enfants U6-U18, féminines, seniors, vétérans et futsal", reputation: 29, source: "https://ods67.com/club/fc-kronenbourg-football-2/" },
-      "FC Egalité Strasbourg": { minAge: 6, youthCompetition: "Club de football de la Kibitzenau ; pratique compétition, accueil annoncé dès 6 ans", reputation: 26, source: "https://ods67.com/club/football-club-egalite-strasbourg/" },
-      "ASPTT Strasbourg": { minAge: 6, youthCompetition: "École de jeunes : pitchoun 6-7 ans, débutants 7-8 ans, U11 à U19 ; garçons et filles", reputation: 32, source: "https://ods67.com/club/asptt-strasbourg-2/" },
-      "Sporting Club Red Star Strasbourg": { minAge: 6, youthCompetition: "Club de la Meinau ; pratique football en compétition, accueil annoncé dès 6 ans", reputation: 27, source: "https://ods67.com/club/sc-red-star/" }
-    }, academies: [{ name: "Racing Club de Strasbourg Alsace", level: "Ligue 1 · centre de formation", stadium: "Centre de formation du Racing" }] },
-    { city: "Montpellier", region: "Occitanie", country: "France", clubsPrecision: "city", clubs: ["Montpellier Arceaux","Montpellier Atlas Paillade","Montpellier ASPTT"], clubDetails: {"Montpellier Arceaux":{"minAge":11,"youthCompetition":"U14 à U17 en 2026-2027 ; équipes seniors D1 ; section féminine jeunes et seniors","reputation":32,"source":"https://monpetitclub.fr/clubs/m-arceaux-12331/"},"Montpellier Atlas Paillade":{"minAge":11,"youthCompetition":"Club du secteur Mosson-Paillade ; équipes U14 à U18, U15 D1 et U16/U18 Régional 1 en 2026-2027 ; seniors N2","reputation":43,"source":"https://monpetitclub.fr/clubs/mont-atlas-paillade-25367/"},"Montpellier ASPTT":{"minAge":11,"youthCompetition":"Équipes U14/U15 et U16 ; pratique féminine et seniors ; terrains de Grammont","reputation":31,"source":"https://monpetitclub.fr/clubs/montpellier-asptt-1761/"},"Montpellier HSC":{"minAge":13,"youthCompetition":"Club professionnel ; équipes U14 à U17 recensées, dont U17 National ; parcours de formation distinct d'une inscription loisir","reputation":66,"source":"https://monpetitclub.fr/clubs/montpellier-hsc-237/"}}, academies: [{"name":"Montpellier Hérault Sport Club","level":"Club professionnel · formation jeunes","stadium":"Centre d'entraînement Bernard-Gasset"}] },
-    { city: "Grenoble", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Mistral Grenoble","US Abbaye Grenoble","USVO Grenoble"], clubDetails: {"FC Mistral Grenoble":{"minAge":11,"youthCompetition":"U12 à U17 ; équipes seniors et féminines ; 10 équipes engagées en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/fc-mistral-grenoble-19806/"},"Grenoble Foot 38":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U18 et seniors, U13 Critérium Régional et seniors R1 en 2026-2027","reputation":59,"source":"https://monpetitclub.fr/clubs/grenoble-foot-38-24412/"},"US Abbaye Grenoble":{"minAge":11,"youthCompetition":"Club amateur de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2/D5 en 2026-2027","reputation":28,"source":"https://monpetitclub.fr/clubs/us-abbaye-6842/"},"USVO Grenoble":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U19, U16 Régional 2 et seniors Régional 3 en 2026-2027","reputation":37,"source":"https://monpetitclub.fr/clubs/usvo-grenoble-9091/"}}, academies: [{"name":"Grenoble Foot 38","level":"Ligue 2 · formation jeunes","stadium":"Centre d'entraînement du GF38"}] },
-    { city: "Reims", region: "Grand Est", country: "France", clubsPrecision: "city", clubs: ["Reims Sainte-Anne","Reims Murigny FP","FC Reims Christo","Champagne ARC"], clubDetails: {"Reims Sainte-Anne":{"minAge":11,"youthCompetition":"U12 à U18 ; U14 Interdistrict, U15 R2 et U18 R1 en 2026-2027 ; seniors R2/R3","reputation":40,"source":"https://monpetitclub.fr/clubs/reims-ste-anne-25244/"},"Reims Murigny FP":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et seniors en 2026-2027 ; 9 équipes engagées","reputation":29,"source":"https://monpetitclub.fr/clubs/reims-murigny-fp-137821/"},"FC Reims Christo":{"minAge":11,"youthCompetition":"U12/U13, U16 et U18 ; seniors R2 et District 1 en 2026-2027","reputation":34,"source":"https://monpetitclub.fr/clubs/fc-reims-christo-100267/"},"Champagne ARC":{"minAge":11,"youthCompetition":"U12 à U15 ; U13 D2 en 2026-2027 ; structure locale de football jeunes","reputation":26,"source":"https://monpetitclub.fr/clubs/champagne-arc-194152/"}}, academies: [{"name":"Stade de Reims","level":"Ligue 1 · centre de formation","stadium":"Centre de vie Raymond-Kopa"}] },
-    { city: "Saint-Étienne", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Saint-Étienne","Saint-Étienne Olympique","US Métare","O de Terrenoire","Saint-Étienne Côte-Chaude","Saint-Étienne UC Terrenoire","AS Saint-Étienne Sud"], clubDetails: {"AS Saint-Étienne":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U19, U17 National et U19 National en 2026-2027","reputation":64,"source":"https://monpetitclub.fr/clubs/as-st-etienne-349/"},"FC Saint-Étienne":{"minAge":11,"youthCompetition":"Club amateur indépendant ; U12 à U19, équipes féminines et seniors D1 en 2026-2027","reputation":36,"source":"https://monpetitclub.fr/clubs/fc-st-etienne-7808/"},"Saint-Étienne Olympique":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U18, U17 D1 et seniors en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/st-etienne-o-2252/"},"US Métare":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2 en 2026-2027","reputation":27,"source":"https://monpetitclub.fr/clubs/us-metare-113300/"},"O de Terrenoire":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et U18 ; équipes seniors en District","reputation":26,"source":"https://monpetitclub.fr/clubs/o-de-terrenoire-173160/"},"Saint-Étienne Côte-Chaude":{"minAge":11,"youthCompetition":"Club amateur ; équipes U12 à U15 et seniors R3/D3 en 2026-2027","reputation":35,"source":"https://monpetitclub.fr/clubs/st-e-cote-chaude-514/"},"Saint-Étienne UC Terrenoire":{"minAge":11,"youthCompetition":"Club de proximité ; équipes U12/U13, seniors et section féminine U14/U15","reputation":25,"source":"https://monpetitclub.fr/clubs/st-etienne-uc-terrenoire-6070/"},"AS Saint-Étienne Sud":{"minAge":11,"youthCompetition":"Club amateur ; équipes U12/U13, U14/U15, U16/U17 et U18 en 2026-2027","reputation":27,"source":"https://monpetitclub.fr/clubs/as-st-etienne-sud-192053/"}}, academies: [{"name":"AS Saint-Étienne","level":"Ligue 2 · centre de formation","stadium":"Centre sportif Robert-Herbin, L'Étrat"}] },
-    { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme","ASC Vivaux Sauvagere","AS Busserine","US St Barthelemy","SP Club Kartala","Grand Saint Barthelemy","ASM Saint Loup 10ème","JO St Gabriel","Phocea Club","AS 5 Av. Longchamp","CS Mont B Luzy","FC Blanc. Chartreux","SMUC","USCRM"], clubDetails:  {
-      "SMUC": { minAge: 5, youthCompetition: "École de football de U5 à U13 ; équipes U14-U20 et seniors, dont seniors R1 ; plus de 720 licenciés annoncés", reputation: 43, source: "https://www.smuc.fr/smuc-football" },
-      "USCRM": { minAge: 6, youthCompetition: "Équipes U6 à U19 et seniors ; pratique FFF annoncée, tous niveaux", reputation: 28, source: "https://www.uscrm.fr/activites-sportives/football/" },
-      "JO St Gabriel": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 12 équipes", reputation: 27, source: "https://monpetitclub.fr/clubs/jo-st-gabriel-8393/" },
-      "Phocea Club": { minAge: 12, youthCompetition: "Une équipe U14 et du football d’animation recensés en 2026-2027", reputation: 21, source: "https://monpetitclub.fr/clubs/phocea-club-150681/" },
-      "AS 5 Av. Longchamp": { minAge: 10, youthCompetition: "Équipes U12 et U13 recensées en 2026-2027 ; 3 équipes au total", reputation: 20, source: "https://monpetitclub.fr/clubs/as-5-av-longchamp-183210/" },
-      "CS Mont B Luzy": { minAge: 12, youthCompetition: "Équipes U14 et U15 ; vétérans recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/cs-mont-b-luzy-9576/" },
-      "FC Blanc. Chartreux": { minAge: 10, youthCompetition: "Équipes U12-U13 à U17 ; section féminine recensée en 2026-2027", reputation: 26, source: "https://monpetitclub.fr/clubs/fc-blanc-chartreux-179845/" },
-
-      "ASC Vivaux Sauvagere": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 5 équipes", reputation: 23, source: "https://monpetitclub.fr/clubs/asc-vivaux-sauvagere-170069/" },
-      "AS Busserine": { minAge: 10, youthCompetition: "Équipes U12-U13 à U18 recensées en 2026-2027 ; 8 équipes", reputation: 26, source: "https://monpetitclub.fr/clubs/as-busserine-179863/" },
-      "US St Barthelemy": { minAge: 10, youthCompetition: "Équipes U12-U13 et U14 ; seniors Départemental 3 recensés en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/us-st-barthelemy-13073/" },
-      "SP Club Kartala": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U15 ; 6 équipes au total en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/sp-club-kartala-146761/" },
-      "Grand Saint Barthelemy": { minAge: 10, youthCompetition: "11 équipes recensées en 2026-2027, du U13 aux seniors ; plusieurs terrains dans le 14e", reputation: 28, source: "https://monpetitclub.fr/clubs/grand-saint-barthelemy-199347/" },
-      "ASM Saint Loup 10ème": { minAge: 10, youthCompetition: "15 équipes recensées en 2026-2027, de U12 aux seniors ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/asm-saint-loup-10eme-19841/" },
-
-      "FC Le Parc": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U16 recensées en 2026-2027 ; 7 équipes au total", reputation: 24, source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/" },
-      "SC Cayolle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et féminines ; seniors en Régional 2 recensés en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/" },
-      "SO Caillolais": { minAge: 10, youthCompetition: "Équipes U12, U14, U16 et U18 ; U18 Régional 1 recensé en 2026-2027", reputation: 32, source: "https://monpetitclub.fr/clubs/so-caillolais-1752/" },
-      "JS St Julien": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15, U16 et U18 ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/js-st-julien-1693/" },
-      "USC Rouviere Mars": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U18 ; section senior féminine", reputation: 25, source: "https://monpetitclub.fr/clubs/usc-rouviere-mars-18682/" },
-      "St Marseillais Uni": { minAge: 10, youthCompetition: "25 équipes recensées en 2026-2027, de U12 aux seniors ; équipes régionales U15 et U16", reputation: 31, source: "https://monpetitclub.fr/clubs/st-marseillais-uni-512/" },
-      "Uspeg Mars": { minAge: 10, youthCompetition: "Équipes U12-U13 à U19 ; 12 équipes recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/uspeg-mars-230/" },
-      "FC Marseille": { minAge: 16, youthCompetition: "Une équipe U18 et deux équipes seniors recensées en 2026-2027 ; terrains à La Martine et Pont-de-Vivaux", reputation: 22, source: "https://monpetitclub.fr/clubs/fc-marseille-201940/" },
-      "SA Marseille": { minAge: 12, youthCompetition: "Équipes U14 et U15 recensées en 2026-2027 ; club affilié FFF", reputation: 21, source: "https://monpetitclub.fr/clubs/sa-marseille-201956/" },
-      "AS La Delorme": { minAge: 10, youthCompetition: "Une équipe U12-U13 recensée en 2026-2027 ; club de proximité du 15e arrondissement", reputation: 19, source: "https://monpetitclub.fr/clubs/as-la-delorme-25048/" },
-
-      "ASPTT Marseille": { minAge: 5, youthCompetition: "Accueil dès 5 ans ; loisir 5-13 ans, U6-U9 en animation et équipes jeunes jusqu’aux niveaux régionaux et départementaux", reputation: 32, source: "https://marseille.asptt.com/activity/football/" },
-      "SCO Sainte-Marguerite": { minAge: 5, youthCompetition: "U6-U9 et U10-U12 ; accueil annoncé dès 5 ans sans sélection", reputation: 25, source: "https://www.scostemarguerite.com/nos-sections/football/" },
-      "U.S.C. Minots de Marseille": { minAge: 5, youthCompetition: "École de football U6 à U13 ; accueil annoncé dès 5 ans en U6", reputation: 27, source: "https://minots-marseille.com/ecole-de-foot/" },
-      "US Cheminots Grande Bastide": { minAge: 5, youthCompetition: "Inscriptions annoncées dès 5 ans ; club familial, formateur et ouvert aux débutants", reputation: 26, source: "https://uscgb.fr/inscriptions/" },
-      "US 1er Canton Marseille": { minAge: 6, youthCompetition: "Initiation possible à 4-5 ans en stage ; licences annuelles à partir de U6", reputation: 29, source: "https://us1ercanton.fr/baby-foot/" },
-      "US Marseille Endoume Catalans": { minAge: 5, youthCompetition: "Âge minimum annoncé : 5 ans révolus ; équipes jeunes et seniors", reputation: 34, source: "https://www.marseille-endoume.footeo.com/" },
-      "Marseille Sud Olympique": { minAge: 5, youthCompetition: "École de football U6-U9, puis U11, U13, U15 et U17 ; club familial du Roy d’Espagne", reputation: 25, source: "https://www.marseille-sud-olympique.com/" },
-      "Maccabi Marseille": { minAge: 5, youthCompetition: "Inscription annoncée de U5 à U11 pour 2026-2027 ; pratique enfants et adultes FSGT", reputation: 22, source: "https://www.maccabimarseille.com/produit/inscription-football/" },
-      "FC La Castellane": { minAge: 6, youthCompetition: "Plus de 200 licenciés annoncés de U6 à U18F ; club affilié FFF et partenaire de l’OM / Treizième Homme", reputation: 31, source: "https://fclacastellane.fr/" },
-      "Euga Ardziv": { minAge: 11, youthCompetition: "Équipes de U13 à U19 ; seniors en Régional 1 recensés en 2026-2027", reputation: 37, source: "https://monpetitclub.fr/clubs/euga-ardziv-1640/" },
-      "AS Mazargues": { minAge: 10, youthCompetition: "Équipes U12 à U18 et seniors ; équipe senior en Départemental 1 recensée en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/as-mazargues-573/" },
-      "ASC Batarelle": { minAge: 10, youthCompetition: "U13, U15, U16 Départemental 2 et U17 Régional recensés en 2026-2027 ; section féminine", reputation: 31, source: "https://monpetitclub.fr/clubs/asc-batarelle-12444/" },
-      "FC Burel": { minAge: 10, youthCompetition: "U13, U14, U15 Régional, U16 Régional 1 et U17 National recensés en 2026-2027 ; section féminine", reputation: 42, source: "https://monpetitclub.fr/clubs/fc-burel-3578/" },
-      "CA Gombertois": { minAge: 10, youthCompetition: "U13, U14, U15 et équipes féminines U14-U15 recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/ca-gombertois-232/" },
-      "FCL Malpassé": { minAge: 10, youthCompetition: "22 équipes recensées en 2026-2027, équipes jeunes, féminines et football d’animation ; U15 et U16 régionaux", reputation: 36, source: "https://monpetitclub.fr/clubs/fcl-malpasse-171891/" },
-      "AS Flamants Merlan": { minAge: 10, youthCompetition: "Équipes U12 à U15 et football d’animation recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/as-flamants-merlan-199151/" },
-      "FCB Les Olives": { minAge: 10, youthCompetition: "Équipes U12, U13, U15 et U16 recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/fcb-les-olives-183412/" },
-      "SC Frais Vallon": { minAge: 10, youthCompetition: "Équipes U13 et U16 ; équipes féminines U13 et U15 ; seniors Départemental 1", reputation: 27, source: "https://monpetitclub.fr/clubs/sc-frais-vallon-20992/" },
-      "FC Marseille United": { minAge: 10, youthCompetition: "Équipes U12, U16, U18-U19 et deux équipes seniors recensées en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/fc-marseille-united-171992/" },
-      "U.S.C. Minots Mlle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et seniors recensées en 2026-2027 ; plusieurs terrains", reputation: 27, source: "https://monpetitclub.fr/clubs/u-s-c-minots-mlle-100136/" },
-      "FC Saint-Henri": { minAge: 10, youthCompetition: "U13, U14, U15, U18, équipes féminines et football d’animation recensés en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/fc-saint-henri-127241/" },
-      "AVS Aygalades CAS": { minAge: 10, youthCompetition: "Équipes U12, U13, U14, U15, U17 et seniors recensées en 2026-2027", reputation: 25, source: "https://monpetitclub.fr/clubs/avs-aygalades-cas-7467/" },
-      "JSA Saint-Antoine": { minAge: 12, youthCompetition: "Équipes U14 et U15 ainsi qu’une équipe senior recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/jsa-st-antoine-4564/" },
-      "AEC La Castellane": { minAge: 12, youthCompetition: "Équipes U14, U15 et U16 ; section féminine U13-U18 recensées en 2026-2027", reputation: 26, source: "https://monpetitclub.fr/clubs/aec-la-castellane-195466/" },
-      "Eoures Camoins Treille": { minAge: 10, youthCompetition: "Équipes U12, U14 et U16 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/eoures-camoins-treille-11295/" },
-      "US Michelis": { minAge: 10, youthCompetition: "Équipes U12 à U16, seniors Départemental 3 et plusieurs équipes féminines recensées en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/us-michelis-4649/" },
-      "Cam Phenix": { minAge: 10, youthCompetition: "Équipes U12, U14, U15 et vétérans recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/cam-phenix-200/" },
-      "Team Meteke LV": { minAge: 10, youthCompetition: "Équipes U12-U13 et football d’animation recensés en 2026-2027", reputation: 19, source: "https://monpetitclub.fr/clubs/team-meteke-lv-151221/" },
-      "AS Belle de Mai": { minAge: 10, youthCompetition: "Équipes U12, U13 et U15 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-belle-de-mai-200757/" },
-      "AS La Bombardiere": { minAge: 10, youthCompetition: "Équipes U12 et U14 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-la-bombardiere-25322/" },
-      "Olympique Nord": { minAge: 10, youthCompetition: "Équipes U13, U14 et U15 recensées en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/olympique-nord-199003/" }
-    }, academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
+    {
+      "city": "Miramas",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "US Miramas"
+      ],
+      "clubDetails": {
+        "US Miramas": {
+          "officialName": "U.S. Miramas",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Niveau 1 Poule H",
+          "youthCompetition": "U13 Niveau 1 Poule H",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/en/clubs/us-miramas",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/en/clubs/us-miramas",
+          "clubProfileSource": "https://thefootdata.com/en/clubs/us-miramas",
+          "reputation": 31,
+          "source": "https://thefootdata.com/en/clubs/us-miramas"
+        }
+      }
+    },
+    {
+      "city": "Plan-de-Cuques",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "CA Plan-de-Cuques"
+      ],
+      "clubDetails": {
+        "CA Plan-de-Cuques": {
+          "officialName": "C.A. Plan de Cuques M.J.C.",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule C ; U13 Niveau 1 Poule D (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule C ; U13 Niveau 1 Poule D (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6",
+          "clubProfileSource": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6",
+          "reputation": 38,
+          "source": "https://thefootdata.com/clubs/ca-plan-de-cuques-mjc?equipe=1728-U13-6"
+        }
+      }
+    },
+    {
+      "city": "Rognac",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "AS Rognac"
+      ],
+      "clubDetails": {
+        "AS Rognac": {
+          "officialName": "A.S. Rognac",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule B",
+          "youthCompetition": "U13 Critérium Poule B",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/as-rognac?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/as-rognac?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/as-rognac?saison=2026",
+          "reputation": 35,
+          "source": "https://thefootdata.com/clubs/as-rognac?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Rousset",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "FC Rousset SVO"
+      ],
+      "clubDetails": {
+        "FC Rousset SVO": {
+          "officialName": "F.C. Rousset Sainte Victoire Omnisports",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Niveau 1 Poule B",
+          "youthCompetition": "U13 Niveau 1 Poule B",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026",
+          "clubProfileSource": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026",
+          "reputation": 42,
+          "source": "https://thefootdata.com/clubs/f-c-rousset-ste-victoire-omnisports?saison=2026"
+        }
+      }
+    },
+    {
+      "city": "Saint-Victoret",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "FC Saint-Victoret"
+      ],
+      "clubDetails": {
+        "FC Saint-Victoret": {
+          "officialName": "Football Club Saint-Victoret",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Niveau 1 Poule F ; football d'animation U5-U13",
+          "youthCompetition": "U13 Niveau 1 Poule F ; football d'animation U5-U13",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://fcsaintvictoret.fr/contact/",
+          "locationSourceType": "club-official",
+          "currentActivitySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "clubProfileSource": "https://fcsaintvictoret.fr/contact/",
+          "reputation": 30,
+          "source": "https://fcsaintvictoret.fr/contact/"
+        }
+      }
+    },
+    {
+      "city": "Venelles",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "US Venelles"
+      ],
+      "clubDetails": {
+        "US Venelles": {
+          "officialName": "U.S. Venelloise",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Critérium Poule D ; U13 Niveau 1 Poule G (équipe 2)",
+          "youthCompetition": "U13 Critérium Poule D ; U13 Niveau 1 Poule G (équipe 2)",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats",
+          "clubProfileSource": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats",
+          "reputation": 32,
+          "source": "https://thefootdata.com/en/clubs/us-venelloise?onglet=stats"
+        }
+      }
+    },
+    {
+      "city": "Vitrolles",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "country": "France",
+      "departmentNumber": "13",
+      "clubsPrecision": "city",
+      "clubs": [
+        "SC Vitrolles"
+      ],
+      "clubDetails": {
+        "SC Vitrolles": {
+          "officialName": "S.C. Vitrolles",
+          "districtGroup": "District de Provence 2026-2027",
+          "activity2026_27": "U13 Niveau 1 Poule F",
+          "youthCompetition": "U13 Niveau 1 Poule F",
+          "competitionRulesSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "officialCompetitionSource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "districtDirectorySource": "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+          "locationSource": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2",
+          "locationSourceType": "secondary-club-profile",
+          "currentActivitySource": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2",
+          "clubProfileSource": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2",
+          "reputation": 32,
+          "source": "https://thefootdata.com/clubs/sc-vitrolles?equipe=23723-SEF-2"
+        }
+      }
+    },
     { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "Maccabi Paris Métropole", "Petits Anges Paris ES", "La Salésienne de Paris", "ES Parisienne", "Enfants de la Goutte d'Or"], clubDetails: {
       "FC Le Parc": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U16 recensées en 2026-2027 ; 7 équipes au total", reputation: 24, source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/" },
       "SC Cayolle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et féminines ; seniors en Régional 2 recensés en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/" },
