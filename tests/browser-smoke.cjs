@@ -877,7 +877,78 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes en Aveyron : OK");
 
-    const trainingCentreLabels = await page.evaluate(() => ({
+    const bouchesDuRhoneTwentyClubCoverage = await page.evaluate(() => {
+    const locations = window.GAME_DATA?.locations || [];
+    const departmentLocations = locations.filter(location => location.departmentNumber === "13");
+    const clubs = departmentLocations.flatMap(location =>
+      (location.clubs || []).map(name => ({ name, city: location.city, details: location.clubDetails?.[name] || {} }))
+    );
+    const expectedNames = [
+      "Olympique de Marseille","AS Gémenos","AS Rognac","Berre SPC","SC Aubagne Air-Bel",
+      "CA Plan-de-Cuques","Istres FC","US Venelles","JS des Pennes-Mirabeau","AS Aix-en-Provence",
+      "MGCB FC","Carnoux FC","US Eguilles","FC Martigues","AC Arles","FC Rousset SVO",
+      "FC Châteauneuf","FC Saint-Victoret","SC Vitrolles","US Miramas"
+    ];
+    const expectedCities = [
+      "Marseille","Gémenos","Rognac","Berre-l'Étang","Aubagne","Plan-de-Cuques","Istres",
+      "Venelles","Les Pennes-Mirabeau","Aix-en-Provence","Marignane","Carnoux-en-Provence",
+      "Éguilles","Martigues","Arles","Rousset","Châteauneuf-les-Martigues","Saint-Victoret",
+      "Vitrolles","Miramas"
+    ];
+    const names = clubs.map(club => club.name);
+    const cityDirectory = window.cityDirectory?.France || [];
+    const bouchesCities = cityDirectory.filter(city => city.region === "Bouches-du-Rhône").map(city => city.city);
+    const legacyNames = [
+      "FC Septèmes-Consolat","AS Grans","Gardanne-Biver FC","Olympique Cabriès-Calas",
+      "FC Etoile Huveaune","CA Croix-Sainte","Olympique Rovenain","AC Port-de-Bouc",
+      "ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille",
+      "US Cheminots Grande Bastide","US Marseille Endoume Catalans","FC Burel","SMUC","USCRM"
+    ];
+    return {
+      locationCount: departmentLocations.length,
+      clubCount: clubs.length,
+      uniqueNames: new Set(names).size,
+      uniqueCities: new Set(clubs.map(club => club.city)).size,
+      missingNames: expectedNames.filter(name => !names.includes(name)),
+      unexpectedNames: names.filter(name => !expectedNames.includes(name)),
+      missingCities: expectedCities.filter(city => !departmentLocations.some(location => location.city === city)),
+      missingCityDirectory: expectedCities.filter(city => !bouchesCities.includes(city)),
+      missingEvidence: clubs.filter(club => !club.details.locationSource || !club.details.currentActivitySource ||
+        !club.details.officialCompetitionSource || !club.details.clubProfileSource || !club.details.youthCompetition).map(club => club.name),
+      unsupportedAgeGates: clubs.filter(club => club.details.minAge != null &&
+        Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
+      unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null &&
+        Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
+      legacyNamesStillPresent: legacyNames.filter(name => names.includes(name)),
+      marseilleAcademyPresent: Boolean(departmentLocations.find(location => location.city === "Marseille")?.academies?.some(academy => academy.name === "Olympique de Marseille")),
+      ageEvidenceDoesNotBlock: [
+        isClubEligibleAtAge({}, 5),
+        isClubEligibleAtAge({ youthCompetition: "" }, 12),
+        isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+      ]
+    };
+  });
+  if (
+    bouchesDuRhoneTwentyClubCoverage.locationCount !== 20 ||
+    bouchesDuRhoneTwentyClubCoverage.clubCount !== 20 ||
+    bouchesDuRhoneTwentyClubCoverage.uniqueNames !== 20 ||
+    bouchesDuRhoneTwentyClubCoverage.uniqueCities !== 20 ||
+    bouchesDuRhoneTwentyClubCoverage.missingNames.length ||
+    bouchesDuRhoneTwentyClubCoverage.unexpectedNames.length ||
+    bouchesDuRhoneTwentyClubCoverage.missingCities.length ||
+    bouchesDuRhoneTwentyClubCoverage.missingCityDirectory.length ||
+    bouchesDuRhoneTwentyClubCoverage.missingEvidence.length ||
+    bouchesDuRhoneTwentyClubCoverage.unsupportedAgeGates.length ||
+    bouchesDuRhoneTwentyClubCoverage.unsupportedMaximumAge.length ||
+    bouchesDuRhoneTwentyClubCoverage.legacyNamesStillPresent.length ||
+    !bouchesDuRhoneTwentyClubCoverage.marseilleAcademyPresent ||
+    bouchesDuRhoneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)
+  ) {
+    throw new Error(`Couverture Bouches-du-Rhône invalide: ${JSON.stringify(bouchesDuRhoneTwentyClubCoverage)}`);
+  }
+  console.log("Bouches-du-Rhône: 20 clubs et 20 communes, sources, académie OM, aucune entrée legacy superflue ni seuil d'âge non vérifié");
+
+  const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
       loan: getClubOpportunityLabel({ loanOffer:true, contact:true })
