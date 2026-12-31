@@ -37,7 +37,6 @@ const { chromium } = require("playwright");
     }
 
     const ainTwentyClubCoverage = await page.evaluate(() => {
-      const locations = window.FOOTBALL_GAME_DATA.locations;
       const expectedNames = [
         "Ain Sud","Ambérieu FC","AS Misérieux Trévoux","AS Montréal-la-Cluse","CS Belley",
         "Bourg Sud","CS Viriat","Dombes Bresse FC","Entente Sportive Revermontoise",
@@ -45,43 +44,66 @@ const { chromium } = require("playwright");
         "FC Saint-Maurice-de-Gourdans","FC Veyle Saône","Football Bourg-en-Bresse Péronnas 01",
         "Oyonnax Plastics Vallée FC","US Replonges","Valserhône Foot","AS Attignat"
       ];
+      const expectedCities = [
+        "Saint-Maurice-de-Beynost","Ambérieu-en-Bugey","Trévoux","Montréal-la-Cluse","Belley",
+        "Bourg-en-Bresse","Viriat","Châtillon-sur-Chalaronne","Saint-Martin-du-Mont","Thoissey",
+        "Marboz","Feillens","Montrevel-en-Bresse","Saint-Maurice-de-Gourdans","Saint-André-d'Huiriat",
+        "Péronnas","Bellignat","Replonges","Valserhône","Attignat"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name,index)=>[name,expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const ainDirectoryEntries = cityDirectory.filter(entry => entry.region === "Ain");
+      const missingCityDirectory = expectedCities.filter(city =>
+        !ainDirectoryEntries.some(entry => entry.city === city)
+      );
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "01" &&
+        location.region === "Auvergne-Rhône-Alpes" &&
+        location.country === "France"
+      );
       const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
         name,
         city: location.clubDetails?.[name]?.city || location.city,
         details: location.clubDetails?.[name] || {}
-      }))).filter(club => expectedNames.includes(club.name));
+      })));
       return {
         count: clubs.length,
         uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
         missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
-        missingLocation: clubs.filter(club => !club.city || !club.details.locationSource),
-        ageAccess: [5,6,9,12,15,18].map(age => ({
-          age,
-          eligible: isClubEligibleAtAge({}, age)
-        })),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingLocation: clubs.filter(club => !club.city || !club.details.locationSource).map(club => club.name),
+        missingCityDirectory,
+        cityDirectoryAinCount: ainDirectoryEntries.length,
+        uniqueCityDirectoryAin: new Set(ainDirectoryEntries.map(entry => entry.city)).size,
+        untaggedLocations: locations.filter(location => location.departmentNumber !== "01").map(location => location.city),
+        ageAccess: [5,6,9,12,15,18].map(age => ({age,eligible:isClubEligibleAtAge({},age)})),
         evidenceDoesNotBlock: [
           isClubEligibleAtAge({ youthContactGroups: [] }, 5),
           isClubEligibleAtAge({ competitionEvidence: {} }, 12),
           isClubEligibleAtAge({ secondaryCompetitionEvidence: {} }, 17)
         ],
-        seniorAccess: getClubMaximumAge({
-          maxAge: 18,
-          competitionEvidence: { U17: "source" }
-        }, 35) === 35,
-        verifiedAgeLimitRespected: getClubMaximumAge({
-          verifiedMaxAge: 30
-        }, 35) === 30
+        seniorAccess: getClubMaximumAge({maxAge:18,competitionEvidence:{U17:"source"}},35) === 35,
+        verifiedAgeLimitRespected: getClubMaximumAge({verifiedMaxAge:30},35) === 30
       };
     });
     if (ainTwentyClubCoverage.count !== 20 ||
         ainTwentyClubCoverage.uniqueCount !== 20 ||
+        ainTwentyClubCoverage.uniqueCities !== 20 ||
         ainTwentyClubCoverage.missing.length ||
+        ainTwentyClubCoverage.unexpected.length ||
+        ainTwentyClubCoverage.wrongCity.length ||
         ainTwentyClubCoverage.missingLocation.length ||
+        ainTwentyClubCoverage.missingCityDirectory.length ||
+        ainTwentyClubCoverage.cityDirectoryAinCount !== 20 ||
+        ainTwentyClubCoverage.uniqueCityDirectoryAin !== 20 ||
+        ainTwentyClubCoverage.untaggedLocations.length ||
         ainTwentyClubCoverage.ageAccess.some(item => item.eligible !== true) ||
         ainTwentyClubCoverage.evidenceDoesNotBlock.some(value => value !== true) ||
         !ainTwentyClubCoverage.seniorAccess ||
         !ainTwentyClubCoverage.verifiedAgeLimitRespected) {
-      throw new Error("L'Ain doit proposer 20 clubs réels sans verrouillage par preuves de catégories : " + JSON.stringify(ainTwentyClubCoverage));
+      throw new Error("L'Ain doit proposer 20 clubs réels dans 20 communes, correctement identifiés et sans verrouillage par preuves de catégories : " + JSON.stringify(ainTwentyClubCoverage));
     }
 
     const aisneTwentyClubCoverage = await page.evaluate(() => {
