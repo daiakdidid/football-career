@@ -64,10 +64,13 @@ const { chromium } = require("playwright");
           isClubEligibleAtAge({ competitionEvidence: {} }, 12),
           isClubEligibleAtAge({ secondaryCompetitionEvidence: {} }, 17)
         ],
-        maxAgeIgnoresEvidence: getClubMaximumAge({
+        seniorAccess: getClubMaximumAge({
           maxAge: 18,
           competitionEvidence: { U17: "source" }
-        }, 18) === 18
+        }, 35) === 35,
+        verifiedAgeLimitRespected: getClubMaximumAge({
+          verifiedMaxAge: 30
+        }, 35) === 30
       };
     });
     if (ainTwentyClubCoverage.count !== 20 ||
@@ -76,7 +79,7 @@ const { chromium } = require("playwright");
         ainTwentyClubCoverage.missingLocation.length ||
         ainTwentyClubCoverage.ageAccess.some(item => item.eligible !== true) ||
         ainTwentyClubCoverage.evidenceDoesNotBlock.some(value => value !== true) ||
-        !ainTwentyClubCoverage.maxAgeIgnoresEvidence) {
+        !ainTwentyClubCoverage.seniorAccess ||\n        !ainTwentyClubCoverage.verifiedAgeLimitRespected) {
       throw new Error("L'Ain doit proposer 20 clubs réels sans verrouillage par preuves de catégories : " + JSON.stringify(ainTwentyClubCoverage));
     }
 
