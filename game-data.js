@@ -3390,137 +3390,137 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Lannion", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Lannion", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["LANNION FC"],
       clubDetails: {
-        "LANNION FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "LANNION FC": { officialName: "LANNION FC", city: "Lannion", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Rospez", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Rospez", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["CS ROSPEZ"],
       clubDetails: {
-        "CS ROSPEZ": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "CS ROSPEZ": { officialName: "CS ROSPEZ", city: "Rospez", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Penvénan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Penvénan", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["JA PENVENAN"],
       clubDetails: {
-        "JA PENVENAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "JA PENVENAN": { officialName: "JA PENVENAN", city: "Penvénan", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Grâces", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Grâces", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["AS GRÂCES"],
       clubDetails: {
-        "AS GRÂCES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "AS GRÂCES": { officialName: "AS GRÂCES", city: "Grâces", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Trébeurden", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Trébeurden", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["FC TREBEURDEN/PLEUMEUR-BODOU"],
       clubDetails: {
-        "FC TREBEURDEN/PLEUMEUR-BODOU": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "FC TREBEURDEN/PLEUMEUR-BODOU": { officialName: "FC TREBEURDEN/PLEUMEUR-BODOU", city: "Trébeurden", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Bégard", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Bégard", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["CS BÉGARD"],
       clubDetails: {
-        "CS BÉGARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "CS BÉGARD": { officialName: "CS BÉGARD", city: "Bégard", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Guingamp", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Guingamp", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["EN AVANT GUINGAMP"],
       clubDetails: {
-        "EN AVANT GUINGAMP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "EN AVANT GUINGAMP": { officialName: "EN AVANT GUINGAMP", city: "Guingamp", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Plestin-les-Grèves", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Plestin-les-Grèves", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["AS PLESTIN"],
       clubDetails: {
-        "AS PLESTIN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "AS PLESTIN": { officialName: "AS PLESTIN", city: "Plestin-les-Grèves", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Rostrenen", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Rostrenen", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["ROSTRENEN FC"],
       clubDetails: {
-        "ROSTRENEN FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "ROSTRENEN FC": { officialName: "ROSTRENEN FC", city: "Rostrenen", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Loudéac", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Loudéac", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["LOUDEAC OSC"],
       clubDetails: {
-        "LOUDEAC OSC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "LOUDEAC OSC": { officialName: "LOUDEAC OSC", city: "Loudéac", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Plémet", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Plémet", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["FC CENTRE BRETAGNE PLEMET"],
       clubDetails: {
-        "FC CENTRE BRETAGNE PLEMET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "FC CENTRE BRETAGNE PLEMET": { officialName: "FC CENTRE BRETAGNE PLEMET", city: "Plémet", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Dinan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Dinan", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["RACING CLUB DE DINAN", "DINAN LÉHON FOOTBALL CLUB"],
       clubDetails: {
-        "RACING CLUB DE DINAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" },
-        "DINAN LÉHON FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "RACING CLUB DE DINAN": { officialName: "RACING CLUB DE DINAN", city: "Dinan", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" },
+        "DINAN LÉHON FOOTBALL CLUB": { officialName: "DINAN LÉHON FOOTBALL CLUB", city: "Dinan", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Pleudihen-sur-Rance", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Pleudihen-sur-Rance", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["STADE PLEUDIHENNAIS"],
       clubDetails: {
-        "STADE PLEUDIHENNAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "STADE PLEUDIHENNAIS": { officialName: "STADE PLEUDIHENNAIS", city: "Pleudihen-sur-Rance", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Trélivan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Trélivan", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["AS TRELIVAN"],
       clubDetails: {
-        "AS TRELIVAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "AS TRELIVAN": { officialName: "AS TRELIVAN", city: "Trélivan", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Plouër-sur-Rance", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Plouër-sur-Rance", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["STADE PLOUERAIS"],
       clubDetails: {
-        "STADE PLOUERAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "STADE PLOUERAIS": { officialName: "STADE PLOUERAIS", city: "Plouër-sur-Rance", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Erquy", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Erquy", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["US ERQUY"],
       clubDetails: {
-        "US ERQUY": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "US ERQUY": { officialName: "US ERQUY", city: "Erquy", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Lamballe-Armor", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Lamballe-Armor", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["LAMBALLE FC"],
       clubDetails: {
-        "LAMBALLE FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "LAMBALLE FC": { officialName: "LAMBALLE FC", city: "Lamballe-Armor", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Trégueux", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Trégueux", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["AS TREGUEUX"],
       clubDetails: {
-        "AS TREGUEUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "AS TREGUEUX": { officialName: "AS TREGUEUX", city: "Trégueux", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
-      city: "Langueux", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Langueux", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
       clubs: ["US LANGUEUX"],
       clubDetails: {
-        "US LANGUEUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "US LANGUEUX": { officialName: "US LANGUEUX", city: "Langueux", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
