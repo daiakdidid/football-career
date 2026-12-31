@@ -528,7 +528,7 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["AS de Football Tallard", "Académie Futsal 05"],
       clubDetails: {
         "AS de Football Tallard": { youthCompetition: "U14 D2 et U18 D1 · saison 2026-2027 ; équipe senior en District 1", source: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" },
-        "Académie Futsal 05": { minAge: 6, maxAge: 18, clubType: "futsal", activityNote: "Structure de futsal ; pratique distincte du football à 11.", youthCompetition: "Futsal éducatif dès 3 ans ; pratique distincte du football à 11", source: "https://www.lasaulce.fr/fileadmin/user_upload/Accueil/Bulletin_municipaux/La_Saulce_16_pages_06-2023.pdf" }
+        "Académie Futsal 05": { clubType: "futsal", activityNote: "Structure de futsal ; pratique distincte du football à 11. Âges d'accueil à confirmer.", youthCompetition: "Pratique et développement du futsal ; pas d'équipes de football à 11 documentées", source: "https://www.lasaulce.fr/fileadmin/user_upload/Accueil/Bulletin_municipaux/La_Saulce_16_pages_06-2023.pdf" }
       }
     },
     {
