@@ -976,6 +976,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Dammarie",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
       "city": "Davézieux",
       "region": "Ardèche",
       "country": "France"
@@ -1415,8 +1420,9 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Val-de-Marne",
       "country": "France"
     },
+
     {
-      "city": "Janville",
+      "city": "Janville-en-Beauce",
       "region": "Eure-et-Loir",
       "country": "France"
     },
