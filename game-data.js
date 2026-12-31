@@ -2585,35 +2585,35 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-          {
       city: "Abzac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["US Abzac"],
       clubDetails: {
-        "US Abzac": {"officialName":"US Abzac","city":"Abzac","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors 1 et 2 : Départemental 3 et Départemental 4 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-dabzac","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/us-dabzac","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","clubProfileSource":"https://thefootdata.com/en/clubs/us-dabzac"}
+        "US Abzac": {"officialName":"US Abzac","city":"Abzac","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors 1 et 2 : Départemental 3 et Départemental 4 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-dabzac","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/us-dabzac","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/us-dabzac"}
       }
     },
     {
       city: "Exideuil", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["JS Exideuil"],
       clubDetails: {
-        "JS Exideuil": {"officialName":"JS Exideuil","city":"Exideuil","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors : Départemental 3 et Départemental 4 ; troisième équipe également recensée (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","clubProfileSource":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil"}
+        "JS Exideuil": {"officialName":"JS Exideuil","city":"Exideuil","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors : Départemental 3 et Départemental 4 ; troisième équipe également recensée (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil"}
       }
     },
     {
       city: "Etagnac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["US Etagnac"],
       clubDetails: {
-        "US Etagnac": {"officialName":"US Etagnac","city":"Etagnac","districtGroup":"District de la Charente","activity2026_27":"Équipe senior 1 en Départemental 3 ; deuxième équipe engagée en Critérium à 7 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-etagnac","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/us-etagnac","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","clubProfileSource":"https://thefootdata.com/en/clubs/us-etagnac"}
+        "US Etagnac": {"officialName":"US Etagnac","city":"Etagnac","districtGroup":"District de la Charente","activity2026_27":"Équipe senior 1 en Départemental 3 ; deuxième équipe engagée en Critérium à 7 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-etagnac","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/us-etagnac","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/us-etagnac"}
       }
     },
     {
       city: "Agris", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["SC Agris"],
       clubDetails: {
-        "SC Agris": {"officialName":"SC Agris","city":"Agris","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors D3 et D4 ; féminines à 8 ; jeunes U17, U15 et U13 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/sporting-club-agris","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/sporting-club-agris","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","clubProfileSource":"https://thefootdata.com/en/clubs/sporting-club-agris"}
+        "SC Agris": {"officialName":"SC Agris","city":"Agris","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors D3 et D4 ; féminines à 8 ; jeunes U17, U15 et U13 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/sporting-club-agris","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/sporting-club-agris","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/sporting-club-agris"}
       }
     },
-    city: "La Rochelle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+    {
+      city: "La Rochelle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
       clubs: ["ES La Rochelle"],
       clubDetails: {
         "ES La Rochelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
