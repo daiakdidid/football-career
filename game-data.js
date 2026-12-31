@@ -3467,11 +3467,17 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Dinan", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
-      clubs: ["RACING CLUB DE DINAN", "DINAN LÉHON FOOTBALL CLUB"],
+      city: "Taden", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
+      clubs: ["RACING CLUB DE DINAN"],
       clubDetails: {
-        "RACING CLUB DE DINAN": { officialName: "RACING CLUB DE DINAN", city: "Dinan", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" },
-        "DINAN LÉHON FOOTBALL CLUB": { officialName: "DINAN LÉHON FOOTBALL CLUB", city: "Dinan", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://scorenco.com/football/clubs?department=22", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://scorenco.com/football/clubs?department=22", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "RACING CLUB DE DINAN": { officialName: "RACING CLUB DE DINAN", city: "Taden", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026 ; seniors R3 et D2", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://monpetitclub.fr/clubs/rc-dinan-197007/", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://thefootdata.com/clubs/racing-club-de-dinan?saison=2026", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Léhon", region: "Bretagne", country: "France", departmentNumber: "22", clubsPrecision: "city",
+      clubs: ["DINAN LÉHON FOOTBALL CLUB"],
+      clubDetails: {
+        "DINAN LÉHON FOOTBALL CLUB": { officialName: "DINAN LÉHON FOOTBALL CLUB", city: "Léhon", districtGroup: "District de Football des Côtes-d'Armor", clubType: "11-a-side", activity2026_27: "U13 · équipes engagées au 22 août 2026 ; seniors National 1", youthCompetition: "U13 · équipes engagées au 22 août 2026", locationSource: "https://thefootdata.com/en/districts/cotes-d-armor", locationSourceType: "secondary", currentActivitySource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/dinan-lehon-fc", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
