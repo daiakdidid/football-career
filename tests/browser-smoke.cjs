@@ -208,7 +208,7 @@ const { chromium } = require("playwright");
 
     const seniorCompetitionLabels = await page.evaluate(() => ({
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
-      psgAlias: getSeniorCompetitionLabel({ name:"Paris-Saint-Germain", country:"France" }),
+      psgAlias: getSeniorCompetitionLabel({ name:"PSG", country:"France" }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
       localAmateur: getSeniorCompetitionLabel({ name:"Stade Laurentin Football", country:"France", type:"amateur", professional:false }),
       unknown: getSeniorCompetitionLabel({ name:"Club non documenté", country:"France" }),
