@@ -1786,99 +1786,260 @@ window.FOOTBALL_GAME_DATA = {
     },
 
     {
-      city: "Septèmes-les-Vallons", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Septèmes-les-Vallons", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["FC Septèmes-Consolat"],
-      clubDetails: { "FC Septèmes-Consolat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "FC Septèmes-Consolat": {
+        officialName: "Football Club Septemes Consolat", city: "Septèmes-les-Vallons", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors R2 et D3 ; 20 équipes jeunes.", seniorTeams2026_27: ["R2", "D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/football-club-septemes-consolat", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/football-club-septemes-consolat", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/football-club-septemes-consolat", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Grans", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Grans", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["AS Grans"],
-      clubDetails: { "AS Grans": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "AS Grans": {
+        officialName: "A.S. Gransoise", city: "Grans", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; équipe féminine senior ; 13 équipes jeunes.", seniorTeams2026_27: [],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/as-gransoise", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-gransoise", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/as-gransoise", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Gardanne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Gardanne", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["Gardanne-Biver FC"],
-      clubDetails: { "Gardanne-Biver FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "Gardanne-Biver FC": {
+        officialName: "Gardanne Biver F. C.", city: "Gardanne", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; équipe masculine senior répertoriée en amicaux uniquement ; 17 équipes jeunes.", seniorTeams2026_27: [],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/gardanne-biver-f-c", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/gardanne-biver-f-c", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/gardanne-biver-f-c", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Gémenos", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Gémenos", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["AS Gémenos"],
-      clubDetails: { "AS Gémenos": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "AS Gémenos": {
+        officialName: "A.S. Gemenosienne", city: "Gémenos", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors R1 et D3 ; 25 équipes jeunes.", seniorTeams2026_27: ["R1", "D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/as-gemenosienne", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-gemenosienne", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/as-gemenosienne", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Rognac", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Rognac", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["AS Rognac"],
-      clubDetails: { "AS Rognac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "AS Rognac": {
+        officialName: "A.S. Rognac", city: "Rognac", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors D2 et D3 ; féminines et 16 équipes jeunes.", seniorTeams2026_27: ["D2", "D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/as-rognac", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-rognac", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/as-rognac", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Cabriès", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Cabriès", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["Olympique Cabriès-Calas"],
-      clubDetails: { "Olympique Cabriès-Calas": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "Olympique Cabriès-Calas": {
+        officialName: "O. Cabries Calas", city: "Cabriès", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; senior D3 ; 15 équipes jeunes.", seniorTeams2026_27: ["D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/o-cabries-calas", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/o-cabries-calas", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/o-cabries-calas", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Berre-l'Étang", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Berre-l'Étang", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["Berre SPC"],
-      clubDetails: { "Berre SPC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "Berre SPC": {
+        officialName: "Berre Sp.C.", city: "Berre-l'Étang", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors National 2 et D3 ; 14 équipes jeunes.", seniorTeams2026_27: ["N2", "D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/berre-spc", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/berre-spc", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/berre-spc", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Plan-de-Cuques", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Plan-de-Cuques", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["CA Plan-de-Cuques"],
-      clubDetails: { "CA Plan-de-Cuques": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "CA Plan-de-Cuques": {
+        officialName: "C.A. Plan De Cuques M.J.C.", city: "Plan-de-Cuques", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; senior D2 ; féminines et 25 équipes jeunes.", seniorTeams2026_27: ["D2"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/ca-plan-de-cuques-mjc", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ca-plan-de-cuques-mjc", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/ca-plan-de-cuques-mjc", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Venelles", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Venelles", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["US Venelles"],
-      clubDetails: { "US Venelles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "US Venelles": {
+        officialName: "U.S. Venelloise", city: "Venelles", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors D1 et D3 ; féminines et 22 équipes jeunes.", seniorTeams2026_27: ["D1", "D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/us-venelloise", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-venelloise", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/us-venelloise", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Les Pennes-Mirabeau", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Les Pennes-Mirabeau", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["JS des Pennes Mirabeau"],
-      clubDetails: { "JS des Pennes Mirabeau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "JS des Pennes Mirabeau": {
+        officialName: "J.S. Des Pennes Mirabeau", city: "Les Pennes-Mirabeau", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; senior D2 ; féminines et 31 équipes jeunes.", seniorTeams2026_27: ["D2"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/js-des-pennes-mirabeau", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/js-des-pennes-mirabeau", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/js-des-pennes-mirabeau", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Marignane", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Marignane", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["MGCB FC"],
-      clubDetails: { "MGCB FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "MGCB FC": {
+        officialName: "Marignane Gignac Côte Bleue Fc", city: "Marignane", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; senior R1 ; 22 équipes jeunes.", seniorTeams2026_27: ["R1"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/marignane-gignac-cote-bleue-fc", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/marignane-gignac-cote-bleue-fc", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/marignane-gignac-cote-bleue-fc", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Auriol", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Auriol", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["FC Étoile Huveaune"],
-      clubDetails: { "FC Étoile Huveaune": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "FC Étoile Huveaune": {
+        officialName: "F. C. De L'Etoile Et De L'Huveaune", city: "Auriol", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors R3 et D3 ; féminines et 23 équipes jeunes.", seniorTeams2026_27: ["R3", "D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/f-c-de-letoile-et-de-lhuveaune", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/f-c-de-letoile-et-de-lhuveaune", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/f-c-de-letoile-et-de-lhuveaune", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Carnoux-en-Provence", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Carnoux-en-Provence", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["Carnoux FC"],
-      clubDetails: { "Carnoux FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "Carnoux FC": {
+        officialName: "Carnoux F.C.", city: "Carnoux-en-Provence", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors R1 et D1 ; féminines et 25 équipes jeunes.", seniorTeams2026_27: ["R1", "D1"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/carnoux-fc", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/carnoux-fc", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/carnoux-fc", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Martigues", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Martigues", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["CA Croix-Sainte", "FC Martigues"],
-      clubDetails: { "CA Croix-Sainte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" }, "FC Martigues": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "CA Croix-Sainte": {
+        officialName: "C.A. Croix Sainte", city: "Martigues", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; équipe féminine senior ; 28 équipes jeunes.", seniorTeams2026_27: [],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/ca-croix-sainte", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ca-croix-sainte", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/ca-croix-sainte", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      },
+      "FC Martigues": {
+        officialName: "F.C. Martigues", city: "Martigues", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; senior D3 ; 15 équipes jeunes.", seniorTeams2026_27: ["D3"],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/fc-martigues", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-martigues", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/fc-martigues", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Éguilles", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Éguilles", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["US Eguilles"],
-      clubDetails: { "US Eguilles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "US Eguilles": {
+        officialName: "U.S. Eguillenne", city: "Éguilles", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; 14 équipes jeunes ; aucune équipe masculine senior en championnat recensée dans la fiche.", seniorTeams2026_27: [],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/us-eguillenne", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-eguillenne", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/us-eguillenne", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Le Rove", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Le Rove", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["Olympique Rovenain"],
-      clubDetails: { "Olympique Rovenain": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "Olympique Rovenain": {
+        officialName: "O. Rovenain", city: "Le Rove", districtGroup: "District de Provence",
+        activity2026_27: "U13 Critérium 2026-2027 ; seniors masculins répertoriés en amicaux uniquement ; 26 équipes jeunes.", seniorTeams2026_27: [],
+        youthCompetition: "U13 Critérium 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/o-rovenain", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/o-rovenain", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/o-rovenain", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Miramas", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Miramas", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["US Miramas"],
-      clubDetails: { "US Miramas": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "US Miramas": {
+        officialName: "U.S. Miramas", city: "Miramas", districtGroup: "District de Provence",
+        activity2026_27: "U13 Niveau 1 2026-2027 ; 14 équipes jeunes ; aucune équipe masculine senior recensée dans la fiche.", seniorTeams2026_27: [],
+        youthCompetition: "U13 Niveau 1 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/us-miramas", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-miramas", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/us-miramas", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Port-de-Bouc", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Port-de-Bouc", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["AC Port-de-Bouc"],
-      clubDetails: { "AC Port-de-Bouc": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "AC Port-de-Bouc": {
+        officialName: "A.C. Port De Bouc", city: "Port-de-Bouc", districtGroup: "District de Provence",
+        activity2026_27: "U13 Niveau 1 2026-2027 ; senior D3 ; 11 équipes jeunes.", seniorTeams2026_27: ["D3"],
+        youthCompetition: "U13 Niveau 1 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/ac-port-de-bouc", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ac-port-de-bouc", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/ac-port-de-bouc", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
-      city: "Arles", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Arles", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["AC Arles"],
-      clubDetails: { "AC Arles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
+      clubDetails: { "AC Arles": {
+        officialName: "Athletic Club Arlesien", city: "Arles", districtGroup: "District de Provence",
+        activity2026_27: "U13 Niveau 1 2026-2027 ; seniors R2 et R3 ; féminines et 20 équipes jeunes.", seniorTeams2026_27: ["R2", "R3"],
+        youthCompetition: "U13 Niveau 1 2026-2027",
+        locationSource: "https://thefootdata.com/en/clubs/athletic-club-arlesien", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/athletic-club-arlesien", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/provence", clubProfileSource: "https://thefootdata.com/en/clubs/athletic-club-arlesien", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/",
+        officialCompetitionSource: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/", officialCompetitionSourceType: "official"
+      } }
     },
     {
       city: "Caen", region: "Normandie", country: "France", clubsPrecision: "city",
