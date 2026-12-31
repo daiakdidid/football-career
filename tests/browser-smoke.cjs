@@ -546,13 +546,6 @@ const { chromium } = require("playwright");
           !club.details.currentActivitySource
         ).map(club => club.name),
         missingCityDirectory,
-        unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
-        unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
-        asBramaiseAdultOnly: (() => {
-          const club = clubs.find(item => item.name === "AS Bramaise");
-          return Boolean(club && club.details.minAge === 18 && club.details.verifiedMinAge === 18 &&
-            !isClubEligibleAtAge(club.details, 17) && isClubEligibleAtAge(club.details, 18));
-        })(),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -750,6 +743,13 @@ const { chromium } = require("playwright");
           /groupement|grpt|entente/i.test(club.name)
         ).map(club => club.name),
         cityDirectoryAudeCount: audeCityDirectory.length,
+        unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
+        asBramaiseAdultOnly: (() => {
+          const club = clubs.find(item => item.name === "AS Bramaise");
+          return Boolean(club && club.details.minAge === 18 && club.details.verifiedMinAge === 18 &&
+            !isClubEligibleAtAge(club.details, 17) && isClubEligibleAtAge(club.details, 18));
+        })(),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
