@@ -423,3 +423,17 @@ Cette preuve ponctuelle établit que Bourg Sud était attendu dans le suivi U7, 
 Source : Bulletin officiel n°23, 17 décembre 2026, Commission Foot Réduit, page 18 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf#page=18
 
 **Décision de méthode :** la proposition U11 est ajoutée comme preuve primaire de niveau « équipes proposées », les feuilles de suivi U7/U9 comme indices nominatifs ponctuels, et aucune de ces pièces n'est surclassée en confirmation d'inscription individuelle ou de disponibilité. Les cases de validation U7/U9/U11 et la validation générale du département restent ouvertes tant que les listes nominatives définitives et les pièces manquantes n'ont pas été rapprochées.
+
+
+## Révision de méthode — règle des 20 clubs du département
+
+La règle de conception du jeu est simplifiée et remplace les anciennes exigences de validation par catégorie :
+
+- Le département doit proposer **20 clubs réels**, identifiés et rattachés à une commune du département.
+- Ces 20 clubs constituent le vivier dans lequel le joueur peut évoluer et vers lequel il peut être transféré, sous réserve de la cohérence sportive, de son âge, de son niveau, de ses performances et de la distance.
+- Les documents de catégories jeunes restent des informations de contexte utiles pour décrire le club et son activité. **L'absence d'une preuve U7, U9, U11, U13, U15, U17 ou U20 ne bloque plus à elle seule l'accès du joueur à ce club dans la simulation.**
+- Les bornes d'âge générales du jeu et les règles sportives de progression restent applicables ; elles ne doivent pas être confondues avec une obligation de produire une pièce pour chaque catégorie de chaque club.
+
+En conséquence, les anciennes sections ci-dessus qui présentent le rapprochement exhaustif de chaque catégorie comme une condition obligatoire de validation sont historiques et ne constituent plus des critères bloquants. Le contrôle départemental porte désormais sur l'identité, la réalité, la localisation et la pertinence footballistique des 20 clubs, puis sur le fonctionnement réel des choix et transferts dans le jeu.
+
+**Statut :** méthode mise à jour dans la branche de travail. Le département 01 n'est pas déclaré validé tant que les tests de la version actuelle ne sont pas concluants.
