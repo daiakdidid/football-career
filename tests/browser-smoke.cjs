@@ -151,6 +151,7 @@ const { chromium } = require("playwright");
           startChoiceMatrixMatch,
           maximumAgeMatch: getClubMaximumAge(details, 18) === (competitions.includes("U20") ? 19 : 18),
           locationSourceMatch: Boolean(details?.city === city && details?.locationSource && ["club-official","official-registry","secondary-fff-derived"].includes(details?.locationSourceType)),
+          youthContactSourceMatch: Boolean(details?.youthContactSource && /^https:\/\//.test(details.youthContactSource)),
           secondaryCommunesMatch: name !== "AS Misérieux Trévoux" || location?.secondaryCommunes?.includes("Misérieux"),
           u6: details ? isClubEligibleAtAge(details, 5) : false,
           u7: details ? isClubEligibleAtAge(details, 6) : false,
