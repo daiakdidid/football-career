@@ -4460,6 +4460,12 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Gard",
       "country": "France"
     }
+,
+    {
+      "city": "Saint-Hilaire-de-Brethmas",
+      "region": "Gard",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
