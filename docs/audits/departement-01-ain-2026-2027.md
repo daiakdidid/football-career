@@ -193,7 +193,7 @@ Dans le jeu, les catégories de `secondaryCompetitionEvidence` sont utilisées p
 | FC Veyle Saône | U15, U18 | https://monpetitclub.fr/clubs/fc-veyle-saone-180291/ |
 | Oyonnax Plastics Vallée FC | U15, U18 | https://monpetitclub.fr/clubs/oyonnax-pvfc-24499/ |
 | Valserhône Foot | U18 | https://monpetitclub.fr/clubs/valserhone-foot-163045/ |
-| AS Attignat | U15, U18 | https://monpetitclub.fr/clubs/as-d-attignat-16115/ |
+| AS Attignat | U15, U17, U18 | https://monpetitclub.fr/clubs/as-d-attignat-16115/ |
 
 Les autres fiches n'ont pas de catégorie supplémentaire enregistrée à partir de ces référentiels secondaires. Une absence dans ce tableau ne signifie pas que le club n'a pas d'équipe ; elle signifie seulement que la catégorie n'a pas été établie par les pièces consultées.
 ## Référentiel officiel des âges — saison 2026-2027
