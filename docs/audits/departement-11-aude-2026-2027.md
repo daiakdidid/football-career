@@ -1,6 +1,6 @@
 # Département 11 — Aude : audit du vivier de 20 clubs 2026-2027
 
-**État : validé, fusionné et publié le 31 décembre 2026.**  
+**État : vivier de 20 clubs validé et publié ; correctif du seuil d'âge d'AS Bramaise en cours de validation.**  
 **Périmètre :** les 20 fiches du département 11 dans `game-data.js`, avec 20 communes de référence déjà présentes dans le répertoire géographique.
 
 ## Méthode de sélection
@@ -13,7 +13,7 @@ Le vivier du jeu conserve 20 clubs distincts dans 20 communes distinctes. Les d�
 - À Bram, **Groupement Piège Lauragais Malepère** est une structure de regroupement et non le club autonome recherché pour ce vivier. Il est remplacé par **AS Bramaise**, club senior affilié et engagé en D2, D3 et D4 en 2026-2027.
 - À Saint-Nazaire-d'Aude, **Groupement OCSM/FCSA** est remplacé par **FC Saint-Nazairois**, club autonome référencé et engagé en seniors D1/D2. Le groupement reste une structure distincte et n'est pas compté comme un club supplémentaire.
 
-La commune indiquée est une commune de référence pour le jeu. Elle ne prétend pas certifier l'adresse du siège administratif ni l'unique terrain du club. Les catégories et équipes attestées sont des informations documentaires : elles ne constituent pas des limites d'âge automatiques. Les règles générales d'âge, de niveau, de proximité et de réalisme continuent de s'appliquer.
+La commune indiquée est une commune de référence pour le jeu. Elle ne prétend pas certifier l'adresse du siège administratif ni l'unique terrain du club. Les catégories et équipes attestées sont des informations documentaires : elles ne constituent pas des limites d'âge automatiques. Exception documentée : l'AS Bramaise ne présente que trois équipes seniors en 2026-2027 ; un minimum d'âge de 18 ans est donc vérifié pour ce club. Les autres clubs ne reçoivent pas de seuil d'âge supposé.
 
 ## Les 20 clubs retenus
 
@@ -21,7 +21,7 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 |---:|---|---|---|---|
 | 1 | Aquaviva FC | Aigues-Vives | Seniors féminines D1 ; U15/U13 et football d'animation masculins | [Aquaviva Football Club](https://thefootdata.com/en/clubs/aquaviva-football-club) |
 | 2 | ES Arzenaise | Arzens | Seniors D3 ; U19 et football d'animation | [Et.S. Arzenaise](https://thefootdata.com/en/clubs/ets-arzenaise) |
-| 3 | AS Bramaise | Bram | Seniors D2, D3 et D4 ; aucune équipe jeune actuelle n'est affirmée ici | [A.S. Bramaise](https://thefootdata.com/en/clubs/as-bramaise) |
+| 3 | AS Bramaise | Bram | Seniors D2, D3 et D4 uniquement ; minimum vérifié de 18 ans, aucune équipe jeune actuelle recensée | [A.S. Bramaise](https://thefootdata.com/en/clubs/as-bramaise) |
 | 4 | FC Alaric | Capendu | Seniors D3/D4 ; féminines D1 ; U13 et football d'animation | [Football Club Alaric](https://thefootdata.com/en/clubs/football-club-alaric) |
 | 5 | Carcassonne FAC | Carcassonne | Seniors R2/D2 ; nombreuses équipes U13 à U19 et féminines | [F. Agglomeration Carcassonne](https://thefootdata.com/en/clubs/f-agglomeration-carcassonne) |
 | 6 | CO Castelnaudary | Castelnaudary | Seniors R2/D1/D2/D4 ; U12/U15/U19 | [C.O. Castelnaudary](https://thefootdata.com/en/clubs/co-castelnaudary) |
@@ -73,7 +73,7 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - Les 20 clubs constituent le vivier du département 11.
 - Les groupements Piège Lauragais Malepère et OCSM/FCSA ne sont pas comptés comme clubs autonomes ; les fiches du jeu utilisent respectivement AS Bramaise et FC Saint-Nazairois.
 - Les preuves d'activité et les catégories jeunes restent informatives et ne bloquent pas arbitrairement l'accès au vivier.
-- AS Bramaise est conservé comme option de progression senior ; aucune filière jeune actuelle n'est affirmée dans cette fiche.
+- AS Bramaise est conservé comme option de progression senior ; aucune filière jeune actuelle n'est recensée et le seuil minimum de 18 ans est vérifié.
 - Les transferts doivent rester cohérents avec les distances, le niveau, l'âge, les performances et les possibilités d'accueil réelles.
 
 ## Contrôles à effectuer avant validation
@@ -83,9 +83,10 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - [x] Les deux groupements précédemment comptés comme clubs autonomes sont remplacés.
 - [x] Dénominations et communes recoupées avec les fiches de club.
 - [x] Sources de localisation et d'activité enregistrées dans les fiches.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 53010487779).
-- [x] Revue du diff et fusion dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
-- [x] Déploiement GitHub Pages réussi (Actions run 53010613475).
-- [x] Test navigateur du site réellement publié réussi (Actions run 53010660861).
+- [x] AS Bramaise ne présente que des équipes seniors D2/D3/D4 ; le minimum de 18 ans est justifié par la fiche de saison.
+- [ ] Test navigateur sur la branche du correctif d'âge réussi.
+- [x] Vivier initial fusionné dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
+- [ ] Correctif du seuil d'âge AS Bramaise fusionné.
+- [ ] Nouveau déploiement GitHub Pages et test navigateur du site publié après le correctif.
 
-**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : vivier de 20 clubs publié ; correctif d'âge d'AS Bramaise en attente de validation finale.****Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
