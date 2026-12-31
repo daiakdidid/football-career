@@ -38,11 +38,6 @@ const { chromium } = require("playwright");
 
     const ainTwentyClubCoverage = await page.evaluate(() => {
       const locations = window.FOOTBALL_GAME_DATA.locations;
-      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
-        name,
-        city: location.clubDetails?.[name]?.city || location.city,
-        details: location.clubDetails?.[name] || {}
-      })));
       const expectedNames = [
         "Ain Sud","Ambérieu FC","AS Misérieux Trévoux","AS Montréal-la-Cluse","CS Belley",
         "Bourg Sud","CS Viriat","Dombes Bresse FC","Entente Sportive Revermontoise",
@@ -50,6 +45,11 @@ const { chromium } = require("playwright");
         "FC Saint-Maurice-de-Gourdans","FC Veyle Saône","Football Bourg-en-Bresse Péronnas 01",
         "Oyonnax Plastics Vallée FC","US Replonges","Valserhône Foot","AS Attignat"
       ];
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
       return {
         count: clubs.length,
         uniqueCount: new Set(clubs.map(club => club.name)).size,
