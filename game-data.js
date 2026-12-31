@@ -5462,143 +5462,524 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Le Grau-du-Roi", region: "Occitanie", country: "France", clubsPrecision: "city",
+    {
+      city: "Le Grau-du-Roi", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
       clubs: ["EMULATION S. LE GRAU DU ROI"],
       clubDetails: {
-        "EMULATION S. LE GRAU DU ROI": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "EMULATION S. LE GRAU DU ROI": {
+          officialName: "Emulation S. Le Grau Du Roi",
+          city: "Le Grau-du-Roi",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/emulation-s-le-grau-du-roi?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/emulation-s-le-grau-du-roi?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/emulation-s-le-grau-du-roi?saison=2026",
+          source: "https://thefootdata.com/clubs/emulation-s-le-grau-du-roi?saison=2026"
+        }
       }
     },
     {
-      city: "Vestric-et-Candiac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US VESTRICOISE"],
+      city: "Sumène", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["ET.S. SUMENOISE"],
       clubDetails: {
-        "US VESTRICOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "ET.S. SUMENOISE": {
+          officialName: "Et.S. Sumenoise",
+          city: "Sumène",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/ets-sumenoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ets-sumenoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ets-sumenoise?saison=2026",
+          source: "https://thefootdata.com/clubs/ets-sumenoise?saison=2026"
+        }
       }
     },
     {
-      city: "Beaucaire", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["STADE BEAUCAIROIS FOOTBALL CLUB"],
+      city: "Redessan", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["O.C. REDESSAN"],
       clubDetails: {
-        "STADE BEAUCAIROIS FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "O.C. REDESSAN": {
+          officialName: "O.C. Redessan",
+          city: "Redessan",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/oc-redessan?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/oc-redessan?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/oc-redessan?saison=2026",
+          source: "https://thefootdata.com/clubs/oc-redessan?saison=2026"
+        }
       }
     },
     {
-      city: "Alès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["O. ALES EN CEVENNES"],
+      city: "Le Vigan", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["F.C. PAYS VIGANAIS AIGOUAL"],
       clubDetails: {
-        "O. ALES EN CEVENNES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "F.C. PAYS VIGANAIS AIGOUAL": {
+          officialName: "F. C. Pays Viganais Aigoual",
+          city: "Le Vigan",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/f-c-pays-viganais-aigoual?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/f-c-pays-viganais-aigoual?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/f-c-pays-viganais-aigoual?saison=2026",
+          source: "https://thefootdata.com/clubs/f-c-pays-viganais-aigoual?saison=2026"
+        }
       }
     },
     {
-      city: "Marguerittes", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ENT.S. MARGUERITTOISE"],
+      city: "Cornillon", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["F.C. VAL DE CEZE"],
       clubDetails: {
-        "ENT.S. MARGUERITTOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "F.C. VAL DE CEZE": {
+          officialName: "F. C. Val De Ceze",
+          city: "Cornillon",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/f-c-val-de-ceze?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/f-c-val-de-ceze?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/f-c-val-de-ceze?saison=2026",
+          source: "https://thefootdata.com/clubs/f-c-val-de-ceze?saison=2026"
+        }
       }
     },
     {
-      city: "Vergèze", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ENT. PERRIER VERGEZE"],
+      city: "Nîmes", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["A.C. PISSEVIN VALDEGOUR"],
       clubDetails: {
-        "ENT. PERRIER VERGEZE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "A.C. PISSEVIN VALDEGOUR": {
+          officialName: "Athletic Club Pissevin Valdegour",
+          city: "Nîmes",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/athletic-club-pissevin-valdegour?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/athletic-club-pissevin-valdegour?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/athletic-club-pissevin-valdegour?saison=2026",
+          source: "https://thefootdata.com/clubs/athletic-club-pissevin-valdegour?saison=2026"
+        }
       }
     },
     {
-      city: "Vauvert", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC VAUVERDOIS"],
+      city: "Aigues-Mortes", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["U.S. SALINIERES AIGUES MORTES"],
       clubDetails: {
-        "FC VAUVERDOIS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "U.S. SALINIERES AIGUES MORTES": {
+          officialName: "U.S. Salinieres Aigues Mortes",
+          city: "Aigues-Mortes",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-salinieres-aigues-mortes?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-salinieres-aigues-mortes?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-salinieres-aigues-mortes?saison=2026",
+          source: "https://thefootdata.com/clubs/us-salinieres-aigues-mortes?saison=2026"
+        }
       }
     },
     {
-      city: "Aimargues", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["ST.O. AIMARGUES"],
+      city: "Gallargues-le-Montueux", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["F.C. CABASSUT"],
       clubDetails: {
-        "ST.O. AIMARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "F.C. CABASSUT": {
+          officialName: "Football Club Cabassut",
+          city: "Gallargues-le-Montueux",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/football-club-cabassut?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/football-club-cabassut?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/football-club-cabassut?saison=2026",
+          source: "https://thefootdata.com/clubs/football-club-cabassut?saison=2026"
+        }
       }
     },
     {
-      city: "Bouillargues", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["US BOUILLARGUES"],
+      city: "Bessèges", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["C. A. BESSEGEOIS"],
       clubDetails: {
-        "US BOUILLARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "C. A. BESSEGEOIS": {
+          officialName: "C. A. Bessegeois",
+          city: "Bessèges",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/c-a-bessegeois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/c-a-bessegeois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/c-a-bessegeois?saison=2026",
+          source: "https://thefootdata.com/clubs/c-a-bessegeois?saison=2026"
+        }
       }
     },
     {
-      city: "Saint-Gilles", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Saint-Gilles", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
       clubs: ["A. ESP. ET CULTURE"],
       clubDetails: {
-        "A. ESP. ET CULTURE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "A. ESP. ET CULTURE": {
+          officialName: "A. Esp. Et Culture",
+          city: "Saint-Gilles",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/a-esp-et-culture?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/a-esp-et-culture?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/a-esp-et-culture?saison=2026",
+          source: "https://thefootdata.com/clubs/a-esp-et-culture?saison=2026"
+        }
       }
     },
     {
-      city: "Beauvoisin", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS BEAUVOISIN"],
+      city: "Monoblet", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["U.S. MONOBLETOISE"],
       clubDetails: {
-        "AS BEAUVOISIN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "U.S. MONOBLETOISE": {
+          officialName: "U.S. Monobletoise",
+          city: "Monoblet",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/us-monobletoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-monobletoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-monobletoise?saison=2026",
+          source: "https://thefootdata.com/clubs/us-monobletoise?saison=2026"
+        }
       }
     },
     {
-      city: "Caissargues", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS DE CAISSARGUES"],
+      city: "Laudun-l'Ardoise", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["F.C. CHUSCLAN LAUDUN L'ARDOISE"],
       clubDetails: {
-        "AS DE CAISSARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "F.C. CHUSCLAN LAUDUN L'ARDOISE": {
+          officialName: "F.C. Chusclan Laudun L'Ardoise",
+          city: "Laudun-l'Ardoise",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/fc-chusclan-laudun-lardoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-chusclan-laudun-lardoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-chusclan-laudun-lardoise?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-chusclan-laudun-lardoise?saison=2026"
+        }
       }
     },
     {
-      city: "Langlade", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC LANGLADE"],
+      city: "Rousson", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["AV.S. ROUSSONNAIS"],
       clubDetails: {
-        "FC LANGLADE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "AV.S. ROUSSONNAIS": {
+          officialName: "Av.S. Roussonnais",
+          city: "Rousson",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/avs-roussonnais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/avs-roussonnais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/avs-roussonnais?saison=2026",
+          source: "https://thefootdata.com/clubs/avs-roussonnais?saison=2026"
+        }
       }
     },
     {
-      city: "Sommières", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["UNION SPORTIVE DE SOMMIERES"],
+      city: "Aimargues", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["ST.O. AIMARGUES"],
       clubDetails: {
-        "UNION SPORTIVE DE SOMMIERES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "ST.O. AIMARGUES": {
+          officialName: "St.O. Aimargues",
+          city: "Aimargues",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/sto-aimargues?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/sto-aimargues?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/sto-aimargues?saison=2026",
+          source: "https://thefootdata.com/clubs/sto-aimargues?saison=2026"
+        }
       }
     },
     {
-      city: "Bagard", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS DE BAGARD"],
+      city: "Vauvert", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["F.C. VAUVERDOIS"],
       clubDetails: {
-        "AS DE BAGARD": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "F.C. VAUVERDOIS": {
+          officialName: "F.C. Vauverdois",
+          city: "Vauvert",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/fc-vauverdois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-vauverdois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-vauverdois?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-vauverdois?saison=2026"
+        }
       }
     },
     {
-      city: "Cendras", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AS DE CENDRAS"],
+      city: "Caissargues", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["A.S. DE CAISSARGUES"],
       clubDetails: {
-        "AS DE CENDRAS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "A.S. DE CAISSARGUES": {
+          officialName: "A.S. De Caissargues",
+          city: "Caissargues",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/as-de-caissargues?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-de-caissargues?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-de-caissargues?saison=2026",
+          source: "https://thefootdata.com/clubs/as-de-caissargues?saison=2026"
+        }
       }
     },
     {
-      city: "Salindres", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["SALINDRES FOOTBALL CLUB"],
+      city: "Langlade", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["F.C. LANGLADE"],
       clubDetails: {
-        "SALINDRES FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "F.C. LANGLADE": {
+          officialName: "F. C. Langlade",
+          city: "Langlade",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/f-c-langlade?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/f-c-langlade?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/f-c-langlade?saison=2026",
+          source: "https://thefootdata.com/clubs/f-c-langlade?saison=2026"
+        }
       }
     },
     {
-      city: "Calvisson", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["CALVISSON FC"],
+      city: "Saint-Christol-lez-Alès", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["A.S. ST CHRISTOL LEZ ALES"],
       clubDetails: {
-        "CALVISSON FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "A.S. ST CHRISTOL LEZ ALES": {
+          officialName: "A.S. St Christol Lez Ales",
+          city: "Saint-Christol-lez-Alès",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/as-st-christol-lez-ales?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-st-christol-lez-ales?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-st-christol-lez-ales?saison=2026",
+          source: "https://thefootdata.com/clubs/as-st-christol-lez-ales?saison=2026"
+        }
       }
     },
     {
-      city: "Le Vigan", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FC PAYS VIGANAIS AIGOUAL"],
+      city: "Vézénobres", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["ENT FOOTBALL VEZENOBRES-CRUVIERS"],
       clubDetails: {
-        "FC PAYS VIGANAIS AIGOUAL": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "ENT FOOTBALL VEZENOBRES-CRUVIERS": {
+          officialName: "Ent Football Vezenobres-Cruviers - Efvc",
+          city: "Vézénobres",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/ent-football-vezenobres-cruviers-efvc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ent-football-vezenobres-cruviers-efvc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ent-football-vezenobres-cruviers-efvc?saison=2026",
+          source: "https://thefootdata.com/clubs/ent-football-vezenobres-cruviers-efvc?saison=2026"
+        }
       }
     },
     {
-      city: "Uzès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["FOOTBALL CLUB PAYS D'UZES"],
+      city: "Bellegarde", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
+      clubs: ["O.C. BELLEGARDE"],
       clubDetails: {
-        "FOOTBALL CLUB PAYS D'UZES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+        "O.C. BELLEGARDE": {
+          officialName: "O.C. Bellegarde",
+          city: "Bellegarde",
+          districtGroup: "District Gard-Lozère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1)",
+          locationSource: "https://thefootdata.com/clubs/oc-bellegarde?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/oc-bellegarde?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/oc-bellegarde?saison=2026",
+          source: "https://thefootdata.com/clubs/oc-bellegarde?saison=2026"
+        }
       }
     },
     {
