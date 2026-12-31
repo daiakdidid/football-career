@@ -1377,7 +1377,8 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["AC Arles"],
       clubDetails: { "AC Arles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
     },
-    city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
+    {
+      city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
       clubsPrecision: "city",
