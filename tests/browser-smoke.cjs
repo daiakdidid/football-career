@@ -306,7 +306,7 @@ const { chromium } = require("playwright");
         "Club Sportif Rosans","Estrelas de Portugal"
       ];
       const expectedCities = [
-        "Tallard","Chabottes","Embrun","Chorges","La Saulce","Gap","Eygliers",
+        "Tallard","Chabottes","Embrun","Chorges","La Bâtie-Neuve","La Saulce","Gap","Eygliers",
         "L'Argentière-la-Bessée","La Roche-des-Arnauds","Laragne-Montéglin","Briançon","Veynes",
         "Châteauroux-les-Alpes","Val Buëch-Méouge","La Faurie","Rosans"
       ];
@@ -316,7 +316,7 @@ const { chromium } = require("playwright");
         "Alliance F. Champsaur Valgaudemar":"Chabottes",
         "AS Embrunaise":"Embrun",
         "Chorges Olympique":"Chorges",
-        "L'avance FC":"Chorges",
+        "L'avance FC":"La Bâtie-Neuve",
         "FC la Saulce":"La Saulce",
         "Estrelas de Portugal":"La Saulce",
         "Gap Foot 05":"Gap",
