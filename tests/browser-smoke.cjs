@@ -190,7 +190,6 @@ const { chromium } = require("playwright");
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingCityDirectory,
         incorrectYouthPathways,
-        incorrectAgeLimits,
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({ minAge: 6, maxAge: 18 }, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -276,6 +275,7 @@ const { chromium } = require("playwright");
         missingCityDirectory,
         legacyEntriesPresent: legacyNames.filter(name => locations.some(location => (location.clubs || []).includes(name))),
         incorrectYouthPathways,
+        incorrectAgeLimits,
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({ minAge: 6, maxAge: 18 }, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
