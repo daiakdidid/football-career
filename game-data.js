@@ -342,7 +342,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Lapalisse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AA Lapalisse"],
       clubDetails: {
-        "AA Lapalisse": { minAge: 6, maxAge: 18, city: "Lapalisse", officialName: "Amicale Athlétique Lapalisse", districtGroup: "U13 D1 via GJ Pays de Lapalisse", locationSource: "https://www.cc-paysdelapalisse.fr/fr/annuaire/106%3Aa-a-lapalisse.html", locationSourceType: "community-association-directory", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=8", identitySource: "https://allier.fff.fr/simple/page/10/", youthPathway: "Les jeunes U13 sont engagés via le GJ Pays de Lapalisse ; l'AA Lapalisse dispose de ses propres équipes seniors." }
+        "AA Lapalisse": { minAge: 6, maxAge: 18, city: "Lapalisse", officialName: "Amicale Athlétique Lapalisse", districtGroup: "Seniors R2 ; licenciés U7-U18", locationSource: "https://www.cc-paysdelapalisse.fr/fr/annuaire/106%3Aa-a-lapalisse.html", locationSourceType: "community-association-directory", youthCompetition: "Le District mentionne les licenciés U7 à U18 de l'AA Lapalisse ; le GJ Pays de Lapalisse est une structure distincte engagée en U13 D1.", source: "https://allier.fff.fr/simple/laa-lapalisse-affrontera-le-stade-poitevin-n2-au-7e-tour/", identitySource: "https://allier.fff.fr/simple/page/10/", youthPathway: "Ne pas assimiler automatiquement le GJ Pays de Lapalisse à l'AA Lapalisse : c'est un groupement de jeunes distinct." }
       }
     },
     {
@@ -356,7 +356,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Villefranche-d'Allier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US Cœur Allier"],
       clubDetails: {
-        "US Cœur Allier": { minAge: 6, maxAge: 18, city: "Villefranche-d'Allier", officialName: "Union Sportive Cœur Allier", districtGroup: "U13 D1 via Centre Allier Foot", locationSource: "https://allier.fff.fr/simple/4e-tour-cdf-coeur-allier-une-fete-avec-le-public/", locationSourceType: "district-official-club-article", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=8", identitySource: "https://allier.fff.fr/simple/4e-tour-cdf-coeur-allier-une-fete-avec-le-public/", youthPathway: "Les jeunes U6-U18 évoluent via Centre Allier Foot, groupement de quatre clubs ; l'US Cœur Allier possède trois équipes seniors." }
+        "US Cœur Allier": { minAge: 6, maxAge: 18, city: "Villefranche-d'Allier", officialName: "Union Sportive Cœur Allier", districtGroup: "Seniors D2/D3/D5 ; jeunes U6-U18 via Centre Allier Foot", locationSource: "https://allier.fff.fr/simple/4e-tour-cdf-coeur-allier-une-fete-avec-le-public/", locationSourceType: "district-official-club-article", youthCompetition: "Le District confirme trois équipes seniors D2/D3/D5 et les licenciés U6-U18 via le groupement Centre Allier Foot.", source: "https://allier.fff.fr/simple/4e-tour-cdf-coeur-allier-une-fete-avec-le-public/", identitySource: "https://allier.fff.fr/simple/4e-tour-cdf-coeur-allier-une-fete-avec-le-public/", youthPathway: "Les jeunes U6-U18 évoluent via Centre Allier Foot, groupement distinct de l'US Cœur Allier." }
       }
     },
     {
