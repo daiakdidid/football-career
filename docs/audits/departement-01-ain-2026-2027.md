@@ -63,12 +63,6 @@ Le document « Coordonnées éducateurs 2026-2027 » recense les responsables d�
 
 Le jeu distingue donc `youthContactGroups` (responsable déclaré) de `competitionEvidence` (équipe engagée ou rencontrée en compétition). Pour Essor Bresse Saône, aucune ligne U7 n'est listée : le club n'est pas proposé aux âges U6/U7 sur la seule base de ce document.
 
-### U11 — pièce officielle identifiée, rapprochement à terminer
-
-District de l'Ain, « Proposition de Niveaux U11 – 1ère phase – saison 2026-2027 » :  
-https://ain.fff.fr/wp-content/uploads/sites/7/2026/06/Proposition-de-Niveaux-U11-26-27.pdf
-
-La publication est intitulée « proposition de niveaux » et demande aux clubs de confirmer leurs engagements via Footclubs. Pour chaque club, il faut recouper cette proposition avec les calendriers/rencontres de la saison avant de la considérer comme preuve d'engagement effectif.
 
 ### U15, U17 et U20 — preuves d'engagement en compétition 2026-2027
 
