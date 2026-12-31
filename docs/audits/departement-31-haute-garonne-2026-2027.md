@@ -1,6 +1,6 @@
 # Département 31 — Haute-Garonne : audit du vivier de 20 clubs seniors 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Périmètre et méthode
 
@@ -60,10 +60,10 @@ Les clubs possédant plusieurs équipes seniors sont comptés une seule fois. Le
 - [x] Équipes premières et réserves différenciées.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Suppression des barrières d'âge U13 non prouvées.
-- [ ] Test navigateur sur la branche.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main`.
-- [ ] Déploiement GitHub Pages.
-- [ ] Vérification du site publié.
+- [x] Test navigateur sur la branche (GitHub Actions, run 1030).
+- [x] Fusion dans `main` (PR #177, commit `fae5b83b295e2e9ff0e5d9e3a8dbf2e6fe804fd3`).
+- [x] Tests navigateur sur `main` (GitHub Actions, run 1031, succès).
+- [x] Déploiement GitHub Pages (run 769, succès).
+- [x] Vérification du site publié par navigateur (Live browser verification, run 632, succès).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 31 clôturé.** La version fusionnée a passé les tests navigateur sur `main`, le déploiement GitHub Pages et le test navigateur du site public. La réserve sur l'accueil U6/U7 individuel des 20 clubs est maintenue : aucune disponibilité à 5 ans n'est supposée sans preuve propre au club.
