@@ -4447,11 +4447,61 @@ window.FOOTBALL_GAME_DATA = {
         }
     },
     {
-      city: "Évreux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ESJM"],
+      city: "Évreux", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["EVREUX FC 27","ESJM"],
       clubDetails: {
-        "ESJM": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/esjm" }
-      }
+          "EVREUX FC 27": {
+            "officialName": "Evreux Football Club 27",
+            "city": "Évreux",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 3.",
+            "seniorCompetition": "R1 / R3",
+            "affiliationNumber": "554350",
+            "locationSource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/8/",
+              "https://normandie.fff.fr/simple/page/13/"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
+            "source": "https://thefootdata.com/en/clubs/evreux-football-club-27"
+          },
+          "ESJM": {
+            "officialName": "ESJM",
+            "city": "Évreux",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe senior 1 en Critérium du Matin - LC Net et Coupe du Matin L. Boland ; équipes jeunes U13 (D3/D4), U15 (D2) et U19 (D3).",
+            "seniorCompetition": "Critérium du Matin / Coupe du Matin (hors D1-D5)",
+            "affiliationNumber": "532685",
+            "locationSource": "https://thefootdata.com/en/clubs/esjm",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/esjm",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/esjm",
+            "source": "https://thefootdata.com/en/clubs/esjm",
+            "activityVerificationNote": "La fiche 2026-2027 documente une équipe senior en Critérium du Matin/Coupe du Matin et des équipes U13, U15 et U19. Aucune catégorie U6/U7 n'est inférée."
+          }
+        }
     },
     {
       city: "Étrépagny", region: "Normandie", country: "France", clubsPrecision: "city",
@@ -6095,38 +6145,7 @@ window.FOOTBALL_GAME_DATA = {
         }
     }
 ,
-    {
-      city: "Évreux", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
-      clubs: ["EVREUX FC 27"],
-      clubDetails: {
-          "EVREUX FC 27": {
-            "officialName": "Evreux Football Club 27",
-            "city": "Évreux",
-            "departmentNumber": "27",
-            "districtGroup": "District de l'Eure",
-            "league": "Ligue de Football de Normandie",
-            "clubType": "11-a-side",
-            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 3.",
-            "seniorCompetition": "R1 / R3",
-            "affiliationNumber": "554350",
-            "locationSource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
-            "locationSourceType": "secondary",
-            "currentActivitySource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
-            "currentActivitySourceType": "secondary",
-            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
-            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
-            "officialCompetitionSourceType": "official-framework",
-            "officialCompetitionSources": [
-              "https://eure.fff.fr/competitions/",
-              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
-              "https://normandie.fff.fr/simple/page/8/",
-              "https://normandie.fff.fr/simple/page/13/"
-            ],
-            "clubProfileSource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
-            "source": "https://thefootdata.com/en/clubs/evreux-football-club-27"
-          }
-        }
-    },
+
     {
       city: "Vernon", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["SPN VERNON"],
@@ -6446,36 +6465,7 @@ window.FOOTBALL_GAME_DATA = {
           }
         }
     },
-    {
-      city: "Le Val d'Hazey", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
-      clubs: ["FC EURE MADRIE SEINE"],
-      clubDetails: {
-          "FC EURE MADRIE SEINE": {
-            "officialName": "F.C. Eure Madrie Seine",
-            "city": "Le Val d'Hazey",
-            "departmentNumber": "27",
-            "districtGroup": "District de l'Eure",
-            "league": "Ligue de Football de Normandie",
-            "clubType": "11-a-side",
-            "activity2026_27": "Équipe 1 Départemental 2.",
-            "seniorCompetition": "D2",
-            "affiliationNumber": "552519",
-            "locationSource": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine",
-            "locationSourceType": "secondary",
-            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine",
-            "currentActivitySourceType": "secondary",
-            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
-            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
-            "officialCompetitionSourceType": "official-framework",
-            "officialCompetitionSources": [
-              "https://eure.fff.fr/competitions/",
-              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
-            ],
-            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine",
-            "source": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine"
-          }
-        }
-    },
+
     {
       city: "Ézy-sur-Eure", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["FC EZY S/EURE"],
