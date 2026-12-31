@@ -11,7 +11,7 @@ Le vivier conserve 20 clubs distincts et géographiquement répartis. Deux libel
 - **Pays de Lapalisse** devient **AA Lapalisse** : les jeunes U13 évoluent dans le GJ Pays de Lapalisse, tandis que l'AA Lapalisse dispose de ses propres équipes seniors.
 - **Centre Allier Foot** devient **US Cœur Allier** : Centre Allier Foot est un groupement de quatre clubs pour les jeunes ; l'US Cœur Allier est l'association senior qui possède trois équipes seniors.
 
-Cette distinction évite de présenter un groupement de jeunes comme un club senior autonome. Le parcours des jeunes via le groupement est indiqué dans les fiches concernées.
+Cette distinction évite de présenter un groupement de jeunes comme un club senior autonome. Le District confirme que l'AA Lapalisse dispose de licenciés U7 à U18 et que l'US Cœur Allier dispose de trois équipes seniors ; les groupements sont documentés séparément sans supposer un rattachement administratif qui ne serait pas explicitement établi.
 
 ## Les 20 clubs retenus
 
@@ -25,9 +25,9 @@ Cette distinction évite de présenter un groupement de jeunes comme un club sen
 | 6 | AS Domérat | Association Sportive Domératoise | Domérat | U13 D1/D2 |
 | 7 | FC Commentry | Commentry Football Club | Commentry | U13 D1/D2 |
 | 8 | SC Gannat | Sporting Club Gannatois | Gannat | U13 D2 |
-| 9 | AA Lapalisse | Amicale Athlétique Lapalisse | Lapalisse | Seniors ; jeunes via GJ Pays de Lapalisse |
+| 9 | AA Lapalisse | Amicale Athlétique Lapalisse | Lapalisse | Seniors R2 ; licenciés U7-U18 |
 | 10 | US Vendat Bellerive Brugheas | Union Sportive Vendat Bellerive Brugheas | Bellerive-sur-Allier | U13 D1/D2 |
-| 11 | US Cœur Allier | Union Sportive Cœur Allier | Villefranche-d'Allier | Seniors D2/D3/D5 ; jeunes via Centre Allier Foot |
+| 11 | US Cœur Allier | Union Sportive Cœur Allier | Villefranche-d'Allier | Seniors D2/D3/D5 ; jeunes U6-U18 via Centre Allier Foot |
 | 12 | FC Haut d'Allier | Football Club Haut d'Allier | Trévol | U13 D2/D3 |
 | 13 | Bourbon Sportif | Bourbon Sportif | Bourbon-l'Archambault | U13 D2/D5 |
 | 14 | FC Ebreuil | Football Club Ebreuil | Ébreuil | U13 D3/brassage |
@@ -67,7 +67,7 @@ Cette distinction évite de présenter un groupement de jeunes comme un club sen
 | AS Domérat | https://www.domerat.fr/fiche-annuaire/association-sportive-domeratoise/ |
 | FC Commentry | Annuaire des associations de Commentry : https://www.commentry.fr/wp-content/uploads/2026/01/Annuaire-associations-Commentry.pdf#page=16 |
 | SC Gannat | https://scgannat.footeo.com/contact.html |
-| AA Lapalisse | Annuaire de la communauté de communes : https://www.cc-paysdelapalisse.fr/fr/annuaire/106%3Aa-a-lapalisse.html |
+| AA Lapalisse | Annuaire de la communauté de communes : https://www.cc-paysdelapalisse.fr/fr/annuaire/106%3Aa-a-lapalisse.html ; District (licenciés U7-U18) : https://allier.fff.fr/simple/laa-lapalisse-affrontera-le-stade-poitevin-n2-au-7e-tour/ |
 | US Vendat Bellerive Brugheas | Ville de Bellerive-sur-Allier : https://www.ville-bellerive-sur-allier.fr/fiche/bellerive-brugheas-football/ |
 | US Cœur Allier | District de l'Allier, article du 25 septembre 2026 : https://allier.fff.fr/simple/4e-tour-cdf-coeur-allier-une-fete-avec-le-public/ |
 | FC Haut d'Allier | Commune de Villeneuve-sur-Allier : https://www.villeneuvesurallier.fr/associations-villeneuve-sur-allier |
