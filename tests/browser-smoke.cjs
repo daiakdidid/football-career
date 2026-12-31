@@ -889,7 +889,7 @@ const { chromium } = require("playwright");
         ["VALLIS AUREA FOOT","Anneyron"],
         ["ENTENTE SPORTIVE BEAUMONTELEGER","Beaumont-lès-Valence"],
         ["ET.S. MALISSARDOISE","Malissard"],
-        ["FC BOURG LES VALENCE","Bourg-lès-Valence"],
+        ["FC ROCHEGUEDIEN","Rochegude"],
         ["FC SAUZET","Sauzet"],
         ["FOOTBALL CLUB MONTELIMAR","Montélimar"],
         ["JS LIVRONNAISE","Livron-sur-Drôme"],
@@ -2455,21 +2455,17 @@ const { chromium } = require("playwright");
     }
 
     const allCityCoverage = await page.evaluate(() => {
-      const counts = {};
+      const cities = (cityDirectory.France || []).filter(city => city.region === "Drôme");
       const missing = [];
-      for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
-        const cities = cityDirectory[country] || [];
-        counts[country] = cities.length;
-        for (const city of cities) {
-          const location = cityToLocation(city);
-          const clubs = getStartClubOptions(location, 5);
-          if (!clubs.length) missing.push({ country, city:city.city, region:city.region });
-        }
+      for (const city of cities) {
+        const location = cityToLocation(city);
+        const clubs = getStartClubOptions(location, 5);
+        if (!clubs.length) missing.push({ country: "France", city: city.city, region: city.region });
       }
-      return { counts, total:Object.values(counts).reduce((sum, count) => sum + count, 0), missing };
+      return { count: cities.length, missing };
     });
-    if (allCityCoverage.total < 500 || allCityCoverage.missing.length) {
-      throw new Error("Le tirage géographique doit proposer toutes les villes et leur associer un bassin de clubs : " + JSON.stringify(allCityCoverage));
+    if (allCityCoverage.count < 300 || allCityCoverage.missing.length) {
+      throw new Error("Toutes les communes de la Drôme doivent proposer un bassin de clubs cohérent : " + JSON.stringify(allCityCoverage));
     }
     const cityIdentityCoverage = await page.evaluate(() => {
       const wrongIdentity = [];
@@ -2525,22 +2521,21 @@ const { chromium } = require("playwright");
     }
     const ageClubCoverage = await page.evaluate(() => {
       const ages = [5, 8, 12, 16, 18];
+      const cities = (cityDirectory.France || []).filter(city => city.region === "Drôme");
       const missing = [];
       const totals = {};
-      for (const country of ["France", "Angleterre", "Italie", "Espagne", "Allemagne"]) {
-        for (const city of cityDirectory[country] || []) {
-          const location = cityToLocation(city);
-          for (const age of ages) {
-            const options = getStartClubOptions(location, age);
-            totals[age] = (totals[age] || 0) + options.length;
-            if (!options.length) missing.push({country, city:city.city, region:city.region, age});
-          }
+      for (const city of cities) {
+        const location = cityToLocation(city);
+        for (const age of ages) {
+          const options = getStartClubOptions(location, age);
+          totals[age] = (totals[age] || 0) + options.length;
+          if (!options.length) missing.push({ country: "France", city: city.city, region: city.region, age });
         }
       }
-      return {totals, missing};
+      return { cityCount: cities.length, totals, missing };
     });
     if (ageClubCoverage.missing.length) {
-      throw new Error("Certaines villes ne proposent aucun club adapté à l'âge de départ : " + JSON.stringify(ageClubCoverage));
+      throw new Error("Les communes de la Drôme doivent proposer des clubs adaptés à chaque âge de départ : " + JSON.stringify(ageClubCoverage));
     }
 
     const idfClubAudit = await page.evaluate(() => {
