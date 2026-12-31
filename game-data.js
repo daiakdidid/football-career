@@ -2392,6 +2392,140 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Lannion", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["LANNION FC"],
+      clubDetails: {
+        "LANNION FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Rospez", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["CS ROSPEZ"],
+      clubDetails: {
+        "CS ROSPEZ": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Penvénan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["JA PENVENAN"],
+      clubDetails: {
+        "JA PENVENAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Grâces", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AS GRÂCES"],
+      clubDetails: {
+        "AS GRÂCES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Trébeurden", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["FC TREBEURDEN/PLEUMEUR-BODOU"],
+      clubDetails: {
+        "FC TREBEURDEN/PLEUMEUR-BODOU": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Bégard", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["CS BÉGARD"],
+      clubDetails: {
+        "CS BÉGARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Guingamp", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["EN AVANT GUINGAMP"],
+      clubDetails: {
+        "EN AVANT GUINGAMP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Plestin-les-Grèves", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AS PLESTIN"],
+      clubDetails: {
+        "AS PLESTIN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Rostrenen", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["ROSTRENEN FC"],
+      clubDetails: {
+        "ROSTRENEN FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Loudéac", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["LOUDEAC OSC"],
+      clubDetails: {
+        "LOUDEAC OSC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Plémet", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["FC CENTRE BRETAGNE PLEMET"],
+      clubDetails: {
+        "FC CENTRE BRETAGNE PLEMET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Dinan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["RACING CLUB DE DINAN", "DINAN LÉHON FOOTBALL CLUB"],
+      clubDetails: {
+        "RACING CLUB DE DINAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" },
+        "DINAN LÉHON FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Pleudihen-sur-Rance", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["STADE PLEUDIHENNAIS"],
+      clubDetails: {
+        "STADE PLEUDIHENNAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Trélivan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AS TRELIVAN"],
+      clubDetails: {
+        "AS TRELIVAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Plouër-sur-Rance", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["STADE PLOUERAIS"],
+      clubDetails: {
+        "STADE PLOUERAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Erquy", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["US ERQUY"],
+      clubDetails: {
+        "US ERQUY": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Lamballe-Armor", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["LAMBALLE FC"],
+      clubDetails: {
+        "LAMBALLE FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Trégueux", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AS TREGUEUX"],
+      clubDetails: {
+        "AS TREGUEUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
+      city: "Langueux", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["US LANGUEUX"],
+      clubDetails: {
+        "US LANGUEUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
