@@ -1090,6 +1090,112 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes dans les Bouches-du-Rhône : OK");
 
+    const calvadosTwentyClubCoverage = await page.evaluate(() => {
+      const expectedCityByName = {
+        "AF Virois":"Vire",
+        "Bayeux FC":"Bayeux",
+        "SU Dives Cabourg Football":"Dives-sur-Mer",
+        "FC Troarn":"Troarn",
+        "AS Coulonces Campagnoles":"Coulonces",
+        "AS St Vigor Le Grand":"Saint-Vigor-le-Grand",
+        "AS Verson":"Verson",
+        "Sporting Club Herouville Football":"Hérouville-Saint-Clair",
+        "Football Mixte Condé en Normandie":"Condé-en-Normandie",
+        "FC Vital Demouville Cuverville":"Démouville",
+        "UA St Sever":"Noues-de-Sienne",
+        "USON Mondeville":"Mondeville",
+        "FC Moyaux":"Moyaux",
+        "FC de Mouen":"Mouen",
+        "Bourguebus Soliers FC":"Bourguébus",
+        "ES du Tronquay":"Le Tronquay",
+        "AS Potigny-Villers-Canivet-Ussy":"Potigny",
+        "AS Ifs":"Ifs",
+        "US Pont-l'Évêque":"Pont-l'Évêque",
+        "Stade Malherbe Caen":"Caen"
+      };
+      const expectedNames = Object.keys(expectedCityByName);
+      const expectedCities = Object.values(expectedCityByName);
+      const cityDirectory = window.cityDirectory?.France || [];
+      const calvadosDirectoryEntries = cityDirectory.filter(entry => entry.region === "Calvados");
+      const legacySource = "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf";
+      const staleLegacyRecords = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.region === "Normandie" && location.country === "France" &&
+        location.departmentNumber !== "14" &&
+        (location.clubs || []).some(name => location.clubDetails?.[name]?.source === legacySource)
+      ).map(location => location.city);
+      const missingCityDirectory = expectedCities.filter(city =>
+        !calvadosDirectoryEntries.some(entry => entry.city === city)
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "14" &&
+          location.region === "Normandie" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name] ||
+          club.details.city !== club.city).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.activity2026_27 ||
+          !Array.isArray(club.details.seniorTeams2026_27) ||
+          club.details.seniorTeams2026_27.length === 0 ||
+          !club.details.locationSource ||
+          club.details.locationSourceType !== "secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType !== "secondary" ||
+          !club.details.districtDirectorySource ||
+          !club.details.clubProfileSource ||
+          club.details.sourceType !== "secondary" ||
+          !club.details.source
+        ).map(club => club.name),
+        missingCityDirectory,
+        staleLegacyRecords,
+        unsupportedAgeGates: clubs.filter(club =>
+          club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)
+        ).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club =>
+          club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)
+        ).map(club => club.name),
+        cityDirectoryCalvadosCount: calvadosDirectoryEntries.length,
+        uniqueCityDirectoryCalvados: new Set(calvadosDirectoryEntries.map(entry => entry.city)).size,
+        excludedGroupements: clubs.some(club =>
+          /groupement|entente|groupe jeunes/i.test(club.name)
+        ),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (calvadosTwentyClubCoverage.count !== 20 ||
+        calvadosTwentyClubCoverage.uniqueCount !== 20 ||
+        calvadosTwentyClubCoverage.uniqueCities !== 20 ||
+        calvadosTwentyClubCoverage.missing.length ||
+        calvadosTwentyClubCoverage.unexpected.length ||
+        calvadosTwentyClubCoverage.wrongCity.length ||
+        calvadosTwentyClubCoverage.missingEvidence.length ||
+        calvadosTwentyClubCoverage.missingCityDirectory.length ||
+        calvadosTwentyClubCoverage.staleLegacyRecords.length ||
+        calvadosTwentyClubCoverage.unsupportedAgeGates.length ||
+        calvadosTwentyClubCoverage.unsupportedMaximumAge.length ||
+        calvadosTwentyClubCoverage.cityDirectoryCalvadosCount !== 20 ||
+        calvadosTwentyClubCoverage.uniqueCityDirectoryCalvados !== 20 ||
+        calvadosTwentyClubCoverage.excludedGroupements ||
+        calvadosTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Le Calvados doit proposer 20 clubs autonomes dans 20 communes, avec sources et implantations correctes : " + JSON.stringify(calvadosTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Calvados : OK");
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
