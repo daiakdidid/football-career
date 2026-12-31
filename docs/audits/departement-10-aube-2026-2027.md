@@ -16,9 +16,9 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - **Romilly Champagne FC est retiré** : sa fiche de saison le localise à Saint-Just-Sauvage, dans la Marne (51), et non dans l'Aube. Le club ne peut donc pas compter dans le vivier du département 10.
 - **Sainte Savine Football** est rattaché à **Verrières (10390)**, où se trouvent son adresse de club et son siège recensés pour 2026-2027, et non à Sainte-Savine.
 - **FC Saint-Méziéry** est rattaché à **Saint-Mesmin (10280)**, commune de son adresse de club, et non à Saint-Méziéry.
-- **Vaudes Animation / JS Vaudoise** est rattaché à **Saint-Parres-les-Vaudes**, commune recensée pour la structure dans le répertoire du District.
+- **JS Vaudoise** est rattaché à **Saint-Parres-les-Vaudes** ; **Vaudes Animation** est un club distinct basé à Vaudes. Le libellé combiné « Vaudes Animation / JSV » désigne une équipe de jeunes commune, pas un club autonome supplémentaire.
 - **Essor SC du Melda** est rattaché à **Saint-Lyé**, commune recensée pour le club, et non à Fontaine-les-Grès.
-- **Barrissoyes Champagne** et **Vaudes Animation / JSV** sont des structures de groupement/entente pour les équipes jeunes et ne sont pas comptées comme clubs autonomes supplémentaires. Elles sont remplacées par Riviere de Corps FC (La Rivière-de-Corps, U13 D3) et JS Vaudoise (Saint-Parres-les-Vaudes), club autonome disposant d'équipes U6/U7 à U16/U17 et de seniors.
+- **Barrissoyes Champagne** est un groupement et n'est pas compté comme club autonome. Le libellé combiné **Vaudes Animation / JSV** désigne une équipe de jeunes commune ; il n'est pas compté comme club autonome. Ils sont remplacés dans le vivier par Riviere de Corps FC (La Rivière-de-Corps, U13 D3) et JS Vaudoise (Saint-Parres-les-Vaudes), club autonome disposant d'équipes U6/U7 à U16/U17 et de seniors.
 - **FC Creney** est conservé : le District Aube a publié le 1er décembre 2026 une activité conjointe avec l'ESC Melda, avec animations U7/U9/U11 et matchs U13 au stade municipal de Creney.
 - **FC Traînel** est conservé comme club aubois actif : il est engagé en seniors D2 et en U15 à 8 en 2026-2027. Aucune équipe U13 actuelle n'est revendiquée dans cette fiche.
 - **AS Payns** remplace Romilly Champagne FC : le club est basé à Payns et engagé en seniors D3 ainsi qu'en foot loisir seniors en 2026-2027. Aucune filière jeune actuelle n'est confirmée dans la fiche de saison ; l'accès au vivier est donc réservé aux joueurs adultes.
@@ -75,9 +75,9 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - [x] Numéro de département 10 renseigné dans les 20 fiches.
 - [x] Les sources de localisation et d'activité sont renseignées.
 - [x] Romilly Champagne FC, localisé dans la Marne, est exclu du vivier de l'Aube.
-- [x] Les implantations de Sainte Savine Football, FC Saint-Méziéry, Vaudes Animation et Essor SC du Melda sont corrigées.
+- [x] Les implantations de Sainte Savine Football, FC Saint-Méziéry, JS Vaudoise et Essor SC du Melda sont corrigées.
 - [x] Les catégories jeunes non documentées ne bloquent pas arbitrairement l'accès au vivier.
-- [x] Seuls les seuils minimums documentés sont imposés : 6 ans pour RCS Chapelaine et FC Creney, 5 ans pour Torvilliers, 13 ans pour FC Traînel, 18 ans pour AS Payns et US Vendeuvre-Dienville.
+- [x] Seuls les seuils minimums documentés sont imposés : 6 ans pour RCS Chapelaine et FC Creney, 5 ans pour Torvilliers et JS Vaudoise, 13 ans pour FC Traînel, 18 ans pour AS Payns.
 - [x] Aucun maximum de 18 ans non vérifié ne bloque l'accès aux équipes seniors.
 - [x] Tests navigateur sur la branche concluants (Actions run 53009299900).
 - [x] Fusion dans `main` (PR #94, commit `ac74602c1f59f854f286c92a9e53cc99cf58b402`).
