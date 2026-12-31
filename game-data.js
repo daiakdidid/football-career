@@ -7749,8 +7749,528 @@ window.FOOTBALL_GAME_DATA = {
       "ASPTT Strasbourg": { minAge: 6, youthCompetition: "École de jeunes : pitchoun 6-7 ans, débutants 7-8 ans, U11 à U19 ; garçons et filles", reputation: 32, source: "https://ods67.com/club/asptt-strasbourg-2/" },
       "Sporting Club Red Star Strasbourg": { minAge: 6, youthCompetition: "Club de la Meinau ; pratique football en compétition, accueil annoncé dès 6 ans", reputation: 27, source: "https://ods67.com/club/sc-red-star/" }
     }, academies: [{ name: "Racing Club de Strasbourg Alsace", level: "Ligue 1 · centre de formation", stadium: "Centre de formation du Racing" }] },
-    { city: "Montpellier", region: "Occitanie", country: "France", clubsPrecision: "city", clubs: ["Montpellier Arceaux","Montpellier Atlas Paillade","Montpellier ASPTT"], clubDetails: {"Montpellier Arceaux":{"minAge":11,"youthCompetition":"U14 à U17 en 2026-2027 ; équipes seniors D1 ; section féminine jeunes et seniors","reputation":32,"source":"https://monpetitclub.fr/clubs/m-arceaux-12331/"},"Montpellier Atlas Paillade":{"minAge":11,"youthCompetition":"Club du secteur Mosson-Paillade ; équipes U14 à U18, U15 D1 et U16/U18 Régional 1 en 2026-2027 ; seniors N2","reputation":43,"source":"https://monpetitclub.fr/clubs/mont-atlas-paillade-25367/"},"Montpellier ASPTT":{"minAge":11,"youthCompetition":"Équipes U14/U15 et U16 ; pratique féminine et seniors ; terrains de Grammont","reputation":31,"source":"https://monpetitclub.fr/clubs/montpellier-asptt-1761/"},"Montpellier HSC":{"minAge":13,"youthCompetition":"Club professionnel ; équipes U14 à U17 recensées, dont U17 National ; parcours de formation distinct d'une inscription loisir","reputation":66,"source":"https://monpetitclub.fr/clubs/montpellier-hsc-237/"}}, academies: [{"name":"Montpellier Hérault Sport Club","level":"Club professionnel · formation jeunes","stadium":"Centre d'entraînement Bernard-Gasset"}] },
-    { city: "Grenoble", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Mistral Grenoble","US Abbaye Grenoble","USVO Grenoble"], clubDetails: {"FC Mistral Grenoble":{"minAge":11,"youthCompetition":"U12 à U17 ; équipes seniors et féminines ; 10 équipes engagées en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/fc-mistral-grenoble-19806/"},"Grenoble Foot 38":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U18 et seniors, U13 Critérium Régional et seniors R1 en 2026-2027","reputation":59,"source":"https://monpetitclub.fr/clubs/grenoble-foot-38-24412/"},"US Abbaye Grenoble":{"minAge":11,"youthCompetition":"Club amateur de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2/D5 en 2026-2027","reputation":28,"source":"https://monpetitclub.fr/clubs/us-abbaye-6842/"},"USVO Grenoble":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U19, U16 Régional 2 et seniors Régional 3 en 2026-2027","reputation":37,"source":"https://monpetitclub.fr/clubs/usvo-grenoble-9091/"}}, academies: [{"name":"Grenoble Foot 38","level":"Ligue 2 · formation jeunes","stadium":"Centre d'entraînement du GF38"}] },
+    {
+      city: "Montpellier", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. ATLAS PAILLADE"],
+      clubDetails: {
+        "A.S. ATLAS PAILLADE": {
+          officialName: "A.S. Atlas Paillade",
+          city: "Montpellier",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · National 2 (équipe 1) / Régional 2 (équipe 2) / Départemental 2 (équipe 3) / Départemental 4 (équipe 5) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 2 (équipe 2) / Départemental 2 (équipe 3) / Départemental 4 (équipe 5)",
+          locationSource: "https://thefootdata.com/en/clubs/as-atlas-paillade?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-atlas-paillade?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-atlas-paillade?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-atlas-paillade?saison=2026"
+        }
+      }, academies: [{"name":"Montpellier Hérault Sport Club","level":"Club professionnel · formation jeunes","stadium":"Centre d'entraînement Bernard-Gasset"}]
+    },
+    {
+      city: "Béziers", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["AVENIR SPORTIF BEZIERS"],
+      clubDetails: {
+        "AVENIR SPORTIF BEZIERS": {
+          officialName: "Avenir Sportif Beziers",
+          city: "Béziers",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/avenir-sportif-beziers?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/avenir-sportif-beziers?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/avenir-sportif-beziers?saison=2026",
+          source: "https://thefootdata.com/en/clubs/avenir-sportif-beziers?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Frontignan", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["AV.S. FRONTIGNAN A.C."],
+      clubDetails: {
+        "AV.S. FRONTIGNAN A.C.": {
+          officialName: "Av.S. Frontignan A.C.",
+          city: "Frontignan",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/avs-frontignan-ac?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/avs-frontignan-ac?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/avs-frontignan-ac?saison=2026",
+          source: "https://thefootdata.com/en/clubs/avs-frontignan-ac?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Agde", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["R.C.O. AGATHOIS"],
+      clubDetails: {
+        "R.C.O. AGATHOIS": {
+          officialName: "R.C.O. Agathois",
+          city: "Agde",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 1 (équipe 1) / Régional 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Régional 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/rco-agathois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/rco-agathois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/rco-agathois?saison=2026",
+          source: "https://thefootdata.com/en/clubs/rco-agathois?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Clermont-l'Hérault", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["LA CLERMONTAISE"],
+      clubDetails: {
+        "LA CLERMONTAISE": {
+          officialName: "La Clermontaise",
+          city: "Clermont-l'Hérault",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/la-clermontaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/la-clermontaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/la-clermontaise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/la-clermontaise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Sète", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["SPORTING CLUB SETOIS"],
+      clubDetails: {
+        "SPORTING CLUB SETOIS": {
+          officialName: "Sporting Club Setois",
+          city: "Sète",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/sporting-club-setois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/sporting-club-setois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/sporting-club-setois?saison=2026",
+          source: "https://thefootdata.com/en/clubs/sporting-club-setois?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Fabrègues", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. FABREGUOISE"],
+      clubDetails: {
+        "A.S. FABREGUOISE": {
+          officialName: "A.S. Fabreguoise",
+          city: "Fabrègues",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 2 (équipe 1) / Régional 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Régional 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/as-fabreguoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-fabreguoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-fabreguoise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-fabreguoise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Lattes", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. LATTOISE"],
+      clubDetails: {
+        "A.S. LATTOISE": {
+          officialName: "A.S. Lattoise",
+          city: "Lattes",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 3 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/as-lattoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-lattoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-lattoise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-lattoise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Mauguio", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["U.S. MAUGUIO CARNON"],
+      clubDetails: {
+        "U.S. MAUGUIO CARNON": {
+          officialName: "U. S. Mauguio Carnon",
+          city: "Mauguio",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 3 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/u-s-mauguio-carnon?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/u-s-mauguio-carnon?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/u-s-mauguio-carnon?saison=2026",
+          source: "https://thefootdata.com/en/clubs/u-s-mauguio-carnon?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Castelnau-le-Lez", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["CASTELNAU LE CRES F.C."],
+      clubDetails: {
+        "CASTELNAU LE CRES F.C.": {
+          officialName: "Castelnau Le Cres F.C.",
+          city: "Castelnau-le-Lez",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 2 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/castelnau-le-cres-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/castelnau-le-cres-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/castelnau-le-cres-fc?saison=2026",
+          source: "https://thefootdata.com/en/clubs/castelnau-le-cres-fc?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Pignan", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. PIGNAN"],
+      clubDetails: {
+        "A.S. PIGNAN": {
+          officialName: "A.S. Pignan",
+          city: "Pignan",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 3 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/as-pignan?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-pignan?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-pignan?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-pignan?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Vailhauquès", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["F.C. VAILHAUQUOIS"],
+      clubDetails: {
+        "F.C. VAILHAUQUOIS": {
+          officialName: "F.C. Vailhauquois",
+          city: "Vailhauquès",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-vailhauquois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-vailhauquois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-vailhauquois?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-vailhauquois?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Lavérune", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["F.C. LAVERUNE"],
+      clubDetails: {
+        "F.C. LAVERUNE": {
+          officialName: "F.C. Laverune",
+          city: "Lavérune",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 3 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-laverune?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-laverune?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-laverune?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-laverune?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Canet", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. CANETOISE"],
+      clubDetails: {
+        "A.S. CANETOISE": {
+          officialName: "A.S. Canetoise",
+          city: "Canet",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/as-canetoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-canetoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-canetoise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-canetoise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Saint-Pargoire", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["F.C. ST PARGOIRIEN"],
+      clubDetails: {
+        "F.C. ST PARGOIRIEN": {
+          officialName: "F.C. St Pargoirien",
+          city: "Saint-Pargoire",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-st-pargoirien?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-st-pargoirien?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-st-pargoirien?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-st-pargoirien?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Paulhan", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["ETOILE SPORTIVE PAULHANAISE"],
+      clubDetails: {
+        "ETOILE SPORTIVE PAULHANAISE": {
+          officialName: "Etoile Sportive Paulhanaise",
+          city: "Paulhan",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Régional 2 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/etoile-sportive-paulhanaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/etoile-sportive-paulhanaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/etoile-sportive-paulhanaise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/etoile-sportive-paulhanaise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Saint-Mathieu-de-Tréviers", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. ST MATHIEU DE TREVIERS"],
+      clubDetails: {
+        "A.S. ST MATHIEU DE TREVIERS": {
+          officialName: "A.S. St Mathieu De Treviers",
+          city: "Saint-Mathieu-de-Tréviers",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 3 (équipe 1) / Départemental 5 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1) / Départemental 5 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/as-st-mathieu-de-treviers?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-st-mathieu-de-treviers?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-st-mathieu-de-treviers?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-st-mathieu-de-treviers?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Mireval", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["A.S. MIREVALAISE"],
+      clubDetails: {
+        "A.S. MIREVALAISE": {
+          officialName: "A.S. Mirevalaise",
+          city: "Mireval",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) / Départemental 5 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2) / Départemental 5 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/as-mirevalaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-mirevalaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-mirevalaise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/as-mirevalaise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Sussargues", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["F.C.SUSSARGUES"],
+      clubDetails: {
+        "F.C.SUSSARGUES": {
+          officialName: "F.C.Sussargues",
+          city: "Sussargues",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 1 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/fcsussargues?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fcsussargues?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/fcsussargues?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fcsussargues?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Boujan-sur-Libron", region: "Occitanie", country: "France", departmentNumber: "34", clubsPrecision: "city",
+      clubs: ["F.C. BOUJAN MEDITERRANEE"],
+      clubDetails: {
+        "F.C. BOUJAN MEDITERRANEE": {
+          officialName: "F. C. Boujan Mediterranee",
+          city: "Boujan-sur-Libron",
+          districtGroup: "District de l'Hérault",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors masculins · Départemental 3 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1)",
+          locationSource: "https://thefootdata.com/en/clubs/f-c-boujan-mediterranee?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/f-c-boujan-mediterranee?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/85a1a6c3c28f354fa378311625b4dba8.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://herault.fff.fr/wp-content/uploads/sites/77/bsk-pdf-manager/5d312a8e7556354528bd95c786184bc2.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/34-herault",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/f-c-boujan-mediterranee?saison=2026",
+          source: "https://thefootdata.com/en/clubs/f-c-boujan-mediterranee?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Grenoble", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Mistral Grenoble","US Abbaye Grenoble","USVO Grenoble"], clubDetails: {"FC Mistral Grenoble":{"minAge":11,"youthCompetition":"U12 à U17 ; équipes seniors et féminines ; 10 équipes engagées en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/fc-mistral-grenoble-19806/"},"Grenoble Foot 38":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U18 et seniors, U13 Critérium Régional et seniors R1 en 2026-2027","reputation":59,"source":"https://monpetitclub.fr/clubs/grenoble-foot-38-24412/"},"US Abbaye Grenoble":{"minAge":11,"youthCompetition":"Club amateur de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2/D5 en 2026-2027","reputation":28,"source":"https://monpetitclub.fr/clubs/us-abbaye-6842/"},"USVO Grenoble":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U19, U16 Régional 2 et seniors Régional 3 en 2026-2027","reputation":37,"source":"https://monpetitclub.fr/clubs/usvo-grenoble-9091/"}}, academies: [{"name":"Grenoble Foot 38","level":"Ligue 2 · formation jeunes","stadium":"Centre d'entraînement du GF38"}] },
     { city: "Reims", region: "Grand Est", country: "France", clubsPrecision: "city", clubs: ["Reims Sainte-Anne","Reims Murigny FP","FC Reims Christo","Champagne ARC"], clubDetails: {"Reims Sainte-Anne":{"minAge":11,"youthCompetition":"U12 à U18 ; U14 Interdistrict, U15 R2 et U18 R1 en 2026-2027 ; seniors R2/R3","reputation":40,"source":"https://monpetitclub.fr/clubs/reims-ste-anne-25244/"},"Reims Murigny FP":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et seniors en 2026-2027 ; 9 équipes engagées","reputation":29,"source":"https://monpetitclub.fr/clubs/reims-murigny-fp-137821/"},"FC Reims Christo":{"minAge":11,"youthCompetition":"U12/U13, U16 et U18 ; seniors R2 et District 1 en 2026-2027","reputation":34,"source":"https://monpetitclub.fr/clubs/fc-reims-christo-100267/"},"Champagne ARC":{"minAge":11,"youthCompetition":"U12 à U15 ; U13 D2 en 2026-2027 ; structure locale de football jeunes","reputation":26,"source":"https://monpetitclub.fr/clubs/champagne-arc-194152/"}}, academies: [{"name":"Stade de Reims","level":"Ligue 1 · centre de formation","stadium":"Centre de vie Raymond-Kopa"}] },
     { city: "Saint-Étienne", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Saint-Étienne","Saint-Étienne Olympique","US Métare","O de Terrenoire","Saint-Étienne Côte-Chaude","Saint-Étienne UC Terrenoire","AS Saint-Étienne Sud"], clubDetails: {"AS Saint-Étienne":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U19, U17 National et U19 National en 2026-2027","reputation":64,"source":"https://monpetitclub.fr/clubs/as-st-etienne-349/"},"FC Saint-Étienne":{"minAge":11,"youthCompetition":"Club amateur indépendant ; U12 à U19, équipes féminines et seniors D1 en 2026-2027","reputation":36,"source":"https://monpetitclub.fr/clubs/fc-st-etienne-7808/"},"Saint-Étienne Olympique":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U18, U17 D1 et seniors en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/st-etienne-o-2252/"},"US Métare":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2 en 2026-2027","reputation":27,"source":"https://monpetitclub.fr/clubs/us-metare-113300/"},"O de Terrenoire":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et U18 ; équipes seniors en District","reputation":26,"source":"https://monpetitclub.fr/clubs/o-de-terrenoire-173160/"},"Saint-Étienne Côte-Chaude":{"minAge":11,"youthCompetition":"Club amateur ; équipes U12 à U15 et seniors R3/D3 en 2026-2027","reputation":35,"source":"https://monpetitclub.fr/clubs/st-e-cote-chaude-514/"},"Saint-Étienne UC Terrenoire":{"minAge":11,"youthCompetition":"Club de proximité ; équipes U12/U13, seniors et section féminine U14/U15","reputation":25,"source":"https://monpetitclub.fr/clubs/st-etienne-uc-terrenoire-6070/"},"AS Saint-Étienne Sud":{"minAge":11,"youthCompetition":"Club amateur ; équipes U12/U13, U14/U15, U16/U17 et U18 en 2026-2027","reputation":27,"source":"https://monpetitclub.fr/clubs/as-st-etienne-sud-192053/"}}, academies: [{"name":"AS Saint-Étienne","level":"Ligue 2 · centre de formation","stadium":"Centre sportif Robert-Herbin, L'Étrat"}] },
     { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme","ASC Vivaux Sauvagere","AS Busserine","US St Barthelemy","SP Club Kartala","Grand Saint Barthelemy","ASM Saint Loup 10ème","JO St Gabriel","Phocea Club","AS 5 Av. Longchamp","CS Mont B Luzy","FC Blanc. Chartreux","SMUC","USCRM"], clubDetails:  {
