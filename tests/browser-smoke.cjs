@@ -94,7 +94,7 @@ const { chromium } = require("playwright");
         ["Belley","CS Belley",["U7","U9","U11","U13"],["U15","U17"]],
         ["Bourg-en-Bresse","Bourg Sud",["U7","U9","U11","U13"],["U15","U17"]],
         ["Viriat","CS Viriat",["U7","U9","U11","U13"],["U17","U20"]],
-        ["Châtillon-sur-Chalaronne","Dombes Bresse FC",["U7","U9","U11","U13"],["U15","U17","U20"]],
+        ["Châtillon-sur-Chalaronne","Dombes Bresse FC",["U7","U9","U11","U13"],["U17","U20"]],
         ["Saint-Martin-du-Mont","Entente Sportive Revermontoise",["U7","U9","U11","U13"],[]],
         ["Thoissey","Entente Val de Saône",["U7","U9","U11","U13"],["U17"]],
         ["Marboz","ESB Marboz",["U7","U9","U11","U13"],["U15","U17"]],
