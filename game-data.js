@@ -1283,7 +1283,6 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "Réquista": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
     },
     {
-          {
       city: "Septèmes-les-Vallons", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["FC Septèmes-Consolat"],
       clubDetails: { "FC Septèmes-Consolat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
