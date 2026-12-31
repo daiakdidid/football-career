@@ -4020,6 +4020,52 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Vasselay",
       "region": "Cher",
       "country": "France"
+    },
+
+    {
+      "city": "Argentat-sur-Dordogne",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Cublac",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Clergoux",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Donzenac",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Meymac",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Neuvic",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Clément",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Seilhac",
+      "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Soursac",
+      "region": "Corrèze",
+      "country": "France"
     }
 
   ],
