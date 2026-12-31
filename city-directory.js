@@ -5652,6 +5652,36 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuni",
       "region": "Caserta",
       "country": "Italie"
+    },
+    {
+      "city": "Andancette",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Anneyron",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Châteauneuf-sur-Isère",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Larnage",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Malissard",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Donat-sur-l'Herbasse",
+      "region": "Drôme",
+      "country": "France"
     }
   ],
   "Allemagne": [
