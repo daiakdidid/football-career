@@ -156,6 +156,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Aviron",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Avord",
       "region": "Cher",
       "country": "France"
@@ -251,6 +256,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Beuzeville",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Beynes",
       "region": "Yvelines",
       "country": "France"
@@ -306,6 +316,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bourg-Achard",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Bourg-de-Péage",
       "region": "Drôme",
       "country": "France"
@@ -351,6 +366,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Breteuil",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Brétigny-sur-Orge",
       "region": "Essonne",
       "country": "France"
@@ -363,6 +383,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Brignac-la-Plaine",
       "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Brionne",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -721,8 +746,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Étrépagny",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Évisa",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Évreux",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -736,6 +771,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Ézy-sur-Eure",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Faux",
       "region": "Nouvelle-Aquitaine",
       "country": "France"
@@ -743,6 +783,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Fleury-Mérogis",
       "region": "Essonne",
+      "country": "France"
+    },
+    {
+      "city": "Fleury-sur-Andelle",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -868,6 +913,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Han-lès-Juvigny",
       "region": "Meuse",
+      "country": "France"
+    },
+    {
+      "city": "Harcourt",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1046,6 +1096,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Léry",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Les Aix-d'Angillon",
       "region": "Cher",
       "country": "France"
@@ -1138,6 +1193,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Loudéac",
       "region": "Côtes-d'Armor",
+      "country": "France"
+    },
+    {
+      "city": "Louviers",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1248,6 +1308,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Melun",
       "region": "Seine-et-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Ménilles",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1431,8 +1496,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Nonancourt",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Nontron",
       "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Normanville",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1573,6 +1648,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pons",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Pont-Audemer",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1766,6 +1846,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Rugles",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Sadroc",
       "region": "Corrèze",
       "country": "France"
@@ -1933,6 +2018,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Pierre-d'Oléron",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Sébastien-de-Morsent",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -2221,6 +2311,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Val-de-Reuil",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Valdahon",
       "region": "Doubs",
       "country": "France"
@@ -2273,6 +2368,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vescovato",
       "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
+      "city": "Vexin-sur-Epte",
+      "region": "Eure",
       "country": "France"
     },
     {
