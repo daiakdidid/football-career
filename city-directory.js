@@ -3239,7 +3239,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Vallon-en-Sully",
       "region": "Allier",
       "country": "France"
-    }
     },
     {
       "city": "Digne-les-Bains",
