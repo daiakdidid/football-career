@@ -3973,8 +3973,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/clubs/fc-peageois"
           }
         }
-    }
-
+    },
     {
       city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["FC CHABEUILLOIS"],
