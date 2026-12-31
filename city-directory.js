@@ -61,6 +61,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Ambérieu-en-Bugey",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Ambernac",
       "region": "Charente",
       "country": "France"
@@ -138,6 +143,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Athies-sous-Laon",
       "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Attignat",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -306,6 +316,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Belley",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
+      "city": "Bellignat",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Bénévent-l'Abbaye",
       "region": "Creuse",
       "country": "France"
@@ -438,6 +458,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bourg-de-Thizy",
       "region": "Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Bourg-en-Bresse",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -768,6 +793,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Châteauroux",
       "region": "Indre",
+      "country": "France"
+    },
+    {
+      "city": "Châtillon-sur-Chalaronne",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -1113,6 +1143,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Faux",
       "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Feillens",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -1871,6 +1906,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Marboz",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Marennes",
       "region": "Charente-Maritime",
       "country": "France"
@@ -2043,6 +2083,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Montpon-Ménestérol",
       "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Montréal-la-Cluse",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
+      "city": "Montrevel-en-Bresse",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -2281,6 +2331,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Péronnas",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Perpignan",
       "region": "Pyrénées-Orientales",
       "country": "France"
@@ -2511,6 +2566,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Replonges",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Revel",
       "region": "Haute-Garonne",
       "country": "France"
@@ -2618,6 +2678,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Amand-Montrond",
       "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Saint-André-d'Huiriat",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -2746,8 +2811,23 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Martin-du-Mont",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Saint-Maur-des-Fossés",
       "region": "Val-de-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Maurice-de-Beynost",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Maurice-de-Gourdans",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -3031,6 +3111,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Thoissey",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Tillières",
       "region": "Maine-et-Loire",
       "country": "France"
@@ -3111,6 +3196,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Trévoux",
+      "region": "Ain",
+      "country": "France"
+    },
+    {
       "city": "Troarn",
       "region": "Calvados",
       "country": "France"
@@ -3173,6 +3263,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vallon-en-Sully",
       "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Valserhône",
+      "region": "Ain",
       "country": "France"
     },
     {
@@ -3343,6 +3438,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vire",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Viriat",
+      "region": "Ain",
       "country": "France"
     },
     {
