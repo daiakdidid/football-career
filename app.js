@@ -1245,9 +1245,9 @@ function isFffAccreditedTrainingCenter(clubName) {
 }
 
 function normalizeClubLookupName(value) {
-  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
-    .replace(/\\b(fc|afc|cf|sc)\\b/g, "").replace(/\\s+/g, " ").trim();
+    .replace(/\b(fc|afc|cf|sc)\b/g, "").replace(/\s+/g, " ").trim();
 }
 
 function findLeagueMembership(clubName, country) {
