@@ -1,9 +1,10 @@
 # Département 08 — Ardennes : audit du vivier de 20 clubs 2026-2027
 
-**État : consolidation corrective en cours ; validation finale après tests et publication.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
 **Base initiale :** PR [#85](https://github.com/daiakdidid/football-career/pull/85).  
-**Consolidation corrective :** remplacement de US Machault par OCPAM pour aligner le vivier intégré avec la liste de 20 clubs effectivement auditée.  
-**Contrôles finaux réussis :** Chromium sur la branche (run [53007121101](https://github.com/daiakdidid/football-career/actions/runs/53007121101)), Chromium sur `main` (run [53007255617](https://github.com/daiakdidid/football-career/actions/runs/53007255617)), déploiement Pages (run [53007255624](https://github.com/daiakdidid/football-career/actions/runs/53007255624)) et test du site public (run [53007327407](https://github.com/daiakdidid/football-career/actions/runs/53007327407)).  
+**Consolidation du vivier :** PR [#99](https://github.com/daiakdidid/football-career/pull/99), remplacement de US Machault par OCPAM pour aligner les données intégrées sur la liste auditée de 20 clubs.
+**Correction des seuils d'âge :** PR [#101](https://github.com/daiakdidid/football-career/pull/101), retrait des limites non vérifiées et conservation des minima confirmés pour l'AS de Mouzon (3 ans) et OCPAM (6 ans).  
+**Contrôles finaux réussis :** Chromium sur la branche (run [53011092693](https://github.com/daiakdidid/football-career/actions/runs/53011092693)), Chromium sur `main` (run [53011130870](https://github.com/daiakdidid/football-career/actions/runs/53011130870)), déploiement Pages (run [53011130962](https://github.com/daiakdidid/football-career/actions/runs/53011130962)) et test du site public (run [53011177137](https://github.com/daiakdidid/football-career/actions/runs/53011177137)).  
 **Périmètre :** 20 clubs distincts dans 20 communes de référence du département des Ardennes (08).
 
 ## Méthode et niveau de preuve
@@ -92,8 +93,10 @@ Le District des Ardennes confirme officiellement l'ouverture des engagements 202
 - [x] Les niveaux 2026-2027 sont distingués des informations historiques.
 - [x] Les catégories non documentées ne bloquent pas arbitrairement l'accès au vivier.
 - [x] Seuls les seuils minimums documentés sont imposés : 3 ans pour l'AS de Mouzon et 6 ans pour OCPAM ; aucun maximum de 18 ans non vérifié n'est appliqué.
-- [x] Test navigateur sur la branche de travail réussi.
-- [x] Pull request revue et fusionnée.
-- [x] Déploiement GitHub Pages et test du site publié réussis.
+- [x] Test navigateur sur la branche de travail réussi (PR #101, run 53011092693).
+- [x] Tests navigateur sur `main` réussis (run 53011130870).
+- [x] PR #99 (vivier) et PR #101 (seuils d'âge) fusionnées.
+- [x] Déploiement GitHub Pages réussi (run 53011130962).
+- [x] Test navigateur du site réellement publié réussi (run 53011177137).
 
 **Statut final : département 08 validé, intégré au jeu et vérifié sur le site publié.**
