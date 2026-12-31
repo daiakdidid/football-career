@@ -19,19 +19,19 @@ Le procès-verbal de l'Assemblée générale du District du 29 novembre 2024 app
 | 2 | Thiérache du Centre | Thiérache du Centre | La Capelle | A |
 | 3 | Marle | Marle S. | Marle | A |
 | 4 | Montcornet | Et.S. Montcornet | Montcornet | A |
-| 5 | Guignicourt | US Guignicourt | Guignicourt | A |
+| 5 | Guignicourt | U.S. Guignicourt | Guignicourt | A |
 | 6 | Chemin des Dames | Union Sportive du Chemin des Dames | Corbeny | A |
 | 7 | Buire Hirson Watigny | Buire Hirson Watigny | Buire | A |
 | 8 | Athies SS Laon | CSOM Athies SS/Laon | Athies-sous-Laon | A |
-| 9 | Bohain | RC Bohain | Bohain-en-Vermandois | B |
+| 9 | Bohain | R.C. Bohain | Bohain-en-Vermandois | B |
 | 10 | Olympique Saint-Quentin | O. St Quentin | Saint-Quentin | B |
-| 11 | Moy Aisne | Sainte AS Moy-de-l'Aisne | Moy-de-l'Aisne | B |
-| 12 | Brissy-Hamégicourt | US Brissy-Hamégicourt | Brissy-Hamégicourt | B |
+| 11 | Moy Aisne | Ste A.S. Moy de l'Aisne | Moy-de-l'Aisne | B |
+| 12 | Brissy-Hamégicourt | U.S. Brissy Hamegicourt | Brissy-Hamégicourt | B |
 | 13 | Arsenal Club | ABC Arsenal | Charmes | B |
-| 14 | Itancourt | Entente Itancourt-Neuville | Itancourt | B |
-| 15 | Ribemont | US Ribemont-Mézières FC | Ribemont | B |
-| 16 | 3 Châteaux | FC 3 Châteaux | Coucy-le-Château-Auffrique | B |
-| 17 | Chauny | US Chauny | Chauny | B |
+| 14 | Itancourt | E. Itancourt Neuville | Itancourt | B |
+| 15 | Ribemont | U.S. de Ribemont Mezieres FC | Ribemont | B |
+| 16 | 3 Châteaux | FC 3 Chateaux | Coucy-le-Château-Auffrique | B |
+| 17 | Chauny | U.S. Chauny | Chauny | B |
 | 18 | Vallée Ailette | US Vallée de l'Ailette | Chavignon | C |
 | 19 | Belleu | Union Sportive Belleu | Belleu | C |
 | 20 | BCV | BCV Football Club | Braine | C |
