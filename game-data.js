@@ -1531,7 +1531,7 @@ window.FOOTBALL_GAME_DATA = {
           officialName: "Rodez Aveyron Football",
           activity2026_27: "Ligue 2 · équipes U15 à U19 et formation 2026-2027",
           youthCompetition: "U15, U16, U17, U18 et U19",
-          locationSource: "https://rodezaveyronfootball.com/paul-lignon/",
+          locationSource: "https://rodezaveyronfootball.com/",
           locationSourceType: "official-home-stadium",
           locationNote: "Le siège et le centre d'entraînement du club sont à Onet-le-Château ; le stade résident Paul-Lignon est situé à Rodez. La commune de référence du jeu est le stade principal.",
           currentActivitySource: "https://thefootdata.com/en/clubs/rodez-aveyron-f",
