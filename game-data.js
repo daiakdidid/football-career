@@ -2142,13 +2142,14 @@ window.FOOTBALL_GAME_DATA = {
     },
     {
       city: "Démouville", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
-      clubs: ["FC Vital Demouville Cuverville"],
-      clubDetails: { "FC Vital Demouville Cuverville": {
-        officialName: "Football Club Vital Demouville Cuverville", city: "Démouville", districtGroup: "District du Calvados",
-        activity2026_27: "Senior D2.", seniorTeams2026_27: ["D2"],
-        locationSource: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", locationSourceType: "secondary",
-        currentActivitySource: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", currentActivitySourceType: "secondary",
-        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", source: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", sourceType: "secondary"
+      clubs: ["FC Vital ACDC"],
+      clubDetails: { "FC Vital ACDC": {
+        officialName: "FC Vital ACDC", city: "Démouville", districtGroup: "District du Calvados",
+        activity2026_27: "Équipes U13, U15 et U16 ; loisirs et vétérans. Aucune équipe senior masculine compétitive recensée.",
+        seniorTeams2026_27: [],
+        locationSource: "https://monpetitclub.fr/clubs/fc-vital-acdc-192206/", locationSourceType: "secondary",
+        currentActivitySource: "https://monpetitclub.fr/clubs/fc-vital-acdc-192206/", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://monpetitclub.fr/clubs/fc-vital-acdc-192206/", source: "https://monpetitclub.fr/clubs/fc-vital-acdc-192206/", sourceType: "secondary"
       } }
     },
     {
