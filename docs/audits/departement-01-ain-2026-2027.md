@@ -18,12 +18,12 @@ Les communes ci-dessous sont celles retenues dans les fiches du jeu. Les sources
 
 | Club | Commune principale du jeu | Niveau de source | Référence |
 |---|---|---|---|
-| Ain Sud | Saint-Maurice-de-Beynost | Secondaire FFF | https://www.sportcorico.com/clubs/ain-sud-f |
+| Ain Sud | Saint-Maurice-de-Beynost | Secondaire FFF | https://monpetitclub.fr/clubs/ain-sud-25312/ |
 | Ambérieu FC | Ambérieu-en-Bugey | Secondaire FFF | https://www.sportcorico.com/clubs/amberieu-fc |
 | AS Misérieux Trévoux | Trévoux (installations également à Misérieux) | Site officiel du club | https://asmt-foot.fr/presentation/ |
-| AS Montréal-la-Cluse | Montréal-la-Cluse | Secondaire FFF | https://www.sportcorico.com/clubs/a-s-de-montreal-la-cluse-football |
-| CS Belley | Belley | Secondaire FFF | https://www.sportcorico.com/clubs/club-sportif-de-belleysan-section-football |
-| Bourg Sud | Bourg-en-Bresse | Secondaire FFF | https://www.sportcorico.com/clubs/bourg-sud |
+| AS Montréal-la-Cluse | Montréal-la-Cluse | Secondaire FFF | https://monpetitclub.fr/clubs/as-montreal-la-cluse-3827/ |
+| CS Belley | Belley | Secondaire FFF | https://monpetitclub.fr/clubs/cs-belley-2181/ |
+| Bourg Sud | Bourg-en-Bresse | Secondaire FFF | https://monpetitclub.fr/clubs/bourg-sud-19846/ |
 | CS Viriat | Viriat | Site officiel du club | https://www.csviriat-foot.fr/club |
 | Dombes Bresse FC | Châtillon-sur-Chalaronne | Registre officiel | https://annuaire-entreprises.data.gouv.fr/entreprise/441346921 |
 | Entente Sportive Revermontoise | Saint-Martin-du-Mont | Registre officiel | https://annuaire-entreprises.data.gouv.fr/entreprise/entente-sportive-revermontoise-esr-779375831 |
