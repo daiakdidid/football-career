@@ -1024,10 +1024,10 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bar-sur-Seine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
-      clubs: ["Barrissoyes Champagne"],
+      city: "La Rivière-de-Corps", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Riviere de Corps FC"],
       clubDetails: {
-        "Barrissoyes Champagne": { city: "Bar-sur-Seine", officialName: "Barrissoyes Champagne", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+        "Riviere de Corps FC": { city: "La Rivière-de-Corps", officialName: "Riviere de Corps Football Club", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs/rivieres-de-corps-football-club", locationSourceType: "secondary-current-club-profile", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://www.sportcorico.com/clubs/rivieres-de-corps-football-club", youthCompetition: "U13 D3 poule D · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
       }
     },
     {
