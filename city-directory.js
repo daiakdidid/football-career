@@ -4513,6 +4513,17 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Gers",
       "country": "France"
     }
+,
+    {
+      "city": "Mérignac",
+      "region": "Gironde",
+      "country": "France"
+    },
+    {
+      "city": "Bruges",
+      "region": "Gironde",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
