@@ -1616,7 +1616,7 @@ window.FOOTBALL_GAME_DATA = {
           officialName: "F.C. Monasterien",
           affiliationNumber: "524089",
           activity2026_27: "Seniors R3/D2 · féminines D2 · U13 D1 (poule officielle District)",
-          youthCompetition: "U13 D1 selon le calendrier officiel District", U15 et U17",
+          youthCompetition: "U13 D1 selon le calendrier officiel du District ; U15 et U17",
           locationSource: "https://thefootdata.com/en/clubs/fc-monasterien",
           locationSourceType: "secondary-fff-club-register",
           locationNote: "",
@@ -1727,12 +1727,13 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Saint-Geniez-d'Olt", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      city: "Saint-Geniez-d'Olt-et-d'Aubrac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
       clubs: ["AS de St Geniez d'Olt"],
       clubDetails: {
         "AS de St Geniez d'Olt": {
-          city: "Saint-Geniez-d'Olt",
+          city: "Saint-Geniez-d'Olt-et-d'Aubrac",
           officialName: "A.S. De St Geniez D'Olt",
+          locationNote: "Le club conserve le nom historique Saint-Geniez-d'Olt ; la commune actuelle est Saint-Geniez-d'Olt-et-d'Aubrac (code INSEE 12224)."
           affiliationNumber: "520604",
           activity2026_27: "Seniors D1/D4 · féminines D2 · U13 D2 et équipes jeunes 2026-2027",
           youthCompetition: "U13 D2 et autres équipes jeunes",
@@ -1755,7 +1756,7 @@ window.FOOTBALL_GAME_DATA = {
           officialName: "U.S. Espalionnaise",
           affiliationNumber: "506080",
           activity2026_27: "Seniors D1/D3 · U15 D2 · deux équipes U13 2026-2027",
-          youthCompetition: "U15 D2 et deux équipes U13",
+          youthCompetition: "U15 D2 ; parcours U13 via le groupement Espalion/Bozouls, non compté comme club autonome",
           locationSource: "https://thefootdata.com/en/clubs/us-espalionnaise",
           locationSourceType: "secondary-fff-club-register",
           locationNote: "",
