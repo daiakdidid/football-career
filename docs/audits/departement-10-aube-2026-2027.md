@@ -82,8 +82,8 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - [x] Tests navigateur sur la branche de restauration réussis (Actions run 53009853868).
 - [x] Vivier initial fusionné dans `main` (PR #95, commit `90f08a70f2e720ed4b8787b6af48da4d1023993b`).
 - [x] Correctif des seuils d'âge fusionné dans `main` (PR #97, commit `9a55ece27b896e54a0dfd330ead87fccc9f8b3e4`).
-- [x] Tests navigateur sur `main` réussis (Actions run 53010613304).
-- [x] Déploiement GitHub Pages réussi après le correctif (Actions run 53010613475).
-- [x] Test navigateur du site réellement publié réussi (Actions run 53010660861).
+- [x] Tests navigateur sur `main` réussis (Actions run 53023537140).
+- [x] Déploiement GitHub Pages réussi (Actions run 53023537136).
+- [x] Test navigateur du site réellement publié réussi (Actions run 53023586739).
 
-**Statut final : validé, intégré dans `main` et vérifié sur le site publié.****Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : département 10 validé, intégré dans `main` et vérifié sur le site publié.**
