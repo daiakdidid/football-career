@@ -3474,7 +3474,107 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuydcoote",
       "region": "Nord",
       "country": "France"
-    }
+    },
+    {
+      "city": "Sarras",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Aubenas",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Veyras",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Didier-sous-Aubenas",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Le Cheylard",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Lalevade-d'Ardèche",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Satillieu",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Mauves",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Lamastre",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Boulieu-lès-Annonay",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Charmes-sur-Rhône",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Davézieux",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Rochemaure",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Bourg-Saint-Andéol",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Vinezac",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Jean-de-Muzols",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "La Voulte-sur-Rhône",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Étables",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Villeneuve-de-Berg",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Cornas",
+      "region": "Ardèche",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
