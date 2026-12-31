@@ -87,7 +87,7 @@ Les bulletins officiels de la Commission Sportive Jeunes mentionnent des rencont
 | Essor Bresse Saône | U17 | Bulletin du 17 décembre 2026 : forfait U17 D3 poule F, équipe explicitement engagée |
 | FC Veyle Saône | U17, U20 | Bulletin du 29 octobre 2026 : rencontres U17 D2 et U20 poule B |
 | Oyonnax Plastics Vallée FC | U17 | Bulletin du 17 décembre 2026 : accord sur une rencontre U17 D2 |
-| Valserhône Foot | U15, U17 | Bulletins des 5 et 29 octobre 2026 : rencontres U15 D2 et U17 D2 |
+| Valserhône Foot | U15, U17 | Bulletin du 19 novembre 2026 : rencontre U15 ; bulletin du 29 octobre 2026 : rencontre U17 D2 |
 | AS Attignat | U20 | Bulletin du 19 novembre 2026 : modification d'horaire d'une rencontre U20 |
 
 Les clubs absents de ce tableau n'ont pas de preuve U15/U17/U20 retenue dans les bulletins examinés. Cela signifie « non documenté dans les pièces examinées », et non « catégorie inexistante ».
