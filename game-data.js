@@ -4942,143 +4942,524 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Brest", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS BRESTOISE"],
+    {
+      city: "Gouesnou", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["F.C. GOUESNOU"],
       clubDetails: {
-        "AS BRESTOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "F.C. GOUESNOU": {
+          officialName: "F.C. Gouesnou",
+          city: "Gouesnou",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/fc-gouesnou?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-gouesnou?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-gouesnou?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-gouesnou?saison=2026"
+        }
       }
     },
     {
-      city: "Carhaix-Plouguer", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["DERNIERES CARTOUCHES CARHAIX"],
+      city: "Lampaul-Plouarzel", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["F.C. LAMPAULAIS"],
       clubDetails: {
-        "DERNIERES CARTOUCHES CARHAIX": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "F.C. LAMPAULAIS": {
+          officialName: "F.C. Lampaulais",
+          city: "Lampaul-Plouarzel",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/fc-lampaulais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-lampaulais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-lampaulais?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-lampaulais?saison=2026"
+        }
       }
     },
     {
-      city: "Châteaulin", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["CHATEAULIN FC"],
+      city: "Logonna-Daoulas", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["F. A. DE LA RADE LOGONNA DAOULAS"],
       clubDetails: {
-        "CHATEAULIN FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "F. A. DE LA RADE LOGONNA DAOULAS": {
+          officialName: "F. A. De La Rade Logonna Daoulas",
+          city: "Logonna-Daoulas",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/f-a-de-la-rade-logonna-daoulas?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/f-a-de-la-rade-logonna-daoulas?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/f-a-de-la-rade-logonna-daoulas?saison=2026",
+          source: "https://thefootdata.com/clubs/f-a-de-la-rade-logonna-daoulas?saison=2026"
+        }
       }
     },
     {
-      city: "Concarneau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["US CONCARNEAU"],
+      city: "Landéda", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["A.S. LANDEDA"],
       clubDetails: {
-        "US CONCARNEAU": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "A.S. LANDEDA": {
+          officialName: "A.S. Landeda",
+          city: "Landéda",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/as-landeda?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-landeda?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-landeda?saison=2026",
+          source: "https://thefootdata.com/clubs/as-landeda?saison=2026"
+        }
       }
     },
     {
-      city: "Douarnenez", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["STELLA MARIS DE DOUARNENEZ"],
+      city: "Plougasnou", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["ET. TREGOROISE DE PLOUGASNOU"],
       clubDetails: {
-        "STELLA MARIS DE DOUARNENEZ": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "ET. TREGOROISE DE PLOUGASNOU": {
+          officialName: "Et. Tregoroise De Plougasnou",
+          city: "Plougasnou",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/et-tregoroise-de-plougasnou?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/et-tregoroise-de-plougasnou?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/et-tregoroise-de-plougasnou?saison=2026",
+          source: "https://thefootdata.com/clubs/et-tregoroise-de-plougasnou?saison=2026"
+        }
       }
     },
     {
-      city: "Ergué-Gabéric", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["PAOTRED DISPOUNT ERGUE GABERIC"],
+      city: "Plouigneau", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["U.S. PLOUIGNEAU"],
       clubDetails: {
-        "PAOTRED DISPOUNT ERGUE GABERIC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "U.S. PLOUIGNEAU": {
+          officialName: "U.S. Plouigneau",
+          city: "Plouigneau",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/us-plouigneau?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-plouigneau?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-plouigneau?saison=2026",
+          source: "https://thefootdata.com/clubs/us-plouigneau?saison=2026"
+        }
       }
     },
     {
-      city: "Guipavas", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["GARS DU REUN FOOTBALL GUIPAVAS"],
+      city: "Santec", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["A.S. SANTEC"],
       clubDetails: {
-        "GARS DU REUN FOOTBALL GUIPAVAS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "A.S. SANTEC": {
+          officialName: "A.S. Santec",
+          city: "Santec",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/as-santec?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/as-santec?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/as-santec?saison=2026",
+          source: "https://thefootdata.com/clubs/as-santec?saison=2026"
+        }
       }
     },
     {
-      city: "Landivisiau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LANDI FC"],
+      city: "Spézet", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["PAPILLONS BLEUS DE SPEZET"],
       clubDetails: {
-        "LANDI FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "PAPILLONS BLEUS DE SPEZET": {
+          officialName: "Papillons Bleus De Spezet",
+          city: "Spézet",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/papillons-bleus-de-spezet?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/papillons-bleus-de-spezet?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/papillons-bleus-de-spezet?saison=2026",
+          source: "https://thefootdata.com/clubs/papillons-bleus-de-spezet?saison=2026"
+        }
       }
     },
     {
-      city: "Landerneau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["LANDERNEAU FC"],
+      city: "Landeleau", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["U.S. LANDELEAUSIENNE"],
       clubDetails: {
-        "LANDERNEAU FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "U.S. LANDELEAUSIENNE": {
+          officialName: "U.S. Landeleausienne",
+          city: "Landeleau",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/us-landeleausienne?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-landeleausienne?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-landeleausienne?saison=2026",
+          source: "https://thefootdata.com/clubs/us-landeleausienne?saison=2026"
+        }
       }
     },
     {
-      city: "Le Folgoët", region: "Bretagne", country: "France", clubsPrecision: "city",
+      city: "Pleyber-Christ", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["ET.S. PLEYBER CHRIST"],
+      clubDetails: {
+        "ET.S. PLEYBER CHRIST": {
+          officialName: "Et.S. Pleyber Christ",
+          city: "Pleyber-Christ",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/ets-pleyber-christ?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ets-pleyber-christ?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ets-pleyber-christ?saison=2026",
+          source: "https://thefootdata.com/clubs/ets-pleyber-christ?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Carantec", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["ENT.S. CARANTEC HENVIC"],
+      clubDetails: {
+        "ENT.S. CARANTEC HENVIC": {
+          officialName: "Ent.S. Carantec Henvic",
+          city: "Carantec",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/ents-carantec-henvic?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ents-carantec-henvic?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ents-carantec-henvic?saison=2026",
+          source: "https://thefootdata.com/clubs/ents-carantec-henvic?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Le Folgoët", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
       clubs: ["CHEVALIERS NOTRE DAME LE FOLGOET"],
       clubDetails: {
-        "CHEVALIERS NOTRE DAME LE FOLGOET": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "CHEVALIERS NOTRE DAME LE FOLGOET": {
+          officialName: "Chevaliers Notre Dame Le Folgoet",
+          city: "Le Folgoët",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/chevaliers-notre-dame-le-folgoet?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/chevaliers-notre-dame-le-folgoet?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/chevaliers-notre-dame-le-folgoet?saison=2026",
+          source: "https://thefootdata.com/clubs/chevaliers-notre-dame-le-folgoet?saison=2026"
+        }
       }
     },
     {
-      city: "Melgven", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AS MELGVEN"],
+      city: "Ploudalmézeau", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["ARZELLIZ PLOUDALMEZEAU"],
       clubDetails: {
-        "AS MELGVEN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "ARZELLIZ PLOUDALMEZEAU": {
+          officialName: "Arzelliz Ploudalmezeau",
+          city: "Ploudalmézeau",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/arzelliz-ploudalmezeau?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/arzelliz-ploudalmezeau?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/arzelliz-ploudalmezeau?saison=2026",
+          source: "https://thefootdata.com/clubs/arzelliz-ploudalmezeau?saison=2026"
+        }
       }
     },
     {
-      city: "Morlaix", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["SC MORLAIX"],
+      city: "Milizac-Guipronvel", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["LA ST PIERRE DE MILIZAC"],
       clubDetails: {
-        "SC MORLAIX": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "LA ST PIERRE DE MILIZAC": {
+          officialName: "La St Pierre De Milizac",
+          city: "Milizac-Guipronvel",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Départemental 1 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Départemental 1 (équipe 3)",
+          locationSource: "https://thefootdata.com/clubs/la-st-pierre-de-milizac?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/la-st-pierre-de-milizac?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/la-st-pierre-de-milizac?saison=2026",
+          source: "https://thefootdata.com/clubs/la-st-pierre-de-milizac?saison=2026"
+        }
       }
     },
     {
-      city: "Pont-l'Abbé", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["FC PONT L'ABBE"],
+      city: "Plougastel-Daoulas", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["PLOUGASTEL F.C."],
       clubDetails: {
-        "FC PONT L'ABBE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "PLOUGASTEL F.C.": {
+          officialName: "Plougastel F.C.",
+          city: "Plougastel-Daoulas",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/clubs/plougastel-f-c?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/plougastel-f-c?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/plougastel-f-c?saison=2026",
+          source: "https://thefootdata.com/clubs/plougastel-f-c?saison=2026"
+        }
       }
     },
     {
-      city: "Plouzévédé", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["HAUT LEON FOOTBALL CLUB PLOUGAR"],
+      city: "Plougonvelin", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["U.S. PLOUGONVELIN"],
       clubDetails: {
-        "HAUT LEON FOOTBALL CLUB PLOUGAR": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "U.S. PLOUGONVELIN": {
+          officialName: "U.S. Plougonvelin",
+          city: "Plougonvelin",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/us-plougonvelin?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/us-plougonvelin?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/us-plougonvelin?saison=2026",
+          source: "https://thefootdata.com/clubs/us-plougonvelin?saison=2026"
+        }
       }
     },
     {
-      city: "Plouguerneau", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["ESPE PLOUGUERNEAU"],
+      city: "Plogastel-Saint-Germain", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["J.S. PLOGASTEL"],
       clubDetails: {
-        "ESPE PLOUGUERNEAU": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "J.S. PLOGASTEL": {
+          officialName: "J.S. Plogastel",
+          city: "Plogastel-Saint-Germain",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/js-plogastel?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/js-plogastel?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/js-plogastel?saison=2026",
+          source: "https://thefootdata.com/clubs/js-plogastel?saison=2026"
+        }
       }
     },
     {
-      city: "Plouzané", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["PLOUZANE ATHLETIC CF"],
+      city: "La Forêt-Fouesnant", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["C.A. FORESTOIS"],
       clubDetails: {
-        "PLOUZANE ATHLETIC CF": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "C.A. FORESTOIS": {
+          officialName: "C.A. Forestois",
+          city: "La Forêt-Fouesnant",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/ca-forestois?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ca-forestois?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ca-forestois?saison=2026",
+          source: "https://thefootdata.com/clubs/ca-forestois?saison=2026"
+        }
       }
     },
     {
-      city: "Plouvorn", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["AVT G PLOUVORN"],
+      city: "Rosporden", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["F.C. ROSPORDEN"],
       clubDetails: {
-        "AVT G PLOUVORN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "F.C. ROSPORDEN": {
+          officialName: "F.C. Rosporden",
+          city: "Rosporden",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/fc-rosporden?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/fc-rosporden?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/fc-rosporden?saison=2026",
+          source: "https://thefootdata.com/clubs/fc-rosporden?saison=2026"
+        }
       }
     },
     {
-      city: "Quimper", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["QUIMPER KERFEUNTEUN FC"],
+      city: "Beuzec-Cap-Sizun", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
+      clubs: ["ET.S. BEUZECOISE"],
       clubDetails: {
-        "QUIMPER KERFEUNTEUN FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Quimperlé", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["STADE QUIMPERLOIS"],
-      clubDetails: {
-        "STADE QUIMPERLOIS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Renan", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["EN AVT DE ST RENAN"],
-      clubDetails: {
-        "EN AVT DE ST RENAN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+        "ET.S. BEUZECOISE": {
+          officialName: "Et.S. Beuzecoise",
+          city: "Beuzec-Cap-Sizun",
+          districtGroup: "District Finistère",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/clubs/ets-beuzecoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/clubs/ets-beuzecoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://foot29.fff.fr/wp-content/uploads/sites/94/2026/07/Groupes-D1-2026-2027.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://foot29.fff.fr/simple/groupes-d1-d2-saison-2026-2027/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/29-finistere",
+          officialCommuneSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/clubs/ets-beuzecoise?saison=2026",
+          source: "https://thefootdata.com/clubs/ets-beuzecoise?saison=2026"
+        }
       }
     },
     {
