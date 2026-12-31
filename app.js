@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.5";
+const APP_VERSION = "0.8.6";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -1262,7 +1262,22 @@ function findLeagueMembership(clubName, country) {
     "stade rennais fc": "Stade Rennais",
     "stade brestois": "Stade Brestois 29",
     "montpellier herault sc": "Montpellier HSC",
-    "as saint etienne": "AS Saint-Étienne"
+    "as saint etienne": "AS Saint-Étienne",
+    "man utd": "Manchester United",
+    "man united": "Manchester United",
+    "man city": "Manchester City",
+    "spurs": "Tottenham Hotspur",
+    "wolves": "Wolverhampton Wanderers",
+    "bayern": "FC Bayern München",
+    "bayern munich": "FC Bayern München",
+    "bvb": "Borussia Dortmund",
+    "inter milan": "Inter",
+    "internazionale": "Inter",
+    "ac milan": "Milan",
+    "barca": "FC Barcelona",
+    "barcelona": "FC Barcelona",
+    "atleti": "Atlético de Madrid",
+    "atletico madrid": "Atlético de Madrid"
   };
   const rawName = String(clubName || "").trim();
   const canonicalName = aliases[rawName.toLowerCase()] || rawName;
@@ -1668,7 +1683,9 @@ function getSeniorCompetitionLabel(club) {
   if (!club) return "Niveau senior non référencé";
   const competition = typeof club.seniorCompetition === "string" ? club.seniorCompetition.trim() : "";
   if (competition) return competition;
-  const league = club.leagueInfo || findLeagueMembership(club.name, club.country);
+  // Le référentiel saisonnier du jeu est prioritaire sur une ancienne leagueInfo
+  // éventuellement conservée dans une sauvegarde ou un objet de recrutement.
+  const league = findLeagueMembership(club.name, club.country) || club.leagueInfo;
   if (league?.division) return league.division;
   if (league?.name) return league.name;
   if (club.professional || club.type === "professional") return "Club professionnel · division non référencée";
