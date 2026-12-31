@@ -4081,8 +4081,57 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Soursac",
       "region": "Corrèze",
       "country": "France"
+    },
+    {
+      "city": "Bussière-Dunoise",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Peyrat-la-Nonière",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Chénérailles",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Boussac",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Évaux-les-Bains",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Mérinchal",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Sardent",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Silvain-Montaigut",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Sébastien",
+      "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Agnant-de-Versillat",
+      "region": "Creuse",
+      "country": "France"
     }
-
   ],
   "Angleterre": [
     {
@@ -5594,56 +5643,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Caserta",
       "country": "Italie"
     }
-    {
-      "city": "Bussière-Dunoise",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Peyrat-la-Nonière",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Chénérailles",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Boussac",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Évaux-les-Bains",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Mérinchal",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Sardent",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Silvain-Montaigut",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Sébastien",
-      "region": "Creuse",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Agnant-de-Versillat",
-      "region": "Creuse",
-      "country": "France"
-    },
   ],
   "Allemagne": [
     {
