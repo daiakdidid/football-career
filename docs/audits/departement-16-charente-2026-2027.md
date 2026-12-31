@@ -15,7 +15,7 @@ Aucune limite d'âge artificielle n'est ajoutée à partir d'une simple présenc
 | Club intégré | Commune de référence | Activité 2026-2027 attestée |
 |---|---|---|
 | AS St Yrieix 16 | Saint-Yrieix-sur-Charente | U13 départemental |
-| FC La Roche-Rivières | La Rochefoucauld | U13 départemental |
+| FC La Roche-Rivières | La Rochefoucauld-en-Angoumois-en-Angoumois | U13 départemental |
 | JS Angoulême Basseau | Angoulême | U13 départemental |
 | JA Bel-Air | Angoulême | U13 départemental |
 | CS Angoulême Leroy | Angoulême | U13 départemental |
@@ -31,18 +31,18 @@ Aucune limite d'âge artificielle n'est ajoutée à partir d'une simple présenc
 | AL St-Brice 16 | Saint-Brice | U13 départemental |
 | CS Saint-Michel | Saint-Michel | U13 départemental |
 | US Abzac | Abzac | Seniors D3 et D4 |
-| JS Exideuil | Exideuil | Seniors D3 et D4 |
-| US Etagnac | Étagnac | Seniors D3 et Critérium à 7 |
+| JS Exideuil-sur-Vienne | Exideuil-sur-Vienne-sur-Vienne | Seniors D3 et D4 |
+| US Étagnac | Étagnac | Seniors D3 et Critérium à 7 |
 | SC Agris | Agris | Seniors D3 et D4, féminines et jeunes |
 
-**Bilan géographique :** 20 clubs distincts dans 17 communes. Angoulême et Soyaux accueillent plusieurs clubs distincts. Les 17 communes sont enregistrées dans le répertoire des villes, dont les quatre nouvelles entrées Abzac, Agris, Étagnac et Exideuil.
+**Bilan géographique :** 20 clubs distincts dans 17 communes. Angoulême et Soyaux accueillent plusieurs clubs distincts. Les 17 communes sont enregistrées dans le répertoire des villes, dont les quatre nouvelles entrées Abzac, Agris, Étagnac et Exideuil-sur-Vienne.
 
 ## Sources officielles
 
 1. **District de Football de la Charente — bilan U13** (18 juillet 2026) : confirme l'organisation et l'activité des compétitions U13 départementales.  
    https://foot16.fff.fr/simple/bilan-chez-les-jeunes-u13/
 
-2. **District de Football de la Charente — D3, formations fanion** (18 août 2026) : cite explicitement US Abzac, JS Exideuil, US Étagnac et SC Agris parmi les formations fanion engagées en D3.  
+2. **District de Football de la Charente — D3, formations fanion** (18 août 2026) : cite explicitement US Abzac, JS Exideuil-sur-Vienne, US Étagnac et SC Agris parmi les formations fanion engagées en D3.  
    https://foot16.fff.fr/simple/page/14/
 
 3. **District de Football de la Charente — publication officielle des poules seniors 2026-2027** (13 août 2026).  
@@ -53,12 +53,17 @@ Aucune limite d'âge artificielle n'est ajoutée à partir d'une simple présenc
 
 ## Sources secondaires et contrôle d'implantation
 
-Le répertoire TheFootData du District de la Charente présente 116 clubs, dont 114 engagés cette saison ou la précédente, et associe chaque club à une commune. Il sert à vérifier les noms et implantations ; il est explicitement traité comme source secondaire, non comme source officielle FFF.  
+Le répertoire TheFootData du District de la Charente présente 116 clubs, dont 114 engagés cette saison ou la précédente, et associe chaque club à une commune. Il sert à vérifier les noms et implantations ; il est explicitement traité comme source secondaire, non comme source officielle FFF. Les libellés administratifs des communes fusionnées ou renommées sont contrôlés avec le Code officiel géographique de l'INSEE.  
 https://thefootdata.com/en/districts/charente
+
+Références administratives officielles INSEE :
+- La Rochefoucauld-en-Angoumois (commune nouvelle depuis 2019) : https://www.insee.fr/fr/metadonnees/geographie/commune/16281-la-rochefoucauld-en-angoumois
+- Exideuil-sur-Vienne : https://www.insee.fr/fr/metadonnees/geographie/commune/16134-exideuil-sur-vienne
+- Étagnac : https://www.insee.fr/fr/metadonnees/geographie/commune/16132-etagnac
 
 Fiches individuelles consultées pour les quatre clubs ajoutés :
 - US Abzac : https://thefootdata.com/en/clubs/us-dabzac
-- JS Exideuil : https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil
+- JS Exideuil-sur-Vienne : https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil
 - US Étagnac : https://thefootdata.com/en/clubs/us-etagnac
 - SC Agris : https://thefootdata.com/en/clubs/sporting-club-agris
 
