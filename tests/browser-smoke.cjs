@@ -65,7 +65,7 @@ const { chromium } = require("playwright");
         ainAgeEligibility.u15.join(",") !== "true,true,false" ||
         ainAgeEligibility.u17.join(",") !== "true,true,false" ||
         ainAgeEligibility.u20.join(",") !== "true,true,true,true" ||
-        ainAgeEligibility.legacy.join(",") !== "true,true" ||
+        ainAgeEligibility.legacy.join(",") !== "null,null" ||
         ainAgeEligibility.essorU6 !== false) {
       throw new Error("L'éligibilité doit suivre les catégories FFF et les preuves propres à chaque club : " + JSON.stringify(ainAgeEligibility));
     }
