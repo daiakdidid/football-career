@@ -19,29 +19,32 @@ https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-202
 
 La source recense les catégories U7, U9, U11 et U13 et leurs responsables. La synthèse ci-dessous décrit uniquement les catégories pour lesquelles un responsable est explicitement listé.
 
-| Club référencé dans le jeu | Libellé retrouvé dans le document | Catégories avec responsable listé | Observation |
-|---|---|---|---|
-| Ain Sud | AIN SUD | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Ambérieu FC | AMBERIEU FC | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| AS Misérieux Trévoux | MISERIEUX TREVOUX | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| AS Montréal-la-Cluse | MONTREAL | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| CS Belley | BELLEY CS | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Bourg Sud | BOURG SUD | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| CS Viriat | VIRIAT | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Dombes Bresse FC | DOMBES BRESSE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Entente Sportive Revermontoise | ST MARTIN DU MONT | U7, U9, U11, U13 | Correspondance de libellé à confirmer avec l'identité fédérale exacte de l'entente |
-| Entente Val de Saône | THOISSEY | U7, U9, U11, U13 | Correspondance de libellé à confirmer avec l'identité fédérale exacte de l'entente |
-| ESB Marboz | MARBOZ | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Essor Bresse Saône | ESSOR BRESSE SAONE | U9, U11, U13 F, U13 | Aucune ligne U7 dans le tableau consulté ; ne pas en déduire une absence d'accueil |
-| FC Plaine Tonique | PLAINE TONIQUE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| FC Saint-Maurice-de-Gourdans | ST MAURICE DE GOURDANS | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| FC Veyle Saône | VEYLE SAONE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Football Bourg-en-Bresse Péronnas 01 | BOURG EN BRESSE PERONNAS 01 | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Oyonnax Plastics Vallée FC | PLASTICS VALLEE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| US Replonges | REPLONGES | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| Valserhône Foot | VALSERHONE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| AS Attignat | ATTIGNAT | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
+| Club du jeu | Libellé officiel retrouvé | Catégories avec responsable listé |
+|---|---|---|
+| Ain Sud | AIN SUD | U7, U9, U11, U13 |
+| Ambérieu FC | AMBERIEU FC | U7, U9, U11, U13 |
+| AS Misérieux Trévoux | MISERIEUX TREVOUX | U7, U9, U11, U13 |
+| AS Montréal-la-Cluse | MONTREAL | U7, U9, U11, U13 |
+| CS Belley | BELLEY CS | U7, U9, U11, U13 |
+| Bourg Sud | BOURG SUD | U7, U9, U11, U13 |
+| CS Viriat | VIRIAT | U7, U9, U11, U13 |
+| Dombes Bresse FC | DOMBES BRESSE | U7, U9, U11, U13 |
+| Entente Sportive Revermontoise | ST MARTIN DU MONT | U7, U9, U11, U13 |
+| Entente Val de Saône | THOISSEY | U7, U9, U11, U13 |
+| ESB Marboz | MARBOZ | U7, U9, U11, U13 |
+| Essor Bresse Saône | ESSOR BRESSE SAONE | U9, U11, U13 F, U13 — aucune ligne U7 dans le document |
+| FC Plaine Tonique | PLAINE TONIQUE | U7, U9, U11, U13 |
+| FC Saint-Maurice-de-Gourdans | ST MAURICE DE GOURDANS | U7, U9, U11, U13 |
+| FC Veyle Saône | VEYLE SAONE | U7, U9, U11, U13 |
+| Football Bourg-en-Bresse Péronnas 01 | BOURG EN BRESSE PERONNAS 01 | U7, U9, U11, U13 |
+| Oyonnax Plastics Vallée FC | PLASTICS VALLEE | U7, U9, U11, U13 |
+| US Replonges | REPLO​NGES | U7, U9, U11, U13 |
+| Valserhône Foot | VALSERHONE | U7, U9, U11, U13 |
+| AS Attignat | ATTIGNAT | U7, U9, U11, U13 |
 
+**Interprétation correcte :** ce PDF recense les responsables et leurs coordonnées, pas les effectifs, les places disponibles ni une garantie d'inscription. Le code du jeu utilise ces groupes comme preuve qu'un interlocuteur de catégorie est déclaré par le District ; l'écran ne doit pas présenter cette preuve comme une confirmation de place ou d'inscription individuelle.
+
+Le District précise que les lignes bleues correspondent à des coordonnées mises à jour. Une ligne blanche n'est pas une preuve d'absence de catégorie. La ligne U7 d'Essor Bresse Saône n'apparaît pas dans ce document ; le jeu ne propose donc pas ce club à l'âge U6/U7 sur la seule base de ce fichier.
 ## Preuves d'engagement en compétition
 
 ### U13 — preuve officielle identifiée
@@ -60,29 +63,30 @@ La publication est intitulée « proposition de niveaux » et demande aux clubs 
 
 ### U15, U17 et U20 — preuves partielles d'engagement
 
-Les bulletins officiels de la Commission Sportive Jeunes apportent des preuves de rencontres réellement programmées ou modifiées pendant la saison 2026-2027. Ils ne constituent pas une liste exhaustive, mais confirment les clubs explicitement cités :
+Les bulletins de la Commission Sportive Jeunes apportent des preuves de rencontres réellement programmées ou modifiées pendant la saison 2026-2027. Le tableau ci-dessous reprend uniquement les catégories inscrites dans les données du jeu et couvertes par les pièces identifiées :
 
-| Catégorie | Clubs parmi les 20 fiches Ain cités | Nature de la preuve |
+| Club | Catégories de compétition documentées | Source du bulletin |
 |---|---|---|
-| U15 | Belley CS, Valserhône Foot | Rencontres/traitements de compétition cités respectivement dans les bulletins des 27 octobre et 17 novembre 2026 |
-| U17 | Belley CS, Dombes Bresse FC, Veyle Saône FC | Rencontres reprogrammées mentionnées dans le bulletin du 27 octobre 2026 |
-| U17 | ESB Marboz, Entente Val de Saône (Thoissey) | Engagements/rencontres mentionnés dans le bulletin du 3 novembre 2026 |\n| U17 | Bourg Sud, Oyonnax PVFC | Modifications de rencontres U17 mentionnées dans le bulletin du 15 décembre 2026 |
-| U20 | Viriat CS, Dombes Bresse FC, Veyle Saône FC | Rencontres de poules mentionnées dans le bulletin du 27 octobre 2026 |
-| U20 | Attignat AS | Demande de modification d'horaire d'une rencontre de poule A mentionnée le 17 novembre 2026 |
+| CS Belley | U15, U17 | 27 octobre 2026 |
+| Bourg Sud | U17 | 15 décembre 2026 |
+| CS Viriat | U20 | 27 octobre 2026 |
+| Dombes Bresse FC | U17, U20 | 27 octobre 2026 |
+| Entente Val de Saône (Thoissey) | U17 | 3 novembre 2026 |
+| ESB Marboz | U17 | 3 novembre 2026 |
+| FC Veyle Saône | U17, U20 | 27 octobre 2026 |
+| Oyonnax Plastics Vallée FC | U17 | 15 décembre 2026 |
+| Valserhône Foot | U15 | 17 novembre 2026 |
+| AS Attignat | U20 | 17 novembre 2026 |
 
 Sources officielles :
-- Bulletin officiel du 29 octobre 2026, réunion du 27 octobre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf\n- Bulletin officiel du 5 novembre 2026, réunion du 3 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
-- Bulletin officiel n°19 du 19 novembre 2026, réunion du 17 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
-- Bulletin officiel n°23 du 17 décembre 2026, réunion du 15 décembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
+- Bulletin officiel du 29 octobre 2026, réunion du 27 octobre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+- Bulletin officiel du 5 novembre 2026, réunion du 3 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
+- Bulletin officiel du 19 novembre 2026, réunion du 17 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
+- Bulletin officiel du 17 décembre 2026, réunion du 15 décembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
 
-Le règlement officiel 2026-2027 distingue les catégories et âges admissibles en compétition :
-- U15 : joueurs U14 et U15 ;
-- U17 : joueurs U16 et U17 ;
-- U20 : joueurs U18, U19 et U20.
+Le règlement officiel 2026-2027 distingue les catégories et âges admissibles : U15 pour U14/U15, U17 pour U16/U17 et U20 pour U18/U19/U20. Le code applique ces correspondances sans étendre une équipe U15 à U16, ni une équipe U17 à U18.
 
-Règlement : https://ain.fff.fr/wp-content/uploads/sites/7/2026/10/REGLEMENT-CHAMPIONNAT-DES-U15-U17-et-U20.pdf
-
-Le rapprochement des 20 clubs reste incomplet : les bulletins ci-dessus ne couvrent pas tous les clubs ni toutes les catégories. Aucun âge U15 à U20 ne doit être ajouté automatiquement aux fiches club sur la seule base du règlement ou d'une mention concernant un autre club.
+Ces pièces sont des preuves de calendrier ou de traitement de rencontres pour les équipes explicitement citées. Elles ne constituent pas une liste exhaustive de tous les clubs engagés du District. Les clubs non présents restent non documentés pour ces catégories, pas réputés dépourvus de section.
 
 ## Référentiel officiel des âges — saison 2026-2027
 
