@@ -292,3 +292,17 @@ La correction est désormais implémentée dans la branche `audit/ain-youth-cate
 - [ ] Ne déclarer le département validé qu'après réussite de tous les contrôles.
 
 **Décision à ce stade : département 01 toujours en cours. Aucun feu vert pour passer au département 02.**
+
+### Contrôle complémentaire — inscriptions à la Coupe de l'Ain Futsal U13/U15/U18
+
+Le Bulletin officiel n°23 du 17 décembre 2026 publie une répartition nominative des équipes inscrites à la Coupe de l'Ain Futsal 2026, avec les créneaux U13, U15 et U18. La table identifie notamment ESB Marboz, CS Viriat, CS Belley, Bourg Sud, Ambérieu FC, Entente Sportive Revermontoise, Plastics Vallée FC et Essor Bresse Saône. Elle apporte une preuve officielle d'inscription à une compétition futsal ponctuelle pour les catégories et clubs cochés dans le tableau.
+
+**Limite de portée :** cette inscription à une coupe futsal ne prouve pas à elle seule l'engagement dans le championnat extérieur U13, U15, U17 ou U20, ni une disponibilité d'accueil en club. Elle est conservée comme corroboration d'activité événementielle, sans être convertie en competitionEvidence du championnat régulier et sans élargir automatiquement l'éligibilité des âges.
+
+Source primaire : Bulletin officiel du District de l'Ain n°23 du 17 décembre 2026, Commission Technique Jeunes, « Coupe de l'Ain Futsal U13-U15-U18 », tableau des inscriptions, pages 17-18 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf#page=17
+
+### Contrôle des plateaux U7/U9/U11 — pièces de suivi de décembre 2026
+
+Le même bulletin indique des feuilles de plateau manquantes pour des équipes U11 de Bourg Sud (plusieurs poules), US Culoz Grand Colombier et pour des équipes U9 et U7 de clubs nommés. Ces mentions confirment l'existence de participations ou de feuilles de suivi pour les équipes expressément citées, mais ne constituent pas une liste exhaustive des clubs engagés. Le document rappelle aussi les possibilités d'ajout ou de retrait d'équipes avant la reprise de la troisième phase le 30 janvier 2027.
+
+**Limite de portée :** les lignes relatives aux feuilles manquantes ne doivent pas être interprétées comme l'ensemble des engagements U7/U9/U11 du département. Elles sont utilisées comme preuves ponctuelles uniquement pour les équipes explicitement nommées.
