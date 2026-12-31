@@ -396,6 +396,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Brou",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Bû",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
       "city": "Bures-sur-Yvette",
       "region": "Essonne",
       "country": "France"
@@ -533,6 +543,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Châteaubernard",
       "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Châteauneuf-en-Thymerais",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -723,6 +738,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Éguilles",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Épernon",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -938,6 +958,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Honfleur",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Illiers-Combray",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -1221,6 +1246,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Lucé",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Luisant",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
       "city": "Lusigny-sur-Barse",
       "region": "Aube",
       "country": "France"
@@ -1233,6 +1268,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Machecoul-Saint-Même",
       "region": "Loire-Atlantique",
+      "country": "France"
+    },
+    {
+      "city": "Maintenon",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Mainvilliers",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -1488,6 +1533,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Nîmes",
       "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Nogent-le-Roi",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Nogent-le-Rotrou",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -1936,6 +1991,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Georges-sur-Eure",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
       "city": "Saint-Hilaire",
       "region": "Aude",
       "country": "France"
@@ -2018,6 +2078,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Pierre-d'Oléron",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Rémy-sur-Avre",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -2171,6 +2236,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Sours",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
       "city": "Soyaux",
       "region": "Charente",
       "country": "France"
@@ -2278,6 +2348,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Trélivan",
       "region": "Côtes-d'Armor",
+      "country": "France"
+    },
+    {
+      "city": "Tréon",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
@@ -2411,6 +2486,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Villemeux-sur-Eure",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
       "city": "Villemoustaussou",
       "region": "Aude",
       "country": "France"
@@ -2453,6 +2533,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Voutezac",
       "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Ymonville",
+      "region": "Eure-et-Loir",
       "country": "France"
     },
     {
