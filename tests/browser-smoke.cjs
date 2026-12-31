@@ -296,6 +296,88 @@ const { chromium } = require("playwright");
       throw new Error("Les Alpes-de-Haute-Provence doivent proposer 20 clubs actifs, documentés et correctement localisés : " + JSON.stringify(alpes04TwentyClubCoverage));
     }
 
+    const hautesAlpesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "AS de Football Tallard","Académie Futsal 05","Alliance F. Champsaur Valgaudemar",
+        "AS Embrunaise","Chorges Olympique","L'avance FC","FC la Saulce","Gap Foot 05",
+        "St Crepin Eygliers Sp.","Groupement Feminin des Alpes","L'argentiere Sp.",
+        "La Roche Sports","Laragne Sp.","O. Briancon Serre Chevalier","US Veynes Serres Football",
+        "FC Châteauroux-les-Alpes","Étoile Sportive Ribiéroise","AS de la Faurie",
+        "Club Sportif Rosans","Estrelas de Portugal"
+      ];
+      const expectedCities = [
+        "Tallard","Chabottes","Embrun","Chorges","La Saulce","Gap","Eygliers",
+        "L'Argentière-la-Bessée","La Roche-des-Arnauds","Laragne-Montéglin","Briançon","Veynes",
+        "Châteauroux-les-Alpes","Val Buëch-Méouge","La Faurie","Rosans"
+      ];
+      const expectedCityByName = {
+        "AS de Football Tallard":"Tallard",
+        "Académie Futsal 05":"Tallard",
+        "Alliance F. Champsaur Valgaudemar":"Chabottes",
+        "AS Embrunaise":"Embrun",
+        "Chorges Olympique":"Chorges",
+        "L'avance FC":"Chorges",
+        "FC la Saulce":"La Saulce",
+        "Estrelas de Portugal":"La Saulce",
+        "Gap Foot 05":"Gap",
+        "Groupement Feminin des Alpes":"Gap",
+        "St Crepin Eygliers Sp.":"Eygliers",
+        "L'argentiere Sp.":"L'Argentière-la-Bessée",
+        "La Roche Sports":"La Roche-des-Arnauds",
+        "Laragne Sp.":"Laragne-Montéglin",
+        "O. Briancon Serre Chevalier":"Briançon",
+        "US Veynes Serres Football":"Veynes",
+        "FC Châteauroux-les-Alpes":"Châteauroux-les-Alpes",
+        "Étoile Sportive Ribiéroise":"Val Buëch-Méouge",
+        "AS de la Faurie":"La Faurie",
+        "Club Sportif Rosans":"Rosans"
+      };
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Hautes-Alpes")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })))
+        .filter(club => expectedNames.includes(club.name));
+      const caveatNames = [
+        "FC Châteauroux-les-Alpes","Étoile Sportive Ribiéroise","AS de la Faurie",
+        "Club Sportif Rosans","Estrelas de Portugal"
+      ];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingSources: clubs.filter(club => !club.details.source).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCaveats: clubs.filter(club => caveatNames.includes(club.name) && !club.details.activityNote).map(club => club.name),
+        futsalType: clubs.find(club => club.name === "Académie Futsal 05")?.details.clubType,
+        womenGroupType: clubs.find(club => club.name === "Groupement Feminin des Alpes")?.details.clubType,
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (hautesAlpesTwentyClubCoverage.count !== 20 ||
+        hautesAlpesTwentyClubCoverage.uniqueCount !== 20 ||
+        hautesAlpesTwentyClubCoverage.missing.length ||
+        hautesAlpesTwentyClubCoverage.missingSources.length ||
+        hautesAlpesTwentyClubCoverage.wrongCity.length ||
+        hautesAlpesTwentyClubCoverage.missingCaveats.length ||
+        hautesAlpesTwentyClubCoverage.futsalType !== "futsal" ||
+        hautesAlpesTwentyClubCoverage.womenGroupType !== "women-youth-groupement" ||
+        hautesAlpesTwentyClubCoverage.missingCityDirectory.length ||
+        hautesAlpesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Hautes-Alpes doivent proposer 20 structures footballistiques distinctes, localisées et documentées sans masquer les limites d'activité : " + JSON.stringify(hautesAlpesTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
