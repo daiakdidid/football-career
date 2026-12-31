@@ -1,6 +1,6 @@
 # Département 19 — Corrèze : audit de 20 clubs autonomes 2026-2027
 
-**État : audit en cours ; intégration sur branche de travail, validation et publication à venir.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
 
 ## Méthode et périmètre
 
@@ -88,9 +88,11 @@ Fiches individuelles consultées :
 - [x] Nom actuel d'Argentat-sur-Dordogne vérifié par l'INSEE.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Aucune limite d'âge artificielle.
-- [ ] Tests navigateur sur la branche.
-- [ ] Relecture finale du diff et validation des contrôles.
-- [ ] Fusion dans main.
-- [ ] Déploiement GitHub Pages et test du site réellement publié.
+- [x] Tests navigateur sur la branche réussis (run 53021759754).
+- [x] Relecture finale du diff et validation des contrôles.
+- [x] Fusion dans `main` (PR #126, commit `607d9c4b0c414af3fd2f8bda3de7dd1da1fc741f`).
+- [x] Tests navigateur sur `main` réussis (run 53021976204 ; contrôle Corrèze explicitement confirmé dans les logs).
+- [x] Déploiement GitHub Pages réussi (run 53021976137).
+- [x] Vérification navigateur du site réellement publié réussie (run 53022034781).
 
-**Statut provisoire : données et audit intégrés sur la branche de travail ; aucune validation finale ni publication revendiquée à ce stade.**
+**Statut final : 20 clubs autonomes documentés, intégrés, testés, fusionnés, déployés et vérifiés sur le site publié.**
