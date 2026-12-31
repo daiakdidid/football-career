@@ -121,6 +121,7 @@ const { chromium } = require("playwright");
           found: Boolean(details),
           groupsMatch: JSON.stringify(details?.youthContactGroups || []) === JSON.stringify(groups),
           competitionsMatch: JSON.stringify(Object.keys(details?.competitionEvidence || {}).sort()) === JSON.stringify(competitions.slice().sort()),
+          secondaryCommunesMatch: name !== "AS Misérieux Trévoux" || location?.secondaryCommunes?.includes("Misérieux"),
           u6: details ? isClubEligibleAtAge(details, 5) : false,
           u7: details ? isClubEligibleAtAge(details, 6) : false,
           u8u9: details ? isClubEligibleAtAge(details, 7) && isClubEligibleAtAge(details, 8) : false,
@@ -136,7 +137,7 @@ const { chromium } = require("playwright");
       });
     });
     if (ainTwentyClubCoverage.length !== 20 || ainTwentyClubCoverage.some(item =>
-      !item.found || !item.groupsMatch || !item.competitionsMatch ||
+      !item.found || !item.groupsMatch || !item.competitionsMatch || !item.secondaryCommunesMatch ||
       item.u6 !== (item.name !== "Essor Bresse Saône") ||
       item.u7 !== (item.name !== "Essor Bresse Saône") ||
       !item.u8u9 || !item.u10u11 || !item.u12u13 ||
