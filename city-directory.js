@@ -4172,7 +4172,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Drôme",
       "country": "France"
     },
-    },
     {
       "city": "Rochegude",
       "region": "Drôme",
