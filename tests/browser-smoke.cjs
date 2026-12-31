@@ -832,8 +832,10 @@ const { chromium } = require("playwright");
           club.details.currentActivitySourceType!=="secondary" ||
           !club.details.officialCompetitionSource ||
           club.details.officialCompetitionSourceType!=="official" ||
-          !club.details.officialSeniorCalendarSource ||
-          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.officialSeniorRegulationsSource ||
+          club.details.officialSeniorRegulationsSourceType!=="official" ||
+          !club.details.officialDistrictActivitySource ||
+          club.details.officialDistrictActivitySourceType!=="official" ||
           !club.details.clubProfileSource ||
           !club.details.source
         ).map(club=>club.name),
@@ -1454,7 +1456,7 @@ const { chromium } = require("playwright");
                 "Gallargues-le-Montueux"
         ],
         [
-                "C. A. BESSEGEOIS",
+                "C.A. BESSEGEOIS",
                 "Bessèges"
         ],
         [
@@ -1478,10 +1480,6 @@ const { chromium } = require("playwright");
                 "Aimargues"
         ],
         [
-                "F.C. VAUVERDOIS",
-                "Vauvert"
-        ],
-        [
                 "A.S. DE CAISSARGUES",
                 "Caissargues"
         ],
@@ -1494,12 +1492,16 @@ const { chromium } = require("playwright");
                 "Saint-Christol-lez-Alès"
         ],
         [
-                "ENT FOOTBALL VEZENOBRES-CRUVIERS",
+                "ENT. FOOTBALL VEZENOBRES-CRUVIERS - EFVC",
                 "Vézénobres"
         ],
         [
-                "O.C. BELLEGARDE",
-                "Bellegarde"
+                "ENT. SPORTIVE PAYS D'UZES",
+                "Uzès"
+        ],
+        [
+                "O. ST HILAIRE / LA JASSE",
+                "Saint-Hilaire-de-Brethmas"
         ]
 ];
       const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
