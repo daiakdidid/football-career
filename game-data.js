@@ -1,6 +1,5 @@
 window.FOOTBALL_GAME_DATA = {
-  locations: [
-    {
+  locations: [    {
       city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "01", clubsPrecision: "city", secondaryCommunes: ["Miribel"],
       clubs: ["Ain Sud"],
       clubDetails: {
@@ -140,7 +139,6 @@ window.FOOTBALL_GAME_DATA = {
         "AS Attignat": { city: "Attignat", locationSource: "https://www.asattignat-foot.com/contact", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf"}, secondaryCompetitionEvidence: {"U15":"https://monpetitclub.fr/clubs/as-d-attignat-16115/","U17":"https://monpetitclub.fr/clubs/as-d-attignat-16115/","U18":"https://monpetitclub.fr/clubs/as-d-attignat-16115/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U20 confirmé par le District ; U15/U17/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
-
     {
       city: "Laon", region: "Hauts-de-France", country: "France", departmentNumber: "02", clubsPrecision: "city",
       clubs: ["PTT Laon"],
@@ -281,7 +279,6 @@ window.FOOTBALL_GAME_DATA = {
         "BCV": { city: "Braine", officialName: "BCV Football Club", districtGroup: "U13 D1 groupe C", locationSource: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf#page=3", locationSourceType: "district-official-competition-location", minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
       }
     },
-
     {
       city: "Montluçon", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "03", clubsPrecision: "city",
       clubs: ["Montluçon Football"],
@@ -422,7 +419,6 @@ window.FOOTBALL_GAME_DATA = {
         "US Vallon": { minAge: 6, maxAge: 18, city: "Vallon-en-Sully", officialName: "US Vallon", districtGroup: "U13 D4", locationSource: "https://monpetitclub.fr/clubs/us-vallon-2816/", locationSourceType: "fff-affiliated-club-directory", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=9" }
       }
     },
-
     {
             city: "Digne-les-Bains", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "04", clubsPrecision: "city",
       clubs: ["CA Digne 04"],
@@ -1784,7 +1780,6 @@ window.FOOTBALL_GAME_DATA = {
       }
       }
     },
-
     {
       city: "Septèmes-les-Vallons", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "13", clubsPrecision: "city",
       clubs: ["FC Septèmes-Consolat"],
@@ -2493,8 +2488,6 @@ window.FOOTBALL_GAME_DATA = {
         "AS St Yrieix 16": {"officialName":"AS St Yrieix 16","city":"Saint-Yrieix-sur-Charente","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
-
-
     {
       city: "La Rochefoucauld-en-Angoumois", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["FC La Roche-Rivières"],
@@ -2532,7 +2525,6 @@ window.FOOTBALL_GAME_DATA = {
         "UA Cognac Football": {"officialName":"UA Cognac Football","city":"Châteaubernard","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
-
     {
       city: "Soyaux", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["Angoulême Charente FC", "AS Soyaux"],
@@ -2548,7 +2540,6 @@ window.FOOTBALL_GAME_DATA = {
         "ES Mornac": {"officialName":"ES Mornac","city":"Mornac","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
-
     {
       city: "Aigre", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["AS Aigre"],
@@ -2740,26 +2731,6 @@ window.FOOTBALL_GAME_DATA = {
         "CS Trizay": {"officialName":"C.S. Trizay","city":"Trizay","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/cs-trizay","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/cs-trizay","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/cs-trizay","source":"https://thefootdata.com/en/clubs/cs-trizay","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
       }
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     {
       city: "Allouis", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
       clubs: ["ASL Allouis"],
@@ -2882,20 +2853,6 @@ window.FOOTBALL_GAME_DATA = {
         "Vierzon FC": {"officialName":"Vierzon F. C.","city":"Vierzon","districtGroup":"District du Cher","activity2026_27":"Équipe senior 3 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/vierzon-f-c","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/vierzon-f-c","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/vierzon-f-c","source":"https://thefootdata.com/en/clubs/vierzon-f-c","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     {
       city: "Brive-la-Gaillarde", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
       clubs: ["ESA Brive", "ASF Brive Chapélies", "ES Portugais Brive", "APCS Mahorais Brive", "ASPO Brive"],
@@ -3012,23 +2969,6 @@ window.FOOTBALL_GAME_DATA = {
         "Varetz AC": {"officialName":"Varetz A.C.","city":"Varetz","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/varetz-ac","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/varetz-ac","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/varetz-ac","source":"https://thefootdata.com/en/clubs/varetz-ac","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     {
       city: "Ajaccio", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["AC Ajaccien", "Gazelec FC Ajaccio", "JS Ajaccio", "AS et C. des Cannes", "Ent. Gallia Salines Ajaccio"],
@@ -3935,140 +3875,6 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS"],
       clubDetails: {
         "FC VILLARS L'ISLE SAINT MAURICE BLUSSANS": { officialName: "F.C. Villars-l'Isle-Saint-Maurice-Blussans", city: "Villars-sous-Écot", districtGroup: "District de Football Doubs-Territoire de Belfort", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 / Départemental 1 / D3 · U13 phase automne 2026-2027", seniorCompetition: "Régional 2 / Départemental 1 / D3", locationSource: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans", currentActivitySourceType: "secondary", officialCompetitionSource: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://doubs-territoire-de-belfort.fff.fr/simple/page/14/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans", source: "https://thefootdata.com/en/clubs/fc-villars-lisle-saint-maurice-blussans" }
-      }
-    },
-    {
-      city: "Beaumont-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["ENTENTE SPORTIVE BEAUMONTELEGER"],
-      clubDetails: {
-        "ENTENTE SPORTIVE BEAUMONTELEGER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-sportive-beaumonteleger" }
-      }
-    },
-    {
-      city: "Bourg-de-Péage", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC PEAGEOIS"],
-      clubDetails: {
-        "FC PEAGEOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-peageois" }
-      }
-    },
-    {
-      city: "Bourg-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC BOURG LES VALENCE"],
-      clubDetails: {
-        "FC BOURG LES VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-bourg-les-valence" }
-      }
-    },
-    {
-      city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC CHABEUILLOIS"],
-      clubDetails: {
-        "FC CHABEUILLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-chabeuillois" }
-      }
-    },
-    {
-      city: "Chatuzange-le-Goubet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC GOUBETOIS"],
-      clubDetails: {
-        "FC GOUBETOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-goubetois" }
-      }
-    },
-    {
-      city: "Crest", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["ENTENTE CREST AOUSTE"],
-      clubDetails: {
-        "ENTENTE CREST AOUSTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-crest-aouste" }
-      }
-    },
-    {
-      city: "Donzère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["C.O. DONZEROIS"],
-      clubDetails: {
-        "C.O. DONZEROIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/co-donzerois" }
-      }
-    },
-    {
-      city: "Étoile-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["AS VEORE MONTOISON"],
-      clubDetails: {
-        "AS VEORE MONTOISON": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-veore-montoison" }
-      }
-    },
-    {
-      city: "Grignan", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US DROME-PROVENCE"],
-      clubDetails: {
-        "US DROME-PROVENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/us-drome-provence" }
-      }
-    },
-    {
-      city: "Hauterives", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC HAUTERIVE US GRAND SERRE"],
-      clubDetails: {
-        "FC HAUTERIVE US GRAND SERRE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre" }
-      }
-    },
-    {
-      city: "Livron-sur-Drôme", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["JS LIVRONNAISE"],
-      clubDetails: {
-        "JS LIVRONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/j-s-livronnaise" }
-      }
-    },
-    {
-      city: "Montélimar", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FOOTBALL CLUB MONTELIMAR", "U. MONTILIENNE S."],
-      clubDetails: {
-        "FOOTBALL CLUB MONTELIMAR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/football-club-montelimar" },
-        "U. MONTILIENNE S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/u-montilienne-s" }
-      }
-    },
-    {
-      city: "Montélier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US MONTELIER"],
-      clubDetails: {
-        "US MONTELIER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-montelier" }
-      }
-    },
-    {
-      city: "Montmeyran", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US MONTMEYRAN"],
-      clubDetails: {
-        "US MONTMEYRAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-montmeyran" }
-      }
-    },
-    {
-      city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["ATOM'SPORTS FOOTBALL PIERRELATTE"],
-      clubDetails: {
-        "ATOM'SPORTS FOOTBALL PIERRELATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/atomsports-football-pierrelatte" }
-      }
-    },
-    {
-      city: "Portes-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC PORTOIS"],
-      clubDetails: {
-        "FC PORTOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-portois" }
-      }
-    },
-    {
-      city: "Romans-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["PERSEVERANTE S. ROMANAISE"],
-      clubDetails: {
-        "PERSEVERANTE S. ROMANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/perseverante-s-romanaise" }
-      }
-    },
-    {
-      city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC SAUZET"],
-      clubDetails: {
-        "FC SAUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-sauzet" }
-      }
-    },
-    {
-      city: "Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["O. DE VALENCE"],
-      clubDetails: {
-        "O. DE VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/o-de-valence" }
       }
     },
     {
@@ -5173,252 +4979,6 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["AS Cannes"],
       clubDetails: { "AS Cannes": { officialName: "AS Cannes", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/", minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · pré-engagement officiel 2026-2027 ; autres catégories jusqu'aux U19", source: "https://www.sportcorico.com/clubs/as-cannes" } }
     },
-    { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Lyon", "Lyon-La Duchère", "FC Lyon Croix Rousse", "Football Club Gerland", "Sporting Lyon Confluence", "AS de Montchat Lyon", "Eveil de Lyon"], clubDetails: {
-      "FC Lyon": { minAge: 5, youthCompetition: "Foot initiation U5-U9 ; école de foot U10-U13 ; foot à 11 dès U14. U5-U9 sans critère sportif dans la limite des places ; catégories supérieures sur test", reputation: 45, source: "https://fclyon.fr/devenir-joueur-joueuse/" },
-      "Lyon-La Duchère": { minAge: 5, youthCompetition: "Pratique jeunes et seniors ; équipes U13 à seniors recensées, section féminine", reputation: 42, source: "https://www.oslyon.com/sports-pratiques/football/" },
-      "FC Lyon Croix Rousse": { minAge: 4, youthCompetition: "École de football ; équipes jeunes, féminines et seniors. 21 équipes recensées en 2026-2027", reputation: 34, source: "https://www.oslyon.com/sports-pratiques/football/" },
-      "Football Club Gerland": { minAge: 5, youthCompetition: "École de football structurée, section féminine et futsal seniors ; équipes District et Régional", reputation: 38, source: "https://www.oslyon.com/listing/football-club-gerland/" },
-      "Sporting Lyon Confluence": { minAge: 6, youthCompetition: "Club amateur de quartier ; école de football et pratique jeunes/seniors", reputation: 26, source: "https://www.oslyon.com/sports-pratiques/football/" },
-      "AS de Montchat Lyon": { minAge: 6, youthCompetition: "Club affilié au District de Lyon et du Rhône ; équipes jeunes et seniors", reputation: 30, source: "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/2026/10/Montant-des-aides-par-Club.pdf" },
-      "Eveil de Lyon": { minAge: 6, youthCompetition: "Club affilié au District de Lyon et du Rhône ; niveau des catégories à confirmer selon l'âge", reputation: 25, source: "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/2026/10/Montant-des-aides-par-Club.pdf" }
-    }, academies: [{ name: "Olympique Lyonnais", level: "Ligue 1 · centre de formation", stadium: "Groupama Stadium" }] },
-    { city: "Lille", region: "Hauts-de-France", country: "France", clubsPrecision: "city", clubs: ["Lille O.S. Fives Football", "Lille Université Club Football", "Football Club Lille Sud", "Union Sportive des Antillais de Lille", "Entente Sportive Lille Louvière-Pellevoisin", "US Lille Moulins Carrel", "Racing Club Lille Bois Blancs", "Association Sportive du Vieux Lille"], clubDetails: {
-      "Lille O.S. Fives Football": { minAge: 5, youthCompetition: "Football de jeunes ; accueil municipal annoncé dès 5 ans", reputation: 28, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Lille Université Club Football": { minAge: 5, youthCompetition: "Section football universitaire et associative ; accueil municipal annoncé dès 5 ans", reputation: 27, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Football Club Lille Sud": { minAge: 4, youthCompetition: "Club de quartier ; accueil municipal annoncé dès 4 ans", reputation: 32, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Union Sportive des Antillais de Lille": { minAge: 5, youthCompetition: "Club amateur de Lille-Sud ; accueil municipal annoncé dès 5 ans", reputation: 26, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Entente Sportive Lille Louvière-Pellevoisin": { minAge: 5, youthCompetition: "Club de quartier Saint-Maurice Pellevoisin ; accueil municipal annoncé dès 5 ans", reputation: 29, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "US Lille Moulins Carrel": { minAge: 6, youthCompetition: "Club amateur du quartier Moulins ; accueil municipal annoncé dès 6 ans", reputation: 28, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Racing Club Lille Bois Blancs": { minAge: 6, youthCompetition: "Club de quartier Bois-Blancs ; accueil municipal annoncé dès 6 ans", reputation: 24, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" },
-      "Association Sportive du Vieux Lille": { minAge: 6, youthCompetition: "Club amateur de quartier ; accueil municipal annoncé dès 6 ans", reputation: 24, source: "https://www.lille.fr/Que-faire-a-Lille/Envie-de-sport/La-pratique-en-club/Sports-collectifs/Football-Futsal" }
-    }, academies: [{ name: "LOSC Lille", level: "Ligue 1 · centre de formation", stadium: "Decathlon Arena - Stade Pierre-Mauroy" }] },
-    { city: "Nantes", region: "Pays de la Loire", country: "France", clubsPrecision: "city", clubs: ["Nantes FCTA", "Nantes Saint-Pierre", "Nantes Saint-Médard Doulon", "Nantes Sporting Club", "Nantes Saint-Félix CCS"], clubDetails: {
-      "Nantes FCTA": { minAge: 11, youthCompetition: "U12 à U19 ; équipes jeunes engagées en Départemental et accès Ligue U14 ; seniors D2/D5 en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/nantes-fcta-8753/" },
-      "Nantes Saint-Pierre": { minAge: 11, youthCompetition: "U12 à U19 ; plusieurs équipes U13 et U15 en Départemental ; seniors D3/D4 en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/nantes-st-pierre-1413/" },
-      "Nantes Saint-Médard Doulon": { minAge: 11, youthCompetition: "U12 à U17 ; seniors R3/D2/D3 en 2026-2027 ; plusieurs équipes jeunes départementales", reputation: 36, source: "https://monpetitclub.fr/clubs/nantes-st-med-doulon-7373/" },
-      "Nantes Sporting Club": { minAge: 11, youthCompetition: "U12/U13 et équipes jeunes ; seniors départementaux en 2026-2027", reputation: 27, source: "https://monpetitclub.fr/clubs/nantes-sporting-club-172885/" },
-      "Nantes Saint-Félix CCS": { minAge: 11, youthCompetition: "U12/U13, U14/U15 et U18 ; club amateur de quartier engagé en compétition", reputation: 28, source: "https://monpetitclub.fr/clubs/nantes-st-felix-ccs-3656/" }
-    }, academies: [{ name: "FC Nantes", level: "Ligue 1 · centre de formation", stadium: "Centre sportif José-Arribas, La Jonelière" }] },
-    { city: "Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city", clubs: ["Stade Bordelais", "FC Girondins de Bordeaux", "Bordeaux Athletic Club", "Chantecler Bordeaux", "US Chartrons", "Union Saint-Bruno", "AGJA Caudéran"], clubDetails: {
-      "Stade Bordelais": { minAge: 6, youthCompetition: "Club affilié au District de la Gironde ; équipes jeunes et seniors, niveau senior régional documenté", reputation: 42, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "FC Girondins de Bordeaux": { minAge: 6, youthCompetition: "Club engagé dans les compétitions fédérales ; parcours jeunes à distinguer du centre de formation", reputation: 58, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "Bordeaux Athletic Club": { minAge: 6, youthCompetition: "Club amateur recensé par le District de la Gironde dans le secteur métropolitain ouest", reputation: 24, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "Chantecler Bordeaux": { minAge: 6, youthCompetition: "Club amateur recensé par le District de la Gironde dans le secteur métropolitain ouest", reputation: 25, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "US Chartrons": { minAge: 6, youthCompetition: "Club amateur recensé par le District de la Gironde dans le secteur métropolitain ouest", reputation: 25, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "Union Saint-Bruno": { minAge: 6, youthCompetition: "Association sportive bordelaise recensée dans les secteurs du District de la Gironde", reputation: 27, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      "AGJA Caudéran": { minAge: 6, youthCompetition: "Club amateur du secteur de Caudéran recensé par le District de la Gironde", reputation: 27, source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" }
-    }, nearbyClubs: [
-      { name: "US Bouscat Football", city: "Le Bouscat", address: "76 rue des Écus, 33110 Le Bouscat", minAge: 6, youthCompetition: "École de football et catégories jeunes ; club de la métropole bordelaise", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      { name: "FCE Mérignac Arlac", city: "Mérignac", address: "98 avenue de Bon Air, 33700 Mérignac", minAge: 6, youthCompetition: "Club amateur de la métropole ; équipes jeunes et seniors", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" },
-      { name: "CA Béglais Football", city: "Bègles", address: "Stade du Haut Verduc, avenue Pierre Mendès France, 33130 Bègles", minAge: 6, youthCompetition: "École U6-U9 ; équipes U10 à U17", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/2025/09/Repartition-clubs-par-secteurs-Saison-2025-2026.pdf" }
-    ], academies: [{ name: "Girondins de Bordeaux", level: "National 2 · structure de formation", stadium: "Centre d'entraînement du Haillan" }] },
-        { city: "Rennes", region: "Bretagne", country: "France", clubsPrecision: "city", clubs: ["CPB Bréquigny", "TA Rennes", "Espérance de Rennes FC", "Cadets de Bretagne Rennes", "CPB Gayeulles", "Rennes Beauregard FC", "AS Cheminots Rennais"], clubDetails: {
-      "CPB Bréquigny": { minAge: 6, youthCompetition: "U6 à vétérans ; équipes masculines et féminines, équipes seniors R1/R2 et jeunes régionaux", reputation: 43, source: "https://cpbbrequignyfoot.com/" },
-      "TA Rennes": { minAge: 6, youthCompetition: "Club fondé en 1907 ; équipes jeunes et seniors, seniors en National 3 selon les données fédérales récentes", reputation: 48, source: "https://www.tafoot.com/" },
-      "Espérance de Rennes FC": { minAge: 9, youthCompetition: "Accueil annoncé des U9 aux vétérans ; environ 250 adhérents déclarés par la structure", reputation: 31, source: "https://www.sortir-rennesmetropole.fr/partenaire/esperance-de-rennes" },
-      "Cadets de Bretagne Rennes": { minAge: 6, youthCompetition: "Club associatif de quartier ; équipes jeunes et futsal, accueil des enfants souhaitant découvrir ou progresser", reputation: 28, source: "https://www.cadets.fr/activites/football" },
-      "CPB Gayeulles": { minAge: 6, youthCompetition: "Club de football de quartier du réseau Cercle Paul Bert ; équipes de jeunes", reputation: 28, source: "https://foot35.fff.fr/simple/labels-federaux-credit-agricole-2025-2028/" },
-      "Rennes Beauregard FC": { minAge: 6, youthCompetition: "Club rennais recensé par le District d'Ille-et-Vilaine ; équipe jeune U13 documentée", reputation: 24, source: "https://foot35.fff.fr/wp-content/uploads/sites/92/bsk-pdf-manager/7f1c7503333aca43f707d65914266551.pdf" },
-      "AS Cheminots Rennais": { minAge: 6, youthCompetition: "Club rennais recensé par le District d'Ille-et-Vilaine ; équipes de compétition départementale", reputation: 25, source: "https://foot35.fff.fr/wp-content/uploads/sites/92/bsk-pdf-manager/0c14822c43046fc1dfa4f4f7218ef218.pdf" }
-    }, academies: [{ name: "Stade Rennais FC", level: "Ligue 1 · centre de formation", stadium: "Centre d'entraînement de la Piverdière" }] },
-    { city: "Toulouse", region: "Occitanie", country: "France", clubsPrecision: "city", clubs: ["FC Bagatelle Toulouse", "Jeune Entente Toulousaine", "Toulouse Métropole FC", "AS Toulouse Lardenne", "Racing Club Toulousain", "Toulouse Athletic Club Football"], clubDetails: {
-      "Toulouse Athletic Club Football": { minAge: 6, youthCompetition: "Pratique du football et formation des jeunes et des adultes ; quartiers Saint-Simon, Lafourguette et Oncopole", reputation: 26, source: "https://metropole.toulouse.fr/associations/annuaire/toulouse-athletic-club-football" },
-    "FC Bagatelle Toulouse": { minAge: 6, youthCompetition: "École U6-U12 ; formation U13-U18 ; U17 Régional 1 recensé pour 2026-2027", reputation: 35, source: "https://www.fcbagatelle.fr/" },
-      "Jeune Entente Toulousaine": { minAge: 6, youthCompetition: "Association de football intervenant dans plusieurs quartiers du nord de Toulouse : Trois Cocus, Borderouge, Croix-Daurade, Paleficat et Grand Selve", reputation: 29, source: "https://metropole.toulouse.fr/associations/annuaire/jeune-entente-toulousaine" },
-      "Toulouse Métropole FC": { minAge: 6, youthCompetition: "Club amateur toulousain ; pratique jeunes et seniors, développement du football féminin", reputation: 31, source: "https://toulouse-metropole-fc.footeo.com/" },
-      "AS Toulouse Lardenne": { minAge: 6, youthCompetition: "Club amateur implanté à Lardenne ; école de football, équipes jeunes et féminines", reputation: 29, source: "https://footlardenne31.fr/" },
-      "Racing Club Toulousain": { minAge: 6, youthCompetition: "Association de football amateur à Toulouse, avec projet éducatif et de proximité", reputation: 24, source: "https://metropole.toulouse.fr/associations/annuaire/racing-club-toulousain" }
-    }, academies: [{ name: "Toulouse FC", level: "Ligue 1 · centre de formation", stadium: "Centre de formation du Toulouse FC" }] },
-    { city: "Strasbourg", region: "Grand Est", country: "France", clubsPrecision: "city", clubs: ["FCOSK 06", "AS Neudorf 1925", "AS Strasbourg", "AS Musau", "FC Kronenbourg Football", "FC Egalité Strasbourg", "ASPTT Strasbourg", "Sporting Club Red Star Strasbourg"], clubDetails: {
-      "FCOSK 06": { minAge: 5, youthCompetition: "École de football 5-13 ans ; pratique loisir et compétition ; club implanté à Koenigshoffen", reputation: 40, source: "https://ods67.com/club/fcsk-06-2/" },
-      "AS Neudorf 1925": { minAge: 6, youthCompetition: "Club historique de Neudorf ; pratique compétition, accueil annoncé dès 6 ans", reputation: 30, source: "https://ods67.com/club/as-neudorf-2/" },
-      "AS Strasbourg": { minAge: 6, youthCompetition: "Club de quartier à Cronenbourg ; football en compétition, accueil annoncé dès 6 ans", reputation: 28, source: "https://ods67.com/club/ass/" },
-      "AS Musau": { minAge: 5, youthCompetition: "Club de Neudorf-Musau ; pratique compétition, accueil annoncé dès 5 ans", reputation: 27, source: "https://ods67.com/club/as-musau/" },
-      "FC Kronenbourg Football": { minAge: 6, youthCompetition: "Section enfants U6-U18, féminines, seniors, vétérans et futsal", reputation: 29, source: "https://ods67.com/club/fc-kronenbourg-football-2/" },
-      "FC Egalité Strasbourg": { minAge: 6, youthCompetition: "Club de football de la Kibitzenau ; pratique compétition, accueil annoncé dès 6 ans", reputation: 26, source: "https://ods67.com/club/football-club-egalite-strasbourg/" },
-      "ASPTT Strasbourg": { minAge: 6, youthCompetition: "École de jeunes : pitchoun 6-7 ans, débutants 7-8 ans, U11 à U19 ; garçons et filles", reputation: 32, source: "https://ods67.com/club/asptt-strasbourg-2/" },
-      "Sporting Club Red Star Strasbourg": { minAge: 6, youthCompetition: "Club de la Meinau ; pratique football en compétition, accueil annoncé dès 6 ans", reputation: 27, source: "https://ods67.com/club/sc-red-star/" }
-    }, academies: [{ name: "Racing Club de Strasbourg Alsace", level: "Ligue 1 · centre de formation", stadium: "Centre de formation du Racing" }] },
-    { city: "Montpellier", region: "Occitanie", country: "France", clubsPrecision: "city", clubs: ["Montpellier Arceaux","Montpellier Atlas Paillade","Montpellier ASPTT"], clubDetails: {"Montpellier Arceaux":{"minAge":11,"youthCompetition":"U14 à U17 en 2026-2027 ; équipes seniors D1 ; section féminine jeunes et seniors","reputation":32,"source":"https://monpetitclub.fr/clubs/m-arceaux-12331/"},"Montpellier Atlas Paillade":{"minAge":11,"youthCompetition":"Club du secteur Mosson-Paillade ; équipes U14 à U18, U15 D1 et U16/U18 Régional 1 en 2026-2027 ; seniors N2","reputation":43,"source":"https://monpetitclub.fr/clubs/mont-atlas-paillade-25367/"},"Montpellier ASPTT":{"minAge":11,"youthCompetition":"Équipes U14/U15 et U16 ; pratique féminine et seniors ; terrains de Grammont","reputation":31,"source":"https://monpetitclub.fr/clubs/montpellier-asptt-1761/"},"Montpellier HSC":{"minAge":13,"youthCompetition":"Club professionnel ; équipes U14 à U17 recensées, dont U17 National ; parcours de formation distinct d'une inscription loisir","reputation":66,"source":"https://monpetitclub.fr/clubs/montpellier-hsc-237/"}}, academies: [{"name":"Montpellier Hérault Sport Club","level":"Club professionnel · formation jeunes","stadium":"Centre d'entraînement Bernard-Gasset"}] },
-    { city: "Grenoble", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Mistral Grenoble","US Abbaye Grenoble","USVO Grenoble"], clubDetails: {"FC Mistral Grenoble":{"minAge":11,"youthCompetition":"U12 à U17 ; équipes seniors et féminines ; 10 équipes engagées en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/fc-mistral-grenoble-19806/"},"Grenoble Foot 38":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U18 et seniors, U13 Critérium Régional et seniors R1 en 2026-2027","reputation":59,"source":"https://monpetitclub.fr/clubs/grenoble-foot-38-24412/"},"US Abbaye Grenoble":{"minAge":11,"youthCompetition":"Club amateur de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2/D5 en 2026-2027","reputation":28,"source":"https://monpetitclub.fr/clubs/us-abbaye-6842/"},"USVO Grenoble":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U19, U16 Régional 2 et seniors Régional 3 en 2026-2027","reputation":37,"source":"https://monpetitclub.fr/clubs/usvo-grenoble-9091/"}}, academies: [{"name":"Grenoble Foot 38","level":"Ligue 2 · formation jeunes","stadium":"Centre d'entraînement du GF38"}] },
-    { city: "Reims", region: "Grand Est", country: "France", clubsPrecision: "city", clubs: ["Reims Sainte-Anne","Reims Murigny FP","FC Reims Christo","Champagne ARC"], clubDetails: {"Reims Sainte-Anne":{"minAge":11,"youthCompetition":"U12 à U18 ; U14 Interdistrict, U15 R2 et U18 R1 en 2026-2027 ; seniors R2/R3","reputation":40,"source":"https://monpetitclub.fr/clubs/reims-ste-anne-25244/"},"Reims Murigny FP":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et seniors en 2026-2027 ; 9 équipes engagées","reputation":29,"source":"https://monpetitclub.fr/clubs/reims-murigny-fp-137821/"},"FC Reims Christo":{"minAge":11,"youthCompetition":"U12/U13, U16 et U18 ; seniors R2 et District 1 en 2026-2027","reputation":34,"source":"https://monpetitclub.fr/clubs/fc-reims-christo-100267/"},"Champagne ARC":{"minAge":11,"youthCompetition":"U12 à U15 ; U13 D2 en 2026-2027 ; structure locale de football jeunes","reputation":26,"source":"https://monpetitclub.fr/clubs/champagne-arc-194152/"}}, academies: [{"name":"Stade de Reims","level":"Ligue 1 · centre de formation","stadium":"Centre de vie Raymond-Kopa"}] },
-    { city: "Saint-Étienne", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Saint-Étienne","Saint-Étienne Olympique","US Métare","O de Terrenoire","Saint-Étienne Côte-Chaude","Saint-Étienne UC Terrenoire","AS Saint-Étienne Sud"], clubDetails: {"AS Saint-Étienne":{"minAge":11,"youthCompetition":"Club professionnel ; équipes U12 à U19, U17 National et U19 National en 2026-2027","reputation":64,"source":"https://monpetitclub.fr/clubs/as-st-etienne-349/"},"FC Saint-Étienne":{"minAge":11,"youthCompetition":"Club amateur indépendant ; U12 à U19, équipes féminines et seniors D1 en 2026-2027","reputation":36,"source":"https://monpetitclub.fr/clubs/fc-st-etienne-7808/"},"Saint-Étienne Olympique":{"minAge":11,"youthCompetition":"Club amateur ; plusieurs équipes U12-U18, U17 D1 et seniors en 2026-2027","reputation":31,"source":"https://monpetitclub.fr/clubs/st-etienne-o-2252/"},"US Métare":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et U16/U17 ; seniors D2 en 2026-2027","reputation":27,"source":"https://monpetitclub.fr/clubs/us-metare-113300/"},"O de Terrenoire":{"minAge":11,"youthCompetition":"Club de quartier ; U12/U13, U14/U15 et U18 ; équipes seniors en District","reputation":26,"source":"https://monpetitclub.fr/clubs/o-de-terrenoire-173160/"},"Saint-Étienne Côte-Chaude":{"minAge":11,"youthCompetition":"Club amateur ; équipes U12 à U15 et seniors R3/D3 en 2026-2027","reputation":35,"source":"https://monpetitclub.fr/clubs/st-e-cote-chaude-514/"},"Saint-Étienne UC Terrenoire":{"minAge":11,"youthCompetition":"Club de proximité ; équipes U12/U13, seniors et section féminine U14/U15","reputation":25,"source":"https://monpetitclub.fr/clubs/st-etienne-uc-terrenoire-6070/"},"AS Saint-Étienne Sud":{"minAge":11,"youthCompetition":"Club amateur ; équipes U12/U13, U14/U15, U16/U17 et U18 en 2026-2027","reputation":27,"source":"https://monpetitclub.fr/clubs/as-st-etienne-sud-192053/"}}, academies: [{"name":"AS Saint-Étienne","level":"Ligue 2 · centre de formation","stadium":"Centre sportif Robert-Herbin, L'Étrat"}] },
-    { city: "Marseille", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city", clubs: ["ASPTT Marseille","SCO Sainte-Marguerite","U.S.C. Minots de Marseille","US Cheminots Grande Bastide","US 1er Canton Marseille","US Marseille Endoume Catalans","Marseille Sud Olympique","Maccabi Marseille","FC La Castellane","Euga Ardziv","AS Mazargues","ASC Batarelle","FC Burel","CA Gombertois","FCL Malpassé","AS Flamants Merlan","FCB Les Olives","SC Frais Vallon","FC Marseille United","U.S.C. Minots Mlle","FC Saint-Henri","AVS Aygalades CAS","JSA Saint-Antoine","AEC La Castellane","Eoures Camoins Treille","US Michelis","Cam Phenix","Team Meteke LV","AS Belle de Mai","AS La Bombardiere","Olympique Nord","FC Le Parc","SC Cayolle","SO Caillolais","JS St Julien","USC Rouviere Mars","St Marseillais Uni","Uspeg Mars","FC Marseille","SA Marseille","AS La Delorme","ASC Vivaux Sauvagere","AS Busserine","US St Barthelemy","SP Club Kartala","Grand Saint Barthelemy","ASM Saint Loup 10ème","JO St Gabriel","Phocea Club","AS 5 Av. Longchamp","CS Mont B Luzy","FC Blanc. Chartreux","SMUC","USCRM"], clubDetails:  {
-      "SMUC": { minAge: 5, youthCompetition: "École de football de U5 à U13 ; équipes U14-U20 et seniors, dont seniors R1 ; plus de 720 licenciés annoncés", reputation: 43, source: "https://www.smuc.fr/smuc-football" },
-      "USCRM": { minAge: 6, youthCompetition: "Équipes U6 à U19 et seniors ; pratique FFF annoncée, tous niveaux", reputation: 28, source: "https://www.uscrm.fr/activites-sportives/football/" },
-      "JO St Gabriel": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 12 équipes", reputation: 27, source: "https://monpetitclub.fr/clubs/jo-st-gabriel-8393/" },
-      "Phocea Club": { minAge: 12, youthCompetition: "Une équipe U14 et du football d’animation recensés en 2026-2027", reputation: 21, source: "https://monpetitclub.fr/clubs/phocea-club-150681/" },
-      "AS 5 Av. Longchamp": { minAge: 10, youthCompetition: "Équipes U12 et U13 recensées en 2026-2027 ; 3 équipes au total", reputation: 20, source: "https://monpetitclub.fr/clubs/as-5-av-longchamp-183210/" },
-      "CS Mont B Luzy": { minAge: 12, youthCompetition: "Équipes U14 et U15 ; vétérans recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/cs-mont-b-luzy-9576/" },
-      "FC Blanc. Chartreux": { minAge: 10, youthCompetition: "Équipes U12-U13 à U17 ; section féminine recensée en 2026-2027", reputation: 26, source: "https://monpetitclub.fr/clubs/fc-blanc-chartreux-179845/" },
-
-      "ASC Vivaux Sauvagere": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15 et U16-U17 recensées en 2026-2027 ; 5 équipes", reputation: 23, source: "https://monpetitclub.fr/clubs/asc-vivaux-sauvagere-170069/" },
-      "AS Busserine": { minAge: 10, youthCompetition: "Équipes U12-U13 à U18 recensées en 2026-2027 ; 8 équipes", reputation: 26, source: "https://monpetitclub.fr/clubs/as-busserine-179863/" },
-      "US St Barthelemy": { minAge: 10, youthCompetition: "Équipes U12-U13 et U14 ; seniors Départemental 3 recensés en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/us-st-barthelemy-13073/" },
-      "SP Club Kartala": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U15 ; 6 équipes au total en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/sp-club-kartala-146761/" },
-      "Grand Saint Barthelemy": { minAge: 10, youthCompetition: "11 équipes recensées en 2026-2027, du U13 aux seniors ; plusieurs terrains dans le 14e", reputation: 28, source: "https://monpetitclub.fr/clubs/grand-saint-barthelemy-199347/" },
-      "ASM Saint Loup 10ème": { minAge: 10, youthCompetition: "15 équipes recensées en 2026-2027, de U12 aux seniors ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/asm-saint-loup-10eme-19841/" },
-
-      "FC Le Parc": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U16 recensées en 2026-2027 ; 7 équipes au total", reputation: 24, source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/" },
-      "SC Cayolle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et féminines ; seniors en Régional 2 recensés en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/" },
-      "SO Caillolais": { minAge: 10, youthCompetition: "Équipes U12, U14, U16 et U18 ; U18 Régional 1 recensé en 2026-2027", reputation: 32, source: "https://monpetitclub.fr/clubs/so-caillolais-1752/" },
-      "JS St Julien": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15, U16 et U18 ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/js-st-julien-1693/" },
-      "USC Rouviere Mars": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U18 ; section senior féminine", reputation: 25, source: "https://monpetitclub.fr/clubs/usc-rouviere-mars-18682/" },
-      "St Marseillais Uni": { minAge: 10, youthCompetition: "25 équipes recensées en 2026-2027, de U12 aux seniors ; équipes régionales U15 et U16", reputation: 31, source: "https://monpetitclub.fr/clubs/st-marseillais-uni-512/" },
-      "Uspeg Mars": { minAge: 10, youthCompetition: "Équipes U12-U13 à U19 ; 12 équipes recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/uspeg-mars-230/" },
-      "FC Marseille": { minAge: 16, youthCompetition: "Une équipe U18 et deux équipes seniors recensées en 2026-2027 ; terrains à La Martine et Pont-de-Vivaux", reputation: 22, source: "https://monpetitclub.fr/clubs/fc-marseille-201940/" },
-      "SA Marseille": { minAge: 12, youthCompetition: "Équipes U14 et U15 recensées en 2026-2027 ; club affilié FFF", reputation: 21, source: "https://monpetitclub.fr/clubs/sa-marseille-201956/" },
-      "AS La Delorme": { minAge: 10, youthCompetition: "Une équipe U12-U13 recensée en 2026-2027 ; club de proximité du 15e arrondissement", reputation: 19, source: "https://monpetitclub.fr/clubs/as-la-delorme-25048/" },
-
-      "ASPTT Marseille": { minAge: 5, youthCompetition: "Accueil dès 5 ans ; loisir 5-13 ans, U6-U9 en animation et équipes jeunes jusqu’aux niveaux régionaux et départementaux", reputation: 32, source: "https://marseille.asptt.com/activity/football/" },
-      "SCO Sainte-Marguerite": { minAge: 5, youthCompetition: "U6-U9 et U10-U12 ; accueil annoncé dès 5 ans sans sélection", reputation: 25, source: "https://www.scostemarguerite.com/nos-sections/football/" },
-      "U.S.C. Minots de Marseille": { minAge: 5, youthCompetition: "École de football U6 à U13 ; accueil annoncé dès 5 ans en U6", reputation: 27, source: "https://minots-marseille.com/ecole-de-foot/" },
-      "US Cheminots Grande Bastide": { minAge: 5, youthCompetition: "Inscriptions annoncées dès 5 ans ; club familial, formateur et ouvert aux débutants", reputation: 26, source: "https://uscgb.fr/inscriptions/" },
-      "US 1er Canton Marseille": { minAge: 6, youthCompetition: "Initiation possible à 4-5 ans en stage ; licences annuelles à partir de U6", reputation: 29, source: "https://us1ercanton.fr/baby-foot/" },
-      "US Marseille Endoume Catalans": { minAge: 5, youthCompetition: "Âge minimum annoncé : 5 ans révolus ; équipes jeunes et seniors", reputation: 34, source: "https://www.marseille-endoume.footeo.com/" },
-      "Marseille Sud Olympique": { minAge: 5, youthCompetition: "École de football U6-U9, puis U11, U13, U15 et U17 ; club familial du Roy d’Espagne", reputation: 25, source: "https://www.marseille-sud-olympique.com/" },
-      "Maccabi Marseille": { minAge: 5, youthCompetition: "Inscription annoncée de U5 à U11 pour 2026-2027 ; pratique enfants et adultes FSGT", reputation: 22, source: "https://www.maccabimarseille.com/produit/inscription-football/" },
-      "FC La Castellane": { minAge: 6, youthCompetition: "Plus de 200 licenciés annoncés de U6 à U18F ; club affilié FFF et partenaire de l’OM / Treizième Homme", reputation: 31, source: "https://fclacastellane.fr/" },
-      "Euga Ardziv": { minAge: 11, youthCompetition: "Équipes de U13 à U19 ; seniors en Régional 1 recensés en 2026-2027", reputation: 37, source: "https://monpetitclub.fr/clubs/euga-ardziv-1640/" },
-      "AS Mazargues": { minAge: 10, youthCompetition: "Équipes U12 à U18 et seniors ; équipe senior en Départemental 1 recensée en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/as-mazargues-573/" },
-      "ASC Batarelle": { minAge: 10, youthCompetition: "U13, U15, U16 Départemental 2 et U17 Régional recensés en 2026-2027 ; section féminine", reputation: 31, source: "https://monpetitclub.fr/clubs/asc-batarelle-12444/" },
-      "FC Burel": { minAge: 10, youthCompetition: "U13, U14, U15 Régional, U16 Régional 1 et U17 National recensés en 2026-2027 ; section féminine", reputation: 42, source: "https://monpetitclub.fr/clubs/fc-burel-3578/" },
-      "CA Gombertois": { minAge: 10, youthCompetition: "U13, U14, U15 et équipes féminines U14-U15 recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/ca-gombertois-232/" },
-      "FCL Malpassé": { minAge: 10, youthCompetition: "22 équipes recensées en 2026-2027, équipes jeunes, féminines et football d’animation ; U15 et U16 régionaux", reputation: 36, source: "https://monpetitclub.fr/clubs/fcl-malpasse-171891/" },
-      "AS Flamants Merlan": { minAge: 10, youthCompetition: "Équipes U12 à U15 et football d’animation recensés en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/as-flamants-merlan-199151/" },
-      "FCB Les Olives": { minAge: 10, youthCompetition: "Équipes U12, U13, U15 et U16 recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/fcb-les-olives-183412/" },
-      "SC Frais Vallon": { minAge: 10, youthCompetition: "Équipes U13 et U16 ; équipes féminines U13 et U15 ; seniors Départemental 1", reputation: 27, source: "https://monpetitclub.fr/clubs/sc-frais-vallon-20992/" },
-      "FC Marseille United": { minAge: 10, youthCompetition: "Équipes U12, U16, U18-U19 et deux équipes seniors recensées en 2026-2027", reputation: 23, source: "https://monpetitclub.fr/clubs/fc-marseille-united-171992/" },
-      "U.S.C. Minots Mlle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et seniors recensées en 2026-2027 ; plusieurs terrains", reputation: 27, source: "https://monpetitclub.fr/clubs/u-s-c-minots-mlle-100136/" },
-      "FC Saint-Henri": { minAge: 10, youthCompetition: "U13, U14, U15, U18, équipes féminines et football d’animation recensés en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/fc-saint-henri-127241/" },
-      "AVS Aygalades CAS": { minAge: 10, youthCompetition: "Équipes U12, U13, U14, U15, U17 et seniors recensées en 2026-2027", reputation: 25, source: "https://monpetitclub.fr/clubs/avs-aygalades-cas-7467/" },
-      "JSA Saint-Antoine": { minAge: 12, youthCompetition: "Équipes U14 et U15 ainsi qu’une équipe senior recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/jsa-st-antoine-4564/" },
-      "AEC La Castellane": { minAge: 12, youthCompetition: "Équipes U14, U15 et U16 ; section féminine U13-U18 recensées en 2026-2027", reputation: 26, source: "https://monpetitclub.fr/clubs/aec-la-castellane-195466/" },
-      "Eoures Camoins Treille": { minAge: 10, youthCompetition: "Équipes U12, U14 et U16 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/eoures-camoins-treille-11295/" },
-      "US Michelis": { minAge: 10, youthCompetition: "Équipes U12 à U16, seniors Départemental 3 et plusieurs équipes féminines recensées en 2026-2027", reputation: 29, source: "https://monpetitclub.fr/clubs/us-michelis-4649/" },
-      "Cam Phenix": { minAge: 10, youthCompetition: "Équipes U12, U14, U15 et vétérans recensées en 2026-2027", reputation: 24, source: "https://monpetitclub.fr/clubs/cam-phenix-200/" },
-      "Team Meteke LV": { minAge: 10, youthCompetition: "Équipes U12-U13 et football d’animation recensés en 2026-2027", reputation: 19, source: "https://monpetitclub.fr/clubs/team-meteke-lv-151221/" },
-      "AS Belle de Mai": { minAge: 10, youthCompetition: "Équipes U12, U13 et U15 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-belle-de-mai-200757/" },
-      "AS La Bombardiere": { minAge: 10, youthCompetition: "Équipes U12 et U14 ainsi que football d’animation recensés en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/as-la-bombardiere-25322/" },
-      "Olympique Nord": { minAge: 10, youthCompetition: "Équipes U13, U14 et U15 recensées en 2026-2027", reputation: 22, source: "https://monpetitclub.fr/clubs/olympique-nord-199003/" }
-    }, academies: [{ name: "Olympique de Marseille", level: "Ligue 1 · centre de formation", stadium: "Orange Vélodrome" }] },
-    { city: "Paris", region: "Île-de-France", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Paris Université Club Football", "Paris 15 AC", "Maccabi Paris Métropole", "Petits Anges Paris ES", "La Salésienne de Paris", "ES Parisienne", "Enfants de la Goutte d'Or"], clubDetails: {
-      "FC Le Parc": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U16 recensées en 2026-2027 ; 7 équipes au total", reputation: 24, source: "https://monpetitclub.fr/clubs/fc-le-parc-204035/" },
-      "SC Cayolle": { minAge: 10, youthCompetition: "Équipes U12 à U18 et féminines ; seniors en Régional 2 recensés en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/sc-cayolle-183729/" },
-      "SO Caillolais": { minAge: 10, youthCompetition: "Équipes U12, U14, U16 et U18 ; U18 Régional 1 recensé en 2026-2027", reputation: 32, source: "https://monpetitclub.fr/clubs/so-caillolais-1752/" },
-      "JS St Julien": { minAge: 10, youthCompetition: "Équipes U12-U13, U14, U15, U16 et U18 ; section féminine", reputation: 29, source: "https://monpetitclub.fr/clubs/js-st-julien-1693/" },
-      "USC Rouviere Mars": { minAge: 10, youthCompetition: "Équipes U12-U13, U14 et U18 ; section senior féminine", reputation: 25, source: "https://monpetitclub.fr/clubs/usc-rouviere-mars-18682/" },
-      "St Marseillais Uni": { minAge: 10, youthCompetition: "25 équipes recensées en 2026-2027, de U12 aux seniors ; équipes régionales U15 et U16", reputation: 31, source: "https://monpetitclub.fr/clubs/st-marseillais-uni-512/" },
-      "Uspeg Mars": { minAge: 10, youthCompetition: "Équipes U12-U13 à U19 ; 12 équipes recensées en 2026-2027", reputation: 28, source: "https://monpetitclub.fr/clubs/uspeg-mars-230/" },
-      "FC Marseille": { minAge: 16, youthCompetition: "Une équipe U18 et deux équipes seniors recensées en 2026-2027 ; terrains à La Martine et Pont-de-Vivaux", reputation: 22, source: "https://monpetitclub.fr/clubs/fc-marseille-201940/" },
-      "SA Marseille": { minAge: 12, youthCompetition: "Équipes U14 et U15 recensées en 2026-2027 ; club affilié FFF", reputation: 21, source: "https://monpetitclub.fr/clubs/sa-marseille-201956/" },
-      "AS La Delorme": { minAge: 10, youthCompetition: "Une équipe U12-U13 recensée en 2026-2027 ; club de proximité du 15e arrondissement", reputation: 19, source: "https://monpetitclub.fr/clubs/as-la-delorme-25048/" },
-
-      "Paris Université Club Football": { minAge: 5, youthCompetition: "École de football garçons U6-U12 ; équipes jeunes et seniors", reputation: 29, source: "https://puc.paris/football/" },
-      "Paris 15 AC": { minAge: 10, youthCompetition: "Équipes jeunes ; proposé au Label Jeunes FFF niveau Élite en 2025-2026", reputation: 25, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
-      "Maccabi Paris Métropole": { minAge: 10, youthCompetition: "Club proposé au Label Jeunes FFF niveau Espoir en 2025-2026", reputation: 21, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
-      "Petits Anges Paris ES": { minAge: 10, youthCompetition: "Club proposé au Label Jeunes FFF niveau Espoir en 2025-2026", reputation: 20, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/a064953d8c938180f51666c995d7f425.pdf" },
-      "La Salésienne de Paris": { minAge: 9, youthCompetition: "Équipe U11 classée parmi les finalistes de la finale régionale 2026", reputation: 22, source: "https://paris-idf.fff.fr/simple/page/2/" },
-      "ES Parisienne": { minAge: 15, youthCompetition: "U16 Départemental 2 et U20 recensés en 2026-2027", reputation: 19, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/2b60be984ee00405ba50a01aecab2f24.pdf" },
-      "Enfants de la Goutte d'Or": { minAge: 16, seniorCompetition: "Coupe de France · 6e tour régional 2026-2027", reputation: 18, source: "https://paris-idf.fff.fr/simple/coupe-de-france-les-matchs-du-6e-tour/" }
-    }, academies: [{ name: "Paris Saint-Germain", level: "Ligue 1 · centre de formation", stadium: "Parc des Princes" }] },
-    { city: "Manchester", region: "Greater Manchester", country: "Angleterre", clubs: ["Manchester United", "Manchester City", "Stockport County"], academies: [{ name: "Manchester City", level: "Premier League · academy", stadium: "Etihad Stadium" }, { name: "Manchester United", level: "Premier League · academy", stadium: "Old Trafford" }] },
-    { city: "Birmingham", region: "West Midlands", country: "Angleterre", clubs: ["Aston Villa", "Birmingham City", "Solihull Moors"], academies: [{ name: "Aston Villa", level: "Premier League · academy", stadium: "Villa Park" }] },
-    { city: "Bristol", region: "South West", country: "Angleterre", clubs: ["Bristol City", "Bristol Rovers", "Bath City"], academies: [{ name: "Bristol City", level: "Championship · academy", stadium: "Ashton Gate" }] },
-    { city: "London", region: "Greater London", country: "Angleterre", clubs: ["Arsenal", "Chelsea", "West Ham United"], academies: [{ name: "Arsenal", level: "Premier League · academy", stadium: "Emirates Stadium" }, { name: "Chelsea", level: "Premier League · academy", stadium: "Stamford Bridge" }] },
-    { city: "Liverpool", region: "Merseyside", country: "Angleterre", clubs: ["Liverpool FC", "Everton", "Tranmere Rovers"], academies: [{ name: "Liverpool FC", level: "Premier League · academy", stadium: "Anfield" }] },
-    { city: "Boulogne-Billancourt", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AC Boulogne-Billancourt"], clubDetails: { "AC Boulogne-Billancourt": { minAge: 6, youthCompetition: "École de football labellisée FFF ; équipes de jeunes, garçons et filles", seniorCompetition: "Régional · compétitions Ligue (selon équipe)", reputation: 31, source: "https://www.acbb.fr/football/football/" } } },
-    { city: "Clamart", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CSM Clamart Football"], clubDetails: { "CSM Clamart Football": { minAge: 6, youthCompetition: "Équipes de jeunes engagées en compétitions District", reputation: 23, source: "https://www.csmclamartfoot.com/" } } },
-    { city: "Rueil-Malmaison", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Rueil-Malmaison"], clubDetails: { "FC Rueil-Malmaison": { minAge: 5, youthCompetition: "Baby-foot et école de football dès 5 ans ; pôles U9 à seniors, équipes U16 R2 et U18 R3", reputation: 30, source: "https://fcrueil92.fr/creneaux-dentraintements" } } },
-    { city: "Viroflay", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["USM Viroflay"], clubDetails: { "USM Viroflay": { minAge: 16, seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 17, source: "https://paris-idf.fff.fr/" } } },
-    { city: "Trappes", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["ES Trappes"], clubDetails: { "ES Trappes": { minAge: 15, youthCompetition: "Équipe U17 recensée dans les groupes de Ligue 2025-2026", reputation: 22, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U17.pdf" } } },
-    { city: "Brétigny-sur-Orge", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CS Brétigny Football"], clubDetails: { "CS Brétigny Football": { minAge: 5, youthCompetition: "École de football U6-U13 ; préformation U14-U15", reputation: 34, source: "https://www.csbretignyfootball.fr/" } } },
-    { city: "Palaiseau", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Palaiseau"], clubDetails: { "US Palaiseau": { minAge: 15, youthCompetition: "Équipe U18 engagée en Coupe Gambardella 2026-2027", reputation: 22, source: "https://paris-idf.fff.fr/simple/" } } },
-    { city: "Morangis", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Morangis Chilly"], clubDetails: { "FC Morangis Chilly": { minAge: 16, seniorCompetition: "Équipes seniors recensées dans les compétitions régionales", reputation: 23, source: "https://paris-idf.fff.fr/simple/page/32/" } } },
-    { city: "Bobigny", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC93 Bobigny"], clubDetails: { "FC93 Bobigny": { minAge: 13, youthCompetition: "U15 Régional 2 et équipes jeunes recensées en 2026-2027", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/d636c404523a3d547f856f29ea4a0ea2.pdf" } } },
-    { city: "Drancy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Jeanne d'Arc de Drancy"], clubDetails: { "Jeanne d'Arc de Drancy": { minAge: 16, youthCompetition: "Équipe U18 engagée en Coupe Gambardella 2026-2027", reputation: 27, source: "https://paris-idf.fff.fr/simple/" } } },
-    { city: "Gagny", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Gagny"], clubDetails: { "FC Gagny": { minAge: 14, youthCompetition: "U16 Départemental 1 et U20 Régional 3 recensés en 2026-2027", seniorCompetition: "District · D2 (référence Ligue 2026-2027)", reputation: 22, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/2b60be984ee00405ba50a01aecab2f24.pdf" } } },
-    { city: "Ivry-sur-Seine", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Ivry Football"], clubDetails: { "US Ivry Football": { minAge: 6, youthCompetition: "École de football et préformation ; équipes jeunes et seniors", reputation: 27, source: "https://www.usivryfoot.com/" } } },
-    { city: "Saint-Maur-des-Fossés", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["VGA Saint-Maur Football"], clubDetails: { "VGA Saint-Maur Football": { minAge: 5, youthCompetition: "École de football dès 5 ans ; jeunes, seniors et vétérans", reputation: 28, source: "https://www.vga-fr.org/sections/football-masculin/sections/football-masculin/" } } },
-    { city: "Pontault-Combault", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["UMS Pontault-Combault"], clubDetails: { "UMS Pontault-Combault": { minAge: 15, youthCompetition: "Équipe U16 Régional 3 recensée en 2026-2027", reputation: 23, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/e8441e8d7aa02e15424e2d535199c2bd.pdf" } } },
-    { city: "Franconville", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Franconville"], clubDetails: { "FC Franconville": { minAge: 6, youthCompetition: "Baby-foot 3-5 ans en gymnase ; football dès 6 ans", reputation: 26, source: "https://www.ville-franconville.fr/fiche-annuaire/football-club-de-franconville/" } } },
-    { city: "Saint-Brice-sous-Forêt", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Saint-Brice FC"], clubDetails: { "Saint-Brice FC": { minAge: 5, youthCompetition: "École de football U6 jusqu'aux seniors et anciens", seniorCompetition: "Régional 1 (équipe fanion, source club)", reputation: 30, source: "https://saintbricefc.fr/club" } } },
-    { city: "Cergy", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Cergy-Pontoise FC"], clubDetails: { "Cergy-Pontoise FC": { minAge: 15, youthCompetition: "Équipes U18 et seniors recensées dans les compétitions Ligue 2026-2027", reputation: 25, source: "https://paris-idf.fff.fr/simple/" } } },
-    { city: "Aubervilliers", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FCM Aubervilliers", "Jeunesse Aubervilliers AS"], clubDetails: { "FCM Aubervilliers": { minAge: 5, youthCompetition: "École de football 5-13 ans ; équipes jeunes U14-U18", seniorCompetition: "National 2 et Régional 2 (équipes seniors)", reputation: 34, source: "https://aubervilliers.fr/IMG/pdf/2024-07-annuaire-des-sports24-v06-web.pdf" }, "Jeunesse Aubervilliers AS": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Bondy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AS Bondy Football", "JS Bondy"], clubDetails: {
-      "AS Bondy Football": { minAge: 5, youthCompetition: "École de football U6-U11 ; équipe U13 engagée en critérium interdépartemental en 2025-2026", reputation: 23, source: "https://www.asbondy.com/copie-de-football-equipes" },
-      "JS Bondy": { minAge: 5, youthCompetition: "École de football U6 à U10 ; critérium organisé par le District", reputation: 18, source: "https://www.jsbondy.com/ecole-de-foot" }
-    } },
-    { city: "Montfermeil", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Montfermeil"], clubDetails: { "FC Montfermeil": { minAge: 11, youthCompetition: "Préformation U15 Régional 1 ; formation U17 et U19 Nationaux", reputation: 36, source: "https://fc-montfermeil.com/" } } },
-    { city: "Massy", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Massy 91", "Maccabi Massy"], clubDetails: {
-      "FC Massy 91": { minAge: 5, youthCompetition: "Baby-foot, école de football et équipes jeunes ; U15 Régional 2 recensé en 2025-2026", reputation: 25, source: "https://fcm91.fr/le-club/" },
-      "Maccabi Massy": { minAge: 7, youthCompetition: "École de football U8 à seniors ; club de quartier fondé en 2007", reputation: 17, source: "https://maccabimassy.fr/" }
-    } },
-    { city: "Mantes-la-Ville", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Mantois 78"], clubDetails: { "FC Mantois 78": { minAge: 11, youthCompetition: "U12 critérium · U17 National · équipes U18 et féminines", reputation: 35, source: "https://fcmantois.fr/" } } },
-    { city: "Torcy", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Torcy"], clubDetails: { "US Torcy": { minAge: 5, youthCompetition: "École de foot U6-U11 · U17 National · U18 R2 · équipes jeunes régionales et nationales", seniorCompetition: "National 3 selon saison", reputation: 39, source: "https://ustorcy.com/pages/projet-pedagogique-sportif-us-torcy" } } },
-    { city: "Sarcelles", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AAS Sarcelles"], clubDetails: { "AAS Sarcelles": { minAge: 6, youthCompetition: "U6-U20 · U17 National · U13 Régional · équipes féminines et masculines", reputation: 34, source: "https://aassarcelles.fr/" } } },
-    { city: "Fleury-Mérogis", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Fleury 91"], clubDetails: { "FC Fleury 91": { minAge: 6, youthCompetition: "École de foot U6-U13 ; équipes garçons et filles ; préformation et formation", reputation: 38, source: "https://www.fcfleury91.fr/ecole-de-foot" } } },
-    { city: "Villejuif", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Villejuif"], clubDetails: { "US Villejuif": { minAge: 6, youthCompetition: "École de football U6-U13 · équipes U14-U18 · section féminine", reputation: 29, source: "https://usvillejuif-football.fr/club/" } } },
-    { city: "Montrouge", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Montrouge FC 92"], clubDetails: { "Montrouge FC 92": { minAge: 6, youthCompetition: "Plateaux U6-U9 · critériums U10-U13 · équipes jeunes jusqu'au niveau U17 National", seniorCompetition: "Régional 1", reputation: 37, source: "https://www.ville-montrouge.fr/annuaire/926/495-montrouge-football-club-92-mfc-92-.htm" } } },
-    { city: "Issy-les-Moulineaux", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["FC Issy"], clubDetails: { "FC Issy": { minAge: 11, youthCompetition: "Équipes U12-U18 et section féminine ; 43 équipes recensées en 2026-2027", reputation: 31, source: "https://monpetitclub.fr/clubs/fc-issy-673/" } } },
-    { city: "Nanterre", region: "Hauts-de-Seine", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["ES Nanterre", "Nanterre AJSC"], clubDetails: { "ES Nanterre": { minAge: 11, youthCompetition: "U12 Critérium Régional Elite · équipes jeunes et féminines", reputation: 33, source: "https://monpetitclub.fr/clubs/es-nanterre-612/" }, "Nanterre AJSC": { minAge: 11, youthCompetition: "Équipes U12-U17, jeunes féminines et football d'animation", reputation: 25, source: "https://monpetitclub.fr/clubs/nanterre-ajsc-21967/" } } },
-    { city: "Sannois", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Entente SSG"], clubDetails: { "Entente SSG": { minAge: 11, youthCompetition: "Équipes U12-U18 et U20 R2 ; plusieurs équipes de jeunes", seniorCompetition: "Régional 1", reputation: 34, source: "https://monpetitclub.fr/clubs/entente-ssg-5340/" } } },
-    { city: "Vitry-sur-Seine", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CA Vitry"], clubDetails: { "CA Vitry": { minAge: 11, youthCompetition: "Équipes U14-U18 et football d'animation ; 17 équipes recensées en 2026-2027", seniorCompetition: "Régional 2", reputation: 27, source: "https://monpetitclub.fr/clubs/ca-vitry-156/" } } },
-    { city: "Vincennes", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CO Vincennes"], clubDetails: { "CO Vincennes": { minAge: 11, youthCompetition: "Équipes U12-U18 et section féminine ; 22 équipes recensées en 2026-2027", seniorCompetition: "Régional 2", reputation: 30, source: "https://monpetitclub.fr/clubs/co-vincennes-272/" } } },
-    { city: "Le Raincy", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Raincy FA"], clubDetails: { "Raincy FA": { minAge: 11, youthCompetition: "Équipes U14-U17 et football d'animation ; 10 équipes recensées en 2026-2027", seniorCompetition: "District · D3 et D4", reputation: 19, source: "https://monpetitclub.fr/clubs/raincy-fa-162203/" } } },
-    { city: "Pierrefitte-sur-Seine", region: "Seine-Saint-Denis", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Pierrefitte Football Club"], clubDetails: { "Pierrefitte Football Club": { minAge: 6, youthCompetition: "École de football U6-U7 à U18-U19 ; équipes majoritairement départementales", reputation: 23, source: "https://www.pierrefittefc.fr/club/presentation/" } } },
-    { city: "Fontenay-en-Parisis", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Fontenay-en-Parisis FC"], clubDetails: { "Fontenay-en-Parisis FC": { minAge: 5, youthCompetition: "Baby dès 5 ans · U6-U7 à U16-U17 · équipe U13 féminine", seniorCompetition: "District", reputation: 18, source: "https://www.fontenayenparisisfootballclub.fr/" } } },
-    { city: "Villepreux", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Villepreux FC"], clubDetails: { "Villepreux FC": { minAge: 5, youthCompetition: "École de foot U6-U11 · préformation U12-U14 · équipes U16/U18 et seniors", reputation: 19, source: "https://villepreuxfc.fr/equipe" } } },
-    { city: "Chessy", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Val d'Europe FC"], clubDetails: { "Val d'Europe FC": { minAge: 5, youthCompetition: "Baby-foot · U6-U7 · U8-U9 · U10-U11 · U12-U13 ; inscription après essai et validation de l'éducateur", reputation: 25, source: "https://www.valdeuropefc.com/?page_id=2090" } } },
-
-    { city: "Evry-Courcouronnes", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Evry FC"], clubDetails: { "Evry FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026 ; parcours jeunes à vérifier par génération", reputation: 33, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Grigny", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Grigny Football 91"], clubDetails: { "Grigny Football 91": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Linas", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["ESA Linas-Montlhéry"], clubDetails: { "ESA Linas-Montlhéry": { minAge: 14, youthCompetition: "Équipe U16 Régional 2 recensée en 2026-2027", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/b2bdb1a387d9a68c4cc14a0db0b31474.pdf" } } },
-    { city: "Ris-Orangis", region: "Essonne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Ris-Orangis"], clubDetails: { "US Ris-Orangis": { minAge: 12, youthCompetition: "Équipe U14 Régional 2 recensée en 2026-2027", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/6c40eab300b80fb88fc46a4f31304de2.pdf" } } },
-    { city: "Meaux", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["CS Meaux Academy Football"], clubDetails: { "CS Meaux Academy Football": { minAge: 13, youthCompetition: "Équipe U13 interdistrict et équipes de jeunes recensées en 2025-2026", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf" } } },
-    { city: "Melun", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Melun FC"], clubDetails: { "Melun FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; U15 R2 signalée dans les compétitions 2026-2027", reputation: 32, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Fontainebleau", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["RCP Fontainebleau"], clubDetails: { "RCP Fontainebleau": { minAge: 13, youthCompetition: "Équipe U13 interdistrict recensée en 2025-2026", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026.pdf" } } },
-    { city: "Moissy-Cramayel", region: "Seine-et-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Sénart-Moissy"], clubDetails: { "Sénart-Moissy": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; club présent dans les groupes régionaux 2026-2027", reputation: 34, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Joinville-le-Pont", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Joinville RC"], clubDetails: { "Joinville RC": { minAge: 13, youthCompetition: "Équipe U15 Régional 1 recensée en 2025-2026", reputation: 33, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Créteil", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Créteil Lusitanos"], clubDetails: { "US Créteil Lusitanos": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; plusieurs équipes de jeunes", reputation: 37, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Fontenay-sous-Bois", region: "Val-de-Marne", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["US Fontenay-sous-Bois"], clubDetails: { "US Fontenay-sous-Bois": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; U18 Régional 3 recensée en 2026-2027", reputation: 31, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/bsk-pdf-manager/6c40eab300b80fb88fc46a4f31304de2.pdf" } } },
-    { city: "Versailles", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Versailles 78 FC"], clubDetails: { "Versailles 78 FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026 ; plusieurs catégories jeunes", reputation: 38, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Plaisir", region: "Yvelines", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Plaisir FO"], clubDetails: { "Plaisir FO": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 28, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Deuil-la-Barre", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Deuil-Enghien FC"], clubDetails: { "Deuil-Enghien FC": { minAge: 13, youthCompetition: "Équipe U15 Régional 2 recensée en 2025-2026", reputation: 29, source: "https://paris-idf.fff.fr/wp-content/uploads/sites/19/2025/07/Groupes-2025-2026-U15.pdf" } } },
-    { city: "Saint-Ouen-l'Aumône", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["AS Saint-Ouen-l'Aumône"], clubDetails: { "AS Saint-Ouen-l'Aumône": { minAge: 13, youthCompetition: "Équipes de jeunes et seniors recensées par le District du Val-d'Oise ; niveau à vérifier selon catégorie", reputation: 30, source: "https://district-foot95.fff.fr/simple/le-val-doise-au-rendez-vous-des-competitions-nationales/" } } },
-    { city: "Moisselles", region: "Val-d'Oise", country: "France", amateurRegion: "Île-de-France", clubsPrecision: "city", clubs: ["Étoile Sportive du Val-d'Oise"], clubDetails: { "Étoile Sportive du Val-d'Oise": { minAge: 6, maxAge: 11, youthCompetition: "U7-U9 : places annoncées ouvertes ; recherche de joueurs U10-U11 pour 2026-2027", reputation: 17, source: "https://district-foot95.fff.fr/accueil/les-petites-annonces-des-clubs/" } } },
-    { city: "Madrid", region: "Communauté de Madrid", country: "Espagne", clubs: ["Real Madrid", "Atlético de Madrid", "Rayo Vallecano"], academies: [{ name: "Real Madrid", level: "La Liga · cantera", stadium: "Santiago Bernabéu" }, { name: "Atlético de Madrid", level: "La Liga · cantera", stadium: "Riyadh Air Metropolitano" }] },
-    { city: "Barcelona", region: "Catalogne", country: "Espagne", clubs: ["FC Barcelona", "RCD Espanyol"], academies: [{ name: "FC Barcelona", level: "La Liga · cantera", stadium: "Spotify Camp Nou" }] },
-    { city: "Turin", region: "Piémont", country: "Italie", clubs: ["Juventus", "Torino FC"], nearbyClubs: [{ name: "Novara FC", city: "Novara", minAge: 5 }], academies: [{ name: "Juventus", level: "Serie A · settore giovanile", stadium: "Allianz Stadium" }] },
-    { city: "Milan", region: "Lombardie", country: "Italie", clubs: ["AC Milan", "Inter Milan"], nearbyClubs: [{ name: "Como 1907", city: "Como", minAge: 5 }], academies: [{ name: "AC Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }, { name: "Inter Milan", level: "Serie A · settore giovanile", stadium: "San Siro" }] },
-    { city: "Dortmund", region: "Rhénanie-du-Nord-Westphalie", country: "Allemagne", clubs: ["Borussia Dortmund"], nearbyClubs: [{ name: "FC Schalke 04", city: "Gelsenkirchen", minAge: 5 }, { name: "SC Preußen Münster", city: "Münster", minAge: 5 }], academies: [{ name: "Borussia Dortmund", level: "Bundesliga · Nachwuchs", stadium: "Signal Iduna Park" }] },
-    { city: "Munich", region: "Bavière", country: "Allemagne", clubs: ["FC Bayern München", "TSV 1860 München", "SpVgg Unterhaching"], academies: [{ name: "FC Bayern München", level: "Bundesliga · Nachwuchs", stadium: "Allianz Arena" }] },
-    { city: "New York", region: "New York", country: "États-Unis", clubs: ["New York City FC", "New York Red Bulls", "Brooklyn FC"], academies: [{ name: "New York City FC", level: "MLS · academy", stadium: "Yankee Stadium" }] },
-    { city: "Mexico City", region: "Mexico", country: "Mexique", clubs: ["Club América", "Cruz Azul", "Pumas UNAM"], academies: [{ name: "Club América", level: "Liga MX · fuerzas básicas", stadium: "Estadio Azteca" }] },
-    { city: "Tokyo", region: "Tokyo", country: "Japon", clubs: ["FC Tokyo", "Tokyo Verdy", "FC Machida Zelvia"], academies: [{ name: "FC Tokyo", level: "J1 League · academy", stadium: "Ajinomoto Stadium" }] },
-    { city: "Séoul", region: "Séoul", country: "Corée du Sud", clubs: ["FC Seoul", "FC Anyang", "Seoul E-Land FC"], academies: [{ name: "FC Seoul", level: "K League 1 · academy", stadium: "Seoul World Cup Stadium" }] },
-    { city: "Casablanca", region: "Casablanca-Settat", country: "Maroc", clubs: ["Wydad AC", "Raja CA", "SCC Mohammédia"], academies: [{ name: "Wydad Casablanca", level: "Botola · jeunes", stadium: "Stade Mohammed V" }] },
-    { city: "Lagos", region: "Lagos", country: "Nigeria", clubs: ["Ikorodu City FC", "Enyimba FC", "Remo Stars"], academies: [{ name: "Ikorodu City FC", level: "Nigeria Premier Football League", stadium: "Mobolaji Johnson Arena" }] },
-    { city: "Sydney", region: "Nouvelle-Galles du Sud", country: "Australie", clubs: ["Sydney FC", "Western Sydney Wanderers", "Macarthur FC"], academies: [{ name: "Sydney FC", level: "A-League · academy", stadium: "Allianz Stadium" }] },
-    { city: "Lisbonne", region: "Région de Lisbonne", country: "Portugal", clubs: ["Sport Lisboa e Benfica", "Sporting CP", "Casa Pia AC"], academies: [{ name: "Benfica", level: "Primeira Liga · formação", stadium: "Estádio da Luz" }] },
-    { city: "São Paulo", region: "São Paulo", country: "Brésil", clubs: ["São Paulo FC", "SE Palmeiras", "SC Corinthians"], academies: [{ name: "São Paulo FC", level: "Série A · base", stadium: "MorumBIS" }] },
-    { city: "Buenos Aires", region: "Buenos Aires", country: "Argentine", clubs: ["CA River Plate", "CA Boca Juniors", "Racing Club"], academies: [{ name: "River Plate", level: "Primera División · inferiores", stadium: "Estadio Monumental" }] },
-    { city: "Dakar", region: "Dakar", country: "Sénégal", clubs: ["ASC Jaraaf", "Teungueth FC", "US Gorée"], academies: [{ name: "ASC Diaraf", level: "Ligue 1 sénégalaise", stadium: "Stade Demba Diop" }] },
-    { city: "Accra", region: "Greater Accra", country: "Ghana", clubs: ["Accra Hearts of Oak", "Accra Great Olympics", "Legon Cities FC"], academies: [{ name: "Accra Hearts of Oak", level: "Ghana Premier League · academy", stadium: "Accra Sports Stadium" }] },
-    { city: "Abidjan", region: "Lagunes", country: "Côte d'Ivoire", clubs: ["ASEC Mimosas", "Africa Sports", "Stade d’Abidjan"], academies: [{ name: "ASEC Mimosas", level: "Ligue 1 ivoirienne · academy", stadium: "Stade Félix Houphouët-Boigny" }] },
-    { city: "Cape Town", region: "Western Cape", country: "Afrique du Sud", clubs: ["Cape Town City", "Cape Town Spurs", "Stellenbosch FC"], academies: [{ name: "Cape Town City", level: "Premier Division · academy", stadium: "Cape Town Stadium" }] },
-    { city: "Nairobi", region: "Nairobi", country: "Kenya", clubs: ["Gor Mahia", "Tusker FC", "Nairobi City Stars"], academies: [{ name: "Tusker FC", level: "Kenyan Premier League · academy", stadium: "Nyayo National Stadium" }] },
-    { city: "Cairo", region: "Le Grand Caire", country: "Égypte", clubs: ["Al Ahly", "Zamalek SC", "Al Ittihad Al Sakandary"], academies: [{ name: "Al Ahly", level: "Egyptian Premier League · academy", stadium: "Cairo International Stadium" }] },
-    { city: "Amsterdam", region: "Hollande-Septentrionale", country: "Pays-Bas", clubs: ["Ajax", "AZ Alkmaar", "FC Volendam"], academies: [{ name: "Ajax", level: "Eredivisie · jeugdopleiding", stadium: "Johan Cruyff Arena" }] },
-    { city: "Porto", region: "Nord", country: "Portugal", clubs: ["FC Porto", "Boavista FC", "Leixões SC"], academies: [{ name: "FC Porto", level: "Primeira Liga · formação", stadium: "Estádio do Dragão" }] },
-    { city: "Bruxelles", region: "Région de Bruxelles", country: "Belgique", clubs: ["RSC Anderlecht", "Royale Union Saint-Gilloise", "RWDM Brussels"], academies: [{ name: "Anderlecht", level: "Jupiler Pro League · academy", stadium: "Lotto Park" }] },
-    { city: "Belgrade", region: "Belgrade", country: "Serbie", clubs: ["Red Star Belgrade", "FK Partizan", "FK Čukarički"], academies: [{ name: "Red Star Belgrade", level: "SuperLiga · omladinska škola", stadium: "Stadion Rajko Mitic" }] },
-    { city: "Istanbul", region: "Istanbul", country: "Turquie", clubs: ["Galatasaray", "Fenerbahçe", "Beşiktaş"], academies: [{ name: "Galatasaray", level: "Süper Lig · academy", stadium: "Rams Park" }] },
-    { city: "Seville", region: "Andalousie", country: "Espagne", clubs: ["Sevilla FC", "Real Betis"], nearbyClubs: [{ name: "Club Atlético Antoniano", city: "Lebrija", minAge: 5 }], academies: [{ name: "Sevilla FC", level: "La Liga · cantera", stadium: "Estadio Ramón Sánchez-Pizjuán" }] },
-    { city: "Frankfurt", region: "Hesse", country: "Allemagne", clubs: ["Eintracht Frankfurt", "FSV Frankfurt"], nearbyClubs: [{ name: "Kickers Offenbach", city: "Offenbach am Main", minAge: 5 }], academies: [{ name: "Eintracht Frankfurt", level: "Bundesliga · Nachwuchs", stadium: "Deutsche Bank Park" }] },
-    { city: "Budapest", region: "Budapest", country: "Hongrie", clubs: ["Ferencvárosi TC", "MTK Budapest", "Újpest FC"], academies: [{ name: "Ferencváros", level: "NB I · academy", stadium: "Groupama Arena" }] },
-    { city: "Melbourne", region: "Victoria", country: "Australie", clubs: ["Melbourne City", "Melbourne Victory", "South Melbourne FC"], academies: [{ name: "Melbourne City", level: "A-League · academy", stadium: "AAMI Park" }] },
-    { city: "Toronto", region: "Ontario", country: "Canada", clubs: ["Toronto FC", "York United FC", "CF Montréal"], academies: [{ name: "Toronto FC", level: "MLS · academy", stadium: "BMO Field" }] },
     {
       city: "Chargé", region: "Indre-et-Loire", country: "France", clubsPrecision: "city",
       clubs: ["ES Chargé"],
@@ -5463,12 +5023,139 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Vert-en-Drouais", region: "Eure-et-Loir", country: "France", clubsPrecision: "city",
-      clubs: [],
-      nearbyClubs: [
-        { name: "FC Drouais", city: "Dreux", minAge: 5, maxAge: 18, youthCompetition: "Foot animation U6 à U9, puis équipes jeunes jusqu'aux seniors", reputation: 38, source: "https://fcdrouais.fr/" }
-      ]
-    }
+      city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["ATOM'SPORTS FOOTBALL PIERRELATTE"],
+      clubDetails: {
+        "ATOM'SPORTS FOOTBALL PIERRELATTE": { officialName: "Atom'Sports Football Pierrelatte", city: "Pierrelatte", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/atomsports-football-pierrelatte", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/atomsports-football-pierrelatte", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/atomsports-football-pierrelatte", source: "https://thefootdata.com/en/clubs/atomsports-football-pierrelatte" }
+      }
+    },
+    {
+      city: "Donzère", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["C.O. DONZEROIS"],
+      clubDetails: {
+        "C.O. DONZEROIS": { officialName: "C.O. Donzerois", city: "Donzère", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/co-donzerois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/co-donzerois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/co-donzerois", source: "https://thefootdata.com/en/clubs/co-donzerois" }
+      }
+    },
+    {
+      city: "Montélimar", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["U. MONTILIENNE S.", "FOOTBALL CLUB MONTELIMAR"],
+      clubDetails: {
+        "U. MONTILIENNE S.": { officialName: "U. Montilienne S.", city: "Montélimar", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/u-montilienne-s", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/u-montilienne-s", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/u-montilienne-s", source: "https://thefootdata.com/en/clubs/u-montilienne-s" },
+        "FOOTBALL CLUB MONTELIMAR": { officialName: "Football Club Montelimar", city: "Montélimar", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 3 · saison 2026-2027", seniorCompetition: "Départemental 3", locationSource: "https://thefootdata.com/en/clubs/football-club-montelimar", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/football-club-montelimar", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/football-club-montelimar", source: "https://thefootdata.com/en/clubs/football-club-montelimar" }
+      }
+    },
+    {
+      city: "Étoile-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["AS VEORE MONTOISON"],
+      clubDetails: {
+        "AS VEORE MONTOISON": { officialName: "A. S. Veore Montoison", city: "Étoile-sur-Rhône", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/a-s-veore-montoison", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/a-s-veore-montoison", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/a-s-veore-montoison", source: "https://thefootdata.com/en/clubs/a-s-veore-montoison" }
+      }
+    },
+    {
+      city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC CHABEUILLOIS"],
+      clubDetails: {
+        "FC CHABEUILLOIS": { officialName: "F.C. Chabeuillois", city: "Chabeuil", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/fc-chabeuillois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-chabeuillois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-chabeuillois", source: "https://thefootdata.com/en/clubs/fc-chabeuillois" }
+      }
+    },
+    {
+      city: "Bourg-de-Péage", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC PEAGEOIS"],
+      clubDetails: {
+        "FC PEAGEOIS": { officialName: "F.C. Peageois", city: "Bourg-de-Péage", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/fc-peageois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-peageois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-peageois", source: "https://thefootdata.com/en/clubs/fc-peageois" }
+      }
+    },
+    {
+      city: "Saint-Donat-sur-l'Herbasse", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["AM.S. DONATIENNE"],
+      clubDetails: {
+        "AM.S. DONATIENNE": { officialName: "Am.S. Donatienne", city: "Saint-Donat-sur-l'Herbasse", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 2 · saison 2026-2027", seniorCompetition: "Régional 3 / Départemental 2", locationSource: "https://thefootdata.com/en/clubs/ams-donatienne", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ams-donatienne", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ams-donatienne", source: "https://thefootdata.com/en/clubs/ams-donatienne" }
+      }
+    },
+    {
+      city: "Châteauneuf-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["C.Om. CHATEAUNEVOIS"],
+      clubDetails: {
+        "C.Om. CHATEAUNEVOIS": { officialName: "C.Om. Chateaunevois", city: "Châteauneuf-sur-Isère", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 / Départemental 4 · saison 2026-2027", seniorCompetition: "Départemental 2 / Départemental 4", locationSource: "https://thefootdata.com/en/clubs/com-chateaunevois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/com-chateaunevois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/com-chateaunevois", source: "https://thefootdata.com/en/clubs/com-chateaunevois" }
+      }
+    },
+    {
+      city: "Andancette", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC DU CHATELET"],
+      clubDetails: {
+        "FC DU CHATELET": { officialName: "F.C. Du Chatelet", city: "Andancette", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/fc-du-chatelet", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-du-chatelet", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-du-chatelet", source: "https://thefootdata.com/en/clubs/fc-du-chatelet" }
+      }
+    },
+    {
+      city: "Hauterives", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC HAUTERIVE US GRAND SERRE"],
+      clubDetails: {
+        "FC HAUTERIVE US GRAND SERRE": { officialName: "F.C. Hauterive U.S. Grand Serre", city: "Hauterives", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre", source: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre" }
+      }
+    },
+    {
+      city: "Larnage", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC LARNAGE SERVES"],
+      clubDetails: {
+        "FC LARNAGE SERVES": { officialName: "F.C. Larnage Serves", city: "Larnage", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/fc-larnage-serves", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-larnage-serves", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-larnage-serves", source: "https://thefootdata.com/en/clubs/fc-larnage-serves" }
+      }
+    },
+    {
+      city: "Romans-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["PERSEVERANTE S. ROMANAISE"],
+      clubDetails: {
+        "PERSEVERANTE S. ROMANAISE": { officialName: "Perseverante S. Romanaise", city: "Romans-sur-Isère", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/perseverante-s-romanaise", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/perseverante-s-romanaise", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/perseverante-s-romanaise", source: "https://thefootdata.com/en/clubs/perseverante-s-romanaise" }
+      }
+    },
+    {
+      city: "Anneyron", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["VALLIS AUREA FOOT"],
+      clubDetails: {
+        "VALLIS AUREA FOOT": { officialName: "Vallis Aurea Foot", city: "Anneyron", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/vallis-aurea-foot", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/vallis-aurea-foot", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/vallis-aurea-foot", source: "https://thefootdata.com/en/clubs/vallis-aurea-foot" }
+      }
+    },
+    {
+      city: "Beaumont-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["ENTENTE SPORTIVE BEAUMONTELEGER"],
+      clubDetails: {
+        "ENTENTE SPORTIVE BEAUMONTELEGER": { officialName: "Entente Sportive Beaumonteleger", city: "Beaumont-lès-Valence", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/entente-sportive-beaumonteleger", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/entente-sportive-beaumonteleger", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/entente-sportive-beaumonteleger", source: "https://thefootdata.com/en/clubs/entente-sportive-beaumonteleger" }
+      }
+    },
+    {
+      city: "Malissard", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["ET.S. MALISSARDOISE"],
+      clubDetails: {
+        "ET.S. MALISSARDOISE": { officialName: "Et.S. Malissardoise", city: "Malissard", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 / Départemental 4 · saison 2026-2027", seniorCompetition: "Départemental 2 / Départemental 4", locationSource: "https://thefootdata.com/en/clubs/ets-malissardoise", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ets-malissardoise", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ets-malissardoise", source: "https://thefootdata.com/en/clubs/ets-malissardoise" }
+      }
+    },
+    {
+      city: "Bourg-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC BOURG LES VALENCE"],
+      clubDetails: {
+        "FC BOURG LES VALENCE": { officialName: "F.C. Bourg Les Valence", city: "Bourg-lès-Valence", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 / Départemental 3 · saison 2026-2027", seniorCompetition: "Départemental 2 / Départemental 3", locationSource: "https://thefootdata.com/en/clubs/fc-bourg-les-valence", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-bourg-les-valence", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-bourg-les-valence", source: "https://thefootdata.com/en/clubs/fc-bourg-les-valence" }
+      }
+    },
+    {
+      city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC SAUZET"],
+      clubDetails: {
+        "FC SAUZET": { officialName: "F.C. Sauzet", city: "Sauzet", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 3 · saison 2026-2027", seniorCompetition: "Départemental 3", locationSource: "https://thefootdata.com/en/clubs/fc-sauzet", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-sauzet", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-sauzet", source: "https://thefootdata.com/en/clubs/fc-sauzet" }
+      }
+    },
+    {
+      city: "Livron-sur-Drôme", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["JS LIVRONNAISE"],
+      clubDetails: {
+        "JS LIVRONNAISE": { officialName: "J. S. Livronnaise", city: "Livron-sur-Drôme", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 3 / Départemental 4 · saison 2026-2027", seniorCompetition: "Départemental 3 / Départemental 4", locationSource: "https://thefootdata.com/en/clubs/j-s-livronnaise", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/j-s-livronnaise", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/j-s-livronnaise", source: "https://thefootdata.com/en/clubs/j-s-livronnaise" }
+      }
+    },
+    {
+      city: "Grignan", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["US DROME-PROVENCE"],
+      clubDetails: {
+        "US DROME-PROVENCE": { officialName: "Us. Drome-Provence", city: "Grignan", districtGroup: "District Drôme-Ardèche", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 3 / Départemental 5 · saison 2026-2027", seniorCompetition: "Départemental 3 / Départemental 5", locationSource: "https://thefootdata.com/en/clubs/us-drome-provence", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-drome-provence", currentActivitySourceType: "secondary", officialCompetitionSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-drome-provence", source: "https://thefootdata.com/en/clubs/us-drome-provence" }
+      }
+    },
   ],
   // Descriptions individualisées issues de sources officielles ou institutionnelles.
   // Les informations historiques ne doivent pas être interprétées comme une garantie
