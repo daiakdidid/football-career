@@ -206,6 +206,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Beaumont-lès-Valence",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Beaune",
       "region": "Côte-d'Or",
       "country": "France"
@@ -301,8 +306,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bourg-de-Péage",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Bourg-de-Thizy",
       "region": "Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Bourg-lès-Valence",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -446,6 +461,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Chabeuil",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Chambéry",
       "region": "Savoie",
       "country": "France"
@@ -493,6 +513,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Châteauroux",
       "region": "Indre",
+      "country": "France"
+    },
+    {
+      "city": "Chatuzange-le-Goubet",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -571,6 +596,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Crest",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Créteil",
       "region": "Val-de-Marne",
       "country": "France"
@@ -618,6 +648,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Doeuil-sur-le-Mignon",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Donzère",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -678,6 +713,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Espalion",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Étoile-sur-Rhône",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -806,6 +846,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Grignan",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Grigny",
       "region": "Essonne",
       "country": "France"
@@ -823,6 +868,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Han-lès-Juvigny",
       "region": "Meuse",
+      "country": "France"
+    },
+    {
+      "city": "Hauterives",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -1076,6 +1126,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Livron-sur-Drôme",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Lorient",
       "region": "Morbihan",
       "country": "France"
@@ -1241,6 +1296,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Montélier",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Montélimar",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Montfermeil",
       "region": "Seine-Saint-Denis",
       "country": "France"
@@ -1248,6 +1313,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Montmagny",
       "region": "Val-d'Oise",
+      "country": "France"
+    },
+    {
+      "city": "Montmeyran",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -1451,6 +1521,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Pierrelatte",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Pietrosella",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -1533,6 +1608,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Port-de-Bouc",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Portes-lès-Valence",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -1633,6 +1713,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Rognac",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Romans-sur-Isère",
+      "region": "Drôme",
       "country": "France"
     },
     {
@@ -1943,6 +2028,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saujon",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Sauzet",
+      "region": "Drôme",
       "country": "France"
     },
     {
