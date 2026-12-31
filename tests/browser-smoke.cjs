@@ -690,7 +690,7 @@ const { chromium } = require("playwright");
         ["AS GRÂCES","Grâces"],["FC TREBEURDEN/PLEUMEUR-BODOU","Trébeurden"],
         ["CS BÉGARD","Bégard"],["EN AVANT GUINGAMP","Guingamp"],["AS PLESTIN","Plestin-les-Grèves"],
         ["ROSTRENEN FC","Rostrenen"],["LOUDEAC OSC","Loudéac"],["FC CENTRE BRETAGNE PLEMET","Plémet"],
-        ["RACING CLUB DE DINAN","Dinan"],["DINAN LÉHON FOOTBALL CLUB","Dinan"],
+        ["RACING CLUB DE DINAN","Taden"],["DINAN LÉHON FOOTBALL CLUB","Léhon"],
         ["STADE PLEUDIHENNAIS","Pleudihen-sur-Rance"],["AS TRELIVAN","Trélivan"],
         ["STADE PLOUERAIS","Plouër-sur-Rance"],["US ERQUY","Erquy"],
         ["LAMBALLE FC","Lamballe-Armor"],["AS TREGUEUX","Trégueux"],["US LANGUEUX","Langueux"]
@@ -755,7 +755,7 @@ const { chromium } = require("playwright");
         cotesArmorTwentyClubCoverage.untaggedLocations.length ||
         cotesArmorTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
         cotesArmorTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
-      throw new Error("Les Côtes-d'Armor doivent proposer exactement 20 clubs distincts dans 19 communes, correctement rattachés et documentés : "+JSON.stringify(cotesArmorTwentyClubCoverage));
+      throw new Error("Les Côtes-d'Armor doivent proposer exactement 20 clubs distincts dans 20 communes, correctement rattachés et documentés : "+JSON.stringify(cotesArmorTwentyClubCoverage));
     }
     console.log("Couverture de 20 clubs dans les Côtes-d'Armor : OK");
 
