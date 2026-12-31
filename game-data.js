@@ -3140,119 +3140,125 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bastia", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["SC Bastia","TFCB","ECBS","SCB Féminine"],
+      city: "Vezzani", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
+      clubs: ["US Vezzani"],
       clubDetails: {
-        "SC Bastia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "TFCB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "ECBS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "SCB Féminine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "US Vezzani": { officialName: "US Vezzanaise", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "Seniors Régional 4 · équipe 1 en 2026-2027", youthCompetition: "Aucune équipe jeune actuelle recensée ; activité senior R4", locationSource: "https://monpetitclub.fr/clubs/us-vezzani-198715/", locationSourceType: "secondary", currentActivitySource: "https://www.sportcorico.com/clubs/union-sportive-vezzanaise/us-vezzani", currentActivitySourceType: "secondary", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/881512dd178a2aa76c566a4d99e1b532.pdf#page=8", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs/us-vezzani-198715/", source: "https://monpetitclub.fr/clubs/us-vezzani-198715/", sourceType: "secondary" }
       }
     },
     {
-      city: "Biguglia", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Bastia", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
+      clubs: ["SC Bastia","TFCB","ECBS","FC Lupinu"],
+      clubDetails: {
+        "SC Bastia": { officialName: "Sporting Club de Bastia", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" },
+        "TFCB": { officialName: "Toga FC Bastia", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" },
+        "ECBS": { officialName: "Espoir Club Bastia", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" },
+          "FC Lupinu": { officialName: "FC Lupinu", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "Senior R2, U17 R2, U19 R1 et futsal U19 en 2026-2027", youthCompetition: "U17 R2, U19 R1 et futsal U19 ; pas d'équipe U13 recensée", locationSource: "https://www.sport-agglo-bastia.com/annuaire/374-fc-lupinu.html", locationSourceType: "official-community-sports-directory", currentActivitySource: "https://thefootdata.com/en/clubs/fc-lupinu?saison=2026", currentActivitySourceType: "secondary", officialCompetitionSource: "https://www.youtube.com/watch?v=oK-F7QMKHgY", officialCompetitionSourceType: "official-league-broadcast", clubProfileSource: "https://www.sportcorico.com/clubs/fc-lupinu", source: "https://www.sportcorico.com/clubs/fc-lupinu", sourceType: "secondary" }
+      }
+    },
+    {
+      city: "Biguglia", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["FJE Biguglia"],
       clubDetails: {
-        "FJE Biguglia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FJE Biguglia": { officialName: "Football Jeunesse Étoile Biguglia", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Borgo", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Borgo","FJEB Borgo Féminine"],
+      city: "Borgo", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
+      clubs: ["FC Borgo"],
       clubDetails: {
-        "FC Borgo": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "FJEB Borgo Féminine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium départemental 2026-2027", source: "https://www.sportcorico.com/championnat/corse-departemental-u13-criterium" }
-      }
+        "FC Borgo": { officialName: "FC Borgo", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" },
+        }
     },
     {
-      city: "Lucciana", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Lucciana", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["Gallia Club de Lucciana"],
       clubDetails: {
-        "Gallia Club de Lucciana": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "Gallia Club de Lucciana": { officialName: "Gallia Club Lucciana", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Vescovato", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Vescovato", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["AS Casinca"],
       clubDetails: {
-        "AS Casinca": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Casinca": { officialName: "AS Casinca", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "San-Nicolao", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "San-Nicolao", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["FC Costa Verde"],
       clubDetails: {
-        "FC Costa Verde": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Costa Verde": { officialName: "FC Costa Verde", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Furiani", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Furiani", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["AS Furiani-Agliani"],
       clubDetails: {
-        "AS Furiani-Agliani": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Furiani-Agliani": { officialName: "AS Furiani-Agliani", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Santa Maria di Lota", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Santa Maria di Lota", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["ASC Pieve di Lota"],
       clubDetails: {
-        "ASC Pieve di Lota": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "ASC Pieve di Lota": { officialName: "ASC Pieve di Lota", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Corte", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Corte", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["USC Corte"],
       clubDetails: {
-        "USC Corte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "USC Corte": { officialName: "USC Corte", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Calvi", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Calvi", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["JS Calvi"],
       clubDetails: {
-        "JS Calvi": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "JS Calvi": { officialName: "JS Calvi", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Calenzana", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Calenzana", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["ASC Calenzana"],
       clubDetails: {
-        "ASC Calenzana": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "ASC Calenzana": { officialName: "ASC Calenzana", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Oletta", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Oletta", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["AS Nebbiu Conca d'Oru"],
       clubDetails: {
-        "AS Nebbiu Conca d'Oru": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Nebbiu Conca d'Oru": { officialName: "AS Nebbiu Conca d'Oro", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Prunelli-di-Fiumorbo", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Prunelli-di-Fiumorbo", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["AS Ghiso Prunelli"],
       clubDetails: {
-        "AS Ghiso Prunelli": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Ghiso Prunelli": { officialName: "AS Ghisonaccia-Prunelli", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Aléria", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Aléria", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["FC Oriente"],
       clubDetails: {
-        "FC Oriente": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Oriente": { officialName: "FC Oriente", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "Santa-Reparata-di-Balagna", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Santa-Reparata-di-Balagna", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["UMSR"],
       clubDetails: {
-        "UMSR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "UMSR": { officialName: "Unione Munticellu Santa-Reparata", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
-      city: "L'Île-Rousse", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "L'Île-Rousse", region: "Corse", country: "France", departmentNumber: "2B", clubsPrecision: "city",
       clubs: ["FC Balagne"],
       clubDetails: {
-        "FC Balagne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Balagne": { officialName: "FC Balagne", districtGroup: "Ligue de Corse — District de Haute-Corse 2026-2027", activity2026_27: "U13 · critérium/compétitions Ligue Corse 2026-2027", youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", locationSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/ligue-de-corse-50/", source: "https://monpetitclub.fr/districts/ligue-de-corse-50/", sourceType: "secondary" }
       }
     },
     {
