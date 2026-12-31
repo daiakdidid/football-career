@@ -1,6 +1,6 @@
 # Département 11 — Aude : audit du vivier de 20 clubs 2026-2027
 
-**État : vivier de 20 clubs validé et publié ; correctif du seuil d'âge d'AS Bramaise en cours de validation.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
 **Périmètre :** les 20 fiches du département 11 dans `game-data.js`, avec 20 communes de référence déjà présentes dans le répertoire géographique.
 
 ## Méthode de sélection
@@ -84,9 +84,11 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - [x] Dénominations et communes recoupées avec les fiches de club.
 - [x] Sources de localisation et d'activité enregistrées dans les fiches.
 - [x] AS Bramaise ne présente que des équipes seniors D2/D3/D4 ; le minimum de 18 ans est justifié par la fiche de saison.
-- [ ] Test navigateur sur la branche du correctif d'âge réussi.
+- [x] Test navigateur sur la branche du correctif d'âge réussi (PR #102, run 53011339981).
 - [x] Vivier initial fusionné dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
-- [ ] Correctif du seuil d'âge AS Bramaise fusionné.
-- [ ] Nouveau déploiement GitHub Pages et test navigateur du site publié après le correctif.
+- [x] Correctif du seuil d'âge AS Bramaise fusionné (PR #102, commit `037ec900439118525f131bb177e423991f64f4cf`).
+- [x] Tests navigateur sur `main` réussis (run 53011473047).
+- [x] Déploiement GitHub Pages réussi (run 53011473040).
+- [x] Test navigateur du site réellement publié réussi (run 53011528913).
 
-**Statut final : vivier de 20 clubs publié ; correctif d'âge d'AS Bramaise en attente de validation finale.****Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : département 11 validé, intégré au jeu et vérifié sur le site publié.**
