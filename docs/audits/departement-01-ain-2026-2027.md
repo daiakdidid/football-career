@@ -281,6 +281,7 @@ La correction est désormais implémentée dans la branche `audit/ain-youth-cate
 
 - [x] Confirmer l'identité et la commune principale des 20 clubs ; distinguer les sources officielles et secondaires.
 - [x] Relever les responsables U7/U9/U11/U13 et séparer cette information des preuves d'équipes réellement engagées.
+- [x] Recouper les 15 référentiels secondaires 2026-2027 avec les catégories enregistrées ; conserver leur statut secondaire lorsqu'aucune pièce primaire ne les confirme.
 - [ ] Terminer le rapprochement des calendriers/engagements U7-U9-U11-U13 pour les 20 clubs.
 - [ ] Terminer le rapprochement primaire des engagements U14/U15/U16/U17/U18/U19/U20 ; plusieurs clubs ont encore des preuves secondaires ou des catégories non documentées.
 - [x] Définir la correspondance âge civil / année de naissance / catégorie de la saison 2026-2027.
