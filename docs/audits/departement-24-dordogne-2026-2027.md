@@ -13,7 +13,7 @@ Les groupements de jeunes (GJ) ne sont pas considérés comme des clubs autonome
 Sources :
 - District Dordogne-Périgord, *Annuaire officiel des clubs* : https://districtfoot24.fr/clubs/
 - District Dordogne-Périgord, *Les sites internet des clubs du District* : https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/
-- District Dordogne-Périgord, *Calendrier général compétition Seniors 2026-2027* : https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf
+- District Dordogne-Périgord, *Calendrier général compétition Seniors 2026-2027* : https://districtfoot24.fr/wp-content/uploads/2026/08/0005d4cfee24290c28b7b6592a27e428.pdf
 - District Dordogne-Périgord, *Engagements Jeunes — saison 2026-2027* : https://dordogne-perigord.fff.fr/simple/engagements-jeunes-saison-2026-2027/
 - Mon Petit Club, répertoire du District Dordogne-Périgord (référentiel public FFF) : https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/
 
