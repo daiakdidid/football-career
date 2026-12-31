@@ -1101,7 +1101,7 @@ const { chromium } = require("playwright");
         "AS Verson":"Verson",
         "Sporting Club Herouville Football":"Hérouville-Saint-Clair",
         "Football Mixte Condé en Normandie":"Condé-en-Normandie",
-        "FC Vital Demouville Cuverville":"Démouville",
+        "FC Vital ACDC":"Démouville",
         "UA St Sever":"Noues-de-Sienne",
         "USON Mondeville":"Mondeville",
         "FC Moyaux":"Moyaux",
