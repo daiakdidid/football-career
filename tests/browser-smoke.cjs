@@ -917,6 +917,50 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes en Aveyron : OK");
 
+
+    const charenteMaritimeTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["AS Cabariotaise","Cabariot"],
+        ["ES La Rochelle","La Rochelle"],
+        ["Ile d'Oléron Football","Saint-Pierre-d'Oléron"],
+        ["US Pons","Pons"],
+        ["FC Fontcouverte","Fontcouverte"],
+        ["US Aigrefeuille","Aigrefeuille-d'Aunis"],
+        ["US Saujon","Saujon"],
+        ["Etoile Maritime FC","La Rochelle"],
+        ["FC Sud 17","Bussac-Forêt"],
+        ["FC Canton de Courçon","Courçon"],
+        ["US La Gemoze","Gémozac"],
+        ["AS Portugais La Rochelle","La Rochelle"],
+        ["Avenir de Matha","Matha"],
+        ["FC Seudre Océan","Les Mathes"],
+        ["CS Trizay","Trizay"],
+        ["JS Angoulins","Angoulins"],
+        ["Aviron Boutonnais","Tonnay-Boutonne"],
+        ["Canton Aunis FC","Surgères"],
+        ["Cap Aunis ASPTT FC","Lagord"],
+        ["FC Nord 17","Saint-Jean-de-Liversay"]
+      ];
+      const locations=window.FOOTBALL_GAME_DATA.locations.filter(l=>l.departmentNumber==="17"&&l.region==="Nouvelle-Aquitaine"&&l.country==="France");
+      const clubs=locations.flatMap(l=>(l.clubs||[]).map(name=>({name,city:l.city,details:l.clubDetails?.[name]||{}})));
+      const directory=window.cityDirectory?.France||[];
+      const cities=[...new Set(expected.map(x=>x[1]))];
+      return {
+        count:clubs.length,uniqueCount:new Set(clubs.map(c=>c.name)).size,uniqueCities:new Set(clubs.map(c=>c.city)).size,
+        missing:expected.filter(([n,c])=>!clubs.some(x=>x.name===n&&x.city===c)),
+        unexpected:clubs.filter(c=>!expected.some(([n])=>n===c.name)).map(c=>c.name),
+        missingEvidence:clubs.filter(c=>!c.details.officialName||c.details.city!==c.city||c.details.districtGroup!=="District de la Charente-Maritime"||!c.details.activity2026_27||!c.details.locationSource||c.details.locationSourceType!=="secondary"||!c.details.currentActivitySource||c.details.currentActivitySourceType!=="secondary"||!c.details.districtDirectorySource||!c.details.clubProfileSource||!c.details.source||c.details.sourceType!=="secondary"||!c.details.officialCompetitionSource||c.details.officialCompetitionSourceType!=="official").map(c=>c.name),
+        unsupportedAgeGates:clubs.filter(c=>c.details.minAge!=null||c.details.maxAge!=null).map(c=>c.name),
+        missingCityDirectory:cities.filter(c=>!directory.some(x=>x.city===c&&x.region==="Charente-Maritime")),
+        excludedGroupements:clubs.some(c=>/^(GJ |Groupement|Entente)/i.test(c.name)),
+        ageEligibility:[isClubEligibleAtAge({},5),isClubEligibleAtAge({},12),isClubEligibleAtAge({},17)]
+      };
+    });
+    if(charenteMaritimeTwentyClubCoverage.count!==20||charenteMaritimeTwentyClubCoverage.uniqueCount!==20||charenteMaritimeTwentyClubCoverage.uniqueCities!==18||charenteMaritimeTwentyClubCoverage.missing.length||charenteMaritimeTwentyClubCoverage.unexpected.length||charenteMaritimeTwentyClubCoverage.missingEvidence.length||charenteMaritimeTwentyClubCoverage.unsupportedAgeGates.length||charenteMaritimeTwentyClubCoverage.missingCityDirectory.length||charenteMaritimeTwentyClubCoverage.excludedGroupements||charenteMaritimeTwentyClubCoverage.ageEligibility.some(v=>v!==true)){
+      throw new Error("La Charente-Maritime doit proposer 20 clubs autonomes documentés dans 18 communes : "+JSON.stringify(charenteMaritimeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Charente-Maritime : OK");
+
     const cantalTwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "Aurillac Football Club","CS Arpajon","US Sanfloraine","Nord Cantal FC","US Murataise",
