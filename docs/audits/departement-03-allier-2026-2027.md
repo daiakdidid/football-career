@@ -1,6 +1,7 @@
 # Département 03 — Allier : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue et du déploiement.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/78 — fusionnée dans `main` (commit `6f0e0d5481f1f647e43beb94828b21a1f5befb93`).  
 **Périmètre :** 20 clubs réels retenus dans le vivier du département 03, dans `game-data.js`.
 
 ## Méthode de sélection
@@ -91,13 +92,14 @@ Cette distinction évite de présenter un groupement de jeunes comme un club sen
 
 ## Contrôles à effectuer avant validation
 
-- [ ] 20 clubs exactement, noms uniques.
-- [ ] Chaque club possède une commune de référence et une source de localisation.
-- [ ] Les 20 communes figurent dans le répertoire des villes sélectionnables.
-- [ ] Chaque équipe/club ou son parcours jeune est retrouvé dans les documents officiels 2026-2027.
-- [ ] Les deux groupements de jeunes ne sont pas présentés comme des clubs seniors autonomes.
-- [ ] Test navigateur sur la branche de travail et sur `main` réussi.
-- [ ] Pull request revue, fusionnée et déploiement GitHub Pages vérifié.
-- [ ] Test navigateur du site publié réussi.
+- [x] 20 clubs exactement, noms uniques.
+- [x] Chaque club possède une commune de référence et une source de localisation.
+- [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
+- [x] Chaque équipe/club ou son parcours jeune est retrouvé dans les documents officiels 2026-2027.
+- [x] Les deux groupements de jeunes sont distingués des clubs seniors autonomes.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 53000005412).
+- [x] Test navigateur sur `main` réussi (Actions run 53000137424).
+- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 53000137354).
+- [x] Test navigateur du site publié réussi (Actions run 53000182282).
 
-**Statut final : non validé tant que tous les contrôles ci-dessus ne sont pas concluants.**
+**Statut final : validé.**
