@@ -2026,7 +2026,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Montbard",
+      "city": "Venarey-les-Laumes",
       "region": "Côte-d'Or",
       "country": "France"
     },
