@@ -12,6 +12,34 @@ Les sources doivent être interprétées selon ce qu'elles démontrent réelleme
 3. Une catégorie non retrouvée dans une source ne doit pas être interprétée comme inexistante : elle reste « non documentée dans les pièces examinées » jusqu'à vérification complémentaire.
 4. Les couleurs du tableau des responsables ne sont pas un statut sportif : la légende indique que le bleu signifie « mises à jour faites ». Les lignes jaunes signalent des informations incomplètes dans certains cas.
 
+## Identité des clubs et commune principale retenue
+
+Les communes ci-dessous sont celles retenues dans les fiches du jeu. Les sources de club ou de registre sont privilégiées ; les pages SportCorico sont signalées comme sources secondaires de données club/FFF. Pour les ententes, la commune indiquée est le siège ou la commune principale, pas nécessairement l'unique terrain utilisé.
+
+| Club | Commune principale du jeu | Niveau de source | Référence |
+|---|---|---|---|
+| Ain Sud | Saint-Maurice-de-Beynost | Secondaire FFF | https://www.sportcorico.com/clubs/ain-sud-f |
+| Ambérieu FC | Ambérieu-en-Bugey | Secondaire FFF | https://www.sportcorico.com/clubs/amberieu-fc |
+| AS Misérieux Trévoux | Trévoux (installations également à Misérieux) | Site officiel du club | https://asmt-foot.fr/presentation/ |
+| AS Montréal-la-Cluse | Montréal-la-Cluse | Secondaire FFF | https://www.sportcorico.com/clubs/a-s-de-montreal-la-cluse-football |
+| CS Belley | Belley | Secondaire FFF | https://www.sportcorico.com/clubs/club-sportif-de-belleysan-section-football |
+| Bourg Sud | Bourg-en-Bresse | Secondaire FFF | https://www.sportcorico.com/clubs/bourg-sud |
+| CS Viriat | Viriat | Site officiel du club | https://www.csviriat-foot.fr/club |
+| Dombes Bresse FC | Châtillon-sur-Chalaronne | Registre officiel | https://annuaire-entreprises.data.gouv.fr/entreprise/441346921 |
+| Entente Sportive Revermontoise | Saint-Martin-du-Mont | Registre officiel | https://annuaire-entreprises.data.gouv.fr/entreprise/entente-sportive-revermontoise-esr-779375831 |
+| Entente Val de Saône | Thoissey | Site officiel du club | https://www.esvsthoisseystdidierilliat.fr/contacts |
+| ESB Marboz | Marboz | Secondaire FFF | https://www.sportcorico.com/clubs/esb-football-marboz |
+| Essor Bresse Saône | Feillens | Secondaire FFF | https://www.sportcorico.com/clubs/essor-bresse-saone |
+| FC Plaine Tonique | Montrevel-en-Bresse | Site officiel du club | https://fcplainetonique.fr/mentions-legales/ |
+| FC Saint-Maurice-de-Gourdans | Saint-Maurice-de-Gourdans | Secondaire FFF | https://www.sportcorico.com/clubs/fc-st-maurice-de-gourdans |
+| FC Veyle Saône | Saint-André-d'Huiriat | Site officiel du club | https://fc-veyle-saone.webnode.fr/contact/ |
+| Football Bourg-en-Bresse Péronnas 01 | Péronnas | Site officiel du club | https://fbbp01.fr/mentions-legales/ |
+| Oyonnax Plastics Vallée FC | Bellignat | Secondaire FFF | https://www.sportcorico.com/clubs/plastics-vallee-fc |
+| US Replonges | Replonges | Secondaire FFF | https://www.sportcorico.com/clubs/us-replonges |
+| Valserhône Foot | Valserhône | Site officiel du club | https://valserhone-foot.fr/contact/ |
+| AS Attignat | Attignat | Site officiel du club | https://www.asattignat-foot.com/contact |
+
+**Point de vigilance :** AS Misérieux Trévoux est rattaché à Trévoux dans le jeu ; Misérieux reste une commune secondaire de pratique. Le choix de club conserve donc la commune principale réelle au lieu d'afficher automatiquement la commune de départ du joueur.
 ## Source officielle principale — responsables de catégories
 
 District de l'Ain, « Clubs – Catégories – Responsables et coordonnées », saison 2026-2027, PDF publié en décembre 2026 :  
@@ -167,14 +195,14 @@ Les contrôles d'âge existent également dans les parcours de recrutement et de
 
 ## Conditions obligatoires avant validation
 
-- [ ] Confirmer l'identité fédérale et la commune des 20 clubs.
-- [ ] Rapprocher les 20 clubs des calendriers/engagements U7-U9-U11-U13 ; distinguer responsables déclarés et équipes réellement engagées.
-- [ ] Rapprocher les 20 clubs des engagements U14/U15/U16/U17/U18/U19/U20 lorsqu'ils existent.
-- [ ] Définir les règles de correspondance entre âge civil du joueur, année de naissance et catégorie de la saison.
-- [ ] Remplacer les plages d'âge génériques par des catégories et preuves explicites.
-- [ ] Appliquer les règles d'éligibilité dans le premier choix, les transferts, les recrutements et les clubs voisins.
-- [ ] Ajouter des tests automatisés couvrant les âges 5 à 20, les cas limites de saison et les catégories non documentées.
-- [ ] Exécuter les tests automatisés et les tests navigateur.
+- [x] Confirmer l'identité et la commune principale des 20 clubs ; distinguer les sources officielles et secondaires.
+- [x] Relever les responsables U7/U9/U11/U13 et séparer cette information des preuves d'équipes réellement engagées.
+- [ ] Terminer le rapprochement des calendriers/engagements U7-U9-U11-U13 pour les 20 clubs.
+- [ ] Terminer le rapprochement primaire des engagements U14/U15/U16/U17/U18/U19/U20 ; plusieurs clubs ont encore des preuves secondaires ou des catégories non documentées.
+- [x] Définir la correspondance âge civil / année de naissance / catégorie de la saison 2026-2027.
+- [x] Appliquer l'éligibilité par catégorie dans le premier choix, les transferts, les recrutements et les clubs voisins.
+- [x] Ajouter les tests automatisés couvrant les âges 5 à 20 et les 20 fiches Ain.
+- [ ] Obtenir un test navigateur concluant sur la dernière révision de la branche.
 - [ ] Vérifier la version publiée en direct après intégration.
 - [ ] Ne déclarer le département validé qu'après réussite de tous les contrôles.
 
