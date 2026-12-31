@@ -3959,6 +3959,67 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Saint-Jean-de-Liversay",
       "region": "Charente-Maritime",
       "country": "France"
+    },
+
+    {
+      "city": "Allouis",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Argent-sur-Sauldre",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Aubigny-sur-Nère",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Charenton-du-Cher",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Châteauneuf-sur-Cher",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Massay",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Mehun-sur-Yèvre",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Nérondes",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Sancoins",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Germain-du-Puy",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Sainte-Solange",
+      "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Vasselay",
+      "region": "Cher",
+      "country": "France"
     }
 
   ],
