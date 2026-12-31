@@ -544,7 +544,7 @@ function getStartClubOptions(location, age) {
     const youthText = option.details.youthCompetition || "";
     // Les catégories U6 accueillent souvent les enfants qui ont encore 5 ans
     // au début de la saison sportive.
-    const u6Entry = age === 5 && minimum === 6 && /U6|U5|dès 5 ans|5 ans/i.test(youthText);
+    const u6Entry = age === 5 && minimum === 6 && (categoryEligibility === true || /U6|U5|dès 5 ans|5 ans/i.test(youthText));
     return (age >= minimum || u6Entry) && age <= maximum;
   };
   const eligible = [...localOptions, ...nearbyOptions]
