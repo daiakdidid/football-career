@@ -312,7 +312,7 @@ Source primaire : Bulletin officiel du District de l'Ain n°16 du 29 octobre 202
 - [x] Définir la correspondance âge civil / année de naissance / catégorie de la saison 2026-2027.
 - [x] Appliquer l'éligibilité par catégorie dans le premier choix, les transferts, les recrutements et les clubs voisins.
 - [x] Ajouter les tests automatisés couvrant les âges 5 à 20 et les 20 fiches Ain.
-- [x] Obtenir un test navigateur concluant sur la révision `9effda94f4d40d518e2694fcccced3e4f0c2312a` (run 52992743278, run 739).
+- [x] Obtenir un test navigateur concluant sur la révision `17b668c4cfd504f22e82928063e34ee822951a40` (run 52993809269, run 741). Ce run précède les derniers ajustements de preuves U15/U17 et ne valide donc pas encore le HEAD actuel de la branche.
 - [ ] Vérifier la version publiée en direct après intégration.
 - [ ] Ne déclarer le département validé qu'après réussite de tous les contrôles.
 
