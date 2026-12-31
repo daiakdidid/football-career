@@ -72,10 +72,10 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 7. **Ville de Torvilliers — Torvilliers Athletic Club.** Le club municipal indique une école de football de 5 à 16 ans et deux équipes seniors :  
    https://www.torvilliers.fr/tac-torvilliers-athletic-club
 
-9. **District Aube — procès-verbal de la Commission Jeunes, saison 2024-2025.** Le document identifie explicitement le Groupement Barrissoyes Champagne, ce qui justifie de ne pas le compter comme club autonome :
+8. **District Aube — procès-verbal de la Commission Jeunes, saison 2024-2025.** Le document identifie explicitement le Groupement Barrissoyes Champagne, ce qui justifie de ne pas le compter comme club autonome :
    https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/b6c83ea4ce889bca325b538a2d82903a.pdf#page=5
 
-8. **Ville de La Chapelle-Saint-Luc — RCSC Football.** La fiche municipale confirme l'activité football loisir et compétition pour enfants et adultes :  
+9. **Ville de La Chapelle-Saint-Luc — RCSC Football.** La fiche municipale confirme l'activité football loisir et compétition pour enfants et adultes :  
    https://ville-la-chapelle-st-luc.fr/annuaire-assos/racing-club-des-sportifs-chapelains-football-rcsc/
 
 ## Contrôles de validation
