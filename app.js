@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.8";
+const APP_VERSION = "0.8.9";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -1247,6 +1247,7 @@ function isFffAccreditedTrainingCenter(clubName) {
 function normalizeClubLookupName(value) {
   return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(/\b([a-z])\s+([a-z])\b/g, "$1$2")
     .replace(/\b(fc|afc|cf|sc)\b/g, "").replace(/\s+/g, " ").trim();
 }
 
