@@ -146,7 +146,7 @@ const { chromium } = require("playwright");
           competitionsMatch: JSON.stringify(competitions) === JSON.stringify(competitionsExpected.slice().sort()),
           secondaryEvidenceMatch,
           primaryEvidenceMatch: Object.entries(details?.competitionEvidence || {}).every(([category, source]) =>
-            /^U(?:13|14|15|16|17|18|19|20)$/.test(category) && /^https:\/\/(?:ain\.fff\.fr|fbbp01\.fr)\//.test(source)),
+            /^U(?:13|14|15|16|17|18|19|20)$/.test(category) && /^https:\/\/(?:ain\.fff\.fr|laurafoot\.fff\.fr|fbbp01\.fr)\//.test(source)),
           proposedEvidenceMatch: /^https:\/\//.test(details?.proposedCompetitionEvidence?.U13 || ""),
           startChoiceMatrixMatch,
           maximumAgeMatch: getClubMaximumAge(details, 18) === (competitions.includes("U20") ? 19 : 18),
