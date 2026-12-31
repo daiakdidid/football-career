@@ -1514,6 +1514,11 @@ const { chromium } = require("playwright");
       const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Gard");
       const requiredCities = [...new Set(expected.map(item=>item[1]))];
       return {
+        debug: {
+          firstClub: clubs[0],
+          locationKeys: Object.keys(locations[0] || {}),
+          detailsKeys: Object.keys(clubs[0]?.details || {})
+        },
         count: clubs.length,
         uniqueCount: new Set(clubs.map(club=>club.name)).size,
         uniqueCities: new Set(clubs.map(club=>club.city)).size,
@@ -1549,6 +1554,7 @@ const { chromium } = require("playwright");
         ]
       };
     });
+    if (gardTwentyClubCoverage.missingEvidence.length) console.log("DEBUG GARD:", JSON.stringify(gardTwentyClubCoverage.debug));
     if (gardTwentyClubCoverage.count!==20 ||
         gardTwentyClubCoverage.uniqueCount!==20 ||
         gardTwentyClubCoverage.uniqueCities!==20 ||
