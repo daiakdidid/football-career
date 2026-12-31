@@ -208,6 +208,61 @@ const { chromium } = require("playwright");
       throw new Error("L'Allier doit proposer 20 clubs documentés, bien localisés et distincts des groupements de jeunes : " + JSON.stringify(allierTwentyClubCoverage));
     }
 
+    const aubeTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "ESTAC","Sainte Savine Football","Romilly Champagne FC","FC Nogentais",
+        "Bar-sur-Aube FC","Barrissoyes Champagne","Rosières OM","JS Saint-Julien FC",
+        "FC Saint-Méziéry","Étoile de Lusigny","AS Pont-Sainte-Marie","Ervy FC",
+        "RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney",
+        "Torvilliers Athletic Club","AS Payns","Essor SC du Melda","FC Traînel"
+      ];
+      const expectedCities = [
+        "Troyes","Sainte-Savine","Romilly-sur-Seine","Nogent-sur-Seine","Bar-sur-Aube",
+        "Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Méziéry",
+        "Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc",
+        "Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers",
+        "Payns","Saint-Lyé","Traînel"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Aube")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "10" && location.region === "Grand Est")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })))
+        .filter(club => expectedNames.includes(club.name));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.city || !club.details.locationSource || !club.details.source ||
+          !club.details.officialCompetitionSource || !club.details.officialName
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (aubeTwentyClubCoverage.count !== 20 ||
+        aubeTwentyClubCoverage.uniqueCount !== 20 ||
+        aubeTwentyClubCoverage.missing.length ||
+        aubeTwentyClubCoverage.missingLocationEvidence.length ||
+        aubeTwentyClubCoverage.wrongCity.length ||
+        aubeTwentyClubCoverage.missingCityDirectory.length ||
+        aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Aube doit proposer 20 clubs distincts, localisés et non bloqués par des preuves de catégories : " + JSON.stringify(aubeTwentyClubCoverage));
+    }
+
     const alpes04TwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "CA Digne 04","EP Manosque","US Moyenne Durance","FC Sisteron","AS Forcalquier",
