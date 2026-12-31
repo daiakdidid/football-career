@@ -91,6 +91,16 @@ const { chromium } = require("playwright");
         "Olympique Saint-Quentin","Moy Aisne","Brissy-Hamégicourt","Arsenal Club",
         "Itancourt","Ribemont","3 Châteaux","Chauny","Vallée Ailette","Belleu","BCV"
       ];
+      const expectedCities = [
+        "Laon","La Capelle","Marle","Montcornet","Guignicourt","Corbeny","Buire",
+        "Athies-sous-Laon","Bohain-en-Vermandois","Saint-Quentin","Moy-de-l'Aisne",
+        "Brissy-Hamégicourt","Charmes","Itancourt","Ribemont","Coucy-le-Château-Auffrique",
+        "Chauny","Chavignon","Belleu","Braine"
+      ];
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Aisne")
+      );
       const clubs = window.FOOTBALL_GAME_DATA.locations
         .filter(location => location.region === "Hauts-de-France" && location.country === "France")
         .flatMap(location => (location.clubs || []).map(name => ({
@@ -110,6 +120,7 @@ const { chromium } = require("playwright");
           !club.details.officialName ||
           !club.details.districtGroup
         ).map(club => club.name),
+        missingCityDirectory,
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthContactGroups: [] }, 12),
@@ -121,6 +132,7 @@ const { chromium } = require("playwright");
         aisneTwentyClubCoverage.uniqueCount !== 20 ||
         aisneTwentyClubCoverage.missing.length ||
         aisneTwentyClubCoverage.missingLocationEvidence.length ||
+        aisneTwentyClubCoverage.missingCityDirectory.length ||
         aisneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aisne doit proposer 20 clubs documentés sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
     }
