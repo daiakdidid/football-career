@@ -1680,6 +1680,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "La Rochelle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES La Rochelle"],
+      clubDetails: {
+        "ES La Rochelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Périgny", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC Périgny"],
+      clubDetails: {
+        "FC Périgny": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Palais-sur-Mer", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Saint Palais Sport Football"],
+      clubDetails: {
+        "Saint Palais Sport Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Pons", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Pons"],
+      clubDetails: {
+        "US Pons": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Puilboreau", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Aunis Avenir FC"],
+      clubDetails: {
+        "Aunis Avenir FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Aulnay", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Aulnay de Saintonge"],
+      clubDetails: {
+        "US Aulnay de Saintonge": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Saujon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Saujon"],
+      clubDetails: {
+        "US Saujon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Thénac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Thenacaise"],
+      clubDetails: {
+        "ES Thenacaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Hippolyte", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES St Hippolyte"],
+      clubDetails: {
+        "ES St Hippolyte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Agnant", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ESAB 96 FC"],
+      clubDetails: {
+        "ESAB 96 FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Doeuil-sur-le-Mignon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Espoir Haut Vals de Saintonge"],
+      clubDetails: {
+        "Espoir Haut Vals de Saintonge": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Pierre-d'Oléron", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Ile d'Oléron Football"],
+      clubDetails: {
+        "Ile d'Oléron Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Jean-d'Angély", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["SC St Jean d'Angély"],
+      clubDetails: {
+        "SC St Jean d'Angély": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Cabariot", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Cabariotaise"],
+      clubDetails: {
+        "AS Cabariotaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Marennes", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Marennaise"],
+      clubDetails: {
+        "US Marennaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Les Gonds", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Les Gonds"],
+      clubDetails: {
+        "ES Les Gonds": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Chaniers", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Chaniers"],
+      clubDetails: {
+        "AS Chaniers": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Fontcouverte", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC Fontcouverte"],
+      clubDetails: {
+        "FC Fontcouverte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Tonnay-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC Tonnacquois"],
+      clubDetails: {
+        "FC Tonnacquois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
+      city: "Aigrefeuille-d'Aunis", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Aigrefeuille"],
+      clubDetails: {
+        "US Aigrefeuille": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
