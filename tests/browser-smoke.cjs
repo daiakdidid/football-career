@@ -779,6 +779,71 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans l'Aude : OK");
 
+    const aveyronTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "AS d'Aguessac","Et.S. Combes","Espoir Football Club 88","Druelle FC",
+        "US Espalionnaise","FC Monasterien","Luc Primaube FC","SO Millavois",
+        "AS Olemps","Onet Le Chateau Football","US Requistanaise",
+        "Foot Segala Rieupeyroux Salvetat","US Montbazens Rignac",
+        "Rodez Aveyron Football","St. St Affricain","AS de St Geniez d'Olt",
+        "FC Comtal","St. Villefranchois","Ouest Aveyron Football","FC Naucellois"
+      ];
+      const expectedCities = [
+        "Aguessac","Aubin","Baraqueville","Druelle-Balsac","Espalion","Le Monastère",
+        "Luc-la-Primaube","Millau","Olemps","Onet-le-Château","Réquista",
+        "Rieupeyroux","Rignac","Rodez","Saint-Affrique","Saint-Geniez-d'Olt",
+        "Sébazac-Concourès","Villefranche-de-Rouergue","Villeneuve","Naucelle"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name,index)=>[name,expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const aveyronCityDirectory = cityDirectory.filter(entry => entry.region === "Aveyron");
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "12" && location.region === "Occitanie"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCityCount: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingCityDirectory: expectedCities.filter(city =>
+          !aveyronCityDirectory.some(entry => entry.city === city)
+        ),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName || !club.details.locationSource ||
+          !club.details.currentActivitySource || !club.details.activity2026_27 ||
+          !club.details.competitionRulesSource || !club.details.source
+        ).map(club => club.name),
+        excludedGroupements: clubs.filter(club =>
+          /groupement|grpt|entente/i.test(club.name)
+        ).map(club => club.name),
+        cityDirectoryAveyronCount: aveyronCityDirectory.length,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (aveyronTwentyClubCoverage.count !== 20 ||
+        aveyronTwentyClubCoverage.uniqueCount !== 20 ||
+        aveyronTwentyClubCoverage.uniqueCityCount !== 20 ||
+        aveyronTwentyClubCoverage.missing.length ||
+        aveyronTwentyClubCoverage.missingCityDirectory.length ||
+        aveyronTwentyClubCoverage.wrongCity.length ||
+        aveyronTwentyClubCoverage.missingEvidence.length ||
+        aveyronTwentyClubCoverage.excludedGroupements.length ||
+        aveyronTwentyClubCoverage.cityDirectoryAveyronCount !== 20 ||
+        aveyronTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Aveyron doit proposer 20 clubs autonomes distincts dans 20 communes, avec sources et implantations correctes : " + JSON.stringify(aveyronTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans l'Aveyron : OK");
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
