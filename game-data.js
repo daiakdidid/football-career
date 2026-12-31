@@ -996,17 +996,17 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Sainte-Savine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      city: "Verrières", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["Sainte Savine Football"],
       clubDetails: {
-        "Sainte Savine Football": { city: "Sainte-Savine", officialName: "Sainte Savine Football", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+        "Sainte Savine Football": { city: "Verrières", officialName: "Sainte Savine Football", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
       }
     },
     {
-      city: "Romilly-sur-Seine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
-      clubs: ["Romilly Champagne FC"],
+      city: "Vendeuvre-sur-Barse", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["US Vendeuvre-Dienville"],
       clubDetails: {
-        "Romilly Champagne FC": { city: "Romilly-sur-Seine", officialName: "Romilly Champagne FC", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+        "US Vendeuvre-Dienville": { city: "Vendeuvre-sur-Barse", officialName: "Union Sportive Vendeuvre Dienville", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs/u-s-vendeuvre", locationSourceType: "secondary-current-club-profile", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://www.sportcorico.com/clubs/u-s-vendeuvre", youthCompetition: "Seniors D1 et D2 · saison 2026-2027 ; aucune filière jeune actuelle confirmée", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf" }
       }
     },
     {
@@ -1045,10 +1045,10 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Saint-Méziéry", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      city: "Saint-Mesmin", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["FC Saint-Méziéry"],
       clubDetails: {
-        "FC Saint-Méziéry": { city: "Saint-Méziéry", officialName: "FC Saint-Méziéry", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+        "FC Saint-Méziéry": { city: "Saint-Mesmin", officialName: "FC Saint-Méziéry", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
       }
     },
     {
