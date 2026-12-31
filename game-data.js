@@ -1248,6 +1248,9 @@ window.FOOTBALL_GAME_DATA = {
         "AS Bramaise": {
           officialName: "A.S. Bramaise",
           activity2026_27: "Seniors D2, D3 et D4 2026-2027",
+          minAge: 18,
+          verifiedMinAge: 18,
+          youthCompetition: "Aucune équipe jeune actuelle recensée en 2026-2027 ; trois équipes seniors D2/D3/D4",
           locationSource: "https://thefootdata.com/en/clubs/as-bramaise",
           locationSourceType: "secondary-fff-club-register",
           currentActivitySource: "https://thefootdata.com/en/clubs/as-bramaise",
