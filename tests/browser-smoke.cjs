@@ -49,7 +49,15 @@ const { chromium } = require("playwright");
       const legacy = { minAge: 6, maxAge: 18 };
       const essor = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Feillens")
         ?.clubDetails?.["Essor Bresse Saône"];
+      const ainLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Saint-Maurice-de-Beynost");
+      const belleLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Belley");
       return {
+        startChoices: {
+          ainU6: getStartClubOptions(ainLocation, 5).map(item => item.name),
+          ainU14: getStartClubOptions(ainLocation, 13).map(item => item.name),
+          belleU14: getStartClubOptions(belleLocation, 13).map(item => item.name),
+          belleU16: getStartClubOptions(belleLocation, 15).map(item => item.name)
+        },
         categoryResults,
         u15: [isClubEligibleAtAge(u15, 13), isClubEligibleAtAge(u15, 14), isClubEligibleAtAge(u15, 15)],
         u17: [isClubEligibleAtAge(u17, 15), isClubEligibleAtAge(u17, 16), isClubEligibleAtAge(u17, 17)],
@@ -58,7 +66,11 @@ const { chromium } = require("playwright");
         essorU6: isClubEligibleAtAge(essor, 5)
       };
     });
-    if (ainAgeEligibility.categoryResults.map(item => item.category).join(",") !==
+    if (ainAgeEligibility.startChoices.ainU6.join(",") !== "Ain Sud" ||
+        ainAgeEligibility.startChoices.ainU14.length !== 0 ||
+        ainAgeEligibility.startChoices.belleU14.join(",") !== "CS Belley" ||
+        ainAgeEligibility.startChoices.belleU16.join(",") !== "CS Belley" ||
+        ainAgeEligibility.categoryResults.map(item => item.category).join(",") !==
         "U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20" ||
         ainAgeEligibility.categoryResults.slice(0, 8).some(item => !item.eligible) ||
         ainAgeEligibility.categoryResults.slice(8).some(item => item.eligible) ||
