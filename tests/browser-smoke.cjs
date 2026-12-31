@@ -51,7 +51,7 @@ const { chromium } = require("playwright");
         ?.clubDetails?.["Essor Bresse Saône"];
       const ainLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Saint-Maurice-de-Beynost");
       const belleLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Belley");
-      const miserieuxLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Misérieux");
+      const miserieuxLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Trévoux");
       const miserieuxClub = getStartClubOptions(miserieuxLocation, 5)
         .find(item => item.name === "AS Misérieux Trévoux");
       return {
