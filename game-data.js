@@ -2470,9 +2470,10 @@ window.FOOTBALL_GAME_DATA = {
     },
     {
       city: "Dinan", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["RACING CLUB DE DINAN"],
+      clubs: ["RACING CLUB DE DINAN", "DINAN LÉHON FOOTBALL CLUB"],
       clubDetails: {
-        "RACING CLUB DE DINAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
+        "RACING CLUB DE DINAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" },
+        "DINAN LÉHON FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
@@ -2480,13 +2481,6 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["STADE PLEUDIHENNAIS"],
       clubDetails: {
         "STADE PLEUDIHENNAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
-      }
-    },
-    {
-      city: "Léhon", region: "Bretagne", country: "France", clubsPrecision: "city",
-      clubs: ["DINAN LÉHON FOOTBALL CLUB"],
-      clubDetails: {
-        "DINAN LÉHON FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://foot22.fff.fr/wp-content/uploads/sites/91/2026/08/U13-equipes-engagees-au-22.08.pdf" }
       }
     },
     {
