@@ -1270,6 +1270,104 @@ const { chromium } = require("playwright");
     console.log("Couverture de 20 clubs dans le Finistère : OK");
 
 
+    const loiretTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["ORMES FOOTBALL CLUB","Ormes"],
+        ["U.S. DAMPIERRE EN BURLY","Dampierre-en-Burly"],
+        ["STE MLE O.C. ST JEAN BRAYE","Saint-Jean-de-Braye"],
+        ["F.C. SEMOY","Semoy"],
+        ["JARGEAU ST.DENIS F.C.","Jargeau"],
+        ["U.S. CHALETTE","Châlette-sur-Loing"],
+        ["U.S. MLE OLIVET","Olivet"],
+        ["ET. S. LOGES ET FORET","Fay-aux-Loges"],
+        ["U. PORTUGAISE SOCIALE S. ORLEANS","Orléans"],
+        ["C.A. PITHIVIERS","Pithiviers"],
+        ["A.S. CLERY ST ANDRE","Cléry-Saint-André"],
+        ["BONNY-BEAULIEU FOOTBALL CLUB","Bonny-sur-Loire"],
+        ["C.S. MUNICIPAL SULLY S/LOIRE","Sully-sur-Loire"],
+        ["ETOILE SPORTIVE MEUNG BAULE","Baule"],
+        ["U.S. SANDILLON","Sandillon"],
+        ["A.S. BACCON HUISSEAU","Huisseau-sur-Mauves"],
+        ["ENT.S. GATINAISE FERRIERES","Ferrières-en-Gâtinais"],
+        ["F.C. DE ST. DENIS EN VAL","Saint-Denis-en-Val"],
+        ["STE S. SERMAISES DU LOIRET","Sermaises"],
+        ["U.S. ST. CYR EN VAL","Saint-Cyr-en-Val"]
+      ];
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "45" &&
+        location.region === "Centre-Val de Loire" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Loiret");
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&club.city===city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName ||
+          club.details.city!==club.city ||
+          club.details.districtGroup!=="District Loiret" ||
+          club.details.clubType!=="11-a-side" ||
+          !club.details.activity2026_27 ||
+          !club.details.seniorCompetition ||
+          !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.seniorCompetitionSource ||
+          club.details.seniorCompetitionSourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        duplicateExpectedDirectoryCities: requiredCities.filter(city=>directory.filter(entry=>entry.city===city).length!==1),
+        requiredCityCount: requiredCities.length,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="45").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (loiretTwentyClubCoverage.count!==20 ||
+        loiretTwentyClubCoverage.uniqueCount!==20 ||
+        loiretTwentyClubCoverage.uniqueCities!==20 ||
+        loiretTwentyClubCoverage.locationCount!==20 ||
+        loiretTwentyClubCoverage.missing.length ||
+        loiretTwentyClubCoverage.unexpected.length ||
+        loiretTwentyClubCoverage.wrongCity.length ||
+        loiretTwentyClubCoverage.missingEvidence.length ||
+        loiretTwentyClubCoverage.unsupportedAgeGates.length ||
+        loiretTwentyClubCoverage.missingCityDirectory.length ||
+        loiretTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
+        loiretTwentyClubCoverage.requiredCityCount!==20 ||
+        loiretTwentyClubCoverage.untaggedLocations.length ||
+        loiretTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        loiretTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Le Loiret doit proposer 20 clubs seniors documentés dans 20 communes, sans verrouillage U13 artificiel : "+JSON.stringify(loiretTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans le Loiret : OK");
+
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["BERGERAC PERIGORD FC","Bergerac"],
