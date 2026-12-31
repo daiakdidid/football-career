@@ -77,7 +77,7 @@ Le District a ouvert les engagements 2026-2027 pour les seniors, les jeunes U13/
 - Les communes de référence sont ajoutées au répertoire des villes et rattachées au département 08.
 - Les transferts doivent respecter les distances, le niveau sportif, les catégories et les possibilités d'accueil réelles.
 
-## Contrôles avant validation
+## Contrôles de validation
 
 - [x] 20 clubs exactement, noms uniques.
 - [x] Chaque club possède une source d'existence/activité et une source de localisation.
