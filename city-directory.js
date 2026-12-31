@@ -3140,6 +3140,107 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Aisne",
       "country": "France"
     }
+,
+    {
+      "city": "Montluçon",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Moulins",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Yzeure",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Vichy",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Cusset",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Domérat",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Commentry",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Gannat",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Lapalisse",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Bellerive-sur-Allier",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Villefranche-d'Allier",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Trévol",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Bourbon-l'Archambault",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Ébreuil",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Bézenet",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Huriel",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Lusigny",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Avermes",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Néris-les-Bains",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Vallon-en-Sully",
+      "region": "Allier",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
