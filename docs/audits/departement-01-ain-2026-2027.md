@@ -38,7 +38,7 @@ La source recense les catégories U7, U9, U11 et U13 et leurs responsables. La s
 | FC Veyle Saône | VEYLE SAONE | U7, U9, U11, U13 |
 | Football Bourg-en-Bresse Péronnas 01 | BOURG EN BRESSE PERONNAS 01 | U7, U9, U11, U13 |
 | Oyonnax Plastics Vallée FC | PLASTICS VALLEE | U7, U9, U11, U13 |
-| US Replonges | REPLO​NGES | U7, U9, U11, U13 |
+| US Replonges | REPLONGES | U7, U9, U11, U13 |
 | Valserhône Foot | VALSERHONE | U7, U9, U11, U13 |
 | AS Attignat | ATTIGNAT | U7, U9, U11, U13 |
 
@@ -63,35 +63,32 @@ La publication est intitulée « proposition de niveaux » et demande aux clubs 
 
 ### U15, U17 et U20 — preuves partielles d'engagement
 
-Les bulletins de la Commission Sportive Jeunes apportent des preuves de rencontres réellement programmées ou modifiées pendant la saison 2026-2027. Le tableau ci-dessous reprend uniquement les catégories inscrites dans les données du jeu et couvertes par les pièces identifiées :
+Les bulletins officiels de la Commission Sportive Jeunes mentionnent des rencontres et ajustements de calendrier en 2026-2027. Seules les équipes explicitement rattachées aux clubs de la sélection de 20 sont inscrites dans le champ `competitionEvidence` du jeu :
 
-| Club | Catégories de compétition documentées | Source du bulletin |
+| Club | Catégorie(s) attestée(s) | Pièce justificative |
 |---|---|---|
-| CS Belley | U15, U17 | 27 octobre 2026 |
-| Bourg Sud | U17 | 15 décembre 2026 |
-| CS Viriat | U20 | 27 octobre 2026 |
-| Dombes Bresse FC | U17, U20 | 27 octobre 2026 |
-| Entente Val de Saône (Thoissey) | U17 | 3 novembre 2026 |
-| ESB Marboz | U17 | 3 novembre 2026 |
-| FC Veyle Saône | U17, U20 | 27 octobre 2026 |
-| Oyonnax Plastics Vallée FC | U17 | 15 décembre 2026 |
-| Valserhône Foot | U15 | Ain Sud, Belley CS, Bourg Sud, ESB Marboz, Essor Bresse Saône, Oyonnax PVFC, Veyle Saône FC, Valserhône Foot | Poules U15 publiées le 29 octobre 2026 ; Valserhône confirmé dans le bulletin du 17 novembre |
-| U17 | Ain Sud, Belley CS, Bourg Sud, CS Viriat, Dombes Bresse FC, Essor Bresse Saône, Veyle Saône FC | Poules et rencontres U17 mentionnées dans le bulletin du 29 octobre 2026 |
-| U17 | ESB Marboz, Entente Val de Saône (Thoissey) | Engagements/rencontres mentionnés dans le bulletin du 3 novembre 2026 |
-| U17 | Oyonnax PVFC, Valserhône Foot | Modifications de rencontres U17 mentionnées dans les bulletins du 15 décembre et du 29 octobre 2026 |
-| U20 | Ambérieu FC, AS Montréal-la-Cluse, Dombes Bresse FC, Valserhône Foot, AS Attignat | Poule U20 D1 mentionnée dans les bulletins officiels des 8 et 29 octobre 2026 |
-| U20 | CS Viriat | Accord de modification d'horaire d'une rencontre de poule A mentionné le 17 novembre 2026 |
+| CS Belley | U15, U17 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
+| Bourg Sud | U17 | Bulletin du 17 décembre 2026 (réunion du 15 décembre) |
+| CS Viriat | U20 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
+| Dombes Bresse FC | U17, U20 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
+| Entente Val de Saône (Thoissey) | U17 | Bulletin du 5 novembre 2026 (réunion du 3 novembre) |
+| ESB Marboz | U17 | Bulletin du 5 novembre 2026 (réunion du 3 novembre) |
+| FC Veyle Saône | U17, U20 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
+| Oyonnax Plastics Vallée FC | U17 | Bulletin du 17 décembre 2026 (réunion du 15 décembre) |
+| Valserhône Foot | U15 | Bulletin du 19 novembre 2026 (réunion du 17 novembre) |
+| AS Attignat | U20 | Bulletin du 19 novembre 2026 (réunion du 17 novembre) |
+
+Les autres clubs de la sélection n'ont pas de preuve U15/U17/U20 enregistrée dans cette version de l'audit. Cela signifie « non documenté dans les pièces examinées », et non « catégorie inexistante ».
 
 Sources officielles :
-- Bulletin officiel n°13 du 8 octobre 2026, classement U20 D1 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/b45ade2f07b2873ac3f00c12216c9d53.pdf
-- Bulletin officiel du 29 octobre 2026, réunions et poules jeunes : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
-- Bulletin officiel du 5 novembre 2026, réunion du 3 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
-- Bulletin officiel du 19 novembre 2026, réunion du 17 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
-- Bulletin officiel du 17 décembre 2026, réunion du 15 décembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
+- Bulletin officiel du 29 octobre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+- Bulletin officiel du 5 novembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
+- Bulletin officiel du 19 novembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
+- Bulletin officiel du 17 décembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
 
-Le règlement officiel 2026-2027 distingue les catégories et âges admissibles : U15 pour U14/U15, U17 pour U16/U17 et U20 pour U18/U19/U20. Le code applique ces correspondances sans étendre une équipe U15 à U16, ni une équipe U17 à U18.
+Le règlement officiel 2026-2027 définit les âges admissibles : U15 pour U14/U15, U17 pour U16/U17 et U20 pour U18/U19/U20. Le jeu applique ces correspondances sans prolonger une équipe U15 à U16, ni une équipe U17 à U18.
 
-Ces pièces sont des preuves de calendrier ou de traitement de rencontres pour les équipes explicitement citées. Elles ne constituent pas une liste exhaustive de tous les clubs engagés du District. Les clubs non présents restent non documentés pour ces catégories, pas réputés dépourvus de section.
+Ces bulletins confirment les rencontres ou décisions sportives concernant les équipes nommées ; ils ne constituent pas une liste exhaustive des engagements du District.
 
 ## Référentiel officiel des âges — saison 2026-2027
 
