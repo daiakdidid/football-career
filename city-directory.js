@@ -5291,6 +5291,36 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Caserta",
       "country": "Italie"
     }
+    {
+      "city": "Aubagne",
+      "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Istres",
+      "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Rousset",
+      "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Châteauneuf-les-Martigues",
+      "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Victoret",
+      "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Vitrolles",
+      "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
   ],
   "Allemagne": [
     {
