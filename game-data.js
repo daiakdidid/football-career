@@ -703,11 +703,7 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["O. Centre Ardèche"],
       clubDetails: { "O. Centre Ardèche": { officialName: "O. Centre Ardèche", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/o-centre-ardeche", minAge: 6, maxAge: 18, youthCompetition: "U13 D1, D4 et D5 · U15 D1/brassage · U17 D1 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/o-centre-ardeche" } }
     },
-    {
-      city: "Saint-Didier-sous-Aubenas", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
-      clubs: ["US Bas Vivarais"],
-      clubDetails: { "US Bas Vivarais": { officialName: "Union Sportive Bas Vivarais", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais", minAge: 14, maxAge: 18, youthCompetition: "U15, U17 et U18 féminines · saison 2026-2027 ; école jeunes partagée avec les clubs voisins selon catégories", source: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais" } }
-    },
+
     {
       city: "Le Cheylard", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC Cheylarois"],
