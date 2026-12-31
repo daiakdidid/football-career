@@ -276,6 +276,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Beaufort-sur-Gervanne",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Beaumont-lès-Valence",
       "region": "Drôme",
       "country": "France"
@@ -1611,6 +1616,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Larnage",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Lazer",
       "region": "Hautes-Alpes",
       "country": "France"
@@ -1886,6 +1896,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Malissard",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Manciet",
       "region": "Gers",
       "country": "France"
@@ -2031,8 +2046,23 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Donat-sur-l'Herbasse",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
       "city": "Saint-Geniès",
       "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Paul-Trois-Châteaux",
+      "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Rambert-d'Albon",
+      "region": "Drôme",
       "country": "France"
     },
     {

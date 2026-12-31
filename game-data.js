@@ -3945,25 +3945,64 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bourg-de-Péage", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Bourg-de-Péage", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["FC PEAGEOIS"],
       clubDetails: {
-        "FC PEAGEOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-peageois" }
-      }
+          "FC PEAGEOIS": {
+            "officialName": "F.C. Peageois",
+            "city": "Bourg-de-Péage",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 3.",
+            "seniorCompetition": "D1 / D3",
+            "affiliationNumber": "504390",
+            "locationSource": "https://thefootdata.com/clubs/fc-peageois",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/fc-peageois",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/fc-peageois",
+            "source": "https://thefootdata.com/clubs/fc-peageois"
+          }
+        }
     },
     {
-      city: "Bourg-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC BOURG LES VALENCE"],
-      clubDetails: {
-        "FC BOURG LES VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-bourg-les-valence" }
-      }
-    },
-    {
-      city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["FC CHABEUILLOIS"],
       clubDetails: {
-        "FC CHABEUILLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-chabeuillois" }
-      }
+          "FC CHABEUILLOIS": {
+            "officialName": "F.C. Chabeuillois",
+            "city": "Chabeuil",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D1 / D4",
+            "affiliationNumber": "519780",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-chabeuillois",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-chabeuillois",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-chabeuillois",
+            "source": "https://thefootdata.com/en/clubs/fc-chabeuillois"
+          }
+        }
     },
     {
       city: "Chatuzange-le-Goubet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
@@ -3973,11 +4012,33 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Crest", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Crest", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["ENTENTE CREST AOUSTE"],
       clubDetails: {
-        "ENTENTE CREST AOUSTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-crest-aouste" }
-      }
+          "ENTENTE CREST AOUSTE": {
+            "officialName": "Entente Crest Aouste",
+            "city": "Crest",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 3.",
+            "seniorCompetition": "R1 / R3",
+            "affiliationNumber": "551477",
+            "locationSource": "https://thefootdata.com/clubs/entente-crest-aouste",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/entente-crest-aouste",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/entente-crest-aouste",
+            "source": "https://thefootdata.com/clubs/entente-crest-aouste"
+          }
+        }
     },
     {
       city: "Donzère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
@@ -3987,11 +4048,34 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Étoile-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Étoile-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["AS VEORE MONTOISON"],
       clubDetails: {
-        "AS VEORE MONTOISON": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-veore-montoison" }
-      }
+          "AS VEORE MONTOISON": {
+            "officialName": "A. S. Veore Montoison",
+            "city": "Étoile-sur-Rhône",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 3.",
+            "seniorCompetition": "D1 / D3",
+            "affiliationNumber": "580604",
+            "locationSource": "https://thefootdata.com/en/clubs/a-s-veore-montoison",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/a-s-veore-montoison",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/a-s-veore-montoison",
+            "source": "https://thefootdata.com/en/clubs/a-s-veore-montoison"
+          }
+        }
     },
     {
       city: "Grignan", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
@@ -4001,11 +4085,34 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Hauterives", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Hauterives", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["FC HAUTERIVE US GRAND SERRE"],
       clubDetails: {
-        "FC HAUTERIVE US GRAND SERRE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre" }
-      }
+          "FC HAUTERIVE US GRAND SERRE": {
+            "officialName": "F.C. Hauterive U.S. Grand Serre",
+            "city": "Hauterives",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 5.",
+            "seniorCompetition": "D2 / D5",
+            "affiliationNumber": "546999",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre",
+            "source": "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre"
+          }
+        }
     },
     {
       city: "Livron-sur-Drôme", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
@@ -4015,33 +4122,150 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Montélimar", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FOOTBALL CLUB MONTELIMAR", "U. MONTILIENNE S."],
+      city: "Montélimar", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FOOTBALL CLUB MONTELIMAR","U. MONTILIENNE S."],
       clubDetails: {
-        "FOOTBALL CLUB MONTELIMAR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/football-club-montelimar" },
-        "U. MONTILIENNE S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/u-montilienne-s" }
-      }
+          "FOOTBALL CLUB MONTELIMAR": {
+            "officialName": "Football Club Montelimar",
+            "city": "Montélimar",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 3 ; équipe 3 Départemental 4.",
+            "seniorCompetition": "R3 / D3 / D4",
+            "affiliationNumber": "528941",
+            "locationSource": "https://thefootdata.com/clubs/football-club-montelimar",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/football-club-montelimar",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/football-club-montelimar",
+            "source": "https://thefootdata.com/clubs/football-club-montelimar"
+          },
+          "U. MONTILIENNE S.": {
+            "officialName": "U. Montilienne S.",
+            "city": "Montélimar",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 3 ; équipe 5 Départemental 5.",
+            "seniorCompetition": "D1 / D3 / D5",
+            "affiliationNumber": "500355",
+            "locationSource": "https://thefootdata.com/clubs/u-montilienne-s",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/u-montilienne-s",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/u-montilienne-s",
+            "source": "https://thefootdata.com/clubs/u-montilienne-s"
+          }
+        }
     },
     {
-      city: "Montélier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Montélier", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["US MONTELIER"],
       clubDetails: {
-        "US MONTELIER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-montelier" }
-      }
+          "US MONTELIER": {
+            "officialName": "U.S. Montelier",
+            "city": "Montélier",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 4.",
+            "seniorCompetition": "D4",
+            "affiliationNumber": "521473",
+            "locationSource": "https://thefootdata.com/en/clubs/us-montelier",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/us-montelier",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/us-montelier",
+            "source": "https://thefootdata.com/en/clubs/us-montelier"
+          }
+        }
     },
     {
-      city: "Montmeyran", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Montmeyran", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["US MONTMEYRAN"],
       clubDetails: {
-        "US MONTMEYRAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-montmeyran" }
-      }
+          "US MONTMEYRAN": {
+            "officialName": "U. S. Montmeyran",
+            "city": "Montmeyran",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 5 ; équipe 2 Départemental 5.",
+            "seniorCompetition": "D5 / D5",
+            "affiliationNumber": "552154",
+            "locationSource": "https://thefootdata.com/en/clubs/u-s-montmeyran",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/u-s-montmeyran",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/simple/calendriers-sportifs-2026-2027/",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/simple/calendriers-sportifs-2026-2027/",
+              "https://drome-ardeche.fff.fr/simple/engagements-equipes-saison-2026-2027/"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/u-s-montmeyran",
+            "source": "https://thefootdata.com/en/clubs/u-s-montmeyran",
+            "activityVerificationNote": "La fiche secondaire affiche « Status P », mais documente une équipe en Départemental 5 poule E, 24 matches et des feuilles de résultats en 2026-2027. L'activité senior est donc retenue avec réserve sur ce libellé de statut."
+          }
+        }
     },
     {
-      city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["ATOM'SPORTS FOOTBALL PIERRELATTE"],
       clubDetails: {
-        "ATOM'SPORTS FOOTBALL PIERRELATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/atomsports-football-pierrelatte" }
-      }
+          "ATOM'SPORTS FOOTBALL PIERRELATTE": {
+            "officialName": "Atom'Sports Football Pierrelatte",
+            "city": "Pierrelatte",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 2.",
+            "seniorCompetition": "D1 / D2",
+            "affiliationNumber": "504261",
+            "locationSource": "https://thefootdata.com/clubs/atomsports-football-pierrelatte",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/atomsports-football-pierrelatte",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/atomsports-football-pierrelatte",
+            "source": "https://thefootdata.com/clubs/atomsports-football-pierrelatte"
+          }
+        }
     },
     {
       city: "Portes-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
@@ -4051,25 +4275,115 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Romans-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Romans-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["PERSEVERANTE S. ROMANAISE"],
       clubDetails: {
-        "PERSEVERANTE S. ROMANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/perseverante-s-romanaise" }
-      }
+          "PERSEVERANTE S. ROMANAISE": {
+            "officialName": "Perseverante S. Romanaise",
+            "city": "Romans-sur-Isère",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "504462",
+            "locationSource": "https://thefootdata.com/clubs/perseverante-s-romanaise",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/perseverante-s-romanaise",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/perseverante-s-romanaise",
+            "source": "https://thefootdata.com/clubs/perseverante-s-romanaise"
+          }
+        }
     },
     {
-      city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["FC SAUZET"],
       clubDetails: {
-        "FC SAUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-sauzet" }
-      }
+          "FC SAUZET": {
+            "officialName": "F.C. Sauzet",
+            "city": "Sauzet",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 3 ; équipe 2 Départemental 5.",
+            "seniorCompetition": "D3 / D5",
+            "affiliationNumber": "519783",
+            "locationSource": "https://thefootdata.com/clubs/fc-sauzet",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/clubs/fc-sauzet",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/clubs/fc-sauzet",
+            "source": "https://thefootdata.com/clubs/fc-sauzet"
+          }
+        }
     },
     {
-      city: "Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["O. DE VALENCE"],
+      city: "Valence", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["O. DE VALENCE","AS PORTUGAISE VALENCE"],
       clubDetails: {
-        "O. DE VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/o-de-valence" }
-      }
+          "O. DE VALENCE": {
+            "officialName": "O. De Valence",
+            "city": "Valence",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 2.",
+            "seniorCompetition": "R1 / R2",
+            "affiliationNumber": "549145",
+            "locationSource": "https://thefootdata.com/en/clubs/o-de-valence",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/o-de-valence",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/o-de-valence",
+            "source": "https://thefootdata.com/en/clubs/o-de-valence"
+          },
+          "AS PORTUGAISE VALENCE": {
+            "officialName": "A.S. Portugaise Valence",
+            "city": "Valence",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 3 ; équipe 2 Départemental 5.",
+            "seniorCompetition": "D3 / D5",
+            "affiliationNumber": "529726",
+            "locationSource": "https://thefootdata.com/en/clubs/as-portugaise-valence",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-portugaise-valence",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-portugaise-valence",
+            "source": "https://thefootdata.com/en/clubs/as-portugaise-valence"
+          }
+        }
     },
     {
       city: "Aviron", region: "Normandie", country: "France", clubsPrecision: "city",
@@ -5468,7 +5782,186 @@ window.FOOTBALL_GAME_DATA = {
       nearbyClubs: [
         { name: "FC Drouais", city: "Dreux", minAge: 5, maxAge: 18, youthCompetition: "Foot animation U6 à U9, puis équipes jeunes jusqu'aux seniors", reputation: 38, source: "https://fcdrouais.fr/" }
       ]
+    },
+    {
+      city: "Saint-Donat-sur-l'Herbasse", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["AM.S. DONATIENNE"],
+      clubDetails: {
+          "AM.S. DONATIENNE": {
+            "officialName": "Am.S. Donatienne",
+            "city": "Saint-Donat-sur-l'Herbasse",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 2.",
+            "seniorCompetition": "R3 / D2",
+            "affiliationNumber": "504316",
+            "locationSource": "https://thefootdata.com/en/clubs/ams-donatienne",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/ams-donatienne",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/ams-donatienne",
+            "source": "https://thefootdata.com/en/clubs/ams-donatienne"
+          }
+        }
+    },
+    {
+      city: "Malissard", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["ET.S. MALISSARDOISE"],
+      clubDetails: {
+          "ET.S. MALISSARDOISE": {
+            "officialName": "Et.S. Malissardoise",
+            "city": "Malissard",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "523342",
+            "locationSource": "https://thefootdata.com/en/clubs/ets-malissardoise",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/ets-malissardoise",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/ets-malissardoise",
+            "source": "https://thefootdata.com/en/clubs/ets-malissardoise"
+          }
+        }
+    },
+    {
+      city: "Larnage", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC LARNAGE SERVES"],
+      clubDetails: {
+          "FC LARNAGE SERVES": {
+            "officialName": "F.C. Larnage Serves",
+            "city": "Larnage",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 4 ; équipe 3 Départemental 5.",
+            "seniorCompetition": "D2 / D4 / D5",
+            "affiliationNumber": "550007",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-larnage-serves",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-larnage-serves",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D2_-1.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-larnage-serves",
+            "source": "https://thefootdata.com/en/clubs/fc-larnage-serves"
+          }
+        }
+    },
+    {
+      city: "Saint-Rambert-d'Albon", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC RAMBERTOIS"],
+      clubDetails: {
+          "FC RAMBERTOIS": {
+            "officialName": "F. C. Rambertois",
+            "city": "Saint-Rambert-d'Albon",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 3 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D3 / D4",
+            "affiliationNumber": "554458",
+            "locationSource": "https://thefootdata.com/en/clubs/f-c-rambertois",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/f-c-rambertois",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/f-c-rambertois",
+            "source": "https://thefootdata.com/en/clubs/f-c-rambertois"
+          }
+        }
+    },
+    {
+      city: "Saint-Paul-Trois-Châteaux", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["FC TRICASTIN"],
+      clubDetails: {
+          "FC TRICASTIN": {
+            "officialName": "F.C. Tricastin",
+            "city": "Saint-Paul-Trois-Châteaux",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 3 ; équipe 2 Départemental 5.",
+            "seniorCompetition": "D3 / D5",
+            "affiliationNumber": "504293",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-tricastin",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-tricastin",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-tricastin",
+            "source": "https://thefootdata.com/en/clubs/fc-tricastin"
+          }
+        }
+    },
+    {
+      city: "Beaufort-sur-Gervanne", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
+      clubs: ["US BEAUFORT-AOUSTE"],
+      clubDetails: {
+          "US BEAUFORT-AOUSTE": {
+            "officialName": "Union Sportive Beaufort-Aouste",
+            "city": "Beaufort-sur-Gervanne",
+            "departmentNumber": "26",
+            "districtGroup": "District Drôme-Ardèche de Football",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 3 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D3 / D4",
+            "affiliationNumber": "524598",
+            "locationSource": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste",
+            "currentActivitySourceType": "secondary",
+            "officialClubDirectorySource": "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/",
+            "officialClubDirectorySourceType": "official",
+            "officialCompetitionSource": "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+            "officialCompetitionSourceType": "official",
+            "officialCompetitionSources": [
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/COMPOSITION-POULES-SENIORS-G-D3.png",
+              "https://drome-ardeche.fff.fr/wp-content/uploads/sites/103/2026/07/POULES-D4.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste",
+            "source": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste"
+          }
+        }
     }
+
   ],
   // Descriptions individualisées issues de sources officielles ou institutionnelles.
   // Les informations historiques ne doivent pas être interprétées comme une garantie
