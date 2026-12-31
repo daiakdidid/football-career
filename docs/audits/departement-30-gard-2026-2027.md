@@ -1,6 +1,6 @@
 # Département 30 — Gard : audit du vivier de 20 clubs seniors 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Périmètre et méthode
 
@@ -61,10 +61,10 @@ Le District Gard-Lozère publie un annuaire officiel 2026-2027 et des documents 
 - [x] D1/D2 et équipes premières/réserves distinguées.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Suppression des limites U13 non justifiées.
-- [ ] Test navigateur sur la branche.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main`.
-- [ ] Déploiement GitHub Pages.
-- [ ] Vérification du site publié.
+- [x] Test navigateur sur la branche (GitHub Actions, run 1022).
+- [x] Fusion dans `main` (PR #168 puis correction PR #172, commit `3b81f5902f1e0e4ec08d488d4e40a0a32313183b`).
+- [x] Tests navigateur sur `main` (GitHub Actions, run 1026, succès).
+- [x] Déploiement GitHub Pages (run 767, succès).
+- [x] Vérification du site publié par navigateur (Live browser verification, run 630, succès).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 30 clôturé.** La version corrigée et fusionnée a passé les tests navigateur sur `main`, le déploiement GitHub Pages et le test navigateur du site public. La réserve sur l'accueil U6/U7 individuel des 20 clubs est maintenue : aucune disponibilité à 5 ans n'est supposée sans preuve propre au club.
