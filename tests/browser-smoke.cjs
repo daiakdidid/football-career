@@ -872,6 +872,102 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans le Doubs : OK");
 
+    const dromeTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["ATOM'SPORTS FOOTBALL PIERRELATTE","Pierrelatte"],
+        ["C.O. DONZEROIS","Donzère"],
+        ["U. MONTILIENNE S.","Montélimar"],
+        ["AS VEORE MONTOISON","Étoile-sur-Rhône"],
+        ["FC CHABEUILLOIS","Chabeuil"],
+        ["FC PEAGEOIS","Bourg-de-Péage"],
+        ["AM.S. DONATIENNE","Saint-Donat-sur-l'Herbasse"],
+        ["C.Om. CHATEAUNEVOIS","Châteauneuf-sur-Isère"],
+        ["FC DU CHATELET","Andancette"],
+        ["FC HAUTERIVE US GRAND SERRE","Hauterives"],
+        ["FC LARNAGE SERVES","Larnage"],
+        ["PERSEVERANTE S. ROMANAISE","Romans-sur-Isère"],
+        ["VALLIS AUREA FOOT","Anneyron"],
+        ["ENTENTE SPORTIVE BEAUMONTELEGER","Beaumont-lès-Valence"],
+        ["ET.S. MALISSARDOISE","Malissard"],
+        ["FC BOURG LES VALENCE","Bourg-lès-Valence"],
+        ["FC SAUZET","Sauzet"],
+        ["FOOTBALL CLUB MONTELIMAR","Montélimar"],
+        ["JS LIVRONNAISE","Livron-sur-Drôme"],
+        ["US DROME-PROVENCE","Grignan"]
+      ];
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "26" &&
+        location.region === "Auvergne-Rhône-Alpes" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Drôme");
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName ||
+          club.details.city!==club.city ||
+          club.details.districtGroup!=="District Drôme-Ardèche" ||
+          club.details.clubType!=="11-a-side" ||
+          !club.details.activity2026_27 ||
+          !club.details.seniorCompetition ||
+          !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        duplicateExpectedDirectoryCities: requiredCities.filter(city=>directory.filter(entry=>entry.city===city).length!==1),
+        requiredCityCount: requiredCities.length,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="26").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (dromeTwentyClubCoverage.count!==20 ||
+        dromeTwentyClubCoverage.uniqueCount!==20 ||
+        dromeTwentyClubCoverage.uniqueCities!==19 ||
+        dromeTwentyClubCoverage.locationCount!==19 ||
+        dromeTwentyClubCoverage.missing.length ||
+        dromeTwentyClubCoverage.unexpected.length ||
+        dromeTwentyClubCoverage.wrongCity.length ||
+        dromeTwentyClubCoverage.missingEvidence.length ||
+        dromeTwentyClubCoverage.unsupportedAgeGates.length ||
+        dromeTwentyClubCoverage.missingCityDirectory.length ||
+        dromeTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
+        dromeTwentyClubCoverage.requiredCityCount!==19 ||
+        dromeTwentyClubCoverage.untaggedLocations.length ||
+        dromeTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        dromeTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("La Drôme doit proposer 20 clubs seniors documentés dans 19 communes, sans verrouillage U13 artificiel : "+JSON.stringify(dromeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans la Drôme : OK");
+
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["BERGERAC PERIGORD FC","Bergerac"],
