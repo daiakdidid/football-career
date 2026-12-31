@@ -999,7 +999,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Verrières", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["Sainte Savine Football"],
       clubDetails: {
-        "Sainte Savine Football": { city: "Verrières", officialName: "Sainte Savine Football", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+        "Sainte Savine Football": { city: "Verrières", officialName: "Sainte Savine Football", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs/sainte-savine-football", locationSourceType: "secondary-current-club-profile", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
       }
     },
     {
@@ -1048,7 +1048,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Saint-Mesmin", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["FC Saint-Méziéry"],
       clubDetails: {
-        "FC Saint-Méziéry": { city: "Saint-Mesmin", officialName: "FC Saint-Méziéry", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+        "FC Saint-Méziéry": { city: "Saint-Mesmin", officialName: "FC Saint-Méziéry", districtGroup: "District Aube 2026-2027", locationSource: "https://thefootdata.com/clubs/fc-saint-meziery?saison=2026", locationSourceType: "secondary-current-club-profile", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
       }
     },
     {
