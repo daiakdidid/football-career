@@ -7,7 +7,7 @@
 
 Le vivier contient 20 clubs réels situés dans l'Aube, répartis sur 20 communes de référence. Les clubs sont sélectionnés à partir des compétitions du District Aube 2026-2027 et des documents de la commission des compétitions. Les communes de référence sont recoupées avec le répertoire public des clubs du District Aube.
 
-La commune indiquée est une localisation footballistique de référence pour le jeu ; elle ne prétend pas certifier le siège administratif, l'adresse postale ou le terrain permanent de chaque club. Romilly Champagne FC est exclu du vivier : malgré son rattachement compétitif au District Aube, son implantation et son adresse de club 2026-2027 sont à Saint-Just-Sauvage (Marne, 51). Il est remplacé par l'US Vendeuvre-Dienville, club aubois engagé en seniors D1/D2. Les groupements et ententes sont identifiés comme tels lorsqu'ils constituent le parcours jeune d'un club, sans être comptés comme clubs autonomes supplémentaires.
+La commune indiquée est une localisation footballistique de référence pour le jeu ; elle ne prétend pas certifier le siège administratif, l'adresse postale ou le terrain permanent de chaque club. Romilly Champagne FC est exclu du vivier : malgré son rattachement compétitif au District Aube, son implantation et son adresse de club 2026-2027 sont à Saint-Just-Sauvage (Marne, 51). Il est remplacé par l'US Vendeuvre-Dienville, club aubois engagé en seniors D1/D2. Sainte Savine Football est localisé à Verrières ; le FC Saint-Méziéry est localisé à Saint-Mesmin, commune de son siège et de son terrain de référence. Les groupements et ententes sont identifiés comme tels lorsqu'ils constituent le parcours jeune d'un club, sans être comptés comme clubs autonomes supplémentaires.
 
 Les catégories jeunes constituent des informations documentaires et ne bloquent pas arbitrairement l'accès au vivier. Les règles générales d'âge, de niveau, de proximité et de réalisme de carrière continuent de s'appliquer. Une présence dans la base ne garantit ni place disponible, ni détection, ni sélection.
 
@@ -48,20 +48,36 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf)  
    Confirme les clubs engagés en D1 Aube, notamment Aube UFC, AS Chartreux, ES Nord Aubois, AS Portugais Chartreux, AS Portugais Nogent, Rosières OS, Saint-André Football, JS Saint-Julien, FC Saint-Méziéry et US Vendeuvre-Dienville.
 
-3. **US Vendeuvre-Dienville — fiche de club 2026-2027**  \n   [Fiche SportCorico](https://www.sportcorico.com/clubs/u-s-vendeuvre)  \n   Confirme l'implantation à Vendeuvre-sur-Barse, l'affiliation au District Aube et les deux équipes seniors engagées en D1 et D2 pour la saison 2026-2027.\n\n4. **FC Saint-Méziéry — fiche de club 2026-2027**  \n   [Fiche TheFootData](https://thefootdata.com/clubs/fc-saint-meziery?saison=2026)  \n   Confirme l'adresse de référence à Saint-Mesmin (10280), le District Aube et les équipes jeunes/seniors 2026-2027.\n\n5. **Sainte Savine Football — fiche de club 2026-2027**  \n   [Fiche SportCorico](https://www.sportcorico.com/clubs/sainte-savine-football)  \n   Confirme l'adresse de référence à Verrières (10390) et les équipes U13/seniors 2026-2027.\n\n6. **District Aube de Football — Championnats seniors 2026-2027, Départemental 3, poules A et B**  
+3. **US Vendeuvre-Dienville — fiche de club 2026-2027**  
+   [Fiche SportCorico](https://www.sportcorico.com/clubs/u-s-vendeuvre)  
+   Confirme l'implantation à Vendeuvre-sur-Barse, l'affiliation au District Aube et les deux équipes seniors engagées en D1 et D2 pour la saison 2026-2027.
+
+4. **FC Saint-Méziéry — fiche de club 2026-2027**  
+   [Fiche TheFootData](https://thefootdata.com/clubs/fc-saint-meziery?saison=2026)  
+   Confirme l'adresse de référence à Saint-Mesmin (10280), le District Aube et les équipes jeunes/seniors 2026-2027.
+
+5. **Sainte Savine Football — fiche de club 2026-2027**  
+   [Fiche SportCorico](https://www.sportcorico.com/clubs/sainte-savine-football)  
+   Confirme l'adresse de référence à Verrières (10390) et les équipes U13/seniors 2026-2027.
+
+6. **District Aube de Football — Championnats seniors 2026-2027, Départemental 3, poules A et B**  
    [Poule A](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf)  
    [Poule B](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf#page=2)  
    Confirme l'activité senior de clubs comme AS Payns, FC Bucey, FC Charmont, AS de Droupt-Saint-Basle, Essor SC du Melda, USCN Nogentaise, Sainte-Savine, FC Saint-Méziéry, Villenauxe, Baroville-Fontaine, Étoile de Lusigny et Riceys Sport.
 
-4. **Riviere de Corps FC — fiche de club 2026-2027**  \n   [Fiche SportCorico](https://www.sportcorico.com/clubs/rivieres-de-corps-football-club)  \n   Confirme l'existence du club, sa commune de référence (La Rivière-de-Corps), son affiliation au District Aube et son équipe U13 engagée en D3 pour la saison 2026-2027.\n\n5. **District Aube de Football — Répertoire des clubs**  
+7. **Riviere de Corps FC — fiche de club 2026-2027**  
+   [Fiche SportCorico](https://www.sportcorico.com/clubs/rivieres-de-corps-football-club)  
+   Confirme l'existence du club, sa commune de référence (La Rivière-de-Corps), son affiliation au District Aube et son équipe U13 engagée en D3 pour la saison 2026-2027.
+
+8. **District Aube de Football — Répertoire des clubs**  
    [Répertoire secondaire des clubs et communes](https://www.sportcorico.com/clubs-par-region/football/grand-est/aube)  
    Utilisé comme contrôle secondaire des dénominations et communes de référence. Il ne remplace pas les documents officiels du District pour l'activité compétitive.
 
-6. **District Aube de Football — Procès-verbal n°7, 22 octobre 2026**  
+9. **District Aube de Football — Procès-verbal n°7, 22 octobre 2026**  
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/69d1d226fc9e8a413902cf092d48f849.pdf)  
    Confirme notamment l'activité de clubs en D1, D2, D3, U15 et U15 à 8 pendant la saison, dont FC Traînel, FC Bréviandes, FC Nogentais, Sainte-Savine, US Vendeuvre-Dienville, FC Saint-Méziéry, ESTAC et l'entente PSM/Creney.
 
-7. **District Aube — engagements jeunes 2026-2027**  
+10. **District Aube — engagements jeunes 2026-2027**  
    [Publication officielle du 14 août 2026](https://district-aube.fff.fr/simple/engagements-saison-2025-2026/)  
    Confirme l'ouverture des engagements U13, U15, U15 à 8, U17 et U18 pour la saison.
 
