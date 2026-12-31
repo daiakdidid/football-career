@@ -75,8 +75,8 @@ const { chromium } = require("playwright");
         ainAgeEligibility.categoryResults.map(item => item.category).join(",") !==
         "U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20" ||
         ainAgeEligibility.categoryResults.slice(0, 8).some(item => !item.eligible) ||
-        ainAgeEligibility.categoryResults.slice(8, 12).some(item => !item.eligible) ||
-        ainAgeEligibility.categoryResults.slice(12).some(item => item.eligible) ||
+        ainAgeEligibility.categoryResults.slice(8, 10).some(item => !item.eligible) ||
+        ainAgeEligibility.categoryResults.slice(10).some(item => item.eligible) ||
         ainAgeEligibility.u15.join(",") !== "true,true,false" ||
         ainAgeEligibility.u17.join(",") !== "true,true,false" ||
         ainAgeEligibility.u20.join(",") !== "true,true,true,true" ||
@@ -88,11 +88,11 @@ const { chromium } = require("playwright");
 
     const ainTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
-        ["Saint-Maurice-de-Beynost","Ain Sud",["U7","U9","U11","U13"],["U15","U17"]],
-        ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],["U20"]],
+        ["Saint-Maurice-de-Beynost","Ain Sud",["U7","U9","U11","U13"],["U15"]],
+        ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],[]],
         ["Misérieux","AS Misérieux Trévoux",["U7","U9","U11","U13"],[]],
-        ["Montréal-la-Cluse","AS Montréal-la-Cluse",["U7","U9","U11","U13"],["U20"]],
-        ["Belley","CS Belley",["U7","U9","U11","U13"],["U15","U17"]],
+        ["Montréal-la-Cluse","AS Montréal-la-Cluse",["U7","U9","U11","U13"],["U15","U20"]],
+        ["Belley","CS Belley",["U7","U9","U11","U13"],["U15","U17","U20"]],
         ["Bourg-en-Bresse","Bourg Sud",["U7","U9","U11","U13"],["U15","U17"]],
         ["Viriat","CS Viriat",["U7","U9","U11","U13"],["U17","U20"]],
         ["Châtillon-sur-Chalaronne","Dombes Bresse FC",["U7","U9","U11","U13"],["U17","U20"]],
@@ -102,11 +102,11 @@ const { chromium } = require("playwright");
         ["Feillens","Essor Bresse Saône",["U9","U11","U13"],["U15","U17"]],
         ["Montrevel-en-Bresse","FC Plaine Tonique",["U7","U9","U11","U13"],[]],
         ["Saint-Maurice-de-Gourdans","FC Saint-Maurice-de-Gourdans",["U7","U9","U11","U13"],[]],
-        ["Saint-André-d'Huiriat","FC Veyle Saône",["U7","U9","U11","U13"],["U15","U17"]],
+        ["Saint-André-d'Huiriat","FC Veyle Saône",["U7","U9","U11","U13"],["U15","U17","U20"]],
         ["Péronnas","Football Bourg-en-Bresse Péronnas 01",["U7","U9","U11","U13"],[]],
         ["Bellignat","Oyonnax Plastics Vallée FC",["U7","U9","U11","U13"],["U15","U17"]],
         ["Replonges","US Replonges",["U7","U9","U11","U13"],[]],
-        ["Valserhône","Valserhône Foot",["U7","U9","U11","U13"],["U15","U17","U20"]],
+        ["Valserhône","Valserhône Foot",["U7","U9","U11","U13"],["U15","U17"]],
         ["Attignat","AS Attignat",["U7","U9","U11","U13"],["U20"]]
       ];
       return expected.map(([city, name, groups, competitions]) => {
