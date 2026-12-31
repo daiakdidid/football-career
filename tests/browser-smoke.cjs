@@ -394,6 +394,86 @@ const { chromium } = require("playwright");
       throw new Error("Les Hautes-Alpes doivent proposer 20 structures football réelles, typées et correctement localisées : " + JSON.stringify(hautesAlpes20ClubCoverage));
     }
 
+    const alpesMaritimesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "AS Cagnes le Cros Football","FC de Mougins Côte d'Azur","AS Roquebrune Cap Martin",
+        "ENT.S du Cannet Rocheville","RC Grasse","AS Fontonne Antibes","FC de Carros",
+        "US Mandelieu la Napoule","AS Roquefortoise","Entente Sportive des Baous","FC Colomars",
+        "US Biotoise","Rapid Omnisports Menton","US Pégomas","Tourrettes/Loup",
+        "SP.C. Mouans-Sartoux","Villeneuve Loubet Football","US Valbonne Sophia Antipolis",
+        "AS Cannes","Cavigal Nice Sports Football"
+      ];
+      const expectedCities = [
+        "Cagnes-sur-Mer","Mougins","Roquebrune-Cap-Martin","Le Cannet","Grasse","Antibes",
+        "Carros","Mandelieu-la-Napoule","Roquefort-les-Pins","La Gaude","Colomars","Biot",
+        "Menton","Pégomas","Tourrettes-sur-Loup","Mouans-Sartoux","Villeneuve-Loubet",
+        "Valbonne","Cannes","Nice"
+      ];
+      const expectedCityByName = {
+        "AS Cagnes le Cros Football":"Cagnes-sur-Mer",
+        "FC de Mougins Côte d'Azur":"Mougins",
+        "AS Roquebrune Cap Martin":"Roquebrune-Cap-Martin",
+        "ENT.S du Cannet Rocheville":"Le Cannet",
+        "RC Grasse":"Grasse",
+        "AS Fontonne Antibes":"Antibes",
+        "FC de Carros":"Carros",
+        "US Mandelieu la Napoule":"Mandelieu-la-Napoule",
+        "AS Roquefortoise":"Roquefort-les-Pins",
+        "Entente Sportive des Baous":"La Gaude",
+        "FC Colomars":"Colomars",
+        "US Biotoise":"Biot",
+        "Rapid Omnisports Menton":"Menton",
+        "US Pégomas":"Pégomas",
+        "Tourrettes/Loup":"Tourrettes-sur-Loup",
+        "SP.C. Mouans-Sartoux":"Mouans-Sartoux",
+        "Villeneuve Loubet Football":"Villeneuve-Loubet",
+        "US Valbonne Sophia Antipolis":"Valbonne",
+        "AS Cannes":"Cannes",
+        "Cavigal Nice Sports Football":"Nice"
+      };
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Alpes-Maritimes")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "06" &&
+          location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.source ||
+          !club.details.locationSource ||
+          !club.details.competitionLabel ||
+          !club.details.proposedCompetitionEvidence?.U13
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (alpesMaritimesTwentyClubCoverage.count !== 20 ||
+        alpesMaritimesTwentyClubCoverage.uniqueCount !== 20 ||
+        alpesMaritimesTwentyClubCoverage.missing.length ||
+        alpesMaritimesTwentyClubCoverage.unexpected.length ||
+        alpesMaritimesTwentyClubCoverage.missingEvidence.length ||
+        alpesMaritimesTwentyClubCoverage.wrongCity.length ||
+        alpesMaritimesTwentyClubCoverage.missingCityDirectory.length ||
+        alpesMaritimesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Alpes-Maritimes doivent proposer exactement 20 clubs réels, localisés et documentés : " + JSON.stringify(alpesMaritimesTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
