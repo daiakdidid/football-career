@@ -4524,6 +4524,102 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Gironde",
       "country": "France"
     }
+,
+    {
+      "city": "Béziers",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Frontignan",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Agde",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Clermont-l'Hérault",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Sète",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Fabrègues",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Lattes",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Mauguio",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Castelnau-le-Lez",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Pignan",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Vailhauquès",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Lavérune",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Canet",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Pargoire",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Paulhan",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Mathieu-de-Tréviers",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Mireval",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Sussargues",
+      "region": "Hérault",
+      "country": "France"
+    },
+    {
+      "city": "Boujan-sur-Libron",
+      "region": "Hérault",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
