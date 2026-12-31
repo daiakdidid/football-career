@@ -6021,6 +6021,7 @@ window.FOOTBALL_GAME_DATA = {
         }
       }
     },
+    {
       city: "Carbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["J.S. CARBONNAISE"],
       clubDetails: {
