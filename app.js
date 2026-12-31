@@ -2303,6 +2303,61 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:teammate,line:"Si tu me donnes l'information plus tôt, on pourra mieux se coordonner."}
       ]});
     }
+
+    // Petites scènes de vestiaire : un détail concret du quotidien, jamais une promesse de carrière.
+    const role = previous?.squadRole || "";
+    const clubName = career.currentClub?.name || "ton club";
+    const shortScenes = [];
+    if (decisionIndex === 0 && age >= 12 && age <= 18 && previous && (previous.appearances || 0) >= 8) {
+      shortScenes.push({id:"dialogue-video-clip-"+career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"J'ai gardé une séquence de samedi : tu lèves la tête trop tard avant de recevoir. Regarde-la avec moi."},
+        {speaker:playerName,line:"Je vois. La prochaine fois, je veux déjà savoir où est la solution avant le contrôle."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 15 && age <= 20 && career.coachTrust < 55) {
+      shortScenes.push({id:"dialogue-honest-talk-"+career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"Je ne vais pas te vendre du rêve : tu es derrière deux joueurs dans la hiérarchie. À toi de me faire changer d'avis."},
+        {speaker:playerName,line:"Alors dis-moi ce qui fera la différence, et juge-moi là-dessus."}
+      ]});
+    }
+    if (decisionIndex === 0 && previous?.injury) {
+      shortScenes.push({id:"dialogue-return-rhythm-"+career.seasonNumber,priority:true,lines:[
+        {speaker:"Préparateur",line:"Le ballon te manque, je le sais. Mais aujourd'hui, tu arrêtes dès que la gêne revient."},
+        {speaker:playerName,line:"Compris. Je veux retrouver mon niveau, pas repartir de zéro."}
+      ]});
+    }
+    if (decisionIndex === 1 && firstChoice && age >= 13) {
+      shortScenes.push({id:"dialogue-training-test-"+career.seasonNumber,priority:true,lines:[
+        {speaker:"Entraîneur",line:"On termine la séance par un jeu réduit. Je veux voir si ton travail de la semaine tient quand tu manques de temps."},
+        {speaker:playerName,line:"Mets-moi sous pression. C'est là que je dois progresser."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 16 && previous && (previous.starts || 0) >= 8) {
+      shortScenes.push({id:"dialogue-leadership-"+career.seasonNumber,lines:[
+        {speaker:"Coéquipier",line:"Le groupe est tendu avant le derby. Tu peux calmer le jeu dans le vestiaire ?"},
+        {speaker:playerName,line:"On n'a encore rien gagné. On se concentre sur le terrain et on se parle après."}
+      ]});
+    }
+    if (decisionIndex === 0 && age <= 11) {
+      shortScenes.push({id:"dialogue-kit-mixup-"+career.seasonNumber,lines:[
+        {speaker:"Éducateur",line:"On a oublié les chasubles : aujourd'hui, les équipes se font avec les maillots clairs et foncés."},
+        {speaker:playerName,line:"Pas grave. Je vais surtout essayer de trouver mes partenaires."}
+      ]});
+    }
+    if (decisionIndex === 1 && previous && (previous.goals || 0) >= 1) {
+      shortScenes.push({id:"dialogue-finishing-detail-"+career.seasonNumber,lines:[
+        {speaker:"Coéquipier",line:"Sur ton dernier but, tu as attendu que le gardien bouge. Tu l'avais vu venir ?"},
+        {speaker:playerName,line:"Un peu. J'essaie de regarder le gardien avant de choisir, pas après."}
+      ]});
+    }
+    if (decisionIndex === 0 && career.clubHistory?.length && career.clubHistory[career.clubHistory.length - 1]?.nextClub === clubName) {
+      shortScenes.push({id:"dialogue-new-dressing-room-"+career.seasonNumber,priority:true,lines:[
+        {speaker:"Coéquipier",line:"Ta place est libre ici. Le vestiaire est bruyant, mais on s'y fait vite."},
+        {speaker:playerName,line:"Merci. Je préfère gagner ma place sur le terrain, pas avec les présentations."}
+      ]});
+    }
+    scenes.push(...shortScenes);
+
     const usedIds = new Set(career.dialogueHistory);
     let candidates = scenes.filter(scene => !usedIds.has(scene.id));
     if (!candidates.length) {
