@@ -7022,143 +7022,543 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Arcachon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC BASSIN D'ARCACHON"],
+      city: "Arcachon", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. BASSIN D'ARCACHON"],
       clubDetails: {
-        "FC BASSIN D'ARCACHON": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. BASSIN D'ARCACHON": {
+          officialName: "F.C. Bassin D'Arcachon",
+          city: "Arcachon",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 2 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 2 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-bassin-darcachon?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-bassin-darcachon?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          officialNationalLevelSource: "https://gironde.fff.fr/simple/les-clubs-girondins-en-championnat-national-2/", officialNationalLevelSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-bassin-darcachon?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-bassin-darcachon?saison=2026"
+        }
       }
     },
     {
-      city: "Artigues-près-Bordeaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ARTIGUES FOOTBALL CLUB HERITAGE"],
+      city: "Mérignac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. ECUREUILS MERIGNAC ARLAC"],
       clubDetails: {
-        "ARTIGUES FOOTBALL CLUB HERITAGE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. ECUREUILS MERIGNAC ARLAC": {
+          officialName: "F.C. Ecureuils Merignac Arlac",
+          city: "Mérignac",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 2 (équipe 2) / Régional 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 2 (équipe 2) / Régional 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-ecureuils-merignac-arlac?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-ecureuils-merignac-arlac?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          officialNationalLevelSource: "https://gironde.fff.fr/simple/les-clubs-girondins-en-championnat-national-2/", officialNationalLevelSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-ecureuils-merignac-arlac?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-ecureuils-merignac-arlac?saison=2026"
+        }
       }
     },
     {
-      city: "Bassens", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CMO BASSENS"],
+      city: "Bassens", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["C. MUNICIPAL OM. BASSENS"],
       clubDetails: {
-        "CMO BASSENS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "C. MUNICIPAL OM. BASSENS": {
+          officialName: "C. Municipal Om. Bassens",
+          city: "Bassens",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 1 (équipe 2) / Départemental 2 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 1 (équipe 2) / Départemental 2 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/c-municipal-om-bassens?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/c-municipal-om-bassens?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/c-municipal-om-bassens?saison=2026",
+          source: "https://thefootdata.com/en/clubs/c-municipal-om-bassens?saison=2026"
+        }
       }
     },
     {
-      city: "Cestas", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SAG CESTAS"],
+      city: "Cestas", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["S.A.G. CESTAS"],
       clubDetails: {
-        "SAG CESTAS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "S.A.G. CESTAS": {
+          officialName: "S.A.G. Cestas",
+          city: "Cestas",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 1 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 1 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/sa-g-cestas?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/sa-g-cestas?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          officialNationalLevelSource: "https://gironde.fff.fr/simple/les-clubs-girondins-en-championnat-national-2/", officialNationalLevelSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/sa-g-cestas?saison=2026",
+          source: "https://thefootdata.com/en/clubs/sa-g-cestas?saison=2026"
+        }
       }
     },
     {
-      city: "Coutras", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US COUTRAS"],
-      clubDetails: {
-        "US COUTRAS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Cubnezais", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Cubnezais", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
       clubs: ["FOOTBALL CLUB CUBNEZAIS"],
       clubDetails: {
-        "FOOTBALL CLUB CUBNEZAIS": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "FOOTBALL CLUB CUBNEZAIS": {
+          officialName: "Football Club Cubnezais",
+          city: "Cubnezais",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/football-club-cubnezais?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/football-club-cubnezais?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/football-club-cubnezais?saison=2026",
+          source: "https://thefootdata.com/en/clubs/football-club-cubnezais?saison=2026"
+        }
       }
     },
     {
-      city: "Gradignan", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC GRADIGNAN"],
+      city: "Gradignan", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. GRADIGNAN"],
       clubDetails: {
-        "FC GRADIGNAN": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. GRADIGNAN": {
+          officialName: "F.C. Gradignan",
+          city: "Gradignan",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1)",
+          locationSource: "https://thefootdata.com/en/clubs/f-c-gradignan?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/f-c-gradignan?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/f-c-gradignan?saison=2026",
+          source: "https://thefootdata.com/en/clubs/f-c-gradignan?saison=2026"
+        }
       }
     },
     {
-      city: "Langon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JEUNES DE LANGON"],
+      city: "Bruges", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["ENT.S. BRUGES"],
       clubDetails: {
-        "JEUNES DE LANGON": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "ENT.S. BRUGES": {
+          officialName: "Ent.S. Bruges",
+          city: "Bruges",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/ents-bruges?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ents-bruges?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/ents-bruges?saison=2026",
+          source: "https://thefootdata.com/en/clubs/ents-bruges?saison=2026"
+        }
       }
     },
     {
-      city: "La Brède", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["LA BREDE FC"],
+      city: "La Brède", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["LA BREDE F.C."],
       clubDetails: {
-        "LA BREDE FC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "LA BREDE F.C.": {
+          officialName: "La Brede F.C.",
+          city: "La Brède",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 1 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Régional 3 (équipe 2) / Départemental 1 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/la-brede-fc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/la-brede-fc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/la-brede-fc?saison=2026",
+          source: "https://thefootdata.com/en/clubs/la-brede-fc?saison=2026"
+        }
       }
     },
     {
-      city: "Le Pian-Médoc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC ARSAC LEPIAN MEDOC"],
+      city: "Le Pian-Médoc", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. ARSAC LEPIAN MEDOC"],
       clubDetails: {
-        "FC ARSAC LEPIAN MEDOC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. ARSAC LEPIAN MEDOC": {
+          officialName: "F.C. Arsac Lepian Medoc",
+          city: "Le Pian-Médoc",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-arsac-lepian-medoc?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-arsac-lepian-medoc?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-arsac-lepian-medoc?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-arsac-lepian-medoc?saison=2026"
+        }
       }
     },
     {
-      city: "Le Taillan-Médoc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AMS TAILLANAISE"],
+      city: "Le Taillan-Médoc", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["AM.S. TAILLANAISE"],
       clubDetails: {
-        "AMS TAILLANAISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "AM.S. TAILLANAISE": {
+          officialName: "Am.S. Taillanaise",
+          city: "Le Taillan-Médoc",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/ams-taillanaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ams-taillanaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/ams-taillanaise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/ams-taillanaise?saison=2026"
+        }
       }
     },
     {
-      city: "Le Teich", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JS TEICHOISE"],
+      city: "Le Teich", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["J.S. TEICHOISE"],
       clubDetails: {
-        "JS TEICHOISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "J.S. TEICHOISE": {
+          officialName: "J.S. Teichoise",
+          city: "Le Teich",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/js-teichoise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/js-teichoise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/js-teichoise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/js-teichoise?saison=2026"
+        }
       }
     },
     {
-      city: "Lège-Cap-Ferret", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US LEGE CAP FERRET"],
-      clubDetails: {
-        "US LEGE CAP FERRET": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Libourne", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Libourne", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
       clubs: ["LIBOURNE FOOTBALL ASSOCIATION 2024"],
       clubDetails: {
-        "LIBOURNE FOOTBALL ASSOCIATION 2024": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "LIBOURNE FOOTBALL ASSOCIATION 2024": {
+          officialName: "Libourne Football Association 2024",
+          city: "Libourne",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/libourne-football-association-2024?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/libourne-football-association-2024?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/libourne-football-association-2024?saison=2026",
+          source: "https://thefootdata.com/en/clubs/libourne-football-association-2024?saison=2026"
+        }
       }
     },
     {
-      city: "Lormont", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US LORMONT"],
+      city: "Pessac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. PESSAC ALOUETTE"],
       clubDetails: {
-        "US LORMONT": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. PESSAC ALOUETTE": {
+          officialName: "F.C. Pessac Alouette",
+          city: "Pessac",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/f-c-pessac-alouette?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/f-c-pessac-alouette?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/f-c-pessac-alouette?saison=2026",
+          source: "https://thefootdata.com/en/clubs/f-c-pessac-alouette?saison=2026"
+        }
       }
     },
     {
-      city: "Pessac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ST PESSACAIS UC"],
+      city: "Saint-André-de-Cubzac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. ST ANDRE CUBZAC"],
       clubDetails: {
-        "ST PESSACAIS UC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. ST ANDRE CUBZAC": {
+          officialName: "F.C. St Andre Cubzac",
+          city: "Saint-André-de-Cubzac",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-st-andre-cubzac?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-st-andre-cubzac?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-st-andre-cubzac?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-st-andre-cubzac?saison=2026"
+        }
       }
     },
     {
-      city: "Saint-André-de-Cubzac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC ST ANDRE CUBZAC"],
+      city: "Saint-Médard-en-Jalles", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["F.C. DE ST MEDARD EN JALLES"],
       clubDetails: {
-        "FC ST ANDRE CUBZAC": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "F.C. DE ST MEDARD EN JALLES": {
+          officialName: "F.C. De St Medard En Jalles",
+          city: "Saint-Médard-en-Jalles",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Régional 3 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Régional 3 (équipe 2) / Départemental 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-de-st-medard-en-jalles?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-st-medard-en-jalles?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-de-st-medard-en-jalles?saison=2026",
+          source: "https://thefootdata.com/en/clubs/fc-de-st-medard-en-jalles?saison=2026"
+        }
       }
     },
     {
-      city: "Saint-Denis-de-Pile", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US ST DENIS DE PILE"],
-      clubDetails: {
-        "US ST DENIS DE PILE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Saint-Médard-en-Jalles", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC DE ST MEDARD EN JALLES"],
-      clubDetails: {
-        "FC DE ST MEDARD EN JALLES": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
-      }
-    },
-    {
-      city: "Villenave-d'Ornon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Villenave-d'Ornon", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
       clubs: ["J. VILLENAVAISE"],
       clubDetails: {
-        "J. VILLENAVAISE": { minAge: 11, maxAge: 13, youthCompetition: "Brassage U13 Niveau 1 · 2026-2027", source: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/ce2db37b9432327e925042c20a23914a.pdf" }
+        "J. VILLENAVAISE": {
+          officialName: "J. Villenavaise",
+          city: "Villenave-d'Ornon",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 1 (équipe 1) / Régional 2 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 1 (équipe 1) / Régional 2 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/j-villenavaise?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/j-villenavaise?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/j-villenavaise?saison=2026",
+          source: "https://thefootdata.com/en/clubs/j-villenavaise?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Coutras", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["U.S. COUTRAS"],
+      clubDetails: {
+        "U.S. COUTRAS": {
+          officialName: "U.S. Coutras",
+          city: "Coutras",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/us-coutras?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-coutras?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/us-coutras?saison=2026",
+          source: "https://thefootdata.com/en/clubs/us-coutras?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Lège-Cap-Ferret", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["U.S. LEGE CAP FERRET"],
+      clubDetails: {
+        "U.S. LEGE CAP FERRET": {
+          officialName: "U.S. Lege Cap Ferret",
+          city: "Lège-Cap-Ferret",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 (équipe 1) / Régional 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "National 2 (équipe 1) / Régional 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/us-lege-cap-ferret?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-lege-cap-ferret?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          officialNationalLevelSource: "https://gironde.fff.fr/simple/les-clubs-girondins-en-championnat-national-2/", officialNationalLevelSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/us-lege-cap-ferret?saison=2026",
+          source: "https://thefootdata.com/en/clubs/us-lege-cap-ferret?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Lormont", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["U.S. LORMONT"],
+      clubDetails: {
+        "U.S. LORMONT": {
+          officialName: "U.S. Lormont",
+          city: "Lormont",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 2 (équipe 1) / Régional 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 2 (équipe 1) / Régional 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/us-lormont?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-lormont?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/us-lormont?saison=2026",
+          source: "https://thefootdata.com/en/clubs/us-lormont?saison=2026"
+        }
+      }
+    },
+    {
+      city: "Saint-Denis-de-Pile", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "33", clubsPrecision: "city",
+      clubs: ["U.S. ST DENIS DE PILE"],
+      clubDetails: {
+        "U.S. ST DENIS DE PILE": {
+          officialName: "U.S. St Denis De Pile",
+          city: "Saint-Denis-de-Pile",
+          districtGroup: "District de la Gironde",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/us-st-denis-de-pile?saison=2026",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-st-denis-de-pile?saison=2026",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://gironde.fff.fr/wp-content/uploads/sites/26/bsk-pdf-manager/c2d43de1271921aa0eb646970e900515.pdf",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/departement/33-gironde",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/us-st-denis-de-pile?saison=2026",
+          source: "https://thefootdata.com/en/clubs/us-st-denis-de-pile?saison=2026"
+        }
       }
     },
     {
