@@ -1,6 +1,6 @@
 # Département 27 — Eure : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026 ; contrôle du site publié réussi.**
 
 **Périmètre :** 20 associations distinctes de football à 11 avec équipes seniors engagées en 2026-2027, réparties dans 20 communes actuelles du département 27. Les clubs sont sélectionnés à partir des compétitions D1 et D2 du District de l'Eure ; les niveaux indiqués dans le tableau correspondent à l'équipe senior la mieux classée de chaque association, pas nécessairement à l'équipe présente en D1/D2.
 
@@ -60,10 +60,10 @@ Référentiel secondaire :
 - [x] Sources officielles du District et de la Ligue référencées séparément des sources secondaires.
 - [x] Anciennes bornes génériques U13 supprimées.
 - [x] Répertoire géographique aligné sur les 20 communes actuelles.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Test navigateur sur la branche réussi (workflow 988).
+- [x] Fusion dans `main` (PR #158, commit `1ce94909614283b9e54fe927eb4289981d26525a`).
+- [x] Tests navigateur sur `main` réussis (workflow 989).
+- [x] Déploiement GitHub Pages réussi (workflow 758).
+- [x] Test navigateur du site réellement publié réussi (workflow 621).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 27 validé, fusionné, déployé et vérifié sur le site publié.**
