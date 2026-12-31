@@ -529,13 +529,13 @@ const { chromium } = require("playwright");
         "FC Cheylarois","USPHC","US du Val d'Ay","Racing Club Malvinois","AS Vallée du Doux",
         "ES Boulieu les Annonay","FC Eyrieux Embroye","US Davézieux Vidalon","US Rochemaure",
         "Sporting Club Bourguésan","FC des Jeunes de Vinezac","FC Muzolais","FC Rhône Vallées",
-        "FC du Plateau Ardéchois","AS Berg Helvie","AS Cornas","FC Annonay"
+        "FC du Plateau Ardéchois","AS Berg Helvie","AS Cornas","FC Annonay","US Bas Vivarais"
       ];
       const expectedCities = [
         "Sarras","Aubenas","Veyras","Le Cheylard","Lalevade-d'Ardèche","Satillieu","Mauves",
         "Lamastre","Boulieu-lès-Annonay","Charmes-sur-Rhône","Davézieux","Rochemaure",
         "Bourg-Saint-Andéol","Vinezac","Saint-Jean-de-Muzols","La Voulte-sur-Rhône","Étables",
-        "Villeneuve-de-Berg","Cornas","Annonay"
+        "Villeneuve-de-Berg","Cornas","Annonay","Saint-Didier-sous-Aubenas"
       ];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
@@ -548,11 +548,14 @@ const { chromium } = require("playwright");
         city: location.clubDetails?.[name]?.city || location.city,
         location,
         details: location.clubDetails?.[name] || {}
-      }))).filter(club => expectedNames.includes(club.name));
+      })));
       const requiredCities = [...new Set(expectedCities)];
       const cityDirectory = window.cityDirectory?.France || [];
       return {
         count: clubs.length,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        locationCount: locations.length,
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
         uniqueCount: new Set(clubs.map(club => club.name)).size,
         missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
@@ -569,14 +572,17 @@ const { chromium } = require("playwright");
         untaggedLocations: clubs.filter(club => club.location.departmentNumber !== "07").map(club => club.name)
       };
     });
-    if (ardecheTwentyClubCoverage.count !== 20 ||
-        ardecheTwentyClubCoverage.uniqueCount !== 20 ||
+    if (ardecheTwentyClubCoverage.count !== 21 ||
+        ardecheTwentyClubCoverage.uniqueCount !== 21 ||
+        ardecheTwentyClubCoverage.uniqueCities !== 21 ||
+        ardecheTwentyClubCoverage.locationCount !== 21 ||
+        ardecheTwentyClubCoverage.unexpected.length ||
         ardecheTwentyClubCoverage.missing.length ||
         ardecheTwentyClubCoverage.wrongCity.length ||
         ardecheTwentyClubCoverage.missingEvidence.length ||
         ardecheTwentyClubCoverage.missingCityDirectory.length ||
         ardecheTwentyClubCoverage.untaggedLocations.length) {
-      throw new Error("L'Ardèche doit proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
+      throw new Error("L'Ardèche doit proposer les 20 clubs principaux et US Bas Vivarais, correctement localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
     }
 
     const ardennesTwentyClubCoverage = await page.evaluate(() => {
