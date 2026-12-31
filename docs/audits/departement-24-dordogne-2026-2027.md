@@ -1,6 +1,7 @@
 # Département 24 — Dordogne : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR de données :** [#150](https://github.com/daiakdidid/football-career/pull/150), fusionnée dans `main` (commit `c4bd9a48c1b628c77a0e5387e7abc7046b5cb1c0`).
 
 **Périmètre :** 20 associations de football distinctes dans 19 communes. Deux clubs différents sont implantés à Bergerac : Bergerac Périgord FC et U.S. La Catte. Ils disposent de fiches et numéros d'affiliation distincts et sont engagés séparément en Régional 3 en 2026-2027.
 
@@ -57,10 +58,10 @@ Les deux clubs de Bergerac sont conservés comme deux associations distinctes, a
 - [x] Périgueux Foot replacé à Périgueux d'après son adresse et sa fiche club.
 - [x] Sources officielles du District et fiches individuelles de compétition 2026-2027 enregistrées.
 - [x] Suppression des bornes d'âge U13 génériques non justifiées.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Test navigateur sur la branche réussi (run 53029952756).
+- [x] Fusion dans `main` (PR #150).
+- [x] Tests navigateur sur `main` réussis (run 53030053052).
+- [x] Déploiement GitHub Pages réussi (run 53030053091).
+- [x] Test navigateur du site réellement publié réussi (run 53030098321).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 24 validé, fusionné, déployé et vérifié sur le site publié.**
