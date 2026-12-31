@@ -281,6 +281,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bessières",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Beuzeville",
       "region": "Eure",
       "country": "France"
@@ -293,6 +298,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Biguglia",
       "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
+      "city": "Blagnac",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -491,6 +501,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Carbonne",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Carcassonne",
       "region": "Aude",
       "country": "France"
@@ -511,6 +526,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Castanet-Tolosan",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Castelnaudary",
       "region": "Aude",
       "country": "France"
@@ -523,6 +543,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Cauro",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Cazères",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -651,6 +676,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Colomiers",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Concarneau",
       "region": "Finistère",
       "country": "France"
@@ -703,6 +733,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Créteil",
       "region": "Val-de-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Cugnaux",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -871,6 +906,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Fenouillet",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Fleury-Mérogis",
       "region": "Essonne",
       "country": "France"
@@ -878,6 +918,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Fleury-sur-Andelle",
       "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Fonsorbes",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -923,6 +968,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Frasne",
       "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Fronton",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
+      "city": "Frouzins",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -1118,6 +1173,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "La Souterraine",
       "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Labège",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -1611,6 +1671,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Muret",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Mussidan",
       "region": "Nouvelle-Aquitaine",
       "country": "France"
@@ -1766,6 +1831,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Pibrac",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Pierrefitte-sur-Seine",
       "region": "Seine-Saint-Denis",
       "country": "France"
@@ -1778,6 +1848,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pietrosella",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Pinsaguel",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
+      "city": "Plaisance-du-Touch",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -1896,6 +1976,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Portet-sur-Garonne",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Porto-Vecchio",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -1963,6 +2048,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Réquista",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Revel",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
@@ -2481,6 +2571,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Tournefeuille",
+      "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
       "city": "Tours",
       "region": "Indre-et-Loire",
       "country": "France"
@@ -2683,6 +2778,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Villemoustaussou",
       "region": "Aude",
+      "country": "France"
+    },
+    {
+      "city": "Villemur-sur-Tarn",
+      "region": "Haute-Garonne",
       "country": "France"
     },
     {
