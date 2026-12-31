@@ -3530,108 +3530,143 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Gouzon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Groupement Foot Géné 23"],
+      city: "Aubusson", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["EF Aubussonnais"],
       clubDetails: {
-        "Groupement Foot Géné 23": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+        "EF Aubussonnais": { officialName: "EF Aubussonnais", city: "Aubusson", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
       }
     },
     {
-      city: "Guéret", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Guérétoise"],
+      city: "Auzances", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["US Auzances"],
       clubDetails: {
-        "ES Guérétoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+        "US Auzances": { officialName: "US Auzances", city: "Auzances", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
       }
     },
     {
-      city: "Auzances", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Entente Auzances-Mainsat"],
-      clubDetails: {
-        "Entente Auzances-Mainsat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Sulpice-le-Guérétois", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Saint-Sulpice-le-Guérétois"],
-      clubDetails: {
-        "AS Saint-Sulpice-le-Guérétois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Aubusson", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Pôle Sud Creuse GJ"],
-      clubDetails: {
-        "Pôle Sud Creuse GJ": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Dun-le-Palestel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Dun-Naillat"],
-      clubDetails: {
-        "ES Dun-Naillat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "La Souterraine", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ESM La Souterraine"],
-      clubDetails: {
-        "ESM La Souterraine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Bourganeuf", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US des Clubs de Bourganeuf"],
-      clubDetails: {
-        "US des Clubs de Bourganeuf": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
-      }
-    },
-    {
-      city: "Bénévent-l'Abbaye", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Bénévent-l'Abbaye", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
       clubs: ["ES Bénévent-Marsac"],
       clubDetails: {
-        "ES Bénévent-Marsac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
+        "ES Bénévent-Marsac": { officialName: "ES Bénévent-Marsac", city: "Bénévent-l'Abbaye", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
       }
     },
     {
-      city: "Sainte-Feyre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Rapid FC Sainte-Feyre"],
+      city: "Boussac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["CS Boussac"],
       clubDetails: {
-        "Rapid FC Sainte-Feyre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
+        "CS Boussac": { officialName: "CS Boussac", city: "Boussac", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
       }
     },
     {
-      city: "Boussac-Bourg", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Nord Est Creuse"],
+      city: "Bussière-Dunoise", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["AS Bussière-Dunoise"],
       clubDetails: {
-        "AS Nord Est Creuse": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
+        "AS Bussière-Dunoise": { officialName: "AS Bussière-Dunoise", city: "Bussière-Dunoise", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
       }
     },
     {
-      city: "Chambon-sur-Voueize", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Espoirs Combrailles"],
+      city: "Chambon-sur-Voueize", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["JS Chambonnaise"],
       clubDetails: {
-        "GJ Espoirs Combrailles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+        "JS Chambonnaise": { officialName: "JS Chambonnaise", city: "Chambon-sur-Voueize", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
       }
     },
     {
-      city: "Bellegarde-en-Marche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Foyer Rural de Bellegarde"],
+      city: "Chénérailles", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["CO Chénérailles"],
       clubDetails: {
-        "Foyer Rural de Bellegarde": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+        "CO Chénérailles": { officialName: "CO Chénérailles", city: "Chénérailles", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 B 2026-2027", seniorCompetition: "D2 B 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf" }
       }
     },
     {
-      city: "Vallière", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Vallière"],
+      city: "Dun-le-Palestel", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["ES Dun-Naillat"],
       clubDetails: {
-        "US Vallière": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+        "ES Dun-Naillat": { officialName: "ES Dun-Naillat", city: "Dun-le-Palestel", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
       }
     },
     {
-      city: "Saint-Fiel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Évaux-les-Bains", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["ES Évaux-Budelière"],
+      clubDetails: {
+        "ES Évaux-Budelière": { officialName: "ES Évaux-Budelière", city: "Évaux-les-Bains", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
+      }
+    },
+    {
+      city: "Gouzon", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["Avenir Gouzon"],
+      clubDetails: {
+        "Avenir Gouzon": { officialName: "Avenir Gouzon", city: "Gouzon", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
+      }
+    },
+    {
+      city: "Guéret", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["FC Guéret"],
+      clubDetails: {
+        "FC Guéret": { officialName: "FC Guéret", city: "Guéret", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
+      }
+    },
+    {
+      city: "La Souterraine", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["ESM La Souterraine"],
+      clubDetails: {
+        "ESM La Souterraine": { officialName: "ESM La Souterraine", city: "La Souterraine", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
+      }
+    },
+    {
+      city: "Mérinchal", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["Mérinchal USS"],
+      clubDetails: {
+        "Mérinchal USS": { officialName: "Mérinchal USS", city: "Mérinchal", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
+      }
+    },
+    {
+      city: "Peyrat-la-Nonière", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["CA Peyrat-la-Nonière"],
+      clubDetails: {
+        "CA Peyrat-la-Nonière": { officialName: "CA Peyrat-la-Nonière", city: "Peyrat-la-Nonière", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
+      }
+    },
+    {
+      city: "Saint-Agnant-de-Versillat", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["US Versillacoise"],
+      clubDetails: {
+        "US Versillacoise": { officialName: "US Versillacoise", city: "Saint-Agnant-de-Versillat", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D1 2026-2027", seniorCompetition: "D1 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf" }
+      }
+    },
+    {
+      city: "Saint-Fiel", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
       clubs: ["US Saint-Fiel"],
       clubDetails: {
-        "US Saint-Fiel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+        "US Saint-Fiel": { officialName: "US Saint-Fiel", city: "Saint-Fiel", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
+      }
+    },
+    {
+      city: "Saint-Sébastien", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["AS Saint-Sébastien-Azérables"],
+      clubDetails: {
+        "AS Saint-Sébastien-Azérables": { officialName: "AS Saint-Sébastien-Azérables", city: "Saint-Sébastien", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
+      }
+    },
+    {
+      city: "Saint-Silvain-Montaigut", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["ES Saint-Silvain-Montaigut"],
+      clubDetails: {
+        "ES Saint-Silvain-Montaigut": { officialName: "ES Saint-Silvain-Montaigut", city: "Saint-Silvain-Montaigut", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 B 2026-2027", seniorCompetition: "D2 B 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf" }
+      }
+    },
+    {
+      city: "Sainte-Feyre", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["FC Sainte-Feyre Rapid"],
+      clubDetails: {
+        "FC Sainte-Feyre Rapid": { officialName: "FC Sainte-Feyre Rapid", city: "Sainte-Feyre", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 B 2026-2027", seniorCompetition: "D2 B 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf" }
+      }
+    },
+    {
+      city: "Sardent", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
+      clubs: ["SC Sardentais"],
+      clubDetails: {
+        "SC Sardentais": { officialName: "SC Sardentais", city: "Sardent", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 B 2026-2027", seniorCompetition: "D2 B 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf" }
       }
     },
     {
