@@ -3040,7 +3040,108 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Nord",
       "country": "France"
     }
-,\n    {\n      "city": "Laon",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "La Capelle",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Marle",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Montcornet",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Guignicourt",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Corbeny",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Buire",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Athies-sous-Laon",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Bohain-en-Vermandois",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Saint-Quentin",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Moy-de-l'Aisne",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Brissy-Hamégicourt",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Charmes",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Itancourt",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Ribemont",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Coucy-le-Château-Auffrique",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Chauny",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Chavignon",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Belleu",\n      "region": "Aisne",\n      "country": "France"\n    },\n    {\n      "city": "Braine",\n      "region": "Aisne",\n      "country": "France"\n    }\n  ],
+,
+    {
+      "city": "Laon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "La Capelle",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Marle",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Montcornet",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Guignicourt",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Corbeny",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Buire",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Athies-sous-Laon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Bohain-en-Vermandois",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Quentin",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Moy-de-l'Aisne",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Brissy-Hamégicourt",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Charmes",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Itancourt",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Ribemont",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Coucy-le-Château-Auffrique",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Chauny",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Chavignon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Belleu",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Braine",
+      "region": "Aisne",
+      "country": "France"
+    }
+  ],
   "Angleterre": [
     {
       "city": "Abbey Wood",
