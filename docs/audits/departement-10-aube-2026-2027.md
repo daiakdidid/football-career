@@ -1,6 +1,6 @@
 # Département 10 — Aube : restauration et audit du vivier de 20 clubs 2026-2027
 
-**État : vivier de 20 clubs déjà fusionné et publié ; correctif des seuils d'âge en cours de validation.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
 **Contexte :** la PR #48 avait intégré 20 clubs dans l'Aube le 31 décembre 2026. La réorganisation ultérieure des données du Grand Est a supprimé ces entrées de `main`. Cette branche les restaure et corrige les erreurs d'implantation et de rattachement détectées lors du nouvel audit.
 
 ## Méthode et niveau de preuve
@@ -79,8 +79,11 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - [x] Les catégories jeunes non documentées ne bloquent pas arbitrairement l'accès au vivier.
 - [x] Seuls les seuils minimums documentés sont imposés : 6 ans pour RCS Chapelaine et FC Creney, 5 ans pour Torvilliers et JS Vaudoise, 13 ans pour FC Traînel, 18 ans pour AS Payns.
 - [x] Aucun maximum de 18 ans non vérifié ne bloque l'accès aux équipes seniors.
-- [x] Tests navigateur sur la branche concluants (Actions run 53009299900).
-- [x] Fusion dans `main` (PR #94, commit `ac74602c1f59f854f286c92a9e53cc99cf58b402`).
-- [x] Déploiement GitHub Pages réussi (Actions run 53009442165).\n- [x] Test navigateur du site réellement publié réussi (Actions run 53009497912).
+- [x] Tests navigateur sur la branche de restauration réussis (Actions run 53009853868).
+- [x] Vivier initial fusionné dans `main` (PR #95, commit `90f08a70f2e720ed4b8787b6af48da4d1023993b`).
+- [x] Correctif des seuils d'âge fusionné dans `main` (PR #97, commit `9a55ece27b896e54a0dfd330ead87fccc9f8b3e4`).
+- [x] Tests navigateur sur `main` réussis (Actions run 53010613304).
+- [x] Déploiement GitHub Pages réussi après le correctif (Actions run 53010613475).
+- [x] Test navigateur du site réellement publié réussi (Actions run 53010660861).
 
-**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : validé, intégré dans `main` et vérifié sur le site publié.****Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
