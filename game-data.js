@@ -2487,125 +2487,129 @@ window.FOOTBALL_GAME_DATA = {
       } }
     },
     {
-      city: "Saint-Yrieix-sur-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Saint-Yrieix-sur-Charente", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["AS St Yrieix 16"],
       clubDetails: {
-        "AS St Yrieix 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "AS St Yrieix 16": {"officialName":"AS St Yrieix 16","city":"Saint-Yrieix-sur-Charente","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
+
+
     {
-      city: "Linars", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Linars Nersac Fléac"],
-      clubDetails: {
-        "GJ Linars Nersac Fléac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Ambernac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ LAC 16"],
-      clubDetails: {
-        "GJ LAC 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "La Rochefoucauld", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "La Rochefoucauld", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["FC La Roche-Rivières"],
       clubDetails: {
-        "FC La Roche-Rivières": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "FC La Roche-Rivières": {"officialName":"FC La Roche-Rivières","city":"La Rochefoucauld","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Angoulême", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JS Angoulême Basseau","Angoulême Charente FC","JA Bel-Air","CS Angoulême Leroy"],
+      city: "Angoulême", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
+      clubs: ["JS Angoulême Basseau", "JA Bel-Air", "CS Angoulême Leroy"],
       clubDetails: {
-        "JS Angoulême Basseau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
-        "Angoulême Charente FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
-        "JA Bel-Air": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" },
-        "CS Angoulême Leroy": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "JS Angoulême Basseau": {"officialName":"JS Angoulême Basseau","city":"Angoulême","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"},
+        "JA Bel-Air": {"officialName":"JA Bel-Air","city":"Angoulême","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"},
+        "CS Angoulême Leroy": {"officialName":"CS Angoulême Leroy","city":"Angoulême","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Jarnac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Jarnac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["Jarnac Sports"],
       clubDetails: {
-        "Jarnac Sports": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "Jarnac Sports": {"officialName":"Jarnac Sports","city":"Jarnac","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Ruelle-sur-Touvre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Ruelle-sur-Touvre", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["OFC Ruelle"],
       clubDetails: {
-        "OFC Ruelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "OFC Ruelle": {"officialName":"OFC Ruelle","city":"Ruelle-sur-Touvre","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Châteaubernard", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Châteaubernard", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["UA Cognac Football"],
       clubDetails: {
-        "UA Cognac Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "UA Cognac Football": {"officialName":"UA Cognac Football","city":"Châteaubernard","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
+
     {
-      city: "Claix", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ M2CR"],
+      city: "Soyaux", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
+      clubs: ["Angoulême Charente FC", "AS Soyaux"],
       clubDetails: {
-        "GJ M2CR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "Angoulême Charente FC": {"officialName":"Angoulême Charente FC","city":"Soyaux","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"},
+        "AS Soyaux": {"officialName":"AS Soyaux","city":"Soyaux","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Soyaux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Soyaux"],
-      clubDetails: {
-        "AS Soyaux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Mornac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Mornac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["ES Mornac"],
       clubDetails: {
-        "ES Mornac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "ES Mornac": {"officialName":"ES Mornac","city":"Mornac","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
+
     {
-      city: "Bouëx", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Entente Bouëx / EJPP"],
-      clubDetails: {
-        "Entente Bouëx / EJPP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
-      }
-    },
-    {
-      city: "Aigre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Aigre", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["AS Aigre"],
       clubDetails: {
-        "AS Aigre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
+        "AS Aigre": {"officialName":"AS Aigre","city":"Aigre","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf"}
       }
     },
     {
-      city: "Ruffec", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Ruffec", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["Stade Ruffécois"],
       clubDetails: {
-        "Stade Ruffécois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
+        "Stade Ruffécois": {"officialName":"Stade Ruffécois","city":"Ruffec","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf"}
       }
     },
     {
-      city: "Montmoreau", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Montmoreau", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["AJ Montmoreau"],
       clubDetails: {
-        "AJ Montmoreau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "AJ Montmoreau": {"officialName":"AJ Montmoreau","city":"Montmoreau","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Saint-Brice", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Saint-Brice", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["AL St-Brice 16"],
       clubDetails: {
-        "AL St-Brice 16": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "AL St-Brice 16": {"officialName":"AL St-Brice 16","city":"Saint-Brice","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
       }
     },
     {
-      city: "Saint-Michel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Saint-Michel", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
       clubs: ["CS Saint-Michel"],
       clubDetails: {
-        "CS Saint-Michel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "CS Saint-Michel": {"officialName":"CS Saint-Michel","city":"Saint-Michel","districtGroup":"District de la Charente","activity2026_27":"Équipe U13 engagée en championnat départemental U13 2026-2027 ; niveau exact selon la poule.","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","currentActivitySourceType":"official","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf","sourceType":"official","officialCompetitionSource":"https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf"}
+      }
+    },
+    {
+      city: "Abzac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
+      clubs: ["US Abzac"],
+      clubDetails: {
+        "US Abzac": {"officialName":"US Abzac","city":"Abzac","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors 1 et 2 : Départemental 3 et Départemental 4 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-dabzac","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/us-dabzac","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/us-dabzac"}
+      }
+    },
+    {
+      city: "Exideuil", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
+      clubs: ["JS Exideuil"],
+      clubDetails: {
+        "JS Exideuil": {"officialName":"JS Exideuil","city":"Exideuil","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors : Départemental 3 et Départemental 4 ; troisième équipe également recensée (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil"}
+      }
+    },
+    {
+      city: "Etagnac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
+      clubs: ["US Etagnac"],
+      clubDetails: {
+        "US Etagnac": {"officialName":"US Etagnac","city":"Etagnac","districtGroup":"District de la Charente","activity2026_27":"Équipe senior 1 en Départemental 3 ; deuxième équipe engagée en Critérium à 7 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-etagnac","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/us-etagnac","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/us-etagnac"}
+      }
+    },
+    {
+      city: "Agris", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "16", clubsPrecision: "city",
+      clubs: ["SC Agris"],
+      clubDetails: {
+        "SC Agris": {"officialName":"SC Agris","city":"Agris","districtGroup":"District de la Charente","activity2026_27":"Équipes seniors D3 et D4 ; féminines à 8 ; jeunes U17, U15 et U13 (2026-2027).","locationSource":"https://thefootdata.com/en/districts/charente","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/sporting-club-agris","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente","source":"https://thefootdata.com/en/clubs/sporting-club-agris","sourceType":"secondary","officialCompetitionSource":"https://foot16.fff.fr/simple/page/14/","clubProfileSource":"https://thefootdata.com/en/clubs/sporting-club-agris"}
       }
     },
     {

@@ -1,0 +1,78 @@
+# Département 16 — Charente : audit de 20 clubs autonomes 2026-2027
+
+**État : tests navigateur de branche réussis ; fusion, déploiement et vérification publique restent à effectuer.**
+
+## Méthode et périmètre
+
+Le vivier retient **20 clubs autonomes dans 17 communes**. Les groupements de jeunes et ententes ne sont pas comptés comme clubs distincts. Les quatre entrées précédemment présentées comme clubs autonomes alors qu'elles correspondent à des structures collectives (GJ Linars/Nersac/Fléac, GJ LAC 16, GJ M2CR et l'entente Bouëx/EJPP) sont retirées du vivier.
+
+Les 16 clubs autonomes conservés de la première sélection sont attestés dans les compétitions U13 départementales 2026-2027. Leur présence en U13 prouve une activité jeune, mais pas un effectif senior. Quatre clubs supplémentaires sont retenus à partir de la liste officielle des formations fanion en D3 2026-2027 et de leurs fiches individuelles secondaires.
+
+Aucune limite d'âge artificielle n'est ajoutée à partir d'une simple présence en U13. Les catégories décrivent l'activité observée et ne ferment pas l'accès aux autres âges dans le moteur de carrière.
+
+## Vivier retenu
+
+| Club intégré | Commune de référence | Activité 2026-2027 attestée |
+|---|---|---|
+| AS St Yrieix 16 | Saint-Yrieix-sur-Charente | U13 départemental |
+| FC La Roche-Rivières | La Rochefoucauld | U13 départemental |
+| JS Angoulême Basseau | Angoulême | U13 départemental |
+| JA Bel-Air | Angoulême | U13 départemental |
+| CS Angoulême Leroy | Angoulême | U13 départemental |
+| Angoulême Charente FC | Soyaux | U13 départemental |
+| AS Soyaux | Soyaux | U13 départemental |
+| Jarnac Sports | Jarnac | U13 départemental |
+| OFC Ruelle | Ruelle-sur-Touvre | U13 départemental |
+| UA Cognac Football | Châteaubernard | U13 départemental |
+| ES Mornac | Mornac | U13 départemental |
+| AS Aigre | Aigre | U13 départemental |
+| Stade Ruffécois | Ruffec | U13 départemental |
+| AJ Montmoreau | Montmoreau | U13 départemental |
+| AL St-Brice 16 | Saint-Brice | U13 départemental |
+| CS Saint-Michel | Saint-Michel | U13 départemental |
+| US Abzac | Abzac | Seniors D3 et D4 |
+| JS Exideuil | Exideuil | Seniors D3 et D4 |
+| US Etagnac | Étagnac | Seniors D3 et Critérium à 7 |
+| SC Agris | Agris | Seniors D3 et D4, féminines et jeunes |
+
+**Bilan géographique :** 20 clubs distincts dans 17 communes. Angoulême et Soyaux accueillent plusieurs clubs distincts. Les 17 communes sont enregistrées dans le répertoire des villes, dont les quatre nouvelles entrées Abzac, Agris, Étagnac et Exideuil.
+
+## Sources officielles
+
+1. **District de Football de la Charente — bilan U13** (18 juillet 2026) : confirme l'organisation et l'activité des compétitions U13 départementales.  
+   https://foot16.fff.fr/simple/bilan-chez-les-jeunes-u13/
+
+2. **District de Football de la Charente — D3, formations fanion** (18 août 2026) : cite explicitement US Abzac, JS Exideuil, US Étagnac et SC Agris parmi les formations fanion engagées en D3.  
+   https://foot16.fff.fr/simple/page/14/
+
+3. **District de Football de la Charente — publication officielle des poules seniors 2026-2027** (13 août 2026).  
+   https://foot16.fff.fr/simple/publication-officielle-des-poules/
+
+4. **Règlement officiel U13 2026-2027**, annexe sur les équipes engagées et l'organisation des niveaux.  
+   https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/d13175a7f3d095ca9d1497c6a5512803.pdf#page=7
+
+## Sources secondaires et contrôle d'implantation
+
+Le répertoire TheFootData du District de la Charente présente 116 clubs, dont 114 engagés cette saison ou la précédente, et associe chaque club à une commune. Il sert à vérifier les noms et implantations ; il est explicitement traité comme source secondaire, non comme source officielle FFF.  
+https://thefootdata.com/en/districts/charente
+
+Fiches individuelles consultées pour les quatre clubs ajoutés :
+- US Abzac : https://thefootdata.com/en/clubs/us-dabzac
+- JS Exideuil : https://thefootdata.com/en/clubs/jeunesse-sportive-dexideuil
+- US Étagnac : https://thefootdata.com/en/clubs/us-etagnac
+- SC Agris : https://thefootdata.com/en/clubs/sporting-club-agris
+
+## Contrôles de validation
+
+- [x] 20 noms de clubs distincts et autonomes.
+- [x] 17 communes de référence ; aucun groupement/entente compté comme club autonome.
+- [x] 16 engagements U13 issus des sources officielles départementales.
+- [x] 4 clubs seniors D3 confirmés par la publication du District et recoupés par des fiches individuelles secondaires.
+- [x] Sources officielles et secondaires distinguées.
+- [x] Aucune limite d'âge inférée de la seule présence en U13.
+- [x] Tests navigateur sur la branche réussis (run 53017750886 ; couverture Charente explicitement confirmée dans les logs).
+- [x] Relecture finale du diff et validation des contrôles.
+- [ ] Fusion dans main.
+- [ ] Déploiement GitHub Pages et test du site réellement publié.
+
+**Statut provisoire : données et audit intégrés sur la branche de travail ; aucune validation finale ni publication revendiquée à ce stade.**
