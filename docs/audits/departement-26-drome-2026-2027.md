@@ -70,9 +70,9 @@ Source secondaire de recoupement :
 - [x] Suppression des bornes d'âge génériques non justifiées sur les entrées reprises.
 - [x] 6 communes ajoutées au répertoire géographique.
 - [x] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Fusion dans `main` (PR #157, commit `b0c789446d442f6af8c7ebb05f541cfc0bb2237f`).
+- [x] Tests navigateur sur `main` réussis (run `53032589447`).
+- [x] Déploiement GitHub Pages réussi (run `53032589358`).
+- [x] Test navigateur du site réellement publié réussi (run `53032638997`).
 
-**Statut final : test de branche réussi ; fusion et vérification de la publication encore en attente.**
+**Statut final : validé, fusionné dans main, déployé et vérifié sur le site publié.**
