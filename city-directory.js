@@ -3576,7 +3576,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Machault",
+      "city": "Prix-lès-Mézières",
       "region": "Ardennes",
       "country": "France"
     },
