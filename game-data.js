@@ -528,7 +528,7 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["AS de Football Tallard", "Académie Futsal 05"],
       clubDetails: {
         "AS de Football Tallard": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 D2 et U18 District 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/a-s-de-football-tallard" },
-        "Académie Futsal 05": { minAge: 6, maxAge: 18, youthCompetition: "Futsal éducatif dès 3 ans ; pratique distincte du football à 11", source: "https://www.lasaulce.fr/fileadmin/user_upload/Accueil/Bulletin_municipaux/La_Saulce_16_pages_06-2023.pdf" }
+        "Académie Futsal 05": { minAge: 6, maxAge: 18, clubType: "futsal", activityNote: "Structure de futsal ; pratique distincte du football à 11.", youthCompetition: "Futsal éducatif dès 3 ans ; pratique distincte du football à 11", source: "https://www.lasaulce.fr/fileadmin/user_upload/Accueil/Bulletin_municipaux/La_Saulce_16_pages_06-2023.pdf" }
       }
     },
     {
@@ -567,7 +567,7 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["St Crepin Eygliers Sp.", "Groupement Feminin des Alpes"],
       clubDetails: {
         "St Crepin Eygliers Sp.": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · saison 2026-2027", source: "https://www.sportcorico.com/clubs/st-crepin-eygliers-sp" },
-        "Groupement Feminin des Alpes": { minAge: 13, maxAge: 18, youthCompetition: "U15 féminin Régional 1 et U18 féminin Départemental 1 · saison 2026-2027 ; groupement féminin", source: "https://thefootdata.com/clubs/groupement-feminin-des-alpes" }
+        "Groupement Feminin des Alpes": { minAge: 13, maxAge: 18, clubType: "women-youth-groupement", activityNote: "Groupement réservé au football féminin ; ne pas assimiler à une équipe masculine ou mixte.", youthCompetition: "U15 féminin Régional 1 et U18 féminin Départemental 1 · saison 2026-2027 ; groupement féminin", source: "https://thefootdata.com/clubs/groupement-feminin-des-alpes" }
       }
     },
     {
