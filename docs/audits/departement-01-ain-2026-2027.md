@@ -135,6 +135,8 @@ Le jeu enregistre séparément U14, U15, U16 et U18 pour le FBBP01. Cela permet 
 
 Le document « Coordonnées éducateurs 2026-2027 » recense les responsables déclarés pour les catégories U7, U9, U11 et U13. Il sert à identifier les groupes d'âge pour lesquels un interlocuteur de catégorie est listé ; il ne prouve ni le nombre d'équipes engagées, ni les effectifs, ni les places disponibles.
 
+Le calendrier officiel Foot Réduit 2026-2027 fixe bien les dates des plateaux U7/U9/U11/U13, mais il s'agit d'un calendrier général : il ne donne pas, à lui seul, l'affectation de chaque club à chaque plateau. Source : https://ain.fff.fr/wp-content/uploads/sites/7/2026/05/Calendrier-26-27-Foot-Reduit.pdf. En conséquence, les contacts U7/U9/U11 restent des indices d'organisation et non des engagements nominatifs de chaque club.
+
 Le jeu distingue donc `youthContactGroups` (responsable déclaré) de `competitionEvidence` (équipe engagée ou rencontrée en compétition). Pour Essor Bresse Saône, aucune ligne U7 n'est listée : le club n'est pas proposé aux âges U6/U7 sur la seule base de ce document.
 
 
