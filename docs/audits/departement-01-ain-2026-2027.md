@@ -195,6 +195,8 @@ Dans le jeu, les catégories de `secondaryCompetitionEvidence` sont utilisées p
 | Valserhône Foot | U18 | https://monpetitclub.fr/clubs/valserhone-foot-163045/ |
 | AS Attignat | U15, U17, U18 | https://monpetitclub.fr/clubs/as-d-attignat-16115/ |
 
+**Contrôle des saisons précédentes :** pour Ambérieu FC, TheFootData classe l'équipe U20 dans les « anciennes équipes jusqu'en 2025-2026 ». Elle n'est donc pas intégrée comme U20 en 2026-2027 ; les catégories courantes retenues sont U18 PH2, U17 D1 et U15 D1.
+
 Les autres fiches n'ont pas de catégorie supplémentaire enregistrée à partir de ces référentiels secondaires. Une absence dans ce tableau ne signifie pas que le club n'a pas d'équipe ; elle signifie seulement que la catégorie n'a pas été établie par les pièces consultées.
 ## Référentiel officiel des âges — saison 2026-2027
 
