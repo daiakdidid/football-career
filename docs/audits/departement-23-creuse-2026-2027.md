@@ -16,10 +16,26 @@ Sources :
 - District de la Creuse, *Départemental 2 — Poule A 2026-2027* : https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf
 - District de la Creuse, *Départemental 2 — Poule B 2026-2027* : https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf
 - Mon Petit Club, répertoire du District de la Creuse (référentiel public FFF) : https://monpetitclub.fr/districts/district-de-la-creuse-45/
-- Mon Petit Club, fiche US Auzances : https://monpetitclub.fr/clubs/us-auzances-4245/
-- Mon Petit Club, fiche JS Chambonnaise : https://www.sportcorico.com/clubs/js-chambonnaise
-- Mon Petit Club, fiche ES Évaux-Budelière : https://monpetitclub.fr/clubs/es-evaux-budeliere-4478/
-- Mon Petit Club, fiche USC Bourganeuf (contrôle de recoupement territorial, non retenu dans le vivier final) : https://monpetitclub.fr/clubs/usc-bourganeuf-101041/
+- TheFootData, [U.S. Auzances](https://thefootdata.com/en/clubs/us-auzances).
+- TheFootData, [Av.S. De Gouzon](https://thefootdata.com/en/clubs/avs-de-gouzon).
+- TheFootData, [Am. S. De Bussiere Dunoise](https://thefootdata.com/en/clubs/am-s-de-bussiere-dunoise).
+- TheFootData, [C.A. Peyrat La Noniere](https://thefootdata.com/en/clubs/ca-peyrat-la-noniere).
+- TheFootData, [C.Om. Chenerailles](https://thefootdata.com/en/clubs/com-chenerailles).
+- TheFootData, [C.S. Boussac](https://thefootdata.com/en/clubs/cs-boussac).
+- TheFootData, [Ent.F. Aubussonnais](https://thefootdata.com/en/clubs/entf-aubussonnais).
+- TheFootData, [Ent.S. Benevent Marsac](https://thefootdata.com/en/clubs/ents-benevent-marsac).
+- TheFootData, [Ent.S. Dun-Naillat](https://thefootdata.com/en/clubs/ents-dun-naillat).
+- TheFootData, [Ent.S. Evaux Budeliere](https://thefootdata.com/en/clubs/ents-evaux-budeliere).
+- TheFootData, [Ent.S. Marchoise Noth/St Priest](https://thefootdata.com/en/clubs/ents-marchoise-noth-st-priest).
+- TheFootData, [FC Guéret](https://thefootdata.com/en/clubs/fc-gueret).
+- TheFootData, [Rapid F.C. Ste Feyre](https://thefootdata.com/en/clubs/rapid-fc-ste-feyre).
+- TheFootData, [J.S. Chambonnaise](https://thefootdata.com/en/clubs/js-chambonnaise).
+- TheFootData, [U. Stes S. Merinchal](https://thefootdata.com/en/clubs/u-stes-s-merinchal).
+- TheFootData, [S.C. Sardentais](https://thefootdata.com/en/clubs/sc-sardentais).
+- TheFootData, [Ent.St Sylvain Gartempe Montaigu](https://thefootdata.com/en/clubs/entst-sylvain-gartempe-montaigu).
+- TheFootData, [A.S. St Sebastien-Azerables](https://thefootdata.com/en/clubs/as-st-sebastien-azerables).
+- TheFootData, [U.S. St Fiel](https://thefootdata.com/en/clubs/us-st-fiel).
+- TheFootData, [U.S. Versillacoise](https://thefootdata.com/en/clubs/us-versillacoise).
 
 ## Les 20 clubs retenus
 
