@@ -1,6 +1,6 @@
 # Département 13 — Bouches-du-Rhône : audit de 20 clubs 2026-2027
 
-**État : audit et intégration sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Méthode et preuves
 
@@ -77,10 +77,10 @@ Les niveaux seniors sont documentés séparément des catégories jeunes. Plusie
 - [x] Niveaux seniors masculins distingués des équipes féminines et jeunes ; les clubs sans senior masculin listé ne reçoivent pas de limite d'âge inventée.
 - [x] Les anciennes fiches U13 et les seuils génériques de 11 à 13 ans sont remplacés.
 - [x] Le répertoire des villes est aligné sur les 19 communes.
-- [ ] Tests navigateur sur la branche réussis.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Tests navigateur sur la branche réussis (PR #109, run 53014451842).
+- [x] Fusion dans `main` (PR #109, commit `62d0d81c2394e3f5cd96c100ad1b8e02ca097fdf`).
+- [x] Tests navigateur sur `main` réussis (run 53014755743).
+- [x] Déploiement GitHub Pages réussi (run 53014755709).
+- [x] Test navigateur du site réellement publié réussi (run 53014797045).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 13 validé, fusionné, déployé et vérifié sur le site publié.**
