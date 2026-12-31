@@ -5683,11 +5683,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuni",
       "region": "Caserta",
       "country": "Italie"
-    },
-    {
-      "city": "Saint-Donat-sur-l'Herbasse",
-      "region": "Drôme",
-      "country": "France"
     }
   ],
   "Allemagne": [
