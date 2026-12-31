@@ -3811,19 +3811,57 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Audincourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Audincourt", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["AS AUDINCOURT"],
       clubDetails: {
-        "AS AUDINCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "AS AUDINCOURT": {
+            "officialName": "A.S. Audincourt",
+            "city": "Audincourt",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipe 2 Régional 3 ; équipe 3 Départemental 4, saison 2026-2027.",
+            "seniorCompetition": "R2 / R3 / D4",
+            "affiliationNumber": "500553",
+            "locationSource": "https://thefootdata.com/en/clubs/as-audincourt",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-audincourt",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-audincourt",
+            "source": "https://thefootdata.com/en/clubs/as-audincourt",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
-      city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC BART"],
       clubDetails: {
-        "FC BART": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "FC BART": {
+            "officialName": "F.C. Bart",
+            "city": "Bart",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 1, saison 2026-2027.",
+            "seniorCompetition": "R3 / D1",
+            "affiliationNumber": "512165",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-bart",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-bart",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-bart",
+            "source": "https://thefootdata.com/en/clubs/fc-bart",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/b0e9fad89b2dfe3169577aef70951a5f.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
       city: "Besançon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["BESANÇON FOOTBALL", "RACING BESANÇON"],
@@ -3833,12 +3871,32 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Frasne", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Frasne", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["CS FRASNE"],
       clubDetails: {
-        "CS FRASNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "CS FRASNE": {
+            "officialName": "C.S. De Frasne",
+            "city": "Frasne",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 2 ; équipe 3 Départemental 4, saison 2026-2027.",
+            "seniorCompetition": "R3 / D2 / D4",
+            "affiliationNumber": "518455",
+            "locationSource": "https://thefootdata.com/en/clubs/cs-de-frasne",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/cs-de-frasne",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/cs-de-frasne",
+            "source": "https://thefootdata.com/en/clubs/cs-de-frasne",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
       city: "La Rivière-Drugeon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["US LAVERON"],
@@ -3847,19 +3905,59 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Levier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Levier", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["AS LEVIER"],
       clubDetails: {
-        "AS LEVIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "AS LEVIER": {
+            "officialName": "A.S. Levier",
+            "city": "Levier",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipes réserves Départemental 1 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R2 / D1 / D3",
+            "affiliationNumber": "506606",
+            "locationSource": "https://thefootdata.com/en/clubs/as-levier",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-levier",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-levier",
+            "source": "https://thefootdata.com/en/clubs/as-levier",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/b0e9fad89b2dfe3169577aef70951a5f.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
-      city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US LES ECORCES"],
       clubDetails: {
-        "US LES ECORCES": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "US LES ECORCES": {
+            "officialName": "U.S. Des Ecorces",
+            "city": "Les Écorces",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 2 ; équipe 3 Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R3 / D2 / D3",
+            "affiliationNumber": "521953",
+            "locationSource": "https://thefootdata.com/en/clubs/us-des-ecorces",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/us-des-ecorces",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/us-des-ecorces",
+            "source": "https://thefootdata.com/en/clubs/us-des-ecorces",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
       city: "Les Fins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["US LES FINS"],
@@ -3868,12 +3966,32 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Morteau", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Morteau", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC MORTEAU-MONTLEBON"],
       clubDetails: {
-        "FC MORTEAU-MONTLEBON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "FC MORTEAU-MONTLEBON": {
+            "officialName": "Fc Morteau-Montlebon",
+            "city": "Morteau",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 2 ; équipe 3 Départemental 2, saison 2026-2027.",
+            "seniorCompetition": "R1 / R2 / D2",
+            "affiliationNumber": "544980",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-morteau-montlebon",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-morteau-montlebon",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-morteau-montlebon",
+            "source": "https://thefootdata.com/en/clubs/fc-morteau-montlebon",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
       city: "Montbéliard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["FC SOCHAUX-MONTBÉLIARD"],
@@ -3882,19 +4000,77 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Ornans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Ornans", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["AS ORNANS"],
       clubDetails: {
-        "AS ORNANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "AS ORNANS": {
+            "officialName": "A.S. D'Ornans",
+            "city": "Ornans",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 3 ; équipe 3 Départemental 2, saison 2026-2027.",
+            "seniorCompetition": "R1 / R3 / D2",
+            "affiliationNumber": "506601",
+            "locationSource": "https://thefootdata.com/en/clubs/as-dornans",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-dornans",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-dornans",
+            "source": "https://thefootdata.com/en/clubs/as-dornans",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
-      city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
-      clubs: ["CA PONTARLIER"],
+      city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["CA PONTARLIER","TT PONTARLIER FC"],
       clubDetails: {
-        "CA PONTARLIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "CA PONTARLIER": {
+            "officialName": "C.A. De Pontarlier",
+            "city": "Pontarlier",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 National 2 ; équipe 2 Régional 1 ; équipe 3 Régional 3, saison 2026-2027.",
+            "seniorCompetition": "National 2 / R1 / R3",
+            "affiliationNumber": "500527",
+            "locationSource": "https://thefootdata.com/en/clubs/ca-de-pontarlier",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/ca-de-pontarlier",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/ca-de-pontarlier",
+            "source": "https://thefootdata.com/en/clubs/ca-de-pontarlier",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          },
+          "TT PONTARLIER FC": {
+            "officialName": "Tt Pontarlier Football Club",
+            "city": "Pontarlier",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipes seniors engagées en Départemental 2 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "D2 / D3",
+            "affiliationNumber": "546508",
+            "locationSource": "https://thefootdata.com/en/clubs/tt-pontarlier-football-club",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/tt-pontarlier-football-club",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/tt-pontarlier-football-club",
+            "source": "https://thefootdata.com/en/clubs/tt-pontarlier-football-club",
+            "youthCompetition": "U11 départemental recensé en 2026-2027."
+          }
+        }
+    }
     {
       city: "Pont-de-Roide-Vermondans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["US PONT-DE-ROIDE-VERMONDANS"],
@@ -3924,12 +4100,32 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Valdahon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      city: "Valdahon", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC VALDAHON-VERCEL"],
       clubDetails: {
-        "FC VALDAHON-VERCEL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
-      }
-    },
+          "FC VALDAHON-VERCEL": {
+            "officialName": "F.C. Valdahon Vercel",
+            "city": "Valdahon",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipe 2 Départemental 1 ; équipe 3 Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R2 / D1 / D3",
+            "affiliationNumber": "548380",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-valdahon-vercel",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-valdahon-vercel",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-valdahon-vercel",
+            "source": "https://thefootdata.com/en/clubs/fc-valdahon-vercel",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/b0e9fad89b2dfe3169577aef70951a5f.pdf",
+            "officialDistrictCalendarSourceType": "official",
+            "youthCompetition": "U13G · phase automne 2026-2027",
+            "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
+          }
+        }
+    }
     {
       city: "Villars-sous-Écot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS"],
@@ -5468,7 +5664,249 @@ window.FOOTBALL_GAME_DATA = {
       nearbyClubs: [
         { name: "FC Drouais", city: "Dreux", minAge: 5, maxAge: 18, youthCompetition: "Foot animation U6 à U9, puis équipes jeunes jusqu'aux seniors", reputation: 38, source: "https://fcdrouais.fr/" }
       ]
+    },
+    {
+      city: "Baume-les-Dames", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["AS BAUME-LES-DAMES"],
+      clubDetails: {
+          "AS BAUME-LES-DAMES": {
+            "officialName": "A.S. Baume Les Dames",
+            "city": "Baume-les-Dames",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipes réserves Départemental 2 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R2 / D2 / D3",
+            "affiliationNumber": "506592",
+            "locationSource": "https://thefootdata.com/en/clubs/as-baume-les-dames",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-baume-les-dames",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-baume-les-dames",
+            "source": "https://thefootdata.com/en/clubs/as-baume-les-dames",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official"
+          }
+        }
+    },
+    {
+      city: "Doubs", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["ET.S. DE DOUBS"],
+      clubDetails: {
+          "ET.S. DE DOUBS": {
+            "officialName": "Et.S. De Doubs",
+            "city": "Doubs",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipes réserves Départemental 2 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R3 / D2 / D3",
+            "affiliationNumber": "519818",
+            "locationSource": "https://thefootdata.com/en/clubs/ets-de-doubs",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/ets-de-doubs",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/ets-de-doubs",
+            "source": "https://thefootdata.com/en/clubs/ets-de-doubs",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official"
+          }
+        }
+    },
+    {
+      city: "Cluse-et-Mijoux", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["AS CHATEAU DE JOUX"],
+      clubDetails: {
+          "AS CHATEAU DE JOUX": {
+            "officialName": "A.S. Du Chateau De Joux",
+            "city": "Cluse-et-Mijoux",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 2, saison 2026-2027.",
+            "seniorCompetition": "R3 / D2",
+            "affiliationNumber": "540471",
+            "locationSource": "https://thefootdata.com/en/clubs/as-du-chateau-de-joux",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-du-chateau-de-joux",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-du-chateau-de-joux",
+            "source": "https://thefootdata.com/en/clubs/as-du-chateau-de-joux",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialDistrictCalendarSourceType": "official"
+          }
+        }
+    },
+    {
+      city: "Le Russey", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["FC LE RUSSEY"],
+      clubDetails: {
+          "FC LE RUSSEY": {
+            "officialName": "F.C. Le Russey",
+            "city": "Le Russey",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipes seniors engagées en Départemental 2 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "D2 / D3",
+            "affiliationNumber": "517997",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-le-russey",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-le-russey",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-le-russey",
+            "source": "https://thefootdata.com/en/clubs/fc-le-russey"
+          }
+        }
+    },
+    {
+      city: "Villers-le-Lac", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["SC VILLERS LE LAC"],
+      clubDetails: {
+          "SC VILLERS LE LAC": {
+            "officialName": "S.C. Villers Le Lac",
+            "city": "Villers-le-Lac",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe senior 1 engagée en Départemental 2 ; équipe 2 en Départemental 4, saison 2026-2027.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "500447",
+            "locationSource": "https://thefootdata.com/en/clubs/sc-villers-le-lac",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/sc-villers-le-lac",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/sc-villers-le-lac",
+            "source": "https://thefootdata.com/en/clubs/sc-villers-le-lac"
+          }
+        }
+    },
+    {
+      city: "Roches-lès-Blamont", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["FC AUTECHAUX-ROCHES"],
+      clubDetails: {
+          "FC AUTECHAUX-ROCHES": {
+            "officialName": "Fc Autechaux-Roches",
+            "city": "Roches-lès-Blamont",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipes seniors engagées en Départemental 2 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "D2 / D3",
+            "affiliationNumber": "520031",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-autechaux-roches",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-autechaux-roches",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-autechaux-roches",
+            "source": "https://thefootdata.com/en/clubs/fc-autechaux-roches"
+          }
+        }
+    },
+    {
+      city: "Les Fontenelles", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["US LES FONTENELLES"],
+      clubDetails: {
+          "US LES FONTENELLES": {
+            "officialName": "U.S. Les Fontenelles",
+            "city": "Les Fontenelles",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe senior 1 engagée en Départemental 2 ; équipe 2 recensée en Départemental 4, saison 2026-2027.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "534056",
+            "locationSource": "https://thefootdata.com/en/clubs/us-les-fontenelles",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/us-les-fontenelles",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/us-les-fontenelles",
+            "source": "https://thefootdata.com/en/clubs/us-les-fontenelles"
+          }
+        }
+    },
+    {
+      city: "Les Auxons", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["UNION FC"],
+      clubDetails: {
+          "UNION FC": {
+            "officialName": "Union Football Club",
+            "city": "Les Auxons",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipes réserves Départemental 1 et Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R3 / D1 / D3",
+            "affiliationNumber": "525287",
+            "locationSource": "https://thefootdata.com/en/clubs/union-football-club",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/union-football-club",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/union-football-club",
+            "source": "https://thefootdata.com/en/clubs/union-football-club",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/b0e9fad89b2dfe3169577aef70951a5f.pdf",
+            "officialDistrictCalendarSourceType": "official"
+          }
+        }
+    },
+    {
+      city: "Saône", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["AS SAONE-MAMIROLLE"],
+      clubDetails: {
+          "AS SAONE-MAMIROLLE": {
+            "officialName": "A.S. Saone Mamirolle",
+            "city": "Saône",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 3, saison 2026-2027.",
+            "seniorCompetition": "R3 / D3",
+            "affiliationNumber": "547543",
+            "locationSource": "https://thefootdata.com/en/clubs/as-saone-mamirolle",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/as-saone-mamirolle",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://thefootdata.com/en/clubs/as-saone-mamirolle",
+            "source": "https://thefootdata.com/en/clubs/as-saone-mamirolle",
+            "officialDistrictCalendarSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/51138fc0ddb5dbe6afc92c6f20d66d0d.pdf",
+            "officialDistrictCalendarSourceType": "official"
+          }
+        }
+    },
+    {
+      city: "Aubonne", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
+      clubs: ["ES LES FONGES 91"],
+      clubDetails: {
+          "ES LES FONGES 91": {
+            "officialName": "E.S. Les Fonges 91",
+            "city": "Aubonne",
+            "districtGroup": "District Doubs-Territoire de Belfort",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe senior 1 engagée en Départemental 2 ; équipe 2 en Départemental 4, saison 2026-2027.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "541482",
+            "locationSource": "https://assoce.fr/waldec/W253000746/ES-LES-FONGES-91",
+            "locationSourceType": "secondary-RNA",
+            "currentActivitySource": "https://monpetitclub.fr/clubs/les-fonges-91-21312/",
+            "currentActivitySourceType": "secondary",
+            "officialCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf",
+            "officialCompetitionSourceType": "official",
+            "clubProfileSource": "https://monpetitclub.fr/clubs/les-fonges-91-21312/",
+            "source": "https://monpetitclub.fr/clubs/les-fonges-91-21312/",
+            "locationCorrection": "Le libellé de lieu-dit « Les Fonges » n'est pas la commune de siège : l'association est domiciliée à Aubonne (25520), confirmée par le RNA."
+          }
+        }
     }
+
   ],
   // Descriptions individualisées issues de sources officielles ou institutionnelles.
   // Les informations historiques ne doivent pas être interprétées comme une garantie
