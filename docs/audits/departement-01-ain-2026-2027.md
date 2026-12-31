@@ -61,34 +61,37 @@ https://ain.fff.fr/wp-content/uploads/sites/7/2026/06/Proposition-de-Niveaux-U11
 
 La publication est intitulée « proposition de niveaux » et demande aux clubs de confirmer leurs engagements via Footclubs. Pour chaque club, il faut recouper cette proposition avec les calendriers/rencontres de la saison avant de la considérer comme preuve d'engagement effectif.
 
-### U15, U17 et U20 — preuves partielles d'engagement
+### U15, U17 et U20 — preuves d'engagement en compétition 2026-2027
 
-Les bulletins officiels de la Commission Sportive Jeunes mentionnent des rencontres et ajustements de calendrier en 2026-2027. Seules les équipes explicitement rattachées aux clubs de la sélection de 20 sont inscrites dans le champ `competitionEvidence` du jeu :
+Les bulletins officiels de la Commission Sportive Jeunes mentionnent des poules, calendriers, rencontres et modifications de rencontres pour la saison en cours. Seules les équipes explicitement identifiées dans ces pièces sont inscrites dans le champ `competitionEvidence` du jeu :
 
-| Club | Catégorie(s) attestée(s) | Pièce justificative |
+| Club | Catégories attestées | Pièces justificatives |
 |---|---|---|
-| CS Belley | U15, U17 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
-| Bourg Sud | U17 | Bulletin du 17 décembre 2026 (réunion du 15 décembre) |
-| CS Viriat | U20 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
-| Dombes Bresse FC | U17, U20 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
-| Entente Val de Saône (Thoissey) | U17 | Bulletin du 5 novembre 2026 (réunion du 3 novembre) |
-| ESB Marboz | U17 | Bulletin du 5 novembre 2026 (réunion du 3 novembre) |
-| FC Veyle Saône | U17, U20 | Bulletin du 29 octobre 2026 (réunion du 27 octobre) |
-| Oyonnax Plastics Vallée FC | U17 | Bulletin du 17 décembre 2026 (réunion du 15 décembre) |
-| Valserhône Foot | U15 | Bulletin du 19 novembre 2026 (réunion du 17 novembre) |
-| AS Attignat | U20 | Bulletin du 19 novembre 2026 (réunion du 17 novembre) |
+| Ain Sud | U15 | Bulletin du 29 octobre 2026 : équipe U15 D2 poule B |
+| AS Montréal-la-Cluse | U15, U20 | Bulletin du 17 décembre 2026 : rencontre U15 ; échange sur les équipiers premiers U20 |
+| CS Belley | U15, U17, U20 | Bulletin du 29 octobre : équipes U15 et U17 ; bulletin du 5 novembre : rencontre U20 |
+| Bourg Sud | U15, U17 | Bulletin du 29 octobre : équipes U15 D1 et U17 D1 |
+| CS Viriat | U17, U20 | Bulletin du 29 octobre : équipe U17 D3 ; rencontre U20 |
+| Dombes Bresse FC | U17, U20 | Bulletin du 29 octobre : rencontre U17 et rencontre U20 |
+| Entente Val de Saône (Thoissey) | U17 | Bulletin du 5 novembre : rencontres U17 |
+| ESB Marboz | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 5 novembre : rencontre U17 |
+| Essor Bresse Saône | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : forfait U17 D3 |
+| FC Veyle Saône | U15, U17, U20 | Bulletin du 29 octobre : équipes U15, rencontre U17 et rencontre U20 |
+| Oyonnax Plastics Vallée FC | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : rencontre U17 |
+| Valserhône Foot | U15, U17 | Bulletin du 19 novembre : rencontre U15 ; bulletin du 29 octobre : rencontre U17 |
+| AS Attignat | U20 | Bulletin du 19 novembre : rencontre U20 |
 
 Les autres clubs de la sélection n'ont pas de preuve U15/U17/U20 enregistrée dans cette version de l'audit. Cela signifie « non documenté dans les pièces examinées », et non « catégorie inexistante ».
 
 Sources officielles :
-- Bulletin officiel du 29 octobre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
-- Bulletin officiel du 5 novembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
-- Bulletin officiel du 19 novembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
-- Bulletin officiel du 17 décembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
+- Bulletin officiel n°16 du 29 octobre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+- Bulletin officiel n°17 du 5 novembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
+- Bulletin officiel n°19 du 19 novembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
+- Bulletin officiel n°23 du 17 décembre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
 
 Le règlement officiel 2026-2027 définit les âges admissibles : U15 pour U14/U15, U17 pour U16/U17 et U20 pour U18/U19/U20. Le jeu applique ces correspondances sans prolonger une équipe U15 à U16, ni une équipe U17 à U18.
 
-Ces bulletins confirment les rencontres ou décisions sportives concernant les équipes nommées ; ils ne constituent pas une liste exhaustive des engagements du District.
+Les preuves de calendrier ou de traitement de rencontres ne garantissent pas qu'une place soit disponible à l'inscription. Elles établissent seulement l'existence d'une équipe ou d'un engagement dans la catégorie mentionnée.
 
 ## Référentiel officiel des âges — saison 2026-2027
 
