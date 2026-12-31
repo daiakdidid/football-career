@@ -732,7 +732,7 @@ const { chromium } = require("playwright");
           club.details.districtGroup!=="District de la Creuse" ||
           club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
           !club.details.seniorCompetition ||
-          !club.details.locationSource || !["secondary","official"].includes(club.details.locationSourceType) ||
+          !club.details.locationSource || club.details.locationSourceType!=="secondary" ||
           !club.details.currentActivitySource || club.details.currentActivitySourceType!=="official" ||
           !club.details.officialCompetitionSource || club.details.officialCompetitionSourceType!=="official" ||
           !club.details.clubProfileSource || !club.details.source
@@ -829,7 +829,7 @@ const { chromium } = require("playwright");
           !club.details.activity2026_27 ||
           !club.details.seniorCompetition ||
           !club.details.locationSource ||
-          club.details.locationSourceType!=="secondary" ||
+          !["secondary","official"].includes(club.details.locationSourceType) ||
           !club.details.currentActivitySource ||
           club.details.currentActivitySourceType!=="secondary" ||
           !club.details.officialCompetitionSource ||
