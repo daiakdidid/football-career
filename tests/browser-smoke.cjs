@@ -268,13 +268,16 @@ const { chromium } = require("playwright");
       const missingCityDirectory = expectedCities.filter(city =>
         !cityDirectory.some(entry => entry.city === city && entry.region === "Alpes-de-Haute-Provence")
       );
-      const locations = window.FOOTBALL_GAME_DATA.locations
-        .filter(location => location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France");
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "04" &&
+        location.region === "Provence-Alpes-Côte d'Azur" &&
+        location.country === "France"
+      );
       const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
         name,
         city: location.clubDetails?.[name]?.city || location.city,
         details: location.clubDetails?.[name] || {}
-      }))).filter(club => expectedNames.includes(club.name));
+      })));
       const legacyNames = [
         "Groupement Jeune Villeneuve Volx Oraison",
         "Groupement Jeunesse du Bassin du Largue",
@@ -313,6 +316,11 @@ const { chromium } = require("playwright");
         ).map(club => club.name),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingCityDirectory,
+        cityDirectoryCount: cityDirectory.filter(entry => entry.region === "Alpes-de-Haute-Provence").length,
+        uniqueCityDirectoryCount: new Set(cityDirectory.filter(entry => entry.region === "Alpes-de-Haute-Provence").map(entry => entry.city)).size,
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        untaggedLocations: locations.filter(location => location.departmentNumber !== "04").map(location => location.city),
         legacyEntriesPresent: legacyNames.filter(name => locations.some(location => (location.clubs || []).includes(name))),
         incorrectYouthPathways,
         incorrectAgeLimits,
@@ -325,7 +333,12 @@ const { chromium } = require("playwright");
     });
     if (alpes04TwentyClubCoverage.count !== 20 ||
         alpes04TwentyClubCoverage.uniqueCount !== 20 ||
+        alpes04TwentyClubCoverage.uniqueCities !== 20 ||
         alpes04TwentyClubCoverage.missing.length ||
+        alpes04TwentyClubCoverage.unexpected.length ||
+        alpes04TwentyClubCoverage.cityDirectoryCount !== 20 ||
+        alpes04TwentyClubCoverage.uniqueCityDirectoryCount !== 20 ||
+        alpes04TwentyClubCoverage.untaggedLocations.length ||
         alpes04TwentyClubCoverage.missingLocationEvidence.length ||
         alpes04TwentyClubCoverage.wrongCity.length ||
         alpes04TwentyClubCoverage.missingCityDirectory.length ||
