@@ -546,7 +546,7 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["Chorges Olympique", "L'avance FC"],
       clubDetails: {
         "Chorges Olympique": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U14 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/chorges-olympique" },
-        "L'avance FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · saison 2026-2027 ; école de football U6-U13 et activités U14-U20", source: "https://avance-fc.fr/qui-sommes-nous" }
+        "L'avance FC": { city: "La Bâtie-Neuve", secondaryCommunes: ["Chorges"], minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · saison 2026-2027 ; école de football U6-U13 et activités U14-U20", source: "https://avance-fc.fr/qui-sommes-nous" }
       }
     },
     {
