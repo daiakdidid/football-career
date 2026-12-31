@@ -783,6 +783,106 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AS Cornas": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 D2/brassage · U17 D2/brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-cornas" } }
     },
     {
+      city: "Renwez", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["AS Tournes Renwez Mazures Arreux Montcornet"],
+      clubDetails: { "AS Tournes Renwez Mazures Arreux Montcornet": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 D1 · U17 Régional 2 et D1 · U19 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026" } }
+    },
+    {
+      city: "Warcq", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Joyeuse de Warcq"],
+      clubDetails: { "Joyeuse de Warcq": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et U15 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/joyeuse-de-warcq?equipe=6332-U13-1&saison=2026" } }
+    },
+    {
+      city: "Villers-Semeuse", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["CA Villers-Semeuse"],
+      clubDetails: { "CA Villers-Semeuse": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 Régional 1 et 2 · U19 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/ca-villers-semeuse?equipe=12423-U13-1&saison=2026" } }
+    },
+    {
+      city: "Sedan", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["CS Sedan Ardennes"],
+      clubDetails: { "CS Sedan Ardennes": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · U15 Régional 1 · U17 Régional 1 · U18 féminin Régional 2 · U20 Régional 1 · saison 2026-2027", source: "https://thefootdata.com/clubs/cs-sedan-ardennes?equipe=380-U13-2&saison=2026" } }
+    },
+    {
+      city: "Charleville-Mézières", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["ENT.S Charleville"],
+      clubDetails: { "ENT.S Charleville": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U14 Interdistrict · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ents-charleville" } }
+    },
+    {
+      city: "Flize", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["US Flize"],
+      clubDetails: { "US Flize": { minAge: 11, maxAge: 18, youthCompetition: "U13 District · U14/U15 · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-flize" } }
+    },
+    {
+      city: "Bogny-sur-Meuse", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC Bogny-sur-Meuse"],
+      clubDetails: { "FC Bogny-sur-Meuse": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1, D2 et D3 · U15 Régional 2 et D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-bogny-smeuse" } }
+    },
+    {
+      city: "Rocroi", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["AS Bourg Rocroi"],
+      clubDetails: { "AS Bourg Rocroi": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1, D2 et D3 · U15 D2 · U18 D1 · saison 2026-2027", source: "https://monpetitclub.fr/clubs/as-bourg-rocroi-23031/" } }
+    },
+    {
+      city: "Haybes", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC de Haybes"],
+      clubDetails: { "FC de Haybes": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · U14 D1 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-de-haybes" } }
+    },
+    {
+      city: "Rethel", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Rethel Sportif Football"],
+      clubDetails: { "Rethel Sportif Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 et autres équipes jeunes · accueil à partir de 6 ans", source: "https://villederethel.fr/directory/foot-rethel/" } }
+    },
+    {
+      city: "Mouzon", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["AS de Mouzon"],
+      clubDetails: { "AS de Mouzon": { minAge: 6, maxAge: 18, youthCompetition: "Baby-foot dès 3 ans · U13 D3 · saison 2026-2027", source: "https://www.mouzon.fr/vivre-a-mouzon/associations/" } }
+    },
+    {
+      city: "Bazeilles", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["US Bazeilles"],
+      clubDetails: { "US Bazeilles": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U14 Régional · U16 Régional 2 · U18 Régional 2 et D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/bazeilles-us" } }
+    },
+    {
+      city: "Les Ayvelles", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["US Les Ayvelles"],
+      clubDetails: { "US Les Ayvelles": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U15 · U16 · U18 Régional 2 · saison 2026-2027", source: "https://monpetitclub.fr/clubs/us-les-ayvelles-17768/" } }
+    },
+    {
+      city: "Juniville", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["ES Juniville"],
+      clubDetails: { "ES Juniville": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 B et C · U15 D1 et D2 · U18 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/et-s-de-juniville?season=2026-2027" } }
+    },
+    {
+      city: "Nouzonville", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["RC Nouzonville"],
+      clubDetails: { "RC Nouzonville": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 A · U14 District · saison 2026-2027", source: "https://www.sportcorico.com/clubs/rc-nouzonville" } }
+    },
+    {
+      city: "Signy-l'Abbaye", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Liart/Signy L'Abbaye FC"],
+      clubDetails: { "Liart/Signy L'Abbaye FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 B · U15 District · saison 2026-2027", source: "https://www.sportcorico.com/clubs/liartsigny-l-abbaye-f-c" } }
+    },
+    {
+      city: "Pure", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Qui Vive Douzy"],
+      clubDetails: { "Qui Vive Douzy": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B et D3 C · U15 D1 et D2 · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/qui-vive-douzy" } }
+    },
+    {
+      city: "Asfeld", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["AM.S d'Asfeld"],
+      clubDetails: { "AM.S d'Asfeld": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · U15 D2 · U16 Interdistrict · U18 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ams-d-asfeld" } }
+    },
+    {
+      city: "Tagnon", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["AM.S Tagnon"],
+      clubDetails: { "AM.S Tagnon": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ams-tagnon" } }
+    },
+    {
+      city: "Machault", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["US Machault"],
+      clubDetails: { "US Machault": { minAge: 11, maxAge: 18, youthCompetition: "U13 District · saison 2026-2027", source: "https://thefootdata.com/clubs/us-machault?saison=2026" } }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
