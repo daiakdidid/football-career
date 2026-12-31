@@ -918,6 +918,50 @@ const { chromium } = require("playwright");
     console.log("Couverture de 20 clubs autonomes en Aveyron : OK");
 
 
+
+    const cherTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["ES Aubigny-sur-Nère","Aubigny-sur-Nère"],
+        ["FC Saint-Amand Orval","Saint-Amand-Montrond"],
+        ["ES Bourges Moulon","Bourges"],
+        ["AS Portugais Bourges","Bourges"],
+        ["ES Trouy","Trouy"],
+        ["C2L Foot","Châteauneuf-sur-Cher"],
+        ["FC Vasselay St Eloy","Vasselay"],
+        ["US Charenton-du-Cher","Charenton-du-Cher"],
+        ["SL Chaillot Vierzon","Vierzon"],
+        ["Vierzon FC","Vierzon"],
+        ["ASL Allouis","Allouis"],
+        ["CS Argent-sur-Sauldre","Argent-sur-Sauldre"],
+        ["SC Massay","Massay"],
+        ["Bourges FC","Bourges"],
+        ["O. Mehunois","Mehun-sur-Yèvre"],
+        ["FC Nérondes","Nérondes"],
+        ["ES Sancoins","Sancoins"],
+        ["US Saint-Florent","Saint-Florent-sur-Cher"],
+        ["AS Saint-Germain-du-Puy","Saint-Germain-du-Puy"],
+        ["US Sainte-Solange","Sainte-Solange"]
+      ];
+      const locations=window.FOOTBALL_GAME_DATA.locations.filter(l=>l.departmentNumber==="18"&&l.region==="Centre-Val de Loire"&&l.country==="France");
+      const clubs=locations.flatMap(l=>(l.clubs||[]).map(name=>({name,city:l.city,details:l.clubDetails?.[name]||{}})));
+      const directory=window.FOOTBALL_CITY_DIRECTORY?.France||window.cityDirectory?.France||[];
+      const cities=[...new Set(expected.map(x=>x[1]))];
+      return {
+        count:clubs.length,uniqueCount:new Set(clubs.map(c=>c.name)).size,uniqueCities:new Set(clubs.map(c=>c.city)).size,
+        missing:expected.filter(([n,c])=>!clubs.some(x=>x.name===n&&x.city===c)),
+        unexpected:clubs.filter(c=>!expected.some(([n])=>n===c.name)).map(c=>c.name),
+        missingEvidence:clubs.filter(c=>!c.details.officialName||c.details.city!==c.city||c.details.districtGroup!=="District du Cher"||!c.details.activity2026_27||!c.details.locationSource||c.details.locationSourceType!=="secondary"||!c.details.currentActivitySource||c.details.currentActivitySourceType!=="secondary"||!c.details.districtDirectorySource||!c.details.clubProfileSource||!c.details.source||c.details.sourceType!=="secondary"||!c.details.officialCompetitionSource||c.details.officialCompetitionSourceType!=="official").map(c=>c.name),
+        unsupportedAgeGates:clubs.filter(c=>c.details.minAge!=null||c.details.maxAge!=null).map(c=>c.name),
+        missingCityDirectory:cities.filter(c=>!directory.some(x=>x.city===c&&x.region==="Cher")),
+        excludedGroupements:clubs.some(c=>/^(GJ |Groupement|Entente)/i.test(c.name)),
+        ageEligibility:[isClubEligibleAtAge({},5),isClubEligibleAtAge({},12),isClubEligibleAtAge({},17)]
+      };
+    });
+    if(cherTwentyClubCoverage.count!==20||cherTwentyClubCoverage.uniqueCount!==20||cherTwentyClubCoverage.uniqueCities!==17||cherTwentyClubCoverage.missing.length||cherTwentyClubCoverage.unexpected.length||cherTwentyClubCoverage.missingEvidence.length||cherTwentyClubCoverage.unsupportedAgeGates.length||cherTwentyClubCoverage.missingCityDirectory.length||cherTwentyClubCoverage.excludedGroupements||cherTwentyClubCoverage.ageEligibility.some(v=>v!==true)){
+      throw new Error("Le Cher doit proposer 20 clubs autonomes documentés dans 17 communes : "+JSON.stringify(cherTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes dans le Cher : OK");
+
     const charenteMaritimeTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["AS Cabariotaise","Cabariot"],
