@@ -2148,6 +2148,122 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Bastia", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["SC Bastia","TFCB","ECBS","SCB Féminine"],
+      clubDetails: {
+        "SC Bastia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "TFCB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "ECBS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "SCB Féminine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Biguglia", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FJE Biguglia"],
+      clubDetails: {
+        "FJE Biguglia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Borgo", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Borgo","FC de Borgu"],
+      clubDetails: {
+        "FC Borgo": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "FC de Borgu": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Lucciana", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["Gallia Club de Lucciana"],
+      clubDetails: {
+        "Gallia Club de Lucciana": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Vescovato", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Casinca"],
+      clubDetails: {
+        "AS Casinca": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "San-Nicolao", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Costa Verde"],
+      clubDetails: {
+        "FC Costa Verde": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Furiani", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Furiani-Agliani"],
+      clubDetails: {
+        "AS Furiani-Agliani": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Santa Maria di Lota", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["ASC Pieve di Lota"],
+      clubDetails: {
+        "ASC Pieve di Lota": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Corte", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["USC Corte"],
+      clubDetails: {
+        "USC Corte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Calvi", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["JS Calvi"],
+      clubDetails: {
+        "JS Calvi": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Calenzana", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["ASC Calenzana"],
+      clubDetails: {
+        "ASC Calenzana": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Oletta", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Nebbiu Conca d'Oru"],
+      clubDetails: {
+        "AS Nebbiu Conca d'Oru": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Prunelli-di-Fiumorbo", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Ghiso Prunelli"],
+      clubDetails: {
+        "AS Ghiso Prunelli": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Cervione", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Oriente"],
+      clubDetails: {
+        "FC Oriente": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Santa-Reparata-di-Balagna", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["UMSR"],
+      clubDetails: {
+        "UMSR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "L'Île-Rousse", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Balagne"],
+      clubDetails: {
+        "FC Balagne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
