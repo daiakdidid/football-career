@@ -1,6 +1,8 @@
 # Département 08 — Ardennes : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; non validé avant réussite des tests, revue, fusion et contrôle du site publié.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**Fusion :** commit `7011214637c3cb0310dee1ca3cb57a8f5e977934` · PR [#85](https://github.com/daiakdidid/football-career/pull/85).  
+**Contrôles réussis :** Chromium sur la branche (run [53006581988](https://github.com/daiakdidid/football-career/actions/runs/53006581988)), Chromium sur `main` (run [53006717086](https://github.com/daiakdidid/football-career/actions/runs/53006717086)), déploiement Pages (run [53006717079](https://github.com/daiakdidid/football-career/actions/runs/53006717079)) et test du site public (run [53006760333](https://github.com/daiakdidid/football-career/actions/runs/53006760333)).  
 **Périmètre :** 20 clubs distincts dans 20 communes de référence du département des Ardennes (08).
 
 ## Méthode et niveau de preuve
@@ -77,14 +79,14 @@ Le District a ouvert les engagements 2026-2027 pour les seniors, les jeunes U13/
 
 ## Contrôles avant validation
 
-- [ ] 20 clubs exactement, noms uniques.
-- [ ] Chaque club possède une source d'existence/activité et une source de localisation.
-- [ ] Chaque club est rattaché à une commune ardennaise.
-- [ ] Les 20 communes figurent dans le répertoire des villes avec la région Ardennes.
-- [ ] Les niveaux 2026-2027 sont distingués des informations historiques.
-- [ ] Les catégories non documentées ne bloquent pas arbitrairement l'accès au vivier.
-- [ ] Test navigateur sur la branche de travail réussi.
-- [ ] Pull request revue et fusionnée.
-- [ ] Déploiement GitHub Pages et test du site publié réussis.
+- [x] 20 clubs exactement, noms uniques.
+- [x] Chaque club possède une source d'existence/activité et une source de localisation.
+- [x] Chaque club est rattaché à une commune ardennaise.
+- [x] Les 20 communes figurent dans le répertoire des villes avec la région Ardennes.
+- [x] Les niveaux 2026-2027 sont distingués des informations historiques.
+- [x] Les catégories non documentées ne bloquent pas arbitrairement l'accès au vivier.
+- [x] Test navigateur sur la branche de travail réussi.
+- [x] Pull request revue et fusionnée.
+- [x] Déploiement GitHub Pages et test du site publié réussis.
 
-**Statut final : non validé avant la réussite de l'ensemble des contrôles.**
+**Statut final : département 08 validé, intégré au jeu et vérifié sur le site publié.**
