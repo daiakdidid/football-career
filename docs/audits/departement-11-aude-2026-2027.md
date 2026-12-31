@@ -76,7 +76,7 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - AS Bramaise est conservé comme option de progression senior ; aucune filière jeune actuelle n'est recensée et le seuil minimum de 18 ans est vérifié.
 - Les transferts doivent rester cohérents avec les distances, le niveau, l'âge, les performances et les possibilités d'accueil réelles.
 
-## Contrôles à effectuer avant validation
+## Contrôles de validation
 
 - [x] 20 clubs distincts sélectionnés.
 - [x] 20 communes de référence distinctes.
@@ -84,11 +84,11 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - [x] Dénominations et communes recoupées avec les fiches de club.
 - [x] Sources de localisation et d'activité enregistrées dans les fiches.
 - [x] AS Bramaise ne présente que des équipes seniors D2/D3/D4 ; le minimum de 18 ans est justifié par la fiche de saison.
-- [x] Test navigateur sur la branche du correctif d'âge réussi (PR #102, run 53011339981).
+- [x] Test navigateur sur la branche du correctif d'âge réussi (Actions run 53011339981).
 - [x] Vivier initial fusionné dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
-- [x] Correctif du seuil d'âge AS Bramaise fusionné (PR #102, commit `037ec900439118525f131bb177e423991f64f4cf`).
-- [x] Tests navigateur sur `main` réussis (run 53011473047).
-- [x] Déploiement GitHub Pages réussi (run 53011473040).
-- [x] Test navigateur du site réellement publié réussi (run 53011528913).
+- [x] Correctif du seuil d'âge AS Bramaise fusionné dans `main` (PR #102, commit `037ec900439118525f131bb177e423991f64f4cf`).
+- [x] Tests navigateur sur `main` réussis (Actions run 53011473047).
+- [x] Déploiement GitHub Pages réussi après le correctif (Actions run 53011473040).
+- [x] Test navigateur du site réellement publié réussi (Actions run 53011528913).
 
-**Statut final : département 11 validé, intégré au jeu et vérifié sur le site publié.**
+**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
