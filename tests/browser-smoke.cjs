@@ -329,6 +329,9 @@ const { chromium } = require("playwright");
         "Association Foot Loisirs Gapençais",
         "Amicale des Anciens du Laragne Sports"
       ];
+      const academy = clubs.find(item => item.name === "Académie Futsal 05");
+      const academyAgeLimitOk = academy?.details.verifiedMaxAge === 18 &&
+        window.getClubMaximumAge(academy.details, 35) === 18;
       const incorrectAdultMinimums = adultNames.filter(name => {
         const club = clubs.find(item => item.name === name);
         return club?.details.verifiedMinAge !== 18 ||
@@ -364,6 +367,7 @@ const { chromium } = require("playwright");
         elevenAsideCount: clubs.filter(club => club.details.clubType === "11-a-side").length,
         nonStandardCount: nonStandardTypes.length,
         incorrectAdultMinimums,
+        academyAgeLimitOk,
         incorrectTypes,
         removedGirlsGroup: locations.some(location => (location.clubs || []).includes("Groupement Feminin des Alpes")),
         dissolvedPoetClubIncluded: locations.some(location => (location.clubs || []).includes("Association Sportive du Poët")),
@@ -382,6 +386,7 @@ const { chromium } = require("playwright");
         hautesAlpes20ClubCoverage.missingCityDirectory.length ||
         hautesAlpes20ClubCoverage.elevenAsideCount !== 13 ||
         hautesAlpes20ClubCoverage.incorrectAdultMinimums.length ||
+        !hautesAlpes20ClubCoverage.academyAgeLimitOk ||
         hautesAlpes20ClubCoverage.incorrectTypes.length ||
         hautesAlpes20ClubCoverage.removedGirlsGroup ||
         hautesAlpes20ClubCoverage.dissolvedPoetClubIncluded ||
