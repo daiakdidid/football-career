@@ -3766,7 +3766,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Vendeuvre-sur-Barse",
+      "city": "Saint-Parres-les-Vaudes",
       "region": "Aube",
       "country": "France"
     },
