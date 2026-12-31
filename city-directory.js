@@ -16,6 +16,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Aignan",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Aigre",
       "region": "Charente",
       "country": "France"
@@ -121,6 +126,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Aubiet",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Aubin",
       "region": "Aveyron",
       "country": "France"
@@ -128,6 +138,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Aubusson",
       "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Auch",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -536,6 +551,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Castéra-Verduzan",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Caumont",
       "region": "Eure",
       "country": "France"
@@ -826,6 +846,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Duran",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Eccica-Suarella",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -908,6 +933,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Fenouillet",
       "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
+      "city": "Fleurance",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -1008,6 +1038,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Gevrey-Chambertin",
       "region": "Côte-d'Or",
+      "country": "France"
+    },
+    {
+      "city": "Gimont",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -1121,6 +1156,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Ju-Belloc",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Jussac",
       "region": "Cantal",
       "country": "France"
@@ -1128,6 +1168,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "L'Île-Rousse",
       "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
+      "city": "L'Isle-Jourdain",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -1178,6 +1223,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Labège",
       "region": "Haute-Garonne",
+      "country": "France"
+    },
+    {
+      "city": "Labejan",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -1281,6 +1331,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Lectoure",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Léhon",
       "region": "Côtes-d'Armor",
       "country": "France"
@@ -1376,6 +1431,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Lombez",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Lorient",
       "region": "Morbihan",
       "country": "France"
@@ -1448,6 +1508,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Malemort",
       "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Manciet",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -1556,6 +1621,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Mirande",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Moisselles",
       "region": "Val-d'Oise",
       "country": "France"
@@ -1568,6 +1638,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Mondeville",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Monferran-Savès",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -1736,6 +1811,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Noilhan",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Nonancourt",
       "region": "Eure",
       "country": "France"
@@ -1808,6 +1888,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pau",
       "region": "Pyrénées-Atlantiques",
+      "country": "France"
+    },
+    {
+      "city": "Pavie",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -2078,6 +2163,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Ris-Orangis",
       "region": "Essonne",
+      "country": "France"
+    },
+    {
+      "city": "Riscle",
+      "region": "Gers",
       "country": "France"
     },
     {
@@ -2486,6 +2576,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Simorre",
+      "region": "Gers",
+      "country": "France"
+    },
+    {
       "city": "Sommières",
       "region": "Gard",
       "country": "France"
@@ -2738,6 +2833,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vézac",
       "region": "Cantal",
+      "country": "France"
+    },
+    {
+      "city": "Vic-Fezensac",
+      "region": "Gers",
       "country": "France"
     },
     {
