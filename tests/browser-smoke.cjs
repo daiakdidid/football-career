@@ -506,6 +506,63 @@ const { chromium } = require("playwright");
       throw new Error("L'Ardèche doit proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
     }
 
+    const ardennesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "CS Sedan Ardennes","US Bazeilles","OCPAM","FC Bogny-sur-Meuse","Rethel Sportif Football",
+        "Le Theux FC","AS Bourg Rocroi","US Les Ayvelles","Nord Ardennes","ENT.S Charleville",
+        "O. Torcy Sedan","CA Villers-Semeuse","SC Vivarois","ES Auvillers Signy",
+        "Charleville Franco Turque","AS Tournes Renwez Mazures Arreux Montcornet",
+        "AM.S d'Asfeld","FC Porcien","AM.S Tagnon","AS de Mouzon"
+      ];
+      const expectedCities = [
+        "Sedan","Bazeilles","Prix-lès-Mézières","Bogny-sur-Meuse","Rethel","Charleville-Mézières",
+        "Rocroi","Les Ayvelles","Fromelennes","Charleville-Mézières","Sedan","Villers-Semeuse",
+        "Vivier-au-Court","Auvillers-les-Forges","Charleville-Mézières","Renwez","Asfeld",
+        "Château-Porcien","Tagnon","Mouzon"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "08" &&
+        location.region === "Grand Est" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        location,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
+      const requiredCities = [...new Set(expectedCities)];
+      const cityDirectory = window.cityDirectory?.France || [];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.locationSource?.startsWith("https://thefootdata.com/") ||
+          !club.details.officialCompetitionSource?.startsWith("https://districtfoot08.fff.fr/") ||
+          !club.details.currentActivitySource?.startsWith("https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet") ||
+          !club.details.clubProfileSource
+        ).map(club => club.name),
+        missingCityDirectory: requiredCities.filter(city =>
+          !cityDirectory.some(entry => entry.city === city && entry.region === "Ardennes")
+        ),
+        untaggedLocations: clubs.filter(club => club.location.departmentNumber !== "08").map(club => club.name)
+      };
+    });
+    if (ardennesTwentyClubCoverage.count !== 20 ||
+        ardennesTwentyClubCoverage.uniqueCount !== 20 ||
+        ardennesTwentyClubCoverage.missing.length ||
+        ardennesTwentyClubCoverage.wrongCity.length ||
+        ardennesTwentyClubCoverage.missingEvidence.length ||
+        ardennesTwentyClubCoverage.missingCityDirectory.length ||
+        ardennesTwentyClubCoverage.untaggedLocations.length) {
+      throw new Error("Les Ardennes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardennesTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
