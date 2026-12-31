@@ -686,26 +686,26 @@ const { chromium } = require("playwright");
 
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
-        ["BERGERAC PERIGORD FC","Bergerac"],
-        ["BERGERAC LA CATTE","Bergerac"],
-        ["BOULAZAC ES","Boulazac Isle Manoire"],
-        ["CHAMPCEVINEL AS","Champcevinel"],
-        ["COULOUNIEIX CHAMIERS","Coulounieix-Chamiers"],
-        ["COURSAC FOOT AS","Coursac"],
-        ["EXCIDEUIL ST MEDARD","Excideuil"],
-        ["FAUX FC","Faux"],
-        ["LIMEUIL FC","Limeuil"],
-        ["PERIGUEUX FOOT","Marsac-sur-l'Isle"],
-        ["MONTPON MENESPLET FC","Montpon-Ménestérol"],
-        ["MUSSIDAN ST MEDARD","Mussidan"],
-        ["NONTRON ST PARDOUX","Nontron"],
-        ["SANILHACOIS SA","Notre-Dame-de-Sanilhac"],
-        ["PRIGONRIEUX FC","Prigonrieux"],
-        ["RIBERACOIS CA","Ribérac"],
-        ["SARLAT MARCILLAC FC","Sarlat-la-Canéda"],
-        ["TOCANE ST APRE US","Tocane-Saint-Apre"],
-        ["TRELISSAC APFC","Trélissac"],
-        ["BRANTOMOIS CA","Brantôme"]
+        ["Bergerac Périgord FC","Bergerac"],
+        ["Bergerac La Catte","Bergerac"],
+        ["ES Boulazac","Boulazac Isle Manoire"],
+        ["AS Champcevinel","Champcevinel"],
+        ["CO Coulounieix-Chamiers","Coulounieix-Chamiers"],
+        ["AS Coursac Foot","Coursac"],
+        ["FC Excideuil Saint-Médard","Excideuil"],
+        ["FC Faux","Faux"],
+        ["FC Limeuil","Limeuil"],
+        ["Périgueux Foot","Marsac-sur-l'Isle"],
+        ["FC Montpon-Ménestérol","Montpon-Ménestérol"],
+        ["US Mussidan Saint-Médard","Mussidan"],
+        ["AS Nontron Saint-Pardoux","Nontron"],
+        ["SA Sanilhacois","Notre-Dame-de-Sanilhac"],
+        ["Prigonrieux FC","Prigonrieux"],
+        ["CA Ribérac","Ribérac"],
+        ["FC Sarlat Marcillac","Sarlat-la-Canéda"],
+        ["US Tocane Saint-Apre","Tocane-Saint-Apre"],
+        ["Trélissac Antonne Périgord FC","Trélissac"],
+        ["CA Brantomois","Brantôme"]
       ];
       const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
         location.departmentNumber === "24" &&
