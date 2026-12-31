@@ -1,8 +1,15 @@
 # Département 02 — Aisne : audit du vivier de 20 clubs 2026-2027
 
 **État : validé, fusionné et publié le 31 décembre 2026.**  
-**PR :** https://github.com/daiakdidid/football-career/pull/77 — fusionnée dans `main` (commit `eacb6f611674442c435b89924241d120c23021f1`).  
+**PR initiale :** https://github.com/daiakdidid/football-career/pull/77 — fusionnée dans `main`.  
+**Finalisation du rattachement départemental :** PR #115, fusionnée dans `main` (commit `919a40976dff6f3d0a7f07673933e062d4ab1e22`).  
 **Périmètre :** 20 clubs réels retenus dans le vivier du département 02, dans `game-data.js`.
+
+## Finalisation technique du département
+
+Les 20 lieux du vivier portent désormais explicitement `departmentNumber: "02"`. Le test navigateur filtre sur ce rattachement, contrôle exactement 20 clubs distincts dans 20 communes et vérifie la présence des 20 communes dans le répertoire des villes.
+
+Répertoire secondaire de contrôle des affiliations et des fiches de club : https://thefootdata.com/en/districts/aisne
 
 ## Méthode de sélection
 
@@ -70,9 +77,9 @@ Le procès-verbal de l'Assemblée générale du District du 29 novembre 2024 app
 - [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Chaque club est retrouvé dans le calendrier officiel 2026-2027.
 - [x] Les rapprochements de dénominations ne sont pas présentés comme des preuves d'adresse.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 52998701476).
-- [x] Test navigateur sur `main` réussi (Actions run 52998829394).
-- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 52998829380).
-- [x] Test navigateur du site publié réussi (Actions run 52998877900).
+- [x] Test navigateur sur la branche de travail réussi (finalisation PR #115, Actions run 53016976715).
+- [x] Test navigateur sur `main` réussi (Actions run 53017097543).
+- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 53017097592).
+- [x] Test navigateur du site publié réussi (Actions run 53017094099).
 
 **Statut final : validé.**
