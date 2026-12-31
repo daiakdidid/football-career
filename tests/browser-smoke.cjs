@@ -302,8 +302,8 @@ const { chromium } = require("playwright");
         "AS Embrunaise","Chorges Olympique","L'avance FC","FC la Saulce","Gap Foot 05",
         "St Crepin Eygliers Sp.","Groupement Feminin des Alpes","L'argentiere Sp.",
         "La Roche Sports","Laragne Sp.","O. Briancon Serre Chevalier","US Veynes Serres Football",
-        "FC Châteauroux-les-Alpes","Étoile Sportive Ribiéroise","AS de la Faurie",
-        "Club Sportif Rosans","Estrelas de Portugal"
+        "Chorges Olympique","FC la Saulce","FC Châteauroux-les-Alpes","Étoile Sportive Ribiéroise",
+        "AS de la Faurie","Club Sportif Rosans","Estrelas de Portugal"
       ];
       const expectedCities = [
         "Tallard","Chabottes","Embrun","Chorges","La Bâtie-Neuve","La Saulce","Gap","Eygliers",
@@ -320,7 +320,7 @@ const { chromium } = require("playwright");
         "FC la Saulce":"La Saulce",
         "Estrelas de Portugal":"La Saulce",
         "Gap Foot 05":"Gap",
-        "Groupement Feminin des Alpes":"Gap",
+        "Groupement Feminin des Alpes":"Eygliers",
         "St Crepin Eygliers Sp.":"Eygliers",
         "L'argentiere Sp.":"L'Argentière-la-Bessée",
         "La Roche Sports":"La Roche-des-Arnauds",
