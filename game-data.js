@@ -789,9 +789,34 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AS Cornas": { officialName: "AS Cornas", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/as-cornas", minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 D2/brassage · U17 D2/brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-cornas" } }
     },
     {
-      city: "Renwez", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Prix-lès-Mézières", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["OCPAM"],
+      clubDetails: { "OCPAM": { minAge: 11, maxAge: 18, officialName: "Olympique Charleville Prix Ardenne Métropole", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D1 · U13 D2 A/B · U14/U16/U19 · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/as-de-prix-les-mezieres", source: "https://www.sportcorico.com/clubs/as-de-prix-les-mezieres" } }
+    },
+    {
+      city: "Fromelennes", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["Nord Ardennes"],
+      clubDetails: { "Nord Ardennes": { minAge: 11, maxAge: 18, officialName: "Nord Ardennes Football Club", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D1 et D3 A · U14/U15/U18 · seniors · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://monpetitclub.fr/clubs/nord-ardennes-189264/", source: "https://monpetitclub.fr/clubs/nord-ardennes-189264/" } }
+    },
+    {
+      city: "Vivier-au-Court", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["SC Vivarois"],
+      clubDetails: { "SC Vivarois": { minAge: 11, maxAge: 18, officialName: "Sporting Club Vivarois", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D1 et D3 A · U15/U18 · seniors · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/s-c-vivarois", source: "https://www.sportcorico.com/clubs/s-c-vivarois" } }
+    },
+    {
+      city: "Auvillers-les-Forges", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["ES Auvillers Signy"],
+      clubDetails: { "ES Auvillers Signy": { minAge: 11, maxAge: 18, officialName: "Entente Sportive Auvillers-Signy-le-Petit", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D2 A et D3 A · seniors · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/ent-s-auvillers-signy-le-petit", source: "https://www.sportcorico.com/clubs/ent-s-auvillers-signy-le-petit" } }
+    },
+    {
+      city: "Château-Porcien", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["FC Porcien"],
+      clubDetails: { "FC Porcien": { minAge: 11, maxAge: 18, officialName: "Football Club Porcien", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D2 B · U16 · seniors · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/fc-porcien", source: "https://www.sportcorico.com/clubs/fc-porcien" } }
+    },
+    {
+      city: "Renwez", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AS Tournes Renwez Mazures Arreux Montcornet"],
-      clubDetails: { "AS Tournes Renwez Mazures Arreux Montcornet": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 D1 · U17 Régional 2 et D1 · U19 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026" } }
+      clubDetails: { "AS Tournes Renwez Mazures Arreux Montcornet": { officialName: "AS Tournes Renwez Mazures Arreux Montcornet", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026", minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 D1 · U17 Régional 2 et D1 · U19 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026" } }
     },
     {
       city: "Warcq", region: "Grand Est", country: "France", clubsPrecision: "city",
@@ -799,19 +824,19 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "Joyeuse de Warcq": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et U15 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/joyeuse-de-warcq?equipe=6332-U13-1&saison=2026" } }
     },
     {
-      city: "Villers-Semeuse", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Villers-Semeuse", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["CA Villers-Semeuse"],
-      clubDetails: { "CA Villers-Semeuse": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 Régional 1 et 2 · U19 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/ca-villers-semeuse?equipe=12423-U13-1&saison=2026" } }
+      clubDetails: { "CA Villers-Semeuse": { officialName: "Cercle Athlétique Villers-Semeuse", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://thefootdata.com/clubs/ca-villers-semeuse?equipe=12423-U13-1&saison=2026", minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 Régional 1 et 2 · U19 D1 · saison 2026-2027", source: "https://thefootdata.com/clubs/ca-villers-semeuse?equipe=12423-U13-1&saison=2026" } }
     },
     {
-      city: "Sedan", region: "Grand Est", country: "France", clubsPrecision: "city",
-      clubs: ["CS Sedan Ardennes"],
-      clubDetails: { "CS Sedan Ardennes": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · U15 Régional 1 · U17 Régional 1 · U18 féminin Régional 2 · U20 Régional 1 · saison 2026-2027", source: "https://thefootdata.com/clubs/cs-sedan-ardennes?equipe=380-U13-2&saison=2026" } }
+      city: "Sedan", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["CS Sedan Ardennes", "O. Torcy Sedan"],
+      clubDetails: { "O. Torcy Sedan": { minAge: 11, maxAge: 18, officialName: "Olympique de Torcy Sedan", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D1 et D2 B · U15 · seniors · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/o-torcy-sedan", source: "https://www.sportcorico.com/clubs/o-torcy-sedan" }, "CS Sedan Ardennes": { officialName: "Club Sportif Sedan Ardennes", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://thefootdata.com/clubs/cs-sedan-ardennes?equipe=380-U13-2&saison=2026", minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · U15 Régional 1 · U17 Régional 1 · U18 féminin Régional 2 · U20 Régional 1 · saison 2026-2027", source: "https://thefootdata.com/clubs/cs-sedan-ardennes?equipe=380-U13-2&saison=2026" } }
     },
     {
-      city: "Charleville-Mézières", region: "Grand Est", country: "France", clubsPrecision: "city",
-      clubs: ["ENT.S Charleville"],
-      clubDetails: { "ENT.S Charleville": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U14 Interdistrict · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ents-charleville" } }
+      city: "Charleville-Mézières", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["ENT.S Charleville", "Le Theux FC", "Charleville Franco Turque"],
+      clubDetails: { "Charleville Franco Turque": { minAge: 11, maxAge: 18, officialName: "Charleville Franco Turque", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D2 A · U15/U18 · seniors · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/charleville-franco-turque", source: "https://www.sportcorico.com/clubs/charleville-franco-turque" }, "Le Theux FC": { minAge: 11, maxAge: 18, officialName: "Le Theux Football Club", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 D1 · loisirs vétérans · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/le-theux-fc", source: "https://www.sportcorico.com/clubs/le-theux-fc" }, "ENT.S Charleville": { officialName: "Entente Sportive Charleville", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/ents-charleville", minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U14 Interdistrict · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ents-charleville" } }
     },
     {
       city: "Flize", region: "Grand Est", country: "France", clubsPrecision: "city",
@@ -819,14 +844,14 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "US Flize": { minAge: 11, maxAge: 18, youthCompetition: "U13 District · U14/U15 · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-flize" } }
     },
     {
-      city: "Bogny-sur-Meuse", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Bogny-sur-Meuse", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["FC Bogny-sur-Meuse"],
-      clubDetails: { "FC Bogny-sur-Meuse": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1, D2 et D3 · U15 Régional 2 et D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-bogny-smeuse" } }
+      clubDetails: { "FC Bogny-sur-Meuse": { officialName: "Football Club Bogny-sur-Meuse", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/fc-bogny-smeuse", minAge: 11, maxAge: 18, youthCompetition: "U13 D1, D2 et D3 · U15 Régional 2 et D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-bogny-smeuse" } }
     },
     {
-      city: "Rocroi", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Rocroi", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AS Bourg Rocroi"],
-      clubDetails: { "AS Bourg Rocroi": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1, D2 et D3 · U15 D2 · U18 D1 · saison 2026-2027", source: "https://monpetitclub.fr/clubs/as-bourg-rocroi-23031/" } }
+      clubDetails: { "AS Bourg Rocroi": { officialName: "AV.S. Bourg Rocroi", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/avs-bourg-rocroi", minAge: 11, maxAge: 18, youthCompetition: "U13 D1, D2 et D3 · U15 D2 · U18 D1 · saison 2026-2027", source: "https://monpetitclub.fr/clubs/as-bourg-rocroi-23031/" } }
     },
     {
       city: "Haybes", region: "Grand Est", country: "France", clubsPrecision: "city",
@@ -834,24 +859,24 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC de Haybes": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · U14 D1 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-de-haybes" } }
     },
     {
-      city: "Rethel", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Rethel", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["Rethel Sportif Football"],
-      clubDetails: { "Rethel Sportif Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 et autres équipes jeunes · accueil à partir de 6 ans", source: "https://villederethel.fr/directory/foot-rethel/" } }
+      clubDetails: { "Rethel Sportif Football": { officialName: "Rethel Sportif", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://villederethel.fr/directory/foot-rethel/", minAge: 6, maxAge: 18, youthCompetition: "U13 D1 et autres équipes jeunes · accueil à partir de 6 ans", source: "https://villederethel.fr/directory/foot-rethel/" } }
     },
     {
-      city: "Mouzon", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Mouzon", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AS de Mouzon"],
-      clubDetails: { "AS de Mouzon": { minAge: 6, maxAge: 18, youthCompetition: "Baby-foot dès 3 ans · U13 D3 · saison 2026-2027", source: "https://www.mouzon.fr/vivre-a-mouzon/associations/" } }
+      clubDetails: { "AS de Mouzon": { officialName: "Association Sportive de Mouzon", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.mouzon.fr/vivre-a-mouzon/associations/", minAge: 6, maxAge: 18, youthCompetition: "Baby-foot dès 3 ans · U13 D3 · saison 2026-2027", source: "https://www.mouzon.fr/vivre-a-mouzon/associations/" } }
     },
     {
-      city: "Bazeilles", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Bazeilles", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["US Bazeilles"],
-      clubDetails: { "US Bazeilles": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U14 Régional · U16 Régional 2 · U18 Régional 2 et D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/bazeilles-us" } }
+      clubDetails: { "US Bazeilles": { officialName: "Union Sportive Bazeilles", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/bazeilles-us", minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U14 Régional · U16 Régional 2 · U18 Régional 2 et D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/bazeilles-us" } }
     },
     {
-      city: "Les Ayvelles", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Les Ayvelles", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["US Les Ayvelles"],
-      clubDetails: { "US Les Ayvelles": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U15 · U16 · U18 Régional 2 · saison 2026-2027", source: "https://monpetitclub.fr/clubs/us-les-ayvelles-17768/" } }
+      clubDetails: { "US Les Ayvelles": { officialName: "Union Sportive Les Ayvelles", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://monpetitclub.fr/clubs/us-les-ayvelles-17768/", minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D2 · U15 · U16 · U18 Régional 2 · saison 2026-2027", source: "https://monpetitclub.fr/clubs/us-les-ayvelles-17768/" } }
     },
     {
       city: "Juniville", region: "Grand Est", country: "France", clubsPrecision: "city",
@@ -874,14 +899,14 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "Qui Vive Douzy": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B et D3 C · U15 D1 et D2 · U16 Interdistrict · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/qui-vive-douzy" } }
     },
     {
-      city: "Asfeld", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Asfeld", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AM.S d'Asfeld"],
-      clubDetails: { "AM.S d'Asfeld": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · U15 D2 · U16 Interdistrict · U18 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ams-d-asfeld" } }
+      clubDetails: { "AM.S d'Asfeld": { officialName: "Amicale Sportive d'Asfeld", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/ams-d-asfeld", minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · U15 D2 · U16 Interdistrict · U18 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ams-d-asfeld" } }
     },
     {
-      city: "Tagnon", region: "Grand Est", country: "France", clubsPrecision: "city",
+      city: "Tagnon", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AM.S Tagnon"],
-      clubDetails: { "AM.S Tagnon": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ams-tagnon" } }
+      clubDetails: { "AM.S Tagnon": { officialName: "Amicale Sportive Tagnon", districtGroup: "District des Ardennes 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://thefootdata.com/en/districts/ardennes", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet", clubProfileSource: "https://www.sportcorico.com/clubs/ams-tagnon", minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ams-tagnon" } }
     },
     {
       city: "Machault", region: "Grand Est", country: "France", clubsPrecision: "city",
