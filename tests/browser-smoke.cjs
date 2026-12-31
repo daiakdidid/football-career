@@ -450,7 +450,8 @@ const { chromium } = require("playwright");
     const alpesMaritimesTwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "Cavigal Nice Sports Football","ASPTT Nice","Gazelec Sports Nice",
-        "Entente Saint-Sylvestre Nice Nord","Montet Bornala Club de Nice","AS des Moulins",
+        "Entente Saint-Sylvestre Nice Nord","USONAC St Roch Vieux Nice",
+        "Cercle Artistique Sportif des Eaux","Montet Bornala Club de Nice","AS des Moulins",
         "AS Cannes","AS Cagnes le Cros Football","FC de Mougins Côte d'Azur",
         "AS Roquebrune Cap Martin","ENT.S du Cannet Rocheville","RC Grasse",
         "AS Fontonne Antibes","FC de Carros","US Mandelieu la Napoule","AS Roquefortoise",
@@ -458,7 +459,7 @@ const { chromium } = require("playwright");
         "Entente Sportive des Baous"
       ];
       const expectedCities = [
-        "Nice","Nice","Nice","Nice","Nice","Nice","Cannes","Cagnes-sur-Mer",
+        "Nice","Nice","Nice","Nice","Nice","Nice","Nice","Nice","Cannes","Cagnes-sur-Mer",
         "Mougins","Roquebrune-Cap-Martin","Le Cannet","Grasse","Antibes","Carros",
         "Mandelieu-la-Napoule","Roquefort-les-Pins","Pégomas","Menton","Valbonne","La Gaude"
       ];
@@ -496,8 +497,8 @@ const { chromium } = require("playwright");
         untaggedLocations: clubs.filter(club => club.location.departmentNumber !== "06").map(club => club.name)
       };
     });
-    if (alpesMaritimesTwentyClubCoverage.count !== 20 ||
-        alpesMaritimesTwentyClubCoverage.uniqueCount !== 20 ||
+    if (alpesMaritimesTwentyClubCoverage.count !== 22 ||
+        alpesMaritimesTwentyClubCoverage.uniqueCount !== 22 ||
         alpesMaritimesTwentyClubCoverage.uniqueCities !== 15 ||
         alpesMaritimesTwentyClubCoverage.unexpected.length ||
         alpesMaritimesTwentyClubCoverage.locationCount !== 15 ||
@@ -506,7 +507,7 @@ const { chromium } = require("playwright");
         alpesMaritimesTwentyClubCoverage.missingLocationEvidence.length ||
         alpesMaritimesTwentyClubCoverage.missingCityDirectory.length ||
         alpesMaritimesTwentyClubCoverage.untaggedLocations.length) {
-      throw new Error("Les Alpes-Maritimes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(alpesMaritimesTwentyClubCoverage));
+      throw new Error("Les Alpes-Maritimes doivent proposer les 20 clubs principaux et les deux clubs niçois supplémentaires documentés : " + JSON.stringify(alpesMaritimesTwentyClubCoverage));
     }
 
     const ardecheTwentyClubCoverage = await page.evaluate(() => {
