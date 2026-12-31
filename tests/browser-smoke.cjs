@@ -791,7 +791,7 @@ const { chromium } = require("playwright");
       const expectedCities = [
         "Aguessac","Aubin","Baraqueville","Druelle-Balsac","Espalion","Le Monastère",
         "Luc-la-Primaube","Millau","Olemps","Onet-le-Château","Réquista",
-        "Rieupeyroux","Rignac","Rodez","Saint-Affrique","Saint-Geniez-d'Olt",
+        "Rieupeyroux","Rignac","Rodez","Saint-Affrique","Saint-Geniez-d'Olt-et-d'Aubrac",
         "Sébazac-Concourès","Villefranche-de-Rouergue","Villeneuve","Naucelle"
       ];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name,index)=>[name,expectedCities[index]]));
