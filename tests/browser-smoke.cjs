@@ -816,6 +816,8 @@ const { chromium } = require("playwright");
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingEvidence: clubs.filter(club =>
           !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.competitionRulesSource ||
           !club.details.activity2026_27 ||
           !club.details.youthCompetition ||
           !club.details.locationSource ||
