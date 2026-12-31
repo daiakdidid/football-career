@@ -1,6 +1,6 @@
 # Département 16 — Charente : audit de 20 clubs autonomes 2026-2027
 
-**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.** La PR #119 a finalisé les trois libellés communaux selon l'INSEE.
 
 ## Méthode et périmètre
 
@@ -80,6 +80,9 @@ Fiches individuelles consultées pour les quatre clubs ajoutés :
 - [x] Fusion dans `main` (PR #117, commit `d68f4aa1472d094d45ff33fa7d348cb88e7aac5e`).
 - [x] Tests navigateur sur `main` réussis (run 53018010630).
 - [x] Déploiement GitHub Pages réussi (run 53018010628).
-- [x] Vérification navigateur du site réellement publié réussie (run 53018058310).
+- [x] Vérification navigateur du site réellement publié réussie après correction communale (run 53018968347).
+- [x] Correction des communes officielles La Rochefoucauld-en-Angoumois, Exideuil-sur-Vienne et Étagnac, avec sources INSEE (PR #119, commit `891b12b01b7dd03060bb5a95f03b3ad5360be328`).
+- [x] Test navigateur sur `main` après correction (run 53018922313).
+- [x] Déploiement GitHub Pages après correction (run 53018922310).
 
 **Statut final : 20 clubs autonomes documentés, intégrés, testés, fusionnés, déployés et vérifiés sur le site publié.**
