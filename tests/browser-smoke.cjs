@@ -118,11 +118,15 @@ const { chromium } = require("playwright");
           !club.city ||
           !club.details.locationSource ||
           !club.details.source ||
-          !club.details.officialName ||
+          !club.details.competitionLabel ||
           !club.details.districtGroup
         ).map(club => club.name),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         groupCounts: ["A","B","C"].map(group => clubs.filter(club => club.details.districtGroup === "U13 D1 groupe " + group).length),
+        wrongSourcePage: clubs.filter(club => {
+          const expectedPage = {A:1,B:2,C:3}[club.details.districtGroup?.slice(-1)];
+          return !club.details.locationSource?.endsWith("#page=" + expectedPage);
+        }).map(club => club.name),
         missingCityDirectory,
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
@@ -137,6 +141,7 @@ const { chromium } = require("playwright");
         aisneTwentyClubCoverage.missingLocationEvidence.length ||
         aisneTwentyClubCoverage.wrongCity.length ||
         aisneTwentyClubCoverage.groupCounts.join(",") !== "8,9,3" ||
+        aisneTwentyClubCoverage.wrongSourcePage.length ||
         aisneTwentyClubCoverage.missingCityDirectory.length ||
         aisneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aisne doit proposer 20 clubs documentés sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
