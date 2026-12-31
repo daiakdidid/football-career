@@ -279,6 +279,29 @@ La correction est désormais implémentée dans la branche `audit/ain-youth-cate
 **Test navigateur :** réussi sur la révision `56ad950d30d5c4a412d9f3295084aac1a809323f`, avec contrôle JavaScript et exécution Chromium. [Voir le workflow](https://github.com/daiakdidid/football-career/actions/runs/52991343230).
 
 **Intégration :** PR #76 ouverte en brouillon, non fusionnée : https://github.com/daiakdidid/football-career/pull/76.
+## Complément d'audit — listes officielles de niveaux U15, U17 et U20
+
+Le contrôle du Bulletin officiel n°16 du 29 octobre 2026 a permis d'exploiter les listes de niveaux et de poules de la saison en cours, et pas uniquement les courriers de rencontres précédemment relevés. Ces tableaux nominatifs constituent une preuve primaire de présence d'une équipe dans la compétition de District indiquée. Ils ne prouvent pas l'existence d'une place disponible pour un nouvel inscrit.
+
+**Rapprochement supplémentaire avec les 20 clubs du jeu :**
+
+| Club | Catégorie primaire supplémentaire | Référence précise dans le bulletin |
+|---|---|---|
+| Ain Sud | U15 | U15 D2, poule B : Ain Sud 2 |
+| Oyonnax Plastics Vallée FC | U15 | U15 D3, poule E : Oyonnax PVFC 2 |
+| FC Veyle Saône | U15 | U15 D3, poule G : Veyle Saône FC 2 |
+| Essor Bresse Saône | U15 | U15 D3, poule H : Essor Bresse Saône 2 |
+| CS Viriat | U17 | U17 D3, poule J : Viriat CS 1 |
+| AS Montréal-la-Cluse | U20 | U20 D1, poule unique : Montréal-la-Cluse AS 1 |
+
+La même page confirme aussi Bourg Sud en U17 D1, déjà enregistré dans `competitionEvidence`. Les autres équipes de la liste U15/U17/U20 qui ne correspondent pas aux 20 clubs retenus ne sont pas ajoutées à cette sélection départementale.
+
+**Mise à jour des données du jeu :** les catégories U15 de Ain Sud, Oyonnax PVFC, FC Veyle Saône et Essor Bresse Saône sont désormais classées dans `competitionEvidence` avec la source officielle du Bulletin n°16 ; elles ne restent plus seulement en preuve secondaire. Pour CS Viriat, U17 passe également en preuve primaire. La source U20 d'AS Montréal-la-Cluse est alignée sur le tableau officiel U20 D1 du même bulletin.
+
+Source primaire : Bulletin officiel du District de l'Ain n°16 du 29 octobre 2026, tableaux des niveaux U15/U17/U20, pages 27-29 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+
+**Limite maintenue :** ce complément ne clôt pas l'audit U14-U20. Les catégories non nommées pour les autres clubs restent à documenter ; aucune absence n'est déduite d'un tableau partiel.
+
 ## Conditions obligatoires avant validation
 
 - [x] Confirmer l'identité et la commune principale des 20 clubs ; distinguer les sources officielles et secondaires.
