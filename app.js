@@ -2552,10 +2552,10 @@ function getCareerEnvironment(career) {
 function renderCareerAtmosphere(career, compact = false) {
   const environment = getCareerEnvironment(career);
   return `<section class="career-atmosphere${compact ? " is-compact" : ""}">
-    <div class="career-atmosphere-top"><span>LE QUOTIDIEN DU CLUB</span><strong>${escapeHtml(environment.label)}</strong></div>
-    <h3>${escapeHtml(career.currentClub?.name || "Ton club")}</h3>
+    <div class="career-atmosphere-top"><span>TON CLUB</span></div>
+    <h3>${escapeHtml(career.currentClub?.name || "Club non renseigné")}</h3>
     ${environment.location ? `<p class="career-atmosphere-location">${escapeHtml(environment.location)}</p>` : ""}
-    <p>${escapeHtml(environment.detail)}</p>
+    <p class="career-atmosphere-detail">${escapeHtml(environment.detail)}</p>
     ${environment.competition ? `<small>${escapeHtml(environment.competition)}</small>` : ""}
     ${environment.stadium ? `<small class="career-atmosphere-stadium">🏟 ${escapeHtml(environment.stadium)}</small>` : ""}
   </section>`;
