@@ -58,6 +58,7 @@ Le procès-verbal de l'Assemblée générale du District du 29 novembre 2024 app
 - Les 20 clubs forment le vivier départemental ; leur présence dans la base n'est pas une promesse de place, de détection, de contrat ou de temps de jeu.
 - La preuve U13 D1 confirme une équipe engagée dans cette catégorie et cette phase, pas l'accueil automatique de tous les âges de 5 à 20 ans.
 - Les catégories jeunes restent des informations documentaires et ne bloquent pas arbitrairement l'accès au vivier. Les règles générales d'âge, de niveau, de proximité et de réalisme de carrière continuent de s'appliquer.
+- Les 20 communes ont aussi été ajoutées au répertoire des villes de départ, avec le département « Aisne », afin qu'elles soient sélectionnables et que le calcul des bassins de proximité les rattache au bon département.
 - La commune est une référence de localisation pour le jeu. Les déplacements et transferts doivent rester cohérents avec la géographie réelle du département et le niveau du joueur.
 - Les noms affichés sont des libellés courts de jeu ; les rapprochements administratifs sont conservés dans les fiches club lorsque le procès-verbal du District permet de les étayer.
 
@@ -65,6 +66,7 @@ Le procès-verbal de l'Assemblée générale du District du 29 novembre 2024 app
 
 - [ ] 20 clubs exactement, noms uniques.
 - [ ] Chaque club possède une commune de référence et une source de localisation.
+- [ ] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [ ] Chaque club est retrouvé dans le calendrier officiel 2026-2027.
 - [ ] Les rapprochements de dénominations ne sont pas présentés comme des preuves d'adresse.
 - [ ] Test navigateur local et test navigateur sur la branche principale réussis.
