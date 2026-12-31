@@ -3790,6 +3790,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Aube",
       "country": "France"
     },
+    {
+      "city": "La Rivière-de-Corps",
+      "region": "Aube",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
