@@ -919,6 +919,51 @@ const { chromium } = require("playwright");
 
 
 
+
+    const correzeTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["AS Saint-Pantaléon-de-Larche","Saint-Pantaléon-de-Larche"],
+        ["US Donzenac","Donzenac"],
+        ["FC Sud Corrèze","Cosnac"],
+        ["FC Argentat","Argentat-sur-Dordogne"],
+        ["ES Ussel","Ussel"],
+        ["ESA Brive","Brive-la-Gaillarde"],
+        ["ASV Malemort","Malemort"],
+        ["AS Seilhacoise","Seilhac"],
+        ["ASF Brive Chapélies","Brive-la-Gaillarde"],
+        ["AS Marcillac Clergoux","Clergoux"],
+        ["CA Meymacois","Meymac"],
+        ["ES Portugais Brive","Brive-la-Gaillarde"],
+        ["FC Neuvic","Neuvic"],
+        ["SS Sainte-Féréole","Sainte-Féréole"],
+        ["APCS Mahorais Brive","Brive-la-Gaillarde"],
+        ["ASPO Brive","Brive-la-Gaillarde"],
+        ["ES Soursac","Soursac"],
+        ["FC Cublac","Cublac"],
+        ["US Saint-Clémentoise","Saint-Clément"],
+        ["Varetz AC","Varetz"]
+      ];
+      const locations=window.FOOTBALL_GAME_DATA.locations.filter(l=>l.departmentNumber==="19"&&l.region==="Nouvelle-Aquitaine"&&l.country==="France");
+      const clubs=locations.flatMap(l=>(l.clubs||[]).map(name=>({name,city:l.city,details:l.clubDetails?.[name]||{}})));
+      const directory=window.FOOTBALL_CITY_DIRECTORY?.France||window.cityDirectory?.France||[];
+      const cities=[...new Set(expected.map(x=>x[1]))];
+      return {
+        count:clubs.length,uniqueCount:new Set(clubs.map(c=>c.name)).size,uniqueCities:new Set(clubs.map(c=>c.city)).size,
+        missing:expected.filter(([n,c])=>!clubs.some(x=>x.name===n&&x.city===c)),
+        unexpected:clubs.filter(c=>!expected.some(([n])=>n===c.name)).map(c=>c.name),
+        missingEvidence:clubs.filter(c=>!c.details.officialName||c.details.city!==c.city||c.details.districtGroup!=="District de la Corrèze"||!c.details.activity2026_27||!c.details.locationSource||c.details.locationSourceType!=="secondary"||!c.details.currentActivitySource||c.details.currentActivitySourceType!=="secondary"||!c.details.currentLeagueTableSource||c.details.currentLeagueTableSourceType!=="secondary"||!c.details.districtDirectorySource||!c.details.clubProfileSource||!c.details.source||c.details.sourceType!=="secondary"||!c.details.officialCompetitionSource||c.details.officialCompetitionSourceType!=="official").map(c=>c.name),
+        unsupportedAgeGates:clubs.filter(c=>c.details.minAge!=null||c.details.maxAge!=null).map(c=>c.name),
+        missingCityDirectory:cities.filter(c=>!directory.some(x=>x.city===c&&x.region==="Corrèze")),
+        missingOfficialCommuneSource:clubs.filter(c=>c.name==="FC Argentat"&&(!c.details.officialCommuneSource||c.details.officialCommuneSourceType!=="official")).map(c=>c.name),
+        excludedGroupements:clubs.some(c=>/^(GJ |Groupement|Entente)/i.test(c.name)),
+        ageEligibility:[isClubEligibleAtAge({},5),isClubEligibleAtAge({},12),isClubEligibleAtAge({},17)]
+      };
+    });
+    if(correzeTwentyClubCoverage.count!==20||correzeTwentyClubCoverage.uniqueCount!==20||correzeTwentyClubCoverage.uniqueCities!==16||correzeTwentyClubCoverage.missing.length||correzeTwentyClubCoverage.unexpected.length||correzeTwentyClubCoverage.missingEvidence.length||correzeTwentyClubCoverage.unsupportedAgeGates.length||correzeTwentyClubCoverage.missingCityDirectory.length||correzeTwentyClubCoverage.missingOfficialCommuneSource.length||correzeTwentyClubCoverage.excludedGroupements||correzeTwentyClubCoverage.ageEligibility.some(v=>v!==true)){
+      throw new Error("La Corrèze doit proposer 20 clubs autonomes documentés dans 16 communes : "+JSON.stringify(correzeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Corrèze : OK");
+
     const cherTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["ES Aubigny-sur-Nère","Aubigny-sur-Nère"],
