@@ -659,11 +659,18 @@ const { chromium } = require("playwright");
           !club.details.source
         ).map(club => club.name),
         missingCityDirectory,
+        unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
+        verifiedMinimumsApply: [
+          !isClubEligibleAtAge({ verifiedMinAge: 18 }, 5),
+          !isClubEligibleAtAge({ verifiedMinAge: 13 }, 12),
+          isClubEligibleAtAge({ verifiedMinAge: 13 }, 13)
+        ],
         cityDirectoryAubeCount: aubeDirectoryEntries.length,
         uniqueCityDirectoryAube,
         excludedOutOfDepartmentClub: clubs.some(club => club.name === "Romilly Champagne FC"),
         excludedGroupements: clubs.some(club => club.name === "Barrissoyes Champagne" || club.name === "Vaudes Animation / JSV"),
-        creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
+        creneYPathwayVerified: Boolean(clubs.find(club => club.name === "FC Creney")?.details?.youthPathway?.includes("PSM/Creney")),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -679,11 +686,14 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.wrongCity.length ||
         aubeTwentyClubCoverage.missingEvidence.length ||
         aubeTwentyClubCoverage.missingCityDirectory.length ||
+        aubeTwentyClubCoverage.unsupportedAgeGates.length ||
+        aubeTwentyClubCoverage.unsupportedMaximumAge.length ||
+        aubeTwentyClubCoverage.verifiedMinimumsApply.some(value => value !== true) ||
         aubeTwentyClubCoverage.cityDirectoryAubeCount !== 20 ||
         aubeTwentyClubCoverage.uniqueCityDirectoryAube !== 20 ||
         aubeTwentyClubCoverage.excludedOutOfDepartmentClub ||
         aubeTwentyClubCoverage.excludedGroupements ||
-        !aubeTwentyClubCoverage.creneYPathway.includes("PSM/Creney") ||
+        !aubeTwentyClubCoverage.creneYPathwayVerified ||
         aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aube doit proposer 20 clubs distincts dans 20 communes du département 10, avec sources et implantations correctes : " + JSON.stringify(aubeTwentyClubCoverage));
     }
