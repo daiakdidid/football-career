@@ -168,7 +168,14 @@ const { chromium } = require("playwright");
           details: location.clubDetails?.[name] || {}
         })))
         .filter(club => expectedNames.includes(club.name));
-      const pathwayNames = ["AA Lapalisse","US Cœur Allier"];
+      const pathwayChecks = [
+        ["AA Lapalisse","GJ Pays de Lapalisse"],
+        ["US Cœur Allier","Centre Allier Foot"]
+      ];
+      const incorrectYouthPathways = pathwayChecks.filter(([name, expected]) => {
+        const club = clubs.find(item => item.name === name);
+        return !club?.details.youthPathway?.includes(expected);
+      }).map(([name]) => name);
       return {
         count: clubs.length,
         uniqueCount: new Set(clubs.map(club => club.name)).size,
@@ -182,12 +189,9 @@ const { chromium } = require("playwright");
         ).map(club => club.name),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingCityDirectory,
-        missingYouthPathway: pathwayNames.filter(name => {
-          const club = clubs.find(item => item.name === name);
-          return !club?.details.youthPathway;
-        }),
+        incorrectYouthPathways,
         ageEvidenceDoesNotBlock: [
-          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ minAge: 6, maxAge: 18 }, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
           isClubEligibleAtAge({ competitionEvidence: {} }, 17)
         ]
@@ -199,7 +203,7 @@ const { chromium } = require("playwright");
         allierTwentyClubCoverage.missingLocationEvidence.length ||
         allierTwentyClubCoverage.wrongCity.length ||
         allierTwentyClubCoverage.missingCityDirectory.length ||
-        allierTwentyClubCoverage.missingYouthPathway.length ||
+        allierTwentyClubCoverage.incorrectYouthPathways.length ||
         allierTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Allier doit proposer 20 clubs documentés, bien localisés et distincts des groupements de jeunes : " + JSON.stringify(allierTwentyClubCoverage));
     }
