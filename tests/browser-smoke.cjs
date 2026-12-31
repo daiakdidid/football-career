@@ -450,6 +450,62 @@ const { chromium } = require("playwright");
       throw new Error("Les Alpes-Maritimes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(alpesMaritimesTwentyClubCoverage));
     }
 
+    const ardecheTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "Entente Sarras Sports Saint-Vallier","AV.S Sud Ardèche Football","O. Centre Ardèche",
+        "FC Cheylarois","USPHC","US du Val d'Ay","Racing Club Malvinois","AS Vallée du Doux",
+        "ES Boulieu les Annonay","FC Eyrieux Embroye","US Davézieux Vidalon","US Rochemaure",
+        "Sporting Club Bourguésan","FC des Jeunes de Vinezac","FC Muzolais","FC Rhône Vallées",
+        "FC du Plateau Ardéchois","AS Berg Helvie","AS Cornas","FC Annonay"
+      ];
+      const expectedCities = [
+        "Sarras","Aubenas","Veyras","Le Cheylard","Lalevade-d'Ardèche","Satillieu","Mauves",
+        "Lamastre","Boulieu-lès-Annonay","Charmes-sur-Rhône","Davézieux","Rochemaure",
+        "Bourg-Saint-Andéol","Vinezac","Saint-Jean-de-Muzols","La Voulte-sur-Rhône","Étables",
+        "Villeneuve-de-Berg","Cornas","Annonay"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "07" &&
+        location.region === "Auvergne-Rhône-Alpes" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        location,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
+      const requiredCities = [...new Set(expectedCities)];
+      const cityDirectory = window.cityDirectory?.France || [];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !(club.details.districtDirectorySource?.startsWith("https://drome-ardeche.fff.fr/") || club.details.districtDirectorySource?.startsWith("https://www.footfcpa07.com/")) ||
+          !club.details.locationSource?.startsWith("https://thefootdata.com/") ||
+          !club.details.currentActivitySource
+        ).map(club => club.name),
+        missingCityDirectory: requiredCities.filter(city =>
+          !cityDirectory.some(entry => entry.city === city && entry.region === "Ardèche")
+        ),
+        untaggedLocations: clubs.filter(club => club.location.departmentNumber !== "07").map(club => club.name)
+      };
+    });
+    if (ardecheTwentyClubCoverage.count !== 20 ||
+        ardecheTwentyClubCoverage.uniqueCount !== 20 ||
+        ardecheTwentyClubCoverage.missing.length ||
+        ardecheTwentyClubCoverage.wrongCity.length ||
+        ardecheTwentyClubCoverage.missingEvidence.length ||
+        ardecheTwentyClubCoverage.missingCityDirectory.length ||
+        ardecheTwentyClubCoverage.untaggedLocations.length) {
+      throw new Error("L'Ardèche doit proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),

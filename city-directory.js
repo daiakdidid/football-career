@@ -101,6 +101,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Annonay",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Anthy-sur-Léman",
       "region": "Haute-Savoie",
       "country": "France"
@@ -143,6 +148,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Athies-sous-Laon",
       "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Aubenas",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -426,6 +436,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Boulieu-lès-Annonay",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Boulogne-Billancourt",
       "region": "Hauts-de-Seine",
       "country": "France"
@@ -453,6 +468,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bourg-lès-Valence",
       "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Bourg-Saint-Andéol",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -741,6 +761,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Charmes-sur-Rhône",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Chartres",
       "region": "Eure-et-Loir",
       "country": "France"
@@ -851,6 +876,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Cornas",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Cornimont",
       "region": "Vosges",
       "country": "France"
@@ -933,6 +963,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Daix",
       "region": "Côte-d'Or",
+      "country": "France"
+    },
+    {
+      "city": "Davézieux",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -1068,6 +1103,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Espalion",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Étables",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -1486,6 +1526,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "La Voulte-sur-Rhône",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Labège",
       "region": "Haute-Garonne",
       "country": "France"
@@ -1498,6 +1543,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Lacapelle-Viescamp",
       "region": "Cantal",
+      "country": "France"
+    },
+    {
+      "city": "Lalevade-d'Ardèche",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Lamastre",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -1573,6 +1628,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Le Cannet",
       "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Le Cheylard",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -1928,6 +1988,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Maurs",
       "region": "Cantal",
+      "country": "France"
+    },
+    {
+      "city": "Mauves",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -2591,6 +2656,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Rochemaure",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Rodez",
       "region": "Aveyron",
       "country": "France"
@@ -2726,6 +2796,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Didier-sous-Aubenas",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Saint-Doulchard",
       "region": "Cher",
       "country": "France"
@@ -2788,6 +2863,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Jean-d'Angély",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Jean-de-Muzols",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -2991,8 +3071,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Sarras",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Sartène",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Satillieu",
+      "region": "Ardèche",
       "country": "France"
     },
     {
@@ -3336,6 +3426,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Veyras",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Vézac",
       "region": "Cantal",
       "country": "France"
@@ -3416,6 +3511,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Villeneuve-de-Berg",
+      "region": "Ardèche",
+      "country": "France"
+    },
+    {
       "city": "Villepreux",
       "region": "Yvelines",
       "country": "France"
@@ -3433,6 +3533,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vincennes",
       "region": "Val-de-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Vinezac",
+      "region": "Ardèche",
       "country": "France"
     },
     {
