@@ -103,7 +103,7 @@ const { chromium } = require("playwright");
         ["Montrevel-en-Bresse","FC Plaine Tonique",["U7","U9","U11","U13"],["U13"]],
         ["Saint-Maurice-de-Gourdans","FC Saint-Maurice-de-Gourdans",["U7","U9","U11","U13"],["U13"]],
         ["Saint-André-d'Huiriat","FC Veyle Saône",["U7","U9","U11","U13"],["U13","U15","U17","U20"]],
-        ["Péronnas","Football Bourg-en-Bresse Péronnas 01",["U7","U9","U11","U13"],["U13"]],
+        ["Péronnas","Football Bourg-en-Bresse Péronnas 01",["U7","U9","U11","U13"],["U14","U15","U16","U18"]],
         ["Bellignat","Oyonnax Plastics Vallée FC",["U7","U9","U11","U13"],["U13","U15","U17"]],
         ["Replonges","US Replonges",["U7","U9","U11","U13"],["U13"]],
         ["Valserhône","Valserhône Foot",["U7","U9","U11","U13"],["U13","U15","U17"]],
@@ -122,11 +122,11 @@ const { chromium } = require("playwright");
           u8u9: details ? isClubEligibleAtAge(details, 7) && isClubEligibleAtAge(details, 8) : false,
           u10u11: details ? isClubEligibleAtAge(details, 9) && isClubEligibleAtAge(details, 10) : false,
           u12u13: details ? isClubEligibleAtAge(details, 11) && isClubEligibleAtAge(details, 12) : false,
-          u14u15: details ? isClubEligibleAtAge(details, 13) === competitions.includes("U15") &&
+          u14u15: details ? isClubEligibleAtAge(details, 13) === (competitions.includes("U14") || competitions.includes("U15")) &&
             isClubEligibleAtAge(details, 14) === competitions.includes("U15") : false,
-          u16u17: details ? isClubEligibleAtAge(details, 15) === competitions.includes("U17") &&
+          u16u17: details ? isClubEligibleAtAge(details, 15) === (competitions.includes("U16") || competitions.includes("U17")) &&
             isClubEligibleAtAge(details, 16) === competitions.includes("U17") : false,
-          u18u19: details ? isClubEligibleAtAge(details, 17) === competitions.includes("U20") &&
+          u18u19: details ? isClubEligibleAtAge(details, 17) === (competitions.includes("U18") || competitions.includes("U20")) &&
             isClubEligibleAtAge(details, 18) === competitions.includes("U20") : false
         };
       });
