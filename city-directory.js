@@ -4252,6 +4252,57 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Eure",
       "country": "France"
     }
+,
+    {
+      "city": "Dammarie",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Lèves",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Brezolles",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Gallardon",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Amilly",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Le Coudray",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Anet",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Senonches",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Gault-Saint-Denis",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Cloyes-les-Trois-Rivières",
+      "region": "Eure-et-Loir",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
