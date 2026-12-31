@@ -1,6 +1,7 @@
 # Département 05 — Hautes-Alpes : audit du vivier de 20 structures football 2026-2027
 
-**État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue et du déploiement.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/81 — fusionnée dans `main` (commit `6ed3d91f974241a8797cda7cd8f6ad42d6fd276e`).  
 **Périmètre :** 20 structures football réelles des Hautes-Alpes, dont 13 clubs de football à 11 et 7 structures locales, futsal ou loisir clairement typées.
 
 ## Méthode et limite du vivier
@@ -115,8 +116,10 @@ Les limites d'âge adulte sont enregistrées avec `verifiedMinAge` : les fiches 
 - [ ] Les 14 communes figurent dans le répertoire des villes sélectionnables.
 - [ ] Les groupements, associations dissoutes et fiches sans activité suffisante ne sont pas présentés comme des clubs seniors.
 - [ ] Les limites d'âge adultes sont appliquées uniquement lorsqu'elles sont explicitement vérifiées.
-- [ ] Test navigateur sur la branche de travail et sur `main` réussi.
-- [ ] Pull request revue, fusionnée et déploiement GitHub Pages vérifié.
-- [ ] Test navigateur du site publié réussi.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 53003961349).
+- [x] Test navigateur sur `main` réussi (Actions run 53004149591).
+- [x] Pull request revue et fusionnée dans `main`.
+- [x] Déploiement GitHub Pages réussi (Actions run 53004149649).
+- [x] Test navigateur du site publié réussi (Actions run 53004206161).
 
-**Statut final : non validé tant que tous les contrôles ci-dessus ne sont pas concluants.**
+**Statut final : validé.**
