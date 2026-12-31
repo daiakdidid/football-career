@@ -2352,6 +2352,49 @@ const { chromium } = require("playwright");
       throw new Error("La page Ma carrière ne présente pas le profil complet sur 20.");
     }
 
+
+    const ardennesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = ["AS Tournes Renwez Mazures Arreux Montcornet","Joyeuse de Warcq","CA Villers-Semeuse","CS Sedan Ardennes","ENT.S Charleville","US Flize","FC Bogny-sur-Meuse","AS Bourg Rocroi","FC de Haybes","Rethel Sportif Football","AS de Mouzon","US Bazeilles","US Les Ayvelles","ES Juniville","RC Nouzonville","Liart/Signy L'Abbaye FC","Qui Vive Douzy","AM.S d'Asfeld","AM.S Tagnon","US Machault"];
+      const expectedCities = ["Renwez","Warcq","Villers-Semeuse","Sedan","Charleville-Mézières","Flize","Bogny-sur-Meuse","Rocroi","Haybes","Rethel","Mouzon","Bazeilles","Les Ayvelles","Juniville","Nouzonville","Signy-l'Abbaye","Pure","Asfeld","Tagnon","Machault"];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Ardennes")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.region === "Grand Est" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        }))).filter(club => expectedNames.includes(club.name));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.city || !club.details.locationSource || !club.details.source || !club.details.officialName
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthContactGroups: [] }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (ardennesTwentyClubCoverage.count !== 20 ||
+        ardennesTwentyClubCoverage.uniqueCount !== 20 ||
+        ardennesTwentyClubCoverage.missing.length ||
+        ardennesTwentyClubCoverage.missingLocationEvidence.length ||
+        ardennesTwentyClubCoverage.wrongCity.length ||
+        ardennesTwentyClubCoverage.missingCityDirectory.length ||
+        ardennesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Ardennes doivent proposer 20 clubs distincts, localisés et documentés : " + JSON.stringify(ardennesTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans les Ardennes : OK");
+
     console.log("Deux parcours opposés sur trois saisons : OK");
     console.log("Différences durables de focus et d'attributs : OK");
 
