@@ -1,7 +1,8 @@
 # Département 03 — Allier : audit du vivier de 20 clubs 2026-2027
 
 **État : validé, fusionné et publié le 31 décembre 2026.**  
-**PR :** https://github.com/daiakdidid/football-career/pull/78 — fusionnée dans `main` (commit `6f0e0d5481f1f647e43beb94828b21a1f5befb93`).  
+**PR initiale :** https://github.com/daiakdidid/football-career/pull/78 — fusionnée dans `main`.  
+**Finalisation du rattachement départemental :** PR #116, fusionnée dans `main` (commit `92f41ea95504e7108cdeef7c0330c8703c666489`).  
 **Périmètre :** 20 clubs réels retenus dans le vivier du département 03, dans `game-data.js`.
 
 ## Méthode de sélection
@@ -90,16 +91,16 @@ Cette distinction évite de présenter un groupement de jeunes comme un club sen
 - La commune retenue est une commune de référence pour le jeu, pas nécessairement l'adresse du siège administratif ni l'unique terrain du club.
 - Les déplacements et transferts doivent rester cohérents avec la géographie réelle du département et le niveau du joueur.
 
-## Contrôles à effectuer avant validation
+## Contrôles de validation
 
 - [x] 20 clubs exactement, noms uniques.
 - [x] Chaque club possède une commune de référence et une source de localisation.
 - [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Chaque équipe/club ou son parcours jeune est retrouvé dans les documents officiels 2026-2027.
 - [x] Les deux groupements de jeunes sont distingués des clubs seniors autonomes.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 53000005412).
-- [x] Test navigateur sur `main` réussi (Actions run 53000137424).
-- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 53000137354).
-- [x] Test navigateur du site publié réussi (Actions run 53000182282).
+- [x] Test navigateur sur la branche de travail réussi (finalisation PR #116, Actions run 53017474056).
+- [x] Test navigateur sur `main` réussi (Actions run 53020909016).
+- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 53020909015).
+- [x] Test navigateur du site publié réussi (Actions run 53020959516).
 
 **Statut final : validé.**
