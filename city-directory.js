@@ -41,11 +41,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Aix-en-Provence",
-      "region": "Bouches-du-Rhône",
-      "country": "France"
-    },
-    {
       "city": "Ajaccio",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -1903,11 +1898,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Marsannay-la-Côte",
       "region": "Côte-d'Or",
-      "country": "France"
-    },
-    {
-      "city": "Marseille",
-      "region": "Bouches-du-Rhône",
       "country": "France"
     },
     {
