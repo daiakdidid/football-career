@@ -146,6 +146,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Asfeld",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Athies-sous-Laon",
       "region": "Aisne",
       "country": "France"
@@ -203,6 +208,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Auriol",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Auvillers-les-Forges",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -288,6 +298,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bayonne",
       "region": "Pyrénées-Atlantiques",
+      "country": "France"
+    },
+    {
+      "city": "Bazeilles",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -393,6 +408,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bocognano",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Bogny-sur-Meuse",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -756,6 +776,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Charleville-Mézières",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Charmes",
       "region": "Aisne",
       "country": "France"
@@ -773,6 +798,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Château-Arnoux-Saint-Auban",
       "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Château-Porcien",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -1228,6 +1258,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Frasne",
       "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Fromelennes",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -1731,6 +1766,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Les Ayvelles",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Les Écorces",
       "region": "Doubs",
       "country": "France"
@@ -2171,6 +2211,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Mouzon",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Moy-de-l'Aisne",
       "region": "Aisne",
       "country": "France"
@@ -2556,6 +2601,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Prix-lès-Mézières",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Propriano",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -2606,8 +2656,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Renwez",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Réquista",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Rethel",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -2658,6 +2718,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Rochemaure",
       "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Rocroi",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -3111,6 +3176,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Sedan",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Seloncourt",
       "region": "Doubs",
       "country": "France"
@@ -3173,6 +3243,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Strasbourg",
       "region": "Bas-Rhin",
+      "country": "France"
+    },
+    {
+      "city": "Tagnon",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -3521,6 +3596,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Villers-Semeuse",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Villeurbanne",
       "region": "Métropole de Lyon",
       "country": "France"
@@ -3548,6 +3628,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vitry-sur-Seine",
       "region": "Val-de-Marne",
+      "country": "France"
+    },
+    {
+      "city": "Vivier-au-Court",
+      "region": "Ardennes",
       "country": "France"
     },
     {
