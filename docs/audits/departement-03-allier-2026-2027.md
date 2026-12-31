@@ -61,7 +61,7 @@ Cette distinction évite de présenter un groupement de jeunes comme un club sen
 |---|---|
 | Montluçon Football | https://acceslibre.beta.gouv.fr/app/03-montlucon/a/stade/erp/montlucon-football/ |
 | Académie Sportive Moulins Football | https://asmoulinsfoot.fr/club/les-stades/ |
-| Moulins Yzeure Foot | https://www.moulinsyzeurefoot.com/ |
+| Moulins Yzeure Foot | District de l'Allier, dossier officiel de la section sportive 2026, adresse Yzatis à Yzeure : https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Dossier-inscription-section-sportive-masculine-2026.pdf#page=5 |
 | RC Vichy | https://rcvichy.com/contact/ |
 | SCA Cusset | Guide des sports de la Ville de Cusset : https://www.ville-cusset.com/wp-content/uploads/2019/08/GUIDE_DES_SPORTS_QC_22_23_BD.pdf#page=16 |
 | AS Domérat | https://www.domerat.fr/fiche-annuaire/association-sportive-domeratoise/ |
