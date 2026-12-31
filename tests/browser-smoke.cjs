@@ -976,6 +976,120 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes en Cantal : OK");
 
+    const bouchesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "FC Septèmes-Consolat","AS Grans","Gardanne-Biver FC","AS Gémenos","AS Rognac",
+        "Olympique Cabriès-Calas","Berre SPC","CA Plan-de-Cuques","US Venelles","JS des Pennes Mirabeau",
+        "MGCB FC","FC Étoile Huveaune","Carnoux FC","CA Croix-Sainte","FC Martigues",
+        "US Eguilles","Olympique Rovenain","US Miramas","AC Port-de-Bouc","AC Arles"
+      ];
+      const expectedCityByName = {
+        "FC Septèmes-Consolat":"Septèmes-les-Vallons",
+        "AS Grans":"Grans",
+        "Gardanne-Biver FC":"Gardanne",
+        "AS Gémenos":"Gémenos",
+        "AS Rognac":"Rognac",
+        "Olympique Cabriès-Calas":"Cabriès",
+        "Berre SPC":"Berre-l'Étang",
+        "CA Plan-de-Cuques":"Plan-de-Cuques",
+        "US Venelles":"Venelles",
+        "JS des Pennes Mirabeau":"Les Pennes-Mirabeau",
+        "MGCB FC":"Marignane",
+        "FC Étoile Huveaune":"Auriol",
+        "Carnoux FC":"Carnoux-en-Provence",
+        "CA Croix-Sainte":"Martigues",
+        "FC Martigues":"Martigues",
+        "US Eguilles":"Éguilles",
+        "Olympique Rovenain":"Le Rove",
+        "US Miramas":"Miramas",
+        "AC Port-de-Bouc":"Port-de-Bouc",
+        "AC Arles":"Arles"
+      };
+      const expectedCities = [...new Set(Object.values(expectedCityByName))];
+      const cityDirectory = window.cityDirectory?.France || [];
+      const bouchesDirectoryEntries = cityDirectory.filter(entry => entry.region === "Bouches-du-Rhône");
+      const officialSource = "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/";
+      const staleLegacyRecords = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France" &&
+        location.departmentNumber !== "13" &&
+        (location.clubs || []).some(name => location.clubDetails?.[name]?.source === officialSource)
+      ).map(location => location.city);
+      const missingCityDirectory = expectedCities.filter(city =>
+        !bouchesDirectoryEntries.some(entry => entry.city === city)
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "13" &&
+          location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name] ||
+          club.details.city !== club.city).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.activity2026_27 ||
+          !Array.isArray(club.details.seniorTeams2026_27) ||
+          !club.details.youthCompetition ||
+          !club.details.locationSource ||
+          club.details.locationSourceType !== "secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType !== "secondary" ||
+          !club.details.districtDirectorySource ||
+          !club.details.clubProfileSource ||
+          club.details.source !== officialSource ||
+          club.details.officialCompetitionSource !== officialSource ||
+          club.details.officialCompetitionSourceType !== "official"
+        ).map(club => club.name),
+        missingCityDirectory,
+        staleLegacyRecords,
+        unsupportedAgeGates: clubs.filter(club =>
+          club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)
+        ).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club =>
+          club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)
+        ).map(club => club.name),
+        officialCompetitionCount: clubs.filter(club => club.details.officialCompetitionSource).length,
+        cityDirectoryBouchesCount: bouchesDirectoryEntries.length,
+        uniqueCityDirectoryBouches: new Set(bouchesDirectoryEntries.map(entry => entry.city)).size,
+        excludedGroupements: clubs.some(club =>
+          /groupement|entente|groupe jeunes/i.test(club.name)
+        ),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (bouchesTwentyClubCoverage.count !== 20 ||
+        bouchesTwentyClubCoverage.uniqueCount !== 20 ||
+        bouchesTwentyClubCoverage.uniqueCities !== 19 ||
+        bouchesTwentyClubCoverage.missing.length ||
+        bouchesTwentyClubCoverage.unexpected.length ||
+        bouchesTwentyClubCoverage.wrongCity.length ||
+        bouchesTwentyClubCoverage.missingEvidence.length ||
+        bouchesTwentyClubCoverage.missingCityDirectory.length ||
+        bouchesTwentyClubCoverage.staleLegacyRecords.length ||
+        bouchesTwentyClubCoverage.unsupportedAgeGates.length ||
+        bouchesTwentyClubCoverage.unsupportedMaximumAge.length ||
+        bouchesTwentyClubCoverage.officialCompetitionCount !== 20 ||
+        bouchesTwentyClubCoverage.cityDirectoryBouchesCount !== 19 ||
+        bouchesTwentyClubCoverage.uniqueCityDirectoryBouches !== 19 ||
+        bouchesTwentyClubCoverage.excludedGroupements ||
+        bouchesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Bouches-du-Rhône doivent proposer 20 clubs autonomes dans 19 communes, avec sources et implantations correctes : " + JSON.stringify(bouchesTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes dans les Bouches-du-Rhône : OK");
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
