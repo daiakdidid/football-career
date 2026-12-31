@@ -3410,6 +3410,96 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Hautes-Alpes",
       "country": "France"
     }
+    {
+      "city": "Cagnes-sur-Mer",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Mougins",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Roquebrune-Cap-Martin",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Le Cannet",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Grasse",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Antibes",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Carros",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Mandelieu-la-Napoule",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Roquefort-les-Pins",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "La Gaude",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Colomars",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Biot",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Menton",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Pégomas",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Tourrettes-sur-Loup",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Mouans-Sartoux",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Villeneuve-Loubet",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Valbonne",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
