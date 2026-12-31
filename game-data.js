@@ -2526,6 +2526,111 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Gouzon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Groupement Foot Géné 23"],
+      clubDetails: {
+        "Groupement Foot Géné 23": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Guéret", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Guérétoise"],
+      clubDetails: {
+        "ES Guérétoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Auzances", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Entente Auzances-Mainsat"],
+      clubDetails: {
+        "Entente Auzances-Mainsat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Sulpice-le-Guérétois", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Saint-Sulpice-le-Guérétois"],
+      clubDetails: {
+        "AS Saint-Sulpice-le-Guérétois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Aubusson", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Pôle Sud Creuse GJ"],
+      clubDetails: {
+        "Pôle Sud Creuse GJ": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Dun-le-Palestel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Dun-Naillat"],
+      clubDetails: {
+        "ES Dun-Naillat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "La Souterraine", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ESM La Souterraine"],
+      clubDetails: {
+        "ESM La Souterraine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Bourganeuf", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US des Clubs de Bourganeuf"],
+      clubDetails: {
+        "US des Clubs de Bourganeuf": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Bénévent-l'Abbaye", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Bénévent-Marsac"],
+      clubDetails: {
+        "ES Bénévent-Marsac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Sainte-Feyre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Rapid FC Sainte-Feyre"],
+      clubDetails: {
+        "Rapid FC Sainte-Feyre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Boussac-Bourg", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Nord Est Creuse"],
+      clubDetails: {
+        "AS Nord Est Creuse": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Chambon-sur-Voueize", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ Espoirs Combrailles"],
+      clubDetails: {
+        "GJ Espoirs Combrailles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Bellegarde-en-Marche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Foyer Rural de Bellegarde"],
+      clubDetails: {
+        "Foyer Rural de Bellegarde": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Vallière", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Vallière"],
+      clubDetails: {
+        "US Vallière": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Fiel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["US Saint-Fiel"],
+      clubDetails: {
+        "US Saint-Fiel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-3-u13?organisme=creuse&saison=2026" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
