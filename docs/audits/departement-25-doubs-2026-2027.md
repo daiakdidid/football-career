@@ -1,6 +1,6 @@
 # Département 25 — Doubs : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : test navigateur de branche réussi ; en attente de fusion, tests sur main et publication.**
 
 **Périmètre :** 20 associations de football distinctes dans 19 communes du département du Doubs. Deux associations indépendantes sont implantées à Pontarlier : le C.A. de Pontarlier (affiliation FFF 500527) et le Tt Pontarlier Football Club (affiliation FFF 546508). Elles sont comptées séparément ; les équipes réserves d'une même association ne sont jamais comptées comme des clubs supplémentaires.
 
@@ -61,10 +61,10 @@ Les réserves d'un même club sont comptées une seule fois. Les clubs de futsal
 - [x] Localisation de l'E.S. Les Fonges 91 corrigée vers Aubonne à partir du siège associatif RNA.
 - [x] Entrées existantes du jeu enrichies sans conserver les bornes U13 génériques.
 - [x] Communes manquantes ajoutées au répertoire géographique.
-- [ ] Test navigateur sur la branche réussi.
+- [x] Test navigateur sur la branche réussi.
 - [ ] Fusion dans `main`.
 - [ ] Tests navigateur sur `main` réussis.
 - [ ] Déploiement GitHub Pages réussi.
 - [ ] Test navigateur du site réellement publié réussi.
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : test de branche réussi ; fusion et vérification de la publication encore en attente.**
