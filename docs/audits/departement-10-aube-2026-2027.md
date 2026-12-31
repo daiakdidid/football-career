@@ -20,7 +20,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - **Essor SC du Melda** est rattaché à **Saint-Lyé**, commune recensée pour le club, et non à Fontaine-les-Grès.
 - **FC Creney** est conservé : le District Aube a publié le 1er décembre 2026 une activité conjointe avec l'ESC Melda, avec animations U7/U9/U11 et matchs U13 au stade municipal de Creney.
 - **FC Traînel** est conservé comme club aubois actif : il est engagé en seniors D2 et en U15 à 8 en 2026-2027. Aucune équipe U13 actuelle n'est revendiquée dans cette fiche.
-- **AJ Saint Aubinoise** remplace Romilly Champagne FC : le club est basé à Saint-Aubin et engagé en seniors D2 en 2026-2027. Sa filière jeunes n'est pas affirmée faute de preuve actuelle suffisante.
+- **AS Payns** remplace Romilly Champagne FC : le club est basé à Payns, engagé en U13 D3 et en seniors D3 en 2026-2027, d'après les documents du District.
 
 ## Les 20 clubs retenus
 
@@ -28,7 +28,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 |---:|---|---|---|---|
 | 1 | ESTAC | Troyes | U13 D1 ; structure de formation de l'ESTAC | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 2 | Sainte Savine Football | Verrières | Seniors D3 · U19 D1 · U15 D1 · U13 D1 | [TheFootData — Sainte Savine Football](https://thefootdata.com/clubs/sainte-savine-football?saison=2026) |
-| 3 | AJ Saint Aubinoise | Saint-Aubin | Seniors D2 ; aucune filière jeunes actuelle confirmée | [SportCorico — AJ Saint Aubinoise](https://www.sportcorico.com/clubs/a-j-saint-aubinoise) |
+| 3 | AS Payns | Payns | U13 D3 et seniors D3 · saison 2026-2027 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 4 | FC Nogentais | Nogent-sur-Seine | U13 D1 ; équipes seniors et jeunes du District | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 5 | Bar-sur-Aube FC | Bar-sur-Aube | Seniors R3/D2 · U18F · U17 · U15/U13 district | [SportCorico — Bar-sur-Aube FC](https://www.sportcorico.com/clubs/bar-sur-aube-football-club) |
 | 6 | Barrissoyes Champagne | Bar-sur-Seine | U13 D1 et D3 ; autres équipes du District | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
