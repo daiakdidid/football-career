@@ -2765,6 +2765,140 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Arcey", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["US ARCEY"],
+      clubDetails: {
+        "US ARCEY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Audincourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS AUDINCOURT"],
+      clubDetails: {
+        "AS AUDINCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC BART"],
+      clubDetails: {
+        "FC BART": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Besançon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["BESANÇON FOOTBALL", "RACING BESANÇON"],
+      clubDetails: {
+        "BESANÇON FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" },
+        "RACING BESANÇON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Frasne", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["CS FRASNE"],
+      clubDetails: {
+        "CS FRASNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "La Rivière-Drugeon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["US LAVERON"],
+      clubDetails: {
+        "US LAVERON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Levier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS LEVIER"],
+      clubDetails: {
+        "AS LEVIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["US LES ECORCES"],
+      clubDetails: {
+        "US LES ECORCES": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Les Fins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["US LES FINS"],
+      clubDetails: {
+        "US LES FINS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Morteau", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC MORTEAU-MONTLEBON"],
+      clubDetails: {
+        "FC MORTEAU-MONTLEBON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Montbéliard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC SOCHAUX-MONTBÉLIARD"],
+      clubDetails: {
+        "FC SOCHAUX-MONTBÉLIARD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Ornans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS ORNANS"],
+      clubDetails: {
+        "AS ORNANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["CA PONTARLIER"],
+      clubDetails: {
+        "CA PONTARLIER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Pont-de-Roide-Vermondans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["US PONT-DE-ROIDE-VERMONDANS"],
+      clubDetails: {
+        "US PONT-DE-ROIDE-VERMONDANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Seloncourt", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC SELONCOURT"],
+      clubDetails: {
+        "FC SELONCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Serre-les-Sapins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC GRAND BESANÇON"],
+      clubDetails: {
+        "FC GRAND BESANÇON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Saint-Vit", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["US SAINT-VIT"],
+      clubDetails: {
+        "US SAINT-VIT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Valdahon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC VALDAHON-VERCEL"],
+      clubDetails: {
+        "FC VALDAHON-VERCEL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
+      city: "Villars-sous-Écot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS"],
+      clubDetails: {
+        "FC VILLARS L'ISLE SAINT MAURICE BLUSSANS": { minAge: 11, maxAge: 13, youthCompetition: "U13G · phase automne 2026-2027", source: "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
