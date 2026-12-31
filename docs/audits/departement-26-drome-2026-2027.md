@@ -1,6 +1,6 @@
 # Département 26 — Drôme : audit du vivier de 20 clubs 2026-2027
 
-**État : test navigateur de branche réussi ; en attente de fusion, tests sur main et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 **Périmètre :** 20 associations de football distinctes dans 18 communes de la Drôme. Deux clubs sont implantés à Valence (O. de Valence et A.S. Portugaise Valence) et deux à Montélimar (Football Club Montélimar et U. Montilienne S.). Les équipes réserves d'une même association ne sont pas comptées comme des clubs supplémentaires.
 
@@ -71,8 +71,8 @@ Source secondaire de recoupement :
 - [x] 6 communes ajoutées au répertoire géographique.
 - [x] Test navigateur sur la branche réussi.
 - [x] Fusion dans `main` (PR #157, commit `b0c789446d442f6af8c7ebb05f541cfc0bb2237f`).
-- [x] Tests navigateur sur `main` réussis (run `53032589447`).
-- [x] Déploiement GitHub Pages réussi (run `53032589358`).
-- [x] Test navigateur du site réellement publié réussi (run `53032638997`).
+- [x] Tests navigateur sur `main` réussis (run `53032748589`).
+- [x] Déploiement GitHub Pages réussi (run `53032748509`).
+- [x] Test navigateur du site réellement publié réussi (run `53032791091`).
 
 **Statut final : validé, fusionné dans main, déployé et vérifié sur le site publié.**
