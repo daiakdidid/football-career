@@ -523,7 +523,8 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["AS Dauphinoise"],
       clubDetails: { "AS Dauphinoise": { minAge: 16, maxAge: 18, youthCompetition: "Équipe senior D2 · aucune équipe jeune identifiée en 2026-2027 ; accès jeune à confirmer", source: "https://www.sportcorico.com/clubs/as-dauphinoise" } }
     },
-city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
+    {
+      city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
       clubsPrecision: "city",
