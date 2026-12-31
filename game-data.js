@@ -4406,145 +4406,547 @@ window.FOOTBALL_GAME_DATA = {
 
 
     {
-      city: "Brou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ETOILE DE BROU"],
+    {
+      city: "Dammarie", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["DAMMARIE FOOT BOIS GUESLIN"],
       clubDetails: {
-        "ETOILE DE BROU": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/et-brou" }
+        "DAMMARIE FOOT BOIS GUESLIN": {
+          officialName: "Dammarie Foot Bois Gueslin",
+          city: "Dammarie",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 1 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/dammarie-foot-bois-gueslin",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/dammarie-foot-bois-gueslin",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/dammarie-foot-bois-gueslin",
+          source: "https://thefootdata.com/en/clubs/dammarie-foot-bois-gueslin"
+        }
       }
     },
     {
-      city: "Bû", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["RCBU ABONDANT"],
-      clubDetails: {
-        "RCBU ABONDANT": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/racing-club-bu-abondant" }
-      }
-    },
-    {
-      city: "Chartres", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["C'CHARTRES FOOTBALL"],
-      clubDetails: {
-        "C'CHARTRES FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/cchartres-football" }
-      }
-    },
-    {
-      city: "Châteauneuf-en-Thymerais", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS CHATEAUNEUF EN THYMERAIS"],
-      clubDetails: {
-        "AS CHATEAUNEUF EN THYMERAIS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais" }
-      }
-    },
-    {
-      city: "Dreux", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC DROUAIS"],
-      clubDetails: {
-        "FC DROUAIS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-drouais-dreux" }
-      }
-    },
-    {
-      city: "Épernon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM. EPERNON"],
-      clubDetails: {
-        "AM. EPERNON": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/am-epernon" }
-      }
-    },
-    {
-      city: "Illiers-Combray", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["UNI.POP. ILLIERS COMBRAY"],
-      clubDetails: {
-        "UNI.POP. ILLIERS COMBRAY": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/unipop-illiers-combray" }
-      }
-    },
-    {
-      city: "Janville", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS TOURY-JANVILLE"],
-      clubDetails: {
-        "AS TOURY-JANVILLE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/as-toury-janville" }
-      }
-    },
-    {
-      city: "Lucé", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC LUCE OUEST"],
-      clubDetails: {
-        "FC LUCE OUEST": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-luce-ouest" }
-      }
-    },
-    {
-      city: "Luisant", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["LUISANT AC"],
-      clubDetails: {
-        "LUISANT AC": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/luisant-ac" }
-      }
-    },
-    {
-      city: "Maintenon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES MAINTENON PIERRES"],
-      clubDetails: {
-        "ES MAINTENON PIERRES": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ents-maintenon-pierres-f" }
-      }
-    },
-    {
-      city: "Mainvilliers", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["CS MAINVILLIERS"],
-      clubDetails: {
-        "CS MAINVILLIERS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/cs-mainvilliers-football" }
-      }
-    },
-    {
-      city: "Nogent-le-Roi", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES NOGENT LE ROI"],
-      clubDetails: {
-        "ES NOGENT LE ROI": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ents-nogent-le-roi" }
-      }
-    },
-    {
-      city: "Nogent-le-Rotrou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM.S. NOGENT LE ROTROU"],
-      clubDetails: {
-        "AM.S. NOGENT LE ROTROU": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou" }
-      }
-    },
-    {
-      city: "Saint-Georges-sur-Eure", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC ST GEORGES SUR EURE"],
-      clubDetails: {
-        "FC ST GEORGES SUR EURE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-st-georges-s-eure" }
-      }
-    },
-    {
-      city: "Saint-Rémy-sur-Avre", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC REMOIS ST REMY SUR AVRE"],
-      clubDetails: {
-        "FC REMOIS ST REMY SUR AVRE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre" }
-      }
-    },
-    {
-      city: "Sours", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AM. SOURS"],
-      clubDetails: {
-        "AM. SOURS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/am-sours" }
-      }
-    },
-    {
-      city: "Tréon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      city: "Tréon", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
       clubs: ["AM.S. TREON"],
       clubDetails: {
-        "AM.S. TREON": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ams-treon" }
+        "AM.S. TREON": {
+          officialName: "Am.S. Treon",
+          city: "Tréon",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/en/clubs/ams-treon",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ams-treon",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/ams-treon",
+          source: "https://thefootdata.com/en/clubs/ams-treon"
+        }
       }
     },
     {
-      city: "Villemeux-sur-Eure", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS VILLEMEUX"],
+      city: "Lèves", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["F.C. LEVES"],
       clubDetails: {
-        "AS VILLEMEUX": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/as-villemeux-s-eure" }
+        "F.C. LEVES": {
+          officialName: "F.C. Leves",
+          city: "Lèves",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/en/clubs/fc-leves",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-leves",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-leves",
+          source: "https://thefootdata.com/en/clubs/fc-leves"
+        }
       }
     },
     {
-      city: "Ymonville", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      city: "Chartres", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["C'CHARTRES FOOTBALL"],
+      clubDetails: {
+        "C'CHARTRES FOOTBALL": {
+          officialName: "C'Chartres Football",
+          city: "Chartres",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · National 2 · saison 2026-2027",
+          seniorCompetition: "National 2",
+          locationSource: "https://thefootdata.com/en/clubs/cchartres-football",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/cchartres-football",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          officialLevelSource: "https://foot-centre.fff.fr/wp-content/uploads/sites/9/bsk-pdf-manager/d441abb4bc29b13aff3a883afaee605a.pdf#page=1", officialLevelSourceType: "official",
+          clubProfileSource: "https://thefootdata.com/en/clubs/cchartres-football",
+          source: "https://thefootdata.com/en/clubs/cchartres-football"
+        }
+      }
+    },
+    {
+      city: "Ymonville", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
       clubs: ["AV. YMONVILLE"],
       clubDetails: {
-        "AV. YMONVILLE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/av-ymonville" }
+        "AV. YMONVILLE": {
+          officialName: "Av. Ymonville",
+          city: "Ymonville",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/en/clubs/av-ymonville",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/av-ymonville",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/av-ymonville",
+          source: "https://thefootdata.com/en/clubs/av-ymonville"
+        }
       }
     },
+    {
+      city: "Dreux", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["A.S. TOUT HORIZON DREUX"],
+      clubDetails: {
+        "A.S. TOUT HORIZON DREUX": {
+          officialName: "A.S. Tout Horizon Dreux",
+          city: "Dreux",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 · saison 2026-2027",
+          seniorCompetition: "Départemental 1",
+          locationSource: "https://thefootdata.com/en/clubs/as-tout-horizon-dreux",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-tout-horizon-dreux",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-tout-horizon-dreux",
+          source: "https://thefootdata.com/en/clubs/as-tout-horizon-dreux"
+        }
+      }
+    },
+    {
+      city: "Châteauneuf-en-Thymerais", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["AV.S. CHATEAUNEUF EN THYMERAIS"],
+      clubDetails: {
+        "AV.S. CHATEAUNEUF EN THYMERAIS": {
+          officialName: "Av.S. Chateauneuf En Thymerais",
+          city: "Châteauneuf-en-Thymerais",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais",
+          source: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais"
+        }
+      }
+    },
+    {
+      city: "Nogent-le-Rotrou", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["AM.S. NOGENT LE ROTROU"],
+      clubDetails: {
+        "AM.S. NOGENT LE ROTROU": {
+          officialName: "Am.S. Nogent Le Rotrou",
+          city: "Nogent-le-Rotrou",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou",
+          source: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou"
+        }
+      }
+    },
+    {
+      city: "Brezolles", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["U.S. BREZOLLES"],
+      clubDetails: {
+        "U.S. BREZOLLES": {
+          officialName: "U.S. Brezolles",
+          city: "Brezolles",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/us-brezolles",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-brezolles",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/us-brezolles",
+          source: "https://thefootdata.com/en/clubs/us-brezolles"
+        }
+      }
+    },
+    {
+      city: "Gallardon", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["AM. GALLARDON"],
+      clubDetails: {
+        "AM. GALLARDON": {
+          officialName: "Am. Gallardon",
+          city: "Gallardon",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 · saison 2026-2027",
+          seniorCompetition: "Départemental 2",
+          locationSource: "https://thefootdata.com/en/clubs/am-gallardon",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/am-gallardon",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/am-gallardon",
+          source: "https://thefootdata.com/en/clubs/am-gallardon"
+        }
+      }
+    },
+    {
+      city: "Lucé", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["AM. DE LUCE FOOTBALL"],
+      clubDetails: {
+        "AM. DE LUCE FOOTBALL": {
+          officialName: "Am. De Luce Football",
+          city: "Lucé",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/am-de-luce-football",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/am-de-luce-football",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/am-de-luce-football",
+          source: "https://thefootdata.com/en/clubs/am-de-luce-football"
+        }
+      }
+    },
+    {
+      city: "Amilly", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["AMILLY FC"],
+      clubDetails: {
+        "AMILLY FC": {
+          officialName: "Amilly Fc",
+          city: "Amilly",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 · saison 2026-2027",
+          seniorCompetition: "Départemental 2",
+          locationSource: "https://thefootdata.com/en/clubs/amilly-fc",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/amilly-fc",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/amilly-fc",
+          source: "https://thefootdata.com/en/clubs/amilly-fc"
+        }
+      }
+    },
+    {
+      city: "Nogent-le-Roi", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["ENT.S. NOGENT LE ROI"],
+      clubDetails: {
+        "ENT.S. NOGENT LE ROI": {
+          officialName: "Ent.S. Nogent Le Roi",
+          city: "Nogent-le-Roi",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027",
+          seniorCompetition: "Régional 3 (équipe 1) / Départemental 2 (équipe 2) / Départemental 4 (équipe 3)",
+          locationSource: "https://thefootdata.com/en/clubs/ents-nogent-le-roi",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ents-nogent-le-roi",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/ents-nogent-le-roi",
+          source: "https://thefootdata.com/en/clubs/ents-nogent-le-roi"
+        }
+      }
+    },
+    {
+      city: "Saint-Rémy-sur-Avre", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["F.C. REMOIS ST. REMY SUR AVRE"],
+      clubDetails: {
+        "F.C. REMOIS ST. REMY SUR AVRE": {
+          officialName: "F.C. Remois St. Remy Sur Avre",
+          city: "Saint-Rémy-sur-Avre",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre",
+          source: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre"
+        }
+      }
+    },
+    {
+      city: "Le Coudray", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["FOOTBALL CLUB LES BORDS DE L'EURE"],
+      clubDetails: {
+        "FOOTBALL CLUB LES BORDS DE L'EURE": {
+          officialName: "Football Club Les Bords De L'Eure",
+          city: "Le Coudray",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/football-club-les-bords-de-leure",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/football-club-les-bords-de-leure",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/football-club-les-bords-de-leure",
+          source: "https://thefootdata.com/en/clubs/football-club-les-bords-de-leure"
+        }
+      }
+    },
+    {
+      city: "Villemeux-sur-Eure", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["A.S. VILLEMEUX S/EURE"],
+      clubDetails: {
+        "A.S. VILLEMEUX S/EURE": {
+          officialName: "A.S. Villemeux S/eure",
+          city: "Villemeux-sur-Eure",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/as-villemeux-s-eure",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-villemeux-s-eure",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/as-villemeux-s-eure",
+          source: "https://thefootdata.com/en/clubs/as-villemeux-s-eure"
+        }
+      }
+    },
+    {
+      city: "Anet", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["AM.S. ANET"],
+      clubDetails: {
+        "AM.S. ANET": {
+          officialName: "Am.S. Anet",
+          city: "Anet",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 · saison 2026-2027",
+          seniorCompetition: "Départemental 3",
+          locationSource: "https://thefootdata.com/en/clubs/ams-anet",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ams-anet",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/ams-anet",
+          source: "https://thefootdata.com/en/clubs/ams-anet"
+        }
+      }
+    },
+    {
+      city: "Senonches", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["F.C. DU PERCHE SENONCHOIS"],
+      clubDetails: {
+        "F.C. DU PERCHE SENONCHOIS": {
+          officialName: "F.C. Du Perche Senonchois",
+          city: "Senonches",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/fc-du-perche-senonchois",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-du-perche-senonchois",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/fc-du-perche-senonchois",
+          source: "https://thefootdata.com/en/clubs/fc-du-perche-senonchois"
+        }
+      }
+    },
+    {
+      city: "Cloyes-les-Trois-Rivières", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["U.S. CLOYES DROUE"],
+      clubDetails: {
+        "U.S. CLOYES DROUE": {
+          officialName: "U.S. Cloyes Droue",
+          city: "Cloyes-les-Trois-Rivières",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027",
+          seniorCompetition: "Départemental 3 (équipe 1) / Départemental 4 (équipe 2)",
+          locationSource: "https://thefootdata.com/en/clubs/us-cloyes-droue",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-cloyes-droue",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/us-cloyes-droue",
+          source: "https://thefootdata.com/en/clubs/us-cloyes-droue"
+        }
+      }
+    },
+    {
+      city: "Gault-Saint-Denis", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
+      clubs: ["LA GAULOISE LE GAULT ST DENIS"],
+      clubDetails: {
+        "LA GAULOISE LE GAULT ST DENIS": {
+          officialName: "La Gauloise Le Gault St Denis",
+          city: "Gault-Saint-Denis",
+          districtGroup: "District Eure-et-Loir",
+          clubType: "11-a-side",
+          activity2026_27: "Seniors · Départemental 3 · saison 2026-2027",
+          seniorCompetition: "Départemental 3",
+          locationSource: "https://thefootdata.com/en/clubs/la-gauloise-le-gault-st-denis",
+          locationSourceType: "secondary",
+          currentActivitySource: "https://thefootdata.com/en/clubs/la-gauloise-le-gault-st-denis",
+          currentActivitySourceType: "secondary",
+          officialCompetitionSource: "https://eure-et-loir.fff.fr/wp-content/uploads/sites/41/bsk-pdf-manager/01dfe375752a17af468516fcc66363b5.pdf",
+          officialCompetitionSourceType: "official",
+          officialSeniorCalendarSource: "https://eure-et-loir.fff.fr/__trashed-2/",
+          officialSeniorCalendarSourceType: "official",
+          officialCommuneSource: "https://www.insee.fr/fr/statistiques/fichier/8290591/ensemble.pdf#page=363",
+          officialCommuneSourceType: "official",
+          
+          clubProfileSource: "https://thefootdata.com/en/clubs/la-gauloise-le-gault-st-denis",
+          source: "https://thefootdata.com/en/clubs/la-gauloise-le-gault-st-denis"
+        }
+      }
+    }
+
     {
       city: "Brest", region: "Bretagne", country: "France", clubsPrecision: "city",
       clubs: ["AS BRESTOISE"],
