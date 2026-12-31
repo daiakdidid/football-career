@@ -2046,6 +2046,108 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Ajaccio", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AC Ajaccien", "Gazelec FC Ajaccio", "JS Ajaccio", "AS et C. des Cannes", "Ent. Gallia Salines Ajaccio"],
+      clubDetails: {
+        "AC Ajaccien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "Gazelec FC Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "JS Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "AS et C. des Cannes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
+        "Ent. Gallia Salines Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Afa", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["Afa."],
+      clubDetails: {
+        "Afa.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Alata", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["Olympique Alatais"],
+      clubDetails: {
+        "Olympique Alatais": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Propriano", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["SVARR"],
+      clubDetails: {
+        "SVARR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Porto-Vecchio", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Porto-Vecchio"],
+      clubDetails: {
+        "AS Porto-Vecchio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Bonifacio", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["JS Bonifacio"],
+      clubDetails: {
+        "JS Bonifacio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Sainte-Lucie-de-Porto-Vecchio", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Sud"],
+      clubDetails: {
+        "FC Sud": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Pietrosella", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Pietrosella"],
+      clubDetails: {
+        "AS Pietrosella": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Bastelicaccia", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Bastelicaccia"],
+      clubDetails: {
+        "FC Bastelicaccia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Eccica-Suarella", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Eccica Suarella"],
+      clubDetails: {
+        "FC Eccica Suarella": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Bocognano", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["SC Bocognano Gravona"],
+      clubDetails: {
+        "SC Bocognano Gravona": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Sartène", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AJO Sartene"],
+      clubDetails: {
+        "AJO Sartene": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Cauro", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["FC Saint Jean"],
+      clubDetails: {
+        "FC Saint Jean": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
+      city: "Cargèse", region: "Corse", country: "France", clubsPrecision: "city",
+      clubs: ["AS Cargesienne"],
+      clubDetails: {
+        "AS Cargesienne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
