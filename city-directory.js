@@ -236,16 +236,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Bar-sur-Aube",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
-      "city": "Bar-sur-Seine",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Baraqueville",
       "region": "Aveyron",
       "country": "France"
@@ -518,11 +508,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Brétigny-sur-Orge",
       "region": "Essonne",
-      "country": "France"
-    },
-    {
-      "city": "Bréviandes",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -921,11 +906,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Creney-près-Troyes",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Crest",
       "region": "Drôme",
       "country": "France"
@@ -1096,11 +1076,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Ervy-le-Châtel",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Espalion",
       "region": "Aveyron",
       "country": "France"
@@ -1183,11 +1158,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Fontaine-lès-Dijon",
       "region": "Côte-d'Or",
-      "country": "France"
-    },
-    {
-      "city": "Fontaine-les-Grès",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -1458,11 +1428,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "La Capelle",
       "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "La Chapelle-Saint-Luc",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -1871,11 +1836,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Lusigny-sur-Barse",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Lyon",
       "region": "Métropole de Lyon",
       "country": "France"
@@ -2256,11 +2216,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Nogent-sur-Seine",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Noilhan",
       "region": "Gers",
       "country": "France"
@@ -2501,11 +2456,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Pont-Sainte-Marie",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Pontailler-sur-Saône",
       "region": "Côte-d'Or",
       "country": "France"
@@ -2676,11 +2626,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Romilly-sur-Seine",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Roquebrune-Cap-Martin",
       "region": "Alpes-Maritimes",
       "country": "France"
@@ -2688,11 +2633,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Roquefort-les-Pins",
       "region": "Alpes-Maritimes",
-      "country": "France"
-    },
-    {
-      "city": "Rosières-près-Troyes",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -2763,11 +2703,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-André-les-Alpes",
       "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Saint-André-les-Vergers",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -2871,11 +2806,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Saint-Julien-les-Villas",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Saint-Laurent-de-Brèvedent",
       "region": "Seine-Maritime",
       "country": "France"
@@ -2908,11 +2838,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Médard-en-Jalles",
       "region": "Gironde",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Méziéry",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -3028,11 +2953,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Sainte-Lucie-de-Porto-Vecchio",
       "region": "Corse-du-Sud",
-      "country": "France"
-    },
-    {
-      "city": "Sainte-Savine",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -3226,11 +3146,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Torvilliers",
-      "region": "Aube",
-      "country": "France"
-    },
-    {
       "city": "Toulon",
       "region": "Var",
       "country": "France"
@@ -3248,11 +3163,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Tours",
       "region": "Indre-et-Loire",
-      "country": "France"
-    },
-    {
-      "city": "Traînel",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -3298,11 +3208,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Trouy",
       "region": "Cher",
-      "country": "France"
-    },
-    {
-      "city": "Troyes",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -3368,11 +3273,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Varois-et-Chaignot",
       "region": "Côte-d'Or",
-      "country": "France"
-    },
-    {
-      "city": "Vaudes",
-      "region": "Aube",
       "country": "France"
     },
     {
@@ -3778,6 +3678,106 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Lavelanet",
       "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Troyes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Verrières",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Payns",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Nogent-sur-Seine",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Bar-sur-Aube",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Bar-sur-Seine",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Rosières-près-Troyes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Julien-les-Villas",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Mesmin",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Lusigny-sur-Barse",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Pont-Sainte-Marie",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Ervy-le-Châtel",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "La Chapelle-Saint-Luc",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-André-les-Vergers",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Bréviandes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Creney-près-Troyes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Torvilliers",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Parres-les-Vaudes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Lyé",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Traînel",
+      "region": "Aube",
       "country": "France"
     },
   ],
