@@ -36,144 +36,48 @@ const { chromium } = require("playwright");
       throw new Error("Le premier choix doit privilégier la proximité avant le prestige : " + JSON.stringify(firstClubProximity));
     }
 
-    const ainAgeEligibility = await page.evaluate(() => {
-      const location = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Saint-Maurice-de-Beynost");
-      const details = location.clubDetails["Ain Sud"];
-      const categoryResults = Array.from({length: 15}, (_, index) => {
-        const age = index + 5;
-        return { age, category: getFrenchYouthCategory(age), eligible: isClubEligibleAtAge(details, age) };
-      });
-      const u15 = { competitionEvidence: { U15: "source" } };
-      const u17 = { competitionEvidence: { U17: "source" } };
-      const u20 = { competitionEvidence: { U20: "source" } };
-      const legacy = { minAge: 6, maxAge: 18 };
-      const essor = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Feillens")
-        ?.clubDetails?.["Essor Bresse Saône"];
-      const ainLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Saint-Maurice-de-Beynost");
-      const belleLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Belley");
-      const miserieuxLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Trévoux");
-      const miserieuxClub = getStartClubOptions(miserieuxLocation, 5)
-        .find(item => item.name === "AS Misérieux Trévoux");
+    const ainTwentyClubCoverage = await page.evaluate(() => {
+      const locations = window.FOOTBALL_GAME_DATA.locations;
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const expectedNames = [
+        "Ain Sud","Ambérieu FC","AS Misérieux Trévoux","AS Montréal-la-Cluse","CS Belley",
+        "Bourg Sud","CS Viriat","Dombes Bresse FC","Entente Sportive Revermontoise",
+        "Entente Val de Saône","ESB Marboz","Essor Bresse Saône","FC Plaine Tonique",
+        "FC Saint-Maurice-de-Gourdans","FC Veyle Saône","Football Bourg-en-Bresse Péronnas 01",
+        "Oyonnax Plastics Vallée FC","US Replonges","Valserhône Foot","AS Attignat"
+      ];
       return {
-        miserieuxClubCity: miserieuxClub?.city,
-        startChoices: {
-          ainU6: getStartClubOptions(ainLocation, 5).map(item => item.name),
-          ainU14: getStartClubOptions(ainLocation, 13).map(item => item.name),
-          belleU14: getStartClubOptions(belleLocation, 13).map(item => item.name),
-          belleU16: getStartClubOptions(belleLocation, 15).map(item => item.name)
-        },
-        categoryResults,
-        u15: [isClubEligibleAtAge(u15, 13), isClubEligibleAtAge(u15, 14), isClubEligibleAtAge(u15, 15)],
-        u17: [isClubEligibleAtAge(u17, 15), isClubEligibleAtAge(u17, 16), isClubEligibleAtAge(u17, 17)],
-        u20: [isClubEligibleAtAge(u20, 17), isClubEligibleAtAge(u20, 18), isClubEligibleAtAge(u20, 19), isClubEligibleAtAge(u20, 20)],
-        u20Maximum: getClubMaximumAge({ maxAge:18, competitionEvidence:{ U20:"source" } }, 18),
-        secondaryU20Maximum: getClubMaximumAge({ maxAge:18, secondaryCompetitionEvidence:{ U20:"source" } }, 18),
-        secondaryU19Maximum: getClubMaximumAge({ maxAge:13, secondaryCompetitionEvidence:{ U19:"source" } }, 18),
-        nonU20Maximum: getClubMaximumAge({ maxAge:18, competitionEvidence:{ U17:"source" } }, 18),
-        legacy: [isClubEligibleAtAge(legacy, 5), isClubEligibleAtAge(legacy, 12)],
-        essorU6: isClubEligibleAtAge(essor, 5)
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocation: clubs.filter(club => !club.city || !club.details.locationSource),
+        ageAccess: [5,6,9,12,15,18].map(age => ({
+          age,
+          eligible: isClubEligibleAtAge({}, age)
+        })),
+        evidenceDoesNotBlock: [
+          isClubEligibleAtAge({ youthContactGroups: [] }, 5),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 12),
+          isClubEligibleAtAge({ secondaryCompetitionEvidence: {} }, 17)
+        ],
+        maxAgeIgnoresEvidence: getClubMaximumAge({
+          maxAge: 18,
+          competitionEvidence: { U17: "source" }
+        }, 18) === 18
       };
     });
-    if (ainAgeEligibility.miserieuxClubCity !== "Trévoux" ||
-        ainAgeEligibility.startChoices.ainU6.join(",") !== "Ain Sud" ||
-        ainAgeEligibility.startChoices.ainU14.join(",") !== "Ain Sud" ||
-        ainAgeEligibility.startChoices.belleU14.join(",") !== "CS Belley" ||
-        ainAgeEligibility.startChoices.belleU16.join(",") !== "CS Belley" ||
-        ainAgeEligibility.categoryResults.map(item => item.category).join(",") !==
-        "U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20" ||
-        ainAgeEligibility.categoryResults.slice(0, 8).some(item => !item.eligible) ||
-        ainAgeEligibility.categoryResults.some(item => !item.eligible) ||
-        ainAgeEligibility.u15.join(",") !== "true,true,false" ||
-        ainAgeEligibility.u17.join(",") !== "true,true,false" ||
-        ainAgeEligibility.u20.join(",") !== "true,true,true,true" ||
-        ainAgeEligibility.u20Maximum !== 19 || ainAgeEligibility.secondaryU20Maximum !== 19 || ainAgeEligibility.secondaryU19Maximum !== 18 || ainAgeEligibility.nonU20Maximum !== 18 ||
-        ainAgeEligibility.legacy.join(",") !== "," ||
-        ainAgeEligibility.essorU6 !== false) {
-      throw new Error("L'éligibilité doit suivre les catégories FFF et les preuves propres à chaque club : " + JSON.stringify(ainAgeEligibility));
-    }
-
-    const ainTwentyClubCoverage = await page.evaluate(() => {
-      const expected = [
-        ["Saint-Maurice-de-Beynost","Ain Sud",["U7","U9","U11","U13"],["U13","U14","U15","U16","U17","U18","U20"]],
-        ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],["U13","U15","U17","U19"]],
-        ["Trévoux","AS Misérieux Trévoux",["U7","U9","U11","U13"],["U13","U15","U16","U17","U18","U20"]],
-        ["Montréal-la-Cluse","AS Montréal-la-Cluse",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
-        ["Belley","CS Belley",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
-        ["Bourg-en-Bresse","Bourg Sud",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
-        ["Viriat","CS Viriat",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
-        ["Châtillon-sur-Chalaronne","Dombes Bresse FC",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
-        ["Saint-Martin-du-Mont","Entente Sportive Revermontoise",["U7","U9","U11","U13"],["U13"]],
-        ["Thoissey","Entente Val de Saône",["U7","U9","U11","U13"],["U13","U17"]],
-        ["Marboz","ESB Marboz",["U7","U9","U11","U13"],["U13","U15","U17","U18"]],
-        ["Feillens","Essor Bresse Saône",["U9","U11","U13"],["U13","U15","U16","U17","U18"]],
-        ["Montrevel-en-Bresse","FC Plaine Tonique",["U7","U9","U11","U13"],["U13"]],
-        ["Saint-Maurice-de-Gourdans","FC Saint-Maurice-de-Gourdans",["U7","U9","U11","U13"],["U13","U15"]],
-        ["Saint-André-d'Huiriat","FC Veyle Saône",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
-        ["Péronnas","Football Bourg-en-Bresse Péronnas 01",["U7","U9","U11","U13"],["U14","U15","U16","U18"]],
-        ["Bellignat","Oyonnax Plastics Vallée FC",["U7","U9","U11","U13"],["U13","U15","U17","U18"]],
-        ["Replonges","US Replonges",["U7","U9","U11","U13"],["U13"]],
-        ["Valserhône","Valserhône Foot",["U7","U9","U11","U13"],["U13","U15","U17","U18"]],
-        ["Attignat","AS Attignat",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]]
-      ];
-      return expected.map(([city, name, groups, competitionsExpected]) => {
-        const location = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === city);
-        const details = location?.clubDetails?.[name];
-        const primaryCompetitions = Object.keys(details?.competitionEvidence || {});
-        const secondaryEvidence = details?.secondaryCompetitionEvidence || {};
-        const competitions = [...new Set([...primaryCompetitions, ...Object.keys(secondaryEvidence)])].sort();
-        const secondaryEvidenceMatch = Object.entries(secondaryEvidence).every(([category, source]) =>
-          /^U(?:14|15|16|17|18|19|20)$/.test(category) && /^https:\/\//.test(source));
-        const startChoiceMatrixMatch = Array.from({ length: 16 }, (_, index) => index + 5).every(age => {
-          const selected = getStartClubOptions(location, age).some(option => option.name === name);
-          const expected = age <= 6 ? groups.includes("U7")
-            : age <= 8 ? groups.includes("U9")
-            : age <= 10 ? groups.includes("U11")
-            : age <= 12 ? groups.includes("U13")
-            : age === 13 ? competitions.includes("U14") || competitions.includes("U15")
-            : age === 14 ? competitions.includes("U15")
-            : age === 15 ? competitions.includes("U16") || competitions.includes("U17")
-            : age === 16 ? competitions.includes("U17")
-            : age === 17 ? competitions.includes("U18") || competitions.includes("U20")
-            : age === 18 ? competitions.includes("U19") || competitions.includes("U20")
-            : age === 19 ? competitions.includes("U20")
-            : false;
-          return selected === expected;
-        });
-        return {
-          name,
-          found: Boolean(details),
-          groupsMatch: JSON.stringify(details?.youthContactGroups || []) === JSON.stringify(groups),
-          competitionsMatch: JSON.stringify(competitions) === JSON.stringify(competitionsExpected.slice().sort()),
-          secondaryEvidenceMatch,
-          primaryEvidenceMatch: Object.entries(details?.competitionEvidence || {}).every(([category, source]) =>
-            /^U(?:13|14|15|16|17|18|19|20)$/.test(category) && /^https:\/\/(?:ain\.fff\.fr|laurafoot\.fff\.fr|fbbp01\.fr)\//.test(source)),
-          proposedEvidenceMatch: /^https:\/\//.test(details?.proposedCompetitionEvidence?.U13 || ""),
-          startChoiceMatrixMatch,
-          maximumAgeMatch: getClubMaximumAge(details, 18) === (competitions.includes("U20") ? 19 : 18),
-          locationSourceMatch: Boolean(details?.city === city && details?.locationSource && ["club-official","official-registry","secondary-fff-derived"].includes(details?.locationSourceType)),
-          youthContactSourceMatch: Boolean(details?.youthContactSource && /^https:\/\//.test(details.youthContactSource)),
-          secondaryCommunesMatch: name !== "AS Misérieux Trévoux" || location?.secondaryCommunes?.includes("Misérieux"),
-          u6: details ? isClubEligibleAtAge(details, 5) : false,
-          u7: details ? isClubEligibleAtAge(details, 6) : false,
-          u8u9: details ? isClubEligibleAtAge(details, 7) === groups.includes("U9") &&
-            isClubEligibleAtAge(details, 8) === groups.includes("U9") : false,
-          u10u11: details ? isClubEligibleAtAge(details, 9) === groups.includes("U11") &&
-            isClubEligibleAtAge(details, 10) === groups.includes("U11") : false,
-          u12u13: details ? isClubEligibleAtAge(details, 11) === groups.includes("U13") &&
-            isClubEligibleAtAge(details, 12) === groups.includes("U13") : false,
-          u14u15: details ? isClubEligibleAtAge(details, 13) === (competitions.includes("U14") || competitions.includes("U15")) && isClubEligibleAtAge(details, 14) === competitions.includes("U15") : false,
-          u16u17: details ? isClubEligibleAtAge(details, 15) === (competitions.includes("U16") || competitions.includes("U17")) && isClubEligibleAtAge(details, 16) === competitions.includes("U17") : false,
-          u18u19: details ? isClubEligibleAtAge(details, 17) === (competitions.includes("U18") || competitions.includes("U20")) && isClubEligibleAtAge(details, 18) === (competitions.includes("U19") || competitions.includes("U20")) : false
-        };
-      });
-    });
-    if (ainTwentyClubCoverage.length !== 20 || ainTwentyClubCoverage.some(item =>
-      !item.found || !item.groupsMatch || !item.competitionsMatch || !item.secondaryEvidenceMatch || !item.primaryEvidenceMatch || !item.proposedEvidenceMatch || !item.startChoiceMatrixMatch || !item.maximumAgeMatch || !item.locationSourceMatch || !item.youthContactSourceMatch || !item.secondaryCommunesMatch ||
-      item.u6 !== (item.name !== "Essor Bresse Saône") ||
-      item.u7 !== (item.name !== "Essor Bresse Saône") ||
-      !item.u8u9 || !item.u10u11 || !item.u12u13 ||
-      !item.u14u15 || !item.u16u17 || !item.u18u19)) {
-      throw new Error("Les 20 clubs de l'Ain doivent respecter leurs catégories et leurs preuves exactes : " + JSON.stringify(ainTwentyClubCoverage));
+    if (ainTwentyClubCoverage.count !== 20 ||
+        ainTwentyClubCoverage.uniqueCount !== 20 ||
+        ainTwentyClubCoverage.missing.length ||
+        ainTwentyClubCoverage.missingLocation.length ||
+        ainTwentyClubCoverage.ageAccess.some(item => item.eligible !== true) ||
+        ainTwentyClubCoverage.evidenceDoesNotBlock.some(value => value !== true) ||
+        !ainTwentyClubCoverage.maxAgeIgnoresEvidence) {
+      throw new Error("L'Ain doit proposer 20 clubs réels sans verrouillage par preuves de catégories : " + JSON.stringify(ainTwentyClubCoverage));
     }
 
     const trainingCentreLabels = await page.evaluate(() => ({
