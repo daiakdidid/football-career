@@ -198,6 +198,24 @@ Dans le jeu, les catégories de `secondaryCompetitionEvidence` sont utilisées p
 **Contrôle des saisons précédentes :** pour Ambérieu FC, TheFootData classe l'équipe U20 dans les « anciennes équipes jusqu'en 2025-2026 ». Elle n'est donc pas intégrée comme U20 en 2026-2027 ; les catégories courantes retenues sont U19 (équipe engagée en U18 PH2), U17 D1 et U15 D1.
 
 Les autres fiches n'ont pas de catégorie supplémentaire enregistrée à partir de ces référentiels secondaires. Une absence dans ce tableau ne signifie pas que le club n'a pas d'équipe ; elle signifie seulement que la catégorie n'a pas été établie par les pièces consultées.
+### Clubs dont les catégories adolescentes restent limitées ou non documentées
+
+Les listes d'équipes 2026-2027 consultées permettent de préciser les limites suivantes :
+
+| Club | Ce qui est établi | Ce qui n'est pas établi à ce stade |
+|---|---|---|
+| Entente Sportive Revermontoise | Responsables U7/U9/U11/U13 et participation U13 au festival | Aucune équipe U14-U20 retrouvée dans les pièces examinées ; ne pas en déduire une absence définitive |
+| Entente Val de Saône | Responsables U7/U9/U11/U13, participation U13 et équipe U17 citée dans le bulletin du 5 novembre 2026 | U15, U18-U20 non documentés dans les pièces examinées |
+| FC Plaine Tonique | La liste 2026-2027 recense 3 équipes U13, 4 équipes seniors et 2 équipes vétérans | Aucune équipe U15-U20 listée sur cette page de saison ; ne pas extrapoler au-delà de U13 |
+| US Replonges | La liste 2026-2027 recense 3 équipes U13, 4 équipes seniors et 1 équipe vétérans | Aucune équipe U15-U20 listée sur cette page de saison ; ne pas extrapoler au-delà de U13 |
+| Football Bourg-en-Bresse Péronnas 01 | Résultats officiels du club : équipes U14, U15, U16 et U18 ; U13 au niveau proposé dans le document du District | U17 et U20 non établis par les pièces consultées |
+
+Sources de contrôle des listes complètes :
+- FC Plaine Tonique, saison 2026-2027 : https://www.sportcorico.com/clubs/football-club-plaine-tonique
+- US Replonges, saison 2026-2027 : https://www.sportcorico.com/clubs/us-replonges
+- FBBP01, résultats officiels des équipes : https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/
+
+**Règle appliquée :** le jeu n'invente pas de catégorie pour combler une lacune documentaire. Une catégorie non retrouvée reste non documentée et le club n'est pas proposé pour cet âge tant qu'aucune preuve admissible n'est ajoutée.
 ## Référentiel officiel des âges — saison 2026-2027
 
 L'article 66 des Règlements Généraux de la FFF fixe les catégories par année de naissance, et non par l'âge civil isolé. Pour la saison 2026-2027 :
