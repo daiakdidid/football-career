@@ -2552,6 +2552,7 @@ function firstSeasonIntroScreen(careerId) {
       <p class="eyebrow">Saison ${career.seasonNumber} · ${career.age} ans</p>
       <h2 class="section-title">${escapeHtml(career.currentClub.name)}</h2>
       <p class="subtitle">${escapeHtml(career.currentClub.city)} · ${escapeHtml(career.currentClub.level)}</p>
+      ${career.age >= 16 ? `<p class="club-competition-meta">Niveau du club : ${escapeHtml(getSeniorCompetitionLabel(career.currentClub))} · Catégorie du joueur : ${escapeHtml(getClubCompetitionDisplay(career.currentClub, career.age).split("Ta catégorie : ")[1] || "Seniors")}</p>` : ""}
       ${renderCareerAtmosphere(career)}
       <div class="event-card compact-intro">
         <strong>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</strong>
@@ -3407,7 +3408,7 @@ function seasonResultScreen(careerId, decisionIndex) {
               ? `${escapeHtml(lastSeason.clubName || career.currentClub.name)} ne te conserve pas.`
               : `${escapeHtml(lastSeason.clubName || career.currentClub.name)} souhaite te garder.`}</p>
           ${marketOffers.length
-            ? `<div class="consequence-offers">${marketOffers.map(offer => `<div class="consequence-offer"><strong>${escapeHtml(offer.name)}</strong><span>${escapeHtml(offer.directOffer ? "Offre" : offer.loanOffer ? "Prêt" : offer.academy ? "Essai · centre de formation" : "Essai")}</span></div>`).join("")}</div>`
+            ? `<div class="consequence-offers">${marketOffers.map(offer => `<div class="consequence-offer"><strong>${escapeHtml(offer.name)}</strong><span>${escapeHtml(offer.directOffer ? "Offre" : offer.loanOffer ? "Prêt" : offer.academy ? "Essai · centre de formation" : "Essai")}</span>${decision.age >= 16 ? `<small class="club-competition-meta">${escapeHtml(getSeniorCompetitionLabel(offer))}</small>` : ""}</div>`).join("")}</div>`
             : `<small>Aucune proposition extérieure.</small>`}
         </div>
       ` : ""}
