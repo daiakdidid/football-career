@@ -1668,6 +1668,10 @@ const { chromium } = require("playwright");
 
     for (let seasonIndex = 0; seasonIndex < 3; seasonIndex += 1) {
       if (seasonIndex > 0) {
+        // Certains bilans imposent une réaction à un événement narratif avant
+        // d'autoriser le choix du prochain club.
+        const storyChoice = page.locator(".story-choice-button").first();
+        if (await storyChoice.count()) await storyChoice.click();
         await page.getByRole("button", { name: "Choisir la suite de ma carrière" }).click();
         await page.locator(".club-button").first().click();
       }
