@@ -3684,7 +3684,107 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuydcoote",
       "region": "Nord",
       "country": "France"
-    }
+    },
+    {
+      "city": "Foix",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Pamiers",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Girons",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Laroque-d'Olmes",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Les Pujols",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Vernajoul",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Auzat",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Le Fossat",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Le Mas-d'Azil",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Montaut",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Rieux-de-Pelleport",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Luzenac",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "La Bastide-de-Sérou",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Verniolle",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Lavelanet",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Saverdun",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Mirepoix",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Le Vernet",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Escosse",
+      "region": "Ariège",
+      "country": "France"
+    },
+    {
+      "city": "Lescure",
+      "region": "Ariège",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
