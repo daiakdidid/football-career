@@ -2357,6 +2357,43 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       ]});
     }
 
+    // Situations moins attendues : le quotidien et les responsabilités changent avec le parcours.
+    if (decisionIndex === 0 && age >= 12 && age <= 18 && previous && (previous.appearances || 0) >= 5 && career.currentClub?.type !== "professional") {
+      scenes.push({id:"dialogue-school-football-balance-"+career.seasonNumber,topic:"organisation",lines:[
+        {speaker:"Parent",line:"Les entraînements prennent plus de place cette année. Tu as prévu comment gérer les devoirs et les déplacements ?"},
+        {speaker:playerName,line:"Je vais mieux m’organiser. Je ne veux pas que le football me fasse négliger le reste."}
+      ]});
+    }
+    if (decisionIndex === 1 && firstChoice && age >= 14 && previous && (previous.appearances || 0) >= 6 && position === "Défenseur") {
+      scenes.push({id:"dialogue-defensive-line-"+career.seasonNumber,topic:"tactique",lines:[
+        {speaker:"Entraîneur adjoint",line:"Quand notre ligne remonte, tu regardes encore trop souvent le ballon. Il faut aussi voir le partenaire à côté de toi."},
+        {speaker:playerName,line:"Je vais communiquer plus tôt. Une bonne intervention commence parfois avant que l’adversaire reçoive."}
+      ]});
+    }
+    if (decisionIndex === 1 && firstChoice && age >= 14 && previous && (previous.appearances || 0) >= 6 && position === "Milieu") {
+      scenes.push({id:"dialogue-midfield-scan-"+career.seasonNumber,topic:"tactique",lines:[
+        {speaker:"Entraîneur adjoint",line:"Tu demandes souvent le ballon dans les pieds. Essaie parfois de te déplacer avant la passe pour ouvrir une autre ligne."},
+        {speaker:playerName,line:"Je peux attirer un adversaire puis libérer l’espace pour un partenaire."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 16 && previous && (previous.appearances || 0) >= 8 && career.currentClub?.type === "professional") {
+      scenes.push({id:"dialogue-squad-video-room-"+career.seasonNumber,topic:"professionnel",lines:[
+        {speaker:"Analyste",line:"On prépare le prochain adversaire. Regarde leur latéral : il avance tôt, mais laisse parfois de l’espace derrière lui."},
+        {speaker:playerName,line:"Je vais garder cette information en tête. Il faudra surtout reconnaître le bon moment en match."}
+      ]});
+    }
+    if (decisionIndex === 0 && career.clubHistory?.length && age >= 13) {
+      scenes.push({id:"dialogue-old-club-contact-"+career.seasonNumber,topic:"parcours",lines:[
+        {speaker:"Coéquipier",line:"Tu as encore des nouvelles de ton ancien club ?"},
+        {speaker:playerName,line:"Oui, je garde de bons souvenirs. Mais maintenant, je veux construire quelque chose ici."}
+      ]});
+    }
+    if (decisionIndex === 1 && firstChoice && age >= 12 && previous && (previous.assists || 0) >= 2 && (previous.goals || 0) >= 2) {
+      scenes.push({id:"dialogue-shared-credit-"+career.seasonNumber,topic:"collectif",lines:[
+        {speaker:"Coéquipier",line:"On parle beaucoup de tes statistiques, mais plusieurs de tes actions viennent de nos combinaisons."},
+        {speaker:playerName,line:"C’est normal. Si on se trouve mieux, on sera tous les deux plus dangereux."}
+      ]});
+    }
     // Événements de saison : des scènes ancrées dans ce qui vient réellement de se passer.
     if (decisionIndex === 0 && previous && (previous.appearances || 0) >= 6 && (previous.losses || 0) >= 5) {
       scenes.push({id:"dialogue-difficult-run-"+career.seasonNumber,lines:[
@@ -2402,13 +2439,22 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       career.dialogueHistory = [];
       candidates = scenes;
     }
+    // Évite deux échanges de même nature à la suite, même si leurs textes diffèrent.
+    const recentTopics = (career.dialogueTopics || []).slice(-2);
+    const variedCandidates = candidates.filter(scene => !scene.topic || !recentTopics.includes(scene.topic));
+    if (variedCandidates.length) candidates = variedCandidates;
     // Les scènes prioritaires restent possibles, sans monopoliser les dialogues.
     const priorityScenes = candidates.filter(scene => scene.priority);
     const ordinaryScenes = candidates.filter(scene => !scene.priority);
-    const pool = priorityScenes.length && ordinaryScenes.length && Math.random() < 0.6
+    const pool = priorityScenes.length && ordinaryScenes.length && Math.random() < 0.45
       ? priorityScenes
       : (ordinaryScenes.length ? ordinaryScenes : priorityScenes);
     const selected = randomItem(pool.length ? pool : candidates);
+    career.dialogueTopics ||= [];
+    if (selected.topic) {
+      career.dialogueTopics.push(selected.topic);
+      if (career.dialogueTopics.length > 12) career.dialogueTopics = career.dialogueTopics.slice(-12);
+    }
     career.dialogueScenes[sceneKey] = selected.lines;
     career.dialogueHistory.push(selected.id);
     if (career.dialogueHistory.length > 30) career.dialogueHistory = career.dialogueHistory.slice(-30);
