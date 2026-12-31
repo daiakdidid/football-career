@@ -983,6 +983,106 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Pays d'Olmes": { minAge: 6, maxAge: 15, youthCompetition: "École de football ouverte aux enfants de 5 à 15 ans annoncée à Lavelanet en 2026 ; engagements compétitifs 2026-2027 à confirmer", source: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/" } }
     },
     {
+      city: "Troyes", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["ESTAC"],
+      clubDetails: { "ESTAC": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Sainte-Savine", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Sainte Savine Football"],
+      clubDetails: { "Sainte Savine Football": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Romilly-sur-Seine", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Romilly Champagne FC"],
+      clubDetails: { "Romilly Champagne FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Nogent-sur-Seine", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC Nogentais"],
+      clubDetails: { "FC Nogentais": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Bar-sur-Aube", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Bar-sur-Aube FC"],
+      clubDetails: { "Bar-sur-Aube FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Bar-sur-Seine", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Barrissoyes Champagne"],
+      clubDetails: { "Barrissoyes Champagne": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Rosières-près-Troyes", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Rosières OM"],
+      clubDetails: { "Rosières OM": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 et D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Saint-Julien-les-Villas", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["JS Saint-Julien FC"],
+      clubDetails: { "JS Saint-Julien FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Saint-Méziéry", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC Saint-Méziéry"],
+      clubDetails: { "FC Saint-Méziéry": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Lusigny-sur-Barse", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Étoile de Lusigny"],
+      clubDetails: { "Étoile de Lusigny": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Pont-Sainte-Marie", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["AS Pont-Sainte-Marie"],
+      clubDetails: { "AS Pont-Sainte-Marie": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Ervy-le-Châtel", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Ervy FC"],
+      clubDetails: { "Ervy FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "La Chapelle-Saint-Luc", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["RCS Chapelaine"],
+      clubDetails: { "RCS Chapelaine": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Saint-André-les-Vergers", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Saint-André Football"],
+      clubDetails: { "Saint-André Football": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Bréviandes", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC Bréviandes"],
+      clubDetails: { "FC Bréviandes": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Creney-près-Troyes", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC Creney"],
+      clubDetails: { "FC Creney": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Torvilliers", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Torvilliers Athletic Club"],
+      clubDetails: { "Torvilliers Athletic Club": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Vaudes", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Vaudes Animation / JSV"],
+      clubDetails: { "Vaudes Animation / JSV": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Fontaine-les-Grès", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["Essor SC du Melda"],
+      clubDetails: { "Essor SC du Melda": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
+      city: "Traînel", region: "Grand Est", country: "France", clubsPrecision: "city",
+      clubs: ["FC Traînel"],
+      clubDetails: { "FC Traînel": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
