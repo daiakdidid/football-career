@@ -4259,6 +4259,7 @@ function simulateSeasonScreen(careerId) {
         address: details.address,
         distanceKm: details.distanceKm,
         youthCompetition: details.youthCompetition,
+        seniorCompetition: details.seniorCompetition,
         source: details.source,
         contact: true,
         contactAge: age,
