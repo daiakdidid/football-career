@@ -2394,6 +2394,37 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:playerName,line:"C’est normal. Si on se trouve mieux, on sera tous les deux plus dangereux."}
       ]});
     }
+    // Le dialogue s'appuie aussi sur l'écart entre production attendue et production réelle.
+    if (decisionIndex === 0 && age >= 15 && previous &&
+        (previous.appearances || 0) >= 10 &&
+        Number.isFinite(previous.expectedGoals) &&
+        previous.expectedGoals - (previous.goals || 0) >= 2 &&
+        (position === "Attaquant" || position === "Milieu")) {
+      scenes.push({id:"dialogue-finishing-efficiency-"+career.seasonNumber,topic:"efficacité",lines:[
+        {speaker:"Entraîneur adjoint",line:"Les occasions étaient là, mais tu as marqué moins que ce que tes situations laissaient espérer. On va travailler le choix du geste, pas te demander de frapper davantage."},
+        {speaker:playerName,line:"Je dois mieux lire la position du gardien et rester calme dans la surface."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 15 && previous &&
+        (previous.appearances || 0) >= 10 &&
+        Number.isFinite(previous.expectedAssists) &&
+        previous.expectedAssists - (previous.assists || 0) >= 2 &&
+        (position === "Milieu" || position === "Attaquant")) {
+      scenes.push({id:"dialogue-final-pass-"+career.seasonNumber,topic:"création",lines:[
+        {speaker:"Entraîneur",line:"Tu arrives à trouver les bonnes zones, mais tes dernières passes n'ont pas toujours créé le danger attendu. Parfois, il faut attendre une seconde de plus."},
+        {speaker:playerName,line:"Je vais mieux observer la course du partenaire avant de déclencher. La passe doit lui donner un avantage."}
+      ]});
+    }
+    if (decisionIndex === 1 && age >= 16 && previous &&
+        (previous.appearances || 0) >= 10 &&
+        (position === "Défenseur" || position === "Milieu") &&
+        Number.isFinite(previous.defensiveContribution) && previous.defensiveContribution >= 68) {
+      scenes.push({id:"dialogue-defensive-balance-"+career.seasonNumber,topic:"équilibre défensif",lines:[
+        {speaker:"Entraîneur adjoint",line:"Ton travail sans ballon est devenu un vrai point fort. Maintenant, je veux que tu choisisses mieux quand sortir au duel et quand protéger l'espace."},
+        {speaker:playerName,line:"Je peux être agressif sans me jeter. Je dois aussi penser à ce qu'il y a derrière moi."}
+      ]});
+    }
+
     // Événements de saison : des scènes ancrées dans ce qui vient réellement de se passer.
     if (decisionIndex === 0 && previous && (previous.appearances || 0) >= 6 && (previous.losses || 0) >= 5) {
       scenes.push({id:"dialogue-difficult-run-"+career.seasonNumber,lines:[
