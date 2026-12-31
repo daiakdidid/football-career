@@ -625,8 +625,8 @@ const { chromium } = require("playwright");
 
 
     const aubeTwentyClubCoverage = await page.evaluate(() => {
-      const expectedNames = ["ESTAC","Sainte Savine Football","AS Payns","FC Nogentais","Bar-sur-Aube FC","Barrissoyes Champagne","Rosières OM","JS Saint-Julien FC","FC Saint-Méziéry","Étoile de Lusigny","Académie Sportive de Pont Sainte Marie","Ervy FC","RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney","Torvilliers Athletic Club","Vaudes Animation / JSV","Essor SC du Melda","FC Traînel"];
-      const expectedCities = ["Troyes","Verrières","Payns","Nogent-sur-Seine","Bar-sur-Aube","Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Saint-Parres-les-Vaudes","Saint-Lyé","Traînel"];
+      const expectedNames = ["ESTAC","Sainte Savine Football","AS Payns","FC Nogentais","Bar-sur-Aube FC","Riviere de Corps FC","Rosières OM","JS Saint-Julien FC","FC Saint-Méziéry","Étoile de Lusigny","Académie Sportive de Pont Sainte Marie","Ervy FC","RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney","Torvilliers Athletic Club","US Vendeuvre-Dienville","Essor SC du Melda","FC Traînel"];
+      const expectedCities = ["Troyes","Verrières","Payns","Nogent-sur-Seine","Bar-sur-Aube","La Rivière-de-Corps","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Vendeuvre-sur-Barse","Saint-Lyé","Traînel"];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
       const aubeDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aube");
@@ -662,6 +662,7 @@ const { chromium } = require("playwright");
         cityDirectoryAubeCount: aubeDirectoryEntries.length,
         uniqueCityDirectoryAube,
         excludedOutOfDepartmentClub: clubs.some(club => club.name === "Romilly Champagne FC"),
+        excludedGroupements: clubs.some(club => club.name === "Barrissoyes Champagne" || club.name === "Vaudes Animation / JSV"),
         creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
@@ -681,6 +682,7 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.cityDirectoryAubeCount !== 20 ||
         aubeTwentyClubCoverage.uniqueCityDirectoryAube !== 20 ||
         aubeTwentyClubCoverage.excludedOutOfDepartmentClub ||
+        aubeTwentyClubCoverage.excludedGroupements ||
         !aubeTwentyClubCoverage.creneYPathway.includes("PSM/Creney") ||
         aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aube doit proposer 20 clubs distincts dans 20 communes du département 10, avec sources et implantations correctes : " + JSON.stringify(aubeTwentyClubCoverage));
