@@ -300,7 +300,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Yzeure", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Moulins Yzeure Foot"],
       clubDetails: {
-        "Moulins Yzeure Foot": { minAge: 6, maxAge: 18, city: "Yzeure", officialName: "Moulins Yzeure Foot 03 Auvergne", districtGroup: "U13 D1/D2", locationSource: "https://www.moulinsyzeurefoot.com/", locationSourceType: "official-club-site", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=8" }
+        "Moulins Yzeure Foot": { minAge: 6, maxAge: 18, city: "Yzeure", officialName: "Moulins Yzeure Foot 03 Auvergne", districtGroup: "U13 D1/D2", locationSource: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/01/Dossier-inscription-section-sportive-masculine-2026.pdf#page=5", locationSourceType: "district-official-document", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=8" }
       }
     },
     {
