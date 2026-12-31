@@ -75,11 +75,16 @@ Les bulletins de la Commission Sportive Jeunes apportent des preuves de rencontr
 | ESB Marboz | U17 | 3 novembre 2026 |
 | FC Veyle Saône | U17, U20 | 27 octobre 2026 |
 | Oyonnax Plastics Vallée FC | U17 | 15 décembre 2026 |
-| Valserhône Foot | U15 | 17 novembre 2026 |
-| AS Attignat | U20 | 17 novembre 2026 |
+| Valserhône Foot | U15 | Ain Sud, Belley CS, Bourg Sud, ESB Marboz, Essor Bresse Saône, Oyonnax PVFC, Veyle Saône FC, Valserhône Foot | Poules U15 publiées le 29 octobre 2026 ; Valserhône confirmé dans le bulletin du 17 novembre |
+| U17 | Ain Sud, Belley CS, Bourg Sud, CS Viriat, Dombes Bresse FC, Essor Bresse Saône, Veyle Saône FC | Poules et rencontres U17 mentionnées dans le bulletin du 29 octobre 2026 |
+| U17 | ESB Marboz, Entente Val de Saône (Thoissey) | Engagements/rencontres mentionnés dans le bulletin du 3 novembre 2026 |
+| U17 | Oyonnax PVFC, Valserhône Foot | Modifications de rencontres U17 mentionnées dans les bulletins du 15 décembre et du 29 octobre 2026 |
+| U20 | Ambérieu FC, AS Montréal-la-Cluse, Dombes Bresse FC, Valserhône Foot, AS Attignat | Poule U20 D1 mentionnée dans les bulletins officiels des 8 et 29 octobre 2026 |
+| U20 | CS Viriat | Accord de modification d'horaire d'une rencontre de poule A mentionné le 17 novembre 2026 |
 
 Sources officielles :
-- Bulletin officiel du 29 octobre 2026, réunion du 27 octobre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+- Bulletin officiel n°13 du 8 octobre 2026, classement U20 D1 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/b45ade2f07b2873ac3f00c12216c9d53.pdf
+- Bulletin officiel du 29 octobre 2026, réunions et poules jeunes : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
 - Bulletin officiel du 5 novembre 2026, réunion du 3 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
 - Bulletin officiel du 19 novembre 2026, réunion du 17 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
 - Bulletin officiel du 17 décembre 2026, réunion du 15 décembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
