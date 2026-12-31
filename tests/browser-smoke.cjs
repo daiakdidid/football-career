@@ -529,13 +529,13 @@ const { chromium } = require("playwright");
         "FC Cheylarois","USPHC","US du Val d'Ay","Racing Club Malvinois","AS Vallée du Doux",
         "ES Boulieu les Annonay","FC Eyrieux Embroye","US Davézieux Vidalon","US Rochemaure",
         "Sporting Club Bourguésan","FC des Jeunes de Vinezac","FC Muzolais","FC Rhône Vallées",
-        "FC du Plateau Ardéchois","AS Berg Helvie","AS Cornas","FC Annonay","US Bas Vivarais"
+        "FC du Plateau Ardéchois","AS Berg Helvie","AS Cornas","FC Annonay"
       ];
       const expectedCities = [
         "Sarras","Aubenas","Veyras","Le Cheylard","Lalevade-d'Ardèche","Satillieu","Mauves",
         "Lamastre","Boulieu-lès-Annonay","Charmes-sur-Rhône","Davézieux","Rochemaure",
         "Bourg-Saint-Andéol","Vinezac","Saint-Jean-de-Muzols","La Voulte-sur-Rhône","Étables",
-        "Villeneuve-de-Berg","Cornas","Annonay","Saint-Didier-sous-Aubenas"
+        "Villeneuve-de-Berg","Cornas","Annonay"
       ];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
@@ -572,17 +572,17 @@ const { chromium } = require("playwright");
         untaggedLocations: clubs.filter(club => club.location.departmentNumber !== "07").map(club => club.name)
       };
     });
-    if (ardecheTwentyClubCoverage.count !== 21 ||
-        ardecheTwentyClubCoverage.uniqueCount !== 21 ||
-        ardecheTwentyClubCoverage.uniqueCities !== 21 ||
-        ardecheTwentyClubCoverage.locationCount !== 21 ||
+    if (ardecheTwentyClubCoverage.count !== 20 ||
+        ardecheTwentyClubCoverage.uniqueCount !== 20 ||
+        ardecheTwentyClubCoverage.uniqueCities !== 20 ||
+        ardecheTwentyClubCoverage.locationCount !== 20 ||
         ardecheTwentyClubCoverage.unexpected.length ||
         ardecheTwentyClubCoverage.missing.length ||
         ardecheTwentyClubCoverage.wrongCity.length ||
         ardecheTwentyClubCoverage.missingEvidence.length ||
         ardecheTwentyClubCoverage.missingCityDirectory.length ||
         ardecheTwentyClubCoverage.untaggedLocations.length) {
-      throw new Error("L'Ardèche doit proposer les 20 clubs principaux et US Bas Vivarais, correctement localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
+      throw new Error("L'Ardèche doit proposer exactement 20 clubs principaux distincts, correctement localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
     }
 
     const coteDorTwentyClubCoverage = await page.evaluate(() => {

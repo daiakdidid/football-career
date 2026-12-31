@@ -1,13 +1,13 @@
 # Département 07 — Ardèche : audit du vivier de 20 clubs 2026-2027
 
-**État : validé, fusionné et publié le 31 décembre 2026.**  
+**État : correction du périmètre exact de 20 clubs en cours de validation.**  
 **PR initiale :** https://github.com/daiakdidid/football-career/pull/84 — fusionnée dans `main`.  
 **Finalisation du rattachement et du contrôle :** PR #131, fusionnée dans `main` (commit `af25c4a3fa2d4ad95ad6751ec0d84702c06dcada`).  
-**Périmètre :** 20 clubs principaux audités, plus US Bas Vivarais comme 21e option locale supplémentaire, soit 21 possibilités dans 21 communes.
+**Périmètre :** exactement 20 clubs principaux audités dans 20 communes. L'option locale supplémentaire US Bas Vivarais est retirée pour respecter le format de 20 clubs par département.
 
 ## Finalisation technique
 
-Les 21 lieux portent désormais explicitement `departmentNumber: "07"`. Le test navigateur filtre strictement sur le département, contrôle les 20 clubs principaux et US Bas Vivarais comme option supplémentaire, et vérifie les 21 communes, les sources et l'absence de doublons. Une double propriété `departmentNumber` a été supprimée dans la fiche de Saint-Didier-sous-Aubenas.
+Les 20 lieux retenus portent explicitement `departmentNumber: "07"`. Le test navigateur filtre strictement sur le département, contrôle les 20 clubs principaux, les 20 communes, les sources et l'absence de doublons. Une double propriété `departmentNumber` a été supprimée dans la fiche de Saint-Didier-sous-Aubenas.
 
 ## Méthode de sélection
 
@@ -41,7 +41,6 @@ La sélection retient 20 clubs autonomes ou associations de club clairement iden
 | 18 | AS Berg Helvie | Villeneuve-de-Berg | U13 D2/D3/D6, U15/U17 brassage et U18 | [SportCorico](https://www.sportcorico.com/clubs/a-s-berg-helvie) |
 | 19 | AS Cornas | Cornas | U13 D2/D3/D6, U15 D2/brassage, U17 D2/brassage et U18 | [SportCorico](https://www.sportcorico.com/clubs/as-cornas) |
 | 20 | FC Annonay | Annonay | U13 D2/D4, U15 D2/D5, U17 D1, U19/U20 ; affiliation FFF 504343 | [TheFootData](https://thefootdata.com/clubs/fc-annonay?saison=2026) |
-| 21 | US Bas Vivarais | Saint-Didier-sous-Aubenas | U15, U17 et U18 féminines ; école jeunes partagée selon catégories | [SportCorico](https://www.sportcorico.com/clubs/union-sportive-bas-vivarais) |
 
 ## Références institutionnelles et géographiques
 
@@ -64,19 +63,18 @@ La sélection retient 20 clubs autonomes ou associations de club clairement iden
 - FC Cheylarois et USPHC n'ont pas d'équipe U13 identifiée dans les sources consultées ; leur accès doit rester cohérent avec leurs catégories vérifiées, sans leur inventer une école de football U7-U13.
 - Les catégories documentaires ne constituent pas une barrière automatique. Les limites d'âge explicitement vérifiées et les règles générales de réalisme du jeu continuent de s'appliquer.
 - Les 20 communes de référence portent le département « 07 » et figurent dans le répertoire des villes sélectionnables.
-- US Bas Vivarais est désormais inclus comme 21e option supplémentaire : son activité féminine U15/U17/U18 est documentée séparément et ses limites d'âge sont vérifiées.
 
 ## Contrôles à effectuer avant validation
 
-- [x] 20 clubs principaux distincts retenus ; US Bas Vivarais est contrôlé séparément comme 21e option supplémentaire.
+- [x] Exactement 20 clubs principaux distincts retenus dans 20 communes ; aucune option surnuméraire n'est intégrée.
 - [x] Les clubs sont situés dans le département 07, sans intégrer les clubs drômois du District.
 - [x] Chaque club possède une commune de référence et une source de localisation.
 - [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Les fiches distinguent les catégories vérifiées des catégories non documentées.
-- [x] Test navigateur sur la branche de travail réussi après intégration de l'option supplémentaire (PR #131, Actions run 53023017062).
-- [x] Test navigateur sur `main` réussi (Actions run 53023162772).
-- [x] Pull request revue et fusionnée dans `main`.
-- [x] Déploiement GitHub Pages réussi (Actions run 53023162748).
-- [x] Test navigateur du site publié réussi (Actions run 53023207646).
+- [ ] Test navigateur sur la branche corrigée.
+- [ ] Pull request de correction revue et fusionnée dans `main`.
+- [ ] Test navigateur sur `main` après fusion.
+- [ ] Déploiement GitHub Pages après correction.
+- [ ] Test navigateur du site publié après correction.
 
-**Statut final : validé.**
+**Statut final : correction en attente de validation.**
