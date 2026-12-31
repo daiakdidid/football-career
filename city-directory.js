@@ -3039,8 +3039,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuydcoote",
       "region": "Nord",
       "country": "France"
-    }
-,
+    },
     {
       "city": "Laon",
       "region": "Aisne",
