@@ -5462,7 +5462,6 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-    {
       city: "Le Grau-du-Roi", region: "Occitanie", country: "France", departmentNumber: "30", clubsPrecision: "city",
       clubs: ["EMULATION S. LE GRAU DU ROI"],
       clubDetails: {
@@ -6022,6 +6021,7 @@ window.FOOTBALL_GAME_DATA = {
         }
       }
     },
+    {
       city: "Carbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["J.S. CARBONNAISE"],
       clubDetails: {
