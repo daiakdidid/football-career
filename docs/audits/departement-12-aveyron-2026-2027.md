@@ -21,7 +21,7 @@ Le cas de **Rodez Aveyron Football** est traité séparément : le profil de clu
 |---:|---|---|---|---|
 | 1 | AS d'Aguessac | Aguessac | Seniors D1/D3/D5 ; U17 D2, U15 D2, U13 D4 et U11 D1 | [A.S. D'Aguessac](https://thefootdata.com/en/clubs/as-daguessac) |
 | 2 | Et.S. Combes | Aubin | Seniors D2/D3/D5 ; U13 D2, U17 D2, U15 D2 et U11 | [Et.S. Combes](https://thefootdata.com/en/clubs/ets-combes) |
-| 3 | Espoir Football Club 88 | Baraqueville | Seniors R3/D2/D4 ; U13 et U11 | [Espoir Football Club 88](https://thefootdata.com/en/clubs/espoir-football-club-88) |
+| 3 | Espoir Football Club 88 | Baraqueville | Seniors R3/D2/D4 ; féminines D1 et U11 ; U13 via le groupement Espoir Foot 88, structure distincte | [Espoir Football Club 88](https://thefootdata.com/en/clubs/espoir-football-club-88) |
 | 4 | Druelle FC | Druelle-Balsac | Seniors R3/D2/D3 ; féminines R1 ; U13 D1 | [Druelle F.C.](https://thefootdata.com/en/clubs/druelle-f-c) |
 | 5 | US Espalionnaise | Espalion | Seniors D1/D3 ; U15 D2 et deux équipes U13 | [U.S. Espalionnaise](https://thefootdata.com/en/clubs/us-espalionnaise) |
 | 6 | FC Monasterien | Le Monastère | Seniors R3/D2 ; féminines D2 ; U13 D1 selon le calendrier officiel du District | [F.C. Monasterien](https://thefootdata.com/en/clubs/fc-monasterien) |
