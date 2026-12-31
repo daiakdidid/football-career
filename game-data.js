@@ -884,9 +884,9 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AM.S Tagnon": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.sportcorico.com/clubs/ams-tagnon", locationSourceType: "secondary-club-profile", currentActivitySource: "https://www.sportcorico.com/clubs/ams-tagnon", source: "https://www.sportcorico.com/clubs/ams-tagnon" } }
     },
     {
-      city: "Machault", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
-      clubs: ["US Machault"],
-      clubDetails: { "US Machault": { minAge: 11, maxAge: 18, youthCompetition: "U13 District · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://thefootdata.com/clubs/us-machault?saison=2026", locationSourceType: "secondary-club-profile", currentActivitySource: "https://thefootdata.com/clubs/us-machault?saison=2026", source: "https://thefootdata.com/clubs/us-machault?saison=2026" } }
+      city: "Prix-lès-Mézières", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["OCPAM"],
+      clubDetails: { "OCPAM": { minAge: 6, maxAge: 18, officialName: "Olympique Charleville Prix Ardenne Métropole", youthCompetition: "U13 M3 · saison 2026-2027 ; école de football U6-U13 documentée par le club", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.ocpam.fr/contact-club", locationSourceType: "official-club-site", currentActivitySource: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z/3-u13-bjjz", source: "https://www.ocpam.fr/" } }
     },
     {
       city: "Troyes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
