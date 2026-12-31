@@ -85,7 +85,7 @@ Les bulletins officiels de la Commission Sportive Jeunes mentionnent des poules,
 | Dombes Bresse FC | U17, U20 | Bulletin du 29 octobre : rencontre U17 et rencontre U20 |
 | Entente Val de Saône (Thoissey) | U17 | Bulletin du 5 novembre : rencontres U17 |
 | ESB Marboz | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 5 novembre : rencontre U17 |
-| Essor Bresse Saône | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : forfait U17 D3 |
+| Essor Bresse Saône | U15 ; U17 exclu | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : forfait général U17 D3, donc catégorie non proposée comme équipe active |
 | FC Veyle Saône | U15, U17, U20 | Bulletin du 29 octobre : équipes U15, rencontre U17 et rencontre U20 |
 | Oyonnax Plastics Vallée FC | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : rencontre U17 |
 | Valserhône Foot | U15, U17 | Bulletin du 19 novembre : rencontre U15 ; bulletin du 29 octobre : rencontre U17 |
