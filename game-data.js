@@ -3313,6 +3313,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Brest", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AS BRESTOISE"],
+      clubDetails: {
+        "AS BRESTOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Carhaix-Plouguer", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["DERNIERES CARTOUCHES CARHAIX"],
+      clubDetails: {
+        "DERNIERES CARTOUCHES CARHAIX": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Châteaulin", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["CHATEAULIN FC"],
+      clubDetails: {
+        "CHATEAULIN FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Concarneau", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["US CONCARNEAU"],
+      clubDetails: {
+        "US CONCARNEAU": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Douarnenez", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["STELLA MARIS DE DOUARNENEZ"],
+      clubDetails: {
+        "STELLA MARIS DE DOUARNENEZ": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Ergué-Gabéric", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["PAOTRED DISPOUNT ERGUE GABERIC"],
+      clubDetails: {
+        "PAOTRED DISPOUNT ERGUE GABERIC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Guipavas", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["GARS DU REUN FOOTBALL GUIPAVAS"],
+      clubDetails: {
+        "GARS DU REUN FOOTBALL GUIPAVAS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Landivisiau", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["LANDI FC"],
+      clubDetails: {
+        "LANDI FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Landerneau", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["LANDERNEAU FC"],
+      clubDetails: {
+        "LANDERNEAU FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Le Folgoët", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["CHEVALIERS NOTRE DAME LE FOLGOET"],
+      clubDetails: {
+        "CHEVALIERS NOTRE DAME LE FOLGOET": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Melgven", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AS MELGVEN"],
+      clubDetails: {
+        "AS MELGVEN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Morlaix", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["SC MORLAIX"],
+      clubDetails: {
+        "SC MORLAIX": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Pont-l'Abbé", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["FC PONT L'ABBE"],
+      clubDetails: {
+        "FC PONT L'ABBE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Plouzévédé", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["HAUT LEON FOOTBALL CLUB PLOUGAR"],
+      clubDetails: {
+        "HAUT LEON FOOTBALL CLUB PLOUGAR": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Plouguerneau", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["ESPE PLOUGUERNEAU"],
+      clubDetails: {
+        "ESPE PLOUGUERNEAU": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Plouzané", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["PLOUZANE ATHLETIC CF"],
+      clubDetails: {
+        "PLOUZANE ATHLETIC CF": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Plouvorn", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["AVT G PLOUVORN"],
+      clubDetails: {
+        "AVT G PLOUVORN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Quimper", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["QUIMPER KERFEUNTEUN FC"],
+      clubDetails: {
+        "QUIMPER KERFEUNTEUN FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Quimperlé", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["STADE QUIMPERLOIS"],
+      clubDetails: {
+        "STADE QUIMPERLOIS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Renan", region: "Bretagne", country: "France", clubsPrecision: "city",
+      clubs: ["EN AVT DE ST RENAN"],
+      clubDetails: {
+        "EN AVT DE ST RENAN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 1 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=finistere&saison=2026" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
