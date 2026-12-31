@@ -2676,7 +2676,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Romilly-sur-Seine",
+      "city": "Vendeuvre-sur-Barse",
       "region": "Aube",
       "country": "France"
     },
@@ -2911,7 +2911,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Saint-Méziéry",
+      "city": "Saint-Mesmin",
       "region": "Aube",
       "country": "France"
     },
@@ -3031,7 +3031,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Sainte-Savine",
+      "city": "Verrières",
       "region": "Aube",
       "country": "France"
     },
