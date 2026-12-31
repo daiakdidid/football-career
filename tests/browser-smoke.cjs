@@ -370,13 +370,16 @@ const { chromium } = require("playwright");
       const missingCityDirectory = requiredCities.filter(city =>
         !cityDirectory.some(entry => entry.city === city && entry.region === "Hautes-Alpes")
       );
-      const locations = window.FOOTBALL_GAME_DATA.locations
-        .filter(location => location.region === "Provence-Alpes-Côte d'Azur" && location.country === "France");
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "05" &&
+        location.region === "Provence-Alpes-Côte d'Azur" &&
+        location.country === "France"
+      );
       const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
         name,
         city: location.clubDetails?.[name]?.city || location.city,
         details: location.clubDetails?.[name] || {}
-      }))).filter(club => expectedNames.includes(club.name));
+      })));
       const adultNames = [
         "Futsal Gap United",
         "Association Foot Loisirs Gapençais",
@@ -405,6 +408,10 @@ const { chromium } = require("playwright");
       ).map(([name]) => name);
       return {
         count: clubs.length,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        taggedLocationCount: locations.length,
+        untaggedLocations: locations.filter(location => location.departmentNumber !== "05").map(location => location.city),
         uniqueCount: new Set(clubs.map(club => club.name)).size,
         missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
         missingLocationEvidence: clubs.filter(club =>
@@ -433,6 +440,10 @@ const { chromium } = require("playwright");
     });
     if (hautesAlpes20ClubCoverage.count !== 20 ||
         hautesAlpes20ClubCoverage.uniqueCount !== 20 ||
+        hautesAlpes20ClubCoverage.uniqueCities !== 14 ||
+        hautesAlpes20ClubCoverage.unexpected.length ||
+        hautesAlpes20ClubCoverage.taggedLocationCount !== 14 ||
+        hautesAlpes20ClubCoverage.untaggedLocations.length ||
         hautesAlpes20ClubCoverage.missing.length ||
         hautesAlpes20ClubCoverage.missingLocationEvidence.length ||
         hautesAlpes20ClubCoverage.wrongCity.length ||
