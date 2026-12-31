@@ -3139,8 +3139,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Braine",
       "region": "Aisne",
       "country": "France"
-    }
-,
+    },
     {
       "city": "Montluçon",
       "region": "Allier",
