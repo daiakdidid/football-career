@@ -159,7 +159,7 @@ const { chromium } = require("playwright");
       });
     });
     if (ainTwentyClubCoverage.length !== 20 || ainTwentyClubCoverage.some(item =>
-      !item.found || !item.groupsMatch || !item.competitionsMatch || !item.secondaryEvidenceMatch || !item.startChoiceMatrixMatch || !item.maximumAgeMatch || !item.locationSourceMatch || !item.secondaryCommunesMatch ||
+      !item.found || !item.groupsMatch || !item.competitionsMatch || !item.secondaryEvidenceMatch || !item.startChoiceMatrixMatch || !item.maximumAgeMatch || !item.locationSourceMatch || !item.youthContactSourceMatch || !item.secondaryCommunesMatch ||
       item.u6 !== (item.name !== "Essor Bresse Saône") ||
       item.u7 !== (item.name !== "Essor Bresse Saône") ||
       !item.u8u9 || !item.u10u11 || !item.u12u13 ||
