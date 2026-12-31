@@ -58,17 +58,31 @@ https://ain.fff.fr/wp-content/uploads/sites/7/2026/06/Proposition-de-Niveaux-U11
 
 La publication est intitulée « proposition de niveaux » et demande aux clubs de confirmer leurs engagements via Footclubs. Pour chaque club, il faut recouper cette proposition avec les calendriers/rencontres de la saison avant de la considérer comme preuve d'engagement effectif.
 
-### U15, U17 et U20 — contrôle incomplet
+### U15, U17 et U20 — preuves partielles d'engagement
+
+Les bulletins officiels de la Commission Sportive Jeunes apportent des preuves de rencontres réellement programmées ou modifiées pendant la saison 2026-2027. Ils ne constituent pas une liste exhaustive, mais confirment les clubs explicitement cités :
+
+| Catégorie | Clubs parmi les 20 fiches Ain cités | Nature de la preuve |
+|---|---|---|
+| U15 | Belley CS, Bresse Tonic Foot, Valserhône Foot | Courriers/rencontres de compétition cités dans les bulletins des 27 octobre et 17 novembre 2026 |
+| U17 | Belley CS, Veyle Saône FC, Dombes Bresse FC, Bresse Tonic Foot | Rencontres reprogrammées mentionnées dans le bulletin du 27 octobre 2026 |
+| U17 | Bourg Sud, Oyonnax PVFC | Modifications de rencontres U17 mentionnées dans le bulletin du 15 décembre 2026 |
+| U20 | Viriat CS, Dombes Bresse FC, Veyle Saône FC | Rencontres de poules mentionnées dans le bulletin du 27 octobre 2026 |
+| U20 | Attignat AS | Demande de modification d'horaire d'une rencontre de poule A mentionnée le 17 novembre 2026 |
+
+Sources officielles :
+- Bulletin officiel n°16 du 29 octobre 2026, réunion du 27 octobre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+- Bulletin officiel n°19 du 19 novembre 2026, réunion du 17 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
+- Bulletin officiel n°23 du 17 décembre 2026, réunion du 15 décembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
 
 Le règlement officiel 2026-2027 distingue les catégories et âges admissibles :
 - U15 : joueurs U14 et U15 ;
 - U17 : joueurs U16 et U17 ;
 - U20 : joueurs U18, U19 et U20.
 
-Règlement :  
-https://ain.fff.fr/wp-content/uploads/sites/7/2026/10/REGLEMENT-CHAMPIONNAT-DES-U15-U17-et-U20.pdf
+Règlement : https://ain.fff.fr/wp-content/uploads/sites/7/2026/10/REGLEMENT-CHAMPIONNAT-DES-U15-U17-et-U20.pdf
 
-Des bulletins de la commission sportive jeunes mentionnent plusieurs engagements et rencontres, mais le rapprochement des 20 clubs n'est pas terminé. Aucun âge U15 à U20 ne doit être ajouté automatiquement aux fiches club sur la seule base de ce règlement.
+Le rapprochement des 20 clubs reste incomplet : les bulletins ci-dessus ne couvrent pas tous les clubs ni toutes les catégories. Aucun âge U15 à U20 ne doit être ajouté automatiquement aux fiches club sur la seule base du règlement ou d'une mention concernant un autre club.
 
 ## Défauts techniques connus dans le jeu
 
