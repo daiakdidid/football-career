@@ -4942,7 +4942,6 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-    {
       city: "Gouesnou", region: "Bretagne", country: "France", departmentNumber: "29", clubsPrecision: "city",
       clubs: ["F.C. GOUESNOU"],
       clubDetails: {
