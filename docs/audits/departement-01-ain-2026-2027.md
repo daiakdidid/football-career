@@ -302,6 +302,14 @@ Source primaire : Bulletin officiel du District de l'Ain n°16 du 29 octobre 202
 
 **Limite maintenue :** ce complément ne clôt pas l'audit U14-U20. Les catégories non nommées pour les autres clubs restent à documenter ; aucune absence n'est déduite d'un tableau partiel.
 
+## Confirmation complémentaire U20 — CS Viriat (Bulletin n°19)
+
+Le Bulletin officiel n°19 du District de l'Ain, réunion de la Commission sportive jeunes du 17 novembre 2026, mentionne explicitement le CS Viriat dans les courriers U20 : le club donne son accord pour modifier l'horaire de la rencontre de poule A du 21 novembre 2026 à 16h00. Cette trace administrative nominative est une preuve primaire supplémentaire de participation de CS Viriat à la compétition U20 2026-2027.
+
+La source U20 de CS Viriat dans `game-data.js` est désormais alignée sur ce bulletin n°19, plus précis pour cette équipe que le bulletin n°16 précédemment référencé. Cette preuve confirme la catégorie sportive ; elle ne garantit ni disponibilité d'une place ni accueil individuel.
+
+Source primaire : Bulletin officiel du District de l'Ain n°19 du 19 novembre 2026, Commission sportive jeunes, courriers U20 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
+
 ## Conditions obligatoires avant validation
 
 - [x] Confirmer l'identité et la commune principale des 20 clubs ; distinguer les sources officielles et secondaires.
