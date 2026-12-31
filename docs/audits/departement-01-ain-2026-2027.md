@@ -257,14 +257,19 @@ Pour les clubs avec une preuve de championnat U15, l'éligibilité est étendue 
 Une fonction commune `isClubEligibleAtAge` est ajoutée et utilisée dans le premier choix de club, les contacts de recrutement, les changements de club, les clubs étrangers et les propositions de clubs voisins. Pour les fiches disposant de preuves structurées, la catégorie est calculée selon la règle de la saison française (âge affiché + 1 pour la catégorie au démarrage 2026-2027), puis comparée aux catégories documentées. Les fiches historiques sans ces champs conservent provisoirement leur comportement antérieur afin de ne pas modifier sans audit les autres départements.
 
 Un test navigateur couvre les catégories U6 à U20, les extensions U15/U17/U20, les fiches historiques sans preuve structurée et le cas d'Essor Bresse Saône sans responsable U7.
-## Défauts techniques connus dans le jeu
+## Correction technique et tests — branche de travail
 
-Dans `app.js`, la fonction `isEligibleAtAge` se fonde actuellement sur `minAge` et `maxAge`, avec une exception U6 pour les enfants de 5 ans. Les fiches Ain ont toutes `minAge: 6` et `maxAge: 18`, alors que la source de compétition actuellement attachée est U13.
+La correction est désormais implémentée dans la branche `audit/ain-youth-categories-2026-27` ; elle n'est pas encore fusionnée dans `main`.
 
-Cela crée une extrapolation non démontrée : une seule preuve U13 rend le club sélectionnable à tous les âges de 6 à 18 ans.
+- `isClubEligibleAtAge` s'appuie sur les groupes de responsables U7/U9/U11/U13 pour les premières catégories, puis sur l'union des preuves primaires `competitionEvidence` et secondaires `secondaryCompetitionEvidence` pour U14 à U20.
+- Les équivalences d'âge appliquées sont explicites : U15 couvre U14/U15 ; U17 couvre U16/U17 ; U19 couvre U19 ; U20 couvre U18/U19/U20.
+- `getClubMaximumAge` respecte les bornes : U19 jusqu'à 18 ans, U20 jusqu'à 19 ans. Une preuve U13 seule ne permet plus de proposer le club jusqu'à 18 ans.
+- Les parcours de premier choix, de recrutement, de transfert et de clubs voisins utilisent le même contrôle d'éligibilité ; les filtres génériques min/max ne suffisent plus à rendre une catégorie jeune éligible.
+- Les communes principales, les sources de localisation et la source officielle des responsables U7/U9/U11/U13 sont attachées aux 20 fiches.
 
-Les contrôles d'âge existent également dans les parcours de recrutement et de changement de club. Une correction doit donc être conçue à l'échelle des différents parcours, et non uniquement dans le premier choix du joueur.
+**Test navigateur :** réussi sur la révision `56ad950d30d5c4a412d9f3295084aac1a809323f`, avec contrôle JavaScript et exécution Chromium. [Voir le workflow](https://github.com/daiakdidid/football-career/actions/runs/52991343230).
 
+**Intégration :** PR #76 ouverte en brouillon, non fusionnée : https://github.com/daiakdidid/football-career/pull/76.
 ## Conditions obligatoires avant validation
 
 - [x] Confirmer l'identité et la commune principale des 20 clubs ; distinguer les sources officielles et secondaires.
@@ -274,7 +279,7 @@ Les contrôles d'âge existent également dans les parcours de recrutement et de
 - [x] Définir la correspondance âge civil / année de naissance / catégorie de la saison 2026-2027.
 - [x] Appliquer l'éligibilité par catégorie dans le premier choix, les transferts, les recrutements et les clubs voisins.
 - [x] Ajouter les tests automatisés couvrant les âges 5 à 20 et les 20 fiches Ain.
-- [ ] Obtenir un test navigateur concluant sur la dernière révision de la branche.
+- [x] Obtenir un test navigateur concluant sur la dernière révision de la branche (run 52991343230, révision 56ad950).
 - [ ] Vérifier la version publiée en direct après intégration.
 - [ ] Ne déclarer le département validé qu'après réussite de tous les contrôles.
 
