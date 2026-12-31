@@ -523,16 +523,6 @@ window.FOOTBALL_GAME_DATA = {
       clubs: ["AS Dauphinoise"],
       clubDetails: { "AS Dauphinoise": { minAge: 16, maxAge: 18, youthCompetition: "Équipe senior D2 · aucune équipe jeune identifiée en 2026-2027 ; accès jeune à confirmer", source: "https://www.sportcorico.com/clubs/as-dauphinoise" } }
     },
-    {
-      city: "Riez", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["US Canton Riezois"],
-      clubDetails: { "US Canton Riezois": { minAge: 16, maxAge: 18, youthCompetition: "Club affilié au District ; aucune équipe jeune identifiée en 2026-2027", source: "https://www.sportcorico.com/clubs/u-s-canton-riezois" } }
-    },
-    {
-      city: "Annot", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Futsal Club Annot"],
-      clubDetails: { "Futsal Club Annot": { minAge: 16, maxAge: 18, youthCompetition: "Futsal senior départemental 1 · saison 2026-2027 ; filière jeune non confirmée", source: "https://thefootdata.com/clubs/futsal-club-annot" } }
-    },
 city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
