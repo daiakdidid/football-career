@@ -23,7 +23,7 @@ Le cas de **Rodez Aveyron Football** est traité séparément : le profil de clu
 | 2 | Et.S. Combes | Aubin | 506037 | Seniors D2/D3/D5 ; U13 D2, U17 D2, U15 D2 et U11 | [Et.S. Combes](https://thefootdata.com/en/clubs/ets-combes) |
 | 3 | Espoir Football Club 88 | Baraqueville | 552063 | Seniors R3/D2/D4 ; féminines D1 et U11 ; U13 via le groupement Espoir Foot 88, structure distincte | [Espoir Football Club 88](https://thefootdata.com/en/clubs/espoir-football-club-88) |
 | 4 | Druelle FC | Druelle-Balsac | 531494 | Seniors R3/D2/D3 ; féminines R1 ; U13 D1 | [Druelle F.C.](https://thefootdata.com/en/clubs/druelle-f-c) |
-| 5 | US Espalionnaise | Espalion | 506080 | Seniors D1/D3 ; U15 D2 et deux équipes U13 | [U.S. Espalionnaise](https://thefootdata.com/en/clubs/us-espalionnaise) |
+| 5 | US Espalionnaise | Espalion | 506080 | Seniors D1/D3 ; U15 D2 ; parcours U13 via le groupement Espalion/Bozouls | [U.S. Espalionnaise](https://thefootdata.com/en/clubs/us-espalionnaise) |
 | 6 | FC Monasterien | Le Monastère | 524089 | Seniors R3/D2 ; féminines D2 ; U13 D1 selon le calendrier officiel du District | [F.C. Monasterien](https://thefootdata.com/en/clubs/fc-monasterien) |
 | 7 | Luc Primaube FC | Luc-la-Primaube | 544843 | Seniors R3/D1/D3/D5 ; U13 D1/D2 | [Luc Primaube F.C.](https://thefootdata.com/en/clubs/luc-primaube-fc) |
 | 8 | SO Millavois | Millau | 503091 | Seniors R3/D2/D4 ; U13 D1/D2 et autres équipes jeunes | [S.O. Millavois](https://thefootdata.com/en/clubs/so-millavois) |
@@ -34,7 +34,7 @@ Le cas de **Rodez Aveyron Football** est traité séparément : le profil de clu
 | 13 | US Montbazens Rignac | Rignac | 561143 | Seniors R3/D2/D3 ; parcours jeunes mutualisé distinct | [Union Sportive Montbazens Rignac](https://thefootdata.com/en/clubs/union-sportive-montbazens-rignac) |
 | 14 | Rodez Aveyron Football | Rodez | 505909 | Ligue 2/N2/R2 ; féminines D3/R1 ; U13 D1 et formation U15 à U19 | [Rodez Aveyron Football](https://thefootdata.com/en/clubs/rodez-aveyron-f) |
 | 15 | St. St Affricain | Saint-Affrique | 503171 | Seniors D1/D2/D3 ; U13 D1/D3 et autres équipes jeunes | [St. St Affricain](https://thefootdata.com/en/clubs/st-st-affricain) |
-| 16 | AS de St Geniez d'Olt | Saint-Geniez-d'Olt | 520604 | Seniors D1/D4 ; féminines D2 ; U13 D2 | [A.S. De St Geniez D'Olt](https://thefootdata.com/en/clubs/as-de-st-geniez-dolt) |
+| 16 | AS de St Geniez d'Olt | Saint-Geniez-d'Olt-et-d'Aubrac | 520604 | Seniors D1/D4 ; féminines D2 ; U13 D2 | [A.S. De St Geniez D'Olt](https://thefootdata.com/en/clubs/as-de-st-geniez-dolt) |
 | 17 | FC Comtal | Sébazac-Concourès | 564342 | Seniors D4 ; équipes U15/U17/U18/U19 ; pas d'U13 actuel confirmé | [Fc Comtal](https://thefootdata.com/en/clubs/fc-comtal) |
 | 18 | St. Villefranchois | Villefranche-de-Rouergue | 512748 | Seniors D2/D5 ; U13 D1/D3 et autres équipes jeunes | [St. Villefranchois](https://thefootdata.com/en/clubs/st-villefranchois) |
 | 19 | Ouest Aveyron Football | Villeneuve | 560830 | Seniors R3/D2 ; U13 D2/D4 et autres équipes jeunes | [Ouest Aveyron Football](https://thefootdata.com/en/clubs/ouest-aveyron-football) |
