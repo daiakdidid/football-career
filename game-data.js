@@ -1924,6 +1924,128 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Saint-Pantaléon-de-Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AS Saint-Pantaléon-de-Larche"],
+      clubDetails: {
+        "AS Saint-Pantaléon-de-Larche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Malemort", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ASV Malemort"],
+      clubDetails: {
+        "ASV Malemort": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Brive-la-Gaillarde", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Aiglons Brive", "ASPO Brive", "ASF Brive Chapélies", "Brive ESA"],
+      clubDetails: {
+        "ES Aiglons Brive": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" },
+        "ASPO Brive": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" },
+        "ASF Brive Chapélies": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" },
+        "Brive ESA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+      }
+    },
+    {
+      city: "Lubersac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ Entente des Vergers Foot 19"],
+      clubDetails: {
+        "GJ Entente des Vergers Foot 19": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Sadroc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Entente du Barreau"],
+      clubDetails: {
+        "Entente du Barreau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Sainte-Féréole", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["SS Sainte-Féréole"],
+      clubDetails: {
+        "SS Sainte-Féréole": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Cosnac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC Sud Corrèze"],
+      clubDetails: {
+        "FC Sud Corrèze": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Tulle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Tulle Football Corrèze"],
+      clubDetails: {
+        "Tulle Football Corrèze": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+      }
+    },
+    {
+      city: "Voutezac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["JS Vézère Ardoise"],
+      clubDetails: {
+        "JS Vézère Ardoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+      }
+    },
+    {
+      city: "Le Pescher", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ Midi Corrézien"],
+      clubDetails: {
+        "GJ Midi Corrézien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+      }
+    },
+    {
+      city: "Varetz", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["AC Varetz"],
+      clubDetails: {
+        "AC Varetz": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+      }
+    },
+    {
+      city: "Ussel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Ussel"],
+      clubDetails: {
+        "ES Ussel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
+      }
+    },
+    {
+      city: "Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["Olympique Larchois La Feuillade"],
+      clubDetails: {
+        "Olympique Larchois La Feuillade": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://monpetitclub.fr/clubs/larchois-la-feuillade-16155/" }
+      }
+    },
+    {
+      city: "Brignac-la-Plaine", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["CA Brignacois"],
+      clubDetails: {
+        "CA Brignacois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
+      }
+    },
+    {
+      city: "Ussac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["ES Ussac"],
+      clubDetails: {
+        "ES Ussac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
+      }
+    },
+    {
+      city: "Égletons", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["CA Égletons"],
+      clubDetails: {
+        "CA Égletons": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-3&saison=2026" }
+      }
+    },
+    {
+      city: "Sainte-Fortunade", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FC Cornil Sainte-Fortunade"],
+      clubDetails: {
+        "FC Cornil Sainte-Fortunade": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-3&saison=2026" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
