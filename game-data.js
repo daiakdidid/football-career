@@ -911,7 +911,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Saint-Jean-du-Falga", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["Groupement Pays Basse Ariège"],
-      clubDetails: { "Groupement Pays Basse Ariège": { minAge: 13, maxAge: 18, youthCompetition: "U15 D1 et District · U17 D3 · saison 2026-2027 ; groupement de formation du secteur", source: "https://thefootdata.com/clubs/groupement-pays-basse-ariege?equipe=199106-U15-1&saison=2026" } }
+      clubDetails: { "Groupement Pays Basse Ariège": { minAge: 13, maxAge: 18, youthCompetition: "U15 D1 et District · U17 D3 · saison 2026-2027 ; groupement de formation du secteur", clubType: "youth-groupement", source: "https://thefootdata.com/clubs/groupement-pays-basse-ariege?equipe=199106-U15-1&saison=2026" } }
     },
     {
       city: "Laroque-d'Olmes", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
@@ -926,12 +926,12 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Mazères", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["Basse Ariège Lauragais École Football Club"],
-      clubDetails: { "Basse Ariège Lauragais École Football Club": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District/D3 · U17 D1/D2 · U19 District · saison 2026-2027", source: "https://thefootdata.com/clubs/basse-ariege-lauragais-ecole-football-club?equipe=200840-U17-1&saison=2026" } }
+      clubDetails: { "Basse Ariège Lauragais École Football Club": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District/D3 · U17 D1/D2 · U19 District · saison 2026-2027", clubType: "youth-groupement", source: "https://thefootdata.com/clubs/basse-ariege-lauragais-ecole-football-club?equipe=200840-U17-1&saison=2026" } }
     },
     {
       city: "Mercus-Garrabet", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["Entente Football SPAM"],
-      clubDetails: { "Entente Football SPAM": { minAge: 13, maxAge: 18, youthCompetition: "U15 District engagé · U13 et football d'animation présents lors de saisons précédentes, non confirmés pour 2026-2027", source: "https://thefootdata.com/clubs/ent-football-spam?onglet=effectif" } }
+      clubDetails: { "Entente Football SPAM": { minAge: 13, maxAge: 18, youthCompetition: "U15 District engagé · U13 et football d'animation présents lors de saisons précédentes, non confirmés pour 2026-2027", clubType: "youth-groupement", source: "https://thefootdata.com/clubs/ent-football-spam?onglet=effectif" } }
     },
     {
       city: "Vernajoul", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
@@ -941,7 +941,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Tarascon-sur-Ariège", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["Pyrénées Ariégeoises Football"],
-      clubDetails: { "Pyrénées Ariégeoises Football": { minAge: 13, maxAge: 18, youthCompetition: "U15 District · U17 District · U18 féminines · U19 Régional 2 · saison 2026-2027", source: "https://scorenco.com/football/clubs/pyrenees-ariegeoises-football-2qyx" } }
+      clubDetails: { "Pyrénées Ariégeoises Football": { minAge: 13, maxAge: 18, youthCompetition: "U15 District · U17 District · U18 féminines · U19 Régional 2 · saison 2026-2027", clubType: "youth-groupement", source: "https://scorenco.com/football/clubs/pyrenees-ariegeoises-football-2qyx" } }
     },
     {
       city: "Auzat", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
@@ -966,7 +966,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Varilhes", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["Entente La Varilhoise - Saint-Jean-de-Verges"],
-      clubDetails: { "Entente La Varilhoise - Saint-Jean-de-Verges": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en compétitions seniors départementales 2026-2027 ; filière jeunes non confirmée pour cette structure", source: "https://footamateur.ouest-france.fr/coupe-de-france-les-resultats-du-premier-tour-en-occitanie/" } }
+      clubDetails: { "Entente La Varilhoise - Saint-Jean-de-Verges": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en compétitions seniors départementales 2026-2027 ; filière jeunes non confirmée pour cette structure", clubType: "youth-groupement", source: "https://footamateur.ouest-france.fr/coupe-de-france-les-resultats-du-premier-tour-en-occitanie/" } }
     },
     {
       city: "Rieux-de-Pelleport", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
