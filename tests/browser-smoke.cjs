@@ -776,6 +776,102 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans la Creuse : OK");
 
+    const doubsTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["US ARCEY","Arcey"],
+        ["AS AUDINCOURT","Audincourt"],
+        ["FC BART","Bart"],
+        ["BESANÇON FOOTBALL","Besançon"],
+        ["RACING BESANÇON","Besançon"],
+        ["CS FRASNE","Frasne"],
+        ["US LAVERON","La Rivière-Drugeon"],
+        ["AS LEVIER","Levier"],
+        ["US LES ECORCES","Les Écorces"],
+        ["US LES FINS","Les Fins"],
+        ["FC MORTEAU-MONTLEBON","Morteau"],
+        ["FC SOCHAUX-MONTBÉLIARD","Montbéliard"],
+        ["AS ORNANS","Ornans"],
+        ["CA PONTARLIER","Pontarlier"],
+        ["US PONT-DE-ROIDE-VERMONDANS","Pont-de-Roide-Vermondans"],
+        ["FC SELONCOURT","Seloncourt"],
+        ["FC GRAND BESANÇON","Serre-les-Sapins"],
+        ["US SAINT-VIT","Saint-Vit"],
+        ["FC VALDAHON-VERCEL","Valdahon"],
+        ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS","Villars-sous-Écot"]
+      ];
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "25" &&
+        location.region === "Bourgogne-Franche-Comté" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Doubs");
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName ||
+          club.details.city!==club.city ||
+          club.details.districtGroup!=="District de Football Doubs-Territoire de Belfort" ||
+          club.details.clubType!=="11-a-side" ||
+          !club.details.activity2026_27 ||
+          !club.details.seniorCompetition ||
+          !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        duplicateExpectedDirectoryCities: requiredCities.filter(city=>directory.filter(entry=>entry.city===city).length!==1),
+        requiredCityCount: requiredCities.length,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="25").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (doubsTwentyClubCoverage.count!==20 ||
+        doubsTwentyClubCoverage.uniqueCount!==20 ||
+        doubsTwentyClubCoverage.uniqueCities!==19 ||
+        doubsTwentyClubCoverage.locationCount!==19 ||
+        doubsTwentyClubCoverage.missing.length ||
+        doubsTwentyClubCoverage.unexpected.length ||
+        doubsTwentyClubCoverage.wrongCity.length ||
+        doubsTwentyClubCoverage.missingEvidence.length ||
+        doubsTwentyClubCoverage.unsupportedAgeGates.length ||
+        doubsTwentyClubCoverage.missingCityDirectory.length ||
+        doubsTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
+        doubsTwentyClubCoverage.requiredCityCount!==19 ||
+        doubsTwentyClubCoverage.untaggedLocations.length ||
+        doubsTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        doubsTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Le Doubs doit proposer 20 clubs autonomes documentés dans 19 communes, sans verrouillage U13 artificiel : "+JSON.stringify(doubsTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans le Doubs : OK");
+
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["BERGERAC PERIGORD FC","Bergerac"],
