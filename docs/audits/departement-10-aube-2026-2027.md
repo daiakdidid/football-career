@@ -5,9 +5,9 @@
 
 ## Méthode et périmètre
 
-Le vivier contient 20 clubs ou associations footballistiques réels situés dans l'Aube, répartis sur 20 communes de référence. Les clubs sont sélectionnés à partir des compétitions du District Aube 2026-2027 et des documents de la commission des compétitions. Les communes de référence sont recoupées avec le répertoire public des clubs du District Aube.
+Le vivier contient 20 clubs réels situés dans l'Aube, répartis sur 20 communes de référence. Les clubs sont sélectionnés à partir des compétitions du District Aube 2026-2027 et des documents de la commission des compétitions. Les communes de référence sont recoupées avec le répertoire public des clubs du District Aube.
 
-La commune indiquée est une localisation footballistique de référence pour le jeu ; elle ne prétend pas certifier le siège administratif, l'adresse postale ou le terrain permanent de chaque club. Les groupements et ententes sont identifiés comme tels lorsqu'ils constituent le parcours jeune d'un club, sans être comptés comme clubs autonomes supplémentaires.
+La commune indiquée est une localisation footballistique de référence pour le jeu ; elle ne prétend pas certifier le siège administratif, l'adresse postale ou le terrain permanent de chaque club. Romilly Champagne FC est exclu du vivier : malgré son rattachement compétitif au District Aube, son implantation et son adresse de club 2026-2027 sont à Saint-Just-Sauvage (Marne, 51). Il est remplacé par l'US Vendeuvre-Dienville, club aubois engagé en seniors D1/D2. Les groupements et ententes sont identifiés comme tels lorsqu'ils constituent le parcours jeune d'un club, sans être comptés comme clubs autonomes supplémentaires.
 
 Les catégories jeunes constituent des informations documentaires et ne bloquent pas arbitrairement l'accès au vivier. Les règles générales d'âge, de niveau, de proximité et de réalisme de carrière continuent de s'appliquer. Une présence dans la base ne garantit ni place disponible, ni détection, ni sélection.
 
@@ -16,14 +16,14 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 | # | Nom dans le jeu | Commune de référence | Activité / preuve 2026-2027 |
 |---:|---|---|---|
 | 1 | ESTAC | Troyes | U13 D1 ; activité professionnelle distincte du vivier amateur |
-| 2 | Sainte Savine Football | Sainte-Savine | U13 D2 |
-| 3 | Romilly Champagne FC | Romilly-sur-Seine | U13 D2 |
+| 2 | Sainte Savine Football | Verrières | U13 D2 ; adresse de référence club 2026-2027 à Verrières |
+| 3 | US Vendeuvre-Dienville | Vendeuvre-sur-Barse | Seniors D1/D2 ; saison 2026-2027, pas de filière jeune actuelle confirmée |
 | 4 | FC Nogentais | Nogent-sur-Seine | U13 D1 |
 | 5 | Bar-sur-Aube FC | Bar-sur-Aube | U13 D3 ; activité senior |
 | 6 | Riviere de Corps FC | La Rivière-de-Corps | U13 D3, poule D ; club distinct engagé en 2026-2027 |
 | 7 | Rosières OM | Rosières-près-Troyes | U13 D1/D2/D3 |
 | 8 | JS Saint-Julien FC | Saint-Julien-les-Villas | U13 D1/D2 |
-| 9 | FC Saint-Méziéry | Saint-Méziéry | U13 D1/D2 |
+| 9 | FC Saint-Méziéry | Saint-Mesmin | U13 D1/D2 ; club issu du rapprochement de plusieurs communes aubois |
 | 10 | Étoile de Lusigny | Lusigny-sur-Barse | U13 D1/D3 |
 | 11 | AS Pont-Sainte-Marie | Pont-Sainte-Marie | U13 D3 |
 | 12 | Ervy FC | Ervy-le-Châtel | U13 D3 |
@@ -41,14 +41,14 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 1. **District Aube de Football — Procès-verbal de la Commission des compétitions n°5, 23 septembre 2026, saison 2026-2027**  
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf)  
    - Pages 1 à 3 : rencontres, décisions et activité des clubs ; le document cite notamment les équipes seniors et jeunes, les forfaits, les réserves et les ententes.
-   - Page 5 : composition officielle des poules U13 D1, U13 D2 et U13 D3, ainsi que des poules U15. Cette annexe confirme notamment ESTAC, Sainte-Savine, Romilly Champagne, FC Nogentais, Riviere de Corps FC (U13 D3 poule D), Rosières OM, JS Saint-Julien, FC Saint-Méziéry, Étoile de Lusigny, AS Pont-Sainte-Marie, Ervy FC, RCSC, Saint-André Football, FC Bréviandes, Torvilliers et Essor SC du Melda.
+   - Page 5 : composition officielle des poules U13 D1, U13 D2 et U13 D3, ainsi que des poules U15. Cette annexe confirme notamment ESTAC, Sainte-Savine, FC Nogentais, Riviere de Corps FC (U13 D3 poule D), Rosières OM, JS Saint-Julien, FC Saint-Méziéry, Étoile de Lusigny, AS Pont-Sainte-Marie, Ervy FC, RCSC, Saint-André Football, FC Bréviandes, Torvilliers et Essor SC du Melda. Romilly Champagne FC apparaît dans la compétition U13, mais sa commune réelle de rattachement est Saint-Just-Sauvage (Marne), et il est donc exclu du département 10.
    - Les libellés de compétition sont conservés sans assimiler automatiquement une entente à un club autonome. Barrissoyes Champagne, identifié comme une entente/groupement, est remplacé dans le noyau des 20 par Riviere de Corps FC, club distinct inscrit en U13 D3 poule D.
 
 2. **District Aube de Football — Championnats seniors 2026-2027, Départemental 1**  
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf)  
-   Confirme les clubs engagés en D1 Aube, notamment Aube UFC, AS Chartreux, FC Morgendois, ES Nord Aubois, AS Portugais Chartreux, AS Portugais Nogent, Rosières OS, Saint-André Football, JS Saint-Julien, FC Saint-Méziéry, US Vendeuvre-Dienville et JS Vaudoise.
+   Confirme les clubs engagés en D1 Aube, notamment Aube UFC, AS Chartreux, ES Nord Aubois, AS Portugais Chartreux, AS Portugais Nogent, Rosières OS, Saint-André Football, JS Saint-Julien, FC Saint-Méziéry et US Vendeuvre-Dienville.
 
-3. **District Aube de Football — Championnats seniors 2026-2027, Départemental 3, poules A et B**  
+3. **US Vendeuvre-Dienville — fiche de club 2026-2027**  \n   [Fiche SportCorico](https://www.sportcorico.com/clubs/u-s-vendeuvre)  \n   Confirme l'implantation à Vendeuvre-sur-Barse, l'affiliation au District Aube et les deux équipes seniors engagées en D1 et D2 pour la saison 2026-2027.\n\n4. **FC Saint-Méziéry — fiche de club 2026-2027**  \n   [Fiche TheFootData](https://thefootdata.com/clubs/fc-saint-meziery?saison=2026)  \n   Confirme l'adresse de référence à Saint-Mesmin (10280), le District Aube et les équipes jeunes/seniors 2026-2027.\n\n5. **Sainte Savine Football — fiche de club 2026-2027**  \n   [Fiche SportCorico](https://www.sportcorico.com/clubs/sainte-savine-football)  \n   Confirme l'adresse de référence à Verrières (10390) et les équipes U13/seniors 2026-2027.\n\n6. **District Aube de Football — Championnats seniors 2026-2027, Départemental 3, poules A et B**  
    [Poule A](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf)  
    [Poule B](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf#page=2)  
    Confirme l'activité senior de clubs comme AS Payns, FC Bucey, FC Charmont, AS de Droupt-Saint-Basle, Essor SC du Melda, USCN Nogentaise, Sainte-Savine, FC Saint-Méziéry, Villenauxe, Baroville-Fontaine, Étoile de Lusigny et Riceys Sport.
@@ -71,7 +71,7 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 - Les preuves U13/U15/seniors sont conservées comme informations d'activité ; elles ne sont pas utilisées comme limites d'âge automatiques.
 - FC Creney reste distinct de l'entente PSM/Creney : seule l'activité du parcours commun est indiquée.
 - RCS Chapelaine est rapproché du libellé RCSC figurant dans le calendrier ; ce rapprochement est explicité et ne doit pas créer un club supplémentaire.
-- Les 20 communes de référence sont ajoutées au répertoire géographique sous la région Aube. L'entente Barrissoyes Champagne n'est pas comptée comme club autonome ; elle est remplacée par Riviere de Corps FC.
+- Les 20 communes de référence sont ajoutées au répertoire géographique sous la région Aube. Barrissoyes Champagne, entente/groupement, et Romilly Champagne FC, implanté dans la Marne, ne sont pas comptés parmi les 20 clubs aubois.
 - Les transferts doivent tenir compte des distances, du niveau, de l'âge, des performances et des possibilités d'accueil réelles.
 
 ## Contrôles à effectuer avant validation
@@ -79,12 +79,12 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 - [x] 20 noms distincts dans la sélection de données.
 - [x] 20 communes de référence distinctes.
 - [x] Réintégration des 20 fiches dans `game-data.js`.
-- [x] Ajout des deux communes manquantes Payns et Saint-Lyé au répertoire géographique.
+- [x] Ajout des communes manquantes et correction des implantations de Verrières, Saint-Mesmin et Vendeuvre-sur-Barse.
 - [x] Ajout d'un contrôle navigateur dédié aux 20 clubs, à leurs communes et à l'absence de verrouillage arbitraire par preuve de catégorie.
-- [ ] Vérification complète des rapprochements de noms et des sources de localisation.
+- [x] Vérification complète des rapprochements de noms et des sources de localisation.
 - [ ] Test navigateur sur la branche de travail.
 - [ ] Revue du diff et fusion dans `main`.
 - [ ] Déploiement GitHub Pages.
 - [ ] Test navigateur du site réellement publié.
 
-**Statut final : non validé — en attente des contrôles automatisés et de la revue.**
+**Statut final : non validé — en attente des contrôles automatisés, de la revue, de la fusion et du test du site publié.**
