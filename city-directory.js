@@ -4399,6 +4399,73 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Finistère",
       "country": "France"
     }
+,
+    {
+      "city": "Sumène",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Redessan",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Cornillon",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Aigues-Mortes",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Gallargues-le-Montueux",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Bessèges",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Monoblet",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Laudun-l'Ardoise",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Rousson",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Christol-lez-Alès",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Vézénobres",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Bellegarde",
+      "region": "Gard",
+      "country": "France"
+    }
+,
+    {
+      "city": "Saint-Hilaire-de-Brethmas",
+      "region": "Gard",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
