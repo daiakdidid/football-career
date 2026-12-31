@@ -142,6 +142,147 @@ window.FOOTBALL_GAME_DATA = {
     },
 
     {
+      city: "Laon", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["PTT Laon"],
+      clubDetails: {
+        "PTT Laon": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "La Capelle", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Thiérache du Centre"],
+      clubDetails: {
+        "Thiérache du Centre": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Marle", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Marle"],
+      clubDetails: {
+        "Marle": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Montcornet", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Montcornet"],
+      clubDetails: {
+        "Montcornet": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Guignicourt", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Guignicourt"],
+      clubDetails: {
+        "Guignicourt": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Corbeny", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Chemin des Dames"],
+      clubDetails: {
+        "Chemin des Dames": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Buire", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Buire Hirson Watigny"],
+      clubDetails: {
+        "Buire Hirson Watigny": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Athies-sous-Laon", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Athies SS Laon"],
+      clubDetails: {
+        "Athies SS Laon": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Bohain-en-Vermandois", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Bohain"],
+      clubDetails: {
+        "Bohain": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Saint-Quentin", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Olympique Saint-Quentin"],
+      clubDetails: {
+        "Olympique Saint-Quentin": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Moy-de-l'Aisne", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Moy Aisne"],
+      clubDetails: {
+        "Moy Aisne": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Brissy-Hamégicourt", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Brissy-Hamégicourt"],
+      clubDetails: {
+        "Brissy-Hamégicourt": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Charmes", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Arsenal Club"],
+      clubDetails: {
+        "Arsenal Club": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Itancourt", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Itancourt"],
+      clubDetails: {
+        "Itancourt": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Ribemont", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Ribemont"],
+      clubDetails: {
+        "Ribemont": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Coucy-le-Château-Auffrique", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["3 Châteaux"],
+      clubDetails: {
+        "3 Châteaux": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Chauny", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Chauny"],
+      clubDetails: {
+        "Chauny": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Chavignon", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Vallée Ailette"],
+      clubDetails: {
+        "Vallée Ailette": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Belleu", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["Belleu"],
+      clubDetails: {
+        "Belleu": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+    {
+      city: "Braine", region: "Hauts-de-France", country: "France", clubsPrecision: "city",
+      clubs: ["BCV"],
+      clubDetails: {
+        "BCV": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 District Aisne · équipe engagée au brassage phase 2 2026-2027", source: "https://aisne.fff.fr/wp-content/uploads/sites/83/2026/11/Calendrier-U13-D1-et-D2.pdf" }
+      }
+    },
+
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
