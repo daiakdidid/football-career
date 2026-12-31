@@ -4303,6 +4303,102 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Eure-et-Loir",
       "country": "France"
     }
+,
+    {
+      "city": "Gouesnou",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Lampaul-Plouarzel",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Logonna-Daoulas",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Landéda",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plougasnou",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plouigneau",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Santec",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Spézet",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Landeleau",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Pleyber-Christ",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Carantec",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Ploudalmézeau",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Milizac-Guipronvel",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plougastel-Daoulas",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plougonvelin",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plogastel-Saint-Germain",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "La Forêt-Fouesnant",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Rosporden",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Beuzec-Cap-Sizun",
+      "region": "Finistère",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
