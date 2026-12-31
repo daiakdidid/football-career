@@ -486,7 +486,7 @@ const { chromium } = require("playwright");
         missingEvidence: clubs.filter(club =>
           !club.details.officialName ||
           !club.details.districtGroup ||
-          !club.details.districtDirectorySource?.startsWith("https://drome-ardeche.fff.fr/") ||
+          !(club.details.districtDirectorySource?.startsWith("https://drome-ardeche.fff.fr/") || club.details.districtDirectorySource?.startsWith("https://www.footfcpa07.com/")) ||
           !club.details.locationSource?.startsWith("https://thefootdata.com/") ||
           !club.details.currentActivitySource
         ).map(club => club.name),
