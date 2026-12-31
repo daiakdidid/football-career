@@ -3834,7 +3834,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Bart", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["FC BART"],
@@ -3861,7 +3861,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Besançon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["BESANÇON FOOTBALL", "RACING BESANÇON"],
@@ -3896,7 +3896,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "La Rivière-Drugeon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["US LAVERON"],
@@ -3930,7 +3930,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Les Écorces", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["US LES ECORCES"],
@@ -3957,7 +3957,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Les Fins", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["US LES FINS"],
@@ -3991,7 +3991,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Montbéliard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["FC SOCHAUX-MONTBÉLIARD"],
@@ -4025,7 +4025,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Pontarlier", region: "Bourgogne-Franche-Comté", country: "France", departmentNumber: "25", clubsPrecision: "city",
       clubs: ["CA PONTARLIER","TT PONTARLIER FC"],
@@ -4070,7 +4070,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetition": "U11 départemental recensé en 2026-2027."
           }
         }
-    }
+    },
     {
       city: "Pont-de-Roide-Vermondans", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["US PONT-DE-ROIDE-VERMONDANS"],
@@ -4125,7 +4125,7 @@ window.FOOTBALL_GAME_DATA = {
             "youthCompetitionSource": "https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/"
           }
         }
-    }
+    },
     {
       city: "Villars-sous-Écot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
       clubs: ["FC VILLARS L'ISLE SAINT MAURICE BLUSSANS"],
