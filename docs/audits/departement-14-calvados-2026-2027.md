@@ -1,6 +1,6 @@
 # Département 14 — Calvados : audit de 20 clubs autonomes 2026-2027
 
-**État : audit et intégration sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Méthode et niveau de preuve
 
@@ -77,10 +77,10 @@ Les anciens seuils génériques U13 de 11 à 13 ans sont supprimés. Les niveaux
 - [x] Anciennes entrées du challenge U13 futsal retirées du vivier principal.
 - [x] Anciens seuils génériques U13 (11-13 ans) supprimés.
 - [x] Le répertoire des villes est aligné sur les 20 communes.
-- [ ] Tests navigateur sur la branche réussis.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Tests navigateur sur la branche réussis (PR #110, run 53015189871).
+- [x] Fusion dans `main` (PR #110, commit `b3060469d31793400a5470b0c86b8899a837590f`).
+- [x] Tests navigateur sur `main` réussis (run 53015337442).
+- [x] Déploiement GitHub Pages réussi (run 53015337594).
+- [x] Test navigateur du site réellement publié réussi (run 53015402367).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 14 validé, fusionné, déployé et vérifié sur le site publié.**
