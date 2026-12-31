@@ -99,7 +99,7 @@ const { chromium } = require("playwright");
         ["Saint-Martin-du-Mont","Entente Sportive Revermontoise",["U7","U9","U11","U13"],["U13"]],
         ["Thoissey","Entente Val de Saône",["U7","U9","U11","U13"],["U13","U17"]],
         ["Marboz","ESB Marboz",["U7","U9","U11","U13"],["U13","U15","U17"]],
-        ["Feillens","Essor Bresse Saône",["U9","U11","U13"],["U13","U15","U17"]],
+        ["Feillens","Essor Bresse Saône",["U9","U11","U13"],["U13","U15"]],
         ["Montrevel-en-Bresse","FC Plaine Tonique",["U7","U9","U11","U13"],["U13"]],
         ["Saint-Maurice-de-Gourdans","FC Saint-Maurice-de-Gourdans",["U7","U9","U11","U13"],["U13"]],
         ["Saint-André-d'Huiriat","FC Veyle Saône",["U7","U9","U11","U13"],["U13","U15","U17","U20"]],
