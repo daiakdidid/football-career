@@ -3906,6 +3906,62 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     }
 
+    {
+      "city": "Bussac-Forêt",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Courçon",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Gémozac",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Matha",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Les Mathes",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Trizay",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Angoulins",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Tonnay-Boutonne",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Surgères",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Lagord",
+      "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Jean-de-Liversay",
+      "region": "Charente-Maritime",
+      "country": "France"
+    }
+
   ],
   "Angleterre": [
     {
