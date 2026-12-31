@@ -2042,94 +2042,224 @@ window.FOOTBALL_GAME_DATA = {
       } }
     },
     {
-      city: "Caen", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ASL Chemin Vert", "ASPTT Caen", "Caen Foot Training"],
-      clubDetails: { "ASL Chemin Vert": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" }, "ASPTT Caen": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" }, "Caen Foot Training": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Vire", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["AF Virois"],
+      clubDetails: { "AF Virois": {
+        officialName: "A.F. Virois", city: "Vire", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors National 2 et R2.", seniorTeams2026_27: ["N2", "R2"],
+        locationSource: "https://thefootdata.com/en/clubs/af-virois", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/af-virois", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/af-virois", source: "https://thefootdata.com/en/clubs/af-virois", sourceType: "secondary"
+      } }
     },
     {
-      city: "Bayeux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Bayeux"],
-      clubDetails: { "FC Bayeux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Bayeux", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["Bayeux FC"],
+      clubDetails: { "Bayeux FC": {
+        officialName: "Bayeux F.C.", city: "Bayeux", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R1, R2 et D2.", seniorTeams2026_27: ["R1", "R2", "D2"],
+        locationSource: "https://thefootdata.com/en/clubs/bayeux-fc", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/bayeux-fc", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/bayeux-fc", source: "https://thefootdata.com/en/clubs/bayeux-fc", sourceType: "secondary"
+      } }
     },
     {
-      city: "Dives-sur-Mer", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["SU Dives Cabourg FB"],
-      clubDetails: { "SU Dives Cabourg FB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Dives-sur-Mer", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["SU Dives Cabourg Football"],
+      clubDetails: { "SU Dives Cabourg Football": {
+        officialName: "S.U. Dives Cabourg Football", city: "Dives-sur-Mer", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R1, R2 et D1.", seniorTeams2026_27: ["R1", "R2", "D1"],
+        locationSource: "https://thefootdata.com/en/clubs/su-dives-cabourg-football", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/su-dives-cabourg-football", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/su-dives-cabourg-football", source: "https://thefootdata.com/en/clubs/su-dives-cabourg-football", sourceType: "secondary"
+      } }
     },
     {
-      city: "Honfleur", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["CS Honfleur"],
-      clubDetails: { "CS Honfleur": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Troarn", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["FC Troarn"],
+      clubDetails: { "FC Troarn": {
+        officialName: "F.C. Troarn", city: "Troarn", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D1 et D2.", seniorTeams2026_27: ["D1", "D2"],
+        locationSource: "https://thefootdata.com/en/clubs/f-ctroarn", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/f-ctroarn", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/f-ctroarn", source: "https://thefootdata.com/en/clubs/f-ctroarn", sourceType: "secondary"
+      } }
     },
     {
-      city: "Coulonces", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS Coulonces Campag."],
-      clubDetails: { "AS Coulonces Campag.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Coulonces", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["AS Coulonces Campagnoles"],
+      clubDetails: { "AS Coulonces Campagnoles": {
+        officialName: "A.S. Coulonces Campagnoles", city: "Coulonces", districtGroup: "District du Calvados",
+        activity2026_27: "Senior D3.", seniorTeams2026_27: ["D3"],
+        locationSource: "https://thefootdata.com/en/clubs/as-coulonces-campagnoles", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-coulonces-campagnoles", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/as-coulonces-campagnoles", source: "https://thefootdata.com/en/clubs/as-coulonces-campagnoles", sourceType: "secondary"
+      } }
     },
     {
-      city: "Saint-Vigor-le-Grand", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS St-Vigor-le-Grand"],
-      clubDetails: { "AS St-Vigor-le-Grand": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Saint-Vigor-le-Grand", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["AS St Vigor Le Grand"],
+      clubDetails: { "AS St Vigor Le Grand": {
+        officialName: "A.S. St Vigor Le Grand", city: "Saint-Vigor-le-Grand", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D1 et D3.", seniorTeams2026_27: ["D1", "D3"],
+        locationSource: "https://thefootdata.com/en/clubs/as-st-vigor-le-grand", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-st-vigor-le-grand", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/as-st-vigor-le-grand", source: "https://thefootdata.com/en/clubs/as-st-vigor-le-grand", sourceType: "secondary"
+      } }
     },
     {
-      city: "Verson", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Verson", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
       clubs: ["AS Verson"],
-      clubDetails: { "AS Verson": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      clubDetails: { "AS Verson": {
+        officialName: "A.S. Verson", city: "Verson", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R3, D1 et D2.", seniorTeams2026_27: ["R3", "D1", "D2"],
+        locationSource: "https://thefootdata.com/en/clubs/am-s-verson", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/am-s-verson", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/am-s-verson", source: "https://thefootdata.com/en/clubs/am-s-verson", sourceType: "secondary"
+      } }
     },
     {
-      city: "Hérouville-Saint-Clair", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["SCH Football"],
-      clubDetails: { "SCH Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Hérouville-Saint-Clair", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["Sporting Club Herouville Football"],
+      clubDetails: { "Sporting Club Herouville Football": {
+        officialName: "Sporting Club Herouville Football", city: "Hérouville-Saint-Clair", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R2, D1, D2 et D3.", seniorTeams2026_27: ["R2", "D1", "D2", "D3"],
+        locationSource: "https://thefootdata.com/en/clubs/sporting-club-herouville-football", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/sporting-club-herouville-football", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/sporting-club-herouville-football", source: "https://thefootdata.com/en/clubs/sporting-club-herouville-football", sourceType: "secondary"
+      } }
     },
     {
-      city: "Condé-en-Normandie", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FM Condé en Normandie"],
-      clubDetails: { "FM Condé en Normandie": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Condé-en-Normandie", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["Football Mixte Condé en Normandie"],
+      clubDetails: { "Football Mixte Condé en Normandie": {
+        officialName: "Football Mixte Conde En Normandie", city: "Condé-en-Normandie", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D2 et D4.", seniorTeams2026_27: ["D2", "D4"],
+        locationSource: "https://thefootdata.com/en/clubs/football-mixte-conde-en-normandie", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/football-mixte-conde-en-normandie", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/football-mixte-conde-en-normandie", source: "https://thefootdata.com/en/clubs/football-mixte-conde-en-normandie", sourceType: "secondary"
+      } }
     },
     {
-      city: "Démouville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Vital ACDC"],
-      clubDetails: { "FC Vital ACDC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Démouville", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["FC Vital Demouville Cuverville"],
+      clubDetails: { "FC Vital Demouville Cuverville": {
+        officialName: "Football Club Vital Demouville Cuverville", city: "Démouville", districtGroup: "District du Calvados",
+        activity2026_27: "Senior D2.", seniorTeams2026_27: ["D2"],
+        locationSource: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", source: "https://thefootdata.com/en/clubs/football-club-vital-demouville-cuverville", sourceType: "secondary"
+      } }
     },
     {
-      city: "Noues-de-Sienne", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Noues-de-Sienne", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
       clubs: ["UA St Sever"],
-      clubDetails: { "UA St Sever": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      clubDetails: { "UA St Sever": {
+        officialName: "U.A. St Sever", city: "Noues-de-Sienne", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D2 et D3.", seniorTeams2026_27: ["D2", "D3"],
+        locationSource: "https://thefootdata.com/en/clubs/ua-st-sever", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ua-st-sever", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/ua-st-sever", source: "https://thefootdata.com/en/clubs/ua-st-sever", sourceType: "secondary"
+      } }
     },
     {
-      city: "Mondeville", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Mondeville", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
       clubs: ["USON Mondeville"],
-      clubDetails: { "USON Mondeville": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      clubDetails: { "USON Mondeville": {
+        officialName: "U.S. Ouvriere Normande Mondeville", city: "Mondeville", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R2, R3 et D2.", seniorTeams2026_27: ["R2", "R3", "D2"],
+        locationSource: "https://thefootdata.com/en/clubs/us-ouvriere-normande-mondeville", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-ouvriere-normande-mondeville", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/us-ouvriere-normande-mondeville", source: "https://thefootdata.com/en/clubs/us-ouvriere-normande-mondeville", sourceType: "secondary"
+      } }
     },
     {
-      city: "Moyaux", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Moyaux", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
       clubs: ["FC Moyaux"],
-      clubDetails: { "FC Moyaux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      clubDetails: { "FC Moyaux": {
+        officialName: "F.C. Moyaux", city: "Moyaux", districtGroup: "District du Calvados",
+        activity2026_27: "Senior D3.", seniorTeams2026_27: ["D3"],
+        locationSource: "https://thefootdata.com/en/clubs/f-c-moyaux", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/f-c-moyaux", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/f-c-moyaux", source: "https://thefootdata.com/en/clubs/f-c-moyaux", sourceType: "secondary"
+      } }
     },
     {
-      city: "Moult", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Muance"],
-      clubDetails: { "FC Muance": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Mouen", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["FC de Mouen"],
+      clubDetails: { "FC de Mouen": {
+        officialName: "F.C. De Mouen", city: "Mouen", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D1 et D3.", seniorTeams2026_27: ["D1", "D3"],
+        locationSource: "https://thefootdata.com/en/clubs/fc-de-mouen", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-mouen", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/fc-de-mouen", source: "https://thefootdata.com/en/clubs/fc-de-mouen", sourceType: "secondary"
+      } }
     },
     {
-      city: "Bourguébus", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["Bourguébus Soliers FC"],
-      clubDetails: { "Bourguébus Soliers FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Bourguébus", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["Bourguebus Soliers FC"],
+      clubDetails: { "Bourguebus Soliers FC": {
+        officialName: "Bourguebus Soliers F.C.", city: "Bourguébus", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R3, D1 et D4.", seniorTeams2026_27: ["R3", "D1", "D4"],
+        locationSource: "https://thefootdata.com/en/clubs/bourguebus-soliers-f-c", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/bourguebus-soliers-f-c", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/bourguebus-soliers-f-c", source: "https://thefootdata.com/en/clubs/bourguebus-soliers-f-c", sourceType: "secondary"
+      } }
     },
     {
-      city: "Le Tronquay", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Le Tronquay", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
       clubs: ["ES du Tronquay"],
-      clubDetails: { "ES du Tronquay": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      clubDetails: { "ES du Tronquay": {
+        officialName: "Ev.S. Du Tronquay", city: "Le Tronquay", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D1 et D4.", seniorTeams2026_27: ["D1", "D4"],
+        locationSource: "https://thefootdata.com/en/clubs/evs-du-tronquay", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/evs-du-tronquay", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/evs-du-tronquay", source: "https://thefootdata.com/en/clubs/evs-du-tronquay", sourceType: "secondary"
+      } }
     },
     {
-      city: "Thaon", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Thaon Bretteville"],
-      clubDetails: { "FC Thaon Bretteville": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Potigny", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["AS Potigny-Villers-Canivet-Ussy"],
+      clubDetails: { "AS Potigny-Villers-Canivet-Ussy": {
+        officialName: "A.S. Potigny-Villers Canivet-Ussy", city: "Potigny", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors D1 et D3 ; club affilié unique, implanté à Potigny.", seniorTeams2026_27: ["D1", "D3"],
+        locationSource: "https://thefootdata.com/en/clubs/aspotigny-villers-canivet-ussy", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/aspotigny-villers-canivet-ussy", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/aspotigny-villers-canivet-ussy", source: "https://thefootdata.com/en/clubs/aspotigny-villers-canivet-ussy", sourceType: "secondary"
+      } }
     },
     {
-      city: "Vieux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC Inter Odon"],
-      clubDetails: { "FC Inter Odon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+      city: "Ifs", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["AS Ifs"],
+      clubDetails: { "AS Ifs": {
+        officialName: "A.S. Ifs", city: "Ifs", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R2, D1 et D2.", seniorTeams2026_27: ["R2", "D1", "D2"],
+        locationSource: "https://thefootdata.com/en/clubs/as-ifs", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-ifs", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/as-ifs", source: "https://thefootdata.com/en/clubs/as-ifs", sourceType: "secondary"
+      } }
+    },
+    {
+      city: "Pont-l'Évêque", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["US Pont-l'Évêque"],
+      clubDetails: { "US Pont-l'Évêque": {
+        officialName: "U.S. Pont l'Eveque", city: "Pont-l'Évêque", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors R3, D1 et D3.", seniorTeams2026_27: ["R3", "D1", "D3"],
+        locationSource: "https://thefootdata.com/en/clubs/us-pont-leveque", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-pont-leveque", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/us-pont-leveque", source: "https://thefootdata.com/en/clubs/us-pont-leveque", sourceType: "secondary"
+      } }
+    },
+    {
+      city: "Caen", region: "Normandie", country: "France", departmentNumber: "14", clubsPrecision: "city",
+      clubs: ["Stade Malherbe Caen"],
+      clubDetails: { "Stade Malherbe Caen": {
+        officialName: "St. Malherbe Caen Calvados Basse Normandie", city: "Caen", districtGroup: "District du Calvados",
+        activity2026_27: "Seniors Ligue 3 et National 2.", seniorTeams2026_27: ["L3", "N2"],
+        locationSource: "https://thefootdata.com/en/clubs/st-malherbe-caen-calvbnorm", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/st-malherbe-caen-calvbnorm", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/calvados", clubProfileSource: "https://thefootdata.com/en/clubs/st-malherbe-caen-calvbnorm", source: "https://thefootdata.com/en/clubs/st-malherbe-caen-calvbnorm", sourceType: "secondary"
+      } }
     },
     {
       city: "Aurillac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
