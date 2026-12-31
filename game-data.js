@@ -3593,6 +3593,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Carbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["J.S. CARBONNAISE"],
+      clubDetails: {
+        "J.S. CARBONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Fonsorbes", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AV. FONSORBAIS"],
+      clubDetails: {
+        "AV. FONSORBAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Muret", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AM.S. MURETAINE"],
+      clubDetails: {
+        "AM.S. MURETAINE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Frouzins", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. SEYSSES FROUZINS"],
+      clubDetails: {
+        "U.S. SEYSSES FROUZINS": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Cazères", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. DE CAZERES"],
+      clubDetails: {
+        "U.S. DE CAZERES": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Cugnaux", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["J.S. CUGNAUX"],
+      clubDetails: {
+        "J.S. CUGNAUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Portet-sur-Garonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["A.S. PORTET CARREFOUR RECEBEDOU"],
+      clubDetails: {
+        "A.S. PORTET CARREFOUR RECEBEDOU": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Pinsaguel", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["CONFLUENT LACROIX SAUBENS PINSAGUEL"],
+      clubDetails: {
+        "CONFLUENT LACROIX SAUBENS PINSAGUEL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Tournefeuille", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["A.S. DE TOURNEFEUILLE"],
+      clubDetails: {
+        "A.S. DE TOURNEFEUILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Colomiers", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. COLOMIERS FOOTBALL"],
+      clubDetails: {
+        "U.S. COLOMIERS FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Pibrac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. PIBRACAISE"],
+      clubDetails: {
+        "U.S. PIBRACAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Plaisance-du-Touch", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. PLAISANCE DU TOUCH"],
+      clubDetails: {
+        "U.S. PLAISANCE DU TOUCH": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Blagnac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["BLAGNAC F.C."],
+      clubDetails: {
+        "BLAGNAC F.C.": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Fronton", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. FRONTONNAISE"],
+      clubDetails: {
+        "U.S. FRONTONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Bessières", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC BESSIERES-BUZET"],
+      clubDetails: {
+        "FC BESSIERES-BUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
+      city: "Labège", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["LABEGE FOOTBALL CLUB"],
+      clubDetails: {
+        "LABEGE FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+      }
+    },
+    {
+      city: "Castanet-Tolosan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. CASTANEENNE"],
+      clubDetails: {
+        "U.S. CASTANEENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+      }
+    },
+    {
+      city: "Villemur-sur-Tarn", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["A.S. VILLEMURIENNE"],
+      clubDetails: {
+        "A.S. VILLEMURIENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+      }
+    },
+    {
+      city: "Fenouillet", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.AV. FENOUILLET"],
+      clubDetails: {
+        "U.AV. FENOUILLET": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-2-1" }
+      }
+    },
+    {
+      city: "Revel", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["U.S. REVEL"],
+      clubDetails: {
+        "U.S. REVEL": { minAge: 11, maxAge: 13, youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://www.sportcorico.com/championnat/haute-garonne-u13-departementale-1-1" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
