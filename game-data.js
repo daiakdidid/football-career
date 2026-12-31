@@ -14,8 +14,9 @@ window.FOOTBALL_GAME_DATA = {
           address: "Stade Léon Bérenger, 212 avenue du 11 novembre, 06700 Saint-Laurent-du-Var",
           distanceKm: 6.8,
           minAge: 5,
-          youthCompetition: "U6-U9 · football d'animation ; U13 D1 · U15 D1/D3 · U17 D1",
-          source: "https://stadelaurentin-football.fr/contact/"
+          seniorCompetition: "Seniors 1 : Départemental 4 (D4) · Seniors 2 : Départemental 5 (D5)",
+          youthCompetition: "U13 D1 · U15 D1/D3 · U17 D1 · U20 Régional 1",
+          source: "https://www.thefootdata.com/clubs/st-laurentin-st-laurent-du-var?equipe=1694-SEM-1&saison=2026"
         },
         {
           name: "AS Cagnes Le Cros Football",
