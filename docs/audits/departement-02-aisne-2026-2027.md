@@ -78,8 +78,8 @@ Le procès-verbal de l'Assemblée générale du District du 29 novembre 2024 app
 - [x] Chaque club est retrouvé dans le calendrier officiel 2026-2027.
 - [x] Les rapprochements de dénominations ne sont pas présentés comme des preuves d'adresse.
 - [x] Test navigateur sur la branche de travail réussi (finalisation PR #115, Actions run 53016976715).
-- [x] Test navigateur sur `main` réussi (Actions run 53017097543).
-- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 53017097592).
-- [x] Test navigateur du site publié réussi (Actions run 53017094099).
+- [x] Test navigateur sur `main` réussi (Actions run 53020909016).
+- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 53020909015).
+- [x] Test navigateur du site publié réussi (Actions run 53020959516).
 
 **Statut final : validé.**
