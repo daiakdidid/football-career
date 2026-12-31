@@ -2897,127 +2897,138 @@ window.FOOTBALL_GAME_DATA = {
 
 
     {
-      city: "Saint-Pantaléon-de-Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Saint-Pantaléon-de-Larche"],
+      city: "Brive-la-Gaillarde", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["ESA Brive", "ASF Brive Chapélies", "ES Portugais Brive", "APCS Mahorais Brive", "ASPO Brive"],
       clubDetails: {
-        "AS Saint-Pantaléon-de-Larche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+        "ESA Brive": {"officialName":"Et.S. Aiglons Brive","city":"Brive-la-Gaillarde","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027 (équipe 3 du club ; équipe première en R1).","locationSource":"https://thefootdata.com/en/clubs/ets-aiglons-brive","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ets-aiglons-brive","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/ets-aiglons-brive","source":"https://thefootdata.com/en/clubs/ets-aiglons-brive","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"},
+        "ASF Brive Chapélies": {"officialName":"Association Sportive Football Brive Chapelies","city":"Brive-la-Gaillarde","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/association-sportive-football-brive-chapelies","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/association-sportive-football-brive-chapelies","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/association-sportive-football-brive-chapelies","source":"https://thefootdata.com/en/clubs/association-sportive-football-brive-chapelies","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"},
+        "ES Portugais Brive": {"officialName":"Espe.S. Des Portugais","city":"Brive-la-Gaillarde","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/espes-des-portugais","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/espes-des-portugais","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/espes-des-portugais","source":"https://thefootdata.com/en/clubs/espes-des-portugais","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"},
+        "APCS Mahorais Brive": {"officialName":"A.P.C.S. Mahorais De Brive","city":"Brive-la-Gaillarde","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B (équipe départementale du club).","locationSource":"https://thefootdata.com/en/clubs/apcs-mahorais-de-brive","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/apcs-mahorais-de-brive","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/apcs-mahorais-de-brive","source":"https://thefootdata.com/en/clubs/apcs-mahorais-de-brive","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"},
+        "ASPO Brive": {"officialName":"A.S.P.O. Brive","city":"Brive-la-Gaillarde","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/aspo-brive","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/aspo-brive","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/aspo-brive","source":"https://thefootdata.com/en/clubs/aspo-brive","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Malemort", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ASV Malemort"],
+      city: "Cublac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["FC Cublac"],
       clubDetails: {
-        "ASV Malemort": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+        "FC Cublac": {"officialName":"F.C. De Cublac","city":"Cublac","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/fc-de-cublac","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/fc-de-cublac","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/fc-de-cublac","source":"https://thefootdata.com/en/clubs/fc-de-cublac","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Brive-la-Gaillarde", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Aiglons Brive", "ASPO Brive", "ASF Brive Chapélies", "Brive ESA"],
+      city: "Clergoux", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["AS Marcillac Clergoux"],
       clubDetails: {
-        "ES Aiglons Brive": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" },
-        "ASPO Brive": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" },
-        "ASF Brive Chapélies": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" },
-        "Brive ESA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+        "AS Marcillac Clergoux": {"officialName":"Association Sportive Marcillac Clergoux","city":"Clergoux","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/association-sportive-marcillac-clergoux","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/association-sportive-marcillac-clergoux","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/association-sportive-marcillac-clergoux","source":"https://thefootdata.com/en/clubs/association-sportive-marcillac-clergoux","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Lubersac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Entente des Vergers Foot 19"],
-      clubDetails: {
-        "GJ Entente des Vergers Foot 19": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Sadroc", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Entente du Barreau"],
-      clubDetails: {
-        "Entente du Barreau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Sainte-Féréole", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SS Sainte-Féréole"],
-      clubDetails: {
-        "SS Sainte-Féréole": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
-      }
-    },
-    {
-      city: "Cosnac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Cosnac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
       clubs: ["FC Sud Corrèze"],
       clubDetails: {
-        "FC Sud Corrèze": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+        "FC Sud Corrèze": {"officialName":"Sud Correze Football Club","city":"Cosnac","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027 (équipe départementale du club, également engagé en régional).","locationSource":"https://thefootdata.com/en/clubs/sud-correze-football-club","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/sud-correze-football-club","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/sud-correze-football-club","source":"https://thefootdata.com/en/clubs/sud-correze-football-club","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Tulle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Tulle Football Corrèze"],
+      city: "Donzenac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["US Donzenac"],
       clubDetails: {
-        "Tulle Football Corrèze": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=correze&saison=2026" }
+        "US Donzenac": {"officialName":"U.S. Donzenacoise","city":"Donzenac","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/us-donzenacoise","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-donzenacoise","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/us-donzenacoise","source":"https://thefootdata.com/en/clubs/us-donzenacoise","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Voutezac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["JS Vézère Ardoise"],
+      city: "Argentat-sur-Dordogne", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["FC Argentat"],
       clubDetails: {
-        "JS Vézère Ardoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+        "FC Argentat": {"officialName":"FC Argentacois","city":"Argentat-sur-Dordogne","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/fc-argentacois","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/fc-argentacois","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/fc-argentacois","source":"https://thefootdata.com/en/clubs/fc-argentacois","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official","officialCommuneSource":"https://www.insee.fr/fr/metadonnees/geographie/commune/19010-argentat-sur-dordogne","officialCommuneSourceType":"official"}
       }
     },
     {
-      city: "Le Pescher", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ Midi Corrézien"],
+      city: "Malemort", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["ASV Malemort"],
       clubDetails: {
-        "GJ Midi Corrézien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+        "ASV Malemort": {"officialName":"A.S. Vigilante Malemort","city":"Malemort","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/as-vigilante-malemort","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/as-vigilante-malemort","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/as-vigilante-malemort","source":"https://thefootdata.com/en/clubs/as-vigilante-malemort","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Varetz", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AC Varetz"],
+      city: "Meymac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["CA Meymacois"],
       clubDetails: {
-        "AC Varetz": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-1&saison=2026" }
+        "CA Meymacois": {"officialName":"C.A. Meymacois","city":"Meymac","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/ca-meymacois","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ca-meymacois","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/ca-meymacois","source":"https://thefootdata.com/en/clubs/ca-meymacois","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Ussel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Neuvic", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["FC Neuvic"],
+      clubDetails: {
+        "FC Neuvic": {"officialName":"Football Club De Neuvic","city":"Neuvic","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/football-club-de-neuvic","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/football-club-de-neuvic","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/football-club-de-neuvic","source":"https://thefootdata.com/en/clubs/football-club-de-neuvic","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Saint-Clément", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["US Saint-Clémentoise"],
+      clubDetails: {
+        "US Saint-Clémentoise": {"officialName":"U.S. St Clementoise","city":"Saint-Clément","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/us-st-clementoise","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-st-clementoise","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/us-st-clementoise","source":"https://thefootdata.com/en/clubs/us-st-clementoise","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Saint-Pantaléon-de-Larche", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["AS Saint-Pantaléon-de-Larche"],
+      clubDetails: {
+        "AS Saint-Pantaléon-de-Larche": {"officialName":"A. S. De St Pantaleon De Larche","city":"Saint-Pantaléon-de-Larche","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/a-s-de-st-pantaleon-de-larche","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/a-s-de-st-pantaleon-de-larche","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/a-s-de-st-pantaleon-de-larche","source":"https://thefootdata.com/en/clubs/a-s-de-st-pantaleon-de-larche","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Sainte-Féréole", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["SS Sainte-Féréole"],
+      clubDetails: {
+        "SS Sainte-Féréole": {"officialName":"Ste S. Ste Fereole","city":"Sainte-Féréole","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/ste-s-ste-fereole","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ste-s-ste-fereole","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/ste-s-ste-fereole","source":"https://thefootdata.com/en/clubs/ste-s-ste-fereole","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Seilhac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["AS Seilhacoise"],
+      clubDetails: {
+        "AS Seilhacoise": {"officialName":"A.S. Seilhacoise","city":"Seilhac","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/as-seilhacoise","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/as-seilhacoise","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/as-seilhacoise","source":"https://thefootdata.com/en/clubs/as-seilhacoise","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Soursac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["ES Soursac"],
+      clubDetails: {
+        "ES Soursac": {"officialName":"Espe.S. Soursac","city":"Soursac","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/espes-soursac","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/espes-soursac","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/espes-soursac","source":"https://thefootdata.com/en/clubs/espes-soursac","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Ussel", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
       clubs: ["ES Ussel"],
       clubDetails: {
-        "ES Ussel": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
+        "ES Ussel": {"officialName":"Ent.S. Ussel","city":"Ussel","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/ents-ussel","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ents-ussel","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-1?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/ents-ussel","source":"https://thefootdata.com/en/clubs/ents-ussel","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Olympique Larchois La Feuillade"],
+      city: "Varetz", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "19", clubsPrecision: "city",
+      clubs: ["Varetz AC"],
       clubDetails: {
-        "Olympique Larchois La Feuillade": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://monpetitclub.fr/clubs/larchois-la-feuillade-16155/" }
+        "Varetz AC": {"officialName":"Varetz A.C.","city":"Varetz","districtGroup":"District de la Corrèze","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/varetz-ac","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/varetz-ac","currentActivitySourceType":"secondary","currentLeagueTableSource":"https://thefootdata.com/en/competitions/departemental-2?organisme=correze&saison=2026","currentLeagueTableSourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/correze","clubProfileSource":"https://thefootdata.com/en/clubs/varetz-ac","source":"https://thefootdata.com/en/clubs/varetz-ac","sourceType":"secondary","officialCompetitionSource":"https://foot19.fff.fr/wp-content/uploads/sites/29/bsk-pdf-manager/4fb1c78020bff43b17c766ed03053036.pdf#page=6","officialCompetitionSourceType":"official"}
       }
     },
-    {
-      city: "Brignac-la-Plaine", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CA Brignacois"],
-      clubDetails: {
-        "CA Brignacois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
-      }
-    },
-    {
-      city: "Ussac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Ussac"],
-      clubDetails: {
-        "ES Ussac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-2&saison=2026" }
-      }
-    },
-    {
-      city: "Égletons", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["CA Égletons"],
-      clubDetails: {
-        "CA Égletons": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-3&saison=2026" }
-      }
-    },
-    {
-      city: "Sainte-Fortunade", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Cornil Sainte-Fortunade"],
-      clubDetails: {
-        "FC Cornil Sainte-Fortunade": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/en/competitions/departemental-2-u13?organisme=correze&poule=1-3&saison=2026" }
-      }
-    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {
       city: "Ajaccio", region: "Corse", country: "France", clubsPrecision: "city",
       clubs: ["AC Ajaccien", "Gazelec FC Ajaccio", "JS Ajaccio", "AS et C. des Cannes", "Ent. Gallia Salines Ajaccio"],
