@@ -86,6 +86,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Arcey",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Arles",
       "region": "Bouches-du-Rhône",
       "country": "France"
@@ -113,6 +118,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Aubusson",
       "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Audincourt",
+      "region": "Doubs",
       "country": "France"
     },
     {
@@ -163,6 +173,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Baraqueville",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Bart",
+      "region": "Doubs",
       "country": "France"
     },
     {
@@ -731,6 +746,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Frasne",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Furiani",
       "region": "Haute-Corse",
       "country": "France"
@@ -881,6 +901,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "La Rivière-Drugeon",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "La Rochefoucauld",
       "region": "Charente",
       "country": "France"
@@ -981,6 +1006,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Les Écorces",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Les Fins",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Les Gonds",
       "region": "Charente-Maritime",
       "country": "France"
@@ -998,6 +1033,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Leucate",
       "region": "Aude",
+      "country": "France"
+    },
+    {
+      "city": "Levier",
+      "region": "Doubs",
       "country": "France"
     },
     {
@@ -1196,6 +1236,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Montbéliard",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Montfermeil",
       "region": "Seine-Saint-Denis",
       "country": "France"
@@ -1238,6 +1283,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Mornac",
       "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Morteau",
+      "region": "Doubs",
       "country": "France"
     },
     {
@@ -1351,6 +1401,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Ornans",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Palaiseau",
       "region": "Essonne",
       "country": "France"
@@ -1446,6 +1501,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Pont-de-Roide-Vermondans",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Pont-Sainte-Marie",
       "region": "Aube",
       "country": "France"
@@ -1453,6 +1513,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pontailler-sur-Saône",
       "region": "Côte-d'Or",
+      "country": "France"
+    },
+    {
+      "city": "Pontarlier",
+      "region": "Doubs",
       "country": "France"
     },
     {
@@ -1806,6 +1871,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Vit",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Saint-Yrieix-sur-Charente",
       "region": "Charente",
       "country": "France"
@@ -1891,6 +1961,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Seloncourt",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Selongey",
       "region": "Côte-d'Or",
       "country": "France"
@@ -1898,6 +1973,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Septèmes-les-Vallons",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Serre-les-Sapins",
+      "region": "Doubs",
       "country": "France"
     },
     {
@@ -2051,6 +2131,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Valdahon",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
       "city": "Valence",
       "region": "Drôme",
       "country": "France"
@@ -2118,6 +2203,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vignoux-sous-les-Aix",
       "region": "Cher",
+      "country": "France"
+    },
+    {
+      "city": "Villars-sous-Écot",
+      "region": "Doubs",
       "country": "France"
     },
     {
