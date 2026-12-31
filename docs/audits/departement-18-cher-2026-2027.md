@@ -1,6 +1,6 @@
 # Département 18 — Cher : audit de 20 clubs autonomes 2026-2027
 
-**État : audit en cours ; intégration sur branche de travail, validation et publication à venir.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
 
 ## Méthode et périmètre
 
@@ -80,9 +80,11 @@ Fiches individuelles consultées :
 - [x] 20 fiches individuelles secondaires consultées pour l'activité et l'implantation.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Aucune limite d'âge artificielle.
-- [ ] Tests navigateur sur la branche.
-- [ ] Relecture finale du diff et validation des contrôles.
-- [ ] Fusion dans main.
-- [ ] Déploiement GitHub Pages et test du site réellement publié.
+- [x] Tests navigateur sur la branche réussis (run 53020427370 ; couverture Cher explicitement confirmée dans les logs).
+- [x] Relecture finale du diff et validation des contrôles.
+- [x] Fusion dans `main` (PR #122, commit `023cb59628067200ccdb96788c43b6b78282adda`).
+- [x] Tests navigateur sur `main` réussis (run 53020571317).
+- [x] Déploiement GitHub Pages réussi (run 53020571323).
+- [x] Vérification navigateur du site réellement publié réussie (run 53020622116).
 
-**Statut provisoire : données et audit intégrés sur la branche de travail ; aucune validation finale ni publication revendiquée à ce stade.**
+**Statut final : 20 clubs autonomes documentés, intégrés, testés, fusionnés, déployés et vérifiés sur le site publié.**
