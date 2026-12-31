@@ -917,7 +917,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "La Rivière-de-Corps", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["Riviere de Corps FC"],
       clubDetails: { "Riviere de Corps FC": { officialName: "Rivière-de-Corps Football Club", districtGroup: "District de l'Aube 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/aube", locationSource: "https://thefootdata.com/en/districts/aube", locationSourceType: "secondary-district-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6", clubProfileSource: "https://thefootdata.com/en/districts/aube", minAge: 11, maxAge: 18, youthCompetition: "U13 D3, poule D · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6" } }
-    }
+    },
     {
       city: "Rosières-près-Troyes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["Rosières OM"],
@@ -977,7 +977,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Vendeuvre-sur-Barse", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["US Vendeuvre-Dienville"],
       clubDetails: { "US Vendeuvre-Dienville": { officialName: "Union Sportive Vendeuvre-Dienville", districtGroup: "District de l'Aube 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/aube", locationSource: "https://thefootdata.com/en/districts/aube", locationSourceType: "secondary-district-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/c9430e64b0e2566e3292e26497cebc65.pdf#page=4", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/c9430e64b0e2566e3292e26497cebc65.pdf#page=4", clubProfileSource: "https://thefootdata.com/en/districts/aube", minAge: 18, maxAge: 18, youthCompetition: "Seniors D1 et D2 · saison 2026-2027 ; filière jeunes non confirmée dans les sources consultées", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/c9430e64b0e2566e3292e26497cebc65.pdf#page=4" } }
-    }
+    },
     {
       city: "Saint-Lyé", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["Essor SC du Melda"],
