@@ -3240,6 +3240,107 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Allier",
       "country": "France"
     }
+    },
+    {
+      "city": "Digne-les-Bains",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Manosque",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Château-Arnoux-Saint-Auban",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Sisteron",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Forcalquier",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Pierrevert",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Villeneuve",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Riez",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Saint-André-les-Alpes",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Barcelonnette",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Volonne",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Malijai",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Oraison",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Gréoux-les-Bains",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Aiglun",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Seyne",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Michel-l'Observatoire",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Peipin",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Martin-de-Brômes",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Maime",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    }
   ],
   "Angleterre": [
     {
