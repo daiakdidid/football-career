@@ -36,7 +36,7 @@ Référentiels secondaires :
 | 13 | VALLIS AUREA FOOT | Anneyron | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/vallis-aurea-foot) |
 | 14 | ENTENTE SPORTIVE BEAUMONTELEGER | Beaumont-lès-Valence | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/entente-sportive-beaumonteleger) |
 | 15 | ET.S. MALISSARDOISE | Malissard | Départemental 2 / Départemental 4 | [Fiche TheFootData](https://thefootdata.com/en/clubs/ets-malissardoise) |
-| 16 | FC BOURG LES VALENCE | Bourg-lès-Valence | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-bourg-les-valence) |
+| 16 | FC ROCHEGUEDIEN | Rochegude | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/f-c-rochegudien) |
 | 17 | FC SAUZET | Sauzet | Départemental 3 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-sauzet) |
 | 18 | FOOTBALL CLUB MONTELIMAR | Montélimar | R3 (équipe 1) / D3 (équipe 2) / D4 (équipe 3) | [Fiche TheFootData](https://thefootdata.com/en/clubs/football-club-montelimar) |
 | 19 | JS LIVRONNAISE | Livron-sur-Drôme | Départemental 3 / Départemental 4 | [Fiche TheFootData](https://thefootdata.com/en/clubs/j-s-livronnaise) |
