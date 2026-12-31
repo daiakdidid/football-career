@@ -975,7 +975,8 @@ const { chromium } = require("playwright");
         eureTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
       throw new Error("L'Eure doit proposer 20 clubs seniors documentés dans 20 communes, sans verrouillage U13 artificiel : "+JSON.stringify(eureTwentyClubCoverage));
     }
-    console.log("Couverture de 20 clubs dans l'Eure : OK
+    console.log("Couverture de 20 clubs dans l'Eure : OK");
+
 
     const eureEtLoirTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
@@ -1121,7 +1122,6 @@ const { chromium } = require("playwright");
       throw new Error("Eure-et-Loir coverage must contain 20 documented senior clubs across 20 communes, without unsupported U13 age gates: "+JSON.stringify(eureEtLoirTwentyClubCoverage));
     }
     console.log("Couverture de 20 clubs dans l'Eure-et-Loir : OK");
-");
 
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
