@@ -28,8 +28,8 @@ Le District a ouvert les engagements 2026-2027 pour les seniors, les jeunes U13/
 | 7 | FC Bogny-sur-Meuse | Bogny-sur-Meuse | U13 D1/D2/D3, U15 R2/D2, U18 | https://www.sportcorico.com/clubs/fc-bogny-smeuse |
 | 8 | AS Bourg Rocroi | Rocroi | U13 D1/D2/D3, U15 D2, U18 D1 | https://monpetitclub.fr/clubs/as-bourg-rocroi-23031/ |
 | 9 | FC de Haybes | Haybes | U13 D2, U14 D1, U18 | https://www.sportcorico.com/clubs/fc-de-haybes |
-| 10 | Rethel Sportif Football | Rethel | Club local et école de football ; équipes seniors et jeunes recensées | https://villederethel.fr/directory/foot-rethel/ |
-| 11 | AS de Mouzon | Mouzon | Baby-foot annoncé dès 3 ans ; U13 D3 et équipes seniors | https://www.mouzon.fr/vivre-a-mouzon/associations/ |
+| 10 | Rethel Sportif Football | Rethel | École de football, U13 D1 et équipe senior 2 en District 2 · 2026-2027 | https://villederethel.fr/directory/foot-rethel/ |
+| 11 | AS de Mouzon | Mouzon | Baby-foot dès 3 ans, U13 D3 et équipes seniors en District · 2026-2027 | https://www.mouzon.fr/vivre-a-mouzon/associations/ |
 | 12 | US Bazeilles | Bazeilles | U13 D1/D2, U14 régional, U16 R2, U18 R2/D1 | https://www.sportcorico.com/clubs/bazeilles-us |
 | 13 | US Les Ayvelles | Les Ayvelles | U13 D1/D2, U15, U16, U18 R2 | https://monpetitclub.fr/clubs/us-les-ayvelles-17768/ |
 | 14 | ES Juniville | Juniville | U13 D3, U15 D1/D2, U18 D2 | https://www.sportcorico.com/clubs/et-s-de-juniville?season=2026-2027 |
