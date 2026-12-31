@@ -4,14 +4,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Ain Sud"],
       clubDetails: {
-        "Ain Sud": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; club formateur structuré", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Ain Sud": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; club formateur structuré", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
       city: "Ambérieu-en-Bugey", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Ambérieu FC"],
       clubDetails: {
-        "Ambérieu FC": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/b45ade2f07b2873ac3f00c12216c9d53.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Ambérieu FC": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -25,14 +25,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Montréal-la-Cluse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Montréal-la-Cluse"],
       clubDetails: {
-        "AS Montréal-la-Cluse": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/b45ade2f07b2873ac3f00c12216c9d53.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "AS Montréal-la-Cluse": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
       city: "Belley", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["CS Belley"],
       clubDetails: {
-        "CS Belley": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "CS Belley": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -46,14 +46,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Viriat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["CS Viriat"],
       clubDetails: {
-        "CS Viriat": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "CS Viriat": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
       city: "Châtillon-sur-Chalaronne", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Dombes Bresse FC"],
       clubDetails: {
-        "Dombes Bresse FC": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/b45ade2f07b2873ac3f00c12216c9d53.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Dombes Bresse FC": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -81,7 +81,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Feillens", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Essor Bresse Saône"],
       clubDetails: {
-        "Essor Bresse Saône": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; section féminine labellisée", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Essor Bresse Saône": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf"}, youthContactGroups: ["U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; section féminine labellisée", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -102,7 +102,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Saint-André-d'Huiriat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC Veyle Saône"],
       clubDetails: {
-        "FC Veyle Saône": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Excellence Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "FC Veyle Saône": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Excellence Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -130,7 +130,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Valserhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Valserhône Foot"],
       clubDetails: {
-        "Valserhône Foot": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/b45ade2f07b2873ac3f00c12216c9d53.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Valserhône Foot": { minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
