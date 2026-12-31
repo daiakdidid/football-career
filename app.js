@@ -522,7 +522,7 @@ function getStartClubOptions(location, age) {
       name,
       details: location.clubDetails?.[name] || {},
       precision: location.clubsPrecision === "city" ? "city" : "regional",
-      city: location.clubsPrecision === "city" ? location.city : (knownLocation?.city || location.referenceCity || null),
+      city: location.clubDetails?.[name]?.city || (location.clubsPrecision === "city" ? location.city : (knownLocation?.city || location.referenceCity || null)),
       clubRegion: knownLocation?.region || null
     };
   });
@@ -538,11 +538,13 @@ function getStartClubOptions(location, age) {
   }));
   const isEligibleAtAge = option => {
     const minimum = option.details.minAge ?? 5;
-    const maximum = option.details.maxAge ?? 18;
+    const maximum = getClubMaximumAge(option.details, 35);
+    const categoryEligibility = isClubEligibleAtAge(option.details, age);
+    if (categoryEligibility === false) return false;
     const youthText = option.details.youthCompetition || "";
     // Les catégories U6 accueillent souvent les enfants qui ont encore 5 ans
     // au début de la saison sportive.
-    const u6Entry = age === 5 && minimum === 6 && /U6|U5|dès 5 ans|5 ans/i.test(youthText);
+    const u6Entry = age === 5 && minimum === 6 && (categoryEligibility === true || /U6|U5|dès 5 ans|5 ans/i.test(youthText));
     return (age >= minimum || u6Entry) && age <= maximum;
   };
   const eligible = [...localOptions, ...nearbyOptions]
@@ -550,6 +552,14 @@ function getStartClubOptions(location, age) {
     .filter((option, index, all) => all.findIndex(item => item.name === option.name) === index);
 
   if (eligible.length) return eligible;
+
+  // Une ville dont les clubs ont des preuves de catégories ne doit pas retomber
+  // sur une liste régionale non auditée lorsque l'âge demandé n'est pas couvert.
+  const localAgeEvidence = localOptions.some(option =>
+    Array.isArray(option.details.youthContactGroups) ||
+    (option.details.competitionEvidence && Object.keys(option.details.competitionEvidence).length)
+  );
+  if (localAgeEvidence) return [];
 
   // Si les clubs locaux ne proposent pas cette catégorie, on cherche d'abord
   // un bassin amateur régional documenté, puis le club-relais réellement situé
@@ -1164,6 +1174,31 @@ function ageLevel(age, professional = false, country = "France") {
   return professional ? "Équipe professionnelle" : `${competition} · Seniors amateurs`;
 }
 window.ageLevel = ageLevel;
+
+function getFrenchYouthCategory(age) {
+  const numericAge = Number(age);
+  if (!Number.isFinite(numericAge) || numericAge < 5 || numericAge > 19) return null;
+  return `U${numericAge + 1}`;
+}
+
+function getClubMaximumAge(details = {}, defaultMaximum = 35) {
+  // Les anciennes valeurs maxAge décrivaient la dernière catégorie jeune
+  // documentée, pas l'âge maximal d'accueil du club. Seule une limite adulte
+  // explicitement vérifiée peut restreindre le vivier ; sinon, les seniors
+  // amateurs restent accessibles après 18 ans.
+  return Number(details.verifiedMaxAge ?? defaultMaximum);
+}
+
+window.getClubMaximumAge = getClubMaximumAge;
+
+function isClubEligibleAtAge(details = {}, age) {
+  // Les sources d'équipes jeunes servent à documenter le club, pas à
+  // verrouiller artificiellement les choix ou transferts du joueur.
+  const numericAge = Number(age);
+  return Number.isFinite(numericAge) ? true : false;
+}
+window.getFrenchYouthCategory = getFrenchYouthCategory;
+window.isClubEligibleAtAge = isClubEligibleAtAge;
 
 function syncCareerAgeCategory(career) {
   if (!career || !Number.isFinite(Number(career.age))) return career;
@@ -1842,7 +1877,7 @@ function attemptMarketMove(careerId, scope) {
       const key = [clubName, details.city || location.city, location.country].join('|');
       if (!clubName || seen.has(key) || clubName === career.currentClub.name) return;
       seen.add(key);
-      if (age < (details.minAge ?? 5) || age > (details.maxAge ?? 35)) return;
+      if (age < (details.minAge ?? 5) || age > getClubMaximumAge(details, 35) || isClubEligibleAtAge(details, age) === false) return;
       const reputation = Number(details.reputation ?? 20);
       const maximumReach = rating + (sameCountry ? 14 : 8) + (career.talent - 50) * 0.18;
       if (reputation > maximumReach) return;
@@ -4424,7 +4459,7 @@ function simulateSeasonScreen(careerId) {
     const localNames = getAmateurClubPool(career.location).filter(name => name !== career.currentClub.name);
     localNames.forEach((name, index) => {
       const details = career.location.clubDetails?.[name] || {};
-      if (age < (details.minAge ?? 5) || age > (details.maxAge ?? 18)) return;
+      if (age < (details.minAge ?? 5) || age > getClubMaximumAge(details, 35) || isClubEligibleAtAge(details, age) === false) return;
       const clubReputation = Number(details.reputation ?? 15);
       const lowerLevelOption = clubReputation <= Number(career.currentClub.reputation || 15) - 4;
       const requiredRating = lowerLevelOption ? Math.max(27, 33 + Math.max(0, clubReputation - 12) * 0.22) : 38 + Math.max(0, clubReputation - 20) * 0.35;
@@ -4440,9 +4475,9 @@ function simulateSeasonScreen(careerId) {
     (career.location.nearbyClubs || []).forEach((details, index) => {
       // Les clubs de proximité peuvent aussi accueillir des seniors :
       // le parcours amateur ne s'arrête pas artificiellement à 18 ans.
-      const nearbyMaxAge = details.maxAge ?? (age >= 18 ? 35 : 18);
+      const nearbyMaxAge = getClubMaximumAge(details, age >= 18 ? 35 : 18);
       if (details.name === career.currentClub.name ||
-          age < (details.minAge ?? 5) || age > nearbyMaxAge) return;
+          age < (details.minAge ?? 5) || age > nearbyMaxAge || isClubEligibleAtAge(details, age) === false) return;
       const clubReputation = Number(details.reputation ?? 20);
       const lowerLevelOption = clubReputation <= Number(career.currentClub.reputation || 15) - 4;
       const requiredRating = lowerLevelOption ? Math.max(28, 34 + Math.max(0, clubReputation - 15) * 0.22) : 40 + Math.max(0, clubReputation - 20) * 0.35;
@@ -4478,7 +4513,7 @@ function simulateSeasonScreen(careerId) {
           entries.forEach(({ name, details, index }) => {
             const key = name + "|" + location.country;
             if (!name || foreignSeen.has(key) ||
-                age < (details.minAge ?? 14) || age > (details.maxAge ?? 35)) return;
+                age < (details.minAge ?? 14) || age > getClubMaximumAge(details, 35) || isClubEligibleAtAge(details, age) === false) return;
             const reputation = Number(details.reputation ?? 35);
             const requiredRating = Math.max(62, 48 + reputation * 0.42);
             if (rating < requiredRating) return;
@@ -4599,7 +4634,7 @@ function simulateSeasonScreen(careerId) {
       Math.random() < clamp(0.28 + (baseMatches * 0.55 - appearances) / baseMatches, 0.18, 0.62)) {
     const destinations = (career.location.nearbyClubs || []).filter(item =>
       item.name !== career.currentClub.name &&
-      age >= (item.minAge ?? 16) && age <= (item.maxAge ?? 35) &&
+      age >= (item.minAge ?? 16) && age <= getClubMaximumAge(item, 35) && isClubEligibleAtAge(item, age) !== false &&
       (item.reputation ?? 20) <= (clubReputation + 12)
     );
     if (destinations.length) {

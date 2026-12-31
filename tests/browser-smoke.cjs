@@ -36,6 +36,54 @@ const { chromium } = require("playwright");
       throw new Error("Le premier choix doit privilégier la proximité avant le prestige : " + JSON.stringify(firstClubProximity));
     }
 
+    const ainTwentyClubCoverage = await page.evaluate(() => {
+      const locations = window.FOOTBALL_GAME_DATA.locations;
+      const expectedNames = [
+        "Ain Sud","Ambérieu FC","AS Misérieux Trévoux","AS Montréal-la-Cluse","CS Belley",
+        "Bourg Sud","CS Viriat","Dombes Bresse FC","Entente Sportive Revermontoise",
+        "Entente Val de Saône","ESB Marboz","Essor Bresse Saône","FC Plaine Tonique",
+        "FC Saint-Maurice-de-Gourdans","FC Veyle Saône","Football Bourg-en-Bresse Péronnas 01",
+        "Oyonnax Plastics Vallée FC","US Replonges","Valserhône Foot","AS Attignat"
+      ];
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocation: clubs.filter(club => !club.city || !club.details.locationSource),
+        ageAccess: [5,6,9,12,15,18].map(age => ({
+          age,
+          eligible: isClubEligibleAtAge({}, age)
+        })),
+        evidenceDoesNotBlock: [
+          isClubEligibleAtAge({ youthContactGroups: [] }, 5),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 12),
+          isClubEligibleAtAge({ secondaryCompetitionEvidence: {} }, 17)
+        ],
+        seniorAccess: getClubMaximumAge({
+          maxAge: 18,
+          competitionEvidence: { U17: "source" }
+        }, 35) === 35,
+        verifiedAgeLimitRespected: getClubMaximumAge({
+          verifiedMaxAge: 30
+        }, 35) === 30
+      };
+    });
+    if (ainTwentyClubCoverage.count !== 20 ||
+        ainTwentyClubCoverage.uniqueCount !== 20 ||
+        ainTwentyClubCoverage.missing.length ||
+        ainTwentyClubCoverage.missingLocation.length ||
+        ainTwentyClubCoverage.ageAccess.some(item => item.eligible !== true) ||
+        ainTwentyClubCoverage.evidenceDoesNotBlock.some(value => value !== true) ||
+        !ainTwentyClubCoverage.seniorAccess ||
+        !ainTwentyClubCoverage.verifiedAgeLimitRespected) {
+      throw new Error("L'Ain doit proposer 20 clubs réels sans verrouillage par preuves de catégories : " + JSON.stringify(ainTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),

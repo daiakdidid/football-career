@@ -1,143 +1,143 @@
 window.FOOTBALL_GAME_DATA = {
   locations: [
     {
-      city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Miribel"],
       clubs: ["Ain Sud"],
       clubDetails: {
-        "Ain Sud": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; club formateur structuré", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Ain Sud": { city: "Saint-Maurice-de-Beynost", locationSource: "https://monpetitclub.fr/clubs/ain-sud-25312/", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf", "U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U14":"https://monpetitclub.fr/clubs/ain-sud-25312/","U16":"https://monpetitclub.fr/clubs/ain-sud-25312/","U17":"https://monpetitclub.fr/clubs/ain-sud-25312/","U18":"https://monpetitclub.fr/clubs/ain-sud-25312/","U20":"https://monpetitclub.fr/clubs/ain-sud-25312/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15 confirmé par les niveaux officiels du District ; catégories U14/U16/U17/U18/U20 recensées dans le référentiel FFF secondaire 2026-2027.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Ambérieu-en-Bugey", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Ambérieu FC"],
       clubDetails: {
-        "Ambérieu FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Ambérieu FC": { city: "Ambérieu-en-Bugey", locationSource: "https://thefootdata.com/clubs/amberieu-fc?saison=2026", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, secondaryCompetitionEvidence: {"U15":"https://thefootdata.com/clubs/amberieu-fc?saison=2026","U17":"https://thefootdata.com/clubs/amberieu-fc?saison=2026","U19":"https://thefootdata.com/clubs/amberieu-fc?saison=2026"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; équipes U15, U17 et U19 recensées en 2026-2027 (TheFootData ; U19 en U18 PH2).", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
-      city: "Misérieux", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Trévoux", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Misérieux"],
       clubs: ["AS Misérieux Trévoux"],
       clubDetails: {
-        "AS Misérieux Trévoux": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "AS Misérieux Trévoux": { city: "Trévoux", locationSource: "https://asmt-foot.fr/presentation/", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, secondaryCompetitionEvidence: {"U15":"https://monpetitclub.fr/clubs/miserieux-tre-22062/","U16":"https://monpetitclub.fr/clubs/miserieux-tre-22062/","U17":"https://monpetitclub.fr/clubs/miserieux-tre-22062/","U18":"https://monpetitclub.fr/clubs/miserieux-tre-22062/","U20":"https://monpetitclub.fr/clubs/miserieux-tre-22062/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15/U16/U17/U18/U20 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Montréal-la-Cluse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Montréal-la-Cluse"],
       clubDetails: {
-        "AS Montréal-la-Cluse": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "AS Montréal-la-Cluse": { city: "Montréal-la-Cluse", locationSource: "https://monpetitclub.fr/clubs/as-montreal-la-cluse-3827/", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U17":"https://monpetitclub.fr/clubs/as-montreal-la-cluse-3827/","U18":"https://monpetitclub.fr/clubs/as-montreal-la-cluse-3827/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15 et U20 confirmées par le District ; U17/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Belley", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["CS Belley"],
       clubDetails: {
-        "CS Belley": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "CS Belley": { city: "Belley", locationSource: "https://monpetitclub.fr/clubs/cs-belley-2181/", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf"}, secondaryCompetitionEvidence: {"U18":"https://monpetitclub.fr/clubs/cs-belley-2181/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15/U17/U20 confirmées par le District ; U18 recensée dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Bourg-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Bourg Sud"],
       clubDetails: {
-        "Bourg Sud": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Bourg Sud": { city: "Bourg-en-Bresse", locationSource: "https://monpetitclub.fr/clubs/bourg-sud-19846/", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf","U18":"https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/042b432eeae1fc304642e8fea0040d0d.pdf#page=6" ,}, secondaryCompetitionEvidence: {"U15":"https://monpetitclub.fr/clubs/bourg-sud-19846/","U20":"https://monpetitclub.fr/clubs/bourg-sud-19846/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U17 confirmé par le District ; U18 R2 confirmé par la Ligue ; U15/U20 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Viriat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["CS Viriat"],
       clubDetails: {
-        "CS Viriat": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "CS Viriat": { city: "Viriat", locationSource: "https://www.csviriat-foot.fr/club", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf", "U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U15":"https://monpetitclub.fr/clubs/cs-viriat-2218/","U18":"https://monpetitclub.fr/clubs/cs-viriat-2218/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U17/U20 confirmées par le District ; U15/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Châtillon-sur-Chalaronne", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Dombes Bresse FC"],
       clubDetails: {
-        "Dombes Bresse FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Dombes Bresse FC": { city: "Châtillon-sur-Chalaronne", locationSource: "https://annuaire-entreprises.data.gouv.fr/entreprise/441346921", locationSourceType: "official-registry", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U15":"https://monpetitclub.fr/clubs/fc-dombes-bresse-130542/","U18":"https://monpetitclub.fr/clubs/fc-dombes-bresse-130542/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U17/U20 confirmées par le District ; U15/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Saint-Martin-du-Mont", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Entente Sportive Revermontoise"],
       clubDetails: {
-        "Entente Sportive Revermontoise": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Entente Sportive Revermontoise": { city: "Saint-Martin-du-Mont", locationSource: "https://annuaire-entreprises.data.gouv.fr/entreprise/entente-sportive-revermontoise-esr-779375831", locationSourceType: "official-registry", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; aucune équipe U14-U20 retrouvée dans les pièces examinées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Thoissey", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Entente Val de Saône"],
       clubDetails: {
-        "Entente Val de Saône": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Entente Val de Saône": { city: "Thoissey", locationSource: "https://www.esvsthoisseystdidierilliat.fr/contacts", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U17 confirmé par le District ; U15/U18-U20 non documentées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Marboz", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["ESB Marboz"],
       clubDetails: {
-        "ESB Marboz": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Espoir Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "ESB Marboz": { city: "Marboz", locationSource: "https://www.sportcorico.com/clubs/esb-football-marboz", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf"}, secondaryCompetitionEvidence: {"U15":"https://www.sportcorico.com/clubs/esb-football-marboz","U18":"https://www.sportcorico.com/clubs/esb-football-marboz"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U17 confirmé par le District ; U15/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
-      city: "Feillens", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Feillens", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Bâgé-Dommartin","Replonges","Manziat"],
       clubs: ["Essor Bresse Saône"],
       clubDetails: {
-        "Essor Bresse Saône": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; section féminine labellisée", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Essor Bresse Saône": { city: "Feillens", locationSource: "https://www.sportcorico.com/clubs/essor-bresse-saone", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf", "U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U16":"https://monpetitclub.fr/clubs/essor-bresse-saone-20758/","U18":"https://monpetitclub.fr/clubs/essor-bresse-saone-20758/"}, youthContactGroups: ["U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U9/U11/U13 District (aucun responsable U7 listé) ; U13 festival ; U15/U17 confirmés par le District ; U16/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
-      city: "Montrevel-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Montrevel-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Marsonnas","Malafretaz","Jayat"],
       clubs: ["FC Plaine Tonique"],
       clubDetails: {
-        "FC Plaine Tonique": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "FC Plaine Tonique": { city: "Montrevel-en-Bresse", locationSource: "https://fcplainetonique.fr/mentions-legales/", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; liste 2026-2027 consultée : aucune équipe U15-U20 listée.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Saint-Maurice-de-Gourdans", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC Saint-Maurice-de-Gourdans"],
       clubDetails: {
-        "FC Saint-Maurice-de-Gourdans": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "FC Saint-Maurice-de-Gourdans": { city: "Saint-Maurice-de-Gourdans", locationSource: "https://www.sportcorico.com/clubs/fc-st-maurice-de-gourdans", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, secondaryCompetitionEvidence: {"U15":"https://www.sportcorico.com/clubs/fc-st-maurice-de-gourdans"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15 recensée dans le référentiel FFF secondaire ; U17-U20 non documentées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Saint-André-d'Huiriat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC Veyle Saône"],
       clubDetails: {
-        "FC Veyle Saône": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Excellence Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "FC Veyle Saône": { city: "Saint-André-d'Huiriat", locationSource: "https://fc-veyle-saone.webnode.fr/contact/", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf", "U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U18":"https://monpetitclub.fr/clubs/fc-veyle-saone-180291/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15/U17/U20 confirmées par le District ; U18 recensée dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Péronnas", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Football Bourg-en-Bresse Péronnas 01"],
       clubDetails: {
-        "Football Bourg-en-Bresse Péronnas 01": { minAge: 6, maxAge: 18, youthCompetition: "U13 · équipe engagée au Critérium régional niveau A en 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Football Bourg-en-Bresse Péronnas 01": { city: "Péronnas", locationSource: "https://fbbp01.fr/mentions-legales/", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U14":"https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/","U15":"https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/","U16":"https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/","U18":"https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 Critérium régional niveau A proposé ; U14/U15/U16/U18 actives confirmées par le club ; U17/U20 non documentées.", source: "https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/" }
       }
     },
     {
       city: "Bellignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Oyonnax Plastics Vallée FC"],
       clubDetails: {
-        "Oyonnax Plastics Vallée FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Oyonnax Plastics Vallée FC": { city: "Bellignat", locationSource: "https://www.sportcorico.com/clubs/plastics-vallee-fc", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf", "U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U18":"https://monpetitclub.fr/clubs/oyonnax-pvfc-24499/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15/U17 confirmés par le District ; U18 recensée dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Replonges", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US Replonges"],
       clubDetails: {
-        "US Replonges": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "US Replonges": { city: "Replonges", locationSource: "https://www.sportcorico.com/clubs/us-replonges", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; liste 2026-2027 consultée : aucune équipe U15-U20 listée.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Valserhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Valserhône Foot"],
       clubDetails: {
-        "Valserhône Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Valserhône Foot": { city: "Valserhône", locationSource: "https://valserhone-foot.fr/contact/", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, secondaryCompetitionEvidence: {"U18":"https://monpetitclub.fr/clubs/valserhone-foot-163045/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U15/U17 confirmées par le District ; U18 recensée dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
       city: "Attignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Attignat"],
       clubDetails: {
-        "AS Attignat": { minAge: 6, maxAge: 18, youthCompetition: "U13 D4 · équipe 2 engagée en 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "AS Attignat": { city: "Attignat", locationSource: "https://www.asattignat-foot.com/contact", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf"}, secondaryCompetitionEvidence: {"U15":"https://monpetitclub.fr/clubs/as-d-attignat-16115/","U17":"https://monpetitclub.fr/clubs/as-d-attignat-16115/","U18":"https://monpetitclub.fr/clubs/as-d-attignat-16115/"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 District ; U13 festival ; U20 confirmé par le District ; U15/U17/U18 recensées dans le référentiel FFF secondaire.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
 
