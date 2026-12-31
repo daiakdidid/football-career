@@ -70,6 +70,60 @@ const { chromium } = require("playwright");
       throw new Error("L'éligibilité doit suivre les catégories FFF et les preuves propres à chaque club : " + JSON.stringify(ainAgeEligibility));
     }
 
+    const ainTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["Saint-Maurice-de-Beynost","Ain Sud",["U7","U9","U11","U13"],[]],
+        ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],[]],
+        ["Misérieux","AS Misérieux Trévoux",["U7","U9","U11","U13"],[]],
+        ["Montréal-la-Cluse","AS Montréal-la-Cluse",["U7","U9","U11","U13"],[]],
+        ["Belley","CS Belley",["U7","U9","U11","U13"],["U15","U17"]],
+        ["Bourg-en-Bresse","Bourg Sud",["U7","U9","U11","U13"],["U17"]],
+        ["Viriat","CS Viriat",["U7","U9","U11","U13"],["U20"]],
+        ["Châtillon-sur-Chalaronne","Dombes Bresse FC",["U7","U9","U11","U13"],["U17","U20"]],
+        ["Saint-Martin-du-Mont","Entente Sportive Revermontoise",["U7","U9","U11","U13"],[]],
+        ["Thoissey","Entente Val de Saône",["U7","U9","U11","U13"],["U17"]],
+        ["Marboz","ESB Marboz",["U7","U9","U11","U13"],["U17"]],
+        ["Feillens","Essor Bresse Saône",["U9","U11","U13"],[]],
+        ["Montrevel-en-Bresse","FC Plaine Tonique",["U7","U9","U11","U13"],[]],
+        ["Saint-Maurice-de-Gourdans","FC Saint-Maurice-de-Gourdans",["U7","U9","U11","U13"],[]],
+        ["Saint-André-d'Huiriat","FC Veyle Saône",["U7","U9","U11","U13"],["U17","U20"]],
+        ["Péronnas","Football Bourg-en-Bresse Péronnas 01",["U7","U9","U11","U13"],[]],
+        ["Bellignat","Oyonnax Plastics Vallée FC",["U7","U9","U11","U13"],["U17"]],
+        ["Replonges","US Replonges",["U7","U9","U11","U13"],[]],
+        ["Valserhône","Valserhône Foot",["U7","U9","U11","U13"],["U15"]],
+        ["Attignat","AS Attignat",["U7","U9","U11","U13"],["U20"]]
+      ];
+      return expected.map(([city, name, groups, competitions]) => {
+        const location = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === city);
+        const details = location?.clubDetails?.[name];
+        return {
+          name,
+          found: Boolean(details),
+          groupsMatch: JSON.stringify(details?.youthContactGroups || []) === JSON.stringify(groups),
+          competitionsMatch: JSON.stringify(Object.keys(details?.competitionEvidence || {}).sort()) === JSON.stringify(competitions.slice().sort()),
+          u6: details ? isClubEligibleAtAge(details, 5) : false,
+          u7: details ? isClubEligibleAtAge(details, 6) : false,
+          u8u9: details ? isClubEligibleAtAge(details, 7) && isClubEligibleAtAge(details, 8) : false,
+          u10u11: details ? isClubEligibleAtAge(details, 9) && isClubEligibleAtAge(details, 10) : false,
+          u12u13: details ? isClubEligibleAtAge(details, 11) && isClubEligibleAtAge(details, 12) : false,
+          u14u15: details ? isClubEligibleAtAge(details, 13) === competitions.includes("U15") &&
+            isClubEligibleAtAge(details, 14) === competitions.includes("U15") : false,
+          u16u17: details ? isClubEligibleAtAge(details, 15) === competitions.includes("U17") &&
+            isClubEligibleAtAge(details, 16) === competitions.includes("U17") : false,
+          u18u19: details ? isClubEligibleAtAge(details, 17) === competitions.includes("U20") &&
+            isClubEligibleAtAge(details, 18) === competitions.includes("U20") : false
+        };
+      });
+    });
+    if (ainTwentyClubCoverage.length !== 20 || ainTwentyClubCoverage.some(item =>
+      !item.found || !item.groupsMatch || !item.competitionsMatch ||
+      item.u6 !== (item.name !== "Essor Bresse Saône") ||
+      item.u7 !== (item.name !== "Essor Bresse Saône") ||
+      !item.u8u9 || !item.u10u11 || !item.u12u13 ||
+      !item.u14u15 || !item.u16u17 || !item.u18u19)) {
+      throw new Error("Les 20 clubs de l'Ain doivent respecter leurs catégories et leurs preuves exactes : " + JSON.stringify(ainTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
