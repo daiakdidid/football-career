@@ -1,8 +1,13 @@
 # Département 04 — Alpes-de-Haute-Provence : audit du vivier de 20 clubs 2026-2027
 
 **État : validé, fusionné et publié le 31 décembre 2026.**  
-**PR :** https://github.com/daiakdidid/football-career/pull/79 — fusionnée dans `main` (commit `316169f6697f79caf8db474061d366f7436d5c22`).  
+**PR initiale :** https://github.com/daiakdidid/football-career/pull/79 — fusionnée dans `main`.  
+**Finalisation du rattachement départemental :** PR #125, fusionnée dans `main` (commit `85fcc2eae4e96e35cf77c476f05f1cb27ab4dac0`).  
 **Périmètre :** 20 clubs réels du département 04, référencés dans `game-data.js` ; 19 disposent d'un relevé d'équipe 2026-2027, et le dernier relevé détaillé d'AS Saint-André est 2025-2026.
+
+## Finalisation technique
+
+Les 20 lieux du vivier portent explicitement `departmentNumber: "04"`. Le test navigateur filtre sur ce rattachement, contrôle exactement 20 clubs distincts dans 20 communes et vérifie les 20 entrées du répertoire des villes, les fiches de localisation et les parcours jeunes.
 
 ## Méthode de sélection
 
@@ -108,15 +113,15 @@ Les trois groupements de jeunes restent des structures distinctes : le jeu conse
 
 ## Contrôles à effectuer avant validation
 
-- [ ] 20 clubs exactement, noms uniques.
-- [ ] Chaque club est identifié comme club actif du département 04, et non comme groupement ou club du 05.
-- [ ] Chaque club possède une commune de référence et une source de localisation.
-- [ ] Les 20 communes figurent dans le répertoire des villes sélectionnables.
-- [ ] Les groupements de jeunes et les fiches obsolètes sont retirés du vivier senior.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 53002055236).
-- [x] Test navigateur sur `main` réussi (Actions run 53002263618).
+- [x] 20 clubs exactement, noms uniques.
+- [x] Chaque club est identifié comme club actif du département 04, et non comme groupement ou club du 05.
+- [x] Chaque club possède une commune de référence et une source de localisation.
+- [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
+- [x] Les groupements de jeunes et les fiches obsolètes sont retirés du vivier senior.
+- [x] Test navigateur sur la branche de travail réussi après rattachement départemental (PR #125, Actions run 53021675359).
+- [x] Test navigateur sur `main` réussi (Actions run 53021810537).
 - [x] Pull request revue et fusionnée dans `main`.
-- [x] Déploiement GitHub Pages réussi après relance (Actions run 53002577832).
-- [x] Test navigateur du site publié réussi (Actions run 53002629957).
+- [x] Déploiement GitHub Pages réussi (Actions run 53021810522).
+- [x] Test navigateur du site publié réussi (Actions run 53021860596).
 
 **Statut final : validé.**

@@ -1,8 +1,13 @@
 # Département 05 — Hautes-Alpes : audit du vivier de 20 structures football 2026-2027
 
 **État : validé, fusionné et publié le 31 décembre 2026.**  
-**PR :** https://github.com/daiakdidid/football-career/pull/81 — fusionnée dans `main` (commit `6ed3d91f974241a8797cda7cd8f6ad42d6fd276e`).  
+**PR initiale :** https://github.com/daiakdidid/football-career/pull/81 — fusionnée dans `main`.  
+**Finalisation du rattachement départemental :** PR #127, fusionnée dans `main` (commit `eaf7951318753594dd677500c06a1df133f69ed9`).  
 **Périmètre :** 20 structures football réelles des Hautes-Alpes, dont 13 clubs de football à 11 et 7 structures locales, futsal ou loisir clairement typées.
+
+## Finalisation technique
+
+Les 14 lieux qui hébergent les 20 structures portent désormais explicitement `departmentNumber: "05"`. Le test navigateur contrôle exactement 20 références distinctes dans 14 communes, les 14 villes du répertoire, les sources et les typologies. Les 13 clubs à 11 et les 7 structures futsal/loisir/locales restent différenciés : elles ne sont pas présentées comme des clubs de championnat à 11.
 
 ## Méthode et limite du vivier
 
@@ -110,16 +115,16 @@ Les limites d'âge adulte sont enregistrées avec `verifiedMinAge` : les fiches 
 
 ## Contrôles à effectuer avant validation
 
-- [ ] 20 références exactement, noms uniques.
-- [ ] 13 clubs à 11 et 7 structures complémentaires clairement typées.
-- [ ] Chaque structure possède une commune et une source de localisation.
-- [ ] Les 14 communes figurent dans le répertoire des villes sélectionnables.
-- [ ] Les groupements, associations dissoutes et fiches sans activité suffisante ne sont pas présentés comme des clubs seniors.
-- [ ] Les limites d'âge adultes sont appliquées uniquement lorsqu'elles sont explicitement vérifiées.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 53003961349).
-- [x] Test navigateur sur `main` réussi (Actions run 53004149591).
+- [x] 20 références exactement, noms uniques.
+- [x] 13 clubs à 11 et 7 structures complémentaires clairement typées.
+- [x] Chaque structure possède une commune et une source de localisation.
+- [x] Les 14 communes figurent dans le répertoire des villes sélectionnables.
+- [x] Les groupements, associations dissoutes et fiches sans activité suffisante ne sont pas présentés comme des clubs seniors.
+- [x] Les limites d'âge adultes sont appliquées uniquement lorsqu'elles sont explicitement vérifiées.
+- [x] Test navigateur sur la branche de travail réussi après rattachement départemental (PR #127, Actions run 53021970462).
+- [x] Test navigateur sur `main` réussi après relance du job Chromium (Actions run 53022127702).
 - [x] Pull request revue et fusionnée dans `main`.
-- [x] Déploiement GitHub Pages réussi (Actions run 53004149649).
-- [x] Test navigateur du site publié réussi (Actions run 53004206161).
+- [x] Déploiement GitHub Pages réussi (Actions run 53022127789).
+- [x] Test navigateur du site publié réussi (Actions run 53022173451).
 
 **Statut final : validé.**
