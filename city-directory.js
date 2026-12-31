@@ -4171,6 +4171,12 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Saint-Donat-sur-l'Herbasse",
       "region": "Drôme",
       "country": "France"
+    },
+    },
+    {
+      "city": "Rochegude",
+      "region": "Drôme",
+      "country": "France"
     }
 
   ],
