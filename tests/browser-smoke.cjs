@@ -776,6 +776,104 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans la Creuse : OK");
 
+    const dordogneTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["BERGERAC PERIGORD FC","Bergerac"],
+        ["BERGERAC LA CATTE","Bergerac"],
+        ["BOULAZAC ES","Boulazac Isle Manoire"],
+        ["CHAMPCEVINEL AS","Champcevinel"],
+        ["COULOUNIEIX CHAMIERS","Coulounieix-Chamiers"],
+        ["COURSAC FOOT AS","Coursac"],
+        ["EXCIDEUIL ST MEDARD","Excideuil"],
+        ["FAUX FC","Faux"],
+        ["LIMEUIL FC","Limeuil"],
+        ["PERIGUEUX FOOT","Périgueux"],
+        ["MONTPON MENESPLET FC","Montpon-Ménestérol"],
+        ["MUSSIDAN ST MEDARD","Mussidan"],
+        ["NONTRON ST PARDOUX","Nontron"],
+        ["SANILHACOIS SA","Notre-Dame-de-Sanilhac"],
+        ["PRIGONRIEUX FC","Prigonrieux"],
+        ["RIBERACOIS CA","Ribérac"],
+        ["SARLAT MARCILLAC FC","Sarlat-la-Canéda"],
+        ["TOCANE ST APRE US","Tocane-Saint-Apre"],
+        ["TRELISSAC APFC","Trélissac"],
+        ["FC SAINT GENIES","Saint-Geniès"]
+      ];
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "24" &&
+        location.region === "Nouvelle-Aquitaine" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry =>
+        entry.region === "Nouvelle-Aquitaine"
+      );
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName ||
+          club.details.city!==club.city ||
+          club.details.districtGroup!=="District Foot Dordogne-Perigord" ||
+          club.details.clubType!=="11-a-side" ||
+          !club.details.activity2026_27 ||
+          !club.details.seniorCompetition ||
+          !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialClubDirectorySource ||
+          club.details.officialClubDirectorySourceType!=="official" ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        duplicateExpectedDirectoryCities: requiredCities.filter(city=>directory.filter(entry=>entry.city===city).length!==1),
+        requiredCityCount: requiredCities.length,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="24").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (dordogneTwentyClubCoverage.count!==20 ||
+        dordogneTwentyClubCoverage.uniqueCount!==20 ||
+        dordogneTwentyClubCoverage.uniqueCities!==19 ||
+        dordogneTwentyClubCoverage.locationCount!==19 ||
+        dordogneTwentyClubCoverage.missing.length ||
+        dordogneTwentyClubCoverage.unexpected.length ||
+        dordogneTwentyClubCoverage.wrongCity.length ||
+        dordogneTwentyClubCoverage.missingEvidence.length ||
+        dordogneTwentyClubCoverage.unsupportedAgeGates.length ||
+        dordogneTwentyClubCoverage.missingCityDirectory.length ||
+        dordogneTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
+        dordogneTwentyClubCoverage.requiredCityCount!==19 ||
+        dordogneTwentyClubCoverage.untaggedLocations.length ||
+        dordogneTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        dordogneTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("La Dordogne doit proposer 20 clubs autonomes documentés dans 19 communes, sans groupement de jeunes ni verrouillage U13 artificiel : "+JSON.stringify(dordogneTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs en Dordogne : OK");
+
     const cotesArmorTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["LANNION FC","Lannion"],["CS ROSPEZ","Rospez"],["JA PENVENAN","Penvénan"],
