@@ -122,12 +122,28 @@ const { chromium } = require("playwright");
         const competitions = [...new Set([...primaryCompetitions, ...Object.keys(secondaryEvidence)])].sort();
         const secondaryEvidenceMatch = Object.entries(secondaryEvidence).every(([category, source]) =>
           /^U(?:14|15|16|17|18|20)$/.test(category) && /^https:\/\//.test(source));
+        const startChoiceMatrixMatch = Array.from({ length: 16 }, (_, index) => index + 5).every(age => {
+          const selected = getStartClubOptions(location, age).some(option => option.name === name);
+          const expected = age <= 6 ? groups.includes("U7")
+            : age <= 8 ? groups.includes("U9")
+            : age <= 10 ? groups.includes("U11")
+            : age <= 12 ? groups.includes("U13")
+            : age === 13 ? competitions.includes("U14") || competitions.includes("U15")
+            : age === 14 ? competitions.includes("U15")
+            : age === 15 ? competitions.includes("U16") || competitions.includes("U17")
+            : age === 16 ? competitions.includes("U17")
+            : age === 17 ? competitions.includes("U18") || competitions.includes("U20")
+            : age <= 19 ? competitions.includes("U20")
+            : false;
+          return selected === expected;
+        });
         return {
           name,
           found: Boolean(details),
           groupsMatch: JSON.stringify(details?.youthContactGroups || []) === JSON.stringify(groups),
           competitionsMatch: JSON.stringify(competitions) === JSON.stringify(competitionsExpected.slice().sort()),
           secondaryEvidenceMatch,
+          startChoiceMatrixMatch,
           locationSourceMatch: Boolean(details?.city === city && details?.locationSource && ["club-official","official-registry","secondary-fff-derived"].includes(details?.locationSourceType)),
           secondaryCommunesMatch: name !== "AS Misérieux Trévoux" || location?.secondaryCommunes?.includes("Misérieux"),
           u6: details ? isClubEligibleAtAge(details, 5) : false,
@@ -142,7 +158,7 @@ const { chromium } = require("playwright");
       });
     });
     if (ainTwentyClubCoverage.length !== 20 || ainTwentyClubCoverage.some(item =>
-      !item.found || !item.groupsMatch || !item.competitionsMatch || !item.secondaryEvidenceMatch || !item.locationSourceMatch || !item.secondaryCommunesMatch ||
+      !item.found || !item.groupsMatch || !item.competitionsMatch || !item.secondaryEvidenceMatch || !item.startChoiceMatrixMatch || !item.locationSourceMatch || !item.secondaryCommunesMatch ||
       item.u6 !== (item.name !== "Essor Bresse Saône") ||
       item.u7 !== (item.name !== "Essor Bresse Saône") ||
       !item.u8u9 || !item.u10u11 || !item.u12u13 ||
