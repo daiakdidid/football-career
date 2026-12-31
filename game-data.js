@@ -3030,105 +3030,113 @@ window.FOOTBALL_GAME_DATA = {
 
 
     {
-      city: "Ajaccio", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Ajaccio", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["AC Ajaccien", "Gazelec FC Ajaccio", "JS Ajaccio", "AS et C. des Cannes", "Ent. Gallia Salines Ajaccio"],
       clubDetails: {
-        "AC Ajaccien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "Gazelec FC Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "JS Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "AS et C. des Cannes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "Ent. Gallia Salines Ajaccio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AC Ajaccien": { officialName: "AC Ajaccio", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" },
+        "Gazelec FC Ajaccio": { officialName: "Gazélec FC Ajaccio", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" },
+        "JS Ajaccio": { officialName: "JS Ajaccio", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" },
+        "AS et C. des Cannes": { officialName: "AS des Cannes", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" },
+        "Ent. Gallia Salines Ajaccio": { officialName: "Entente Gallia Salines", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Afa", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Afa", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["Afa."],
       clubDetails: {
-        "Afa.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "Afa.": { officialName: "Afa FA", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Alata", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Alata", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["Olympique Alatais"],
       clubDetails: {
-        "Olympique Alatais": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "Olympique Alatais": { officialName: "Olympique Alatais", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Propriano", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["SVARR"],
+      city: "Propriano", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
+      clubs: ["SVARR","AS Rocca Taravu"],
       clubDetails: {
-        "SVARR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "SVARR": { officialName: "SVARR", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" },
+        "AS Rocca Taravu": { officialName: "Associu Spurtivu Rocca Taravu", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "Seniors Régional 4 · équipe 1 en 2026-2027", youthCompetition: "Aucune équipe jeune actuelle recensée ; activité senior R4", locationSource: "https://www.sportcorico.com/clubs/squadra-valincu-alta-rocca-rizzanese-1", locationSourceType: "secondary", currentActivitySource: "https://www.sportcorico.com/clubs/squadra-valincu-alta-rocca-rizzanese-1/squadra-valincu-alta-2", currentActivitySourceType: "secondary", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/as-rocca-taravu-200919/", source: "https://monpetitclub.fr/clubs/as-rocca-taravu-200919/", sourceType: "secondary" }
       }
     },
     {
-      city: "Porto-Vecchio", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Porto-Vecchio", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["AS Porto-Vecchio"],
       clubDetails: {
-        "AS Porto-Vecchio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Porto-Vecchio": { officialName: "AS Porto-Vecchio", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Bonifacio", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Bonifacio", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["JS Bonifacio"],
       clubDetails: {
-        "JS Bonifacio": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "JS Bonifacio": { officialName: "JS Bonifacio", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Sainte-Lucie-de-Porto-Vecchio", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Sainte-Lucie-de-Porto-Vecchio", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["FC Sud"],
       clubDetails: {
-        "FC Sud": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Sud": { officialName: "FC Sud", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Pietrosella", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Pietrosella", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["AS Pietrosella"],
       clubDetails: {
-        "AS Pietrosella": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Pietrosella": { officialName: "AS Pietrosella", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Bastelicaccia", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Bastelicaccia", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["FC Bastelicaccia"],
       clubDetails: {
-        "FC Bastelicaccia": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Bastelicaccia": { officialName: "FC Bastelicaccia", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Eccica-Suarella", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Eccica-Suarella", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["FC Eccica Suarella"],
       clubDetails: {
-        "FC Eccica Suarella": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Eccica Suarella": { officialName: "FC Eccica-Suarella", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Bocognano", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Bocognano", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["SC Bocognano Gravona"],
       clubDetails: {
-        "SC Bocognano Gravona": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "SC Bocognano Gravona": { officialName: "SC Bocognano Gravona", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Sartène", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Sartène", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["AJO Sartene"],
       clubDetails: {
-        "AJO Sartene": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AJO Sartene": { officialName: "AJO Sartène", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Cauro", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Cauro", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["FC Saint Jean"],
       clubDetails: {
-        "FC Saint Jean": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FC Saint Jean": { officialName: "FC Saint-Jean", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
       }
     },
     {
-      city: "Cargèse", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Cargèse", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
       clubs: ["AS Cargesienne"],
       clubDetails: {
-        "AS Cargesienne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "AS Cargesienne": { officialName: "AS Cargesienne", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "U13 · critérium Ligue Corse 2026-2027", youthCompetition: "U13 · critérium Ligue Corse 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", locationSourceType: "secondary", currentActivitySource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", source: "https://www.sportcorico.com/clubs-par-region/football/corse/corse-du-sud", sourceType: "secondary" }
+      }
+    },
+    {
+      city: "Sotta", region: "Corse", country: "France", departmentNumber: "2A", clubsPrecision: "city",
+      clubs: ["FC Sotta"],
+      clubDetails: {
+        "FC Sotta": { officialName: "FC Sotta", districtGroup: "Ligue de Corse — District de Corse-du-Sud 2026-2027", activity2026_27: "Seniors Régional 4 · équipe 1 en 2026-2027", youthCompetition: "Aucune équipe jeune actuelle recensée ; activité senior R4", locationSource: "https://assoce.fr/waldec/W2A4004857/FC-SOTTA", locationSourceType: "secondary", currentActivitySource: "https://www.sportcorico.com/clubs/fc-sotta/fcs-1?season=2026-2027", currentActivitySourceType: "secondary", officialCompetitionSource: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs/fc-sotta", source: "https://www.sportcorico.com/clubs/fc-sotta", sourceType: "secondary" }
       }
     },
     {
