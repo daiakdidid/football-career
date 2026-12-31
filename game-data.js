@@ -1104,7 +1104,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/f-agglomeration-carcassonne"
         }
       }
-    }
+    },
     {
       city: "Villemoustaussou", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Trapel FC"],
@@ -1121,7 +1121,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/trapel-football-club"
         }
       }
-    }
+    },
     {
       city: "Trèbes", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Trèbes FC"],
@@ -1138,7 +1138,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/trebes-fc"
         }
       }
-    }
+    },
     {
       city: "Capendu", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Alaric"],
@@ -1155,7 +1155,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/football-club-alaric"
         }
       }
-    }
+    },
     {
       city: "Saint-Hilaire", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Lauquet"],
@@ -1172,7 +1172,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/fc-lauquet"
         }
       }
-    }
+    },
     {
       city: "Saint-Nazaire-d'Aude", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Saint-Nazairois"],
@@ -1189,7 +1189,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/fc-st-nazairois"
         }
       }
-    }
+    },
     {
       city: "Cuxac-d'Aude", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["O. Cuxac d'Aude"],
@@ -1206,7 +1206,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/o-cuxac-daude"
         }
       }
-    }
+    },
     {
       city: "Narbonne", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FU Narbonne"],
@@ -1223,7 +1223,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/fu-narbonne"
         }
       }
-    }
+    },
     {
       city: "Castelnaudary", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["CO Castelnaudary"],
@@ -1240,7 +1240,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/co-castelnaudary"
         }
       }
-    }
+    },
     {
       city: "Bram", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["AS Bramaise"],
@@ -1256,7 +1256,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/as-bramaise"
         }
       }
-    }
+    },
     {
       city: "Cazilhac", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Cazilhac"],
@@ -1273,7 +1273,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/football-club-cazilhac"
         }
       }
-    }
+    },
     {
       city: "Luc-sur-Orbieu", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Luc FC"],
@@ -1290,7 +1290,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/luc-football-club"
         }
       }
-    }
+    },
     {
       city: "La Palme", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Corbières Méditerranée"],
@@ -1307,7 +1307,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/f-ccorbieres-mediterranee"
         }
       }
-    }
+    },
     {
       city: "Lézignan-Corbières", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["UF Lézignanais"],
@@ -1324,7 +1324,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/u-footballistique-du-lezignanais"
         }
       }
-    }
+    },
     {
       city: "Leucate", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Leucate FC"],
@@ -1341,7 +1341,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/leucate-football-club"
         }
       }
-    }
+    },
     {
       city: "Saint-Papoul", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Ste Om.S. St Papoul"],
@@ -1358,7 +1358,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/ste-oms-st-papoul"
         }
       }
-    }
+    },
     {
       city: "La Digne-d'Amont", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Cougaing"],
@@ -1375,7 +1375,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/foyrur-de-la-vallee-du-cougain"
         }
       }
-    }
+    },
     {
       city: "Pépieux", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["US du Minervois"],
@@ -1392,7 +1392,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/us-du-minervois"
         }
       }
-    }
+    },
     {
       city: "Aigues-Vives", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Aquaviva FC"],
@@ -1409,7 +1409,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/aquaviva-football-club"
         }
       }
-    }
+    },
     {
       city: "Arzens", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["ES Arzenaise"],
@@ -1426,7 +1426,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/ets-arzenaise"
         }
       }
-    }
+    },
     {
       city: "Villefranche-de-Rouergue", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["St. Villefranchois"],
