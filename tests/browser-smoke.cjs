@@ -94,7 +94,7 @@ const { chromium } = require("playwright");
       const expected = [
         ["Saint-Maurice-de-Beynost","Ain Sud",["U7","U9","U11","U13"],["U13"]],
         ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],["U13"]],
-        ["Misérieux","AS Misérieux Trévoux",["U7","U9","U11","U13"],["U13"]],
+        ["Trévoux","AS Misérieux Trévoux",["U7","U9","U11","U13"],["U13"]],
         ["Montréal-la-Cluse","AS Montréal-la-Cluse",["U7","U9","U11","U13"],["U13","U15","U20"]],
         ["Belley","CS Belley",["U7","U9","U11","U13"],["U13","U15","U17","U20"]],
         ["Bourg-en-Bresse","Bourg Sud",["U7","U9","U11","U13"],["U13","U17"]],
