@@ -489,7 +489,9 @@ const { chromium } = require("playwright");
           !club.details.officialName ||
           !club.details.locationSource ||
           !club.details.districtGroup ||
-          !club.details.currentActivitySource?.startsWith("https://cotedazur.fff.fr/")
+          !["https://cotedazur.fff.fr/","https://thefootdata.com/","https://monpetitclub.fr/"].some(prefix =>
+            club.details.currentActivitySource?.startsWith(prefix)
+          )
         ).map(club => club.name),
         missingCityDirectory: requiredCities.filter(city =>
           !cityDirectory.some(entry => entry.city === city && entry.region === "Alpes-Maritimes")
