@@ -1,6 +1,6 @@
 # Département 15 — Cantal : audit de 20 clubs autonomes 2026-2027
 
-**État : audit et intégration sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Méthode
 
@@ -77,10 +77,10 @@ Les groupements et ententes ne sont pas comptés comme clubs autonomes. Les cat�
 - [x] Quatre clubs corroborés par une source officielle régionale ; les autres restent explicitement documentés par source secondaire.
 - [x] Anciennes entrées Sportcorico et seuils génériques U13 (11-13 ans) retirés.
 - [x] Aucun seuil d'âge minimum ou maximum non vérifié imposé.
-- [ ] Tests navigateur sur la branche réussis.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Tests navigateur sur la branche réussis (PR #107, run 53013659322).
+- [x] Fusion dans `main` (PR #107, commit `82b13a452a2c42bbc667ac40be06a4b8dc8d5ea4`).
+- [x] Tests navigateur sur `main` réussis (run 53013779266).
+- [x] Déploiement GitHub Pages réussi (run 53013779240).
+- [x] Test navigateur du site réellement publié réussi (run 53013840782).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 15 validé, fusionné, déployé et vérifié sur le site publié.**
