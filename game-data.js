@@ -2613,145 +2613,153 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "La Rochelle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES La Rochelle"],
-      clubDetails: {
-        "ES La Rochelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Périgny", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Périgny"],
-      clubDetails: {
-        "FC Périgny": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Palais-sur-Mer", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Saint Palais Sport Football"],
-      clubDetails: {
-        "Saint Palais Sport Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Pons", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Pons"],
-      clubDetails: {
-        "US Pons": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Puilboreau", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Aunis Avenir FC"],
-      clubDetails: {
-        "Aunis Avenir FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Aulnay", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Aulnay de Saintonge"],
-      clubDetails: {
-        "US Aulnay de Saintonge": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saujon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Saujon"],
-      clubDetails: {
-        "US Saujon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Thénac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Thenacaise"],
-      clubDetails: {
-        "ES Thenacaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Hippolyte", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES St Hippolyte"],
-      clubDetails: {
-        "ES St Hippolyte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Agnant", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ESAB 96 FC"],
-      clubDetails: {
-        "ESAB 96 FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Doeuil-sur-le-Mignon", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Espoir Haut Vals de Saintonge"],
-      clubDetails: {
-        "Espoir Haut Vals de Saintonge": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Pierre-d'Oléron", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["Ile d'Oléron Football"],
-      clubDetails: {
-        "Ile d'Oléron Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Saint-Jean-d'Angély", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["SC St Jean d'Angély"],
-      clubDetails: {
-        "SC St Jean d'Angély": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Cabariot", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Cabariotaise"],
-      clubDetails: {
-        "AS Cabariotaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Marennes", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["US Marennaise"],
-      clubDetails: {
-        "US Marennaise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Les Gonds", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["ES Les Gonds"],
-      clubDetails: {
-        "ES Les Gonds": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Chaniers", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["AS Chaniers"],
-      clubDetails: {
-        "AS Chaniers": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Fontcouverte", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Fontcouverte"],
-      clubDetails: {
-        "FC Fontcouverte": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Tonnay-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["FC Tonnacquois"],
-      clubDetails: {
-        "FC Tonnacquois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
-      }
-    },
-    {
-      city: "Aigrefeuille-d'Aunis", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Aigrefeuille-d'Aunis", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
       clubs: ["US Aigrefeuille"],
       clubDetails: {
-        "US Aigrefeuille": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://thefootdata.com/competitions/departemental-1-u13?organisme=charente-maritime&saison=2026" }
+        "US Aigrefeuille": {"officialName":"U.S. Aigrefeuille","city":"Aigrefeuille-d'Aunis","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/us-aigrefeuille","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-aigrefeuille","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/us-aigrefeuille","source":"https://thefootdata.com/en/clubs/us-aigrefeuille","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
       }
     },
+    {
+      city: "Angoulins", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["JS Angoulins"],
+      clubDetails: {
+        "JS Angoulins": {"officialName":"J. S. Angoulins","city":"Angoulins","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/j-s-angoulins","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/j-s-angoulins","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/j-s-angoulins","source":"https://thefootdata.com/en/clubs/j-s-angoulins","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Bussac-Forêt", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["FC Sud 17"],
+      clubDetails: {
+        "FC Sud 17": {"officialName":"Football Club Sud 17","city":"Bussac-Forêt","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/football-club-sud-17","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/football-club-sud-17","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/football-club-sud-17","source":"https://thefootdata.com/en/clubs/football-club-sud-17","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Cabariot", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["AS Cabariotaise"],
+      clubDetails: {
+        "AS Cabariotaise": {"officialName":"A.S. Cabariotaise","city":"Cabariot","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027; équipes 2 en D4 et 4 en Critérium seniors à 8 ; U19, U13 et U11 également recensés.","locationSource":"https://thefootdata.com/en/clubs/as-cabariotaise","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/as-cabariotaise","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/as-cabariotaise","source":"https://thefootdata.com/en/clubs/as-cabariotaise","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Courçon", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["FC Canton de Courçon"],
+      clubDetails: {
+        "FC Canton de Courçon": {"officialName":"F. C. Du Canton De Courcon","city":"Courçon","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/f-c-du-canton-de-courcon","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/f-c-du-canton-de-courcon","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/f-c-du-canton-de-courcon","source":"https://thefootdata.com/en/clubs/f-c-du-canton-de-courcon","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Fontcouverte", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["FC Fontcouverte"],
+      clubDetails: {
+        "FC Fontcouverte": {"officialName":"Football Club De Fontcouverte","city":"Fontcouverte","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/football-club-de-fontcouverte","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/football-club-de-fontcouverte","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/football-club-de-fontcouverte","source":"https://thefootdata.com/en/clubs/football-club-de-fontcouverte","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Gémozac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["US La Gemoze"],
+      clubDetails: {
+        "US La Gemoze": {"officialName":"U.S. La Gemoze","city":"Gémozac","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/us-la-gemoze","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-la-gemoze","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/us-la-gemoze","source":"https://thefootdata.com/en/clubs/us-la-gemoze","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Lagord", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["Cap Aunis ASPTT FC"],
+      clubDetails: {
+        "Cap Aunis ASPTT FC": {"officialName":"Cap Aunis Asptt F.C.","city":"Lagord","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/cap-aunis-asptt-fc","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/cap-aunis-asptt-fc","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/cap-aunis-asptt-fc","source":"https://thefootdata.com/en/clubs/cap-aunis-asptt-fc","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "La Rochelle", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["ES La Rochelle", "Etoile Maritime FC", "AS Portugais La Rochelle"],
+      clubDetails: {
+        "ES La Rochelle": {"officialName":"Ent. S. La Rochelle","city":"La Rochelle","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 3 2026-2027; l'équipe 1 évolue en R2 et le club dispose d'équipes U13, U15, U17 et féminines.","locationSource":"https://thefootdata.com/en/clubs/ent-s-la-rochelle","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ent-s-la-rochelle","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/ent-s-la-rochelle","source":"https://thefootdata.com/en/clubs/ent-s-la-rochelle","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=14","officialCompetitionSourceType":"official"},
+        "Etoile Maritime FC": {"officialName":"Etoile Maritime F.C.","city":"La Rochelle","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027; le club dispose aussi d'une équipe première en R2.","locationSource":"https://thefootdata.com/en/clubs/etoile-maritime-fc","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/etoile-maritime-fc","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/etoile-maritime-fc","source":"https://thefootdata.com/en/clubs/etoile-maritime-fc","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"},
+        "AS Portugais La Rochelle": {"officialName":"A.S.S. Portugais La Rochelle","city":"La Rochelle","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/ass-portugais-la-rochelle","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ass-portugais-la-rochelle","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/ass-portugais-la-rochelle","source":"https://thefootdata.com/en/clubs/ass-portugais-la-rochelle","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Les Mathes", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["FC Seudre Océan"],
+      clubDetails: {
+        "FC Seudre Océan": {"officialName":"F. C. Seudre Ocean","city":"Les Mathes","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/f-c-seudre-ocean","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/f-c-seudre-ocean","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/f-c-seudre-ocean","source":"https://thefootdata.com/en/clubs/f-c-seudre-ocean","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Matha", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["Avenir de Matha"],
+      clubDetails: {
+        "Avenir de Matha": {"officialName":"Av. De Matha","city":"Matha","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/av-de-matha","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/av-de-matha","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/av-de-matha","source":"https://thefootdata.com/en/clubs/av-de-matha","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Pons", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["US Pons"],
+      clubDetails: {
+        "US Pons": {"officialName":"U.S. Pons","city":"Pons","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/us-pons","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-pons","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/us-pons","source":"https://thefootdata.com/en/clubs/us-pons","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Saint-Jean-de-Liversay", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["FC Nord 17"],
+      clubDetails: {
+        "FC Nord 17": {"officialName":"Football Club Nord 17","city":"Saint-Jean-de-Liversay","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/football-club-nord-17","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/football-club-nord-17","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/football-club-nord-17","source":"https://thefootdata.com/en/clubs/football-club-nord-17","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Saint-Pierre-d'Oléron", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["Ile d'Oléron Football"],
+      clubDetails: {
+        "Ile d'Oléron Football": {"officialName":"Ile D'Oléron Football","city":"Saint-Pierre-d'Oléron","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/ile-doleron-football","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ile-doleron-football","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/ile-doleron-football","source":"https://thefootdata.com/en/clubs/ile-doleron-football","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Saujon", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["US Saujon"],
+      clubDetails: {
+        "US Saujon": {"officialName":"U.S. Saujon","city":"Saujon","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/us-saujon","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-saujon","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/us-saujon","source":"https://thefootdata.com/en/clubs/us-saujon","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Surgères", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["Canton Aunis FC"],
+      clubDetails: {
+        "Canton Aunis FC": {"officialName":"Canton Aunis F. C.","city":"Surgères","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/canton-aunis-f-c","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/canton-aunis-f-c","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/canton-aunis-f-c","source":"https://thefootdata.com/en/clubs/canton-aunis-f-c","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Tonnay-Boutonne", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["Aviron Boutonnais"],
+      clubDetails: {
+        "Aviron Boutonnais": {"officialName":"Aviron Boutonnais","city":"Tonnay-Boutonne","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 2 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/aviron-boutonnais","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/aviron-boutonnais","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/aviron-boutonnais","source":"https://thefootdata.com/en/clubs/aviron-boutonnais","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Trizay", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "17", clubsPrecision: "city",
+      clubs: ["CS Trizay"],
+      clubDetails: {
+        "CS Trizay": {"officialName":"C.S. Trizay","city":"Trizay","districtGroup":"District de la Charente-Maritime","activity2026_27":"Équipe senior engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/cs-trizay","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/cs-trizay","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/charente-maritime","clubProfileSource":"https://thefootdata.com/en/clubs/cs-trizay","source":"https://thefootdata.com/en/clubs/cs-trizay","sourceType":"secondary","officialCompetitionSource":"https://foot17.fff.fr/wp-content/uploads/sites/28/bsk-pdf-manager/761f0faad71337f4e4a662ace9d9aef2.pdf#page=13","officialCompetitionSourceType":"official"}
+      }
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {
       city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
       clubs: ["Bourges FC", "Bourges Gazélec S.", "Bourges Portugais AS", "ASIE du Cher", "ES du Moulon", "ES Justices"],
