@@ -2,7 +2,7 @@
 
 **État : audit sur branche ; validation finale après tests, fusion et publication.**
 
-**Périmètre :** 20 associations de football distinctes dans 19 communes du département 26. Deux associations indépendantes sont implantées à Montélimar : U. Montilienne S. et Football Club Montelimar. Elles sont comptées séparément. Les équipes réserves d'une association ne sont pas comptées comme des clubs supplémentaires.
+**Périmètre :** 20 associations de football distinctes dans 19 communes du département 26. Deux associations indépendantes sont implantées à Montélimar : U. Montilienne S. (affiliation FFF 500355) et Football Club Montelimar (affiliation FFF 528941). Elles sont comptées séparément. Les équipes réserves d'une association ne sont pas comptées comme des clubs supplémentaires.
 
 ## Méthode et preuves
 
@@ -11,7 +11,7 @@ La sélection est fondée sur les groupes seniors masculins D1, D2 et D3 du Dist
 Sources officielles :
 - District Drôme-Ardèche, [composition des poules seniors garçons D1 à D3, saison 2026-2027](https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/).
 - District Drôme-Ardèche, [engagements équipes seniors 2026-2027](https://drome-ardeche.fff.fr/simple/engagements-equipes-saison-2026-2027/).
-- Ligue Auvergne-Rhône-Alpes, [composition des poules régionales 2026-2027](https://laurafoot.fff.fr/simple/composition-des-poules-saison-2026-2027/). Cette source recoupe notamment les équipes premières de l'Am.S. Donatienne et du Football Club Montelimar en R3.
+- Ligue Auvergne-Rhône-Alpes, [composition des poules régionales 2026-2027](https://laurafoot.fff.fr/simple/composition-des-poules-saison-2026-2027/) et [annexe PDF mise à jour le 17 juillet 2026](https://laurafoot.fff.fr/wp-content/uploads/sites/10/2026/07/Annonce-composition-des-championnats-26-27-MAJ-17-juillet-2026-v3.pdf). Cette annexe confirme notamment l'Am.S. Donatienne et le Football Club Montelimar en R3.
 
 Référentiels secondaires :
 - TheFootData, [District Drôme-Ardèche : 171 clubs recensés, 154 engagés cette saison ou la précédente](https://thefootdata.com/en/districts/drome-ardeche).
