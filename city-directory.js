@@ -2766,7 +2766,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Saint-Geniez-d'Olt",
+      "city": "Saint-Geniez-d'Olt-et-d'Aubrac",
       "region": "Aveyron",
       "country": "France"
     },
