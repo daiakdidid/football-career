@@ -1,6 +1,6 @@
 # Département 01 — Ain : audit des catégories jeunes 2026-2027
 
-**État : audit en cours — non validé pour publication.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
 **Périmètre :** les 20 clubs actuellement référencés dans `game-data.js` pour le département 01.
 
 ## Règles de preuve
@@ -436,4 +436,8 @@ La règle de conception du jeu est simplifiée et remplace les anciennes exigenc
 
 En conséquence, les anciennes sections ci-dessus qui présentent le rapprochement exhaustif de chaque catégorie comme une condition obligatoire de validation sont historiques et ne constituent plus des critères bloquants. Le contrôle départemental porte désormais sur l'identité, la réalité, la localisation et la pertinence footballistique des 20 clubs, puis sur le fonctionnement réel des choix et transferts dans le jeu.
 
-**Statut :** méthode mise à jour dans la branche de travail. Le département 01 n'est pas déclaré validé tant que les tests de la version actuelle ne sont pas concluants.
+**Finalisation technique :** les 20 lieux portent `departmentNumber: "01"`, et les 20 communes sont présentes dans `city-directory.js`. Le test navigateur vérifie 20 clubs distincts dans 20 communes, leur rattachement au département, les sources de localisation et l'absence de verrouillage par des preuves de catégories manquantes.
+
+**Validation finale :** PR #113 fusionnée (commit `9ad29ee55b04abb2788b0fc3ed2f63e3738b2bdd`). Test de branche réussi (run 53016169907). Test `main` réussi (run 53020909016). Déploiement GitHub Pages réussi (run 53020909015). Test du site publié réussi (run 53020959516).
+
+**Statut final : département 01 validé, fusionné, déployé et vérifié sur le site publié.**
