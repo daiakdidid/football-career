@@ -4136,7 +4136,7 @@ window.FOOTBALL_GAME_DATA = {
           competitionLabel: "Cavigal Nice S.",
           districtGroup: "District de la Côte d'Azur — pré-engagement U13 2026-2027",
           proposedCompetitionEvidence: { U13: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf" },
-          locationSource: "https://sports.nice.fr/club/cavigal-nice-sports-football/",
+          locationSource: "https://associations.nicecotedazur.org/organizations/cavigal-nice-sports-football",
           locationSourceType: "municipal-official",
           minAge: 5,
           maxAge: 19,
