@@ -236,7 +236,7 @@ const { chromium } = require("playwright");
 
     const lowerNationalTierCoverage = await page.evaluate(() => {
       const expected = {
-        France: { "National 1": 48, "National 2": 111 },
+        France: { "National 1": 48, "National 2": 111, "Régional 1 Méditerranée": 14 },
         Allemagne: { "Regionalliga": 91 },
         Italie: { "Serie D": 162 },
         Espagne: { "Segunda Federación": 90 },
@@ -272,6 +272,25 @@ const { chromium } = require("playwright");
       }
       return actual;
     });
+    const mediterraneanReserveDistinction = await page.evaluate(() => ({
+      cagnes: getSeniorCompetitionLabel({ name:"A.S. Cagnes Le Cros F.", country:"France" }),
+      marignane: getSeniorCompetitionLabel({ name:"Marignane Gignac Côte Bleue F.C.", country:"France" }),
+      asCannesFirst: getSeniorCompetitionLabel({ name:"AS Cannes", country:"France" }),
+      asCannesReserve: getSeniorCompetitionLabel({ name:"AS Cannes 2", country:"France" }),
+      monacoFirst: getSeniorCompetitionLabel({ name:"AS Monaco", country:"France" }),
+      monacoReserve: getSeniorCompetitionLabel({ name:"AS Monaco F.C. 2", country:"France" }),
+      paysGrasseReserve: getSeniorCompetitionLabel({ name:"R.C. Pays de Grasse 2", country:"France" })
+    }));
+    if (mediterraneanReserveDistinction.cagnes !== "Régional 1 Méditerranée" ||
+        mediterraneanReserveDistinction.marignane !== "Régional 1 Méditerranée" ||
+        mediterraneanReserveDistinction.asCannesFirst !== "Ligue 3" ||
+        mediterraneanReserveDistinction.asCannesReserve !== "Régional 1 Méditerranée" ||
+        mediterraneanReserveDistinction.monacoFirst !== "Ligue 1" ||
+        mediterraneanReserveDistinction.monacoReserve !== "Régional 1 Méditerranée" ||
+        mediterraneanReserveDistinction.paysGrasseReserve !== "Régional 1 Méditerranée") {
+      throw new Error("Les équipes réserves de Méditerranée ne doivent jamais écraser le niveau de l'équipe première : " + JSON.stringify(mediterraneanReserveDistinction));
+    }
+
     const completeLeagueDirectoryCoverage = await page.evaluate(() => {
       const countries = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"];
       const coverage = {};
