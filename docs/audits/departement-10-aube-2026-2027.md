@@ -20,7 +20,7 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 | 3 | Romilly Champagne FC | Romilly-sur-Seine | U13 D2 |
 | 4 | FC Nogentais | Nogent-sur-Seine | U13 D1 |
 | 5 | Bar-sur-Aube FC | Bar-sur-Aube | U13 D3 ; activité senior |
-| 6 | Barrissoyes Champagne | Bar-sur-Seine | U13 D1/D3 ; entente/groupement identifié |
+| 6 | Riviere de Corps FC | La Rivière-de-Corps | U13 D3, poule D ; club distinct engagé en 2026-2027 |
 | 7 | Rosières OM | Rosières-près-Troyes | U13 D1/D2/D3 |
 | 8 | JS Saint-Julien FC | Saint-Julien-les-Villas | U13 D1/D2 |
 | 9 | FC Saint-Méziéry | Saint-Méziéry | U13 D1/D2 |
@@ -41,8 +41,8 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 1. **District Aube de Football — Procès-verbal de la Commission des compétitions n°5, 23 septembre 2026, saison 2026-2027**  
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf)  
    - Pages 1 à 3 : rencontres, décisions et activité des clubs ; le document cite notamment les équipes seniors et jeunes, les forfaits, les réserves et les ententes.
-   - Page 5 : composition officielle des poules U13 D1, U13 D2 et U13 D3, ainsi que des poules U15. Cette annexe confirme notamment ESTAC, Sainte-Savine, Romilly Champagne, FC Nogentais, Barrissoyes Champagne, Rosières OM, JS Saint-Julien, FC Saint-Méziéry, Étoile de Lusigny, AS Pont-Sainte-Marie, Ervy FC, RCSC, Saint-André Football, FC Bréviandes, Torvilliers et Essor SC du Melda.
-   - Les libellés de compétition sont conservés sans assimiler automatiquement une entente à un club autonome.
+   - Page 5 : composition officielle des poules U13 D1, U13 D2 et U13 D3, ainsi que des poules U15. Cette annexe confirme notamment ESTAC, Sainte-Savine, Romilly Champagne, FC Nogentais, Riviere de Corps FC (U13 D3 poule D), Rosières OM, JS Saint-Julien, FC Saint-Méziéry, Étoile de Lusigny, AS Pont-Sainte-Marie, Ervy FC, RCSC, Saint-André Football, FC Bréviandes, Torvilliers et Essor SC du Melda.
+   - Les libellés de compétition sont conservés sans assimiler automatiquement une entente à un club autonome. Barrissoyes Champagne, identifié comme une entente/groupement, est remplacé dans le noyau des 20 par Riviere de Corps FC, club distinct inscrit en U13 D3 poule D.
 
 2. **District Aube de Football — Championnats seniors 2026-2027, Départemental 1**  
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf)  
@@ -53,15 +53,15 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
    [Poule B](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf#page=2)  
    Confirme l'activité senior de clubs comme AS Payns, FC Bucey, FC Charmont, AS de Droupt-Saint-Basle, Essor SC du Melda, USCN Nogentaise, Sainte-Savine, FC Saint-Méziéry, Villenauxe, Baroville-Fontaine, Étoile de Lusigny et Riceys Sport.
 
-4. **District Aube de Football — Répertoire des clubs**  
+4. **Riviere de Corps FC — fiche de club 2026-2027**  \n   [Fiche SportCorico](https://www.sportcorico.com/clubs/rivieres-de-corps-football-club)  \n   Confirme l'existence du club, sa commune de référence (La Rivière-de-Corps), son affiliation au District Aube et son équipe U13 engagée en D3 pour la saison 2026-2027.\n\n5. **District Aube de Football — Répertoire des clubs**  
    [Répertoire secondaire des clubs et communes](https://www.sportcorico.com/clubs-par-region/football/grand-est/aube)  
    Utilisé comme contrôle secondaire des dénominations et communes de référence. Il ne remplace pas les documents officiels du District pour l'activité compétitive.
 
-5. **District Aube de Football — Procès-verbal n°7, 22 octobre 2026**  
+6. **District Aube de Football — Procès-verbal n°7, 22 octobre 2026**  
    [PDF officiel](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/69d1d226fc9e8a413902cf092d48f849.pdf)  
    Confirme notamment l'activité de clubs en D1, D2, D3, U15 et U15 à 8 pendant la saison, dont FC Traînel, FC Bréviandes, FC Nogentais, Sainte-Savine, US Vendeuvre-Dienville, FC Saint-Méziéry, ESTAC et l'entente PSM/Creney.
 
-6. **District Aube — engagements jeunes 2026-2027**  
+7. **District Aube — engagements jeunes 2026-2027**  
    [Publication officielle du 14 août 2026](https://district-aube.fff.fr/simple/engagements-saison-2025-2026/)  
    Confirme l'ouverture des engagements U13, U15, U15 à 8, U17 et U18 pour la saison.
 
@@ -71,7 +71,7 @@ Les catégories jeunes constituent des informations documentaires et ne bloquent
 - Les preuves U13/U15/seniors sont conservées comme informations d'activité ; elles ne sont pas utilisées comme limites d'âge automatiques.
 - FC Creney reste distinct de l'entente PSM/Creney : seule l'activité du parcours commun est indiquée.
 - RCS Chapelaine est rapproché du libellé RCSC figurant dans le calendrier ; ce rapprochement est explicité et ne doit pas créer un club supplémentaire.
-- Les 20 communes de référence sont ajoutées au répertoire géographique sous la région Aube.
+- Les 20 communes de référence sont ajoutées au répertoire géographique sous la région Aube. L'entente Barrissoyes Champagne n'est pas comptée comme club autonome ; elle est remplacée par Riviere de Corps FC.
 - Les transferts doivent tenir compte des distances, du niveau, de l'âge, des performances et des possibilités d'accueil réelles.
 
 ## Contrôles à effectuer avant validation
