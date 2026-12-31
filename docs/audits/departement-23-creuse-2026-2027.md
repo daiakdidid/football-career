@@ -42,7 +42,7 @@ Sources :
 | 15 | Mérinchal USS | Mérinchal | Seniors D1 |
 | 16 | SC Sardentais | Sardent | Seniors D2, poule B |
 | 17 | ES Saint-Silvain-Montaigut | Saint-Silvain-Montaigut | Seniors D2, poule B |
-| 18 | AS Saint-Sébastien-Azérables | Saint-Sébastien | Seniors D2, poule A |
+| 18 | St-Sébastien-Azérables | Saint-Sébastien | Seniors D2, poule A |
 | 19 | US Saint-Fiel | Saint-Fiel | Seniors D2, poule A |
 | 20 | US Versillacoise | Saint-Agnant-de-Versillat | Seniors D1 |
 
