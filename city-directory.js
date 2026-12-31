@@ -4302,6 +4302,101 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Cloyes-les-Trois-Rivières",
       "region": "Eure-et-Loir",
       "country": "France"
+    },
+    {
+      "city": "Ormes",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Dampierre-en-Burly",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Jean-de-Braye",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Semoy",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Jargeau",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Châlette-sur-Loing",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Olivet",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Fay-aux-Loges",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Pithiviers",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Cléry-Saint-André",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Bonny-sur-Loire",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Sully-sur-Loire",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Baule",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Sandillon",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Huisseau-sur-Mauves",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Ferrières-en-Gâtinais",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Denis-en-Val",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Sermaises",
+      "region": "Loiret",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Cyr-en-Val",
+      "region": "Loiret",
+      "country": "France"
     }
   ],
   "Angleterre": [
