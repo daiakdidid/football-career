@@ -51,7 +51,11 @@ const { chromium } = require("playwright");
         ?.clubDetails?.["Essor Bresse Saône"];
       const ainLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Saint-Maurice-de-Beynost");
       const belleLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Belley");
+      const miserieuxLocation = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Misérieux");
+      const miserieuxClub = getStartClubOptions(miserieuxLocation, 5)
+        .find(item => item.name === "AS Misérieux Trévoux");
       return {
+        miserieuxClubCity: miserieuxClub?.city,
         startChoices: {
           ainU6: getStartClubOptions(ainLocation, 5).map(item => item.name),
           ainU14: getStartClubOptions(ainLocation, 13).map(item => item.name),
@@ -68,7 +72,8 @@ const { chromium } = require("playwright");
         essorU6: isClubEligibleAtAge(essor, 5)
       };
     });
-    if (ainAgeEligibility.startChoices.ainU6.join(",") !== "Ain Sud" ||
+    if (ainAgeEligibility.miserieuxClubCity !== "Trévoux" ||
+        ainAgeEligibility.startChoices.ainU6.join(",") !== "Ain Sud" ||
         ainAgeEligibility.startChoices.ainU14.join(",") !== "" ||
         ainAgeEligibility.startChoices.belleU14.join(",") !== "CS Belley" ||
         ainAgeEligibility.startChoices.belleU16.join(",") !== "CS Belley" ||
