@@ -795,7 +795,13 @@ const { chromium } = require("playwright");
       const expectedCities = ["Villefranche-de-Rouergue","Millau","Onet-le-Château","Onet-le-Château","Luc-la-Primaube","Le Monastère","Druelle-Balsac","Aubin","Villeneuve","Olemps","Saint-Geniez-d'Olt-et-d'Aubrac","Aguessac","Saint-Affrique","Rodez","La Fouillade","Naucelle","Belmont-sur-Rance","Sévérac-d'Aveyron","Savignac","Saint-Parthem"];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
+      const aveyronU13Source = "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf";
       const aveyronDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aveyron");
+      const staleLegacyRecords = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.region === "Occitanie" && location.country === "France" &&
+        location.departmentNumber !== "12" &&
+        (location.clubs || []).some(name => location.clubDetails?.[name]?.source === aveyronU13Source)
+      ).map(location => location.city);
       const missingCityDirectory = [...new Set(expectedCities)].filter(city =>
         !aveyronDirectoryEntries.some(entry => entry.city === city)
       );
@@ -828,6 +834,7 @@ const { chromium } = require("playwright");
           !club.details.source
         ).map(club => club.name),
         missingCityDirectory,
+        staleLegacyRecords,
         cityDirectoryAveyronCount: aveyronDirectoryEntries.length,
         uniqueCityDirectoryAveyron: new Set(aveyronDirectoryEntries.map(entry => entry.city)).size,
         excludedGroupements: clubs.some(club => [
@@ -853,6 +860,7 @@ const { chromium } = require("playwright");
         aveyronTwentyClubCoverage.wrongCity.length ||
         aveyronTwentyClubCoverage.missingEvidence.length ||
         aveyronTwentyClubCoverage.missingCityDirectory.length ||
+        aveyronTwentyClubCoverage.staleLegacyRecords.length ||
         aveyronTwentyClubCoverage.cityDirectoryAveyronCount !== 19 ||
         aveyronTwentyClubCoverage.uniqueCityDirectoryAveyron !== 19 ||
         aveyronTwentyClubCoverage.excludedGroupements ||
