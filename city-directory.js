@@ -3904,8 +3904,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Exideuil-sur-Vienne",
       "region": "Charente",
       "country": "France"
-    }
-
+    },
     {
       "city": "Bussac-Forêt",
       "region": "Charente-Maritime",
