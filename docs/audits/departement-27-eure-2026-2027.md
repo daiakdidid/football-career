@@ -4,15 +4,15 @@
 
 ## Périmètre et méthode
 
-Le vivier final comprend **20 associations distinctes dans 20 communes de l'Eure**, avec des équipes seniors de niveaux régionaux R1 à R3 et départementaux D1 à D4. La sélection conserve les cinq clubs déjà présents dans les données du jeu (Pacy-Ménilles, CA Pont-Audemer, FC Val-de-Reuil, FC du Roumois Nord et FC Seine-Eure) et élargit la couverture sportive au-delà du premier vivier provisoire D1-D2.
+Le vivier final comprend **20 associations distinctes dans 19 communes de l'Eure**. Deux associations distinctes sont implantées à Évreux : Évreux FC 27 et ESJM. Le panel couvre les niveaux régionaux R1 à R3, les divisions départementales D1 à D4 et, pour ESJM, le Critérium du Matin ainsi que des équipes jeunes documentées.
 
-Les équipes réserves d'un même club ne sont jamais comptées comme des associations supplémentaires. Les divisions ci-dessous indiquent les équipes seniors recensées pour la saison 2026-2027 ; elles ne constituent pas une promesse de temps de jeu ni une garantie de progression.
+La sélection conserve les six clubs déjà présents dans les données du jeu : ESJM, Pacy-Ménilles RC, CA Pont-Audemer, FC Val-de-Reuil, FC du Roumois Nord et FC Seine-Eure. Les équipes réserves d'un même club ne sont jamais comptées comme des associations supplémentaires.
 
 ## Sources et niveau de preuve
 
 ### Sources institutionnelles
 - District de l'Eure, [portail officiel des compétitions](https://eure.fff.fr/competitions/), qui renvoie vers la plateforme FFF des épreuves.
-- District de l'Eure, [calendrier général officiel 2026-2027, version 5 du 21 novembre 2026](https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf). Le document confirme notamment le calendrier des championnats seniors et les compétitions régionales R1/R2/R3 ; il ne constitue pas, à lui seul, une liste exhaustive des équipes engagées.
+- District de l'Eure, [calendrier général officiel 2026-2027, version 5 du 21 novembre 2026](https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf). Le document confirme notamment le calendrier des championnats seniors, les compétitions régionales R1/R2/R3 et la Coupe du Matin ; il ne constitue pas, à lui seul, une liste exhaustive des équipes engagées.
 - District de l'Eure, [calendriers seniors et vétérans](https://eure.fff.fr/simple/calendriers-seniors-et-veterans/), publication du 7 août 2026.
 - Ligue de Football de Normandie, [calendrier général régional 2026-2027](https://normandie.fff.fr/simple/page/13/).
 - Ligue de Football de Normandie, [actualités et groupes R1 2026-2027](https://normandie.fff.fr/simple/page/8/).
@@ -28,24 +28,24 @@ Les équipes réserves d'un même club ne sont jamais comptées comme des associ
 
 ## Les 20 clubs retenus
 
-| # | Club affiché dans le jeu | Commune de référence | Activité senior 2026-2027 | Affiliation FFF | Fiche individuelle |
+| # | Club affiché dans le jeu | Commune de référence | Activité senior / jeunes 2026-2027 | Affiliation FFF | Fiche individuelle |
 |---:|---|---|---|---:|---|
 | 1 | EVREUX FC 27 | Évreux | R1 / R3 | 554350 | [Fiche](https://thefootdata.com/en/clubs/evreux-football-club-27) |
-| 2 | PACY MENILLES RC | Ménilles | R1 / R2 / D3 | 563925 | [Fiche](https://thefootdata.com/en/clubs/pacy-menilles-racing-club) |
-| 3 | SPN VERNON | Vernon | R2 / D2 / D4 | 500362 | [Fiche](https://thefootdata.com/en/clubs/st-de-porte-normande-vernon) |
-| 4 | CA PONT-AUDEMER | Pont-Audemer | R3 / D3 | 500244 | [Fiche](https://thefootdata.com/en/clubs/cerc-a-pont-audemer) |
-| 5 | FC GISORS VEXIN NORMAND 27 | Gisors | R2 / R3 / D2 / D4 | 580568 | [Fiche](https://thefootdata.com/en/clubs/f-c-gisors-vexin-normand-27) |
-| 6 | FC SERQUIGNY NASSANDRES | Serquigny | R1 / R3 / D3 | 550888 | [Fiche](https://thefootdata.com/en/clubs/fc-serquigny-nassandres) |
-| 7 | SC THIBERVILLE | Thiberville | D1 / D3 | 501413 | [Fiche](https://thefootdata.com/en/clubs/sc-thiberville) |
-| 8 | FC VAL DE REUIL | Val-de-Reuil | R2 / D1 | 515201 | [Fiche](https://thefootdata.com/en/clubs/f-c-val-de-reuil) |
-| 9 | ST MARCEL F. | Saint-Marcel | R1 / D1 / D3 | 521578 | [Fiche](https://thefootdata.com/en/clubs/st-marcel-f) |
-| 10 | US CONCHOISE | Conches-en-Ouche | R2 / D1 | 513378 | [Fiche](https://thefootdata.com/en/clubs/us-conchoise) |
-| 11 | FC DU PAYS DU NEUBOURG | Le Neubourg | D1 / D2 | 560149 | [Fiche](https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg) |
-| 12 | FC DU ROUMOIS NORD | Bourg-Achard | D3 | 553136 | [Fiche](https://thefootdata.com/en/clubs/f-c-du-roumois-nord) |
-| 13 | FC VAL DE RISLE | Montfort-sur-Risle | D1 / D3 / D4 | 549396 | [Fiche](https://thefootdata.com/en/clubs/fc-val-de-risle) |
-| 14 | US RUGLES LYRE | Rugles | D1 / D4 | 582628 | [Fiche](https://thefootdata.com/en/clubs/u-s-rugles-lyre) |
-| 15 | LA CROIX VALLEE EURE F. | Clef-Vallée-d'Eure | D1 / D3 | 501726 | [Fiche](https://thefootdata.com/en/clubs/la-croix-vallee-eure-f) |
-| 16 | FC EURE MADRIE SEINE | Le Val d'Hazey | D2 | 552519 | [Fiche](https://thefootdata.com/en/clubs/fc-eure-madrie-seine) |
+| 2 | ESJM | Évreux | Critérium du Matin / Coupe du Matin ; U13 D3/D4, U15 D2, U19 D3 | 532685 | [Fiche](https://thefootdata.com/en/clubs/esjm) |
+| 3 | PACY MENILLES RC | Ménilles | R1 / R2 / D3 | 563925 | [Fiche](https://thefootdata.com/en/clubs/pacy-menilles-racing-club) |
+| 4 | SPN VERNON | Vernon | R2 / D2 / D4 | 500362 | [Fiche](https://thefootdata.com/en/clubs/st-de-porte-normande-vernon) |
+| 5 | CA PONT-AUDEMER | Pont-Audemer | R3 / D3 | 500244 | [Fiche](https://thefootdata.com/en/clubs/cerc-a-pont-audemer) |
+| 6 | FC GISORS VEXIN NORMAND 27 | Gisors | R2 / R3 / D2 / D4 | 580568 | [Fiche](https://thefootdata.com/en/clubs/f-c-gisors-vexin-normand-27) |
+| 7 | FC SERQUIGNY NASSANDRES | Serquigny | R1 / R3 / D3 | 550888 | [Fiche](https://thefootdata.com/en/clubs/fc-serquigny-nassandres) |
+| 8 | SC THIBERVILLE | Thiberville | D1 / D3 | 501413 | [Fiche](https://thefootdata.com/en/clubs/sc-thiberville) |
+| 9 | FC VAL DE REUIL | Val-de-Reuil | R2 / D1 | 515201 | [Fiche](https://thefootdata.com/en/clubs/f-c-val-de-reuil) |
+| 10 | ST MARCEL F. | Saint-Marcel | R1 / D1 / D3 | 521578 | [Fiche](https://thefootdata.com/en/clubs/st-marcel-f) |
+| 11 | US CONCHOISE | Conches-en-Ouche | R2 / D1 | 513378 | [Fiche](https://thefootdata.com/en/clubs/us-conchoise) |
+| 12 | FC DU PAYS DU NEUBOURG | Le Neubourg | D1 / D2 | 560149 | [Fiche](https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg) |
+| 13 | FC DU ROUMOIS NORD | Bourg-Achard | D3 | 553136 | [Fiche](https://thefootdata.com/en/clubs/f-c-du-roumois-nord) |
+| 14 | FC VAL DE RISLE | Montfort-sur-Risle | D1 / D3 / D4 | 549396 | [Fiche](https://thefootdata.com/en/clubs/fc-val-de-risle) |
+| 15 | US RUGLES LYRE | Rugles | D1 / D4 | 582628 | [Fiche](https://thefootdata.com/en/clubs/u-s-rugles-lyre) |
+| 16 | LA CROIX VALLEE EURE F. | Clef-Vallée-d'Eure | D1 / D3 | 501726 | [Fiche](https://thefootdata.com/en/clubs/la-croix-vallee-eure-f) |
 | 17 | FC EZY S/EURE | Ézy-sur-Eure | D2 / D4 | 549775 | [Fiche](https://thefootdata.com/en/clubs/fc-ezy-s-eure) |
 | 18 | US CORMEILLES-LIEUREY | Cormeilles | D2 / D3 | 550717 | [Fiche](https://thefootdata.com/en/clubs/us-cormeilles-lieurey) |
 | 19 | AS ROUTOT | Éturqueraye | D2 / D4 | 501565 | [Fiche](https://thefootdata.com/en/clubs/am-s-routot) |
@@ -54,26 +54,29 @@ Les équipes réserves d'un même club ne sont jamais comptées comme des associ
 ## Contrôles géographiques et de cohérence
 
 - Les 20 clubs disposent de 20 numéros d'affiliation distincts et de fiches individuelles séparées.
-- Les 20 clubs sont rattachés au District de l'Eure et implantés dans 20 communes distinctes du département 27.
+- Les 20 clubs sont rattachés au District de l'Eure et implantés dans 19 communes distinctes ; Évreux compte deux associations autonomes.
+- ESJM est une association distincte d'Évreux FC 27 (affiliations respectives 532685 et 554350). Sa fiche 2026-2027 documente une équipe senior en Critérium du Matin/Coupe du Matin et des équipes U13, U15 et U19. Elle n'est pas artificiellement assimilée à un club de D1-D5.
 - Le profil de La Croix Vallée Eure F. affiche encore le village historique « La Croix St Leufroy ». Le jeu utilise la commune administrative actuelle Clef-Vallée-d'Eure, créée le 1er janvier 2016 (INSEE 27191), et non le nom de l'ancienne commune déléguée.
 - Pacy-Ménilles RC est situé à Ménilles selon sa fiche de club, et non dans la commune de Pacy-sur-Eure.
 - AS Routot est localisé à Éturqueraye sur sa fiche de club ; le nom du club ne doit pas être pris pour la commune de siège.
-- Les cinq entrées déjà présentes dans le jeu (Bourg-Achard, Louviers, Ménilles, Pont-Audemer et Val-de-Reuil) sont enrichies au lieu d'être dupliquées.
-- Le premier vivier provisoire exclusivement D1-D2 a été rééquilibré pour inclure des clubs de R1 à D4 et conserver les cinq entrées existantes. L'US Louviers, distincte du FC Seine-Eure, n'est pas retenue dans les 20 afin de conserver 20 communes différentes ; son exclusion du vivier n'est pas une affirmation d'inactivité.
+- Les six entrées déjà présentes dans le jeu (ESJM, Bourg-Achard, Louviers, Ménilles, Pont-Audemer et Val-de-Reuil) sont enrichies au lieu d'être dupliquées.
+- Le premier vivier provisoire exclusivement D1-D2 a été rééquilibré pour inclure des clubs de R1 à D4 et préserver les six entrées existantes.
+- FC Eure Madrie Seine et US Louviers sont des clubs réels, mais ne sont pas retenus dans les 20 places de ce vivier ; leur non-sélection ne signifie pas qu'ils sont inactifs.
 - Les équipes réserves ne sont pas comptées comme clubs distincts.
-- Aucune borne d'âge U13 générique n'est ajoutée. Les divisions seniors ne prouvent pas à elles seules l'existence de toutes les catégories jeunes, notamment U6/U7 ; aucune disponibilité d'accueil à 5 ans n'est inventée.
+- Aucune borne d'âge U13 générique n'est ajoutée. Les catégories U13/U15/U19 d'ESJM sont documentées, mais elles ne prouvent pas à elles seules une section U6/U7 ; aucune disponibilité d'accueil à 5 ans n'est inventée.
 
 ## Contrôles de validation
 
 - [x] 20 associations distinctes retenues.
-- [x] 20 communes distinctes dans le département 27.
+- [x] 19 communes distinctes dans le département 27.
 - [x] 20 numéros d'affiliation distincts.
-- [x] Les cinq entrées déjà présentes dans le jeu sont conservées et enrichies.
+- [x] Les six entrées déjà présentes dans le jeu sont conservées et enrichies.
 - [x] Les divisions seniors 2026-2027 sont recoupées avec les fiches de saison individuelles.
 - [x] Les confirmations institutionnelles directes sont identifiées comme partielles ; les sources secondaires restent explicitement qualifiées.
 - [x] Commune actuelle de La Croix Vallée Eure F. corrigée vers Clef-Vallée-d'Eure à partir de l'INSEE et du site municipal.
-- [x] Suppression des bornes d'âge U13 génériques non justifiées sur les cinq entrées reprises.
-- [x] 14 communes ajoutées au répertoire géographique français.
+- [x] ESJM conservé comme association distincte, avec sa pratique senior de critérium et ses catégories jeunes vérifiées.
+- [x] Suppression des bornes d'âge U13 génériques non justifiées sur les entrées reprises.
+- [x] 13 communes ajoutées au répertoire géographique français.
 - [ ] Test navigateur sur la branche réussi.
 - [ ] Fusion dans `main`.
 - [ ] Tests navigateur sur `main` réussis.
