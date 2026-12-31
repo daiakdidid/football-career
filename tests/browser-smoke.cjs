@@ -68,6 +68,7 @@ const { chromium } = require("playwright");
         u20: [isClubEligibleAtAge(u20, 17), isClubEligibleAtAge(u20, 18), isClubEligibleAtAge(u20, 19), isClubEligibleAtAge(u20, 20)],
         u20Maximum: getClubMaximumAge({ maxAge:18, competitionEvidence:{ U20:"source" } }, 18),
         secondaryU20Maximum: getClubMaximumAge({ maxAge:18, secondaryCompetitionEvidence:{ U20:"source" } }, 18),
+        secondaryU19Maximum: getClubMaximumAge({ maxAge:13, secondaryCompetitionEvidence:{ U19:"source" } }, 18),
         nonU20Maximum: getClubMaximumAge({ maxAge:18, competitionEvidence:{ U17:"source" } }, 18),
         legacy: [isClubEligibleAtAge(legacy, 5), isClubEligibleAtAge(legacy, 12)],
         essorU6: isClubEligibleAtAge(essor, 5)
@@ -85,7 +86,7 @@ const { chromium } = require("playwright");
         ainAgeEligibility.u15.join(",") !== "true,true,false" ||
         ainAgeEligibility.u17.join(",") !== "true,true,false" ||
         ainAgeEligibility.u20.join(",") !== "true,true,true,true" ||
-        ainAgeEligibility.u20Maximum !== 19 || ainAgeEligibility.secondaryU20Maximum !== 19 || ainAgeEligibility.nonU20Maximum !== 18 ||
+        ainAgeEligibility.u20Maximum !== 19 || ainAgeEligibility.secondaryU20Maximum !== 19 || ainAgeEligibility.secondaryU19Maximum !== 18 || ainAgeEligibility.nonU20Maximum !== 18 ||
         ainAgeEligibility.legacy.join(",") !== "," ||
         ainAgeEligibility.essorU6 !== false) {
       throw new Error("L'éligibilité doit suivre les catégories FFF et les preuves propres à chaque club : " + JSON.stringify(ainAgeEligibility));
