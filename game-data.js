@@ -1555,7 +1555,7 @@ window.FOOTBALL_GAME_DATA = {
           city: "Sébazac-Concourès",
           officialName: "Fc Comtal",
           affiliationNumber: "564342",
-          activity2026_27: "Seniors 2 équipes · U15/U17/U18/U19 2026-2027 ; pas d'U13 actuel confirmé",
+          activity2026_27: "Seniors D4 · U15/U17/U18/U19 2026-2027 ; pas d'U13 actuel confirmé",
           youthCompetition: "U15, U17, U18 et U19 ; pas d'U13 actuel confirmé", U17, U18 et U19 ; pas d'U13 actuel confirmé",
           locationSource: "https://thefootdata.com/en/clubs/fc-comtal",
           locationSourceType: "secondary-fff-club-register",
