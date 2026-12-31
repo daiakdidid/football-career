@@ -3643,9 +3643,9 @@ window.FOOTBALL_GAME_DATA = {
     },
     {
       city: "Saint-Sébastien", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "23", clubsPrecision: "city",
-      clubs: ["AS Saint-Sébastien-Azérables"],
+      clubs: ["St-Sébastien-Azérables"],
       clubDetails: {
-        "AS Saint-Sébastien-Azérables": { officialName: "AS Saint-Sébastien-Azérables", city: "Saint-Sébastien", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
+        "St-Sébastien-Azérables": { officialName: "St-Sébastien-Azérables", city: "Saint-Sébastien", districtGroup: "District de la Creuse", clubType: "11-a-side", activity2026_27: "Seniors — D2 A 2026-2027", seniorCompetition: "D2 A 2026-2027", locationSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", locationSourceType: "secondary", currentActivitySource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", currentActivitySourceType: "official", officialCompetitionSource: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-de-la-creuse-45/", source: "https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf" }
       }
     },
     {
