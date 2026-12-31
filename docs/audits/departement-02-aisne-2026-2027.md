@@ -1,6 +1,7 @@
 # Département 02 — Aisne : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue et du déploiement.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/77 — fusionnée dans `main` (commit `eacb6f611674442c435b89924241d120c23021f1`).  
 **Périmètre :** 20 clubs réels retenus dans le vivier du département 02, dans `game-data.js`.
 
 ## Méthode de sélection
@@ -64,12 +65,14 @@ Le procès-verbal de l'Assemblée générale du District du 29 novembre 2024 app
 
 ## Contrôles à effectuer avant validation
 
-- [ ] 20 clubs exactement, noms uniques.
-- [ ] Chaque club possède une commune de référence et une source de localisation.
-- [ ] Les 20 communes figurent dans le répertoire des villes sélectionnables.
-- [ ] Chaque club est retrouvé dans le calendrier officiel 2026-2027.
-- [ ] Les rapprochements de dénominations ne sont pas présentés comme des preuves d'adresse.
-- [ ] Test navigateur local et test navigateur sur la branche principale réussis.
-- [ ] Pull request revue, fusionnée et déploiement GitHub Pages vérifié.
+- [x] 20 clubs exactement, noms uniques.
+- [x] Chaque club possède une commune de référence et une source de localisation.
+- [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
+- [x] Chaque club est retrouvé dans le calendrier officiel 2026-2027.
+- [x] Les rapprochements de dénominations ne sont pas présentés comme des preuves d'adresse.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 52998701476).
+- [x] Test navigateur sur `main` réussi (Actions run 52998829394).
+- [x] Pull request fusionnée ; déploiement GitHub Pages réussi (Actions run 52998829380).
+- [x] Test navigateur du site publié réussi (Actions run 52998877900).
 
-**Statut final : non validé tant que tous les contrôles ci-dessus ne sont pas concluants.**
+**Statut final : validé.**
