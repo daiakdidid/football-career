@@ -124,7 +124,6 @@ const { chromium } = require("playwright");
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         groupCounts: ["A","B","C"].map(group => clubs.filter(club => club.details.districtGroup === "U13 D1 groupe " + group).length),
         missingCityDirectory,
-        creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthContactGroups: [] }, 12),
@@ -247,6 +246,7 @@ const { chromium } = require("playwright");
         ).map(club => club.name),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingCityDirectory,
+        creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
