@@ -395,7 +395,9 @@ Sources officielles :
 #### U7 — éléments nominatifs partiels
 
 Les pièces officielles consultées identifient :
-- Bourg Sud : feuille de plateau U7 manquante, poule E Bresse, dans le Bulletin n°23 du 17 décembre 2026 ;
+- Bourg Sud : feuille de plateau U7 manquante, poule E Bresse, pour la journée du 5 décembre 2026 ;
+- Foot Trois Rivières : feuille de plateau U7 manquante, poule O Val de Saône, pour la même journée du 5 décembre 2026 ; ce club ne fait pas partie de la sélection des 20 clubs du jeu ;
+- AS Peyrieu Brens : feuille de plateau U7 manquante, poule A, pour la journée du 26 septembre 2026 dans le Bulletin n°16 ; ce club ne fait pas partie de la sélection des 20 clubs du jeu ;
 - les autres mentions du Bulletin n°16 et du Bulletin n°20 concernent des clubs extérieurs à la sélection des 20 ou des lieux/poules sans liste nominative complète des participants.
 
 Cette preuve ponctuelle établit que Bourg Sud était attendu dans le suivi U7, mais elle ne permet pas de dresser la liste complète des équipes U7 des 20 clubs. Les contacts d'éducateurs restent donc séparés des preuves nominatives d'équipes et de présence.
