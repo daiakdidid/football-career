@@ -137,7 +137,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Attignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Attignat"],
       clubDetails: {
-        "AS Attignat": { minAge: 6, maxAge: 18, youthCompetition: "U11 D1 · équipe engagée en première phase 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/06/Proposition-de-Niveaux-U11-26-27.pdf" }
+        "AS Attignat": { minAge: 6, maxAge: 18, youthCompetition: "U13 D4 · équipe 2 engagée en 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
 
