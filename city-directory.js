@@ -461,6 +461,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Carhaix-Plouguer",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Carnoux-en-Provence",
       "region": "Bouches-du-Rhône",
       "country": "France"
@@ -546,6 +551,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Châteaulin",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Châteauneuf-en-Thymerais",
       "region": "Eure-et-Loir",
       "country": "France"
@@ -593,6 +603,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Colmar",
       "region": "Haut-Rhin",
+      "country": "France"
+    },
+    {
+      "city": "Concarneau",
+      "region": "Finistère",
       "country": "France"
     },
     {
@@ -696,6 +711,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Douarnenez",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Drancy",
       "region": "Seine-Saint-Denis",
       "country": "France"
@@ -743,6 +763,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Épernon",
       "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Ergué-Gabéric",
+      "region": "Finistère",
       "country": "France"
     },
     {
@@ -931,6 +956,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Guipavas",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Han-lès-Juvigny",
       "region": "Meuse",
       "country": "France"
@@ -1056,6 +1086,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Landerneau",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Landivisiau",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Langogne",
       "region": "Lozère",
       "country": "France"
@@ -1078,6 +1118,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Le Bois-d'Oingt",
       "region": "Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Le Folgoët",
+      "region": "Finistère",
       "country": "France"
     },
     {
@@ -1351,6 +1396,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Melgven",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Melun",
       "region": "Seine-et-Marne",
       "country": "France"
@@ -1458,6 +1508,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Morangis",
       "region": "Essonne",
+      "country": "France"
+    },
+    {
+      "city": "Morlaix",
+      "region": "Finistère",
       "country": "France"
     },
     {
@@ -1696,6 +1751,26 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Plouguerneau",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plouvorn",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plouzané",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Plouzévédé",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
       "city": "Poitiers",
       "region": "Vienne",
       "country": "France"
@@ -1713,6 +1788,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pont-de-Roide-Vermondans",
       "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Pont-l'Abbé",
+      "region": "Finistère",
       "country": "France"
     },
     {
@@ -1787,6 +1867,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     },
     {
       "city": "Quimper",
+      "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Quimperlé",
       "region": "Finistère",
       "country": "France"
     },
@@ -2083,6 +2168,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Rémy-sur-Avre",
       "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Renan",
+      "region": "Finistère",
       "country": "France"
     },
     {
