@@ -856,6 +856,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Clef-Vallée-d'Eure",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Clermont-Ferrand",
       "region": "Puy-de-Dôme",
       "country": "France"
@@ -881,6 +886,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Conches-en-Ouche",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Condé-en-Normandie",
       "region": "Calvados",
       "country": "France"
@@ -888,6 +898,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Corbeny",
       "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Cormeilles",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1116,6 +1131,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Éturqueraye",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Évisa",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -1288,6 +1308,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Giou-de-Mamou",
       "region": "Cantal",
+      "country": "France"
+    },
+    {
+      "city": "Gisors",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -1661,6 +1686,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Le Neubourg",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Le Pescher",
       "region": "Corrèze",
       "country": "France"
@@ -1693,6 +1723,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Le Tronquay",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Le Val d'Hazey",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -2041,6 +2076,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Montfort-sur-Risle",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Périgueux",
       "region": "Nouvelle-Aquitaine",
       "country": "France"
@@ -2056,6 +2096,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Marcel",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
       "city": "Saint-Paul-Trois-Châteaux",
       "region": "Drôme",
       "country": "France"
@@ -2063,6 +2108,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Rambert-d'Albon",
       "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Serquigny",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Thiberville",
+      "region": "Eure",
       "country": "France"
     },
     {
@@ -3348,6 +3403,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vergèze",
       "region": "Gard",
+      "country": "France"
+    },
+    {
+      "city": "Vernon",
+      "region": "Eure",
       "country": "France"
     },
     {
