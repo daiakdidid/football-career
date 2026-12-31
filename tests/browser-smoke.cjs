@@ -277,7 +277,7 @@ const { chromium } = require("playwright");
         name,
         city: location.clubDetails?.[name]?.city || location.city,
         details: location.clubDetails?.[name] || {}
-      }))).filter(club => expectedNames.includes(club.name));
+      })));
       const legacyNames = [
         "Groupement Jeune Villeneuve Volx Oraison",
         "Groupement Jeunesse du Bassin du Largue",
