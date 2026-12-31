@@ -61,10 +61,10 @@ Le District Gard-Lozère publie un annuaire officiel 2026-2027 et des documents 
 - [x] D1/D2 et équipes premières/réserves distinguées.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Suppression des limites U13 non justifiées.
-- [ ] Test navigateur sur la branche.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main`.
-- [ ] Déploiement GitHub Pages.
-- [ ] Vérification du site publié.
+- [x] Test navigateur sur la branche (GitHub Actions, run 1022, succès).
+- [x] Fusion dans `main` (PR #172, commit `3b81f5902f1e0e4ec08d488d4e40a0a32313183b`).
+- [x] Tests navigateur sur `main` (GitHub Actions, run 1026, succès).
+- [x] Déploiement GitHub Pages (GitHub Actions, run 767, succès).
+- [x] Vérification du site publié par navigateur (Live browser verification, run 630, succès).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 30 clôturé.** Les tests de branche, les tests navigateur sur `main`, le déploiement GitHub Pages et la vérification navigateur du site public ont tous réussi. Les 20 associations sont intégrées dans le jeu. La réserve sur l'accueil U6/U7 individuel reste maintenue : aucun accueil à 5 ans n'est supposé sans preuve propre au club.
