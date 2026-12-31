@@ -57,7 +57,7 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
    [PDF officiel](https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/3e3c465e35fd662fbc58f208dbab5b87.pdf)
 
 5. **District Aude — Aude Foot Mag, numéro 51, novembre 2026.**  
-   [Publication du District](https://aude.fff.fr/simple/aude-foot-mag-novembre-2026/)  
+   [Publication du District](https://aude.fff.fr/simple/)  
    Le District met notamment en avant le FC Alaric, FA Carcassonne et le CO Castelnaudary, ce qui confirme leur actualité footballistique locale.
 
 6. **TheFootData — District Aude, saison 2026-2027.**  
