@@ -789,6 +789,11 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AS Cornas": { officialName: "AS Cornas", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/as-cornas", minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 D2/brassage · U17 D2/brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-cornas" } }
     },
     {
+      city: "Prix-lès-Mézières", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      clubs: ["OCPAM"],
+      clubDetails: { "OCPAM": { minAge: 11, maxAge: 18, officialName: "Olympique Charleville Prix Ardenne Métropole", districtGroup: "District des Ardennes 2026-2027", youthCompetition: "U13 M3 · U13 Scierie Collet, poule D2 A, phase 1 · saison 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ardennes", locationSource: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z", locationSourceType: "secondary-club-profile", officialCompetitionSource: "https://districtfoot08.fff.fr/simple/page/5/", currentActivitySource: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z/3-u13-bjjz", clubProfileSource: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z", source: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z" } }
+    },
+    {
       city: "Renwez", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AS Tournes Renwez Mazures Arreux Montcornet"],
       clubDetails: { "AS Tournes Renwez Mazures Arreux Montcornet": { minAge: 11, maxAge: 18, youthCompetition: "U13 D1 · U15 D1 · U17 Régional 2 et D1 · U19 D1 · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026", locationSourceType: "secondary-club-profile", currentActivitySource: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026", source: "https://thefootdata.com/clubs/asptournes-renwez-mazures-arreux-montcornet?equipe=104365-U13-1&saison=2026" } }
@@ -884,7 +889,7 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AM.S Tagnon": { minAge: 11, maxAge: 18, youthCompetition: "U13 D2 B · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.sportcorico.com/clubs/ams-tagnon", locationSourceType: "secondary-club-profile", currentActivitySource: "https://www.sportcorico.com/clubs/ams-tagnon", source: "https://www.sportcorico.com/clubs/ams-tagnon" } }
     },
     {
-      city: "Machault", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
+      city: "Machault", region: "Grand Est", country: "France", clubsPrecision: "city",
       clubs: ["US Machault"],
       clubDetails: { "US Machault": { minAge: 11, maxAge: 18, youthCompetition: "U13 District · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://thefootdata.com/clubs/us-machault?saison=2026", locationSourceType: "secondary-club-profile", currentActivitySource: "https://thefootdata.com/clubs/us-machault?saison=2026", source: "https://thefootdata.com/clubs/us-machault?saison=2026" } }
     },
