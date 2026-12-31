@@ -629,9 +629,11 @@ const { chromium } = require("playwright");
       const expectedCities = ["Troyes","Verrières","Saint-Aubin","Nogent-sur-Seine","Bar-sur-Aube","Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Saint-Parres-les-Vaudes","Saint-Lyé","Traînel"];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
+      const aubeDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aube");
       const missingCityDirectory = expectedCities.filter(city =>
-        !cityDirectory.some(entry => entry.city === city && entry.region === "Aube")
+        !aubeDirectoryEntries.some(entry => entry.city === city)
       );
+      const uniqueCityDirectoryAube = new Set(aubeDirectoryEntries.map(entry => entry.city)).size;
       const clubs = window.FOOTBALL_GAME_DATA.locations
         .filter(location => location.departmentNumber === "10" &&
           location.region === "Grand Est" && location.country === "France")
@@ -657,6 +659,8 @@ const { chromium } = require("playwright");
           !club.details.source
         ).map(club => club.name),
         missingCityDirectory,
+        cityDirectoryAubeCount: aubeDirectoryEntries.length,
+        uniqueCityDirectoryAube,
         excludedOutOfDepartmentClub: clubs.some(club => club.name === "Romilly Champagne FC"),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
@@ -673,6 +677,8 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.wrongCity.length ||
         aubeTwentyClubCoverage.missingEvidence.length ||
         aubeTwentyClubCoverage.missingCityDirectory.length ||
+        aubeTwentyClubCoverage.cityDirectoryAubeCount !== 20 ||
+        aubeTwentyClubCoverage.uniqueCityDirectoryAube !== 20 ||
         aubeTwentyClubCoverage.excludedOutOfDepartmentClub ||
         aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aube doit proposer 20 clubs distincts dans 20 communes du département 10, avec sources et implantations correctes : " + JSON.stringify(aubeTwentyClubCoverage));
