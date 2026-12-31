@@ -1182,56 +1182,18 @@ function getFrenchYouthCategory(age) {
 }
 
 function getClubMaximumAge(details = {}, defaultMaximum = 18) {
-  const maximum = Number(details.maxAge ?? defaultMaximum);
-  // Une équipe U20 peut accueillir les catégories U18, U19 et U20.
-  // À 19 ans dans la simulation 2026-2027, le joueur relève de U20.
-  const primaryEvidence = details.competitionEvidence || {};
-  const secondaryEvidence = details.secondaryCompetitionEvidence || {};
-  if (primaryEvidence.U20 || secondaryEvidence.U20) return Math.max(maximum, 19);
-  if (primaryEvidence.U19 || secondaryEvidence.U19) return Math.max(maximum, 18);
-  return maximum;
+  // La présence d'un club dans le vivier départemental ne dépend pas
+  // d'une preuve documentaire pour chaque catégorie d'âge.
+  return Number(details.maxAge ?? defaultMaximum);
 }
 
 window.getClubMaximumAge = getClubMaximumAge;
 
 function isClubEligibleAtAge(details = {}, age) {
+  // Les sources d'équipes jeunes servent à documenter le club, pas à
+  // verrouiller artificiellement les choix ou transferts du joueur.
   const numericAge = Number(age);
-  if (!Number.isFinite(numericAge)) return false;
-  const hasContactEvidence = Array.isArray(details.youthContactGroups);
-  const primaryEvidence = details.competitionEvidence && typeof details.competitionEvidence === "object"
-    ? details.competitionEvidence
-    : {};
-  const secondaryEvidence = details.secondaryCompetitionEvidence && typeof details.secondaryCompetitionEvidence === "object"
-    ? details.secondaryCompetitionEvidence
-    : {};
-  const competitionEvidence = { ...primaryEvidence, ...secondaryEvidence };
-  const hasCompetitionEvidence = Object.keys(competitionEvidence).length > 0;
-  if (numericAge > 19) return true;
-
-  if (hasContactEvidence || hasCompetitionEvidence) {
-    const category = getFrenchYouthCategory(numericAge);
-    if (!category) return false;
-    const documented = new Set();
-
-    (details.youthContactGroups || []).forEach(group => {
-      const match = /^U(7|9|11|13)$/.exec(String(group));
-      if (!match) return;
-      const number = Number(match[1]);
-      documented.add(`U${number - 1}`);
-      documented.add(`U${number}`);
-    });
-
-    Object.keys(competitionEvidence || {}).forEach(group => {
-      if (group === "U13") documented.add("U13");
-      if (["U14", "U16", "U18", "U19"].includes(group)) documented.add(group);
-      if (group === "U15") { documented.add("U14"); documented.add("U15"); }
-      if (group === "U17") { documented.add("U16"); documented.add("U17"); }
-      if (group === "U20") { documented.add("U18"); documented.add("U19"); documented.add("U20"); }
-    });
-    return documented.has(category);
-  }
-
-  return null;
+  return Number.isFinite(numericAge) ? true : false;
 }
 window.getFrenchYouthCategory = getFrenchYouthCategory;
 window.isClubEligibleAtAge = isClubEligibleAtAge;
