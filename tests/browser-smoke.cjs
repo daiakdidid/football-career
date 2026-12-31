@@ -506,6 +506,64 @@ const { chromium } = require("playwright");
       throw new Error("L'Ardèche doit proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
     }
 
+    const ardennesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "AS Tournes Renwez Mazures Arreux Montcornet","Joyeuse de Warcq","CA Villers-Semeuse",
+        "CS Sedan Ardennes","ENT.S Charleville","US Flize","FC Bogny-sur-Meuse","AS Bourg Rocroi",
+        "FC de Haybes","Rethel Sportif Football","AS de Mouzon","US Bazeilles","US Les Ayvelles",
+        "ES Juniville","RC Nouzonville","Liart/Signy L'Abbaye FC","Qui Vive Douzy","AM.S d'Asfeld",
+        "AM.S Tagnon","US Machault"
+      ];
+      const expectedCities = [
+        "Renwez","Warcq","Villers-Semeuse","Sedan","Charleville-Mézières","Flize",
+        "Bogny-sur-Meuse","Rocroi","Haybes","Rethel","Mouzon","Bazeilles","Les Ayvelles",
+        "Juniville","Nouzonville","Signy-l'Abbaye","Pure","Asfeld","Tagnon","Machault"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Ardennes")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "08" &&
+          location.region === "Grand Est" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.source ||
+          !club.details.locationSource ||
+          !club.details.locationSourceType ||
+          !club.details.districtGroup ||
+          !club.details.currentActivitySource
+        ).map(club => club.name),
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (ardennesTwentyClubCoverage.count !== 20 ||
+        ardennesTwentyClubCoverage.uniqueCount !== 20 ||
+        ardennesTwentyClubCoverage.missing.length ||
+        ardennesTwentyClubCoverage.unexpected.length ||
+        ardennesTwentyClubCoverage.wrongCity.length ||
+        ardennesTwentyClubCoverage.missingEvidence.length ||
+        ardennesTwentyClubCoverage.missingCityDirectory.length ||
+        ardennesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Les Ardennes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardennesTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
