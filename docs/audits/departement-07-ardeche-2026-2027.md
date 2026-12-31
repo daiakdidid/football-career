@@ -18,7 +18,7 @@ Le District confirme l'organisation de compétitions U13 D1 à D6, ainsi que les
 - **US Bas Vivarais** : la fiche de saison 2026-2027 recense U13 D3/D6, U15, U17 et U18 féminines, ainsi que trois équipes seniors. La commune de référence est Saint-Didier-sous-Aubenas.
 - **FC Cheylarois** et **USPHC** : les premières catégories jeunes documentées commencent à U15 ; aucune équipe U13 engagée n'est identifiée dans les sources consultées.
 - **US Rochemaure** : certaines catégories de jeunes fonctionnent en entente avec l'US Meysse. L'entente ne constitue pas un club indépendant supplémentaire.
-- **FC du Plateau Ardéchois** : le référentiel 2026-2027 recense des équipes seniors D3/D4, féminines D2, U19 D2, U17, U15 et U13 D3. Le District conserve le libellé historique « US La Croix du Fraysse » dans son répertoire sectoriel ; la fiche de saison actuelle utilise FC du Plateau Ardéchois, affilié sous le numéro 519782.
+- **FC du Plateau Ardéchois** : le référentiel 2026-2027 recense des équipes seniors D3/D4, féminines D2, U19 D2, U17, U15 et U13 D3. Le répertoire sectoriel du District mentionne aussi « US La Croix du Fraysse » dans le secteur d'Étables ; aucun rapprochement juridique automatique n'est fait entre ce libellé et le FC du Plateau Ardéchois, dont la fiche actuelle porte l'affiliation 519782 et l'adresse du stade de la Croix du Fraysse.
 
 ## Les 20 clubs intégrés
 
