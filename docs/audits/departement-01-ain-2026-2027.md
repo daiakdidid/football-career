@@ -73,25 +73,26 @@ Le jeu distingue donc `youthContactGroups` (responsable déclaré) de `competiti
 
 ### U15, U17 et U20 — preuves d'engagement en compétition 2026-2027
 
-Les bulletins officiels de la Commission Sportive Jeunes mentionnent des poules, calendriers, rencontres et modifications de rencontres pour la saison en cours. Seules les équipes explicitement identifiées dans ces pièces sont inscrites dans le champ `competitionEvidence` du jeu :
+Les bulletins officiels de la Commission Sportive Jeunes mentionnent des rencontres programmées, reprogrammées ou des forfaits pendant la saison en cours. Seules les pièces identifiant explicitement une équipe dans une compétition 2026-2027 sont retenues :
 
 | Club | Catégories attestées | Pièces justificatives |
 |---|---|---|
-| Ain Sud | U15 | Bulletin du 29 octobre 2026 : équipe U15 D2 poule B |
 | AS Montréal-la-Cluse | U15, U20 | Bulletin du 17 décembre 2026 : rencontre U15 ; échange sur les équipiers premiers U20 |
-| CS Belley | U15, U17, U20 | Bulletin du 29 octobre : équipes U15 et U17 ; bulletin du 5 novembre : rencontre U20 |
-| Bourg Sud | U15, U17 | Bulletin du 29 octobre : équipes U15 D1 et U17 D1 |
-| CS Viriat | U17, U20 | Bulletin du 29 octobre : équipe U17 D3 ; rencontre U20 |
-| Dombes Bresse FC | U17, U20 | Bulletin du 29 octobre : rencontre U17 et rencontre U20 |
-| Entente Val de Saône (Thoissey) | U17 | Bulletin du 5 novembre : rencontres U17 |
-| ESB Marboz | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 5 novembre : rencontre U17 |
-| Essor Bresse Saône | U15 ; U17 exclu | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : forfait général U17 D3, donc catégorie non proposée comme équipe active |
-| FC Veyle Saône | U15, U17, U20 | Bulletin du 29 octobre : équipes U15, rencontre U17 et rencontre U20 |
-| Oyonnax Plastics Vallée FC | U15, U17 | Bulletin du 29 octobre : équipe U15 ; bulletin du 17 décembre : rencontre U17 |
-| Valserhône Foot | U15, U17 | Bulletin du 19 novembre : rencontre U15 ; bulletin du 29 octobre : rencontre U17 |
-| AS Attignat | U20 | Bulletin du 19 novembre : rencontre U20 |
+| CS Belley | U15, U17, U20 | Bulletin du 29 octobre : rencontre U15 et U17 ; bulletin du 5 novembre : rencontre U20 |
+| Bourg Sud | U17 | Bulletin du 17 décembre 2026 : modification de rencontre U17 D2 |
+| CS Viriat | U20 | Bulletin du 29 octobre 2026 : rencontre U20 reprogrammée |
+| Dombes Bresse FC | U17, U20 | Bulletin du 29 octobre 2026 : rencontres U17 et U20 reprogrammées |
+| Entente Val de Saône (Thoissey) | U17 | Bulletin du 5 novembre 2026 : rencontres U17 D3 |
+| ESB Marboz | U17 | Bulletins des 29 octobre et 5 novembre 2026 : rencontre U17 D2 reprogrammée |
+| Essor Bresse Saône | U17 | Bulletin du 17 décembre 2026 : forfait U17 D3 poule F, équipe explicitement engagée |
+| FC Veyle Saône | U17, U20 | Bulletin du 29 octobre 2026 : rencontres U17 D2 et U20 poule B |
+| Oyonnax Plastics Vallée FC | U17 | Bulletin du 17 décembre 2026 : accord sur une rencontre U17 D2 |
+| Valserhône Foot | U15, U17 | Bulletins des 5 et 29 octobre 2026 : rencontres U15 D2 et U17 D2 |
+| AS Attignat | U20 | Bulletin du 19 novembre 2026 : modification d'horaire d'une rencontre U20 |
 
-Les autres clubs de la sélection n'ont pas de preuve U15/U17/U20 enregistrée dans cette version de l'audit. Cela signifie « non documenté dans les pièces examinées », et non « catégorie inexistante ».
+Les clubs absents de ce tableau n'ont pas de preuve U15/U17/U20 retenue dans les bulletins examinés. Cela signifie « non documenté dans les pièces examinées », et non « catégorie inexistante ».
+
+**Précaution historique :** le bulletin du 29 octobre contient aussi des rubriques « Champions », « Journée sans carton » et « Challenge de la Sportivité », qui concernent des distinctions/résultats antérieurs. Ces mentions ne sont pas utilisées seules comme preuve d'engagement pour 2026-2027. C'est notamment pourquoi les mentions historiques U17 d'Ain Sud et U20 de Valserhône ne sont pas retenues.
 
 Sources officielles :
 - Bulletin officiel n°16 du 29 octobre 2026 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
