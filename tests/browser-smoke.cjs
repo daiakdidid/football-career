@@ -736,19 +736,7 @@ const { chromium } = require("playwright");
           !club.details.currentActivitySource || club.details.currentActivitySourceType!=="official" ||
           !club.details.officialCompetitionSource || club.details.officialCompetitionSourceType!=="official" ||
           !club.details.clubProfileSource || !club.details.source
-        ).map(club=>({
-          name:club.name,
-          keys:Object.keys(club.details),
-          officialName:club.details.officialName,
-          city:club.details.city,
-          districtGroup:club.details.districtGroup,
-          clubType:club.details.clubType,
-          locationSourceType:club.details.locationSourceType,
-          currentActivitySourceType:club.details.currentActivitySourceType,
-          officialCompetitionSourceType:club.details.officialCompetitionSourceType,
-          officialSeniorCalendarSourceType:club.details.officialSeniorCalendarSourceType,
-          officialCommuneSourceType:club.details.officialCommuneSourceType
-        })),
+        ).map(club=>club.name),
         unsupportedAgeGates: clubs.filter(club=>
           club.details.minAge!=null || club.details.maxAge!=null ||
           club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
@@ -1282,152 +1270,7 @@ const { chromium } = require("playwright");
     console.log("Couverture de 20 clubs dans le Finistère : OK");
 
 
-    const gardThirtyClubCoverage = await page.evaluate(() => {
-      const expected = [
-        [
-                "EMULATION S. LE GRAU DU ROI",
-                "Le Grau-du-Roi"
-        ],
-        [
-                "ET.S. SUMENOISE",
-                "Sumène"
-        ],
-        [
-                "O.C. REDESSAN",
-                "Redessan"
-        ],
-        [
-                "F.C. PAYS VIGANAIS AIGOUAL",
-                "Le Vigan"
-        ],
-        [
-                "F.C. VAL DE CEZE",
-                "Cornillon"
-        ],
-        [
-                "A.C. PISSEVIN VALDEGOUR",
-                "Nîmes"
-        ],
-        [
-                "U.S. SALINIERES AIGUES MORTES",
-                "Aigues-Mortes"
-        ],
-        [
-                "F.C. CABASSUT",
-                "Gallargues-le-Montueux"
-        ],
-        [
-                "C.A. BESSEGEOIS",
-                "Bessèges"
-        ],
-        [
-                "A. ESP. ET CULTURE",
-                "Saint-Gilles"
-        ],
-        [
-                "U.S. MONOBLETOISE",
-                "Monoblet"
-        ],
-        [
-                "F.C. CHUSCLAN LAUDUN L'ARDOISE",
-                "Laudun-l'Ardoise"
-        ],
-        [
-                "AV.S. ROUSSONNAIS",
-                "Rousson"
-        ],
-        [
-                "ST.O. AIMARGUES",
-                "Aimargues"
-        ],
-        [
-                "A.S. DE CAISSARGUES",
-                "Caissargues"
-        ],
-        [
-                "F.C. LANGLADE",
-                "Langlade"
-        ],
-        [
-                "A.S. ST CHRISTOL LEZ ALES",
-                "Saint-Christol-lez-Alès"
-        ],
-        [
-                "ENT. FOOTBALL VEZENOBRES-CRUVIERS - EFVC",
-                "Vézénobres"
-        ],
-        [
-                "ENT. SPORTIVE PAYS D'UZES",
-                "Uzès"
-        ],
-        [
-                "O. ST HILAIRE / LA JASSE",
-                "Saint-Hilaire-de-Brethmas"
-        ]
-];
-      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
-        location.departmentNumber === "30" &&
-        location.region === "Occitanie" &&
-        location.country === "France"
-      );
-      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
-        name, city: location.clubDetails?.[name]?.city || location.city,
-        details: location.clubDetails?.[name] || {}
-      })));
-      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Gard");
-      const requiredCities = [...new Set(expected.map(item=>item[1]))];
-      return {
-        count: clubs.length,
-        uniqueCount: new Set(clubs.map(club=>club.name)).size,
-        uniqueCities: new Set(clubs.map(club=>club.city)).size,
-        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
-        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
-        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
-        missingEvidence: clubs.filter(club=>
-          !club.details.officialName || club.details.city!==club.city ||
-          club.details.districtGroup!=="District Gard-Lozère" ||
-          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
-          !club.details.seniorCompetition || !club.details.locationSource ||
-          club.details.locationSourceType!=="secondary" ||
-          !club.details.currentActivitySource ||
-          club.details.currentActivitySourceType!=="secondary" ||
-          !club.details.officialCompetitionSource ||
-          club.details.officialCompetitionSourceType!=="official" ||
-          !club.details.officialSeniorRegulationsSource ||
-          club.details.officialSeniorRegulationsSourceType!=="official" ||
-          !club.details.officialDistrictActivitySource ||
-          club.details.officialDistrictActivitySourceType!=="official" ||
-          !club.details.officialCommuneSource ||
-          club.details.officialCommuneSourceType!=="official" ||
-          !club.details.clubProfileSource || !club.details.source
-        ).map(club=>club.name),
-        unsupportedAgeGates: clubs.filter(club=>
-          club.details.minAge!=null || club.details.maxAge!=null ||
-          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
-        ).map(club=>club.name),
-        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
-        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
-        noEvidenceDoesNotBlock: [
-          isClubEligibleAtAge({youthCompetition:"U13"},5),
-          isClubEligibleAtAge({competitionEvidence:{}},12),
-          isClubEligibleAtAge({clubType:"11-a-side"},17)
-        ]
-      };
-    });
-    if (gardThirtyClubCoverage.count!==20 ||
-        gardThirtyClubCoverage.uniqueCount!==20 ||
-        gardThirtyClubCoverage.uniqueCities!==20 ||
-        gardThirtyClubCoverage.missing.length ||
-        gardThirtyClubCoverage.unexpected.length ||
-        gardThirtyClubCoverage.wrongCity.length ||
-        gardThirtyClubCoverage.missingEvidence.length ||
-        gardThirtyClubCoverage.unsupportedAgeGates.length ||
-        gardThirtyClubCoverage.missingCityDirectory.length ||
-        gardThirtyClubCoverage.ageAccess.some(value=>value!==true) ||
-        gardThirtyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
-      throw new Error("Gard must contain 20 documented autonomous senior clubs across 20 communes, without unsupported U13 age gates: "+JSON.stringify(gardThirtyClubCoverage));
-    }
-    console.log("Couverture de 20 clubs dans le Gard : OK");
+
 
 
 
@@ -1526,11 +1369,6 @@ const { chromium } = require("playwright");
       const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Gard");
       const requiredCities = [...new Set(expected.map(item=>item[1]))];
       return {
-        debug: {
-          firstClub: clubs[0],
-          locationKeys: Object.keys(locations[0] || {}),
-          detailsKeys: Object.keys(clubs[0]?.details || {})
-        },
         count: clubs.length,
         uniqueCount: new Set(clubs.map(club=>club.name)).size,
         uniqueCities: new Set(clubs.map(club=>club.city)).size,
@@ -1579,7 +1417,6 @@ const { chromium } = require("playwright");
         ]
       };
     });
-    if (gardTwentyClubCoverage.missingEvidence.length) console.log("DEBUG GARD:", JSON.stringify(gardTwentyClubCoverage.debug));
     if (gardTwentyClubCoverage.count!==20 ||
         gardTwentyClubCoverage.uniqueCount!==20 ||
         gardTwentyClubCoverage.uniqueCities!==20 ||
