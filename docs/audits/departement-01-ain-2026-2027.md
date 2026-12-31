@@ -53,10 +53,17 @@ Le District publie le « Festival U13 Pitch — 2e tour du 28 novembre 2026 ». 
 
 Source : https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf
 
-Le 20e club, Football Bourg-en-Bresse Péronnas 01, figure dans la proposition officielle des niveaux U13 2026-2027 au Critérium régional niveau A. Il est donc conservé avec cette preuve spécifique : https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf
+Le 20e club, Football Bourg-en-Bresse Péronnas 01, figure dans la proposition officielle des niveaux U13 2026-2027 au Critérium régional niveau A : https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf. Cette pièce reste une proposition de niveau ; elle n'est pas assimilée à une preuve d'engagement U13 final.
 
-Dans les données, `competitionEvidence.U13` identifie une équipe U13 attestée par le festival ou le critérium. Le champ `proposedCompetitionEvidence.U13` conserve séparément la proposition de niveau. Les deux informations ne doivent pas être confondues.
+Dans les données, `competitionEvidence.U13` identifie une équipe U13 attestée par le festival pour les 19 clubs présents. Pour le FBBP01, seule `proposedCompetitionEvidence.U13` est renseignée à ce stade. Les deux informations ne doivent pas être confondues.
 
+### FBBP01 — preuve directe des équipes U14, U15, U16 et U18
+
+Le site officiel du FBBP01 publie le 14 décembre 2026 les résultats de ses équipes de l'association : U16 vainqueur de l'AS Saint-Priest (2-1), U15 et U14 vainqueurs à Vaulx-en-Velin (3-0 et 4-1), U18 battu par Chandieu (1-2). Cette publication établit l'activité effective de ces quatre équipes dans la saison 2026-2027.
+
+Source officielle du club : https://fbbp01.fr/les-resultats-du-week-end-de-nos-equipes-2/
+
+Le jeu enregistre séparément U14, U15, U16 et U18 pour le FBBP01. Cela permet d'offrir les âges correspondants sans extrapoler une catégorie U15 à tous les âges U14-U15, ni une catégorie U17 à U16-U17 lorsque la source établit une équipe directe.
 ### U7, U9 et U11 — responsables de catégorie, pas preuve d'équipe engagée
 
 Le document « Coordonnées éducateurs 2026-2027 » recense les responsables déclarés pour les catégories U7, U9, U11 et U13. Il sert à identifier les groupes d'âge pour lesquels un interlocuteur de catégorie est listé ; il ne prouve ni le nombre d'équipes engagées, ni les effectifs, ni les places disponibles.
