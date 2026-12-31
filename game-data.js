@@ -1104,7 +1104,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Torvilliers", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
       clubs: ["Torvilliers Athletic Club"],
       clubDetails: {
-        "Torvilliers Athletic Club": { city: "Torvilliers", officialName: "Torvilliers Athletic Club", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8c56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8c56f.pdf" }
+        "Torvilliers Athletic Club": { city: "Torvilliers", officialName: "Torvilliers Athletic Club", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8c56f.pdf" }
       }
     },
     {
