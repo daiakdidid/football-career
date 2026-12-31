@@ -634,6 +634,54 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes en Corse-du-Sud : OK");
 
+    const hauteCorseTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["SC Bastia","Bastia"],["TFCB","Bastia"],["ECBS","Bastia"],["FC Lupinu","Bastia"],
+        ["FJE Biguglia","Biguglia"],["FC Borgo","Borgo"],["Gallia Club de Lucciana","Lucciana"],
+        ["AS Casinca","Vescovato"],["FC Costa Verde","San-Nicolao"],["AS Furiani-Agliani","Furiani"],
+        ["ASC Pieve di Lota","Santa Maria di Lota"],["USC Corte","Corte"],["JS Calvi","Calvi"],
+        ["ASC Calenzana","Calenzana"],["AS Nebbiu Conca d'Oru","Oletta"],
+        ["AS Ghiso Prunelli","Prunelli-di-Fiumorbo"],["FC Oriente","Aléria"],
+        ["UMSR","Santa-Reparata-di-Balagna"],["FC Balagne","L'Île-Rousse"],["US Vezzani","Vezzani"]
+      ];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(l =>
+        l.departmentNumber === "2B" && l.region === "Corse" && l.country === "France"
+      );
+      const clubs = locations.flatMap(l => (l.clubs || []).map(name => ({
+        name, city: l.clubDetails?.[name]?.city || l.city, location: l,
+        details: l.clubDetails?.[name] || {}
+      })));
+      const directory = window.cityDirectory?.France || [];
+      const requiredCities = [...new Set(expected.map(x=>x[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(c=>c.name)).size,
+        uniqueCities: new Set(clubs.map(c=>c.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([n,c])=>!clubs.some(x=>x.name===n&&x.city===c)),
+        unexpected: clubs.filter(c=>!expected.some(([n])=>n===c.name)).map(c=>c.name),
+        wrongCity: clubs.filter(c=>!expected.some(([n,city])=>n===c.name&&city===c.city)).map(c=>c.name),
+        missingEvidence: clubs.filter(c=>!c.details.officialName||!c.details.districtGroup||
+          !c.details.locationSource||!c.details.currentActivitySource||!c.details.officialCompetitionSource||
+          !c.details.clubProfileSource||!c.details.source||!c.details.activity2026_27).map(c=>c.name),
+        unsupportedAgeGates: clubs.filter(c=>c.details.minAge!=null||c.details.maxAge!=null).map(c=>c.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(x=>x.city===city&&x.region==="Haute-Corse")),
+        untaggedLocations: locations.filter(l=>l.departmentNumber!=="2B").map(l=>l.city),
+        duplicateSections: ["SCB Féminine","FJEB Borgo Féminine"].filter(name=>clubs.some(c=>c.name===name)),
+        ageEvidenceDoesNotBlock: [isClubEligibleAtAge({},5),isClubEligibleAtAge({youthCompetition:""},12),isClubEligibleAtAge({competitionEvidence:{}},17)]
+      };
+    });
+    if(hauteCorseTwentyClubCoverage.count!==20||hauteCorseTwentyClubCoverage.uniqueCount!==20||
+      hauteCorseTwentyClubCoverage.uniqueCities!==17||hauteCorseTwentyClubCoverage.locationCount!==17||
+      hauteCorseTwentyClubCoverage.missing.length||hauteCorseTwentyClubCoverage.unexpected.length||
+      hauteCorseTwentyClubCoverage.wrongCity.length||hauteCorseTwentyClubCoverage.missingEvidence.length||
+      hauteCorseTwentyClubCoverage.unsupportedAgeGates.length||hauteCorseTwentyClubCoverage.missingCityDirectory.length||
+      hauteCorseTwentyClubCoverage.untaggedLocations.length||hauteCorseTwentyClubCoverage.duplicateSections.length||
+      hauteCorseTwentyClubCoverage.ageEvidenceDoesNotBlock.some(v=>v!==true)){
+      throw new Error("La Haute-Corse doit proposer 20 clubs autonomes documentés dans 17 communes : "+JSON.stringify(hauteCorseTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Haute-Corse : OK");
+
     const ardennesTwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "AS Tournes Renwez Mazures Arreux Montcornet","Joyeuse de Warcq","CA Villers-Semeuse",
