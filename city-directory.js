@@ -3339,8 +3339,8 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Saint-Maime",
       "region": "Alpes-de-Haute-Provence",
       "country": "France"
-    }
-     {
+    },
+    {
       "city": "Tallard",
       "region": "Hautes-Alpes",
       "country": "France"
