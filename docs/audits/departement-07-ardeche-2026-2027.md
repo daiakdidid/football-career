@@ -1,6 +1,7 @@
 # Département 07 — Ardèche : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue, de la fusion et du déploiement.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/84 — fusionnée dans `main` (commit `7cc0ef45bb7684e295f3cc61a677c94e6cb54f0c`).  
 **Périmètre :** 20 clubs réels localisés dans le département 07, référencés dans `game-data.js` et dans le répertoire des villes.
 
 ## Méthode de sélection
@@ -66,10 +67,10 @@ La sélection retient 20 clubs autonomes ou associations de club clairement iden
 - [x] Chaque club possède une commune de référence et une source de localisation.
 - [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Les fiches distinguent les catégories vérifiées des catégories non documentées.
-- [ ] Test navigateur sur la branche de travail réussi.
-- [ ] Test navigateur sur `main` réussi.
-- [ ] Pull request revue et fusionnée dans `main`.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site publié réussi.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 53005771790).
+- [x] Test navigateur sur `main` réussi (Actions run 53005913899).
+- [x] Pull request revue et fusionnée dans `main`.
+- [x] Déploiement GitHub Pages réussi (Actions run 53005913961).
+- [x] Test navigateur du site publié réussi (Actions run 53005964681).
 
-**Statut final : en attente des contrôles automatisés et du déploiement.**
+**Statut final : validé.**
