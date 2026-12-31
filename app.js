@@ -1215,6 +1215,7 @@ function isClubEligibleAtAge(details = {}, age) {
 
     Object.keys(competitionEvidence || {}).forEach(group => {
       if (group === "U13") documented.add("U13");
+      if (["U14", "U16", "U18"].includes(group)) documented.add(group);
       if (group === "U15") { documented.add("U14"); documented.add("U15"); }
       if (group === "U17") { documented.add("U16"); documented.add("U17"); }
       if (group === "U20") { documented.add("U18"); documented.add("U19"); documented.add("U20"); }
