@@ -1434,6 +1434,7 @@ window.FOOTBALL_GAME_DATA = {
         "St. Villefranchois": {
           city: "Villefranche-de-Rouergue",
           officialName: "St. Villefranchois",
+          affiliationNumber: "512748",
           activity2026_27: "Seniors D2/D5 · U13 D1/D3 et équipes jeunes 2026-2027",
           youthCompetition: "U13 D1/D3 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/st-villefranchois",
@@ -1453,6 +1454,7 @@ window.FOOTBALL_GAME_DATA = {
         "US Montbazens Rignac": {
           city: "Rignac",
           officialName: "Union Sportive Montbazens Rignac",
+          affiliationNumber: "561143",
           activity2026_27: "Seniors R3/D2/D3 · parcours jeunes mutualisé distinct en 2026-2027",
           youthCompetition: "Parcours jeunes via groupement Montbazens-Rignac ; groupement non compté comme club",
           locationSource: "https://thefootdata.com/en/clubs/union-sportive-montbazens-rignac",
@@ -1472,6 +1474,7 @@ window.FOOTBALL_GAME_DATA = {
         "Foot Segala Rieupeyroux Salvetat": {
           city: "Rieupeyroux",
           officialName: "Foot Segala Rieupeyroux Salvetat",
+          affiliationNumber: "549427",
           activity2026_27: "Seniors D1/D3 · féminines D1 · U13 D1 (poule officielle District) · équipes jeunes 2026-2027",
           youthCompetition: "U13 D1 et autres équipes jeunes", U15 et U17",
           locationSource: "https://thefootdata.com/en/clubs/foot-segala-rieupeyroux-salvetat",
@@ -1491,8 +1494,9 @@ window.FOOTBALL_GAME_DATA = {
         "Espoir Football Club 88": {
           city: "Baraqueville",
           officialName: "Espoir Football Club 88",
-          activity2026_27: "Seniors D2/D4 · U13 et U11 2026-2027",
-          youthCompetition: "U13 et U11",
+          affiliationNumber: "552063",
+          activity2026_27: "Seniors R3/D2/D4 · féminines D1 · U11 2026-2027 ; U13 via le groupement Espoir Foot 88, structure distincte",
+          youthCompetition: "U11 ; parcours U13 via Espoir Foot 88 Grpt, non compté comme équipe autonome du club",
           locationSource: "https://thefootdata.com/en/clubs/espoir-football-club-88",
           locationSourceType: "secondary-fff-club-register",
           locationNote: "",
@@ -1510,6 +1514,7 @@ window.FOOTBALL_GAME_DATA = {
         "SO Millavois": {
           city: "Millau",
           officialName: "S.O. Millavois",
+          affiliationNumber: "503091",
           activity2026_27: "Seniors R3/D2/D4 · 13 équipes jeunes dont U13 D1/D2 2026-2027",
           youthCompetition: "U13 D1/D2 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/so-millavois",
@@ -1529,6 +1534,7 @@ window.FOOTBALL_GAME_DATA = {
         "Rodez Aveyron Football": {
           city: "Rodez",
           officialName: "Rodez Aveyron Football",
+          affiliationNumber: "505909",
           activity2026_27: "Seniors Ligue 2/N2/R2 · féminines D3/R1 · U13 D1 et équipes U15 à U19 2026-2027",
           youthCompetition: "U13 D1, U15, U16, U17, U18 et U19", U16, U17, U18 et U19",
           locationSource: "https://rodezaveyronfootball.com/paul-lignon/",
@@ -1548,6 +1554,7 @@ window.FOOTBALL_GAME_DATA = {
         "FC Comtal": {
           city: "Sébazac-Concourès",
           officialName: "Fc Comtal",
+          affiliationNumber: "564342",
           activity2026_27: "Seniors 2 équipes · U15/U17/U18/U19 2026-2027 ; pas d'U13 actuel confirmé",
           youthCompetition: "U15, U17, U18 et U19 ; pas d'U13 actuel confirmé", U17, U18 et U19 ; pas d'U13 actuel confirmé",
           locationSource: "https://thefootdata.com/en/clubs/fc-comtal",
@@ -1567,6 +1574,7 @@ window.FOOTBALL_GAME_DATA = {
         "Luc Primaube FC": {
           city: "Luc-la-Primaube",
           officialName: "Luc Primaube F.C.",
+          affiliationNumber: "544843",
           activity2026_27: "Seniors R3/D1/D3/D5 · U13 D1/D2 (poules officielles District) · autres équipes jeunes",
           youthCompetition: "U13 D1/D2 et autres équipes jeunes", U15 et U17",
           locationSource: "https://thefootdata.com/en/clubs/luc-primaube-fc",
@@ -1586,6 +1594,7 @@ window.FOOTBALL_GAME_DATA = {
         "Onet Le Chateau Football": {
           city: "Onet-le-Château",
           officialName: "Onet Le Chateau Football",
+          affiliationNumber: "525743",
           activity2026_27: "Seniors N2/R2/D1 · U13 D1/D2 · équipes U15/U17 2026-2027",
           youthCompetition: "U13 D1/D2, U15 et U17", U15 et U17",
           locationSource: "https://thefootdata.com/en/clubs/onet-le-chateau-football",
@@ -1605,6 +1614,7 @@ window.FOOTBALL_GAME_DATA = {
         "FC Monasterien": {
           city: "Le Monastère",
           officialName: "F.C. Monasterien",
+          affiliationNumber: "524089",
           activity2026_27: "Seniors R3/D2 · féminines D2 · U13 D1 (poule officielle District)",
           youthCompetition: "U13 D1 selon le calendrier officiel District", U15 et U17",
           locationSource: "https://thefootdata.com/en/clubs/fc-monasterien",
@@ -1624,6 +1634,7 @@ window.FOOTBALL_GAME_DATA = {
         "Druelle FC": {
           city: "Druelle-Balsac",
           officialName: "Druelle F. C.",
+          affiliationNumber: "531494",
           activity2026_27: "Seniors R3/D2/D3 · féminines R1 · U13 D1 (poule officielle District) · autres équipes jeunes 2026-2027",
           youthCompetition: "U13 D1, autres équipes jeunes", U15 et U13",
           locationSource: "https://thefootdata.com/en/clubs/druelle-f-c",
@@ -1643,6 +1654,7 @@ window.FOOTBALL_GAME_DATA = {
         "Et.S. Combes": {
           city: "Aubin",
           officialName: "Et.S. Combes",
+          affiliationNumber: "506037",
           activity2026_27: "Seniors D2/D3/D5 · U13 D2 (poule officielle District) · U17 D2 · U15 D2 · U11 2026-2027",
           youthCompetition: "U13 D2, U17 D2, U15 D2 et U11", U15 D2 et U11",
           locationSource: "https://thefootdata.com/en/clubs/ets-combes",
@@ -1663,6 +1675,7 @@ window.FOOTBALL_GAME_DATA = {
         "Ouest Aveyron Football": {
           city: "Villeneuve",
           officialName: "Ouest Aveyron Football",
+          affiliationNumber: "560830",
           activity2026_27: "Seniors R3/D2 · U13 D2/D4 et équipes jeunes 2026-2027",
           youthCompetition: "U13 D2/D4 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/ouest-aveyron-football",
@@ -1681,6 +1694,7 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: {
         "FC Naucellois": {
           city: "Naucelle", officialName: "F.C. Naucellois",
+          affiliationNumber: "506103",
           activity2026_27: "Seniors D2/D4/D5 · U13 D3 et équipes jeunes 2026-2027",
           youthCompetition: "U13 D3 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/fc-naucellois",
@@ -1699,6 +1713,7 @@ window.FOOTBALL_GAME_DATA = {
         "AS Olemps": {
           city: "Olemps",
           officialName: "A.S. Olemps",
+          affiliationNumber: "520605",
           activity2026_27: "Seniors R3/D3/D5 · U13 D2 (poule officielle District)",
           youthCompetition: "U13 D2 selon le calendrier officiel District",
           locationSource: "https://thefootdata.com/en/clubs/as-olemps",
@@ -1718,6 +1733,7 @@ window.FOOTBALL_GAME_DATA = {
         "AS de St Geniez d'Olt": {
           city: "Saint-Geniez-d'Olt",
           officialName: "A.S. De St Geniez D'Olt",
+          affiliationNumber: "520604",
           activity2026_27: "Seniors D1/D4 · féminines D2 · U13 D2 et équipes jeunes 2026-2027",
           youthCompetition: "U13 D2 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
@@ -1737,6 +1753,7 @@ window.FOOTBALL_GAME_DATA = {
         "US Espalionnaise": {
           city: "Espalion",
           officialName: "U.S. Espalionnaise",
+          affiliationNumber: "506080",
           activity2026_27: "Seniors D1/D3 · U15 D2 · deux équipes U13 2026-2027",
           youthCompetition: "U15 D2 et deux équipes U13",
           locationSource: "https://thefootdata.com/en/clubs/us-espalionnaise",
@@ -1756,6 +1773,7 @@ window.FOOTBALL_GAME_DATA = {
         "AS d'Aguessac": {
           city: "Aguessac",
           officialName: "A.S. D'Aguessac",
+          affiliationNumber: "518154",
           activity2026_27: "Seniors D1/D3/D5 · U17 D2 · U15 D2 · U13 D4 · U11 D1 2026-2027",
           youthCompetition: "U17 D2, U15 D2, U13 D4 et U11 D1",
           locationSource: "https://thefootdata.com/en/clubs/as-daguessac",
@@ -1775,6 +1793,7 @@ window.FOOTBALL_GAME_DATA = {
         "St. St Affricain": {
           city: "Saint-Affrique",
           officialName: "St. St Affricain",
+          affiliationNumber: "503171",
           activity2026_27: "Seniors D1/D2/D3 · U13 D1/D3 · équipes jeunes 2026-2027",
           youthCompetition: "U13 D1/D3 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/st-st-affricain",
@@ -1794,6 +1813,7 @@ window.FOOTBALL_GAME_DATA = {
         "US Requistanaise": {
           city: "Réquista",
           officialName: "U.S. Requistanaise",
+          affiliationNumber: "505910",
           activity2026_27: "Seniors D1/D2/D3 · parcours U13 Réquista/Pareloup mutualisé 2026-2027",
           youthCompetition: "Parcours U13 mutualisé Réquista/Pareloup ; groupement non compté comme club",
           locationSource: "https://thefootdata.com/en/clubs/us-requistanaise",
