@@ -701,7 +701,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Saint-Didier-sous-Aubenas", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["US Bas Vivarais"],
-      clubDetails: { "US Bas Vivarais": { minAge: 14, maxAge: 18, youthCompetition: "U15, U17 et U18 féminines · saison 2026-2027 ; école jeunes partagée avec les clubs voisins selon catégories", districtGroup: "District Drôme-Ardèche", locationSource: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais", locationSourceType: "secondary-club-profile", source: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais" } }
+      clubDetails: { "US Bas Vivarais": { minAge: 12, maxAge: 18, youthCompetition: "U13 D3/D6, U15, U17 et U18 féminines · saison 2026-2027 ; seniors D2/D4/D5", districtGroup: "District Drôme-Ardèche", locationSource: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais", locationSourceType: "secondary-club-profile", source: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais" } }
     },
     {
       city: "Le Cheylard", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
@@ -721,7 +721,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Mauves", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["Racing Club Malvinois"],
-      clubDetails: { "Racing Club Malvinois": { minAge: 6, maxAge: 18, youthCompetition: "École de football et catégories jeunes ; club affilié au District Drôme-Ardèche, niveaux 2026-2027 à confirmer", districtGroup: "District Drôme-Ardèche", locationSource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSourceType: "district-official-directory", source: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/" } }
+      clubDetails: { "Racing Club Malvinois": { minAge: 6, maxAge: 18, youthCompetition: "École de football et catégories jeunes ; équipes seniors D3/D4 engagées en 2026-2027", districtGroup: "District Drôme-Ardèche", locationSource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSourceType: "district-official-directory", currentActivitySource: "https://www.liguesdefoot.fr/match/321376/25-10-2026-us-val-day-rc-malvinois-mauve/", source: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/" } }
     },
     {
       city: "Lamastre", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
