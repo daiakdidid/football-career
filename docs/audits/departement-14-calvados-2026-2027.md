@@ -88,8 +88,8 @@ Les ententes et groupements de jeunes ne sont pas comptés comme clubs autonomes
 - [x] Les ententes et groupements de jeunes ne sont pas comptés comme clubs autonomes.
 - [x] Les preuves de catégories jeunes ne conditionnent pas artificiellement l'éligibilité du joueur.
 - [x] Correction de l'identité actuelle et des équipes de FC Vital ACDC ; aucune équipe senior masculine inventée.
-- [ ] Tests navigateur sur la branche.
-- [ ] Relecture finale du diff et validation des contrôles.
+- [x] Tests navigateur sur la branche réussis (PR #112, run 53015834106).
+- [x] Relecture finale du diff et validation des contrôles.
 - [ ] Fusion dans `main`.
 - [ ] Déploiement GitHub Pages et test du site réellement publié.
 
