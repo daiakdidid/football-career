@@ -546,6 +546,18 @@ const { chromium } = require("playwright");
           !club.details.currentActivitySource
         ).map(club => club.name),
         missingCityDirectory,
+        unsupportedAgeGates: clubs.filter(club =>
+          club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)
+        ).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club =>
+          club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)
+        ).map(club => club.name),
+        verifiedAgeThresholds: {
+          mouzon: clubs.find(club => club.name === "AS de Mouzon")?.details.minAge === 3 &&
+            clubs.find(club => club.name === "AS de Mouzon")?.details.verifiedMinAge === 3,
+          ocpam: clubs.find(club => club.name === "OCPAM")?.details.minAge === 6 &&
+            clubs.find(club => club.name === "OCPAM")?.details.verifiedMinAge === 6
+        },
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -560,6 +572,9 @@ const { chromium } = require("playwright");
         ardennesTwentyClubCoverage.wrongCity.length ||
         ardennesTwentyClubCoverage.missingEvidence.length ||
         ardennesTwentyClubCoverage.missingCityDirectory.length ||
+        ardennesTwentyClubCoverage.unsupportedAgeGates.length ||
+        ardennesTwentyClubCoverage.unsupportedMaximumAge.length ||
+        Object.values(ardennesTwentyClubCoverage.verifiedAgeThresholds).some(value => value !== true) ||
         ardennesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("Les Ardennes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardennesTwentyClubCoverage));
     }
