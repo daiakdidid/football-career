@@ -1,6 +1,6 @@
 # Département 16 — Charente : audit de 20 clubs autonomes 2026-2027
 
-**État : audit en cours ; intégration sur branche de travail, validation et publication à venir.**
+**État : tests navigateur de branche réussis ; fusion, déploiement et vérification publique restent à effectuer.**
 
 ## Méthode et périmètre
 
@@ -70,8 +70,8 @@ Fiches individuelles consultées pour les quatre clubs ajoutés :
 - [x] 4 clubs seniors D3 confirmés par la publication du District et recoupés par des fiches individuelles secondaires.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Aucune limite d'âge inférée de la seule présence en U13.
-- [ ] Tests navigateur sur la branche.
-- [ ] Relecture finale du diff et validation des contrôles.
+- [x] Tests navigateur sur la branche réussis (run 53017750886 ; couverture Charente explicitement confirmée dans les logs).
+- [x] Relecture finale du diff et validation des contrôles.
 - [ ] Fusion dans main.
 - [ ] Déploiement GitHub Pages et test du site réellement publié.
 
