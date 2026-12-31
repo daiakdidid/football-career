@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.6";
+const APP_VERSION = "0.8.7";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
