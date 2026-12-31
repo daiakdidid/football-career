@@ -1,8 +1,8 @@
 # Département 08 — Ardennes : audit du vivier de 20 clubs 2026-2027
 
-**État : validé, fusionné et publié le 31 décembre 2026.**  
+**État : consolidation corrective en cours ; validation finale après tests et publication.**  
 **Base initiale :** PR [#85](https://github.com/daiakdidid/football-career/pull/85).  
-**Consolidation finale :** commit `bf9854d0a8e7555f0771df9f27bfb68a54ffe727` · PR [#89](https://github.com/daiakdidid/football-career/pull/89).  
+**Consolidation corrective :** remplacement de US Machault par OCPAM pour aligner le vivier intégré avec la liste de 20 clubs effectivement auditée.  
 **Contrôles finaux réussis :** Chromium sur la branche (run [53007121101](https://github.com/daiakdidid/football-career/actions/runs/53007121101)), Chromium sur `main` (run [53007255617](https://github.com/daiakdidid/football-career/actions/runs/53007255617)), déploiement Pages (run [53007255624](https://github.com/daiakdidid/football-career/actions/runs/53007255624)) et test du site public (run [53007327407](https://github.com/daiakdidid/football-career/actions/runs/53007327407)).  
 **Périmètre :** 20 clubs distincts dans 20 communes de référence du département des Ardennes (08).
 
@@ -76,7 +76,7 @@ Le District des Ardennes confirme officiellement l'ouverture des engagements 202
 ## Règles d'utilisation dans le jeu
 
 - Les 20 clubs constituent le vivier du département 08 ; leur présence n'est pas une garantie de place, de détection, de contrat ou de temps de jeu.
-- US Machault reste une référence locale complémentaire dans les données du jeu, mais n'est pas compté dans le noyau de 20 clubs U13 car il n'apparaît pas dans les groupes de première phase consultés.
+- US Machault n'est pas retenu dans le vivier de 20 clubs : le club retenu est OCPAM, structure issue de la fusion de 2024 entre l'AS Prix-lès-Mézières et l'OCNA. OCPAM est confirmé par son site officiel et son équipe U13 M3 2026-2027 ; sa commune footballistique de référence est Prix-lès-Mézières.
 - Les clubs disposent de niveaux différents : certains proposent une filière régionale ou interdistrict, d'autres un parcours départemental de proximité.
 - Les ententes et les regroupements territoriaux restent identifiés sous leur dénomination réelle ; ils ne sont pas comptés comme des clubs supplémentaires.
 - L'AS de Mouzon propose une pratique baby-foot annoncée dès 3 ans ; les autres âges sont renseignés uniquement lorsque les sources le permettent.
