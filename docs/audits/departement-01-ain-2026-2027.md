@@ -45,6 +45,18 @@ La source recense les catégories U7, U9, U11 et U13 et leurs responsables. La s
 **Interprétation correcte :** ce PDF recense les responsables et leurs coordonnées, pas les effectifs, les places disponibles ni une garantie d'inscription. Le code du jeu utilise ces groupes comme preuve qu'un interlocuteur de catégorie est déclaré par le District ; l'écran ne doit pas présenter cette preuve comme une confirmation de place ou d'inscription individuelle.
 
 Le District précise que les lignes bleues correspondent à des coordonnées mises à jour. Une ligne blanche n'est pas une preuve d'absence de catégorie. La ligne U7 d'Essor Bresse Saône n'apparaît pas dans ce document ; le jeu ne propose donc pas ce club à l'âge U6/U7 sur la seule base de ce fichier.
+## Contrôle de l'identité et de la commune
+
+Le District publie une liste officielle des clubs présents par canton et des communes composant chaque canton :
+https://ain.fff.fr/wp-content/uploads/sites/7/2024/02/liste-des-cantons-Elus.pdf
+
+Cette liste permet de contrôler le secteur géographique, mais elle ne suffit pas toujours à identifier la commune du siège ou du terrain principal. Les adresses de correspondants du répertoire des clubs sont utilisées comme contrôle complémentaire, sans les confondre avec l'adresse d'un stade.
+
+**Correction vérifiée — AS Misérieux Trévoux :** le club est implanté principalement à Trévoux (Complexe sportif de Fétan), avec un terrain secondaire à Misérieux. Le profil officiel du District décrit explicitement ces deux communes ; le répertoire officiel des correspondants donne également une adresse à 296 avenue Guigue, 01600 Trévoux. La fiche du jeu utilise donc désormais **Trévoux** comme commune principale et conserve **Misérieux** comme commune secondaire.
+- Profil officiel du District : https://ain.fff.fr/wp-content/uploads/sites/7/2018/12/PLEINE-LUCARNE-N%C2%B019.pdf
+- Répertoire officiel des clubs, adresse AS Misérieux Trévoux : https://ain.fff.fr/wp-content/uploads/sites/7/2019/10/coordonn%C3%A9es-des-clubs-POUR-SITE.pdf
+
+**État du contrôle communal :** la correction de l'AS Misérieux Trévoux est établie. Les 19 autres associations restent à recouper individuellement avec leur siège, leur terrain principal et, le cas échéant, leurs terrains secondaires avant validation finale du département.
 ## Preuves d'engagement en compétition
 
 ### U13 — équipes effectivement engagées / présentes
