@@ -3351,6 +3351,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Vezzani",
+      "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
       "city": "Vic-Fezensac",
       "region": "Gers",
       "country": "France"
