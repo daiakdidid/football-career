@@ -1,8 +1,9 @@
 # Département 07 — Ardèche : audit du vivier de 20 clubs 2026-2027
 
-**État : correction du périmètre exact de 20 clubs en cours de validation.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
 **PR initiale :** https://github.com/daiakdidid/football-career/pull/84 — fusionnée dans `main`.  
-**Finalisation du rattachement et du contrôle :** PR #131, fusionnée dans `main` (commit `af25c4a3fa2d4ad95ad6751ec0d84702c06dcada`).  
+**Finalisation du rattachement et du contrôle :** PR #131, fusionnée dans `main` (commit `af25c4a3fa2d4ad95ad6751ec0d84702c06dcada`).
+**Correction du périmètre exact à 20 clubs :** PR #161, fusionnée dans `main` (commit `3ad08ef1c158b8ac6135b6e5e9a2144955e683d8`).  
 **Périmètre :** exactement 20 clubs principaux audités dans 20 communes. L'option locale supplémentaire US Bas Vivarais est retirée pour respecter le format de 20 clubs par département.
 
 ## Finalisation technique
@@ -71,10 +72,10 @@ La sélection retient 20 clubs autonomes ou associations de club clairement iden
 - [x] Chaque club possède une commune de référence et une source de localisation.
 - [x] Les 20 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Les fiches distinguent les catégories vérifiées des catégories non documentées.
-- [ ] Test navigateur sur la branche corrigée.
-- [ ] Pull request de correction revue et fusionnée dans `main`.
-- [ ] Test navigateur sur `main` après fusion.
-- [ ] Déploiement GitHub Pages après correction.
-- [ ] Test navigateur du site publié après correction.
+- [x] Test navigateur sur la branche corrigée réussi (workflow 993, run `53034294019`).
+- [x] PR #161 revue et fusionnée dans `main`.
+- [x] Test navigateur sur `main` réussi (workflow 996, run `53034442729`).
+- [x] Déploiement GitHub Pages réussi (workflow 760, run `53034442748`).
+- [x] Test navigateur du site publié réussi (workflow 623, run `53034482582`).
 
-**Statut final : correction en attente de validation.**
+**Statut final : validé, fusionné et publié le 31 décembre 2026.**
