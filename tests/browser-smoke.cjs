@@ -84,6 +84,64 @@ const { chromium } = require("playwright");
       throw new Error("L'Ain doit proposer 20 clubs réels sans verrouillage par preuves de catégories : " + JSON.stringify(ainTwentyClubCoverage));
     }
 
+    const aisneTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "PTT Laon","Thiérache du Centre","Marle","Montcornet","Guignicourt",
+        "Chemin des Dames","Buire Hirson Watigny","Athies SS Laon","Bohain",
+        "Olympique Saint-Quentin","Moy Aisne","Brissy-Hamégicourt","Arsenal Club",
+        "Itancourt","Ribemont","3 Châteaux","Chauny","Vallée Ailette","Belleu","BCV"
+      ];
+      const expectedCities = [
+        "Laon","La Capelle","Marle","Montcornet","Guignicourt","Corbeny","Buire",
+        "Athies-sous-Laon","Bohain-en-Vermandois","Saint-Quentin","Moy-de-l'Aisne",
+        "Brissy-Hamégicourt","Charmes","Itancourt","Ribemont","Coucy-le-Château-Auffrique",
+        "Chauny","Chavignon","Belleu","Braine"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Aisne")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.region === "Hauts-de-France" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })))
+        .filter(club => expectedNames.includes(club.name));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.city ||
+          !club.details.locationSource ||
+          !club.details.source ||
+          !club.details.officialName ||
+          !club.details.districtGroup
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        groupCounts: ["A","B","C"].map(group => clubs.filter(club => club.details.districtGroup === "U13 D1 groupe " + group).length),
+        missingCityDirectory,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthContactGroups: [] }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (aisneTwentyClubCoverage.count !== 20 ||
+        aisneTwentyClubCoverage.uniqueCount !== 20 ||
+        aisneTwentyClubCoverage.missing.length ||
+        aisneTwentyClubCoverage.missingLocationEvidence.length ||
+        aisneTwentyClubCoverage.wrongCity.length ||
+        aisneTwentyClubCoverage.groupCounts.join(",") !== "8,9,3" ||
+        aisneTwentyClubCoverage.missingCityDirectory.length ||
+        aisneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Aisne doit proposer 20 clubs documentés sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),

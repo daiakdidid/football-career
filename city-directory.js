@@ -3039,6 +3039,106 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuydcoote",
       "region": "Nord",
       "country": "France"
+    },
+    {
+      "city": "Laon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "La Capelle",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Marle",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Montcornet",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Guignicourt",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Corbeny",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Buire",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Athies-sous-Laon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Bohain-en-Vermandois",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Quentin",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Moy-de-l'Aisne",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Brissy-Hamégicourt",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Charmes",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Itancourt",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Ribemont",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Coucy-le-Château-Auffrique",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Chauny",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Chavignon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Belleu",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Braine",
+      "region": "Aisne",
+      "country": "France"
     }
   ],
   "Angleterre": [
