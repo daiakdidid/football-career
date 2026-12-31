@@ -538,7 +538,7 @@ function getStartClubOptions(location, age) {
   }));
   const isEligibleAtAge = option => {
     const minimum = option.details.minAge ?? 5;
-    const maximum = getClubMaximumAge(option.details, 18);
+    const maximum = getClubMaximumAge(option.details, 35);
     const categoryEligibility = isClubEligibleAtAge(option.details, age);
     if (categoryEligibility === false) return false;
     const youthText = option.details.youthCompetition || "";
@@ -1181,10 +1181,12 @@ function getFrenchYouthCategory(age) {
   return `U${numericAge + 1}`;
 }
 
-function getClubMaximumAge(details = {}, defaultMaximum = 18) {
-  // La présence d'un club dans le vivier départemental ne dépend pas
-  // d'une preuve documentaire pour chaque catégorie d'âge.
-  return Number(details.maxAge ?? defaultMaximum);
+function getClubMaximumAge(details = {}, defaultMaximum = 35) {
+  // Les anciennes valeurs maxAge décrivaient la dernière catégorie jeune
+  // documentée, pas l'âge maximal d'accueil du club. Seule une limite adulte
+  // explicitement vérifiée peut restreindre le vivier ; sinon, les seniors
+  // amateurs restent accessibles après 18 ans.
+  return Number(details.verifiedMaxAge ?? defaultMaximum);
 }
 
 window.getClubMaximumAge = getClubMaximumAge;
@@ -4457,7 +4459,7 @@ function simulateSeasonScreen(careerId) {
     const localNames = getAmateurClubPool(career.location).filter(name => name !== career.currentClub.name);
     localNames.forEach((name, index) => {
       const details = career.location.clubDetails?.[name] || {};
-      if (age < (details.minAge ?? 5) || age > getClubMaximumAge(details, 18) || isClubEligibleAtAge(details, age) === false) return;
+      if (age < (details.minAge ?? 5) || age > getClubMaximumAge(details, 35) || isClubEligibleAtAge(details, age) === false) return;
       const clubReputation = Number(details.reputation ?? 15);
       const lowerLevelOption = clubReputation <= Number(career.currentClub.reputation || 15) - 4;
       const requiredRating = lowerLevelOption ? Math.max(27, 33 + Math.max(0, clubReputation - 12) * 0.22) : 38 + Math.max(0, clubReputation - 20) * 0.35;
