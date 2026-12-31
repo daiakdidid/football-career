@@ -2026,6 +2026,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Périgueux",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Geniès",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
       "city": "Venarey-les-Laumes",
       "region": "Côte-d'Or",
       "country": "France"
