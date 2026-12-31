@@ -19,6 +19,7 @@ Le District confirme l'organisation de compétitions U13 D1 à D6, ainsi que les
 - **FC Cheylarois** et **USPHC** : les premières catégories jeunes documentées commencent à U15 ; aucune équipe U13 engagée n'est identifiée dans les sources consultées.
 - **US Rochemaure** : certaines catégories de jeunes fonctionnent en entente avec l'US Meysse. L'entente ne constitue pas un club indépendant supplémentaire.
 - **FC du Plateau Ardéchois** : le référentiel 2026-2027 recense des équipes seniors D3/D4, féminines D2, U19 D2, U17, U15 et U13 D3. Le répertoire sectoriel du District mentionne aussi « US La Croix du Fraysse » dans le secteur d'Étables ; aucun rapprochement juridique automatique n'est fait entre ce libellé et le FC du Plateau Ardéchois, dont la fiche actuelle porte l'affiliation 519782 et l'adresse du stade de la Croix du Fraysse.
+- **Sporting Club Bourguésan** : le site du club utilise l'identité SCB 07 ; le répertoire sectoriel du District affiche un libellé combiné « S.C. Bourguésan/F.C. Viviers ». Le jeu conserve une seule entrée pour le club, sans créer de doublon pour le FC Viviers.
 
 ## Les 20 clubs intégrés
 
