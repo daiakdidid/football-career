@@ -173,10 +173,11 @@ Les preuves de calendrier ou de traitement de rencontres ne garantissent pas qu'
 
 ### Compléments de preuves primaires LAuRAFoot
 
-- **U15 R2 :** le Bureau Plénier de la Ligue du 17 juillet 2026 confirme le repêchage de Montréal-la-Cluse en poule D et le basculement de Misérieux-Trévoux en poule B pour le championnat U15 R2 2026-2027. Source officielle : https://laurafoot.fff.fr/simple/page/12/
-- **U18 R2 :** le compte rendu officiel de la commission régionale du 21 décembre 2026 cite Bourg Sud en poule C du championnat U18 R2. Source officielle : https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/042b432eeae1fc304642e8fea0040d0d.pdf#page=6
+**U15 R2 — AS Misérieux Trévoux :** la référence précédemment utilisée (`https://laurafoot.fff.fr/simple/page/12/`) a été réouverte et contrôlée. Il s'agit d'une page d'archives d'actualités de septembre 2026 qui ne démontre pas l'engagement de l'ASMT en U15 R2. Elle est donc écartée comme preuve primaire. La catégorie U15 reste enregistrée uniquement comme donnée secondaire issue du référentiel public FFF consulté via Mon Petit Club : https://monpetitclub.fr/clubs/miserieux-tre-22062/.
 
-Ces deux pièces ont été transférées dans `competitionEvidence` (preuve primaire) et retirées de `secondaryCompetitionEvidence` pour les catégories concernées.
+- **U18 R2 — Bourg Sud :** le compte rendu officiel de la commission régionale du 21 décembre 2026 cite Bourg Sud en poule C du championnat U18 R2. Source officielle : https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/042b432eeae1fc304642e8fea0040d0d.pdf#page=6
+
+Cette pièce reste une preuve primaire dans `competitionEvidence` pour Bourg Sud U18. La catégorie U15 de l'ASMT demeure dans `secondaryCompetitionEvidence`.
 ### Complément de catégories — référentiels secondaires issus des données publiques FFF
 
 Les bulletins du District ne donnent pas une liste exhaustive de toutes les équipes. Pour ne pas sous-estimer les catégories réellement proposées, les fiches intègrent aussi un second niveau de preuve : Mon Petit Club indique explicitement utiliser le référentiel public FFF ; TheFootData et SportCorico fournissent des listes de clubs/équipes par saison. Ces sources sont **secondaires** : elles permettent d'identifier les catégories 2026-2027 à vérifier, mais ne remplacent pas une pièce primaire du District ou du club.
@@ -187,7 +188,7 @@ Dans le jeu, les catégories de `secondaryCompetitionEvidence` sont utilisées p
 |---|---|---|
 | Ain Sud | U14, U15, U16, U17, U18, U20 | https://monpetitclub.fr/clubs/ain-sud-25312/ |
 | Ambérieu FC | U15, U17, U19 | https://thefootdata.com/clubs/amberieu-fc?saison=2026 |
-| AS Misérieux Trévoux | U16, U17, U18, U20 | https://monpetitclub.fr/clubs/miserieux-tre-22062/ |
+| AS Misérieux Trévoux | U15, U16, U17, U18, U20 | https://monpetitclub.fr/clubs/miserieux-tre-22062/ |
 | AS Montréal-la-Cluse | U17, U18 | https://monpetitclub.fr/clubs/as-montreal-la-cluse-3827/ |
 | CS Belley | U18 | https://monpetitclub.fr/clubs/cs-belley-2181/ |
 | Bourg Sud | U15, U20 | https://monpetitclub.fr/clubs/bourg-sud-19846/ |
