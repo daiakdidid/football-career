@@ -13,6 +13,10 @@ La participation U13 est une preuve d'activité jeune, pas une limite d'âge du 
 Sources officielles :
 - District Doubs-Territoire de Belfort, groupes U13G phase automne 2026-2027 (28 août 2026) : https://doubs-territoire-de-belfort.fff.fr/simple/u13g-groupes-phase-automne-saison-26-27/
 - District Doubs-Territoire de Belfort, calendriers seniors D1/D2/D3 2026-2027 (19 août 2026) : https://doubs-territoire-de-belfort.fff.fr/simple/page/14/
+- District Doubs-Territoire de Belfort, calendrier officiel Départemental 1 2026-2027 : https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/b0e9fad89b2dfe3169577aef70951a5f.pdf
+- District Doubs-Territoire de Belfort, calendrier officiel Départemental 2 2026-2027 : https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/fce6540d62fcf20bf540754e93949e14.pdf
+- District Doubs-Territoire de Belfort, calendrier officiel Départemental 3 2026-2027 : https://doubs-territoire-de-belfort.fff.fr/wp-content/uploads/sites/47/bsk-pdf-manager/51138fc0ddb5dbe6afc92c6f20d66d0d.pdf
+- Ligue Bourgogne-Franche-Comté, composition officielle des groupes seniors masculins R1/R2/R3 2026-2027 (mise à jour le 23 juillet 2026) : https://lbfc.fff.fr/wp-content/uploads/sites/11/bsk-pdf-manager/3d6e9b32d3e70b7087d5e3660ba28c57.pdf
 - District Doubs-Territoire de Belfort, documents officiels de la saison 2026-2027 : https://doubs-territoire-de-belfort.fff.fr/documents/
 
 Répertoire secondaire :
@@ -58,10 +62,10 @@ Besançon Football et Racing Besançon sont deux associations distinctes : leurs
 - [x] Les clubs sont des associations autonomes avec équipes seniors ; aucun groupement de jeunes n'est compté comme club supplémentaire.
 - [x] Sources officielles du District et fiches individuelles des compétitions 2026-2027 enregistrées.
 - [x] Suppression des bornes d'âge U13 génériques non justifiées.
-- [x] Test navigateur sur la branche réussi.
+- [x] Test navigateur sur la branche réussi (workflow 972).
 - [x] Fusion dans `main` (PR #155, commit `0a4f3640e8918d0db1007dbda8284970f38014ef`).
-- [x] Tests navigateur sur `main` réussis (workflow 971).
-- [x] Déploiement GitHub Pages réussi (workflow 751).
-- [x] Test navigateur du site réellement publié réussi (workflow 614).
+- [x] Tests navigateur sur `main` réussis (workflow 975).
+- [x] Déploiement GitHub Pages réussi (workflow 753).
+- [x] Test navigateur du site réellement publié réussi (workflow 616).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : validé, fusionné et publié le 31 décembre 2026.**
