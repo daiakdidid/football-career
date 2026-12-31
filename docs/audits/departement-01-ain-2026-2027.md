@@ -286,7 +286,7 @@ La correction est désormais implémentée dans la branche `audit/ain-youth-cate
 - [x] Définir la correspondance âge civil / année de naissance / catégorie de la saison 2026-2027.
 - [x] Appliquer l'éligibilité par catégorie dans le premier choix, les transferts, les recrutements et les clubs voisins.
 - [x] Ajouter les tests automatisés couvrant les âges 5 à 20 et les 20 fiches Ain.
-- [x] Obtenir un test navigateur concluant sur la dernière révision de la branche (run 52991343230, révision 56ad950).
+- [x] Obtenir un test navigateur concluant sur la dernière révision de la branche (run 52992254455, révision b86ab7b).
 - [ ] Vérifier la version publiée en direct après intégration.
 - [ ] Ne déclarer le département validé qu'après réussite de tous les contrôles.
 
