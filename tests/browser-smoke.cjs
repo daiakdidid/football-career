@@ -662,6 +662,7 @@ const { chromium } = require("playwright");
         cityDirectoryAubeCount: aubeDirectoryEntries.length,
         uniqueCityDirectoryAube,
         excludedOutOfDepartmentClub: clubs.some(club => club.name === "Romilly Champagne FC"),
+        creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -680,6 +681,7 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.cityDirectoryAubeCount !== 20 ||
         aubeTwentyClubCoverage.uniqueCityDirectoryAube !== 20 ||
         aubeTwentyClubCoverage.excludedOutOfDepartmentClub ||
+        !aubeTwentyClubCoverage.creneYPathway.includes("PSM/Creney") ||
         aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aube doit proposer 20 clubs distincts dans 20 communes du département 10, avec sources et implantations correctes : " + JSON.stringify(aubeTwentyClubCoverage));
     }
