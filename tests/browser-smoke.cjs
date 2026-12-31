@@ -36,6 +36,40 @@ const { chromium } = require("playwright");
       throw new Error("Le premier choix doit privilégier la proximité avant le prestige : " + JSON.stringify(firstClubProximity));
     }
 
+    const ainAgeEligibility = await page.evaluate(() => {
+      const location = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Saint-Maurice-de-Beynost");
+      const details = location.clubDetails["Ain Sud"];
+      const categoryResults = Array.from({length: 15}, (_, index) => {
+        const age = index + 5;
+        return { age, category: getFrenchYouthCategory(age), eligible: isClubEligibleAtAge(details, age) };
+      });
+      const u15 = { competitionEvidence: { U15: "source" } };
+      const u17 = { competitionEvidence: { U17: "source" } };
+      const u20 = { competitionEvidence: { U20: "source" } };
+      const legacy = { minAge: 6, maxAge: 18 };
+      const essor = window.FOOTBALL_GAME_DATA.locations.find(item => item.city === "Feillens")
+        ?.clubDetails?.["Essor Bresse Saône"];
+      return {
+        categoryResults,
+        u15: [isClubEligibleAtAge(u15, 13), isClubEligibleAtAge(u15, 14), isClubEligibleAtAge(u15, 15)],
+        u17: [isClubEligibleAtAge(u17, 15), isClubEligibleAtAge(u17, 16), isClubEligibleAtAge(u17, 17)],
+        u20: [isClubEligibleAtAge(u20, 17), isClubEligibleAtAge(u20, 18), isClubEligibleAtAge(u20, 19), isClubEligibleAtAge(u20, 20)],
+        legacy: [isClubEligibleAtAge(legacy, 5), isClubEligibleAtAge(legacy, 12)],
+        essorU6: isClubEligibleAtAge(essor, 5)
+      };
+    });
+    if (ainAgeEligibility.categoryResults.map(item => item.category).join(",") !==
+        "U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20" ||
+        ainAgeEligibility.categoryResults.slice(0, 8).some(item => !item.eligible) ||
+        ainAgeEligibility.categoryResults.slice(8).some(item => item.eligible) ||
+        ainAgeEligibility.u15.join(",") !== "true,true,false" ||
+        ainAgeEligibility.u17.join(",") !== "true,true,false" ||
+        ainAgeEligibility.u20.join(",") !== "true,true,true,true" ||
+        ainAgeEligibility.legacy.join(",") !== "true,true" ||
+        ainAgeEligibility.essorU6 !== false) {
+      throw new Error("L'éligibilité doit suivre les catégories FFF et les preuves propres à chaque club : " + JSON.stringify(ainAgeEligibility));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
