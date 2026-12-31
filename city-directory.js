@@ -3420,6 +3420,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Hautes-Alpes",
       "country": "France"
     },
+     {
+      "city": "La Bâtie-Neuve",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
