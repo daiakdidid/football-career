@@ -787,11 +787,11 @@ const { chromium } = require("playwright");
         ["EXCIDEUIL ST MEDARD","Excideuil"],
         ["FAUX FC","Faux"],
         ["LIMEUIL FC","Limeuil"],
-        ["PERIGUEUX FOOT","Périgueux"],
+        ["PERIGUEUX FOOT","Marsac-sur-l'Isle"],
         ["MONTPON MENESPLET FC","Montpon-Ménestérol"],
         ["MUSSIDAN ST MEDARD","Mussidan"],
         ["NONTRON ST PARDOUX","Nontron"],
-        ["SANILHACOIS SA","Notre-Dame-de-Sanilhac"],
+        ["SANILHACOIS SA","Sanilhac"],
         ["PRIGONRIEUX FC","Prigonrieux"],
         ["RIBERACOIS CA","Ribérac"],
         ["SARLAT MARCILLAC FC","Sarlat-la-Canéda"],
@@ -829,7 +829,7 @@ const { chromium } = require("playwright");
           !club.details.activity2026_27 ||
           !club.details.seniorCompetition ||
           !club.details.locationSource ||
-          club.details.locationSourceType!=="secondary" ||
+          !["secondary","official"].includes(club.details.locationSourceType) ||
           !club.details.currentActivitySource ||
           club.details.currentActivitySourceType!=="secondary" ||
           !club.details.officialCompetitionSource ||
@@ -846,6 +846,14 @@ const { chromium } = require("playwright");
         missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
         duplicateExpectedDirectoryCities: requiredCities.filter(city=>directory.filter(entry=>entry.city===city).length!==1),
         requiredCityCount: requiredCities.length,
+        officialLocationChecks: [
+          clubs.some(club=>club.name==="PERIGUEUX FOOT" && club.city==="Marsac-sur-l'Isle" &&
+            club.details.locationSource==="https://perigueux.fr/perigueux-au-quotidien/lannuaire-des-associations/perigueux-foot.html" &&
+            club.details.locationSourceType==="official"),
+          clubs.some(club=>club.name==="SANILHACOIS SA" && club.city==="Sanilhac" &&
+            club.details.officialCommuneSource==="https://www.insee.fr/fr/metadonnees/geographie/commune/24312-sanilhac" &&
+            club.details.officialCommuneSourceType==="official")
+        ],
         untaggedLocations: locations.filter(location=>location.departmentNumber!=="24").map(location=>location.city),
         ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
         noEvidenceDoesNotBlock: [
@@ -867,6 +875,7 @@ const { chromium } = require("playwright");
         dordogneTwentyClubCoverage.missingCityDirectory.length ||
         dordogneTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
         dordogneTwentyClubCoverage.requiredCityCount!==19 ||
+        dordogneTwentyClubCoverage.officialLocationChecks.some(value=>value!==true) ||
         dordogneTwentyClubCoverage.untaggedLocations.length ||
         dordogneTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
         dordogneTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
