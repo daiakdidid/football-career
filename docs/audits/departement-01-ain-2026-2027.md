@@ -308,3 +308,11 @@ Source primaire : Bulletin officiel du District de l'Ain n°23 du 17 décembre 2
 Le même bulletin indique des feuilles de plateau manquantes pour des équipes U11 de Bourg Sud (poules H et D) et US Culoz Grand Colombier (poule J) ; pour U9, AS Saint-Laurentin (poule T) et FC Priay (poule O) ; pour U7, Bourg Sud (poule E Bresse) et Foot Trois Rivières (poule O Val de Saône). Ces mentions confirment l'existence de participations ou de feuilles de suivi pour les équipes expressément citées, mais ne constituent pas une liste exhaustive des clubs engagés. Le document rappelle aussi les possibilités d'ajout ou de retrait d'équipes avant la reprise de la troisième phase le 30 janvier 2027.
 
 **Limite de portée :** les lignes relatives aux feuilles manquantes ne doivent pas être interprétées comme l'ensemble des engagements U7/U9/U11 du département. Elles sont utilisées comme preuves ponctuelles uniquement pour les équipes explicitement nommées.
+
+### Rencontres U13 de la saison — calendrier officiel du 29 octobre 2026
+
+Le Bulletin officiel n°16 (29 octobre 2026), Commission Foot Réduit, donne des modifications de calendrier et rencontres U13 effectivement programmées pour novembre et décembre 2026. Les lignes nomment notamment : ESB Marboz (équipe 4), Bourg Sud (équipe 4), CS Viriat (équipe 3), Essor Bresse Saône (équipe 4, rencontre reprogrammée), Dombes Bresse FC (équipe 2) et CS Belley (équipe 3, via le changement de lieu US Culoz GC 2 / CS Belley 3). Ces mentions sont des preuves primaires ponctuelles de participation U13 dans la saison 2026-2027 pour les clubs expressément cités.
+
+**Limite de portée :** les numéros d'équipe sont conservés dans le texte source ; ces extraits ne forment pas la liste exhaustive des engagements U13 du département et ne doivent pas être extrapolés aux autres catégories d'âge.
+
+Source primaire : Bulletin officiel du District de l'Ain n°16 du 29 octobre 2026, Commission Foot Réduit, calendrier U13, pages 38-39 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf#page=38
