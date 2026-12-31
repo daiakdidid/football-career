@@ -4,63 +4,63 @@
 
 ## Périmètre et méthode
 
-20 associations de football à 11 avec une activité senior documentée en 2026-2027, réparties dans 20 communes actuelles du Gard. La sélection croise les calendriers officiels D1 et D2 du District Gard-Lozère et les fiches individuelles TheFootData. Le District Gard-Lozère couvre également la Lozère : les 20 clubs retenus ici sont localisés dans le Gard (30), et les communes sont contrôlées avec le Code officiel géographique INSEE.
+20 associations de football à 11 ayant une équipe senior engagée en 2026-2027, réparties dans 20 communes distinctes du Gard. La sélection croise les championnats D1 et D2 du District Gard-Lozère. Les équipes réserves engagées en D1/D2 ne sont jamais comptées comme des associations supplémentaires : les niveaux de l'équipe première et de l'équipe de district sont distingués lorsque cela s'applique.
 
-Les clubs possédant plusieurs équipes seniors sont comptés une seule fois. Le niveau indiqué précise l'équipe première et, lorsque pertinent, l'équipe départementale apparaissant dans les calendriers. Les réserves D1/D2 ne sont jamais comptées comme des clubs autonomes supplémentaires.
+Le District Gard-Lozère publie un annuaire officiel 2026-2027 et des documents de compétition / reprogrammation contenant des rencontres D1 à D4. Le PV de l'assemblée générale de novembre 2026 confirme par ailleurs l'activité institutionnelle de nombreux clubs du territoire. TheFootData sert de source secondaire pour les fiches de club individuelles, l'affiliation, l'adresse/commune et la composition des équipes seniors. L'INSEE constitue la référence officielle des communes du département.
 
 ## Les 20 associations retenues
 
-| # | Club | Commune actuelle | Niveau senior du club |
+| # | Club | Commune actuelle | Niveau senior |
 |---:|---|---|---|
 | 1 | Emulation S. Le Grau Du Roi | Le Grau-du-Roi | Régional 1 (équipe 1) / Départemental 1 (équipe 2) |
 | 2 | Et.S. Sumenoise | Sumène | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
 | 3 | O.C. Redessan | Redessan | Départemental 1 (équipe 1) / Départemental 2 (équipe 2) |
-| 4 | F. C. Pays Viganais Aigoual | Le Vigan | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
-| 5 | F. C. Val De Ceze | Cornillon | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
-| 6 | Athletic Club Pissevin Valdegour | Nîmes | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
+| 4 | F.C. Pays Viganais Aigoual | Le Vigan | Départemental 1 |
+| 5 | F.C. Val De Ceze | Cornillon | Départemental 1 |
+| 6 | Athletic Club Pissevin Valdegour | Nîmes | Départemental 1 |
 | 7 | U.S. Salinieres Aigues Mortes | Aigues-Mortes | Régional 1 (équipe 1) / Départemental 1 (équipe 2) |
-| 8 | Football Club Cabassut | Gallargues-le-Montueux | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
-| 9 | C. A. Bessegeois | Bessèges | Départemental 1 (équipe 1) / Départemental 2 (équipe 2) |
-| 10 | A. Esp. Et Culture | Saint-Gilles | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
-| 11 | U.S. Monobletoise | Monoblet | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
-| 12 | F.C. Chusclan Laudun L'Ardoise | Laudun-l'Ardoise | Départemental 1 (équipe 1) / Départemental 3 (équipe 2) |
+| 8 | Football Club Cabassut | Gallargues-le-Montueux | Départemental 1 |
+| 9 | C. A. Bessegeois | Bessèges | Départemental 1 |
+| 10 | A. Esp. Et Culture | Saint-Gilles | Départemental 1 |
+| 11 | U.S. Monobletoise | Monoblet | Départemental 1 |
+| 12 | F.C. Chusclan Laudun L'Ardoise | Laudun-l'Ardoise | Départemental 1 |
 | 13 | Av.S. Roussonnais | Rousson | Régional 1 (équipe 1) / Départemental 2 (équipe 2) |
 | 14 | St.O. Aimargues | Aimargues | Régional 2 (équipe 1) / Départemental 2 (équipe 2) |
-| 15 | F.C. Vauverdois | Vauvert | Régional 1 (équipe 1) / Départemental 2 (équipe 2) |
-| 16 | A.S. De Caissargues | Caissargues | Départemental 2 (équipe 1) |
-| 17 | F. C. Langlade | Langlade | Départemental 2 (équipe 1) / Départemental 4 (équipe 2) |
-| 18 | A.S. St Christol Lez Ales | Saint-Christol-lez-Alès | Départemental 2 (équipe 1) / Départemental 3 (équipe 2) |
-| 19 | Ent Football Vezenobres-Cruviers - Efvc | Vézénobres | Départemental 2 (équipe 1) / Départemental 4 (équipe 2) |
-| 20 | O.C. Bellegarde | Bellegarde | Départemental 2 (équipe 1) |
+| 15 | A.S. De Caissargues | Caissargues | Départemental 2 |
+| 16 | F. C. Langlade | Langlade | Départemental 2 |
+| 17 | A.S. St Christol Lez Ales | Saint-Christol-lez-Alès | Départemental 2 |
+| 18 | Ent Football Vezenobres-Cruviers - EFVC | Vézénobres | Départemental 2 |
+| 19 | Ent. Sportive Pays D'Uzes | Uzès | Départemental 2 |
+| 20 | O. St Hilaire / La Jasse | Saint-Hilaire-de-Brethmas | Départemental 2 |
 
 ## Sources
 
 ### Officielles
-- District Gard-Lozère, [calendrier officiel Seniors Départemental 1 2026-2027](https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/3c31640a39cb0c1c457266869bc72bea.pdf).
-- District Gard-Lozère, [calendrier officiel Seniors Départemental 2 — poule A 2026-2027](https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/d4748345d91833c01ea8a01602fb127e.pdf).
-- District Gard-Lozère, [documents compétitions 2026-2027](https://gard-lozere.fff.fr/documents/?cid=249&pid=0&scid=609&sid=16&sscid=-1).
-- INSEE, [Code officiel géographique du Gard au 1er janvier 2026](https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard).
+- District Gard-Lozère, [Annuaire officiel 2026-2027](https://gard-lozere.fff.fr/wp-content/uploads/sites/76/2026/10/ANNUAIRE-2026-2027-MAJJJJJ-2-20.10.2026.pdf).
+- District Gard-Lozère, [PV de reprogrammation des championnats seniors 2026-2027](https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/ff92788d446cf509772e4146e787876c.pdf).
+- District Gard-Lozère, [PV d'assemblée générale du 21 novembre 2026](https://gard-lozere.fff.fr/wp-content/uploads/sites/76/bsk-pdf-manager/20869d0a5ff7a49e34e111f7f1c62e63.pdf).
+- INSEE, [département du Gard — Code officiel géographique 2026](https://www.insee.fr/fr/metadonnees/geographie/departement/30-gard).
 
 ### Sources secondaires
-- TheFootData, [compétition Départemental 1 Gard-Lozère 2026-2027](https://thefootdata.com/competitions/departemental-1?organisme=gard-lozere&poule=452960-1-1&saison=2026).
-- TheFootData, [compétition Départemental 2 Gard-Lozère — poule A 2026-2027](https://thefootdata.com/competitions/departemental-2?organisme=gard-lozere&poule=452961-1-1&saison=2026).
-- Les fiches individuelles des 20 clubs sont renseignées dans `clubDetails` pour contrôler affiliation, commune et activité senior.
+- TheFootData, [Départemental 1 Gard-Lozère 2026-2027](https://thefootdata.com/competitions/departemental-1?organisme=gard-lozere&saison=2026).
+- TheFootData, [Départemental 2, poule A](https://thefootdata.com/competitions/departemental-2?organisme=gard-lozere&poule=452961-1-1&saison=2026) et [poule B](https://thefootdata.com/competitions/departemental-2?organisme=gard-lozere&poule=452961-1-2&saison=2026).
+- Les fiches individuelles des 20 clubs sont inscrites dans `clubDetails`. Elles servent au recoupement des communes, affiliations et équipes seniors ; elles ne sont pas présentées comme des documents officiels FFF.
 
 ## Contrôles de réalisme et d'âge
 
-- 20 associations distinctes, 20 communes distinctes.
-- Les clubs à équipes multiples sont comptés une seule fois ; les équipes premières et réserves sont différenciées.
-- Les clubs dont l'équipe première évolue en Régional sont conservés à leur niveau réel, même si une réserve participe au championnat départemental.
-- Les anciennes limites génériques U13 (11-13 ans) sont supprimées : elles ne constituent pas une preuve d'âge minimal.
-- **Attention à l'âge de 5 ans :** une activité senior ne prouve pas l'accueil d'un enfant de 5 ans. Aucun accueil U6/U7 n'est affirmé pour les 20 clubs sans justificatif propre au club. Ils constituent un vivier de carrière et de destinations possibles ; l'éligibilité de départ à 5 ans doit être confirmée séparément club par club.
+- 20 associations distinctes, dans 20 communes distinctes.
+- D1 et D2 sont utilisées pour constituer un vivier de carrière réaliste ; le niveau indiqué est celui de l'équipe senior la mieux classée du club, avec mention des réserves D1/D2 lorsqu'elles sont pertinentes.
+- Les clubs à équipes multiples sont comptés une seule fois.
+- Les limites génériques U13 (11–13 ans) ne sont pas conservées comme limites d'accès au club.
+- **À 5 ans :** l'activité senior ne prouve pas l'accueil d'un enfant de 5 ans. Aucun accueil U6/U7 n'est affirmé pour les 20 clubs sans justificatif propre au club. Ils forment un vivier de carrière et de transferts ; le club de départ à 5 ans doit être confirmé individuellement.
 
 ## Validation technique
 
-- [x] 20 associations distinctes issues des compétitions seniors officielles.
-- [x] 20 communes distinctes, contrôlées par INSEE.
-- [x] Réserves et équipes premières différenciées.
+- [x] 20 associations distinctes.
+- [x] 20 communes distinctes.
+- [x] D1/D2 et équipes premières/réserves distinguées.
 - [x] Sources officielles et secondaires distinguées.
-- [x] Suppression des barrières d'âge U13 non prouvées.
+- [x] Suppression des limites U13 non justifiées.
 - [ ] Test navigateur sur la branche.
 - [ ] Fusion dans `main`.
 - [ ] Tests navigateur sur `main`.
