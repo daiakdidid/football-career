@@ -684,6 +684,79 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs en Côte-d'Or : OK");
 
+    const cotesArmorTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["LANNION FC","Lannion"],["CS ROSPEZ","Rospez"],["JA PENVENAN","Penvénan"],
+        ["AS GRÂCES","Grâces"],["FC TREBEURDEN/PLEUMEUR-BODOU","Trébeurden"],
+        ["CS BÉGARD","Bégard"],["EN AVANT GUINGAMP","Guingamp"],["AS PLESTIN","Plestin-les-Grèves"],
+        ["ROSTRENEN FC","Rostrenen"],["LOUDEAC OSC","Loudéac"],["FC CENTRE BRETAGNE PLEMET","Plémet"],
+        ["RACING CLUB DE DINAN","Dinan"],["DINAN LÉHON FOOTBALL CLUB","Dinan"],
+        ["STADE PLEUDIHENNAIS","Pleudihen-sur-Rance"],["AS TRELIVAN","Trélivan"],
+        ["STADE PLOUERAIS","Plouër-sur-Rance"],["US ERQUY","Erquy"],
+        ["LAMBALLE FC","Lamballe-Armor"],["AS TREGUEUX","Trégueux"],["US LANGUEUX","Langueux"]
+      ];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "22" &&
+        location.region === "Bretagne" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name, city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = window.cityDirectory?.France || [];
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      const armorDirectory = directory.filter(entry=>entry.region==="Côtes-d'Armor");
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName || club.details.city!==club.city ||
+          club.details.districtGroup!=="District de Football des Côtes-d'Armor" ||
+          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
+          !club.details.locationSource || club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource || club.details.currentActivitySourceType!=="official" ||
+          !club.details.officialCompetitionSource || club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.clubProfileSource || !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!armorDirectory.some(entry=>entry.city===city)),
+        uniqueCityDirectory: new Set(armorDirectory.map(entry=>entry.city)).size,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="22").map(location=>location.city),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (cotesArmorTwentyClubCoverage.count!==20 ||
+        cotesArmorTwentyClubCoverage.uniqueCount!==20 ||
+        cotesArmorTwentyClubCoverage.uniqueCities!==19 ||
+        cotesArmorTwentyClubCoverage.locationCount!==19 ||
+        cotesArmorTwentyClubCoverage.missing.length ||
+        cotesArmorTwentyClubCoverage.unexpected.length ||
+        cotesArmorTwentyClubCoverage.wrongCity.length ||
+        cotesArmorTwentyClubCoverage.missingEvidence.length ||
+        cotesArmorTwentyClubCoverage.unsupportedAgeGates.length ||
+        cotesArmorTwentyClubCoverage.missingCityDirectory.length ||
+        cotesArmorTwentyClubCoverage.uniqueCityDirectory!==21 ||
+        cotesArmorTwentyClubCoverage.untaggedLocations.length ||
+        cotesArmorTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        cotesArmorTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Les Côtes-d'Armor doivent proposer exactement 20 clubs distincts dans 19 communes, correctement rattachés et documentés : "+JSON.stringify(cotesArmorTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans les Côtes-d'Armor : OK");
+
     const corseDuSudTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["AC Ajaccien","Ajaccio"],["Gazelec FC Ajaccio","Ajaccio"],["JS Ajaccio","Ajaccio"],
