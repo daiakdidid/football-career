@@ -1378,6 +1378,96 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AC Arles": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://provence.fff.fr/simple/tirage-des-poules-u13-criterium-et-u13-niveau-1/" } }
     },
     {
+      city: "Caen", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["ASL Chemin Vert", "ASPTT Caen", "Caen Foot Training"],
+      clubDetails: { "ASL Chemin Vert": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" }, "ASPTT Caen": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" }, "Caen Foot Training": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Bayeux", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Bayeux"],
+      clubDetails: { "FC Bayeux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Dives-sur-Mer", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["SU Dives Cabourg FB"],
+      clubDetails: { "SU Dives Cabourg FB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Honfleur", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["CS Honfleur"],
+      clubDetails: { "CS Honfleur": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Coulonces", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["AS Coulonces Campag."],
+      clubDetails: { "AS Coulonces Campag.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Saint-Vigor-le-Grand", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["AS St-Vigor-le-Grand"],
+      clubDetails: { "AS St-Vigor-le-Grand": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Verson", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["AS Verson"],
+      clubDetails: { "AS Verson": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Hérouville-Saint-Clair", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["SCH Football"],
+      clubDetails: { "SCH Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Condé-en-Normandie", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FM Condé en Normandie"],
+      clubDetails: { "FM Condé en Normandie": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Démouville", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Vital ACDC"],
+      clubDetails: { "FC Vital ACDC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Noues-de-Sienne", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["UA St Sever"],
+      clubDetails: { "UA St Sever": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Mondeville", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["USON Mondeville"],
+      clubDetails: { "USON Mondeville": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Moyaux", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Moyaux"],
+      clubDetails: { "FC Moyaux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Moult", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Muance"],
+      clubDetails: { "FC Muance": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Bourguébus", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["Bourguébus Soliers FC"],
+      clubDetails: { "Bourguébus Soliers FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Le Tronquay", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["ES du Tronquay"],
+      clubDetails: { "ES du Tronquay": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Thaon", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Thaon Bretteville"],
+      clubDetails: { "FC Thaon Bretteville": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
+      city: "Vieux", region: "Normandie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Inter Odon"],
+      clubDetails: { "FC Inter Odon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
