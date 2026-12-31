@@ -551,8 +551,11 @@ window.FOOTBALL_GAME_DATA = {
     },
     {
       city: "La Saulce", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["FC la Saulce"],
-      clubDetails: { "FC la Saulce": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-la-saulce" } }
+      clubs: ["FC la Saulce", "Estrelas de Portugal"],
+      clubDetails: {
+        "FC la Saulce": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-la-saulce" },
+        "Estrelas de Portugal": { city: "La Saulce", clubType: "community-football-association", activityNote: "Association active dont l'objet déclaré prévoit une équipe de football masculine et une féminine ; compétition FFF 2026-2027 non confirmée.", locationSource: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110", locationSourceType: "association-register-secondary", source: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110" }
+      }
     },
     {
       city: "Gap", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
@@ -620,13 +623,7 @@ window.FOOTBALL_GAME_DATA = {
         "Club Sportif Rosans": { city: "Rosans", clubType: "amateur-association", activityNote: "Association déclarée active dont l'objet est la création d'un club de football ; engagement en compétition 2026-2027 non confirmé.", locationSource: "https://asso-info.fr/club-sportif-rosans", locationSourceType: "rna-association-register", source: "https://asso-info.fr/club-sportif-rosans" }
       }
     },
-    {
-      city: "La Saulce", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
-      clubs: ["Estrelas de Portugal"],
-      clubDetails: {
-        "Estrelas de Portugal": { city: "La Saulce", clubType: "community-football-association", activityNote: "Association active dont l'objet déclaré prévoit une équipe de football masculine et une féminine ; compétition FFF 2026-2027 non confirmée.", locationSource: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110", locationSourceType: "association-register-secondary", source: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110" }
-      }
-    },
+
     {
       city: "Cagnes-sur-Mer", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["AS Cagnes le Cros Football"],
