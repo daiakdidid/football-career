@@ -1101,7 +1101,7 @@ const { chromium } = require("playwright");
         "AS Verson":"Verson",
         "Sporting Club Herouville Football":"Hérouville-Saint-Clair",
         "Football Mixte Condé en Normandie":"Condé-en-Normandie",
-        "FC Vital Demouville Cuverville":"Démouville",
+        "FC Vital ACDC":"Démouville",
         "UA St Sever":"Noues-de-Sienne",
         "USON Mondeville":"Mondeville",
         "FC Moyaux":"Moyaux",
@@ -1147,7 +1147,8 @@ const { chromium } = require("playwright");
           !club.details.districtGroup ||
           !club.details.activity2026_27 ||
           !Array.isArray(club.details.seniorTeams2026_27) ||
-          club.details.seniorTeams2026_27.length === 0 ||
+          (club.details.seniorTeams2026_27.length === 0 &&
+            !/aucune équipe senior masculine compétitive recensée/i.test(club.details.activity2026_27 || "")) ||
           !club.details.locationSource ||
           club.details.locationSourceType !== "secondary" ||
           !club.details.currentActivitySource ||
