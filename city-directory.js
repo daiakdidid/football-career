@@ -3691,7 +3691,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Saint-Aubin",
+      "city": "Payns",
       "region": "Aube",
       "country": "France"
     },
