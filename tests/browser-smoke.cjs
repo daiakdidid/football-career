@@ -142,6 +142,72 @@ const { chromium } = require("playwright");
       throw new Error("L'Aisne doit proposer 20 clubs documentés sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
     }
 
+    const allierTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "Montluçon Football","AS Moulins Foot","Moulins Yzeure Foot","RC Vichy","SCA Cusset",
+        "AS Domérat","FC Commentry","SC Gannat","AA Lapalisse","US Vendat Bellerive Brugheas",
+        "US Cœur Allier","FC Haut d'Allier","Bourbon Sportif","FC Ebreuil","Bezenet Doyet Foot",
+        "UST Huriel","US Lusigny","SC Avermes","AS Néris","US Vallon"
+      ];
+      const expectedCities = [
+        "Montluçon","Moulins","Yzeure","Vichy","Cusset","Domérat","Commentry","Gannat",
+        "Lapalisse","Bellerive-sur-Allier","Villefranche-d'Allier","Trévol",
+        "Bourbon-l'Archambault","Ébreuil","Bézenet","Huriel","Lusigny","Avermes",
+        "Néris-les-Bains","Vallon-en-Sully"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Allier")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.region === "Auvergne-Rhône-Alpes" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.clubDetails?.[name]?.city || location.city,
+          details: location.clubDetails?.[name] || {}
+        })))
+        .filter(club => expectedNames.includes(club.name));
+      const pathwayChecks = [
+        ["AA Lapalisse","GJ Pays de Lapalisse"],
+        ["US Cœur Allier","Centre Allier Foot"]
+      ];
+      const incorrectYouthPathways = pathwayChecks.filter(([name, expected]) => {
+        const club = clubs.find(item => item.name === name);
+        return !club?.details.youthPathway?.includes(expected);
+      }).map(([name]) => name);
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.city ||
+          !club.details.locationSource ||
+          !club.details.source ||
+          !club.details.officialName ||
+          !club.details.districtGroup
+        ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingCityDirectory,
+        incorrectYouthPathways,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({ minAge: 6, maxAge: 18 }, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (allierTwentyClubCoverage.count !== 20 ||
+        allierTwentyClubCoverage.uniqueCount !== 20 ||
+        allierTwentyClubCoverage.missing.length ||
+        allierTwentyClubCoverage.missingLocationEvidence.length ||
+        allierTwentyClubCoverage.wrongCity.length ||
+        allierTwentyClubCoverage.missingCityDirectory.length ||
+        allierTwentyClubCoverage.incorrectYouthPathways.length ||
+        allierTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Allier doit proposer 20 clubs documentés, bien localisés et distincts des groupements de jeunes : " + JSON.stringify(allierTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
