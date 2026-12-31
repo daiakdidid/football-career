@@ -289,7 +289,7 @@ La correction est désormais implémentée dans la branche `audit/ain-youth-cate
 - [x] Définir la correspondance âge civil / année de naissance / catégorie de la saison 2026-2027.
 - [x] Appliquer l'éligibilité par catégorie dans le premier choix, les transferts, les recrutements et les clubs voisins.
 - [x] Ajouter les tests automatisés couvrant les âges 5 à 20 et les 20 fiches Ain.
-- [x] Obtenir un test navigateur concluant sur la dernière révision de la branche (run 52992254455, révision b86ab7b).
+- [x] Obtenir un test navigateur concluant sur la révision `9effda94f4d40d518e2694fcccced3e4f0c2312a` (run 52992743278, run 739).
 - [ ] Vérifier la version publiée en direct après intégration.
 - [ ] Ne déclarer le département validé qu'après réussite de tous les contrôles.
 
@@ -316,3 +316,67 @@ Le Bulletin officiel n°16 (29 octobre 2026), Commission Foot Réduit, donne des
 **Limite de portée :** les numéros d'équipe sont conservés dans le texte source ; ces extraits ne forment pas la liste exhaustive des engagements U13 du département et ne doivent pas être extrapolés aux autres catégories d'âge.
 
 Source primaire : Bulletin officiel du District de l'Ain n°16 du 29 octobre 2026, Commission Foot Réduit, calendrier U13, pages 38-39 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf#page=38
+
+
+### Audit complémentaire — proposition officielle U11 et suivi des plateaux U7/U9 (décembre 2026)
+
+#### U11 — proposition de niveaux nominative du District
+
+Le District a publié une **proposition de niveaux U11 pour la première phase 2026-2027**. Le document répartit les équipes par niveaux D1, D2 et D3 et indique explicitement que les clubs pouvaient encore demander un changement de niveau, ajouter ou retirer une équipe jusqu'au 2 septembre 2026. Il s'agit donc d'une pièce primaire nominative utile pour établir les équipes prévues, mais son intitulé et ses consignes interdisent de la présenter isolément comme une liste finale et immuable des engagements.
+
+Source officielle : https://ain.fff.fr/wp-content/uploads/sites/7/2026/06/Proposition-de-Niveaux-U11-26-27.pdf
+
+Rapprochement avec les 20 clubs du jeu (libellés normalisés, sans modifier les noms officiels de la pièce) :
+
+| Club du jeu | Libellé(s) retrouvé(s) dans la proposition U11 | Niveau / précision |
+|---|---|---|
+| Ain Sud | AIN SUD | D1, D2, D3 ; équipes féminines également listées |
+| Ambérieu FC | AMBERIEU FC | D2 et D3 |
+| AS Misérieux Trévoux | AS MISERIEUX TREVOUX | D1, D2, D3 ; équipe féminine également listée |
+| AS Montréal-la-Cluse | AS MONTREAL | D1, D2, D3 |
+| CS Belley | CS BELLEY | D3 ; équipe féminine listée |
+| Bourg Sud | BOURG SUD | D1, D2, D3 |
+| CS Viriat | CS VIRIAT | D2 |
+| Dombes Bresse FC | FC DOMBES BRESSE | D1, D2, D3 |
+| Entente Sportive Revermontoise | ENT S REVERMONTOISE | D1, D2, D3 ; équipe féminine également listée |
+| Entente Val de Saône | ENT S VAL DE SAONE | D1, D2, D3 |
+| ESB Marboz | ESB FOOTBALL MARBOZ | D1, D2, D3 |
+| Essor Bresse Saône | ESSOR BRESSE SAONE | Une équipe U11F en D3 ; aucune équipe mixte U11 n'est nommée dans cette proposition |
+| FC Plaine Tonique | PLAINE TONIQUE FC | D2 et D3 (le libellé de la proposition comporte aussi la coquille « FC PLAINE RONIQUE » en D1, à ne pas normaliser sans contrôle) |
+| FC Saint-Maurice-de-Gourdans | FC ST MAURICE DE GOURDANS | D3 |
+| FC Veyle Saône | FC VEYLE SAONE | D1, D2, D3 |
+| Football Bourg-en-Bresse Péronnas 01 | BOURG PERONNAS 01 | D1, D2, D3 ; équipes féminines également listées |
+| Oyonnax Plastics Vallée FC | PLASTICS VALLEE FC | D1, D2, D3 ; équipes féminines également listées |
+| US Replonges | US REPLONGES | D2 et D3 |
+| Valserhône Foot | VALSERHONE FC | D1, D2, D3 ; équipes féminines également listées |
+| AS Attignat | AS ATTIGNAT | D1 et D3 |
+
+**Résultat du rapprochement :** les 20 clubs de la sélection du jeu sont repérés dans la proposition officielle U11, mais pour Essor Bresse Saône la seule équipe nommée est féminine U11F. Cette couverture documentaire ne vaut pas confirmation définitive des engagements après la date limite de modification. Elle ne doit donc pas être convertie automatiquement en preuve d'accueil individuel ou de place disponible.
+
+Corroboration de suivi en cours de saison : le Bulletin officiel n°23 du 17 décembre 2026 mentionne des feuilles de plateau U11 manquantes pour Bourg Sud 2 (28 novembre) et Bourg Sud 3 (5 décembre). Ces lignes confirment que ces équipes étaient attendues sur les plateaux correspondants, sans constituer un relevé exhaustif de tous les clubs engagés.
+Source : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf#page=18
+
+#### U9 — éléments nominatifs partiels
+
+Les bulletins officiels n°16 et n°20 de 2026 identifient des feuilles de plateau U9 manquantes pour :
+- FC Plaine Tonique (3 octobre 2026) ;
+- US Replonges (10 octobre 2026) ;
+- Valserhône Foot 2 et Valserhône Foot 4 (14 novembre 2026).
+
+Une feuille manquante indique qu'un suivi administratif était attendu pour l'équipe identifiée ; elle ne prouve pas à elle seule que le plateau a effectivement été joué ni que l'équipe était présente. Les changements de lieu et d'horaire nomment des sites d'accueil et des poules, mais ne permettent pas d'identifier tous les clubs participants. Le rapprochement U9 des 20 clubs reste donc incomplet.
+
+Sources officielles :
+- Bulletin n°16, 29 octobre 2026, pages U9/U7 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf#page=40
+- Bulletin n°20, 26 novembre 2026, pages U9/U7 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/53bdec8f013cdeb225390bbcc5b093c5.pdf#page=22
+
+#### U7 — éléments nominatifs partiels
+
+Les pièces officielles consultées identifient :
+- Bourg Sud : feuille de plateau U7 manquante, poule E Bresse, dans le Bulletin n°23 du 17 décembre 2026 ;
+- les autres mentions du Bulletin n°16 et du Bulletin n°20 concernent des clubs extérieurs à la sélection des 20 ou des lieux/poules sans liste nominative complète des participants.
+
+Cette preuve ponctuelle établit que Bourg Sud était attendu dans le suivi U7, mais elle ne permet pas de dresser la liste complète des équipes U7 des 20 clubs. Les contacts d'éducateurs restent donc séparés des preuves nominatives d'équipes et de présence.
+
+Source : Bulletin officiel n°23, 17 décembre 2026, Commission Foot Réduit, page 18 : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf#page=18
+
+**Décision de méthode :** la proposition U11 est ajoutée comme preuve primaire de niveau « équipes proposées », les feuilles de suivi U7/U9 comme indices nominatifs ponctuels, et aucune de ces pièces n'est surclassée en confirmation d'inscription individuelle ou de disponibilité. Les cases de validation U7/U9/U11 et la validation générale du département restent ouvertes tant que les listes nominatives définitives et les pièces manquantes n'ont pas été rapprochées.
