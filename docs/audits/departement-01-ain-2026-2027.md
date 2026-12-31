@@ -84,7 +84,34 @@ Cette liste permet de contrôler le secteur géographique, mais elle ne suffit p
 - Profil officiel du District : https://ain.fff.fr/wp-content/uploads/sites/7/2018/12/PLEINE-LUCARNE-N%C2%B019.pdf
 - Répertoire officiel des clubs, adresse AS Misérieux Trévoux : https://ain.fff.fr/wp-content/uploads/sites/7/2019/10/coordonn%C3%A9es-des-clubs-POUR-SITE.pdf
 
-**État du contrôle communal :** la correction de l'AS Misérieux Trévoux est établie. Les 19 autres associations restent à recouper individuellement avec leur siège, leur terrain principal et, le cas échéant, leurs terrains secondaires avant validation finale du département.
+**État du contrôle communal :** les 20 communes de référence sont maintenant recoupées avec les sources ci-dessous. Pour certains clubs, le contrôle repose encore sur un répertoire secondaire plutôt que sur une page fédérale décrivant explicitement le terrain principal ; les sites secondaires doivent aussi être pris en compte.
+
+### Références de localisation des 20 clubs
+
+| Commune de référence du jeu | Club | Source de contrôle |
+|---|---|---|
+| Saint-Maurice-de-Beynost | Ain Sud | Commune de Beynost, Stade du Forum : https://www.beynost.fr/thematique-associations/football/ |
+| Ambérieu-en-Bugey | Ambérieu FC | Annuaire officiel de la ville : https://ville-amberieuenbugey.fr/annuaire_organisation/amberieu-football-club/ |
+| Trévoux (site principal), Misérieux (site secondaire) | AS Misérieux Trévoux | Profil du District : https://ain.fff.fr/wp-content/uploads/sites/7/2018/12/PLEINE-LUCARNE-N%C2%B019.pdf |
+| Montréal-la-Cluse | AS Montréal-la-Cluse | Contact officiel du club : https://www.asml-foot.fr/contactez-nous |
+| Belley | CS Belley | Contact officiel du club : https://csbelley.footeo.com/contact.html |
+| Bourg-en-Bresse | Bourg Sud | Référentiel club saison 2026-2027, contrôle secondaire : https://www.sportcorico.com/clubs/bourg-sud |
+| Viriat | CS Viriat | Site officiel du club : https://www.csviriat-foot.fr/club |
+| Châtillon-sur-Chalaronne | Dombes Bresse FC | Contact officiel du club : https://fcdombesbresse.com/contact-fcdb/ |
+| Saint-Martin-du-Mont | Entente Sportive Revermontoise | Annuaire de la commune : https://www.intramuros.org/saint-martin-du-mont-01/associations/22459 |
+| Thoissey | Entente Val de Saône | Répertoire régional des établissements : https://www.cleor-auvergnerhonealpes.fr/metier/K2107/etablissements?secteur=RZ2-0 |
+| Marboz | ESB Marboz | Site du club : https://www.marboz-foot.com/infos-utiles/ |
+| Feillens (base de référence) | Essor Bresse Saône | Référentiel 2026-2027 : https://www.sportcorico.com/clubs/essor-bresse-saone ; plusieurs communes utilisées : https://www.leprogres.fr/societe/2025/06/29/essor-bresse-saone-bilan-satisfaisant-mais-des-finances-deficitaires |
+| Montrevel-en-Bresse (base de référence) | FC Plaine Tonique | Référentiel 2026-2027 et terrains : https://www.sportcorico.com/clubs/football-club-plaine-tonique |
+| Saint-Maurice-de-Gourdans | FC Saint-Maurice-de-Gourdans | Référentiel 2026-2027 : https://www.sportcorico.com/clubs/fc-st-maurice-de-gourdans |
+| Saint-André-d'Huiriat | FC Veyle Saône | Contact officiel du club : https://fc-veyle-saone.webnode.fr/contact/ |
+| Péronnas (siège) | Football Bourg-en-Bresse Péronnas 01 | Mentions légales officielles : https://fbbp01.fr/mentions-legales/ |
+| Bellignat (complexe principal), Oyonnax (adresse postale) | Oyonnax Plastics Vallée FC | Contact officiel : https://www.pvfcoyonnax.com/contact-3 |
+| Replonges | US Replonges | Référentiel club : https://scorenco.com/football/clubs/us-replonges-2s78 |
+| Valserhône | Valserhône Foot | Contact et stades officiels : https://valserhone-foot.fr/contact/ |
+| Attignat | AS Attignat | Contact et accès au stade officiels : https://www.asattignat-foot.com/contact |
+
+**Précisions multi-sites :** l'adresse postale, le siège associatif et le terrain principal ne sont pas toujours le même lieu. Le champ `city` représente ici la commune principale de référence du club, pas une garantie que toutes ses équipes s'entraînent sur un seul terrain. Les sites secondaires identifiés doivent être pris en compte dans une future amélioration du calcul de proximité.
 ## Preuves d'engagement en compétition
 
 ### U13 — équipes effectivement engagées / présentes
