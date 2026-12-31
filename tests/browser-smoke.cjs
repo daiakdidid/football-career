@@ -190,6 +190,7 @@ const { chromium } = require("playwright");
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         missingCityDirectory,
         incorrectYouthPathways,
+        incorrectAgeLimits,
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({ minAge: 6, maxAge: 18 }, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -247,6 +248,15 @@ const { chromium } = require("playwright");
         ["Association SCR Riezois","GJ Bassin du Largue"],
         ["US Aiglun F.","GJ Aiglun-Le Brusquet"]
       ];
+      const ageLimitedClubs = [
+        ["AS Saint-André Alpes Castellane","youth-and-futsal-only"],
+        ["US La Blanche Seyne Les Alpes","youth-only"],
+        ["Alliance Sportive Valensole Gréoux","youth-active-senior-team-no-matches-recorded"]
+      ];
+      const incorrectAgeLimits = ageLimitedClubs.filter(([name, type]) => {
+        const club = clubs.find(item => item.name === name);
+        return club?.details.verifiedMaxAge !== 18 || club?.details.clubType !== type;
+      }).map(([name]) => name);
       const incorrectYouthPathways = pathwayChecks.filter(([name, expected]) => {
         const club = clubs.find(item => item.name === name);
         return !club?.details.youthPathway?.includes(expected);
@@ -281,6 +291,7 @@ const { chromium } = require("playwright");
         alpes04TwentyClubCoverage.missingCityDirectory.length ||
         alpes04TwentyClubCoverage.legacyEntriesPresent.length ||
         alpes04TwentyClubCoverage.incorrectYouthPathways.length ||
+        alpes04TwentyClubCoverage.incorrectAgeLimits.length ||
         alpes04TwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("Les Alpes-de-Haute-Provence doivent proposer 20 clubs actifs, documentés et correctement localisés : " + JSON.stringify(alpes04TwentyClubCoverage));
     }
