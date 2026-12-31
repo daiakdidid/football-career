@@ -1,6 +1,6 @@
 # Département 12 — Aveyron : audit de 20 clubs autonomes 2026-2027
 
-**État : intégré sur la branche d'audit ; non validé avant réussite des tests, fusion et contrôle du site publié.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Méthode
 
@@ -62,8 +62,8 @@ Les catégories jeunes sont documentaires et ne bloquent pas automatiquement l'a
 - [x] 20 clubs dotés d'une source de localisation et d'une source d'activité.
 - [x] Les groupements historiques sont exclus du décompte.
 - [x] Les seuils d'âge non vérifiés ne bloquent pas l'accès au vivier.
-- [ ] Tests navigateur sur la branche concluants.
-- [ ] Fusion dans `main`.
-- [ ] Déploiement GitHub Pages et test du site publié concluants.
+- [x] Test navigateur sur la branche réussi (Actions run 53012051118).
+- [x] Fusion dans `main` (PR #103, commit `7acd22e2031026a8ed79c9ec292f16f8baede0c8`).
+- [x] Tests navigateur sur `main` réussis (Actions run 53012174682).\n- [x] Déploiement GitHub Pages réussi (Actions run 53012174628).\n- [x] Test navigateur du site publié réussi (Actions run 53012232423).
 
-**Statut final : audit en cours. Ne pas passer au département 13 avant validation complète.**
+**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
