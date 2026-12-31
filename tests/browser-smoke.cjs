@@ -943,7 +943,7 @@ const { chromium } = require("playwright");
       ];
       const locations=window.FOOTBALL_GAME_DATA.locations.filter(l=>l.departmentNumber==="17"&&l.region==="Nouvelle-Aquitaine"&&l.country==="France");
       const clubs=locations.flatMap(l=>(l.clubs||[]).map(name=>({name,city:l.city,details:l.clubDetails?.[name]||{}})));
-      const directory=window.cityDirectory?.France||[];
+      const directory=window.FOOTBALL_CITY_DIRECTORY?.France||window.cityDirectory?.France||[];
       const cities=[...new Set(expected.map(x=>x[1]))];
       return {
         count:clubs.length,uniqueCount:new Set(clubs.map(c=>c.name)).size,uniqueCities:new Set(clubs.map(c=>c.city)).size,
@@ -1073,7 +1073,7 @@ const { chromium } = require("playwright");
       ];
       const locations=window.FOOTBALL_GAME_DATA.locations.filter(l=>l.departmentNumber==="16"&&l.region==="Nouvelle-Aquitaine"&&l.country==="France");
       const clubs=locations.flatMap(l=>(l.clubs||[]).map(name=>({name,city:l.city,details:l.clubDetails?.[name]||{}})));
-      const directory=window.cityDirectory?.France||[];
+      const directory=window.FOOTBALL_CITY_DIRECTORY?.France||window.cityDirectory?.France||[];
       const cities=[...new Set(expected.map(x=>x[1]))];
       return {
         count:clubs.length,uniqueCount:new Set(clubs.map(c=>c.name)).size,uniqueCities:new Set(clubs.map(c=>c.city)).size,
