@@ -975,7 +975,153 @@ const { chromium } = require("playwright");
         eureTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
       throw new Error("L'Eure doit proposer 20 clubs seniors documentés dans 20 communes, sans verrouillage U13 artificiel : "+JSON.stringify(eureTwentyClubCoverage));
     }
-    console.log("Couverture de 20 clubs dans l'Eure : OK");
+    console.log("Couverture de 20 clubs dans l'Eure : OK
+
+    const eureEtLoirTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        [
+                "DAMMARIE FOOT BOIS GUESLIN",
+                "Dammarie"
+        ],
+        [
+                "AM.S. TREON",
+                "Tréon"
+        ],
+        [
+                "F.C. LEVES",
+                "Lèves"
+        ],
+        [
+                "C'CHARTRES FOOTBALL",
+                "Chartres"
+        ],
+        [
+                "AV. YMONVILLE",
+                "Ymonville"
+        ],
+        [
+                "A.S. TOUT HORIZON DREUX",
+                "Dreux"
+        ],
+        [
+                "AV.S. CHATEAUNEUF EN THYMERAIS",
+                "Châteauneuf-en-Thymerais"
+        ],
+        [
+                "AM.S. NOGENT LE ROTROU",
+                "Nogent-le-Rotrou"
+        ],
+        [
+                "U.S. BREZOLLES",
+                "Brezolles"
+        ],
+        [
+                "AM. GALLARDON",
+                "Gallardon"
+        ],
+        [
+                "AM. DE LUCE FOOTBALL",
+                "Lucé"
+        ],
+        [
+                "AMILLY FC",
+                "Amilly"
+        ],
+        [
+                "ENT.S. NOGENT LE ROI",
+                "Nogent-le-Roi"
+        ],
+        [
+                "F.C. REMOIS ST. REMY SUR AVRE",
+                "Saint-Rémy-sur-Avre"
+        ],
+        [
+                "FOOTBALL CLUB LES BORDS DE L'EURE",
+                "Le Coudray"
+        ],
+        [
+                "A.S. VILLEMEUX S/EURE",
+                "Villemeux-sur-Eure"
+        ],
+        [
+                "AM.S. ANET",
+                "Anet"
+        ],
+        [
+                "F.C. DU PERCHE SENONCHOIS",
+                "Senonches"
+        ],
+        [
+                "U.S. CLOYES DROUE",
+                "Cloyes-les-Trois-Rivières"
+        ],
+        [
+                "LA GAULOISE LE GAULT ST DENIS",
+                "Gault-Saint-Denis"
+        ]
+];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "28" &&
+        location.region === "Centre-Val de Loire" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name, city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Eure-et-Loir");
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName || club.details.city!==club.city ||
+          club.details.districtGroup!=="District Eure-et-Loir" ||
+          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
+          !club.details.seniorCompetition || !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.officialCommuneSource ||
+          club.details.officialCommuneSourceType!=="official" ||
+          !club.details.clubProfileSource || !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (eureEtLoirTwentyClubCoverage.count!==20 ||
+        eureEtLoirTwentyClubCoverage.uniqueCount!==20 ||
+        eureEtLoirTwentyClubCoverage.uniqueCities!==20 ||
+        eureEtLoirTwentyClubCoverage.missing.length ||
+        eureEtLoirTwentyClubCoverage.unexpected.length ||
+        eureEtLoirTwentyClubCoverage.wrongCity.length ||
+        eureEtLoirTwentyClubCoverage.missingEvidence.length ||
+        eureEtLoirTwentyClubCoverage.unsupportedAgeGates.length ||
+        eureEtLoirTwentyClubCoverage.missingCityDirectory.length ||
+        eureEtLoirTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        eureEtLoirTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Eure-et-Loir coverage must contain 20 documented senior clubs across 20 communes, without unsupported U13 age gates: "+JSON.stringify(eureEtLoirTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans l'Eure-et-Loir : OK");
+");
 
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
