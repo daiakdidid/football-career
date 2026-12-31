@@ -1725,11 +1725,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Calvados",
       "country": "France"
     },
-    {
-      "city": "Le Val d'Hazey",
-      "region": "Eure",
-      "country": "France"
-    },
+
     {
       "city": "Le Vigan",
       "region": "Gard",
