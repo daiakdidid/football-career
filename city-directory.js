@@ -3780,6 +3780,106 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Ariège",
       "country": "France"
     },
+    {
+      "city": "Troyes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Verrières",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Aubin",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Nogent-sur-Seine",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Bar-sur-Aube",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Bar-sur-Seine",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Rosières-près-Troyes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Julien-les-Villas",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Mesmin",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Lusigny-sur-Barse",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Pont-Sainte-Marie",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Ervy-le-Châtel",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "La Chapelle-Saint-Luc",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-André-les-Vergers",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Bréviandes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Creney-près-Troyes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Torvilliers",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Parres-les-Vaudes",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Lyé",
+      "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Traînel",
+      "region": "Aube",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
