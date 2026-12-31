@@ -1,6 +1,6 @@
 # Département 25 — Doubs : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 **Périmètre :** 20 associations distinctes dans 19 communes. Besançon accueille deux associations différentes : Besançon Football et Racing Besançon, avec deux numéros d'affiliation FFF distincts et des équipes seniors engagées séparément.
 
@@ -58,10 +58,10 @@ Besançon Football et Racing Besançon sont deux associations distinctes : leurs
 - [x] Les clubs sont des associations autonomes avec équipes seniors ; aucun groupement de jeunes n'est compté comme club supplémentaire.
 - [x] Sources officielles du District et fiches individuelles des compétitions 2026-2027 enregistrées.
 - [x] Suppression des bornes d'âge U13 génériques non justifiées.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Test navigateur sur la branche réussi.
+- [x] Fusion dans `main` (PR #155, commit `0a4f3640e8918d0db1007dbda8284970f38014ef`).
+- [x] Tests navigateur sur `main` réussis (workflow 971).
+- [x] Déploiement GitHub Pages réussi (workflow 751).
+- [x] Test navigateur du site réellement publié réussi (workflow 614).
 
 **Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
