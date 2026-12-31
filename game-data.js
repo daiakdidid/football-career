@@ -1648,14 +1648,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Aigre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
       clubs: ["AS Aigre"],
       clubDetails: {
-        "AS Aigre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "AS Aigre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
       }
     },
     {
       city: "Ruffec", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
       clubs: ["Stade Ruffécois"],
       clubDetails: {
-        "Stade Ruffécois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/35b41cbdf970db349e1637481b3a8753.pdf" }
+        "Stade Ruffécois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental / Coupe U13 2026-2027", source: "https://foot16.fff.fr/wp-content/uploads/sites/27/bsk-pdf-manager/ac9527ca822913cc221394ec8999f9e8.pdf" }
       }
     },
     {
