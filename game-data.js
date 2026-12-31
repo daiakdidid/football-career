@@ -524,72 +524,72 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AS Dauphinoise": { minAge: 6, maxAge: 18, city: "Saint-Maime", officialName: "Association Sportive Dauphin Football", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/clubs/association-sportive-dauphin-football", locationSourceType: "secondary-current-club-profile", youthCompetition: "Senior D2 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/association-sportive-dauphin-football", currentActivitySource: "https://www.sportcorico.com/clubs/as-dauphinoise" } }
     },
     {
-      city: "Tallard", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Tallard", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["AS de Football Tallard", "Académie Futsal 05"],
       clubDetails: { "AS de Football Tallard": { minAge: 6, maxAge: 18, city: "Tallard", officialName: "A.S. de Football Tallard", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club senior et équipes jeunes engagés dans les compétitions du District des Alpes 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" }, "Académie Futsal 05": { minAge: 3, maxAge: 18, city: "Tallard", officialName: "Académie Futsal 05", districtGroup: "youth-futsal-academy", youthCompetition: "Association active ; affiliation acceptée par le District en 2023 ; initiations futsal et développement de la performance.", source: "https://annuaire-entreprises.data.gouv.fr/entreprise/922637442", locationSource: "https://annuaire-entreprises.data.gouv.fr/entreprise/922637442", locationSourceType: "official-registry", clubType: "youth-futsal-academy", verifiedMaxAge: 18, currentActivitySource: "https://alpes.fff.fr/wp-content/uploads/sites/62/bsk-pdf-manager/28c316f9ef2c29648b9b116248ded5c8.pdf#page=2" } }
     },
     {
-      city: "Chabottes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Chabottes", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["Alliance F. Champsaur Valgaudemar"],
       clubDetails: { "Alliance F. Champsaur Valgaudemar": { minAge: 6, maxAge: 18, city: "Chabottes", officialName: "Alliance Football Champsaur Valgaudemar", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans le District des Alpes ; équipes senior et jeunes documentées pour la saison 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
     },
     {
-      city: "Embrun", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Embrun", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["AS Embrunaise"],
       clubDetails: { "AS Embrunaise": { minAge: 6, maxAge: 18, city: "Embrun", officialName: "A.S. Embrunaise", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans les compétitions senior et jeunes du District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
     },
     {
-      city: "Chorges", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Chorges", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["Chorges Olympique", "L'Avance FC"],
       clubDetails: { "Chorges Olympique": { minAge: 6, maxAge: 18, city: "Chorges", officialName: "Chorges Olympique", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club présent dans le répertoire compétitif du District des Alpes 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" }, "L'Avance FC": { minAge: 6, maxAge: 18, city: "Chorges", officialName: "L'Avance FC", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club présent dans le répertoire compétitif du District des Alpes 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" } }
     },
     {
-      city: "La Saulce", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "La Saulce", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["FC la Saulce"],
       clubDetails: { "FC la Saulce": { minAge: 6, maxAge: 18, city: "La Saulce", officialName: "F.C. La Saulce", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans le District des Alpes ; équipes jeunes et senior documentées pour la saison 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
     },
     {
-      city: "Gap", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Gap", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["Gap Foot 05", "Futsal Gap United", "Association Foot Loisirs Gapençais"],
       clubDetails: { "Gap Foot 05": { minAge: 6, maxAge: 18, city: "Gap", officialName: "Gap Foot 05", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club de compétition à 11 ; équipes jeunes et seniors documentées pour la saison 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" }, "Futsal Gap United": { minAge: 18, maxAge: 18, verifiedMinAge: 18, city: "Gap", officialName: "Futsal Gap United", districtGroup: "adult-futsal", youthCompetition: "Association active créée en 2024 ; futsal hors compétition, équipe d'étudiants adultes ; pas de filière jeune confirmée.", source: "https://annuaire-entreprises.data.gouv.fr/entreprise/987357043", locationSource: "https://annuaire-entreprises.data.gouv.fr/entreprise/987357043", locationSourceType: "official-registry", clubType: "adult-futsal", verifiedMaxAge: 35, currentActivitySource: "https://asso-info.fr/futsal-gap-united" }, "Association Foot Loisirs Gapençais": { minAge: 18, maxAge: 18, verifiedMinAge: 18, city: "Gap", officialName: "Association Foot Loisirs Gapençais (A.F.L.G.)", districtGroup: "adult-leisure-football", youthCompetition: "Association de football loisir ; pratique adulte et championnat de loisir, sans filière jeune confirmée.", source: "https://asso-info.fr/association-foot-loisirs-gapencais-aflg", locationSource: "https://oms-gap.fr/wp-content/uploads/2025/04/GUIDE-OMS-GAP-2025-Version-numerique.pdf#page=11", locationSourceType: "association-and-local-sports-guide", clubType: "adult-leisure-football", verifiedMaxAge: 35 } }
     },
     {
-      city: "Eygliers", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Eygliers", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["St Crepin Eygliers Sp."],
       clubDetails: { "St Crepin Eygliers Sp.": { minAge: 6, maxAge: 18, city: "Eygliers", officialName: "Saint Crépin Eygliers Sports", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans le District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" } }
     },
     {
-      city: "L'Argentière-la-Bessée", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "L'Argentière-la-Bessée", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["L'argentiere Sp."],
       clubDetails: { "L'argentiere Sp.": { minAge: 6, maxAge: 18, city: "L'Argentière-la-Bessée", officialName: "L'Argentière Sports", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans le District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" } }
     },
     {
-      city: "La Roche-des-Arnauds", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "La Roche-des-Arnauds", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["La Roche Sports"],
       clubDetails: { "La Roche Sports": { minAge: 6, maxAge: 18, city: "La Roche-des-Arnauds", officialName: "La Roche Sports", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans le District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" } }
     },
     {
-      city: "Laragne-Montéglin", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Laragne-Montéglin", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["Laragne Sp.", "Laragne Futsal", "Amicale des Anciens du Laragne Sports"],
       clubDetails: { "Laragne Sp.": { minAge: 6, maxAge: 18, city: "Laragne-Montéglin", officialName: "Laragne Sports", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club senior et jeunes engagé dans le District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" }, "Laragne Futsal": { minAge: 6, maxAge: 18, city: "Laragne-Montéglin", officialName: "Laragne Futsal", districtGroup: "futsal-association", youthCompetition: "Association active ; objet déclaré : promouvoir le futsal à Laragne-Montéglin ; catégories d'âge à confirmer.", source: "https://asso-info.fr/laragne-futsal", locationSource: "https://asso-info.fr/laragne-futsal", locationSourceType: "association-registry", clubType: "futsal-association", currentActivitySource: "https://manafrance.org/associations/provence-alpes-cote-d-azur/hautes-alpes/laragne-monteglin/d/football-football-futsal/" }, "Amicale des Anciens du Laragne Sports": { minAge: 18, maxAge: 18, verifiedMinAge: 18, city: "Laragne-Montéglin", officialName: "Amicale des Anciens du Laragne Sports", districtGroup: "adult-veteran-football", youthCompetition: "Association active ; objet déclaré : développer la pratique du football entre ses membres ; pas de filière jeune confirmée.", source: "https://annuaire-entreprises.data.gouv.fr/entreprise/amicale-des-anciens-du-laragne-sports-843294497", locationSource: "https://annuaire-entreprises.data.gouv.fr/entreprise/amicale-des-anciens-du-laragne-sports-843294497", locationSourceType: "official-registry", clubType: "adult-veteran-football", verifiedMaxAge: 35 } }
     },
     {
-      city: "Briançon", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Briançon", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["O. Briancon Serre Chevalier"],
       clubDetails: { "O. Briancon Serre Chevalier": { minAge: 6, maxAge: 18, city: "Briançon", officialName: "Olympique Briançon Serre Chevalier", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans les compétitions senior et jeunes du District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side", currentActivitySource: "https://alpes.fff.fr/simple/championnats-jeunes-composition-provisoir-des-groupes/" } }
     },
     {
-      city: "Veynes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Veynes", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["US Veynes Serres Football"],
       clubDetails: { "US Veynes Serres Football": { minAge: 6, maxAge: 18, city: "Veynes", officialName: "Union Sportive Veynes Serres Football", districtGroup: "District des Alpes 2026-2027", youthCompetition: "Club engagé dans le District des Alpes en 2026-2027.", source: "https://thefootdata.com/en/districts/alpes", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", clubType: "11-a-side" } }
     },
     {
-      city: "Lazer", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "Lazer", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["Lazer FC"],
       clubDetails: { "Lazer FC": { minAge: 6, maxAge: 18, city: "Lazer", officialName: "Lazer FC", districtGroup: "local-amateur-football", youthCompetition: "Équipe locale de joueurs de tous horizons et de tout âge ; activité décrite dans le bulletin municipal 2025.", source: "https://www.village-lazer.fr/wp-content/uploads/2025/07/Bulletin-municipal-47-1.pdf#page=21", locationSource: "https://asso-info.fr/lazer-fc", locationSourceType: "municipal-and-association-sources", clubType: "local-amateur-football", currentActivitySource: "https://www.village-lazer.fr/wp-content/uploads/2025/07/Bulletin-municipal-47-1.pdf#page=21" } }
     },
     {
-      city: "La Faurie", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      city: "La Faurie", region: "Provence-Alpes-Côte d'Azur", country: "France", departmentNumber: "05", clubsPrecision: "city",
       clubs: ["Association Sportive de la Faurie"],
       clubDetails: { "Association Sportive de la Faurie": { minAge: 6, maxAge: 18, city: "La Faurie", officialName: "Association Sportive de la Faurie", districtGroup: "local-amateur-11-a-side", youthCompetition: "Association active dont l'objet est de promouvoir le football ; site officiel de club et affiliation FFF 563971 documentés.", source: "https://asfaurie.footeo.com/mentions-legales.html", locationSource: "https://www.assos-france.fr/association/association-sportive-de-la-faurie-741c100c", locationSourceType: "official-club-and-association-sources", clubType: "local-amateur-11-a-side", currentActivitySource: "https://www.pagesjaunes.fr/pros/58072146" } }
     },
