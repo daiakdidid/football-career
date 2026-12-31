@@ -680,6 +680,7 @@ function getFrenchAmateurRegion(region) {
   const regions = {
     "Provence-Alpes-Côte d'Azur":["Alpes-Maritimes","Var","Bouches-du-Rhône","Vaucluse"],
     "Auvergne-Rhône-Alpes":["Rhône","Métropole de Lyon","Loire","Isère","Savoie","Haute-Savoie","Puy-de-Dôme","Drôme"],
+    "Centre-Val de Loire":["Eure-et-Loir","Loiret","Loir-et-Cher","Indre-et-Loire","Indre","Cher"],
     "Hauts-de-France":["Nord","Somme","Pas-de-Calais"],
     "Pays de la Loire":["Maine-et-Loire","Loire-Atlantique","Sarthe"],
     "Nouvelle-Aquitaine":["Gironde","Pyrénées-Atlantiques","Haute-Vienne","Charente-Maritime","Lot-et-Garonne","Vienne"],
