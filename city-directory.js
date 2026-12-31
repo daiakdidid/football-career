@@ -3579,7 +3579,107 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuydcoote",
       "region": "Nord",
       "country": "France"
-    }
+    },
+    {
+      "city": "Renwez",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Warcq",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Villers-Semeuse",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Sedan",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Charleville-Mézières",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Flize",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Bogny-sur-Meuse",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Rocroi",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Haybes",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Rethel",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Mouzon",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Bazeilles",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Les Ayvelles",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Juniville",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Nouzonville",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Signy-l'Abbaye",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Pure",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Asfeld",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Tagnon",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
+      "city": "Machault",
+      "region": "Ardennes",
+      "country": "France"
+    },
   ],
   "Angleterre": [
     {
