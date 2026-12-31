@@ -113,7 +113,7 @@ La FFF précise que le football des enfants se pratique en groupes U6/U7, U8/U9,
 **Conséquence pour la simulation :** il faut dériver la catégorie depuis l'année de naissance et la saison simulée. Il ne faut pas assimiler mécaniquement l'âge affiché dans l'interface à une catégorie, ni considérer U7/U9/U11/U13 comme une preuve d'accueil individuel de tous les âges correspondants sans vérifier le fonctionnement réel de chaque club.
 ## Traduction des preuves dans les données du jeu
 
-Les 20 fiches Ain portent désormais deux types d'information distincts :
+Les 20 fiches Ain portent désormais trois types d'information distincts :
 - `youthContactGroups` : catégories U7/U9/U11/U13 pour lesquelles le document du District nomme un responsable. Dans le modèle, un responsable U7 documente le groupe de pratique U6-U7, U9 documente U8-U9, U11 documente U10-U11 et U13 documente U12-U13. Il s'agit d'une preuve de contact/organisation, **pas d'une garantie d'inscription ni d'une preuve de compétition**.
 - `proposedCompetitionEvidence` : la proposition U13 2026-2027, conservée comme proposition et non présentée comme engagement définitif.
 - `competitionEvidence` : uniquement les catégories adolescentes pour lesquelles un bulletin officiel permet de retrouver une rencontre ou un engagement pendant la saison 2026-2027.
