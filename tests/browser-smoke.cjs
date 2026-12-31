@@ -236,7 +236,7 @@ const { chromium } = require("playwright");
 
     const lowerNationalTierCoverage = await page.evaluate(() => {
       const expected = {
-        France: { "National 1": 48, "National 2": 111, "Régional 1 Méditerranée": 14 },
+        France: { "National 1": 48, "National 2": 111, "Régional 1 Méditerranée": 14, "Régional 1 Hauts-de-France": 28 },
         Allemagne: { "Regionalliga": 91 },
         Italie: { "Serie D": 162 },
         Espagne: { "Segunda Federación": 90 },
@@ -289,6 +289,27 @@ const { chromium } = require("playwright");
         mediterraneanReserveDistinction.monacoReserve !== "Régional 1 Méditerranée" ||
         mediterraneanReserveDistinction.paysGrasseReserve !== "Régional 1 Méditerranée") {
       throw new Error("Les équipes réserves de Méditerranée ne doivent jamais écraser le niveau de l'équipe première : " + JSON.stringify(mediterraneanReserveDistinction));
+    }
+
+    const hautsDeFranceReserveDistinction = await page.evaluate(() => ({
+      amiensFirst: getSeniorCompetitionLabel({ name:"Amiens SC", country:"France" }),
+      amiensReserve: getSeniorCompetitionLabel({ name:"Amiens SC 2", country:"France" }),
+      chamblyFirst: getSeniorCompetitionLabel({ name:"FC Chambly Oise", country:"France" }),
+      chamblyReserve: getSeniorCompetitionLabel({ name:"FC Chambly Oise 2", country:"France" }),
+      dunkerqueFirst: getSeniorCompetitionLabel({ name:"USL Dunkerque", country:"France" }),
+      dunkerqueReserve: getSeniorCompetitionLabel({ name:"USL Dunkerque 2", country:"France" }),
+      valenciennesFirst: getSeniorCompetitionLabel({ name:"Valenciennes FC", country:"France" }),
+      valenciennesReserve: getSeniorCompetitionLabel({ name:"Valenciennes FC 2", country:"France" })
+    }));
+    if (hautsDeFranceReserveDistinction.amiensFirst !== "Ligue 3" ||
+        hautsDeFranceReserveDistinction.amiensReserve !== "Régional 1 Hauts-de-France" ||
+        hautsDeFranceReserveDistinction.chamblyFirst !== "National 1" ||
+        hautsDeFranceReserveDistinction.chamblyReserve !== "Régional 1 Hauts-de-France" ||
+        hautsDeFranceReserveDistinction.dunkerqueFirst !== "Ligue 2" ||
+        hautsDeFranceReserveDistinction.dunkerqueReserve !== "Régional 1 Hauts-de-France" ||
+        hautsDeFranceReserveDistinction.valenciennesFirst !== "Ligue 3" ||
+        hautsDeFranceReserveDistinction.valenciennesReserve !== "Régional 1 Hauts-de-France") {
+      throw new Error("Les réserves des Hauts-de-France ne doivent pas écraser le niveau de l'équipe première : " + JSON.stringify(hautsDeFranceReserveDistinction));
     }
 
     const completeLeagueDirectoryCoverage = await page.evaluate(() => {
