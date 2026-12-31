@@ -1552,7 +1552,20 @@ const { chromium } = require("playwright");
           !club.details.officialCommuneSource ||
           club.details.officialCommuneSourceType!=="official" ||
           !club.details.clubProfileSource || !club.details.source
-        ).map(club=>club.name),
+        ).map(club=>({
+          name: club.name,
+          city: club.city,
+          detailKeys: Object.keys(club.details),
+          officialName: club.details.officialName,
+          detailCity: club.details.city,
+          districtGroup: club.details.districtGroup,
+          clubType: club.details.clubType,
+          locationSourceType: club.details.locationSourceType,
+          currentActivitySourceType: club.details.currentActivitySourceType,
+          officialCompetitionSourceType: club.details.officialCompetitionSourceType,
+          officialSeniorCalendarSourceType: club.details.officialSeniorCalendarSourceType,
+          officialCommuneSourceType: club.details.officialCommuneSourceType
+        })),
         unsupportedAgeGates: clubs.filter(club=>
           club.details.minAge!=null || club.details.maxAge!=null ||
           club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
