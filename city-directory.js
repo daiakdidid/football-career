@@ -146,6 +146,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Asfeld",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Athies-sous-Laon",
       "region": "Aisne",
       "country": "France"
@@ -291,6 +296,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bazeilles",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Beaucaire",
       "region": "Gard",
       "country": "France"
@@ -393,6 +403,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bocognano",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Bogny-sur-Meuse",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -753,6 +768,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Chargé",
       "region": "Indre-et-Loire",
+      "country": "France"
+    },
+    {
+      "city": "Charleville-Mézières",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -1176,6 +1196,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Flize",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Fonsorbes",
       "region": "Haute-Garonne",
       "country": "France"
@@ -1371,6 +1396,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Haybes",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Henrichemont",
       "region": "Cher",
       "country": "France"
@@ -1428,6 +1458,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Ju-Belloc",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Juniville",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -1731,6 +1766,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Les Ayvelles",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Les Écorces",
       "region": "Doubs",
       "country": "France"
@@ -1878,6 +1918,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Lyon",
       "region": "Métropole de Lyon",
+      "country": "France"
+    },
+    {
+      "city": "Machault",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -2171,6 +2216,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Mouzon",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Moy-de-l'Aisne",
       "region": "Aisne",
       "country": "France"
@@ -2288,6 +2338,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Noues-de-Sienne",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Nouzonville",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -2556,6 +2611,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Prix-lès-Mézières",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Propriano",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -2568,6 +2628,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Puilboreau",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Pure",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -2606,8 +2671,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Renwez",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Réquista",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Rethel",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -2658,6 +2733,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Rochemaure",
       "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Rocroi",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -3111,6 +3191,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Sedan",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Seloncourt",
       "region": "Doubs",
       "country": "France"
@@ -3138,6 +3223,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Seyne",
       "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
+      "city": "Signy-l'Abbaye",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -3173,6 +3263,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Strasbourg",
       "region": "Bas-Rhin",
+      "country": "France"
+    },
+    {
+      "city": "Tagnon",
+      "region": "Ardennes",
       "country": "France"
     },
     {
@@ -3521,6 +3616,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Villers-Semeuse",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Villeurbanne",
       "region": "Métropole de Lyon",
       "country": "France"
@@ -3561,6 +3661,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Warcq",
+      "region": "Ardennes",
+      "country": "France"
+    },
+    {
       "city": "Ymonville",
       "region": "Eure-et-Loir",
       "country": "France"
@@ -3579,107 +3684,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuydcoote",
       "region": "Nord",
       "country": "France"
-    },
-    {
-      "city": "Renwez",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Warcq",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Villers-Semeuse",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Sedan",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Charleville-Mézières",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Flize",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Bogny-sur-Meuse",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Rocroi",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Haybes",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Rethel",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Mouzon",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Bazeilles",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Les Ayvelles",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Juniville",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Nouzonville",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Signy-l'Abbaye",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Pure",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Asfeld",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Tagnon",
-      "region": "Ardennes",
-      "country": "France"
-    },
-    {
-      "city": "Machault",
-      "region": "Ardennes",
-      "country": "France"
-    },
+    }
   ],
   "Angleterre": [
     {
