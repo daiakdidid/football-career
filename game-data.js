@@ -3453,6 +3453,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Le Grau-du-Roi", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["EMULATION S. LE GRAU DU ROI"],
+      clubDetails: {
+        "EMULATION S. LE GRAU DU ROI": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Vestric-et-Candiac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US VESTRICOISE"],
+      clubDetails: {
+        "US VESTRICOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Beaucaire", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["STADE BEAUCAIROIS FOOTBALL CLUB"],
+      clubDetails: {
+        "STADE BEAUCAIROIS FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Alès", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["O. ALES EN CEVENNES"],
+      clubDetails: {
+        "O. ALES EN CEVENNES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Marguerittes", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["ENT.S. MARGUERITTOISE"],
+      clubDetails: {
+        "ENT.S. MARGUERITTOISE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Vergèze", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["ENT. PERRIER VERGEZE"],
+      clubDetails: {
+        "ENT. PERRIER VERGEZE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Vauvert", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC VAUVERDOIS"],
+      clubDetails: {
+        "FC VAUVERDOIS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Aimargues", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["ST.O. AIMARGUES"],
+      clubDetails: {
+        "ST.O. AIMARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Bouillargues", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US BOUILLARGUES"],
+      clubDetails: {
+        "US BOUILLARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Saint-Gilles", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["A. ESP. ET CULTURE"],
+      clubDetails: {
+        "A. ESP. ET CULTURE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Beauvoisin", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS BEAUVOISIN"],
+      clubDetails: {
+        "AS BEAUVOISIN": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Caissargues", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS DE CAISSARGUES"],
+      clubDetails: {
+        "AS DE CAISSARGUES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Langlade", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC LANGLADE"],
+      clubDetails: {
+        "FC LANGLADE": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Sommières", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["UNION SPORTIVE DE SOMMIERES"],
+      clubDetails: {
+        "UNION SPORTIVE DE SOMMIERES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Bagard", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS DE BAGARD"],
+      clubDetails: {
+        "AS DE BAGARD": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Cendras", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS DE CENDRAS"],
+      clubDetails: {
+        "AS DE CENDRAS": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Salindres", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["SALINDRES FOOTBALL CLUB"],
+      clubDetails: {
+        "SALINDRES FOOTBALL CLUB": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Calvisson", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["CALVISSON FC"],
+      clubDetails: {
+        "CALVISSON FC": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Le Vigan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC PAYS VIGANAIS AIGOUAL"],
+      clubDetails: {
+        "FC PAYS VIGANAIS AIGOUAL": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
+      city: "Uzès", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FOOTBALL CLUB PAYS D'UZES"],
+      clubDetails: {
+        "FOOTBALL CLUB PAYS D'UZES": { minAge: 11, maxAge: 13, youthCompetition: "Départemental 4 U13 · 2026-2027", source: "https://thefootdata.com/competitions/departemental-4-u13?organisme=gard-lozere&saison=2026" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
