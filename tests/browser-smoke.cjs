@@ -69,13 +69,14 @@ const { chromium } = require("playwright");
       };
     });
     if (ainAgeEligibility.startChoices.ainU6.join(",") !== "Ain Sud" ||
-        ainAgeEligibility.startChoices.ainU14.length !== 0 ||
+        ainAgeEligibility.startChoices.ainU14.join(",") !== "Ain Sud" ||
         ainAgeEligibility.startChoices.belleU14.join(",") !== "CS Belley" ||
         ainAgeEligibility.startChoices.belleU16.join(",") !== "CS Belley" ||
         ainAgeEligibility.categoryResults.map(item => item.category).join(",") !==
         "U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20" ||
         ainAgeEligibility.categoryResults.slice(0, 8).some(item => !item.eligible) ||
-        ainAgeEligibility.categoryResults.slice(8).some(item => item.eligible) ||
+        ainAgeEligibility.categoryResults.slice(8, 12).some(item => !item.eligible) ||
+        ainAgeEligibility.categoryResults.slice(12).some(item => item.eligible) ||
         ainAgeEligibility.u15.join(",") !== "true,true,false" ||
         ainAgeEligibility.u17.join(",") !== "true,true,false" ||
         ainAgeEligibility.u20.join(",") !== "true,true,true,true" ||
