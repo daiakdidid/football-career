@@ -877,6 +877,105 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes en Aveyron : OK");
 
+    const cantalTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "Aurillac Football Club","CS Arpajon","US Sanfloraine","Nord Cantal FC","US Murataise",
+        "AS Espinat F.","US de la Cère","CS Vézac","FC Junhac-Montsalvy","AS Chaudes-Aigues Neuvéglise",
+        "FC de la Planèze","FC de l'Artense","US Cère et Landes","St Georges Sp.L.","US Giou de Mamou",
+        "US Vallée de l'Authre","US Bessoise","Aspre FC Fontanges","US Carlat Cros de Ronesque","Am.S. Sansacoise"
+      ];
+      const expectedCities = [
+        "Aurillac","Arpajon-sur-Cère","Saint-Flour","Ydes","Murat","Ytrac","Thiézac","Vézac","Montsalvy",
+        "Chaudes-Aigues","Valuéjols","Champs-sur-Tarentaine-Marchal","Lacapelle-Viescamp","Saint-Georges",
+        "Giou-de-Mamou","Jussac","Besse","Fontanges","Carlat","Sansac-de-Marmiesse"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name,index)=>[name,expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const cantalDirectoryEntries = cityDirectory.filter(entry => entry.region === "Cantal");
+      const legacySource = "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2";
+      const staleLegacyRecords = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.region === "Auvergne-Rhône-Alpes" && location.country === "France" &&
+        location.departmentNumber !== "15" &&
+        (location.clubs || []).some(name => location.clubDetails?.[name]?.source === legacySource)
+      ).map(location => location.city);
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cantalDirectoryEntries.some(entry => entry.city === city)
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "15" &&
+          location.region === "Auvergne-Rhône-Alpes" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name] ||
+          club.details.city !== club.city).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.activity2026_27 ||
+          !club.details.locationSource ||
+          club.details.locationSourceType !== "secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType !== "secondary" ||
+          !club.details.districtDirectorySource ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club => club.name),
+        missingCityDirectory,
+        staleLegacyRecords,
+        unsupportedAgeGates: clubs.filter(club =>
+          club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)
+        ).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club =>
+          club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)
+        ).map(club => club.name),
+        officialCompetitionCount: clubs.filter(club => club.details.officialCompetitionSource).length,
+        cityDirectoryCantalCount: cantalDirectoryEntries.length,
+        uniqueCityDirectoryCantal: new Set(cantalDirectoryEntries.map(entry => entry.city)).size,
+        excludedGroupements: clubs.some(club => [
+          "Groupement Jeunes Ytrac-Sansac-Roannes",
+          "Groupement Sumène Artense",
+          "GJ Planèze Truyère Football",
+          "Entente Anglards Salers Saint Bonnet",
+          "Entente Football Chataigneraie Veinazes",
+          "Entente Sportive Crandelles Naucelles",
+          "Ent. Stade Riomois - Condat"
+        ].includes(club.name)),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (cantalTwentyClubCoverage.count !== 20 ||
+        cantalTwentyClubCoverage.uniqueCount !== 20 ||
+        cantalTwentyClubCoverage.uniqueCities !== 20 ||
+        cantalTwentyClubCoverage.missing.length ||
+        cantalTwentyClubCoverage.unexpected.length ||
+        cantalTwentyClubCoverage.wrongCity.length ||
+        cantalTwentyClubCoverage.missingEvidence.length ||
+        cantalTwentyClubCoverage.missingCityDirectory.length ||
+        cantalTwentyClubCoverage.staleLegacyRecords.length ||
+        cantalTwentyClubCoverage.unsupportedAgeGates.length ||
+        cantalTwentyClubCoverage.unsupportedMaximumAge.length ||
+        cantalTwentyClubCoverage.officialCompetitionCount < 4 ||
+        cantalTwentyClubCoverage.cityDirectoryCantalCount !== 20 ||
+        cantalTwentyClubCoverage.uniqueCityDirectoryCantal !== 20 ||
+        cantalTwentyClubCoverage.excludedGroupements ||
+        cantalTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("Le Cantal doit proposer 20 clubs autonomes dans 20 communes, avec sources et implantations correctes : " + JSON.stringify(cantalTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Cantal : OK");
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),

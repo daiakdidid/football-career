@@ -1971,94 +1971,228 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Inter Odon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Challenge Futsal départemental 2026-2027", source: "https://foot14.fff.fr/wp-content/uploads/sites/88/bsk-pdf-manager/766388bb3223a2874e34222e19f3124b.pdf" } }
     },
     {
-      city: "Arpajon-sur-Cère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Aurillac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["Aurillac Football Club"],
+      clubDetails: { "Aurillac Football Club": {
+        officialName: "Aurillac Football Club", city: "Aurillac", districtGroup: "District Cantal",
+        activity2026_27: "Seniors R1 et R3 ; équipe féminine R2 ; 16 équipes jeunes (U19 à U11).",
+        locationSource: "https://thefootdata.com/en/clubs/aurillac-football-club", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/aurillac-football-club", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/aurillac-football-club", source: "https://thefootdata.com/en/clubs/aurillac-football-club",
+        officialCompetitionSource: "https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/1c7496d6e361d099e733fd176cce7f2b.pdf#page=3"
+      } }
+    },
+    {
+      city: "Arpajon-sur-Cère", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
       clubs: ["CS Arpajon"],
-      clubDetails: { "CS Arpajon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      clubDetails: { "CS Arpajon": {
+        officialName: "Cerc.S. Arpajonnais", city: "Arpajon-sur-Cère", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D1, D3 et D4 ; équipe féminine ; équipes jeunes.",
+        locationSource: "https://thefootdata.com/en/clubs/cercs-arpajonnais", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/cercs-arpajonnais", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/cercs-arpajonnais", source: "https://thefootdata.com/en/clubs/cercs-arpajonnais",
+        officialCompetitionSource: "https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/1c7496d6e361d099e733fd176cce7f2b.pdf#page=3"
+      } }
     },
     {
-      city: "Aurillac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Aurillac FC", "AM.S. Belbexoise"],
-      clubDetails: { "Aurillac FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" }, "AM.S. Belbexoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Saint-Flour", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Sanfloraine"],
+      clubDetails: { "US Sanfloraine": {
+        officialName: "U.S. Sanfloraine", city: "Saint-Flour", districtGroup: "District Cantal",
+        activity2026_27: "Seniors R2 et D2 ; équipe féminine R2 ; équipes jeunes.",
+        locationSource: "https://thefootdata.com/en/clubs/us-sanfloraine", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-sanfloraine", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-sanfloraine", source: "https://thefootdata.com/en/clubs/us-sanfloraine",
+        officialCompetitionSource: "https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/1c7496d6e361d099e733fd176cce7f2b.pdf#page=3"
+      } }
     },
     {
-      city: "Saint-Simon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC Jordanne"],
-      clubDetails: { "FC Jordanne": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Ydes", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["Nord Cantal FC"],
+      clubDetails: { "Nord Cantal FC": {
+        officialName: "Nord Cantal Football Club", city: "Ydes", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D2 et D4.",
+        locationSource: "https://thefootdata.com/en/clubs/nord-cantal-football-club", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/nord-cantal-football-club", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/nord-cantal-football-club", source: "https://thefootdata.com/en/clubs/nord-cantal-football-club"
+      } }
     },
     {
-      city: "Jussac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Vallée de l'Authre"],
-      clubDetails: { "Vallée de l'Authre": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Murat", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Murataise"],
+      clubDetails: { "US Murataise": {
+        officialName: "U.S. Murataise", city: "Murat", districtGroup: "District Cantal",
+        activity2026_27: "Seniors R3, D2 et D3 ; équipes jeunes.",
+        locationSource: "https://thefootdata.com/en/clubs/us-murataise", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-murataise", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-murataise", source: "https://thefootdata.com/en/clubs/us-murataise"
+      } }
     },
     {
-      city: "Massiac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC Massiac M. Blesle"],
-      clubDetails: { "FC Massiac M. Blesle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Champs-sur-Tarentaine-Marchal", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["GRP Sumène Artense"],
-      clubDetails: { "GRP Sumène Artense": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Murat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US Murat"],
-      clubDetails: { "US Murat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Riom-ès-Montagnes", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Stade Riomois Ent."],
-      clubDetails: { "Stade Riomois Ent.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Thiézac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US de la Cère"],
-      clubDetails: { "US de la Cère": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Ytrac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Ytrac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
       clubs: ["AS Espinat F."],
-      clubDetails: { "AS Espinat F.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      clubDetails: { "AS Espinat F.": {
+        officialName: "A.S. Espinat F.", city: "Ytrac", districtGroup: "District Cantal",
+        activity2026_27: "Seniors R3 et D2 ; équipe féminine.",
+        locationSource: "https://thefootdata.com/en/clubs/as-espinat-f", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-espinat-f", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/as-espinat-f", source: "https://thefootdata.com/en/clubs/as-espinat-f"
+      } }
     },
     {
-      city: "Lacapelle-Viescamp", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["US Cère et Landes"],
-      clubDetails: { "US Cère et Landes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Thiézac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US de la Cère"],
+      clubDetails: { "US de la Cère": {
+        officialName: "Union Sportive De La Cere", city: "Thiézac", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D2 et D3 ; jeunes U17, U15, U13 et U11.",
+        locationSource: "https://thefootdata.com/en/clubs/union-sportive-de-la-cere", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/union-sportive-de-la-cere", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/union-sportive-de-la-cere", source: "https://thefootdata.com/en/clubs/union-sportive-de-la-cere",
+        officialCompetitionSource: "https://laurafoot.fff.fr/wp-content/uploads/sites/10/bsk-pdf-manager/1c7496d6e361d099e733fd176cce7f2b.pdf#page=3"
+      } }
     },
     {
-      city: "Montsalvy", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["EF Châtaigneraie Veinazès"],
-      clubDetails: { "EF Châtaigneraie Veinazès": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Raulhac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Carladez Goul S."],
-      clubDetails: { "Carladez Goul S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Maurs", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["Sud Cantal Foot"],
-      clubDetails: { "Sud Cantal Foot": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
-    },
-    {
-      city: "Vézac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Vézac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
       clubs: ["CS Vézac"],
-      clubDetails: { "CS Vézac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      clubDetails: { "CS Vézac": {
+        officialName: "Cerc.S. Vezacois", city: "Vézac", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D2 et D3 ; équipe féminine D1 ; équipes jeunes.",
+        locationSource: "https://thefootdata.com/en/clubs/cercs-vezacois", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/cercs-vezacois", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/cercs-vezacois", source: "https://thefootdata.com/en/clubs/cercs-vezacois"
+      } }
     },
     {
-      city: "Saint-Flour", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["GJ PTF", "US St-Flour"],
-      clubDetails: { "GJ PTF": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" }, "US St-Flour": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Montsalvy", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["FC Junhac-Montsalvy"],
+      clubDetails: { "FC Junhac-Montsalvy": {
+        officialName: "F.C. Junhac-Montsalvy", city: "Montsalvy", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D1, D2 et D4 ; équipe féminine ; équipes jeunes.",
+        locationSource: "https://thefootdata.com/en/clubs/fc-junhac-montsalvy", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-junhac-montsalvy", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/fc-junhac-montsalvy", source: "https://thefootdata.com/en/clubs/fc-junhac-montsalvy"
+      } }
     },
     {
-      city: "Saint-Georges", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["St-Georges SP"],
-      clubDetails: { "St-Georges SP": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Chaudes-Aigues", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["AS Chaudes-Aigues Neuvéglise"],
+      clubDetails: { "AS Chaudes-Aigues Neuvéglise": {
+        officialName: "A.S. Chaudes-Aigues Neuveglise Sur Truyere", city: "Chaudes-Aigues", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D3 et D4 ; équipe féminine.",
+        locationSource: "https://thefootdata.com/en/clubs/as-chaudes-aigues-neuveglise-sur-truyere", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-chaudes-aigues-neuveglise-sur-truyere", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/as-chaudes-aigues-neuveglise-sur-truyere", source: "https://thefootdata.com/en/clubs/as-chaudes-aigues-neuveglise-sur-truyere"
+      } }
     },
     {
-      city: "Mauriac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
-      clubs: ["FC Ally Mauriac"],
-      clubDetails: { "FC Ally Mauriac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Foot à 8 départemental 2026-2027", source: "https://www.sportcorico.com/championnat/cantal-u13-foot-a-8-2" } }
+      city: "Valuéjols", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["FC de la Planèze"],
+      clubDetails: { "FC de la Planèze": {
+        officialName: "F.C. De La Planeze", city: "Valuéjols", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D4.",
+        locationSource: "https://thefootdata.com/en/clubs/fc-de-la-planeze", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-la-planeze", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/fc-de-la-planeze", source: "https://thefootdata.com/en/clubs/fc-de-la-planeze"
+      } }
+    },
+    {
+      city: "Champs-sur-Tarentaine-Marchal", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["FC de l'Artense"],
+      clubDetails: { "FC de l'Artense": {
+        officialName: "F.C. De L Artense", city: "Champs-sur-Tarentaine-Marchal", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D1 et D3.",
+        locationSource: "https://thefootdata.com/en/clubs/fc-de-l-artense", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-l-artense", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/fc-de-l-artense", source: "https://thefootdata.com/en/clubs/fc-de-l-artense"
+      } }
+    },
+    {
+      city: "Lacapelle-Viescamp", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Cère et Landes"],
+      clubDetails: { "US Cère et Landes": {
+        officialName: "U.S. Cere Et Landes", city: "Lacapelle-Viescamp", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D3 et D4 ; jeunes U19, U18 féminines, U15, U13 et U11.",
+        locationSource: "https://thefootdata.com/en/clubs/us-cere-et-landes", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-cere-et-landes", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-cere-et-landes", source: "https://thefootdata.com/en/clubs/us-cere-et-landes"
+      } }
+    },
+    {
+      city: "Saint-Georges", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["St Georges Sp.L."],
+      clubDetails: { "St Georges Sp.L.": {
+        officialName: "St Georges Sp.L.", city: "Saint-Georges", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D2 et D4 ; équipe féminine D1 ; équipe jeune.",
+        locationSource: "https://thefootdata.com/en/clubs/st-georges-spl", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/st-georges-spl", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/st-georges-spl", source: "https://thefootdata.com/en/clubs/st-georges-spl"
+      } }
+    },
+    {
+      city: "Giou-de-Mamou", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Giou de Mamou"],
+      clubDetails: { "US Giou de Mamou": {
+        officialName: "U.S. Giou De Mamou", city: "Giou-de-Mamou", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D4.",
+        locationSource: "https://thefootdata.com/en/clubs/us-giou-de-mamou", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-giou-de-mamou", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-giou-de-mamou", source: "https://thefootdata.com/en/clubs/us-giou-de-mamou"
+      } }
+    },
+    {
+      city: "Jussac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Vallée de l'Authre"],
+      clubDetails: { "US Vallée de l'Authre": {
+        officialName: "U.S. Vallee De L'Authre", city: "Jussac", districtGroup: "District Cantal",
+        activity2026_27: "Seniors R2, R3, D3 et D4 ; équipe féminine ; équipes jeunes.",
+        locationSource: "https://thefootdata.com/en/clubs/us-vallee-de-lauthre", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-vallee-de-lauthre", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-vallee-de-lauthre", source: "https://thefootdata.com/en/clubs/us-vallee-de-lauthre"
+      } }
+    },
+    {
+      city: "Besse", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Bessoise"],
+      clubDetails: { "US Bessoise": {
+        officialName: "U.S. Bessoise", city: "Besse", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D3.",
+        locationSource: "https://thefootdata.com/en/clubs/us-bessoise", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-bessoise", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-bessoise", source: "https://thefootdata.com/en/clubs/us-bessoise"
+      } }
+    },
+    {
+      city: "Fontanges", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["Aspre FC Fontanges"],
+      clubDetails: { "Aspre FC Fontanges": {
+        officialName: "Aspre Football Club Fontanges", city: "Fontanges", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D3.",
+        locationSource: "https://thefootdata.com/en/clubs/aspre-football-club-fontanges", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/aspre-football-club-fontanges", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/aspre-football-club-fontanges", source: "https://thefootdata.com/en/clubs/aspre-football-club-fontanges"
+      } }
+    },
+    {
+      city: "Carlat", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["US Carlat Cros de Ronesque"],
+      clubDetails: { "US Carlat Cros de Ronesque": {
+        officialName: "U.S. Carlat Cros De Ronesque", city: "Carlat", districtGroup: "District Cantal",
+        activity2026_27: "Seniors D4.",
+        locationSource: "https://thefootdata.com/en/clubs/us-carlat-cros-de-ronesque", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-carlat-cros-de-ronesque", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/us-carlat-cros-de-ronesque", source: "https://thefootdata.com/en/clubs/us-carlat-cros-de-ronesque"
+      } }
+    },
+    {
+      city: "Sansac-de-Marmiesse", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "15", clubsPrecision: "city",
+      clubs: ["Am.S. Sansacoise"],
+      clubDetails: { "Am.S. Sansacoise": {
+        officialName: "Am.S. Sansacoise", city: "Sansac-de-Marmiesse", districtGroup: "District Cantal",
+        activity2026_27: "Seniors R3, D3 et D4.",
+        locationSource: "https://thefootdata.com/en/clubs/ams-sansacoise", locationSourceType: "secondary",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ams-sansacoise", currentActivitySourceType: "secondary",
+        districtDirectorySource: "https://thefootdata.com/en/districts/cantal", clubProfileSource: "https://thefootdata.com/en/clubs/ams-sansacoise", source: "https://thefootdata.com/en/clubs/ams-sansacoise"
+      } }
     },
     {
       city: "Saint-Yrieix-sur-Charente", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",

@@ -331,6 +331,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Besse",
+      "region": "Cantal",
+      "country": "France"
+    },
+    {
       "city": "Bessières",
       "region": "Haute-Garonne",
       "country": "France"
@@ -616,6 +621,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Carlat",
+      "region": "Cantal",
+      "country": "France"
+    },
+    {
       "city": "Carnoux-en-Provence",
       "region": "Bouches-du-Rhône",
       "country": "France"
@@ -768,6 +778,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Chatuzange-le-Goubet",
       "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Chaudes-Aigues",
+      "region": "Cantal",
       "country": "France"
     },
     {
@@ -1141,6 +1156,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Fontanges",
+      "region": "Cantal",
+      "country": "France"
+    },
+    {
       "city": "Fontcouverte",
       "region": "Charente-Maritime",
       "country": "France"
@@ -1228,6 +1248,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Gimont",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Giou-de-Mamou",
+      "region": "Cantal",
       "country": "France"
     },
     {
@@ -1896,23 +1921,8 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Massiac",
-      "region": "Cantal",
-      "country": "France"
-    },
-    {
       "city": "Massy",
       "region": "Essonne",
-      "country": "France"
-    },
-    {
-      "city": "Mauriac",
-      "region": "Cantal",
-      "country": "France"
-    },
-    {
-      "city": "Maurs",
-      "region": "Cantal",
       "country": "France"
     },
     {
@@ -2486,11 +2496,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Raulhac",
-      "region": "Cantal",
-      "country": "France"
-    },
-    {
       "city": "Réau",
       "region": "Seine-et-Marne",
       "country": "France"
@@ -2523,11 +2528,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Riez",
       "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Riom-ès-Montagnes",
-      "region": "Cantal",
       "country": "France"
     },
     {
@@ -2826,11 +2826,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Saint-Simon",
-      "region": "Cantal",
-      "country": "France"
-    },
-    {
       "city": "Saint-Sulpice-le-Guérétois",
       "region": "Creuse",
       "country": "France"
@@ -2888,6 +2883,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Sannois",
       "region": "Val-d'Oise",
+      "country": "France"
+    },
+    {
+      "city": "Sansac-de-Marmiesse",
+      "region": "Cantal",
       "country": "France"
     },
     {
@@ -3181,6 +3181,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Valuéjols",
+      "region": "Cantal",
+      "country": "France"
+    },
+    {
       "city": "Varetz",
       "region": "Corrèze",
       "country": "France"
@@ -3363,6 +3368,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Voutezac",
       "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Ydes",
+      "region": "Cantal",
       "country": "France"
     },
     {
