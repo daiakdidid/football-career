@@ -1346,13 +1346,13 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Honfleur",
-      "region": "Calvados",
+      "city": "Huriel",
+      "region": "Allier",
       "country": "France"
     },
     {
-      "city": "Huriel",
-      "region": "Allier",
+      "city": "Ifs",
+      "region": "Calvados",
       "country": "France"
     },
     {
@@ -2076,6 +2076,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Mouen",
+      "region": "Calvados",
+      "country": "France"
+    },
+    {
       "city": "Mougins",
       "region": "Alpes-Maritimes",
       "country": "France"
@@ -2083,11 +2088,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Moulins",
       "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Moult",
-      "region": "Calvados",
       "country": "France"
     },
     {
@@ -2406,6 +2406,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Pont-l'Évêque",
+      "region": "Calvados",
+      "country": "France"
+    },
+    {
       "city": "Pontailler-sur-Saône",
       "region": "Côte-d'Or",
       "country": "France"
@@ -2443,6 +2448,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Porto-Vecchio",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Potigny",
+      "region": "Calvados",
       "country": "France"
     },
     {
@@ -2673,11 +2683,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Flour",
       "region": "Cantal",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Gatien-des-Bois",
-      "region": "Calvados",
       "country": "France"
     },
     {
@@ -3016,11 +3021,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Thaon",
-      "region": "Calvados",
-      "country": "France"
-    },
-    {
       "city": "Thénac",
       "region": "Charente-Maritime",
       "country": "France"
@@ -3108,6 +3108,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Trévol",
       "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Troarn",
+      "region": "Calvados",
       "country": "France"
     },
     {
@@ -3261,11 +3266,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Vieux",
-      "region": "Calvados",
-      "country": "France"
-    },
-    {
       "city": "Vignoux-sous-les-Aix",
       "region": "Cher",
       "country": "France"
@@ -3338,6 +3338,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vinezac",
       "region": "Ardèche",
+      "country": "France"
+    },
+    {
+      "city": "Vire",
+      "region": "Calvados",
       "country": "France"
     },
     {
