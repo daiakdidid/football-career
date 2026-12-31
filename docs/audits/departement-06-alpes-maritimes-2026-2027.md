@@ -1,6 +1,7 @@
 # Département 06 — Alpes-Maritimes : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue, de la fusion et du déploiement.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/83 — fusionnée dans `main` (commit `7c7cb2642e6d956621624dde2ddee2894275a413`).  
 **Périmètre :** 20 clubs réels du District de la Côte d'Azur, intégrés dans `game-data.js` et associés à leurs communes dans `city-directory.js`.
 
 ## Méthode de sélection
@@ -66,10 +67,10 @@ La sélection écarte les groupements de jeunes utilisés seuls comme s'il s'agi
 - [x] Les 15 communes de référence portent le département « 06 » dans les données du jeu.
 - [x] Les 15 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Les groupements de jeunes ne sont pas comptés comme clubs autonomes.
-- [ ] Test navigateur sur la branche de travail réussi.
-- [ ] Test navigateur sur `main` réussi.
-- [ ] Pull request revue et fusionnée dans `main`.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site publié réussi.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 53004867196).
+- [x] Test navigateur sur `main` réussi (Actions run 53005008441).
+- [x] Pull request revue et fusionnée dans `main`.
+- [x] Déploiement GitHub Pages réussi (Actions run 53005008347).
+- [x] Test navigateur du site publié réussi (Actions run 53005059074).
 
-**Statut final : en attente des contrôles automatisés et du déploiement.**
+**Statut final : validé.**
