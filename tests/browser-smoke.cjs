@@ -1110,6 +1110,13 @@ const { chromium } = require("playwright");
         ]
       };
     });
+    if (eureEtLoirTwentyClubCoverage.missingEvidence.length) {
+      console.log("DEBUG EURE-ET-LOIR:", JSON.stringify({
+        first: eureEtLoirTwentyClubCoverage.missingEvidence[0],
+        location: window.FOOTBALL_GAME_DATA.locations.find(location => location.departmentNumber === "28"),
+        keys: Object.keys(window.FOOTBALL_GAME_DATA.locations.find(location => location.departmentNumber === "28")?.clubDetails || {})
+      }));
+    }
     if (eureEtLoirTwentyClubCoverage.count!==20 ||
         eureEtLoirTwentyClubCoverage.uniqueCount!==20 ||
         eureEtLoirTwentyClubCoverage.uniqueCities!==20 ||
