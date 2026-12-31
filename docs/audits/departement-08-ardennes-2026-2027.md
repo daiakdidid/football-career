@@ -5,13 +5,9 @@
 
 ## Méthode et niveau de preuve
 
-La sélection s'appuie sur :
-- les fiches de saison 2026-2027 des clubs, notamment les équipes jeunes et les divisions indiquées ;
-- les documents officiels du District des Ardennes de Football pour les engagements et les groupes seniors 2026-2027 ;
-- les pages municipales et les sites officiels des clubs lorsqu'ils sont disponibles ;
-- des annuaires sportifs secondaires pour compléter les données de localisation et de catégories.
+La sélection repose d'abord sur le championnat U13 « Scierie Collet » 2026-2027 : six poules et 63 équipes. Les 20 clubs du vivier retenu figurent dans les groupes de première phase, ce qui confirme une activité U13 planifiée pour la saison en cours. Les équipes 2 et 3 d'un même club ne sont pas comptées comme des clubs supplémentaires.
 
-Le District a ouvert les engagements 2026-2027 pour les seniors, les jeunes U13/U15/U18, les féminines et les vétérans. Le document officiel des groupes seniors 2026-2027 confirme l'activité de nombreux clubs du vivier dans les divisions départementales. Les clubs de niveau régional ou national, comme le CS Sedan Ardennes, sont contrôlés au moyen de leurs fiches de saison.
+Le District des Ardennes confirme officiellement l'ouverture des engagements 2026-2027 pour les catégories seniors, U13/U15/U18, féminines et vétérans. Le répertoire TheFootData et les fiches des clubs complètent le contrôle des communes de référence et de l'activité. Le club OCPAM est vérifié séparément par sa fiche et son équipe U13 M3 : son adresse de référence est à Prix-lès-Mézières.
 
 **Règle de prudence :** une catégorie non documentée n'est pas inventée. Les catégories d'âge renseignées dans le jeu sont des repères documentaires ; elles ne doivent pas devenir un blocage automatique pour les autres âges. Les limites d'âge explicitement confirmées par un club ou une source fiable restent utiles pour la simulation.
 
@@ -38,7 +34,7 @@ Le District a ouvert les engagements 2026-2027 pour les seniors, les jeunes U13/
 | 17 | Qui Vive Douzy | Pure | U13 D2/D3, U15 D1/D2, U16 interdistrict, U18 | https://www.sportcorico.com/clubs/qui-vive-douzy |
 | 18 | AM.S d'Asfeld | Asfeld | U13 D2, U15 D2, U16 interdistrict, U18 D1 | https://www.sportcorico.com/clubs/ams-d-asfeld |
 | 19 | AM.S Tagnon | Tagnon | U13 D2 | https://www.sportcorico.com/clubs/ams-tagnon |
-| 20 | US Machault | Machault | U13 District ; équipes seniors départementales | https://thefootdata.com/clubs/us-machault?saison=2026 |
+| 20 | OCPAM | Prix-lès-Mézières | U13 M3, poule D2 A, phase 1 | https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z/3-u13-bjjz |
 
 ## Références institutionnelles
 
@@ -46,29 +42,38 @@ Le District a ouvert les engagements 2026-2027 pour les seniors, les jeunes U13/
    https://districtfoot08.fff.fr/simple/competitions-organisation-calendrier-general/  
    Confirme l'organisation des compétitions seniors et jeunes 2026-2027, les engagements U13/U15/U18, les féminines, les vétérans et les groupes de première phase.
 
-2. **District des Ardennes — Groupes Seniors H, saison 2026-2027**  
-   https://districtfoot08.fff.fr/wp-content/uploads/sites/57/2026/07/Groupes-Seniors-H.pdf  
-   Document officiel qui confirme notamment les engagements de Bazeilles, Bogny, Flize, Douzy/Qui Vive, Haybes, Bourg Rocroi, Rethel Sportif, Tournes/Renwez, Liart/Signy, Les Ayvelles, Nouzonville, Mouzon, Tagnon, Asfeld et Machault dans les divisions départementales.
+2. **Championnat U13 Scierie Collet — groupes de première phase 2026-2027**  
+   https://www.sportcorico.com/championnat/ardennes-u13-scierie-collet  
+   Six poules et 63 équipes. Les 20 clubs du vivier figurent dans les groupes D1, D2 A/B ou D3 A/B/C.
 
-3. **District des Ardennes — Campagne d'engagements 2026-2027, publiée le 16 juin 2026**  
+3. **OCPAM — fiche club et équipe U13 M3**  
+   https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z/3-u13-bjjz  
+   La fiche confirme l'équipe U13 M3 engagée dans la poule D2 A et l'adresse de référence « Mairie, 08000 Prix-lès-Mézières ».
+
+4. **District des Ardennes — Campagne d'engagements 2026-2027, publiée le 16 juin 2026**  
    https://districtfoot08.fff.fr/simple/page/5/  
    Confirme l'ouverture des engagements seniors, U13/U15/U18 et féminins pour la saison 2026-2027.
 
-4. **District des Ardennes — Répertoire des compétitions**  
+5. **District des Ardennes — Répertoire des compétitions**  
    https://districtfoot08.fff.fr/competitions/  
    Point d'entrée institutionnel pour les calendriers, résultats et classements.
 
-5. **Ville de Rethel — Rethel Sportif Football**  
+6. **TheFootData — District des Ardennes, clubs et communes**  
+   https://thefootdata.com/en/districts/ardennes  
+   Répertoire secondaire pour contrôler l'existence des clubs et leur commune de référence.
+
+7. **Ville de Rethel — Rethel Sportif Football**  
    https://villederethel.fr/directory/foot-rethel/  
    Source municipale de localisation et de présentation du club.
 
-6. **Ville de Mouzon — associations**  
+8. **Ville de Mouzon — associations**  
    https://www.mouzon.fr/vivre-a-mouzon/associations/  
    Source municipale pour l'AS de Mouzon et son offre de football.
 
 ## Règles d'utilisation dans le jeu
 
 - Les 20 clubs constituent le vivier du département 08 ; leur présence n'est pas une garantie de place, de détection, de contrat ou de temps de jeu.
+- US Machault reste une référence locale complémentaire dans les données du jeu, mais n'est pas compté dans le noyau de 20 clubs U13 car il n'apparaît pas dans les groupes de première phase consultés.
 - Les clubs disposent de niveaux différents : certains proposent une filière régionale ou interdistrict, d'autres un parcours départemental de proximité.
 - Les ententes et les regroupements territoriaux restent identifiés sous leur dénomination réelle ; ils ne sont pas comptés comme des clubs supplémentaires.
 - L'AS de Mouzon propose une pratique baby-foot annoncée dès 3 ans ; les autres âges sont renseignés uniquement lorsque les sources le permettent.
