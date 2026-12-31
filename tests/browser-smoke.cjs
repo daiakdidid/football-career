@@ -67,6 +67,7 @@ const { chromium } = require("playwright");
         u17: [isClubEligibleAtAge(u17, 15), isClubEligibleAtAge(u17, 16), isClubEligibleAtAge(u17, 17)],
         u20: [isClubEligibleAtAge(u20, 17), isClubEligibleAtAge(u20, 18), isClubEligibleAtAge(u20, 19), isClubEligibleAtAge(u20, 20)],
         u20Maximum: getClubMaximumAge({ maxAge:18, competitionEvidence:{ U20:"source" } }, 18),
+        secondaryU20Maximum: getClubMaximumAge({ maxAge:18, secondaryCompetitionEvidence:{ U20:"source" } }, 18),
         nonU20Maximum: getClubMaximumAge({ maxAge:18, competitionEvidence:{ U17:"source" } }, 18),
         legacy: [isClubEligibleAtAge(legacy, 5), isClubEligibleAtAge(legacy, 12)],
         essorU6: isClubEligibleAtAge(essor, 5)
