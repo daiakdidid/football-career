@@ -689,6 +689,70 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans l'Aube : OK");
 
+    const audeTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "Aquaviva FC","ES Arzenaise","AS Bramaise","FC Alaric","Carcassonne FAC",
+        "CO Castelnaudary","FC Cazilhac","O. Cuxac d'Aude","FC Cougaing",
+        "FC Corbières Méditerranée","Leucate FC","UF Lézignanais","Luc FC",
+        "FU Narbonne","US du Minervois","FC Lauquet","FC Saint-Nazairois",
+        "Ste Om.S. St Papoul","Trèbes FC","Trapel FC"
+      ];
+      const expectedCities = [
+        "Aigues-Vives","Arzens","Bram","Capendu","Carcassonne","Castelnaudary",
+        "Cazilhac","Cuxac-d'Aude","La Digne-d'Amont","La Palme","Leucate",
+        "Lézignan-Corbières","Luc-sur-Orbieu","Narbonne","Pépieux","Saint-Hilaire",
+        "Saint-Nazaire-d'Aude","Saint-Papoul","Trèbes","Villemoustaussou"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name,index)=>[name,expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const audeCityDirectory = cityDirectory.filter(entry => entry.region === "Aude");
+      const audeLocations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "11" && location.region === "Occitanie"
+      );
+      const clubs = audeLocations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCityCount: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        missingCityDirectory: expectedCities.filter(city =>
+          !audeCityDirectory.some(entry => entry.city === city)
+        ),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName || !club.details.locationSource ||
+          !club.details.currentActivitySource || !club.details.activity2026_27 || !club.details.competitionRulesSource ||
+          !club.details.source
+        ).map(club => club.name),
+        excludedGroupements: clubs.filter(club =>
+          /groupement|grpt|entente/i.test(club.name)
+        ).map(club => club.name),
+        cityDirectoryAudeCount: audeCityDirectory.length,
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (audeTwentyClubCoverage.count !== 20 ||
+        audeTwentyClubCoverage.uniqueCount !== 20 ||
+        audeTwentyClubCoverage.uniqueCityCount !== 20 ||
+        audeTwentyClubCoverage.missing.length ||
+        audeTwentyClubCoverage.missingCityDirectory.length ||
+        audeTwentyClubCoverage.wrongCity.length ||
+        audeTwentyClubCoverage.missingEvidence.length ||
+        audeTwentyClubCoverage.excludedGroupements.length ||
+        audeTwentyClubCoverage.cityDirectoryAudeCount !== 20 ||
+        audeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Aude doit proposer 20 clubs autonomes distincts dans 20 communes, avec sources et implantations correctes : " + JSON.stringify(audeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans l'Aude : OK");
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),

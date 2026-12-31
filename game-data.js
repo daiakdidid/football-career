@@ -1089,104 +1089,343 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Pays d'Olmes": { officialName: "Football Club Pays d'Olmes", districtGroup: "District de l'Ariège 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ariege", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1", clubProfileSource: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/", minAge: 6, maxAge: 18, youthCompetition: "Séniors départementaux · école de football ouverte aux 5-15 ans annoncée en 2026 ; engagements jeunes à confirmer", source: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/" } }
     },
     {
-      city: "Carcassonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Carcassonne", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Carcassonne FAC"],
-      clubDetails: { "Carcassonne FAC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/carcassonne-fac-25260/" } }
+      clubDetails: {
+        "Carcassonne FAC": {
+          officialName: "F. Agglomeration Carcassonne",
+          activity2026_27: "Seniors R2/D2 · équipes U19 à U13 · sections féminines 2026-2027",
+          youthCompetition: "U19, U18, U17, U15 et U13",
+          locationSource: "https://thefootdata.com/en/clubs/f-agglomeration-carcassonne",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/f-agglomeration-carcassonne",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/f-agglomeration-carcassonne"
+        }
+      }
     },
     {
-      city: "Villemoustaussou", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Villemoustaussou", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Trapel FC"],
-      clubDetails: { "Trapel FC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fc-trapel-25307/" } }
+      clubDetails: {
+        "Trapel FC": {
+          officialName: "Trapel Football Club",
+          activity2026_27: "Seniors D1/D3 · féminines R2 · équipes jeunes 2026-2027",
+          youthCompetition: "Équipes jeunes attestées au référentiel 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/trapel-football-club",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/trapel-football-club",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/trapel-football-club"
+        }
+      }
     },
     {
-      city: "Trèbes", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Trèbes", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Trèbes FC"],
-      clubDetails: { "Trèbes FC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fc-trebes-3444/" } }
+      clubDetails: {
+        "Trèbes FC": {
+          officialName: "Trebes F.C.",
+          activity2026_27: "Seniors R2/D2 · U17/U15/U13/U11 2026-2027",
+          youthCompetition: "U17, U15, U13 et football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/trebes-fc",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/trebes-fc",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/trebes-fc"
+        }
+      }
     },
     {
-      city: "Capendu", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Capendu", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Alaric"],
-      clubDetails: { "FC Alaric": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fc-alaric-186936/" } }
+      clubDetails: {
+        "FC Alaric": {
+          officialName: "Football Club Alaric",
+          activity2026_27: "Seniors D3/D4 · féminines D1 · U13 et football d'animation 2026-2027",
+          youthCompetition: "U13 et football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/football-club-alaric",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/football-club-alaric",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/football-club-alaric"
+        }
+      }
     },
     {
-      city: "Saint-Hilaire", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["St-Hilaire Vallée"],
-      clubDetails: { "St-Hilaire Vallée": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/st-hilaire-vallee-131801/" } }
+      city: "Saint-Hilaire", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["FC Lauquet"],
+      clubDetails: {
+        "FC Lauquet": {
+          officialName: "F.C. Lauquet",
+          activity2026_27: "Seniors D3/D4 · U17/U15/U13/U11 2026-2027",
+          youthCompetition: "U17, U15, U13 et football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/fc-lauquet",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-lauquet",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/fc-lauquet"
+        }
+      }
     },
     {
-      city: "Saint-Nazaire-d'Aude", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["GRPT OCSM / FCSA"],
-      clubDetails: { "GRPT OCSM / FCSA": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/grpt-ocsm-fcsa-206302/" } }
+      city: "Saint-Nazaire-d'Aude", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["FC Saint-Nazairois"],
+      clubDetails: {
+        "FC Saint-Nazairois": {
+          officialName: "F.C. St Nazairois",
+          activity2026_27: "Seniors D1/D2 · football d'animation 2026-2027",
+          youthCompetition: "Football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/fc-st-nazairois",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-st-nazairois",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/fc-st-nazairois"
+        }
+      }
     },
     {
-      city: "Cuxac-d'Aude", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Cuxac Aude O"],
-      clubDetails: { "Cuxac Aude O": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/cuxac-aude-o-12225/" } }
+      city: "Cuxac-d'Aude", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["O. Cuxac d'Aude"],
+      clubDetails: {
+        "O. Cuxac d'Aude": {
+          officialName: "O. Cuxac D'Aude",
+          activity2026_27: "Seniors D1/D2/D3 · U19/U17/U15/U13 2026-2027",
+          youthCompetition: "U19, U17, U15 et U13",
+          locationSource: "https://thefootdata.com/en/clubs/o-cuxac-daude",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/o-cuxac-daude",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/o-cuxac-daude"
+        }
+      }
     },
     {
-      city: "Narbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Narbonne", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FU Narbonne"],
-      clubDetails: { "FU Narbonne": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fu-narbonne-20587/" } }
+      clubDetails: {
+        "FU Narbonne": {
+          officialName: "F.U. Narbonne",
+          activity2026_27: "Seniors R1/D1 · féminines D1 · équipes jeunes 2026-2027",
+          youthCompetition: "Équipes jeunes attestées au référentiel 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/fu-narbonne",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fu-narbonne",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/fu-narbonne"
+        }
+      }
     },
     {
-      city: "Castelnaudary", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Castelnaudary FC"],
-      clubDetails: { "Castelnaudary FC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/castelnaudary-20586/" } }
+      city: "Castelnaudary", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["CO Castelnaudary"],
+      clubDetails: {
+        "CO Castelnaudary": {
+          officialName: "C.O. Castelnaudary",
+          activity2026_27: "Seniors R2/D1/D2/D4 · U19/U15/U12 2026-2027",
+          youthCompetition: "U19, U15 et U12",
+          locationSource: "https://thefootdata.com/en/clubs/co-castelnaudary",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/co-castelnaudary",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/co-castelnaudary"
+        }
+      }
     },
     {
-      city: "Bram", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Groupement Piège Lauragais Malepère"],
-      clubDetails: { "Groupement Piège Lauragais Malepère": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/piege-laurag-malepere-183692/" } }
+      city: "Bram", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["AS Bramaise"],
+      clubDetails: {
+        "AS Bramaise": {
+          officialName: "A.S. Bramaise",
+          activity2026_27: "Seniors D2, D3 et D4 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/as-bramaise",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-bramaise",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/as-bramaise"
+        }
+      }
     },
     {
-      city: "Cazilhac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Cazilhac", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Cazilhac"],
-      clubDetails: { "FC Cazilhac": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://www.sportcorico.com/clubs/f-c-briolet" } }
+      clubDetails: {
+        "FC Cazilhac": {
+          officialName: "Football Club Cazilhac",
+          activity2026_27: "Seniors D1 · féminines D1 · U19/U17/U15/U13 2026-2027",
+          youthCompetition: "U19, U17, U15 et U13",
+          locationSource: "https://thefootdata.com/en/clubs/football-club-cazilhac",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/football-club-cazilhac",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/football-club-cazilhac"
+        }
+      }
     },
     {
-      city: "Luc-sur-Orbieu", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Luc-sur-Orbieu", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Luc FC"],
-      clubDetails: { "Luc FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 · équipe jeune attestée", source: "https://www.sportcorico.com/clubs/luc-football-club" } }
+      clubDetails: {
+        "Luc FC": {
+          officialName: "Luc Football Club",
+          activity2026_27: "Seniors D4 · féminines D1 · U13 et football d'animation 2026-2027",
+          youthCompetition: "U13 et football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/luc-football-club",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/luc-football-club",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/luc-football-club"
+        }
+      }
     },
     {
-      city: "La Palme", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "La Palme", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["FC Corbières Méditerranée"],
-      clubDetails: { "FC Corbières Méditerranée": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://www.sportcorico.com/clubs/f-ccorbieres-mediterranee" } }
+      clubDetails: {
+        "FC Corbières Méditerranée": {
+          officialName: "F. C. Corbieres Mediterranee",
+          activity2026_27: "Seniors R3/D2 · féminines D1 · équipes jeunes 2026-2027",
+          youthCompetition: "Équipes jeunes attestées au référentiel 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/f-ccorbieres-mediterranee",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/f-ccorbieres-mediterranee",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/f-ccorbieres-mediterranee"
+        }
+      }
     },
     {
-      city: "Lézignan-Corbières", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Lézignan-Corbières", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["UF Lézignanais"],
-      clubDetails: { "UF Lézignanais": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/uf-lezignanais-100504/" } }
+      clubDetails: {
+        "UF Lézignanais": {
+          officialName: "U. Footballistique Du Lezignanais",
+          activity2026_27: "Seniors D1/D2/D4 · équipes jeunes 2026-2027",
+          youthCompetition: "Équipes jeunes attestées au référentiel 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/u-footballistique-du-lezignanais",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/u-footballistique-du-lezignanais",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/u-footballistique-du-lezignanais"
+        }
+      }
     },
     {
-      city: "Leucate", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["LFC"],
-      clubDetails: { "LFC": { minAge: 13, maxAge: 18, youthCompetition: "U15/U14 · équipe jeune attestée", source: "https://monpetitclub.fr/clubs/lfc-201868/" } }
+      city: "Leucate", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["Leucate FC"],
+      clubDetails: {
+        "Leucate FC": {
+          officialName: "Leucate Football Club",
+          activity2026_27: "Seniors D1/D4 · U15 et football d'animation · futsal D1 2026-2027",
+          youthCompetition: "U15 et football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/leucate-football-club",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/leucate-football-club",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/leucate-football-club"
+        }
+      }
     },
     {
-      city: "Saint-Papoul", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Saint-Papoul", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["Ste Om.S. St Papoul"],
-      clubDetails: { "Ste Om.S. St Papoul": { minAge: 11, maxAge: 18, youthCompetition: "U13 · équipes jeunes attestées", source: "https://www.sportcorico.com/clubs/ste-oms-st-papoul" } }
+      clubDetails: {
+        "Ste Om.S. St Papoul": {
+          officialName: "Ste Om.S. St Papoul",
+          activity2026_27: "Seniors D2/D4 · féminines D1 · équipes jeunes 2026-2027",
+          youthCompetition: "Équipes jeunes attestées au référentiel 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/ste-oms-st-papoul",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ste-oms-st-papoul",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/ste-oms-st-papoul"
+        }
+      }
     },
     {
-      city: "La Digne-d'Amont", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Le Cougaing"],
-      clubDetails: { "Le Cougaing": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/le-cougaing-15781/" } }
+      city: "La Digne-d'Amont", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["FC Cougaing"],
+      clubDetails: {
+        "FC Cougaing": {
+          officialName: "Foy.Rur. De La Vallee Du Cougain",
+          activity2026_27: "Seniors D3/D4 · féminines D1 · équipes jeunes 2026-2027",
+          youthCompetition: "Équipes jeunes attestées au référentiel 2026-2027",
+          locationSource: "https://thefootdata.com/en/clubs/foyrur-de-la-vallee-du-cougain",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/foyrur-de-la-vallee-du-cougain",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/foyrur-de-la-vallee-du-cougain"
+        }
+      }
     },
     {
-      city: "Pépieux", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Pépieux", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
       clubs: ["US du Minervois"],
-      clubDetails: { "US du Minervois": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/us-du-minervois-26179/" } }
+      clubDetails: {
+        "US du Minervois": {
+          officialName: "U.S. Du Minervois",
+          activity2026_27: "Seniors D2/D3 · U13/U15/U17/U19 2026-2027",
+          youthCompetition: "U13, U15, U17 et U19",
+          locationSource: "https://thefootdata.com/en/clubs/us-du-minervois",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-du-minervois",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/us-du-minervois"
+        }
+      }
     },
     {
-      city: "Aigues-Vives", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["AFC"],
-      clubDetails: { "AFC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/afc-201864/" } }
+      city: "Aigues-Vives", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["Aquaviva FC"],
+      clubDetails: {
+        "Aquaviva FC": {
+          officialName: "Aquaviva Football Club",
+          activity2026_27: "Seniors féminines D1 · U15/U13/U11 masculins 2026-2027",
+          youthCompetition: "U15, U13 et football d'animation masculin",
+          locationSource: "https://thefootdata.com/en/clubs/aquaviva-football-club",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/aquaviva-football-club",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/aquaviva-football-club"
+        }
+      }
     },
     {
-      city: "Arzens", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Arzens ES"],
-      clubDetails: { "Arzens ES": { minAge: 11, maxAge: 18, youthCompetition: "U13 · équipe engagée en phase 2 2026-2027", source: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/047d8fe32e2404cc6f5de3f0f25c7c6f.pdf" } }
+      city: "Arzens", region: "Occitanie", country: "France", departmentNumber: "11", clubsPrecision: "city",
+      clubs: ["ES Arzenaise"],
+      clubDetails: {
+        "ES Arzenaise": {
+          officialName: "Et.S. Arzenaise",
+          activity2026_27: "Seniors D3 · U19 et football d'animation 2026-2027",
+          youthCompetition: "U19 et football d'animation",
+          locationSource: "https://thefootdata.com/en/clubs/ets-arzenaise",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ets-arzenaise",
+          competitionRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/45507e380d740e5ac06bf209d14bd624.pdf",
+          youthRulesSource: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/edb6a18f39cbc03f8b0211787d21d7a0.pdf",
+          source: "https://thefootdata.com/en/clubs/ets-arzenaise"
+        }
+      }
     },
     {
       city: "Villefranche-de-Rouergue", region: "Occitanie", country: "France", clubsPrecision: "city",
