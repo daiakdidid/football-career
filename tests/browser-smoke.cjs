@@ -512,12 +512,12 @@ const { chromium } = require("playwright");
         "CS Sedan Ardennes","ENT.S Charleville","US Flize","FC Bogny-sur-Meuse","AS Bourg Rocroi",
         "FC de Haybes","Rethel Sportif Football","AS de Mouzon","US Bazeilles","US Les Ayvelles",
         "ES Juniville","RC Nouzonville","Liart/Signy L'Abbaye FC","Qui Vive Douzy","AM.S d'Asfeld",
-        "AM.S Tagnon","US Machault"
+        "AM.S Tagnon","OCPAM"
       ];
       const expectedCities = [
         "Renwez","Warcq","Villers-Semeuse","Sedan","Charleville-Mézières","Flize",
         "Bogny-sur-Meuse","Rocroi","Haybes","Rethel","Mouzon","Bazeilles","Les Ayvelles",
-        "Juniville","Nouzonville","Signy-l'Abbaye","Pure","Asfeld","Tagnon","Machault"
+        "Juniville","Nouzonville","Signy-l'Abbaye","Pure","Asfeld","Tagnon","Prix-lès-Mézières"
       ];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
