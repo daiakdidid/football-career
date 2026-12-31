@@ -10,7 +10,7 @@ La présente restauration retient **20 clubs autonomes** figurant dans les poule
 
 Le vivier représente **20 clubs dans 19 communes** : Rodez Aveyron Football et Onet Le Château Football sont deux clubs distincts implantés à Onet-le-Château. Ce doublon géographique est volontaire et ne correspond pas à un doublon de club.
 
-Les catégories jeunes sont documentaires et ne bloquent pas automatiquement l'accès au vivier lorsqu'une preuve d'âge précise manque. Pour St. Villefranchois, le profil TheFootData ne remonte plus les anciennes équipes U13, mais le document officiel 2026-2027 du District liste bien trois équipes U13 : la source primaire actuelle prévaut. Aucun seuil minimum ou maximum non vérifié n'est ajouté.
+Les 20 anciennes fiches Aveyron du bloc historique ont été supprimées de `game-data.js` après restauration du vivier départemental, afin d'éviter tout doublon et de retirer les anciens seuils génériques U13 (11-13 ans). Les catégories jeunes sont documentaires et ne bloquent pas automatiquement l'accès au vivier lorsqu'une preuve d'âge précise manque. Pour St. Villefranchois, le profil TheFootData ne remonte plus les anciennes équipes U13, mais le document officiel 2026-2027 du District liste bien trois équipes U13 : la source primaire actuelle prévaut. Aucun seuil minimum ou maximum non vérifié n'est ajouté.
 
 ## Les 20 clubs retenus
 
