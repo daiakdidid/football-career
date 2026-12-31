@@ -239,7 +239,21 @@ const { chromium } = require("playwright");
         France: { "National 1": 48, "National 2": 111 },
         Allemagne: { "Regionalliga": 91 },
         Italie: { "Serie D": 162 },
-        Espagne: { "Segunda Federación": 90 }
+        Espagne: { "Segunda Federación": 90 },
+        Angleterre: {
+          "Isthmian League Premier Division": 22,
+          "Northern Premier League Premier Division": 22,
+          "Southern League Premier Central": 22,
+          "Southern League Premier South": 22,
+          "Isthmian League Division One North": 22,
+          "Isthmian League Division One South Central": 22,
+          "Isthmian League Division One South East": 21,
+          "Northern Premier League Division One East": 22,
+          "Northern Premier League Division One West": 22,
+          "Northern Premier League Division One Midlands": 22,
+          "Southern League Division One Central": 22,
+          "Southern League Division One South": 22
+        }
       };
       const actual = {};
       for (const [country, divisions] of Object.entries(expected)) {
