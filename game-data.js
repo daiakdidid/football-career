@@ -1733,13 +1733,12 @@ window.FOOTBALL_GAME_DATA = {
         "AS de St Geniez d'Olt": {
           city: "Saint-Geniez-d'Olt-et-d'Aubrac",
           officialName: "A.S. De St Geniez D'Olt",
-          locationNote: "Le club conserve le nom historique Saint-Geniez-d'Olt ; la commune actuelle est Saint-Geniez-d'Olt-et-d'Aubrac (code INSEE 12224)."
+          locationNote: "Le club conserve le nom historique Saint-Geniez-d'Olt ; la commune actuelle est Saint-Geniez-d'Olt-et-d'Aubrac (code INSEE 12224).",
           affiliationNumber: "520604",
           activity2026_27: "Seniors D1/D4 · féminines D2 · U13 D2 et équipes jeunes 2026-2027",
           youthCompetition: "U13 D2 et autres équipes jeunes",
           locationSource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
           locationSourceType: "secondary-fff-club-register",
-          locationNote: "",
           currentActivitySource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
           competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
           youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
@@ -1755,7 +1754,7 @@ window.FOOTBALL_GAME_DATA = {
           city: "Espalion",
           officialName: "U.S. Espalionnaise",
           affiliationNumber: "506080",
-          activity2026_27: "Seniors D1/D3 · U15 D2 · deux équipes U13 2026-2027",
+          activity2026_27: "Seniors D1/D3 · U15 D2 · parcours U13 via le groupement Espalion/Bozouls en 2026-2027",
           youthCompetition: "U15 D2 ; parcours U13 via le groupement Espalion/Bozouls, non compté comme club autonome",
           locationSource: "https://thefootdata.com/en/clubs/us-espalionnaise",
           locationSourceType: "secondary-fff-club-register",
