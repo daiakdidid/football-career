@@ -743,6 +743,8 @@ const { chromium } = require("playwright");
         ).map(club=>club.name),
         missingCityDirectory: requiredCities.filter(city=>!creuseDirectory.some(entry=>entry.city===city)),
         cityDirectoryCount: creuseDirectory.length,
+        uniqueProfileSources: new Set(clubs.map(club=>club.details.clubProfileSource)).size,
+        uniqueLocationSources: new Set(clubs.map(club=>club.details.locationSource)).size,
         uniqueCityDirectory: new Set(creuseDirectory.map(entry=>entry.city)).size,
         untaggedLocations: locations.filter(location=>location.departmentNumber!=="23").map(location=>location.city),
         ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
@@ -764,6 +766,8 @@ const { chromium } = require("playwright");
         creuseTwentyClubCoverage.unsupportedAgeGates.length ||
         creuseTwentyClubCoverage.missingCityDirectory.length ||
         creuseTwentyClubCoverage.cityDirectoryCount!==25 ||
+        creuseTwentyClubCoverage.uniqueProfileSources!==20 ||
+        creuseTwentyClubCoverage.uniqueLocationSources!==20 ||
         creuseTwentyClubCoverage.uniqueCityDirectory!==25 ||
         creuseTwentyClubCoverage.untaggedLocations.length ||
         creuseTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
