@@ -11,14 +11,14 @@ La sélection est fondée sur :
 - les engagements et calendriers 2026-2027 publiés par le District pour les catégories jeunes et seniors ;
 - les sites officiels des clubs lorsqu'ils sont disponibles, complétés par des annuaires sportifs secondaires pour les fiches détaillées.
 
-Le District confirme l'organisation de compétitions U13 D1 à D6, ainsi que les engagements jeunes U13, U15, U17, U18F et U20 pour la saison 2026-2027. Les fiches secondaires détaillent les équipes des clubs et leurs communes. Les niveaux qui ne sont pas confirmés par une source officielle ou une fiche de saison fiable sont explicitement signalés comme à confirmer.
+Le District confirme l'organisation de compétitions U13 D1 à D6, ainsi que les engagements jeunes U13, U15, U17, U18F et U20 pour la saison 2026-2027. Les fiches secondaires détaillent les équipes des clubs et leurs communes. Le répertoire « clubs par secteur » est un contrôle institutionnel utile, mais il n'est pas exhaustif à lui seul : les profils de saison et les sources de clubs complètent les cas qui n'y figurent pas sous le même libellé.
 
 **Cas particuliers à conserver dans le jeu :**
 - **Entente Sarras Sports Saint-Vallier** : entente intercommunale dont la commune de référence retenue est Sarras (07). Saint-Vallier se trouve dans la Drôme (26) ; l'entente n'est comptée qu'une fois.
-- **US Bas Vivarais** : les catégories documentées sont principalement U15, U17 et U18 féminines ; aucune équipe U13 n'est identifiée dans la fiche consultée. Le jeu conserve l'information d'âge et ne lui invente pas de catégorie plus jeune.
+- **US Bas Vivarais** : la fiche de saison 2026-2027 recense U13 D3/D6, U15, U17 et U18 féminines, ainsi que trois équipes seniors. La commune de référence est Saint-Didier-sous-Aubenas.
 - **FC Cheylarois** et **USPHC** : les premières catégories jeunes documentées commencent à U15 ; aucune équipe U13 engagée n'est identifiée dans les sources consultées.
 - **US Rochemaure** : certaines catégories de jeunes fonctionnent en entente avec l'US Meysse. L'entente ne constitue pas un club indépendant supplémentaire.
-- **FC du Plateau Ardéchois** : le référentiel 2026-2027 recense des équipes seniors D3/D4, féminines D2, U19 D2, U17, U15 et U13 D3.
+- **FC du Plateau Ardéchois** : le référentiel 2026-2027 recense des équipes seniors D3/D4, féminines D2, U19 D2, U17, U15 et U13 D3. Le District conserve le libellé historique « US La Croix du Fraysse » dans son répertoire sectoriel ; la fiche de saison actuelle utilise FC du Plateau Ardéchois, affilié sous le numéro 519782.
 
 ## Les 20 clubs intégrés
 
@@ -27,11 +27,11 @@ Le District confirme l'organisation de compétitions U13 D1 à D6, ainsi que les
 | 1 | Entente Sarras Sports Saint-Vallier | Sarras | U13 D4/D6, U15 D2, U17 D2 · 2026-2027 | https://www.sportcorico.com/clubs/ent-sarras-sports-st-vallier |
 | 2 | AV.S Sud Ardèche Football | Aubenas | U13 D1/D3/D4, U15 D1/D2, U17 D1/D2, U18 R2 · 2026-2027 | https://www.sportcorico.com/clubs/av-s-sud-ardeche-football |
 | 3 | O. Centre Ardèche | Veyras | U13 D1/D4/D5, U15, U17 D1 et U18 · 2026-2027 | https://www.sportcorico.com/clubs/o-centre-ardeche |
-| 4 | US Bas Vivarais | Saint-Didier-sous-Aubenas | U15, U17 et U18 féminines · 2026-2027 ; pas d'U13 identifié | https://www.sportcorico.com/clubs/union-sportive-bas-vivarais |
+| 4 | US Bas Vivarais | Saint-Didier-sous-Aubenas | U13 D3/D6, U15, U17 et U18 féminines ; seniors D2/D4/D5 · 2026-2027 | https://www.sportcorico.com/clubs/union-sportive-bas-vivarais |
 | 5 | FC Cheylarois | Le Cheylard | U15 garçons et U16-U18 féminines · 2026-2027 ; pas d'U13 identifié | https://monpetitclub.fr/clubs/fc-cheylarois-2216/ |
 | 6 | USPHC | Lalevade-d'Ardèche | U15, U17 et U18 · 2026-2027 ; pas d'U13 identifié | https://monpetitclub.fr/clubs/usphc-186927/ |
 | 7 | US du Val d'Ay | Satillieu | U13 D1/D6, U15, U17 D2 et U18 · 2026-2027 | https://www.sportcorico.com/clubs/u-s-du-val-d-ay |
-| 8 | Racing Club Malvinois | Mauves | Club affilié au District ; niveaux détaillés 2026-2027 à confirmer | https://drome-ardeche.fff.fr/les-clubs-par-secteurs/ |
+| 8 | Racing Club Malvinois | Mauves | Seniors D3/D4 engagés en 2026-2027 ; école de football et catégories jeunes | https://drome-ardeche.fff.fr/les-clubs-par-secteurs/ |
 | 9 | AS Vallée du Doux | Lamastre | Reprise des entraînements U11 et U13 annoncée pour 2026-2027 | https://www.asvd.fr/saison-2026-2027/actualites-du-club/reprise-des-entrainements-u11-et-u13-1268891 |
 | 10 | ES Boulieu les Annonay | Boulieu-lès-Annonay | U13 D2/D6, U15 brassage, U17 D2 et U18 · 2026-2027 | https://www.sportcorico.com/clubs/es-boulieu-les-annonay |
 | 11 | FC Eyrieux Embroye | Charmes-sur-Rhône | U13 D2/D3/D5, U15 D2, U17 D1, U20 D1 · 2026-2027 | https://www.sportcorico.com/clubs/fc-eyrieux-embroye |
