@@ -553,6 +553,14 @@ function getStartClubOptions(location, age) {
 
   if (eligible.length) return eligible;
 
+  // Une ville dont les clubs ont des preuves de catégories ne doit pas retomber
+  // sur une liste régionale non auditée lorsque l'âge demandé n'est pas couvert.
+  const localAgeEvidence = localOptions.some(option =>
+    Array.isArray(option.details.youthContactGroups) ||
+    (option.details.competitionEvidence && Object.keys(option.details.competitionEvidence).length)
+  );
+  if (localAgeEvidence) return [];
+
   // Si les clubs locaux ne proposent pas cette catégorie, on cherche d'abord
   // un bassin amateur régional documenté, puis le club-relais réellement situé
   // dans la ville de référence du secteur. Il est affiché comme régional, jamais
