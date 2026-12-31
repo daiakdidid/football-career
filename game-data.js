@@ -3670,137 +3670,137 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bergerac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Bergerac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["BERGERAC PERIGORD FC", "BERGERAC LA CATTE"],
       clubDetails: {
-        "BERGERAC PERIGORD FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" },
-        "BERGERAC LA CATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "BERGERAC PERIGORD FC": { officialName: "BERGERAC PERIGORD FC", city: "Bergerac", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 3 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://bergeracperigordfc.fr/historique/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://bergeracperigordfc.fr/historique/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" },
+        "BERGERAC LA CATTE": { officialName: "BERGERAC LA CATTE", city: "Bergerac", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 3 et Départemental 2 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/bergerac-la-catte-23498/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/bergerac-la-catte-23498/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Boulazac Isle Manoire", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Boulazac Isle Manoire", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["BOULAZAC ES"],
       clubDetails: {
-        "BOULAZAC ES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "BOULAZAC ES": { officialName: "BOULAZAC ES", city: "Boulazac Isle Manoire", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 1 et Départemental 1 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/es-boulazac-3122/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/es-boulazac-3122/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Champcevinel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Brantôme", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
+      clubs: ["BRANTOMOIS CA"],
+      clubDetails: {
+        "BRANTOMOIS CA": { officialName: "BRANTOMOIS CA", city: "Brantôme", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 2 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/ca-brantomois-3019/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/ca-brantomois-3019/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
+      }
+    },
+    {
+      city: "Champcevinel", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["CHAMPCEVINEL AS"],
       clubDetails: {
-        "CHAMPCEVINEL AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "CHAMPCEVINEL AS": { officialName: "CHAMPCEVINEL AS", city: "Champcevinel", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 1 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/as-champcevinel-14607/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/as-champcevinel-14607/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Coulounieix-Chamiers", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Coulounieix-Chamiers", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["COULOUNIEIX CHAMIERS"],
       clubDetails: {
-        "COULOUNIEIX CHAMIERS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "COULOUNIEIX CHAMIERS": { officialName: "COULOUNIEIX CHAMIERS", city: "Coulounieix-Chamiers", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 1 et Départemental 2 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://www.sportcorico.com/clubs/co-coulounieix-chamiers", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs/co-coulounieix-chamiers", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Coursac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Coursac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["COURSAC FOOT AS"],
       clubDetails: {
-        "COURSAC FOOT AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "COURSAC FOOT AS": { officialName: "COURSAC FOOT AS", city: "Coursac", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 3 et Départemental 4 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://www.sportcorico.com/clubs/as-coursac-foot", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs/as-coursac-foot", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Excideuil", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Excideuil", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["EXCIDEUIL ST MEDARD"],
       clubDetails: {
-        "EXCIDEUIL ST MEDARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "EXCIDEUIL ST MEDARD": { officialName: "EXCIDEUIL ST MEDARD", city: "Excideuil", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 3 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/excideuil-st-medard-25379/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/excideuil-st-medard-25379/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Faux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Faux", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["FAUX FC"],
       clubDetails: {
-        "FAUX FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "FAUX FC": { officialName: "FAUX FC", city: "Faux", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 1 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/fc-faux-24165/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/fc-faux-24165/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Limeuil", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Limeuil", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["LIMEUIL FC"],
       clubDetails: {
-        "LIMEUIL FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "LIMEUIL FC": { officialName: "LIMEUIL FC", city: "Limeuil", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 1, Départemental 3 et Départemental 4 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/fc-limeuil-12239/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/fc-limeuil-12239/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Marsac-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Marsac-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["PERIGUEUX FOOT"],
       clubDetails: {
-        "PERIGUEUX FOOT": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "PERIGUEUX FOOT": { officialName: "PERIGUEUX FOOT", city: "Marsac-sur-l'Isle", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 3 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://perigueux.fr/perigueux-au-quotidien/lannuaire-des-associations/perigueux-foot.html", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://perigueux.fr/perigueux-au-quotidien/lannuaire-des-associations/perigueux-foot.html", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Montpon-Ménestérol", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Montpon-Ménestérol", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["MONTPON MENESPLET FC"],
       clubDetails: {
-        "MONTPON MENESPLET FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "MONTPON MENESPLET FC": { officialName: "MONTPON MENESPLET FC", city: "Montpon-Ménestérol", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 3 et Départemental 1 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/clubs/fc-montpon-menesplet-128786/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/clubs/fc-montpon-menesplet-128786/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Mussidan", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Mussidan", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["MUSSIDAN ST MEDARD"],
       clubDetails: {
-        "MUSSIDAN ST MEDARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "MUSSIDAN ST MEDARD": { officialName: "MUSSIDAN ST MEDARD", city: "Mussidan", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Club inscrit au District Dordogne-Périgord", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Nontron", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Nontron", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["NONTRON ST PARDOUX"],
       clubDetails: {
-        "NONTRON ST PARDOUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "NONTRON ST PARDOUX": { officialName: "NONTRON ST PARDOUX", city: "Nontron", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Club inscrit au District Dordogne-Périgord", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Notre-Dame-de-Sanilhac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Notre-Dame-de-Sanilhac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["SANILHACOIS SA"],
       clubDetails: {
-        "SANILHACOIS SA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "SANILHACOIS SA": { officialName: "SANILHACOIS SA", city: "Notre-Dame-de-Sanilhac", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Club inscrit au District Dordogne-Périgord", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Prigonrieux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Prigonrieux", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["PRIGONRIEUX FC"],
       clubDetails: {
-        "PRIGONRIEUX FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "PRIGONRIEUX FC": { officialName: "PRIGONRIEUX FC", city: "Prigonrieux", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 2 et Départemental 1 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://www.sportcorico.com/clubs/prigonrieux-fc", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs/prigonrieux-fc", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Ribérac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Ribérac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["RIBERACOIS CA"],
       clubDetails: {
-        "RIBERACOIS CA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "RIBERACOIS CA": { officialName: "RIBERACOIS CA", city: "Ribérac", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Club inscrit au District Dordogne-Périgord", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://monpetitclub.fr/districts/district-foot-dordogne-perigord-6/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Saint-Léon-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
-      clubs: ["GJ PERIGORD BLANC"],
-      clubDetails: {
-        "GJ PERIGORD BLANC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
-      }
-    },
-    {
-      city: "Sarlat-la-Canéda", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Sarlat-la-Canéda", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["SARLAT MARCILLAC FC"],
       clubDetails: {
-        "SARLAT MARCILLAC FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "SARLAT MARCILLAC FC": { officialName: "SARLAT MARCILLAC FC", city: "Sarlat-la-Canéda", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Régional 2 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://fcsm24.fr/club/presentation/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://fcsm24.fr/club/presentation/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Tocane-Saint-Apre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Tocane-Saint-Apre", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["TOCANE ST APRE US"],
       clubDetails: {
-        "TOCANE ST APRE US": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "TOCANE ST APRE US": { officialName: "TOCANE ST APRE US", city: "Tocane-Saint-Apre", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Départemental 2 / activité seniors", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://www.sportcorico.com/clubs/us-tocane-st-apre", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://www.sportcorico.com/clubs/us-tocane-st-apre", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
-      city: "Trélissac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      city: "Trélissac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["TRELISSAC APFC"],
       clubDetails: {
-        "TRELISSAC APFC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+        "TRELISSAC APFC": { officialName: "TRELISSAC APFC", city: "Trélissac", districtGroup: "District Dordogne-Périgord", clubType: "11-a-side", activity2026_27: "Club inscrit au District Dordogne-Périgord", locationSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", locationSourceType: "official", currentActivitySource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", clubProfileSource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", source: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/" }
       }
     },
     {
