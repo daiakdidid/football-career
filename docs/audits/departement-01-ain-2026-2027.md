@@ -330,7 +330,7 @@ Rapprochement avec les 20 clubs du jeu (libellés normalisés, sans modifier les
 
 | Club du jeu | Libellé(s) retrouvé(s) dans la proposition U11 | Niveau / précision |
 |---|---|---|
-| Ain Sud | AIN SUD | D1, D2, D3 ; équipes féminines également listées |
+| Ain Sud | AIN SUD | D1 et D2 ; équipe féminine également listée en D2 |
 | Ambérieu FC | AMBERIEU FC | D2 et D3 |
 | AS Misérieux Trévoux | AS MISERIEUX TREVOUX | D1, D2, D3 ; équipe féminine également listée |
 | AS Montréal-la-Cluse | AS MONTREAL | D1, D2, D3 |
