@@ -6378,6 +6378,147 @@ window.FOOTBALL_GAME_DATA = {
         "U.S. DE ST-GERMAIN LA CAMPAGNE": { officialName: "U.S. De St-Germain La Campagne", city: "Saint-Germain-la-Campagne", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne", source: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne" }
       }
     }
+,
+    {
+      city: "Ormes", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["ORMES FOOTBALL CLUB"],
+      clubDetails: {
+        "ORMES FOOTBALL CLUB": { officialName: "Ormes Football Club", city: "Ormes", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1)", locationSource: "https://thefootdata.com/en/clubs/ormes-football-club", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ormes-football-club", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/ormes-football-club", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ormes-football-club", source: "https://thefootdata.com/en/clubs/ormes-football-club" }
+      }
+    },
+    {
+      city: "Dampierre-en-Burly", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["U.S. DAMPIERRE EN BURLY"],
+      clubDetails: {
+        "U.S. DAMPIERRE EN BURLY": { officialName: "U.S. Dampierre En Burly", city: "Dampierre-en-Burly", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1)", locationSource: "https://thefootdata.com/en/clubs/us-dampierre-en-burly", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-dampierre-en-burly", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/us-dampierre-en-burly", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-dampierre-en-burly", source: "https://thefootdata.com/en/clubs/us-dampierre-en-burly" }
+      }
+    },
+    {
+      city: "Saint-Jean-de-Braye", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["STE MLE O.C. ST JEAN BRAYE"],
+      clubDetails: {
+        "STE MLE O.C. ST JEAN BRAYE": { officialName: "Ste Mle O.C. St. Jean Braye", city: "Saint-Jean-de-Braye", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027", seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/ste-mle-oc-st-jean-braye", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ste-mle-oc-st-jean-braye", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/ste-mle-oc-st-jean-braye", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ste-mle-oc-st-jean-braye", source: "https://thefootdata.com/en/clubs/ste-mle-oc-st-jean-braye" }
+      }
+    },
+    {
+      city: "Semoy", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["F.C. SEMOY"],
+      clubDetails: {
+        "F.C. SEMOY": { officialName: "F.C. Semoy", city: "Semoy", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/fc-semoy", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-semoy", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/fc-semoy", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-semoy", source: "https://thefootdata.com/en/clubs/fc-semoy" }
+      }
+    },
+    {
+      city: "Jargeau", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["JARGEAU ST.DENIS F.C."],
+      clubDetails: {
+        "JARGEAU ST.DENIS F.C.": { officialName: "Jargeau St.Denis F.C.", city: "Jargeau", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/jargeau-stdenis-fc", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/jargeau-stdenis-fc", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/jargeau-stdenis-fc", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/jargeau-stdenis-fc", source: "https://thefootdata.com/en/clubs/jargeau-stdenis-fc" }
+      }
+    },
+    {
+      city: "Châlette-sur-Loing", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["U.S. CHALETTE"],
+      clubDetails: {
+        "U.S. CHALETTE": { officialName: "U.S. Chalette", city: "Châlette-sur-Loing", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/us-chalette", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-chalette", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/us-chalette", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-chalette", source: "https://thefootdata.com/en/clubs/us-chalette" }
+      }
+    },
+    {
+      city: "Olivet", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["U.S. MLE OLIVET"],
+      clubDetails: {
+        "U.S. MLE OLIVET": { officialName: "U.S. Mle Olivet", city: "Olivet", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027", seniorCompetition: "Régional 2 (équipe 1) / Départemental 1 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/us-mle-olivet", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-mle-olivet", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/us-mle-olivet", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-mle-olivet", source: "https://thefootdata.com/en/clubs/us-mle-olivet" }
+      }
+    },
+    {
+      city: "Fay-aux-Loges", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["ET. S. LOGES ET FORET"],
+      clubDetails: {
+        "ET. S. LOGES ET FORET": { officialName: "Et. S. Loges Et Foret", city: "Fay-aux-Loges", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)", locationSource: "https://thefootdata.com/en/clubs/et-s-loges-et-foret", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/et-s-loges-et-foret", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/et-s-loges-et-foret", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/et-s-loges-et-foret", source: "https://thefootdata.com/en/clubs/et-s-loges-et-foret" }
+      }
+    },
+    {
+      city: "Orléans", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["U. PORTUGAISE SOCIALE S. ORLEANS"],
+      clubDetails: {
+        "U. PORTUGAISE SOCIALE S. ORLEANS": { officialName: "U. Portugaise Sociale S. Orleans", city: "Orléans", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1) / Départemental 2 (équipe 2) / Départemental 3 (équipe 3)", locationSource: "https://thefootdata.com/en/clubs/u-portugaise-sociale-s-orleans", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/u-portugaise-sociale-s-orleans", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/u-portugaise-sociale-s-orleans", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/u-portugaise-sociale-s-orleans", source: "https://thefootdata.com/en/clubs/u-portugaise-sociale-s-orleans" }
+      }
+    },
+    {
+      city: "Pithiviers", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["C.A. PITHIVIERS"],
+      clubDetails: {
+        "C.A. PITHIVIERS": { officialName: "C.A. Pithiviers", city: "Pithiviers", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027", seniorCompetition: "Départemental 1 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)", locationSource: "https://thefootdata.com/en/clubs/ca-pithiviers", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ca-pithiviers", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/ca-pithiviers", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ca-pithiviers", source: "https://thefootdata.com/en/clubs/ca-pithiviers" }
+      }
+    },
+    {
+      city: "Cléry-Saint-André", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["A.S. CLERY ST ANDRE"],
+      clubDetails: {
+        "A.S. CLERY ST ANDRE": { officialName: "A.S. Clery St Andre", city: "Cléry-Saint-André", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2) / Départemental 4 (équipe 3)", locationSource: "https://thefootdata.com/en/clubs/as-clery-st-andre", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/as-clery-st-andre", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/as-clery-st-andre", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/as-clery-st-andre", source: "https://thefootdata.com/en/clubs/as-clery-st-andre" }
+      }
+    },
+    {
+      city: "Bonny-sur-Loire", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["BONNY-BEAULIEU FOOTBALL CLUB"],
+      clubDetails: {
+        "BONNY-BEAULIEU FOOTBALL CLUB": { officialName: "Bonny- Beaulieu Football Club", city: "Bonny-sur-Loire", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/bonny-beaulieu-football-club", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/bonny-beaulieu-football-club", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/bonny-beaulieu-football-club", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/bonny-beaulieu-football-club", source: "https://thefootdata.com/en/clubs/bonny-beaulieu-football-club" }
+      }
+    },
+    {
+      city: "Sully-sur-Loire", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["C.S. MUNICIPAL SULLY S/LOIRE"],
+      clubDetails: {
+        "C.S. MUNICIPAL SULLY S/LOIRE": { officialName: "C.S. Municipal Sully S/loire", city: "Sully-sur-Loire", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/cs-municipal-sully-s-loire", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/cs-municipal-sully-s-loire", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/cs-municipal-sully-s-loire", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/cs-municipal-sully-s-loire", source: "https://thefootdata.com/en/clubs/cs-municipal-sully-s-loire" }
+      }
+    },
+    {
+      city: "Baule", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["ETOILE SPORTIVE MEUNG BAULE"],
+      clubDetails: {
+        "ETOILE SPORTIVE MEUNG BAULE": { officialName: "Etoile Sportive Meung Baule", city: "Baule", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/etoile-sportive-meung-baule", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/etoile-sportive-meung-baule", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/etoile-sportive-meung-baule", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/etoile-sportive-meung-baule", source: "https://thefootdata.com/en/clubs/etoile-sportive-meung-baule" }
+      }
+    },
+    {
+      city: "Sandillon", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["U.S. SANDILLON"],
+      clubDetails: {
+        "U.S. SANDILLON": { officialName: "U.S. Sandillon", city: "Sandillon", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/us-sandillon", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-sandillon", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/us-sandillon", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-sandillon", source: "https://thefootdata.com/en/clubs/us-sandillon" }
+      }
+    },
+    {
+      city: "Huisseau-sur-Mauves", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["A.S. BACCON HUISSEAU"],
+      clubDetails: {
+        "A.S. BACCON HUISSEAU": { officialName: "A.S. Baccon Huisseau", city: "Huisseau-sur-Mauves", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/as-baccon-huisseau", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/as-baccon-huisseau", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/as-baccon-huisseau", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/as-baccon-huisseau", source: "https://thefootdata.com/en/clubs/as-baccon-huisseau" }
+      }
+    },
+    {
+      city: "Ferrières-en-Gâtinais", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["ENT.S. GATINAISE FERRIERES"],
+      clubDetails: {
+        "ENT.S. GATINAISE FERRIERES": { officialName: "Ent.S. Gatinaise Ferrieres", city: "Ferrières-en-Gâtinais", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/ents-gatinaise-ferrieres", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ents-gatinaise-ferrieres", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/ents-gatinaise-ferrieres", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ents-gatinaise-ferrieres", source: "https://thefootdata.com/en/clubs/ents-gatinaise-ferrieres" }
+      }
+    },
+    {
+      city: "Saint-Denis-en-Val", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["F.C. DE ST. DENIS EN VAL"],
+      clubDetails: {
+        "F.C. DE ST. DENIS EN VAL": { officialName: "F.C. De St. Denis En Val", city: "Saint-Denis-en-Val", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 4 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 4 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/fc-de-st-denis-en-val", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-st-denis-en-val", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/fc-de-st-denis-en-val", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-de-st-denis-en-val", source: "https://thefootdata.com/en/clubs/fc-de-st-denis-en-val" }
+      }
+    },
+    {
+      city: "Sermaises", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["STE S. SERMAISES DU LOIRET"],
+      clubDetails: {
+        "STE S. SERMAISES DU LOIRET": { officialName: "Ste S. Sermaises Du Loiret", city: "Sermaises", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1)", locationSource: "https://thefootdata.com/en/clubs/ste-s-sermaises-du-loiret", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ste-s-sermaises-du-loiret", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/ste-s-sermaises-du-loiret", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ste-s-sermaises-du-loiret", source: "https://thefootdata.com/en/clubs/ste-s-sermaises-du-loiret" }
+      }
+    },
+    {
+      city: "Saint-Cyr-en-Val", region: "Centre-Val de Loire", country: "France", departmentNumber: "45", clubsPrecision: "city",
+      clubs: ["U.S. ST. CYR EN VAL"],
+      clubDetails: {
+        "U.S. ST. CYR EN VAL": { officialName: "U.S. St. Cyr En Val", city: "Saint-Cyr-en-Val", districtGroup: "District Loiret", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 (équipe 1) / Départemental 3 (équipe 2) · saison 2026-2027", seniorCompetition: "Départemental 2 (équipe 1) / Départemental 3 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/us-st-cyr-en-val", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-st-cyr-en-val", currentActivitySourceType: "secondary", seniorCompetitionSource: "https://thefootdata.com/en/clubs/us-st-cyr-en-val", seniorCompetitionSourceType: "secondary", officialCompetitionSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://foot-loiret.fff.fr/wp-content/uploads/sites/45/bsk-pdf-manager/09140ee450e8221598654eace1466ae5.pdf", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-st-cyr-en-val", source: "https://thefootdata.com/en/clubs/us-st-cyr-en-val" }
+      }
+    }
 
   ],
   // Descriptions individualisées issues de sources officielles ou institutionnelles.
