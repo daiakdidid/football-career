@@ -3409,7 +3409,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "La Faurie",
       "region": "Hautes-Alpes",
       "country": "France"
-    }
+    },
     {
       "city": "Cagnes-sur-Mer",
       "region": "Alpes-Maritimes",
