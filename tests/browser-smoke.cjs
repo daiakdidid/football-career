@@ -124,6 +124,7 @@ const { chromium } = require("playwright");
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         groupCounts: ["A","B","C"].map(group => clubs.filter(club => club.details.districtGroup === "U13 D1 groupe " + group).length),
         missingCityDirectory,
+        creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthContactGroups: [] }, 12),
@@ -259,6 +260,7 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.missingLocationEvidence.length ||
         aubeTwentyClubCoverage.wrongCity.length ||
         aubeTwentyClubCoverage.missingCityDirectory.length ||
+        !aubeTwentyClubCoverage.creneYPathway.includes("PSM/Creney") ||
         aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aube doit proposer 20 clubs distincts, localisés et non bloqués par des preuves de catégories : " + JSON.stringify(aubeTwentyClubCoverage));
     }
