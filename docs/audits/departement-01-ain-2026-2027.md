@@ -387,6 +387,16 @@ Rapprochement avec les 20 clubs du jeu (libellés normalisés, sans modifier les
 Corroboration de suivi en cours de saison : le Bulletin officiel n°23 du 17 décembre 2026 mentionne des feuilles de plateau U11 manquantes pour Bourg Sud 2 (28 novembre) et Bourg Sud 3 (5 décembre). Ces lignes confirment que ces équipes étaient attendues sur les plateaux correspondants, sans constituer un relevé exhaustif de tous les clubs engagés.
 Source : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf#page=18
 
+### Contrôle de lecture du Bulletin n°20 — séparation U13 / U11
+
+Une vérification visuelle de la page 20 du PDF officiel (page indexée 19) confirme que les modifications de calendrier listées pour ESB Marboz 4 / CS Viriat 3, Ain Sud 3, FBBP01 2 / Plastics Vallée FC 1 et FC Veyle Saône 3 / Dombes Bresse 3 appartiennent bien à la rubrique **U13**. Elles ne doivent pas être utilisées comme preuves U11. La mention « U13 » est imprimée explicitement au-dessus de ces rencontres.
+
+La rubrique **U11** commence sur la page suivante. Le bulletin n°20 y donne des horaires et lieux de plateaux, mais ne nomme pas les clubs participants dans les lignes consultées. Ces informations ne suffisent donc pas à confirmer nominativement une équipe U11 parmi les 20 clubs du jeu.
+
+**Conséquence sur la base :** aucune catégorie U11 n'est ajoutée à `competitionEvidence` sur la seule base de ces rencontres U13. La proposition officielle U11 reste classée comme proposition de niveaux, et non comme engagement définitif. Cette vérification évite une erreur de catégorie dans la matrice d'éligibilité.
+
+Source primaire : Bulletin officiel du District de l'Ain n°20 du 26 novembre 2026, page 20 (U13) et page 21 (U11) : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/53bdec8f013cdeb225390bbcc5b093c5.pdf
+
 #### U9 — éléments nominatifs partiels
 
 Les bulletins officiels n°16 et n°20 de 2026 identifient des feuilles de plateau U9 manquantes pour :
