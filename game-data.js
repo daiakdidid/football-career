@@ -2166,10 +2166,10 @@ window.FOOTBALL_GAME_DATA = {
     },
     {
       city: "Borgo", region: "Corse", country: "France", clubsPrecision: "city",
-      clubs: ["FC Borgo","FC de Borgu"],
+      clubs: ["FC Borgo","FJEB Borgo Féminine"],
       clubDetails: {
         "FC Borgo": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" },
-        "FC de Borgu": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
+        "FJEB Borgo Féminine": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium départemental 2026-2027", source: "https://www.sportcorico.com/championnat/corse-departemental-u13-criterium" }
       }
     },
     {
@@ -2243,7 +2243,7 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Cervione", region: "Corse", country: "France", clubsPrecision: "city",
+      city: "Aléria", region: "Corse", country: "France", clubsPrecision: "city",
       clubs: ["FC Oriente"],
       clubDetails: {
         "FC Oriente": { minAge: 11, maxAge: 13, youthCompetition: "U13 · critérium/compétitions Ligue Corse 2026-2027", source: "https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf" }
