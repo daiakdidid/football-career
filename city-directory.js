@@ -5652,8 +5652,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Zuni",
       "region": "Caserta",
       "country": "Italie"
-    }
-,
+    },
     {
       "city": "Baume-les-Dames",
       "region": "Doubs",
