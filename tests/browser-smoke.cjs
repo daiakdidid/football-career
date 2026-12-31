@@ -119,49 +119,59 @@ const { chromium } = require("playwright");
         "Brissy-Hamégicourt","Charmes","Itancourt","Ribemont","Coucy-le-Château-Auffrique",
         "Chauny","Chavignon","Belleu","Braine"
       ];
-      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name,index)=>[name,expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
+      const aisneDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aisne");
       const missingCityDirectory = expectedCities.filter(city =>
-        !cityDirectory.some(entry => entry.city === city && entry.region === "Aisne")
+        !aisneDirectoryEntries.some(entry => entry.city === city)
       );
-      const clubs = window.FOOTBALL_GAME_DATA.locations
-        .filter(location => location.region === "Hauts-de-France" && location.country === "France")
-        .flatMap(location => (location.clubs || []).map(name => ({
-          name,
-          city: location.clubDetails?.[name]?.city || location.city,
-          details: location.clubDetails?.[name] || {}
-        })))
-        .filter(club => expectedNames.includes(club.name));
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "02" &&
+        location.region === "Hauts-de-France" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
       return {
         count: clubs.length,
         uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
         missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
         missingLocationEvidence: clubs.filter(club =>
-          !club.city ||
-          !club.details.locationSource ||
-          !club.details.source ||
-          !club.details.officialName ||
-          !club.details.districtGroup
+          !club.city || !club.details.locationSource || !club.details.source ||
+          !club.details.officialName || !club.details.districtGroup
         ).map(club => club.name),
         wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
         groupCounts: ["A","B","C"].map(group => clubs.filter(club => club.details.districtGroup === "U13 D1 groupe " + group).length),
         missingCityDirectory,
+        cityDirectoryAisneCount: aisneDirectoryEntries.length,
+        uniqueCityDirectoryAisne: new Set(aisneDirectoryEntries.map(entry=>entry.city)).size,
+        untaggedLocations: locations.filter(location=>location.departmentNumber!=="02").map(location=>location.city),
         ageEvidenceDoesNotBlock: [
-          isClubEligibleAtAge({}, 5),
-          isClubEligibleAtAge({ youthContactGroups: [] }, 12),
-          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+          isClubEligibleAtAge({},5),
+          isClubEligibleAtAge({youthContactGroups:[]},12),
+          isClubEligibleAtAge({competitionEvidence:{}},17)
         ]
       };
     });
     if (aisneTwentyClubCoverage.count !== 20 ||
         aisneTwentyClubCoverage.uniqueCount !== 20 ||
+        aisneTwentyClubCoverage.uniqueCities !== 20 ||
         aisneTwentyClubCoverage.missing.length ||
+        aisneTwentyClubCoverage.unexpected.length ||
         aisneTwentyClubCoverage.missingLocationEvidence.length ||
         aisneTwentyClubCoverage.wrongCity.length ||
         aisneTwentyClubCoverage.groupCounts.join(",") !== "8,9,3" ||
         aisneTwentyClubCoverage.missingCityDirectory.length ||
-        aisneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
-      throw new Error("L'Aisne doit proposer 20 clubs documentés sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
+        aisneTwentyClubCoverage.cityDirectoryAisneCount !== 20 ||
+        aisneTwentyClubCoverage.uniqueCityDirectoryAisne !== 20 ||
+        aisneTwentyClubCoverage.untaggedLocations.length ||
+        aisneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("L'Aisne doit proposer 20 clubs documentés dans 20 communes, avec rattachement départemental et sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
     }
 
     const allierTwentyClubCoverage = await page.evaluate(() => {
