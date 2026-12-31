@@ -47,12 +47,21 @@ La source recense les catégories U7, U9, U11 et U13 et leurs responsables. La s
 Le District précise que les lignes bleues correspondent à des coordonnées mises à jour. Une ligne blanche n'est pas une preuve d'absence de catégorie. La ligne U7 d'Essor Bresse Saône n'apparaît pas dans ce document ; le jeu ne propose donc pas ce club à l'âge U6/U7 sur la seule base de ce fichier.
 ## Preuves d'engagement en compétition
 
-### U13 — preuve officielle identifiée
+### U13 — équipes effectivement engagées / présentes
 
-District de l'Ain, « Proposition de Niveaux U13 – saison 2026-2027 » :  
-https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf
+Le District publie le « Festival U13 Pitch — 2e tour du 28 novembre 2026 ». Le document confirme la présence de 19 clubs de la sélection dans les plateaux U13 : Ain Sud, Ambérieu FC, AS Misérieux Trévoux, AS Montréal, CS Belley, Bourg Sud, CS Viriat, Dombes Bresse FC, Entente Sportive Revermontoise, Entente Val de Saône, ESB Marboz, Essor Bresse Saône, FC Plaine Tonique, FC Saint-Maurice-de-Gourdans, FC Veyle Saône, Oyonnax Plastics Vallée FC, US Replonges, Valserhône Foot et AS Attignat.
 
-Cette pièce permet de conserver le niveau U13 explicitement inscrit pour chaque club qui y figure. Elle ne justifie pas les champs actuels `minAge: 6` et `maxAge: 18`.
+Source : https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf
+
+Le 20e club, Football Bourg-en-Bresse Péronnas 01, figure dans la proposition officielle des niveaux U13 2026-2027 au Critérium régional niveau A. Il est donc conservé avec cette preuve spécifique : https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf
+
+Dans les données, `competitionEvidence.U13` identifie une équipe U13 attestée par le festival ou le critérium. Le champ `proposedCompetitionEvidence.U13` conserve séparément la proposition de niveau. Les deux informations ne doivent pas être confondues.
+
+### U7, U9 et U11 — responsables de catégorie, pas preuve d'équipe engagée
+
+Le document « Coordonnées éducateurs 2026-2027 » recense les responsables déclarés pour les catégories U7, U9, U11 et U13. Il sert à identifier les groupes d'âge pour lesquels un interlocuteur de catégorie est listé ; il ne prouve ni le nombre d'équipes engagées, ni les effectifs, ni les places disponibles.
+
+Le jeu distingue donc `youthContactGroups` (responsable déclaré) de `competitionEvidence` (équipe engagée ou rencontrée en compétition). Pour Essor Bresse Saône, aucune ligne U7 n'est listée : le club n'est pas proposé aux âges U6/U7 sur la seule base de ce document.
 
 ### U11 — pièce officielle identifiée, rapprochement à terminer
 
