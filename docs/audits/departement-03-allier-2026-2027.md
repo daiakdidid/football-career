@@ -8,8 +8,8 @@
 Le District de l'Allier publie les poules jeunes 2026-2027 pour les catégories U13, U15 et U18. Le PDF officiel « Poules saison 2026-2027 D5, jeunes et féminines » recense les équipes U13 de D1 à D5, tandis que le Festival U13 Pitch de décembre 2026 confirme une sélection d'équipes encore engagées dans la saison.
 
 Le vivier conserve 20 clubs distincts et géographiquement répartis. Deux libellés de groupements de jeunes préexistants ont été remplacés par leurs clubs seniors réels :
-- **Pays de Lapalisse** devient **AA Lapalisse** : les jeunes U13 évoluent dans le GJ Pays de Lapalisse, tandis que l'AA Lapalisse dispose de ses propres équipes seniors.
-- **Centre Allier Foot** devient **US Cœur Allier** : Centre Allier Foot est un groupement de quatre clubs pour les jeunes ; l'US Cœur Allier est l'association senior qui possède trois équipes seniors.
+- **Pays de Lapalisse** devient **AA Lapalisse** : l'AA Lapalisse est un club senior avec des licenciés U7 à U18. Le GJ Pays de Lapalisse est un groupement distinct engagé en U13 D1 ; il n'est pas assimilé automatiquement à l'AA Lapalisse.
+- **Centre Allier Foot** devient **US Cœur Allier** : Centre Allier Foot est le groupement dans lequel évoluent les jeunes U6-U18 ; l'US Cœur Allier est le club senior qui possède trois équipes en D2, D3 et D5.
 
 Cette distinction évite de présenter un groupement de jeunes comme un club senior autonome. Le District confirme que l'AA Lapalisse dispose de licenciés U7 à U18 et que l'US Cœur Allier dispose de trois équipes seniors ; les groupements sont documentés séparément sans supposer un rattachement administratif qui ne serait pas explicitement établi.
 
