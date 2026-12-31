@@ -2761,109 +2761,141 @@ window.FOOTBALL_GAME_DATA = {
 
 
     {
-      city: "Bourges", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Bourges FC", "Bourges Gazélec S.", "Bourges Portugais AS", "ASIE du Cher", "ES du Moulon", "ES Justices"],
+      city: "Allouis", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["ASL Allouis"],
       clubDetails: {
-        "Bourges FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "Bourges Gazélec S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "Bourges Portugais AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "ASIE du Cher": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "ES du Moulon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "ES Justices": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "ASL Allouis": {"officialName":"Association Sports Et Loisirs D'Allouis","city":"Allouis","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/association-sports-et-loisirs-dallouis","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/association-sports-et-loisirs-dallouis","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/association-sports-et-loisirs-dallouis","source":"https://thefootdata.com/en/clubs/association-sports-et-loisirs-dallouis","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Saint-Doulchard", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Saint-Doulchard"],
+      city: "Argent-sur-Sauldre", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["CS Argent-sur-Sauldre"],
       clubDetails: {
-        "FC Saint-Doulchard": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "CS Argent-sur-Sauldre": {"officialName":"C.S. Argent S/sauldre","city":"Argent-sur-Sauldre","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/cs-argent-s-sauldre","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/cs-argent-s-sauldre","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/cs-argent-s-sauldre","source":"https://thefootdata.com/en/clubs/cs-argent-s-sauldre","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Henrichemont", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Henrichont Menetou"],
+      city: "Aubigny-sur-Nère", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["ES Aubigny-sur-Nère"],
       clubDetails: {
-        "US Henrichont Menetou": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "ES Aubigny-sur-Nère": {"officialName":"Ent.S. Aubigny S/nere","city":"Aubigny-sur-Nère","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/ents-aubigny-s-nere","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ents-aubigny-s-nere","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/ents-aubigny-s-nere","source":"https://thefootdata.com/en/clubs/ents-aubigny-s-nere","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Saint-Florent-sur-Cher", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Saint-Florent"],
+      city: "Bourges", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["ES Bourges Moulon", "AS Portugais Bourges", "Bourges FC"],
       clubDetails: {
-        "US Saint-Florent": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "ES Bourges Moulon": {"officialName":"Espe.S. Du Moulon Bourges","city":"Bourges","districtGroup":"District du Cher","activity2026_27":"Équipe senior 3 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/espes-du-moulon-bourges","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/espes-du-moulon-bourges","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/espes-du-moulon-bourges","source":"https://thefootdata.com/en/clubs/espes-du-moulon-bourges","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"},
+        "AS Portugais Bourges": {"officialName":"A.S. Des Portugais Bourges","city":"Bourges","districtGroup":"District du Cher","activity2026_27":"Équipe senior 2 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/as-des-portugais-bourges","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/as-des-portugais-bourges","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/as-des-portugais-bourges","source":"https://thefootdata.com/en/clubs/as-des-portugais-bourges","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"},
+        "Bourges FC": {"officialName":"Bourges Football Club","city":"Bourges","districtGroup":"District du Cher","activity2026_27":"Équipe senior 3 engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/bourges-football-club","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/bourges-football-club","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/bourges-football-club","source":"https://thefootdata.com/en/clubs/bourges-football-club","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "La Chapelle-Saint-Ursin", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["AS Chapelloise"],
+      city: "Charenton-du-Cher", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["US Charenton-du-Cher"],
       clubDetails: {
-        "AS Chapelloise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "US Charenton-du-Cher": {"officialName":"U.S. Charenton Du Cher","city":"Charenton-du-Cher","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/us-charenton-du-cher","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-charenton-du-cher","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/us-charenton-du-cher","source":"https://thefootdata.com/en/clubs/us-charenton-du-cher","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Trouy", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["ES Trouy"],
+      city: "Châteauneuf-sur-Cher", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["C2L Foot"],
       clubDetails: {
-        "ES Trouy": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "C2L Foot": {"officialName":"C2l Foot","city":"Châteauneuf-sur-Cher","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/c2l-foot","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/c2l-foot","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/c2l-foot","source":"https://thefootdata.com/en/clubs/c2l-foot","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Savigny-en-Sancerre", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["EBSV"],
+      city: "Massay", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["SC Massay"],
       clubDetails: {
-        "EBSV": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "SC Massay": {"officialName":"Sp.C. Massay","city":"Massay","districtGroup":"District du Cher","activity2026_27":"Équipe senior 2 engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/spc-massay","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/spc-massay","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/spc-massay","source":"https://thefootdata.com/en/clubs/spc-massay","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Les Aix-d'Angillon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Les Aix Rians"],
+      city: "Mehun-sur-Yèvre", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["O. Mehunois"],
       clubDetails: {
-        "US Les Aix Rians": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "O. Mehunois": {"officialName":"O. Mehunois Mehun S/yevre","city":"Mehun-sur-Yèvre","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/o-mehunois-mehun-s-yevre","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/o-mehunois-mehun-s-yevre","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/o-mehunois-mehun-s-yevre","source":"https://thefootdata.com/en/clubs/o-mehunois-mehun-s-yevre","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Saint-Amand-Montrond", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      city: "Nérondes", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["FC Nérondes"],
+      clubDetails: {
+        "FC Nérondes": {"officialName":"F.C. Nerondes","city":"Nérondes","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/fc-nerondes","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/fc-nerondes","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/fc-nerondes","source":"https://thefootdata.com/en/clubs/fc-nerondes","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=4","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Saint-Amand-Montrond", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
       clubs: ["FC Saint-Amand Orval"],
       clubDetails: {
-        "FC Saint-Amand Orval": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "FC Saint-Amand Orval": {"officialName":"F.C. Saint-Amand Orval","city":"Saint-Amand-Montrond","districtGroup":"District du Cher","activity2026_27":"Équipe senior 2 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/fc-saint-amand-orval","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/fc-saint-amand-orval","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/fc-saint-amand-orval","source":"https://thefootdata.com/en/clubs/fc-saint-amand-orval","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Vierzon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["Vierzon FC", "SL Chaillot Vierzon"],
+      city: "Saint-Florent-sur-Cher", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["US Saint-Florent"],
       clubDetails: {
-        "Vierzon FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" },
-        "SL Chaillot Vierzon": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "US Saint-Florent": {"officialName":"U.S. St. Florent S/cher","city":"Saint-Florent-sur-Cher","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/us-st-florent-s-cher","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-st-florent-s-cher","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/us-st-florent-s-cher","source":"https://thefootdata.com/en/clubs/us-st-florent-s-cher","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=4","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Vignoux-sous-les-Aix", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Fussy Saint-Martin Vignoux"],
+      city: "Saint-Germain-du-Puy", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["AS Saint-Germain-du-Puy"],
       clubDetails: {
-        "FC Fussy Saint-Martin Vignoux": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "AS Saint-Germain-du-Puy": {"officialName":"A.S. St. Germain Du Puy","city":"Saint-Germain-du-Puy","districtGroup":"District du Cher","activity2026_27":"Équipe senior 2 engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/as-st-germain-du-puy","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/as-st-germain-du-puy","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/as-st-germain-du-puy","source":"https://thefootdata.com/en/clubs/as-st-germain-du-puy","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=4","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Avord", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["FC Avord"],
+      city: "Sancoins", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["ES Sancoins"],
       clubDetails: {
-        "FC Avord": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "ES Sancoins": {"officialName":"Et.S. Sancoins","city":"Sancoins","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule B.","locationSource":"https://thefootdata.com/en/clubs/ets-sancoins","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/ets-sancoins","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/ets-sancoins","source":"https://thefootdata.com/en/clubs/ets-sancoins","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=4","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Beffes", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["OLVA"],
+      city: "Sainte-Solange", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["US Sainte-Solange"],
       clubDetails: {
-        "OLVA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "US Sainte-Solange": {"officialName":"U.S. Ste. Solange","city":"Sainte-Solange","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 2 2026-2027, poule A.","locationSource":"https://thefootdata.com/en/clubs/us-ste-solange","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/us-ste-solange","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/us-ste-solange","source":"https://thefootdata.com/en/clubs/us-ste-solange","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
     {
-      city: "Dun-sur-Auron", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
-      clubs: ["US Dun"],
+      city: "Trouy", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["ES Trouy"],
       clubDetails: {
-        "US Dun": { minAge: 11, maxAge: 13, youthCompetition: "U13 · Festival et critérium départemental 2026-2027", source: "https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/2a71a95c2419702777de3b7b69f1a489.pdf" }
+        "ES Trouy": {"officialName":"Etoile Sportive Trouy","city":"Trouy","districtGroup":"District du Cher","activity2026_27":"Équipe senior 3 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/etoile-sportive-trouy","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/etoile-sportive-trouy","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/etoile-sportive-trouy","source":"https://thefootdata.com/en/clubs/etoile-sportive-trouy","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
       }
     },
+    {
+      city: "Vasselay", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["FC Vasselay St Eloy"],
+      clubDetails: {
+        "FC Vasselay St Eloy": {"officialName":"F.C. Vasselay St Eloy De Gy","city":"Vasselay","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/fc-vasselay-st-eloy-de-gy","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/fc-vasselay-st-eloy-de-gy","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/fc-vasselay-st-eloy-de-gy","source":"https://thefootdata.com/en/clubs/fc-vasselay-st-eloy-de-gy","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
+      }
+    },
+    {
+      city: "Vierzon", region: "Centre-Val de Loire", country: "France", departmentNumber: "18", clubsPrecision: "city",
+      clubs: ["SL Chaillot Vierzon", "Vierzon FC"],
+      clubDetails: {
+        "SL Chaillot Vierzon": {"officialName":"Sp.L. Chaillot Vierzon","city":"Vierzon","districtGroup":"District du Cher","activity2026_27":"Équipe senior 1 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/spl-chaillot-vierzon","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/spl-chaillot-vierzon","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/spl-chaillot-vierzon","source":"https://thefootdata.com/en/clubs/spl-chaillot-vierzon","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"},
+        "Vierzon FC": {"officialName":"Vierzon F. C.","city":"Vierzon","districtGroup":"District du Cher","activity2026_27":"Équipe senior 3 engagée en Départemental 1 2026-2027.","locationSource":"https://thefootdata.com/en/clubs/vierzon-f-c","locationSourceType":"secondary","currentActivitySource":"https://thefootdata.com/en/clubs/vierzon-f-c","currentActivitySourceType":"secondary","districtDirectorySource":"https://thefootdata.com/en/districts/cher","clubProfileSource":"https://thefootdata.com/en/clubs/vierzon-f-c","source":"https://thefootdata.com/en/clubs/vierzon-f-c","sourceType":"secondary","officialCompetitionSource":"https://cher.fff.fr/wp-content/uploads/sites/40/bsk-pdf-manager/3bd461265f7e35f646adbabbcf6fe238.pdf#page=3","officialCompetitionSourceType":"official"}
+      }
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {
       city: "Saint-Pantaléon-de-Larche", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
       clubs: ["AS Saint-Pantaléon-de-Larche"],
