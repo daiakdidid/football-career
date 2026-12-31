@@ -585,6 +585,105 @@ const { chromium } = require("playwright");
       throw new Error("L'Ardèche doit proposer les 20 clubs principaux et US Bas Vivarais, correctement localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
     }
 
+    const coteDorTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["AS de Pouilly-en-Auxois","Pouilly-en-Auxois"],
+        ["Cercle Football Talant","Talant"],
+        ["Tilles FC","Varois-et-Chaignot"],
+        ["FC Mirebellois Pontailler Lamarche","Pontailler-sur-Saône"],
+        ["Dijon ULFE","Dijon"],
+        ["US Cheminots Dijonnais","Dijon"],
+        ["AS Fontaine d'Ouche","Dijon"],
+        ["AS Quetigny","Quetigny"],
+        ["Cercle Laïque Marsannay","Marsannay-la-Côte"],
+        ["FC Neuilly-Crimolois-Sennecey","Neuilly-Crimolois"],
+        ["AS Gevrey-Chambertin","Gevrey-Chambertin"],
+        ["AS Beaunoise","Beaune"],
+        ["AS Genlis","Genlis"],
+        ["AS Seurre PB","Seurre"],
+        ["AS Saint-Apollinaire","Saint-Apollinaire"],
+        ["Chevigny Saint-Sauveur Football","Chevigny-Saint-Sauveur"],
+        ["IS-Selongey Football","Selongey"],
+        ["Fontaine-lès-Dijon FC","Fontaine-lès-Dijon"],
+        ["ASFC Daix","Daix"],
+        ["Montbard Venarey Football","Venarey-les-Laumes"]
+      ];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "21" &&
+        location.region === "Bourgogne-Franche-Comté" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        location,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = window.cityDirectory?.France || [];
+      const requiredCities = [...new Set(expected.map(item => item[1]))];
+      const coteDorDirectory = directory.filter(entry => entry.region === "Côte-d'Or");
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([name,city]) =>
+          !clubs.some(club => club.name === name && club.city === city)
+        ),
+        unexpected: clubs.filter(club => !expected.some(([name]) => name === club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => !expected.some(([name,city]) => name === club.name && city === club.city)).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          club.details.city !== club.city ||
+          club.details.districtGroup !== "District de Côte-d'Or" ||
+          club.details.clubType !== "11-a-side" ||
+          !club.details.activity2026_27 ||
+          !club.details.locationSource ||
+          club.details.locationSourceType !== "secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType !== "official" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType !== "official" ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club => club.name),
+        unsupportedAgeGates: clubs.filter(club =>
+          club.details.minAge != null || club.details.maxAge != null ||
+          club.details.verifiedMinAge != null || club.details.verifiedMaxAge != null
+        ).map(club => club.name),
+        missingCityDirectory: requiredCities.filter(city =>
+          !coteDorDirectory.some(entry => entry.city === city)
+        ),
+        cityDirectoryCount: coteDorDirectory.length,
+        uniqueCityDirectoryCount: new Set(coteDorDirectory.map(entry => entry.city)).size,
+        untaggedLocations: locations.filter(location => location.departmentNumber !== "21").map(location => location.city),
+        ageAccess: [5,8,11,13,16,18].map(age => isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (coteDorTwentyClubCoverage.count !== 20 ||
+        coteDorTwentyClubCoverage.uniqueCount !== 20 ||
+        coteDorTwentyClubCoverage.uniqueCities !== 18 ||
+        coteDorTwentyClubCoverage.locationCount !== 18 ||
+        coteDorTwentyClubCoverage.missing.length ||
+        coteDorTwentyClubCoverage.unexpected.length ||
+        coteDorTwentyClubCoverage.wrongCity.length ||
+        coteDorTwentyClubCoverage.missingEvidence.length ||
+        coteDorTwentyClubCoverage.unsupportedAgeGates.length ||
+        coteDorTwentyClubCoverage.missingCityDirectory.length ||
+        coteDorTwentyClubCoverage.cityDirectoryCount !== 18 ||
+        coteDorTwentyClubCoverage.uniqueCityDirectoryCount !== 18 ||
+        coteDorTwentyClubCoverage.untaggedLocations.length ||
+        coteDorTwentyClubCoverage.ageAccess.some(value => value !== true) ||
+        coteDorTwentyClubCoverage.noEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("La Côte-d'Or doit proposer exactement 20 clubs réels, autonomes et documentés dans 18 communes, sans verrouillage U13 artificiel : " + JSON.stringify(coteDorTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs en Côte-d'Or : OK");
+
     const corseDuSudTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["AC Ajaccien","Ajaccio"],["Gazelec FC Ajaccio","Ajaccio"],["JS Ajaccio","Ajaccio"],
