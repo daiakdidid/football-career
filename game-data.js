@@ -593,6 +593,41 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "US Veynes Serres Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/union-sportive-veynes-serres-football" } }
     },
     {
+      city: "Châteauroux-les-Alpes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["FC Châteauroux-les-Alpes"],
+      clubDetails: {
+        "FC Châteauroux-les-Alpes": { city: "Châteauroux-les-Alpes", clubType: "amateur-association", activityNote: "Association football active au registre ; aucune équipe 2026-2027 recensée dans le référentiel consulté, disponibilité sportive à confirmer.", locationSource: "https://asso-info.fr/foot-ball-club-chateauroux", locationSourceType: "rna-association-register", source: "https://asso-info.fr/foot-ball-club-chateauroux" }
+      }
+    },
+    {
+      city: "Val Buëch-Méouge", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Étoile Sportive Ribiéroise"],
+      clubDetails: {
+        "Étoile Sportive Ribiéroise": { city: "Val Buëch-Méouge", clubType: "amateur-association", activityNote: "Association football active au registre ; une équipe senior est documentée jusqu'en 2024-2025, sans engagement 2026-2027 confirmé.", locationSource: "https://asso-info.fr/etoile-sportive-ribieroise-e-s-ribieroise", locationSourceType: "rna-association-register", source: "https://thefootdata.com/clubs/etoile-sportive-ribieroise?onglet=stats" }
+      }
+    },
+    {
+      city: "La Faurie", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS de la Faurie"],
+      clubDetails: {
+        "AS de la Faurie": { city: "La Faurie", clubType: "amateur-association", activityNote: "Site officiel du club et affiliation FFF 563971 ; engagement en compétition 2026-2027 non confirmé.", locationSource: "https://asfaurie.footeo.com/mentions-legales.html", locationSourceType: "club-official", source: "https://asfaurie.footeo.com/mentions-legales.html" }
+      }
+    },
+    {
+      city: "Rosans", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Club Sportif Rosans"],
+      clubDetails: {
+        "Club Sportif Rosans": { city: "Rosans", clubType: "amateur-association", activityNote: "Association déclarée active dont l'objet est la création d'un club de football ; engagement en compétition 2026-2027 non confirmé.", locationSource: "https://asso-info.fr/club-sportif-rosans", locationSourceType: "rna-association-register", source: "https://asso-info.fr/club-sportif-rosans" }
+      }
+    },
+    {
+      city: "La Saulce", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Estrelas de Portugal"],
+      clubDetails: {
+        "Estrelas de Portugal": { city: "La Saulce", clubType: "community-football-association", activityNote: "Association active dont l'objet déclaré prévoit une équipe de football masculine et une féminine ; compétition FFF 2026-2027 non confirmée.", locationSource: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110", locationSourceType: "association-register-secondary", source: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110" }
+      }
+    },
+    {
       city: "Cagnes-sur-Mer", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["AS Cagnes le Cros Football"],
       clubDetails: { "AS Cagnes le Cros Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U13 Niveau 1 · pré-engagement officiel 2026-2027", source: "https://www.sportcorico.com/clubs/as-cagnes-le-cros-football" } }
@@ -6834,6 +6869,12 @@ window.FOOTBALL_GAME_DATA = {
     "Fontenay-en-Parisis FC": { description: "Le Fontenay-en-Parisis FC est un club amateur du Val-d'Oise qui accueille les enfants dès 5 ans en catégorie Baby. Le club présente des équipes U6-U7 à U16-U17, une équipe U13 féminine et trois terrains en herbe au complexe sportif du Haras. Son profil correspond à une première inscription de proximité, avec un parcours de jeunes documenté.", source: "https://www.fontenayenparisisfootballclub.fr/" },
     "Villepreux FC": { description: "Fondé en 1971, le Villepreux FC est un club amateur des Yvelines qui revendique un esprit familial et une pratique accessible. Son école de football accueille les catégories U6-U7 à U10-U11, puis propose de la préformation, des groupes U16/U18 et des seniors. Il représente une option de proximité ; les niveaux et les places disponibles doivent être appréciés dans la catégorie du joueur.", source: "https://villepreuxfc.fr/" },
     "Val d'Europe FC": { description: "Le Val d'Europe FC est né en 2012 de la fusion du RC Serris et du FC Bailly. Le club dispose d'une école de football Baby à U13, avec des groupes U6-U7, U8-U9 et U10-U11. Pour 2026-2027, le club demande un essai et la validation de l'éducateur de la catégorie avant l'inscription : une place n'est donc pas automatique.", source: "https://www.valdeuropefc.com/?page_id=2090" },
+
+    "FC Châteauroux-les-Alpes": { description: "Association de football déclarée à Châteauroux-les-Alpes depuis 1966. Aucune équipe n'est recensée pour 2026-2027 dans le référentiel consulté : son activité sportive actuelle et ses catégories doivent être confirmées avant de simuler une inscription ou un transfert.", source: "https://asso-info.fr/foot-ball-club-chateauroux" },
+    "Étoile Sportive Ribiéroise": { description: "Association de football basée à Val Buëch-Méouge. Une équipe senior est documentée jusqu'en 2024-2025 ; aucune équipe 2026-2027 n'a été confirmée. Le jeu doit traiter son activité actuelle comme à vérifier.", source: "https://thefootdata.com/clubs/etoile-sportive-ribieroise?onglet=stats" },
+    "AS de la Faurie": { description: "Club de football associatif de La Faurie disposant d'un site officiel et d'une affiliation FFF 563971. Les engagements sportifs 2026-2027 ne sont pas confirmés par les sources consultées.", source: "https://asfaurie.footeo.com/mentions-legales.html" },
+    "Club Sportif Rosans": { description: "Association de Rosans déclarée active, dont l'objet est la création d'un club de football. Aucun engagement en compétition 2026-2027 n'a été confirmé ; ne pas lui attribuer un niveau sportif sans preuve.", source: "https://asso-info.fr/club-sportif-rosans" },
+    "Estrelas de Portugal": { description: "Association de La Saulce dont l'objet prévoit la création d'équipes de football masculine et féminine, en plus d'activités culturelles. Aucun engagement FFF 2026-2027 n'a été confirmé.", source: "https://www.assos-france.fr/associations-associations-detudiants-deleves/saulce-05110" },
   },
   accreditedTrainingCenters: {
     source: "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
