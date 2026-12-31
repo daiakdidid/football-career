@@ -1270,6 +1270,153 @@ const { chromium } = require("playwright");
     console.log("Couverture de 20 clubs dans le Finistère : OK");
 
 
+    const gardTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        [
+                "EMULATION S. LE GRAU DU ROI",
+                "Le Grau-du-Roi"
+        ],
+        [
+                "ET.S. SUMENOISE",
+                "Sumène"
+        ],
+        [
+                "O.C. REDESSAN",
+                "Redessan"
+        ],
+        [
+                "F.C. PAYS VIGANAIS AIGOUAL",
+                "Le Vigan"
+        ],
+        [
+                "F.C. VAL DE CEZE",
+                "Cornillon"
+        ],
+        [
+                "A.C. PISSEVIN VALDEGOUR",
+                "Nîmes"
+        ],
+        [
+                "U.S. SALINIERES AIGUES MORTES",
+                "Aigues-Mortes"
+        ],
+        [
+                "F.C. CABASSUT",
+                "Gallargues-le-Montueux"
+        ],
+        [
+                "C. A. BESSEGEOIS",
+                "Bessèges"
+        ],
+        [
+                "A. ESP. ET CULTURE",
+                "Saint-Gilles"
+        ],
+        [
+                "U.S. MONOBLETOISE",
+                "Monoblet"
+        ],
+        [
+                "F.C. CHUSCLAN LAUDUN L'ARDOISE",
+                "Laudun-l'Ardoise"
+        ],
+        [
+                "AV.S. ROUSSONNAIS",
+                "Rousson"
+        ],
+        [
+                "ST.O. AIMARGUES",
+                "Aimargues"
+        ],
+        [
+                "F.C. VAUVERDOIS",
+                "Vauvert"
+        ],
+        [
+                "A.S. DE CAISSARGUES",
+                "Caissargues"
+        ],
+        [
+                "F.C. LANGLADE",
+                "Langlade"
+        ],
+        [
+                "A.S. ST CHRISTOL LEZ ALES",
+                "Saint-Christol-lez-Alès"
+        ],
+        [
+                "ENT FOOTBALL VEZENOBRES-CRUVIERS",
+                "Vézénobres"
+        ],
+        [
+                "O.C. BELLEGARDE",
+                "Bellegarde"
+        ]
+];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "30" &&
+        location.region === "Occitanie" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name, city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Gard");
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&city===club.city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName || club.details.city!==club.city ||
+          club.details.districtGroup!=="District Gard-Lozère" ||
+          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
+          !club.details.seniorCompetition || !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.officialCommuneSource ||
+          club.details.officialCommuneSourceType!=="official" ||
+          !club.details.clubProfileSource || !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (gardTwentyClubCoverage.count!==20 ||
+        gardTwentyClubCoverage.uniqueCount!==20 ||
+        gardTwentyClubCoverage.uniqueCities!==20 ||
+        gardTwentyClubCoverage.missing.length ||
+        gardTwentyClubCoverage.unexpected.length ||
+        gardTwentyClubCoverage.wrongCity.length ||
+        gardTwentyClubCoverage.missingEvidence.length ||
+        gardTwentyClubCoverage.unsupportedAgeGates.length ||
+        gardTwentyClubCoverage.missingCityDirectory.length ||
+        gardTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        gardTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Gard must contain 20 documented autonomous senior clubs across 20 communes, without unsupported U13 age gates: "+JSON.stringify(gardTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans le Gard : OK");
+
+
+
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["BERGERAC PERIGORD FC","Bergerac"],
