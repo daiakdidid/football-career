@@ -524,7 +524,76 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "AS Dauphinoise": { minAge: 16, maxAge: 18, youthCompetition: "Équipe senior D2 · aucune équipe jeune identifiée en 2026-2027 ; accès jeune à confirmer", source: "https://www.sportcorico.com/clubs/as-dauphinoise" } }
     },
     {
-      city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
+          {
+      city: "Tallard", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS de Football Tallard", "Académie Futsal 05"],
+      clubDetails: {
+        "AS de Football Tallard": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 D2 et U18 District 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/a-s-de-football-tallard" },
+        "Académie Futsal 05": { minAge: 6, maxAge: 18, youthCompetition: "Futsal éducatif dès 3 ans ; pratique distincte du football à 11", source: "https://www.lasaulce.fr/fileadmin/user_upload/Accueil/Bulletin_municipaux/La_Saulce_16_pages_06-2023.pdf" }
+      }
+    },
+    {
+      city: "Chabottes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Alliance F. Champsaur Valgaudemar"],
+      clubDetails: { "Alliance F. Champsaur Valgaudemar": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U15 à 8 et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/alliance-f-champsaur-valgaudemar" } }
+    },
+    {
+      city: "Embrun", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS Embrunaise"],
+      clubDetails: { "AS Embrunaise": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 D2 et U16 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-embrunaise" } }
+    },
+    {
+      city: "Chorges", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Chorges Olympique", "L'avance FC"],
+      clubDetails: {
+        "Chorges Olympique": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U14 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/chorges-olympique" },
+        "L'avance FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · saison 2026-2027 ; école de football U6-U13 et activités U14-U20", source: "https://avance-fc.fr/qui-sommes-nous" }
+      }
+    },
+    {
+      city: "La Saulce", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["FC la Saulce"],
+      clubDetails: { "FC la Saulce": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-la-saulce" } }
+    },
+    {
+      city: "Gap", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Gap Foot 05"],
+      clubDetails: { "Gap Foot 05": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 Régional, U16 D1, U17 Régional et U18 Régional 2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/gap-foot-05" } }
+    },
+    {
+      city: "Eygliers", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["St Crepin Eygliers Sp.", "Groupement Feminin des Alpes"],
+      clubDetails: {
+        "St Crepin Eygliers Sp.": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental · saison 2026-2027", source: "https://www.sportcorico.com/clubs/st-crepin-eygliers-sp" },
+        "Groupement Feminin des Alpes": { minAge: 13, maxAge: 18, youthCompetition: "U15 féminin Régional 1 et U18 féminin Départemental 1 · saison 2026-2027 ; groupement féminin", source: "https://thefootdata.com/clubs/groupement-feminin-des-alpes" }
+      }
+    },
+    {
+      city: "L'Argentière-la-Bessée", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["L'argentiere Sp."],
+      clubDetails: { "L'argentiere Sp.": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 D1 et U16 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/l-argentiere-sp" } }
+    },
+    {
+      city: "La Roche-des-Arnauds", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["La Roche Sports"],
+      clubDetails: { "La Roche Sports": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U15 à 8 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/la-roche-sports" } }
+    },
+    {
+      city: "Laragne-Montéglin", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Laragne Sp."],
+      clubDetails: { "Laragne Sp.": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental, U14 D1, U16 D1 et U18 District 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/laragne-sp" } }
+    },
+    {
+      city: "Briançon", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["O. Briancon Serre Chevalier"],
+      clubDetails: { "O. Briancon Serre Chevalier": { minAge: 6, maxAge: 18, youthCompetition: "U13 Accession U14R, U15 à 8 et U18 District 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/obriancon-serre-chevalier" } }
+    },
+    {
+      city: "Veynes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["US Veynes Serres Football"],
+      clubDetails: { "US Veynes Serres Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/union-sportive-veynes-serres-football" } }
+    },
+city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
       clubsPrecision: "city",
