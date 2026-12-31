@@ -3733,6 +3733,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Fleurance", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS FLEURANCE LA SAUVETAT"],
+      clubDetails: {
+        "AS FLEURANCE LA SAUVETAT": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-fleurance-la-sauvetat" }
+      }
+    },
+    {
+      city: "Manciet", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS MANCIET"],
+      clubDetails: {
+        "AS MANCIET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-manciet" }
+      }
+    },
+    {
+      city: "Monferran-Savès", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AS MONFERRAN SAVES"],
+      clubDetails: {
+        "AS MONFERRAN SAVES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/as-monferran-saves" }
+      }
+    },
+    {
+      city: "Auch", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AUCH FOOTBALL"],
+      clubDetails: {
+        "AUCH FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/auch-football" }
+      }
+    },
+    {
+      city: "L'Isle-Jourdain", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC L'ISLE JOURDAIN"],
+      clubDetails: {
+        "FC L'ISLE JOURDAIN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-lisle-jourdain" }
+      }
+    },
+    {
+      city: "Pavie", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC PAVIEN"],
+      clubDetails: {
+        "FC PAVIEN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-pavien" }
+      }
+    },
+    {
+      city: "Riscle", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC RISCLOIS"],
+      clubDetails: {
+        "FC RISCLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-risclois" }
+      }
+    },
+    {
+      city: "Labejan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FORZA LABEJAN SAINT JEAN LE COMTAL"],
+      clubDetails: {
+        "FORZA LABEJAN SAINT JEAN LE COMTAL": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/forza-labejan-saint-jean-le-comtal" }
+      }
+    },
+    {
+      city: "Gimont", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["ETS GIMONTOISE"],
+      clubDetails: {
+        "ETS GIMONTOISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ets-gimontoise" }
+      }
+    },
+    {
+      city: "Castéra-Verduzan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC CASTERA VERDUZAN"],
+      clubDetails: {
+        "FC CASTERA VERDUZAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-castera-verduzan" }
+      }
+    },
+    {
+      city: "Mirande", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC MIRANDAIS"],
+      clubDetails: {
+        "FC MIRANDAIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-mirandais" }
+      }
+    },
+    {
+      city: "Aignan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US AIGNANAISE"],
+      clubDetails: {
+        "US AIGNANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-aignanaise" }
+      }
+    },
+    {
+      city: "Aubiet", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US AUBIETAINE USA"],
+      clubDetails: {
+        "US AUBIETAINE USA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-aubietaine-usa" }
+      }
+    },
+    {
+      city: "Duran", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US DURANNAISE"],
+      clubDetails: {
+        "US DURANNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-durannaise" }
+      }
+    },
+    {
+      city: "Lectoure", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US LECTOUROISE"],
+      clubDetails: {
+        "US LECTOUROISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-lectouroise" }
+      }
+    },
+    {
+      city: "Ju-Belloc", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["VAL D'ARROS ADOUR"],
+      clubDetails: {
+        "VAL D'ARROS ADOUR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/val-d-arros-adour" }
+      }
+    },
+    {
+      city: "Vic-Fezensac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["UA VIC FEZENSAC"],
+      clubDetails: {
+        "UA VIC FEZENSAC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ua-vic-fezensac" }
+      }
+    },
+    {
+      city: "Simorre", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["UNION SPORTIVE SIMORRAINE"],
+      clubDetails: {
+        "UNION SPORTIVE SIMORRAINE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/union-sportive-simorraine" }
+      }
+    },
+    {
+      city: "Lombez", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["LOMBEZ OLYMPIC FC"],
+      clubDetails: {
+        "LOMBEZ OLYMPIC FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/lombez-olympic-fc" }
+      }
+    },
+    {
+      city: "Noilhan", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["ECOLE DE FOOTBALL LLM DU SAVES"],
+      clubDetails: {
+        "ECOLE DE FOOTBALL LLM DU SAVES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/ecole-de-football-llm-du-saves" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
