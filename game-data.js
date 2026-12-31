@@ -2631,6 +2631,140 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Bergerac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["BERGERAC PERIGORD FC", "BERGERAC LA CATTE"],
+      clubDetails: {
+        "BERGERAC PERIGORD FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" },
+        "BERGERAC LA CATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Boulazac Isle Manoire", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["BOULAZAC ES"],
+      clubDetails: {
+        "BOULAZAC ES": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Champcevinel", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["CHAMPCEVINEL AS"],
+      clubDetails: {
+        "CHAMPCEVINEL AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Coulounieix-Chamiers", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["COULOUNIEIX CHAMIERS"],
+      clubDetails: {
+        "COULOUNIEIX CHAMIERS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Coursac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["COURSAC FOOT AS"],
+      clubDetails: {
+        "COURSAC FOOT AS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Excideuil", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["EXCIDEUIL ST MEDARD"],
+      clubDetails: {
+        "EXCIDEUIL ST MEDARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Faux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["FAUX FC"],
+      clubDetails: {
+        "FAUX FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Limeuil", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["LIMEUIL FC"],
+      clubDetails: {
+        "LIMEUIL FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Marsac-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["PERIGUEUX FOOT"],
+      clubDetails: {
+        "PERIGUEUX FOOT": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Montpon-Ménestérol", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["MONTPON MENESPLET FC"],
+      clubDetails: {
+        "MONTPON MENESPLET FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Mussidan", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["MUSSIDAN ST MEDARD"],
+      clubDetails: {
+        "MUSSIDAN ST MEDARD": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Nontron", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["NONTRON ST PARDOUX"],
+      clubDetails: {
+        "NONTRON ST PARDOUX": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Notre-Dame-de-Sanilhac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["SANILHACOIS SA"],
+      clubDetails: {
+        "SANILHACOIS SA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Prigonrieux", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["PRIGONRIEUX FC"],
+      clubDetails: {
+        "PRIGONRIEUX FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Ribérac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["RIBERACOIS CA"],
+      clubDetails: {
+        "RIBERACOIS CA": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Saint-Léon-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["GJ PERIGORD BLANC"],
+      clubDetails: {
+        "GJ PERIGORD BLANC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Sarlat-la-Canéda", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["SARLAT MARCILLAC FC"],
+      clubDetails: {
+        "SARLAT MARCILLAC FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Tocane-Saint-Apre", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["TOCANE ST APRE US"],
+      clubDetails: {
+        "TOCANE ST APRE US": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
+      city: "Trélissac", region: "Nouvelle-Aquitaine", country: "France", clubsPrecision: "city",
+      clubs: ["TRELISSAC APFC"],
+      clubDetails: {
+        "TRELISSAC APFC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · équipes engagées 2026-2027", source: "https://districtfoot24.fr/" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
