@@ -1,6 +1,147 @@
 window.FOOTBALL_GAME_DATA = {
   locations: [
     {
+      city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Ain Sud"],
+      clubDetails: {
+        "Ain Sud": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; club formateur structuré", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Ambérieu-en-Bugey", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Ambérieu FC"],
+      clubDetails: {
+        "Ambérieu FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Misérieux", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["AS Misérieux Trévoux"],
+      clubDetails: {
+        "AS Misérieux Trévoux": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Montréal-la-Cluse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["AS Montréal-la-Cluse"],
+      clubDetails: {
+        "AS Montréal-la-Cluse": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Belley", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["CS Belley"],
+      clubDetails: {
+        "CS Belley": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Bourg-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Bourg Sud"],
+      clubDetails: {
+        "Bourg Sud": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Viriat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["CS Viriat"],
+      clubDetails: {
+        "CS Viriat": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Châtillon-sur-Chalaronne", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Dombes Bresse FC"],
+      clubDetails: {
+        "Dombes Bresse FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Saint-Martin-du-Mont", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Entente Sportive Revermontoise"],
+      clubDetails: {
+        "Entente Sportive Revermontoise": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Thoissey", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Entente Val de Saône"],
+      clubDetails: {
+        "Entente Val de Saône": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Marboz", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["ESB Marboz"],
+      clubDetails: {
+        "ESB Marboz": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Espoir Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Feillens", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Essor Bresse Saône"],
+      clubDetails: {
+        "Essor Bresse Saône": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; section féminine labellisée", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Montrevel-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC Plaine Tonique"],
+      clubDetails: {
+        "FC Plaine Tonique": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Saint-Maurice-de-Gourdans", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC Saint-Maurice-de-Gourdans"],
+      clubDetails: {
+        "FC Saint-Maurice-de-Gourdans": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Saint-André-d'Huiriat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC Veyle Saône"],
+      clubDetails: {
+        "FC Veyle Saône": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Excellence Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Péronnas", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Football Bourg-en-Bresse Péronnas 01"],
+      clubDetails: {
+        "Football Bourg-en-Bresse Péronnas 01": { minAge: 6, maxAge: 18, youthCompetition: "U13 · équipe engagée au Critérium régional niveau A en 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Bellignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Oyonnax Plastics Vallée FC"],
+      clubDetails: {
+        "Oyonnax Plastics Vallée FC": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Replonges", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US Replonges"],
+      clubDetails: {
+        "US Replonges": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Valserhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["Valserhône Foot"],
+      clubDetails: {
+        "Valserhône Foot": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+      }
+    },
+    {
+      city: "Attignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["AS Attignat"],
+      clubDetails: {
+        "AS Attignat": { minAge: 6, maxAge: 18, youthCompetition: "U11 D1 · équipe engagée en première phase 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/06/Proposition-de-Niveaux-U11-26-27.pdf" }
+      }
+    },
+
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
