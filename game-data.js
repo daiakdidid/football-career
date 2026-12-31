@@ -412,14 +412,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Néris-les-Bains", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Néris"],
       clubDetails: {
-        "AS Néris": { minAge: 6, maxAge: 18, city: "Néris-les-Bains", officialName: "Association Sportive Nérisienne", districtGroup: "U13 D5", locationSource: "https://www.sportcorico.com/clubs/as-neris-3318/", locationSourceType: "fff-affiliated-club-directory", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=10" }
+        "AS Néris": { minAge: 6, maxAge: 18, city: "Néris-les-Bains", officialName: "AS Néris", districtGroup: "U13 D5", locationSource: "https://www.sportcorico.com/clubs/as-neris-3318/", locationSourceType: "fff-affiliated-club-directory", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=10" }
       }
     },
     {
       city: "Vallon-en-Sully", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US Vallon"],
       clubDetails: {
-        "US Vallon": { minAge: 6, maxAge: 18, city: "Vallon-en-Sully", officialName: "US Vallonnaise", districtGroup: "U13 D4", locationSource: "https://monpetitclub.fr/clubs/us-vallon-2816/", locationSourceType: "fff-affiliated-club-directory", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=9" }
+        "US Vallon": { minAge: 6, maxAge: 18, city: "Vallon-en-Sully", officialName: "US Vallon", districtGroup: "U13 D4", locationSource: "https://monpetitclub.fr/clubs/us-vallon-2816/", locationSourceType: "fff-affiliated-club-directory", youthCompetition: "U13 District Allier · équipe engagée en première phase 2026-2027", source: "https://allier.fff.fr/wp-content/uploads/sites/108/2026/08/POULES-SAISON-2026-2027-D5-JEUNES-ET-FEM.pdf#page=9" }
       }
     },
 
