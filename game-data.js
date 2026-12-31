@@ -1,7 +1,7 @@
 window.FOOTBALL_GAME_DATA = {
   locations: [
     {
-      city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Saint-Maurice-de-Beynost", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Miribel"],
       clubs: ["Ain Sud"],
       clubDetails: {
         "Ain Sud": { city: "Saint-Maurice-de-Beynost", locationSource: "https://www.sportcorico.com/clubs/ain-sud-f", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 listés par le District ; présence au Festival U13 du 28/11/2026 ; aucune preuve U15-U20 dans les pièces examinées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
@@ -78,14 +78,14 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Feillens", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Feillens", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Bâgé-Dommartin","Replonges","Manziat"],
       clubs: ["Essor Bresse Saône"],
       clubDetails: {
         "Essor Bresse Saône": { city: "Feillens", locationSource: "https://www.sportcorico.com/clubs/essor-bresse-saone", locationSourceType: "secondary-fff-derived", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf"}, youthContactGroups: ["U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U9/U11/U13 listés (aucun responsable U7 dans le document) ; présence au Festival U13 du 28/11/2026 ; équipe U17 engagée, premier forfait signalé le 12/12/2026.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
       }
     },
     {
-      city: "Montrevel-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Montrevel-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", secondaryCommunes: ["Marsonnas","Malafretaz","Jayat"],
       clubs: ["FC Plaine Tonique"],
       clubDetails: {
         "FC Plaine Tonique": { city: "Montrevel-en-Bresse", locationSource: "https://fcplainetonique.fr/mentions-legales/", locationSourceType: "club-official", minAge: 6, maxAge: 18, proposedCompetitionEvidence: { U13: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "Contacts U7/U9/U11/U13 listés par le District ; présence au Festival U13 du 28/11/2026 ; aucune preuve U15-U20 dans les pièces examinées.", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/11/Festival-U13-2eme-tour-du-28-novembre-2026.pdf" }
