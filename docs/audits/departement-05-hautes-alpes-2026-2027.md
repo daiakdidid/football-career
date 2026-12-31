@@ -22,7 +22,7 @@ La sélection combine trois types de sources, sans les confondre :
 | 3 | Alliance F. Champsaur Valgaudemar | Chabottes | Football à 11 ; seniors D1 et jeunes 2026-2027 |
 | 4 | AS Embrunaise | Embrun | Football à 11 ; jeunes 2026-2027 et seniors District |
 | 5 | Chorges Olympique | Chorges | Club de football associatif ; engagement 2026-2027 à confirmer |
-| 6 | L'avance FC | Chorges / La Bâtie-Neuve | Football à 11 ; club local et ententes de jeunes/seniors documentées |
+| 6 | L'avance FC | La Bâtie-Neuve (stade principal) et Chorges (second terrain) | Football à 11 ; club local et ententes de jeunes/seniors documentées |
 | 7 | FC la Saulce | La Saulce | Club de football associatif ; engagement indépendant 2026-2027 à confirmer |
 | 8 | Gap Foot 05 | Gap | Football à 11 ; équipes jeunes et seniors de niveau régional 2026-2027 |
 | 9 | St Crepin Eygliers Sp. | Eygliers | Football à 11 ; seniors District 3 en 2026-2027 |
@@ -75,14 +75,14 @@ La sélection combine trois types de sources, sans les confondre :
 - Les structures sans engagement 2026-2027 confirmé restent signalées comme « activité compétitive à confirmer » ; aucun niveau sportif, effectif ou âge d'accueil ne leur est attribué.
 - Académie Futsal 05 est un parcours futsal, pas un club de football à 11. Groupement Feminin des Alpes est un groupement féminin, pas une équipe masculine ou mixte.
 - Les ententes (Avance/Embrun, La Saulce/Avance, etc.) ne sont pas comptées comme des clubs indépendants supplémentaires.
-- Les 16 communes de référence sont présentes dans `city-directory.js`, rattachées à la région Provence-Alpes-Côte d'Azur et au département des Hautes-Alpes.
+- Les 17 communes de référence sont présentes dans `city-directory.js`, rattachées à la région Provence-Alpes-Côte d'Azur et au département des Hautes-Alpes.
 - Les transferts doivent respecter les distances réelles, l'âge, le niveau et la nature de la structure (football à 11, futsal, groupement féminin, loisir).
 
 ## Contrôles avant validation
 
 - [ ] 20 noms distincts, sans compter les ententes comme clubs supplémentaires.
 - [ ] Chaque structure possède une source de football et une commune de référence.
-- [ ] Les 16 communes figurent dans le répertoire des villes, rattachées aux Hautes-Alpes.
+- [ ] Les 17 communes figurent dans le répertoire des villes, rattachées aux Hautes-Alpes.
 - [ ] Les niveaux 2026-2027 ne sont attribués qu'aux clubs effectivement confirmés par les compétitions.
 - [ ] Les cinq structures sans engagement compétitif 2026-2027 confirmé restent explicitement signalées.
 - [ ] Futsal et groupement féminin sont correctement typés.
