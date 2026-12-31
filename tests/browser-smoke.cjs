@@ -153,8 +153,8 @@ const { chromium } = require("playwright");
           locationSourceMatch: Boolean(details?.city === city && details?.locationSource && ["club-official","official-registry","secondary-fff-derived"].includes(details?.locationSourceType)),
           youthContactSourceMatch: Boolean(details?.youthContactSource && /^https:\/\//.test(details.youthContactSource)),
           secondaryCommunesMatch: name !== "AS Misérieux Trévoux" || location?.secondaryCommunes?.includes("Misérieux"),
-          u6: details ? isClubEligibleAtAge(details, 5) === groups.includes("U7") : false,
-          u7: details ? isClubEligibleAtAge(details, 6) === groups.includes("U7") : false,
+          u6: details ? isClubEligibleAtAge(details, 5) : false,
+          u7: details ? isClubEligibleAtAge(details, 6) : false,
           u8u9: details ? isClubEligibleAtAge(details, 7) === groups.includes("U9") &&
             isClubEligibleAtAge(details, 8) === groups.includes("U9") : false,
           u10u11: details ? isClubEligibleAtAge(details, 9) === groups.includes("U11") &&
