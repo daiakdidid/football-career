@@ -5048,7 +5048,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://fcbeausoleil.com/"
         }
       ],
-      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "Montet Bornala Club de Nice", "AS des Moulins"],
+      clubs: ["Cavigal Nice Sports Football", "ASPTT Nice", "Gazelec Sports Nice", "Entente Saint-Sylvestre Nice Nord", "USONAC St Roch Vieux Nice", "Montet Bornala Club de Nice", "AS des Moulins", "Cercle Artistique Sportif des Eaux"],
       // Niveaux d'équipes recensés pour 2026-2027. Ils décrivent le club,
       // pas le niveau auquel un nouvel enfant sera automatiquement affecté.
       clubDetails: {
@@ -5074,10 +5074,14 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
         },
         "USONAC St Roch Vieux Nice": {
-          minAge: 11,
-          maxAge: 18,
-          youthCompetition: "U12/U13 District · équipes recensées en 2026-2027",
-          source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf"
+          officialName: "USONAC St Roch Vieux Nice",
+          districtGroup: "District de la Côte d'Azur 2026-2027",
+          locationSource: "https://sports.nice.fr/club/usonac-st-roch-vieux-nice/",
+          locationSourceType: "official-city-sports-directory",
+          currentActivitySource: "https://thefootdata.com/clubs/usonac-st-roch-vieux-nice?saison=2026",
+          minAge: 6,
+          youthCompetition: "Club actif affilié FFF 582699 ; équipes U13, U15 et U17 recensées en 2026-2027 ; le portail sportif municipal décrit une école de football de U7 à U19.",
+          source: "https://sports.nice.fr/club/usonac-st-roch-vieux-nice/"
         },
         "Montet Bornala Club de Nice": { officialName: "Montet Bornala Club de Nice", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/",
           minAge: 11, maxAge: 18, reputation: 26,
@@ -5090,8 +5094,13 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://monpetitclub.fr/clubs/as-des-moulins-123318/"
         },
         "Cercle Artistique Sportif des Eaux": {
+          officialName: "Cercle Artistique Sportif des Eaux",
+          districtGroup: "District de la Côte d'Azur 2026-2027",
+          locationSource: "https://www.nice.fr/uploads/media/default/0001/17/JOURNAL%20DES%20QUARTIERS%20RIMIEZ-GAIRAUT%2032.pdf#page=4",
+          locationSourceType: "official-city-publication",
+          currentActivitySource: "https://monpetitclub.fr/clubs/cerc-art-s-des-eaux-21325/",
           minAge: 11, reputation: 31,
-          youthCompetition: "U12 à U16 en 2026-2027 ; treize équipes dont des catégories féminines",
+          youthCompetition: "Association omnisports niçoise avec section football ; 13 équipes U12 à U16 en 2026-2027, dont des catégories féminines.",
           source: "https://monpetitclub.fr/clubs/cerc-art-s-des-eaux-21325/"
         }
       },
