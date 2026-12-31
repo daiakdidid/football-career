@@ -322,7 +322,7 @@ const { chromium } = require("playwright");
       granvilleReserve: getSeniorCompetitionLabel({ name:"US Granville 2", country:"France" }),
       tourlaville: getSeniorCompetitionLabel({ name:"AS Tourlaville", country:"France" })
     }));
-    if (normandyReserveDistinction.havreFirst !== "Niveau senior non référencé" ||
+    if (normandyReserveDistinction.havreFirst !== "Ligue 1" ||
         normandyReserveDistinction.havreReserve !== "Régional 1 Normandie" ||
         normandyReserveDistinction.rouenFirst !== "Ligue 3" ||
         normandyReserveDistinction.rouenReserve !== "Régional 1 Normandie" ||
