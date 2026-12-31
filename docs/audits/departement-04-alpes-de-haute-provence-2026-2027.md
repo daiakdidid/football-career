@@ -12,7 +12,7 @@ Le répertoire 2026-2027 de TheFootData distingue les clubs du District et leur 
 - les fiches explicitement marquées « last season » pour 2024-2025 ou plus ancien ;
 - les clubs de futsal seuls et les clubs du département 05.
 
-Cette sélection est croisée avec les publications du District des Alpes : composition des groupes jeunes 2026-2027, procès-verbal d'Assemblée générale et listes d'équipes éducatives. TheFootData est une source secondaire dérivée des données de compétition ; les publications du District restent les références institutionnelles pour les compétitions et les affiliations.
+Cette sélection est croisée avec les publications du District des Alpes : composition des groupes jeunes 2026-2027, procès-verbal d'Assemblée générale et listes d'équipes éducatives. TheFootData est une source secondaire dérivée des données de compétition ; les publications du District restent les références institutionnelles pour les compétitions et les affiliations. Les 20 communes sont les communes indiquées par le répertoire courant ; elles servent de points d'ancrage dans le jeu, pas nécessairement d'adresse du siège administratif.
 
 ## Les 20 clubs retenus
 
@@ -48,7 +48,7 @@ Cette sélection est croisée avec les publications du District des Alpes : comp
 - **FC Misonnais**, absent du répertoire courant des clubs du District, remplacé par **CO St Martinois St Martin Brom**.
 - Commune de référence de l'**AFC Sainte-Tulle Pierrevert** ajustée à Pierrevert, et celle du **FC Céreste Reillanne** à Saint-Michel-l'Observatoire, conformément au répertoire courant.
 
-Les groupements de jeunes restent des structures distinctes. Ils ne sont pas renommés en clubs seniors et ne sont pas fusionnés artificiellement avec les clubs qui peuvent leur être associés.
+Les trois groupements de jeunes restent des structures distinctes : le jeu conserve leur existence documentaire dans les fiches de parcours, sans les présenter comme des clubs seniors autonomes ni supposer un rattachement administratif non vérifié.
 
 ## Références principales
 
