@@ -1187,7 +1187,9 @@ function getClubMaximumAge(details = {}, defaultMaximum = 18) {
   // À 19 ans dans la simulation 2026-2027, le joueur relève de U20.
   const primaryEvidence = details.competitionEvidence || {};
   const secondaryEvidence = details.secondaryCompetitionEvidence || {};
-  return (primaryEvidence.U20 || secondaryEvidence.U20) ? Math.max(maximum, 19) : maximum;
+  if (primaryEvidence.U20 || secondaryEvidence.U20) return Math.max(maximum, 19);
+  if (primaryEvidence.U19 || secondaryEvidence.U19) return Math.max(maximum, 18);
+  return maximum;
 }
 
 window.getClubMaximumAge = getClubMaximumAge;
