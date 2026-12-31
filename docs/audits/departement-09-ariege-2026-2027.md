@@ -1,6 +1,7 @@
 # Département 09 — Ariège : audit du vivier de 20 clubs 2026-2027
 
-**État : intégré sur la branche d'audit ; non validé avant réussite des tests, fusion et contrôle du site publié.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR :** https://github.com/daiakdidid/football-career/pull/91 — commit de fusion `093db21cbfa3f782f49aa9720bccd5e229d7c6b7`.  
 **Périmètre :** 20 clubs distincts dans 20 communes de référence du département de l'Ariège (09).
 
 ## Méthode et niveau de preuve
@@ -78,8 +79,8 @@ Les catégories jeunes restent des informations documentaires et ne bloquent pas
 - [x] Les deux groupements de formation ne sont pas comptés comme clubs autonomes.
 - [x] Les 20 communes sont ajoutées au répertoire des villes françaises avec le département « Ariège ».
 - [x] Les catégories non documentées ne bloquent pas arbitrairement l'accès au vivier.
-- [ ] Tests navigateur sur la branche concluants.
-- [ ] Fusion dans `main`.
-- [ ] Déploiement GitHub Pages et test du site publié concluants.
+- [x] Test navigateur sur la branche concluant (Actions run 53007646442).
+- [x] Fusion dans `main`.
+- [x] Déploiement GitHub Pages réussi (Actions run 53007790880) et test du site publié réussi (Actions run 53007862237).
 
-**Statut final : audit en cours. Ne pas passer au département 10 avant validation complète.**
+**Statut final : validé.**
