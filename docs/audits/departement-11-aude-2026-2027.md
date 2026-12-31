@@ -83,10 +83,10 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - [x] Les deux groupements précédemment comptés comme clubs autonomes sont remplacés.
 - [x] Dénominations et communes recoupées avec les fiches de club.
 - [x] Sources de localisation et d'activité enregistrées dans les fiches.
-- [x] AS Bramaise est le seul club du vivier avec un minimum d'âge documenté (18 ans) ; aucune limite d'âge non vérifiée n'est appliquée.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 53010487779).
-- [x] Revue du diff et fusion dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
-- [x] Déploiement GitHub Pages réussi (Actions run 53010613475).
-- [x] Test navigateur du site réellement publié réussi (Actions run 53010660861).
+- [x] AS Bramaise ne présente que des équipes seniors D2/D3/D4 ; le minimum de 18 ans est justifié par la fiche de saison.
+- [ ] Test navigateur sur la branche du correctif d'âge réussi.
+- [x] Vivier initial fusionné dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
+- [ ] Correctif du seuil d'âge AS Bramaise fusionné.
+- [ ] Nouveau déploiement GitHub Pages et test navigateur du site publié après le correctif.
 
-**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : vivier de 20 clubs publié ; correctif d'âge d'AS Bramaise en attente de validation finale.****Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
