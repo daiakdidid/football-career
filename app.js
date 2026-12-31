@@ -2356,6 +2356,44 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
         {speaker:playerName,line:"Merci. Je préfère gagner ma place sur le terrain, pas avec les présentations."}
       ]});
     }
+
+    // Événements de saison : des scènes ancrées dans ce qui vient réellement de se passer.
+    if (decisionIndex === 0 && previous && (previous.appearances || 0) >= 6 && (previous.losses || 0) >= 5) {
+      scenes.push({id:"dialogue-difficult-run-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"On sort d'une série compliquée. Je ne veux pas entendre parler de malchance : dimanche, on a manqué de discipline sans ballon."},
+        {speaker:playerName,line:"Je l'ai vu aussi. Je peux commencer par mieux replacer le bloc et parler davantage sur le terrain."}
+      ]});
+    }
+    if (decisionIndex === 0 && previous && (previous.wins || 0) >= 8 && (previous.appearances || 0) >= 10) {
+      scenes.push({id:"dialogue-good-season-pressure-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Les résultats ont été bons, mais la saison prochaine, les adversaires vont nous préparer autrement. Il faudra être plus malin."},
+        {speaker:playerName,line:"Je ne veux pas qu'on se repose sur ce qu'on a fait. On doit encore progresser."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 14 && age <= 19 && previous && (previous.appearances || 0) >= 5 && (previous.starts || 0) <= 2) {
+      scenes.push({id:"dialogue-bench-frustration-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Je sais que tu n'as pas aimé ton rôle cette saison. Mais quand tu es entré, tu n'as pas toujours changé le rythme."},
+        {speaker:playerName,line:"C'est dur à entendre, mais je dois être prêt dès l'échauffement, pas seulement quand je commence."}
+      ]});
+    }
+    if (decisionIndex === 1 && age >= 13 && previous && (previous.assists || 0) >= 3) {
+      scenes.push({id:"dialogue-link-up-"+career.seasonNumber,lines:[
+        {speaker:"Coéquipier",line:"Tes dernières passes m'ont fait gagner du temps. Si tu lèves la tête plus tôt, je peux partir dans le dos."},
+        {speaker:playerName,line:"On essaie ça à l'entraînement. Je veux qu'on se comprenne sans devoir se parler à chaque action."}
+      ]});
+    }
+    if (decisionIndex === 1 && age >= 15 && age <= 20 && career.currentClub?.type === "professional" && previous && (previous.appearances || 0) < 8) {
+      scenes.push({id:"dialogue-pro-standard-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur adjoint",line:"Ici, le rythme ne baisse pas parce que tu es jeune. Chaque contrôle approximatif te met sous pression."},
+        {speaker:playerName,line:"Je le découvre. Je dois simplifier mes premières touches et jouer plus vite."}
+      ]});
+    }
+    if (decisionIndex === 0 && age >= 16 && previous && (previous.appearances || 0) >= 10 && (previous.yellowCards || 0) >= 4) {
+      scenes.push({id:"dialogue-discipline-"+career.seasonNumber,lines:[
+        {speaker:"Entraîneur",line:"Tu as souvent été averti cette saison. Ton agressivité est utile, mais plusieurs interventions étaient évitables."},
+        {speaker:playerName,line:"Je dois mieux choisir le moment d'aller au duel. Je ne veux pas laisser l'équipe à dix."}
+      ]});
+    }
     scenes.push(...shortScenes);
 
     const usedIds = new Set(career.dialogueHistory);
@@ -2364,9 +2402,13 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
       career.dialogueHistory = [];
       candidates = scenes;
     }
+    // Les scènes prioritaires restent possibles, sans monopoliser les dialogues.
     const priorityScenes = candidates.filter(scene => scene.priority);
-    if (priorityScenes.length) candidates = priorityScenes;
-    const selected = randomItem(candidates);
+    const ordinaryScenes = candidates.filter(scene => !scene.priority);
+    const pool = priorityScenes.length && ordinaryScenes.length && Math.random() < 0.6
+      ? priorityScenes
+      : (ordinaryScenes.length ? ordinaryScenes : priorityScenes);
+    const selected = randomItem(pool.length ? pool : candidates);
     career.dialogueScenes[sceneKey] = selected.lines;
     career.dialogueHistory.push(selected.id);
     if (career.dialogueHistory.length > 30) career.dialogueHistory = career.dialogueHistory.slice(-30);
