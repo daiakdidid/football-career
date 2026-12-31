@@ -1,8 +1,9 @@
 # Département 08 — Ardennes : audit du vivier de 20 clubs 2026-2027
 
 **État : validé, fusionné et publié le 31 décembre 2026.**  
-**Fusion :** commit `7011214637c3cb0310dee1ca3cb57a8f5e977934` · PR [#85](https://github.com/daiakdidid/football-career/pull/85).  
-**Contrôles réussis :** Chromium sur la branche (run [53006581988](https://github.com/daiakdidid/football-career/actions/runs/53006581988)), Chromium sur `main` (run [53006717086](https://github.com/daiakdidid/football-career/actions/runs/53006717086)), déploiement Pages (run [53006717079](https://github.com/daiakdidid/football-career/actions/runs/53006717079)) et test du site public (run [53006760333](https://github.com/daiakdidid/football-career/actions/runs/53006760333)).  
+**Base initiale :** PR [#85](https://github.com/daiakdidid/football-career/pull/85).  
+**Consolidation finale :** commit `bf9854d0a8e7555f0771df9f27bfb68a54ffe727` · PR [#89](https://github.com/daiakdidid/football-career/pull/89).  
+**Contrôles finaux réussis :** Chromium sur la branche (run [53007121101](https://github.com/daiakdidid/football-career/actions/runs/53007121101)), Chromium sur `main` (run [53007255617](https://github.com/daiakdidid/football-career/actions/runs/53007255617)), déploiement Pages (run [53007255624](https://github.com/daiakdidid/football-career/actions/runs/53007255624)) et test du site public (run [53007327407](https://github.com/daiakdidid/football-career/actions/runs/53007327407)).  
 **Périmètre :** 20 clubs distincts dans 20 communes de référence du département des Ardennes (08).
 
 ## Méthode et niveau de preuve
