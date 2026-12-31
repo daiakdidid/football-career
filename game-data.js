@@ -4414,11 +4414,37 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Bourg-Achard", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Bourg-Achard", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["FC DU ROUMOIS NORD"],
       clubDetails: {
-        "FC DU ROUMOIS NORD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-du-roumois-nord" }
-      }
+          "FC DU ROUMOIS NORD": {
+            "officialName": "F. C. Du Roumois Nord",
+            "city": "Bourg-Achard",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 3.",
+            "seniorCompetition": "D3",
+            "affiliationNumber": "553136",
+            "locationSource": "https://thefootdata.com/en/clubs/f-c-du-roumois-nord",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/f-c-du-roumois-nord",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/f-c-du-roumois-nord",
+            "source": "https://thefootdata.com/en/clubs/f-c-du-roumois-nord",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
     },
     {
       city: "Évreux", region: "Normandie", country: "France", clubsPrecision: "city",
@@ -4463,18 +4489,71 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Louviers", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Louviers", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["FC SEINE-EURE"],
       clubDetails: {
-        "FC SEINE-EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-seine-eure" }
-      }
+          "FC SEINE-EURE": {
+            "officialName": "F. C. Seine-Eure",
+            "city": "Louviers",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 2.",
+            "seniorCompetition": "R3 / D2",
+            "affiliationNumber": "580532",
+            "locationSource": "https://thefootdata.com/en/clubs/f-c-seine-eure",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/f-c-seine-eure",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/f-c-seine-eure",
+            "source": "https://thefootdata.com/en/clubs/f-c-seine-eure"
+          }
+        }
     },
     {
-      city: "Ménilles", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Ménilles", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["PACY MENILLES RC"],
       clubDetails: {
-        "PACY MENILLES RC": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/pacy-menilles-racing-club" }
-      }
+          "PACY MENILLES RC": {
+            "officialName": "Pacy Menilles Racing Club",
+            "city": "Ménilles",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 2 ; équipe 4 Départemental 3.",
+            "seniorCompetition": "R1 / R2 / D3",
+            "affiliationNumber": "563925",
+            "locationSource": "https://thefootdata.com/en/clubs/pacy-menilles-racing-club",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/pacy-menilles-racing-club",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/8/",
+              "https://normandie.fff.fr/simple/page/13/",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/c6abda51f284b666a3fc01968149cab2.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/pacy-menilles-racing-club",
+            "source": "https://thefootdata.com/en/clubs/pacy-menilles-racing-club",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/c6abda51f284b666a3fc01968149cab2.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
     },
     {
       city: "Nonancourt", region: "Normandie", country: "France", clubsPrecision: "city",
@@ -4491,11 +4570,38 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Pont-Audemer", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Pont-Audemer", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["CA PONT-AUDEMER"],
       clubDetails: {
-        "CA PONT-AUDEMER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/cerc-a-pont-audemer" }
-      }
+          "CA PONT-AUDEMER": {
+            "officialName": "Cerc. A. Pont-Audemer",
+            "city": "Pont-Audemer",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 3 ; équipe 2 Départemental 3.",
+            "seniorCompetition": "R3 / D3",
+            "affiliationNumber": "500244",
+            "locationSource": "https://thefootdata.com/en/clubs/cerc-a-pont-audemer",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/cerc-a-pont-audemer",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/cerc-a-pont-audemer",
+            "source": "https://thefootdata.com/en/clubs/cerc-a-pont-audemer",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
     },
     {
       city: "Rugles", region: "Normandie", country: "France", clubsPrecision: "city",
@@ -4512,11 +4618,38 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Val-de-Reuil", region: "Normandie", country: "France", clubsPrecision: "city",
+      city: "Val-de-Reuil", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
       clubs: ["FC VAL DE REUIL"],
       clubDetails: {
-        "FC VAL DE REUIL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-val-de-reuil" }
-      }
+          "FC VAL DE REUIL": {
+            "officialName": "F. C. Val De Reuil",
+            "city": "Val-de-Reuil",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipe 2 Départemental 1.",
+            "seniorCompetition": "R2 / D1",
+            "affiliationNumber": "515201",
+            "locationSource": "https://thefootdata.com/en/clubs/f-c-val-de-reuil",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/f-c-val-de-reuil",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/f-c-val-de-reuil",
+            "source": "https://thefootdata.com/en/clubs/f-c-val-de-reuil",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
     },
     {
       city: "Vexin-sur-Epte", region: "Normandie", country: "France", clubsPrecision: "city",
@@ -5958,6 +6091,482 @@ window.FOOTBALL_GAME_DATA = {
             ],
             "clubProfileSource": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste",
             "source": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste"
+          }
+        }
+    }
+,
+    {
+      city: "Évreux", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["EVREUX FC 27"],
+      clubDetails: {
+          "EVREUX FC 27": {
+            "officialName": "Evreux Football Club 27",
+            "city": "Évreux",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 3.",
+            "seniorCompetition": "R1 / R3",
+            "affiliationNumber": "554350",
+            "locationSource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/8/",
+              "https://normandie.fff.fr/simple/page/13/"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/evreux-football-club-27",
+            "source": "https://thefootdata.com/en/clubs/evreux-football-club-27"
+          }
+        }
+    },
+    {
+      city: "Vernon", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["SPN VERNON"],
+      clubDetails: {
+          "SPN VERNON": {
+            "officialName": "St. De Porte Normande Vernon",
+            "city": "Vernon",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipe 2 Départemental 2 ; équipe 3 Départemental 4.",
+            "seniorCompetition": "R2 / D2 / D4",
+            "affiliationNumber": "500362",
+            "locationSource": "https://thefootdata.com/en/clubs/st-de-porte-normande-vernon",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/st-de-porte-normande-vernon",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/st-de-porte-normande-vernon",
+            "source": "https://thefootdata.com/en/clubs/st-de-porte-normande-vernon"
+          }
+        }
+    },
+    {
+      city: "Gisors", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FC GISORS VEXIN NORMAND 27"],
+      clubDetails: {
+          "FC GISORS VEXIN NORMAND 27": {
+            "officialName": "F. C. Gisors Vexin Normand 27",
+            "city": "Gisors",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipe 2 Régional 3 ; équipe 3 Départemental 2 ; équipe 4 Départemental 4.",
+            "seniorCompetition": "R2 / R3 / D2 / D4",
+            "affiliationNumber": "580568",
+            "locationSource": "https://thefootdata.com/en/clubs/f-c-gisors-vexin-normand-27",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/f-c-gisors-vexin-normand-27",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/f-c-gisors-vexin-normand-27",
+            "source": "https://thefootdata.com/en/clubs/f-c-gisors-vexin-normand-27"
+          }
+        }
+    },
+    {
+      city: "Serquigny", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FC SERQUIGNY NASSANDRES"],
+      clubDetails: {
+          "FC SERQUIGNY NASSANDRES": {
+            "officialName": "F.C. Serquigny Nassandres",
+            "city": "Serquigny",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Régional 3 ; équipe 4 Départemental 3.",
+            "seniorCompetition": "R1 / R3 / D3",
+            "affiliationNumber": "550888",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-serquigny-nassandres",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-serquigny-nassandres",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-serquigny-nassandres",
+            "source": "https://thefootdata.com/en/clubs/fc-serquigny-nassandres",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
+    },
+    {
+      city: "Thiberville", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["SC THIBERVILLE"],
+      clubDetails: {
+          "SC THIBERVILLE": {
+            "officialName": "S.C. Thiberville",
+            "city": "Thiberville",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 3.",
+            "seniorCompetition": "D1 / D3",
+            "affiliationNumber": "501413",
+            "locationSource": "https://thefootdata.com/en/clubs/sc-thiberville",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/sc-thiberville",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/sc-thiberville",
+            "source": "https://thefootdata.com/en/clubs/sc-thiberville"
+          }
+        }
+    },
+    {
+      city: "Saint-Marcel", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["ST MARCEL F."],
+      clubDetails: {
+          "ST MARCEL F.": {
+            "officialName": "St Marcel F.",
+            "city": "Saint-Marcel",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 1 ; équipe 2 Départemental 1 ; équipe 3 Départemental 3.",
+            "seniorCompetition": "R1 / D1 / D3",
+            "affiliationNumber": "521578",
+            "locationSource": "https://thefootdata.com/en/clubs/st-marcel-f",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/st-marcel-f",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/8/",
+              "https://normandie.fff.fr/simple/page/13/",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/st-marcel-f",
+            "source": "https://thefootdata.com/en/clubs/st-marcel-f",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
+    },
+    {
+      city: "Conches-en-Ouche", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["US CONCHOISE"],
+      clubDetails: {
+          "US CONCHOISE": {
+            "officialName": "U.S. Conchoise",
+            "city": "Conches-en-Ouche",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Régional 2 ; équipe 2 Départemental 1.",
+            "seniorCompetition": "R2 / D1",
+            "affiliationNumber": "513378",
+            "locationSource": "https://thefootdata.com/en/clubs/us-conchoise",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/us-conchoise",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/simple/page/13/"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/us-conchoise",
+            "source": "https://thefootdata.com/en/clubs/us-conchoise"
+          }
+        }
+    },
+    {
+      city: "Le Neubourg", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FC DU PAYS DU NEUBOURG"],
+      clubDetails: {
+          "FC DU PAYS DU NEUBOURG": {
+            "officialName": "Football Club Du Pays Du Neubourg",
+            "city": "Le Neubourg",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 2.",
+            "seniorCompetition": "D1 / D2",
+            "affiliationNumber": "560149",
+            "locationSource": "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg",
+            "source": "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg"
+          }
+        }
+    },
+    {
+      city: "Montfort-sur-Risle", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FC VAL DE RISLE"],
+      clubDetails: {
+          "FC VAL DE RISLE": {
+            "officialName": "F.C. Val De Risle",
+            "city": "Montfort-sur-Risle",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 3 ; équipe 3 Départemental 4.",
+            "seniorCompetition": "D1 / D3 / D4",
+            "affiliationNumber": "549396",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-val-de-risle",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-val-de-risle",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-val-de-risle",
+            "source": "https://thefootdata.com/en/clubs/fc-val-de-risle",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
+    },
+    {
+      city: "Rugles", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["US RUGLES LYRE"],
+      clubDetails: {
+          "US RUGLES LYRE": {
+            "officialName": "U. S. Rugles Lyre",
+            "city": "Rugles",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D1 / D4",
+            "affiliationNumber": "582628",
+            "locationSource": "https://thefootdata.com/en/clubs/u-s-rugles-lyre",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/u-s-rugles-lyre",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/u-s-rugles-lyre",
+            "source": "https://thefootdata.com/en/clubs/u-s-rugles-lyre"
+          }
+        }
+    },
+    {
+      city: "Clef-Vallée-d'Eure", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["LA CROIX VALLEE EURE F."],
+      clubDetails: {
+          "LA CROIX VALLEE EURE F.": {
+            "officialName": "La Croix Vallee Eure F.",
+            "city": "Clef-Vallée-d'Eure",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 1 ; équipe 2 Départemental 3.",
+            "seniorCompetition": "D1 / D3",
+            "affiliationNumber": "501726",
+            "locationSource": "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f",
+            "source": "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f",
+            "officialLocationSource": "https://www.insee.fr/fr/metadonnees/geographie/commune/27191-clef-vallee-deure",
+            "officialLocationSourceType": "official-INSEE",
+            "municipalitySource": "https://www.clefvalleedeure.fr/",
+            "locationCorrection": "Le profil secondaire affiche « La Croix St Leufroy », nom du village historique. Depuis le 1er janvier 2016, le siège de mairie est dans la commune nouvelle Clef-Vallée-d'Eure (INSEE 27191) ; l'adresse communale est à La Croix-Saint-Leufroy."
+          }
+        }
+    },
+    {
+      city: "Le Val d'Hazey", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FC EURE MADRIE SEINE"],
+      clubDetails: {
+          "FC EURE MADRIE SEINE": {
+            "officialName": "F.C. Eure Madrie Seine",
+            "city": "Le Val d'Hazey",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2.",
+            "seniorCompetition": "D2",
+            "affiliationNumber": "552519",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine",
+            "source": "https://thefootdata.com/en/clubs/fc-eure-madrie-seine"
+          }
+        }
+    },
+    {
+      city: "Ézy-sur-Eure", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FC EZY S/EURE"],
+      clubDetails: {
+          "FC EZY S/EURE": {
+            "officialName": "F.C. Ezy S/eure",
+            "city": "Ézy-sur-Eure",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "549775",
+            "locationSource": "https://thefootdata.com/en/clubs/fc-ezy-s-eure",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/fc-ezy-s-eure",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf",
+              "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/fc-ezy-s-eure",
+            "source": "https://thefootdata.com/en/clubs/fc-ezy-s-eure",
+            "officialSpecificDivisionSource": "https://normandie.fff.fr/wp-content/uploads/sites/17/bsk-pdf-manager/3a5edaae2a32f1761af9d87a54cd97c5.pdf",
+            "officialSpecificDivisionSourceType": "official-partial-confirmation"
+          }
+        }
+    },
+    {
+      city: "Cormeilles", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["US CORMEILLES-LIEUREY"],
+      clubDetails: {
+          "US CORMEILLES-LIEUREY": {
+            "officialName": "U.S. Cormeilles - Lieurey",
+            "city": "Cormeilles",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 3.",
+            "seniorCompetition": "D2 / D3",
+            "affiliationNumber": "550717",
+            "locationSource": "https://thefootdata.com/en/clubs/us-cormeilles-lieurey",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/us-cormeilles-lieurey",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/us-cormeilles-lieurey",
+            "source": "https://thefootdata.com/en/clubs/us-cormeilles-lieurey"
+          }
+        }
+    },
+    {
+      city: "Éturqueraye", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["AS ROUTOT"],
+      clubDetails: {
+          "AS ROUTOT": {
+            "officialName": "Am. S. Routot",
+            "city": "Éturqueraye",
+            "departmentNumber": "27",
+            "districtGroup": "District de l'Eure",
+            "league": "Ligue de Football de Normandie",
+            "clubType": "11-a-side",
+            "activity2026_27": "Équipe 1 Départemental 2 ; équipe 2 Départemental 4.",
+            "seniorCompetition": "D2 / D4",
+            "affiliationNumber": "501565",
+            "locationSource": "https://thefootdata.com/en/clubs/am-s-routot",
+            "locationSourceType": "secondary",
+            "currentActivitySource": "https://thefootdata.com/en/clubs/am-s-routot",
+            "currentActivitySourceType": "secondary",
+            "officialDistrictCompetitionPortal": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSource": "https://eure.fff.fr/competitions/",
+            "officialCompetitionSourceType": "official-framework",
+            "officialCompetitionSources": [
+              "https://eure.fff.fr/competitions/",
+              "https://eure.fff.fr/wp-content/uploads/sites/86/bsk-pdf-manager/b1f1afac2bb384ca44850356e7826a34.pdf"
+            ],
+            "clubProfileSource": "https://thefootdata.com/en/clubs/am-s-routot",
+            "source": "https://thefootdata.com/en/clubs/am-s-routot",
+            "locationNote": "La commune de référence retenue est Éturqueraye, lieu indiqué sur la fiche du club, et non Routot."
           }
         }
     }
