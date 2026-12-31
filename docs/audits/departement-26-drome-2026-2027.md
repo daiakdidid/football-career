@@ -11,7 +11,7 @@ La sélection est fondée sur les groupes seniors masculins D1, D2 et D3 du Dist
 Sources officielles :
 - District Drôme-Ardèche, [composition des poules seniors garçons D1 à D3, saison 2026-2027](https://drome-ardeche.fff.fr/simple/championnat-seniors-g-poules-2026-2027/).
 - District Drôme-Ardèche, [engagements équipes seniors 2026-2027](https://drome-ardeche.fff.fr/simple/engagements-equipes-saison-2026-2027/).
-- Ligue Auvergne-Rhône-Alpes, [composition des poules régionales 2026-2027](https://laurafoot.fff.fr/simple/composition-des-poules-saison-2026-2027/).
+- Ligue Auvergne-Rhône-Alpes, [composition des poules régionales 2026-2027](https://laurafoot.fff.fr/simple/composition-des-poules-saison-2026-2027/). Cette source recoupe notamment les équipes premières de l'Am.S. Donatienne et du Football Club Montelimar en R3.
 
 Référentiels secondaires :
 - TheFootData, [District Drôme-Ardèche : 171 clubs recensés, 154 engagés cette saison ou la précédente](https://thefootdata.com/en/districts/drome-ardeche).
@@ -27,7 +27,7 @@ Référentiels secondaires :
 | 4 | AS VEORE MONTOISON | Étoile-sur-Rhône | Départemental 1 | [Fiche TheFootData](https://thefootdata.com/en/clubs/a-s-veore-montoison) |
 | 5 | FC CHABEUILLOIS | Chabeuil | Départemental 1 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-chabeuillois) |
 | 6 | FC PEAGEOIS | Bourg-de-Péage | Départemental 1 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-peageois) |
-| 7 | AM.S. DONATIENNE | Saint-Donat-sur-l'Herbasse | Régional 3 / Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/ams-donatienne) |
+| 7 | AM.S. DONATIENNE | Saint-Donat-sur-l'Herbasse | R3 (équipe 1) / D2 (équipe 2) | [Fiche TheFootData](https://thefootdata.com/en/clubs/ams-donatienne) |
 | 8 | C.Om. CHATEAUNEVOIS | Châteauneuf-sur-Isère | Départemental 2 / Départemental 4 | [Fiche TheFootData](https://thefootdata.com/en/clubs/com-chateaunevois) |
 | 9 | FC DU CHATELET | Andancette | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-du-chatelet) |
 | 10 | FC HAUTERIVE US GRAND SERRE | Hauterives | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre) |
@@ -36,9 +36,9 @@ Référentiels secondaires :
 | 13 | VALLIS AUREA FOOT | Anneyron | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/vallis-aurea-foot) |
 | 14 | ENTENTE SPORTIVE BEAUMONTELEGER | Beaumont-lès-Valence | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/entente-sportive-beaumonteleger) |
 | 15 | ET.S. MALISSARDOISE | Malissard | Départemental 2 / Départemental 4 | [Fiche TheFootData](https://thefootdata.com/en/clubs/ets-malissardoise) |
-| 16 | FC BOURG LES VALENCE | Bourg-lès-Valence | Départemental 2 / Départemental 3 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-bourg-les-valence) |
+| 16 | FC BOURG LES VALENCE | Bourg-lès-Valence | Départemental 2 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-bourg-les-valence) |
 | 17 | FC SAUZET | Sauzet | Départemental 3 | [Fiche TheFootData](https://thefootdata.com/en/clubs/fc-sauzet) |
-| 18 | FOOTBALL CLUB MONTELIMAR | Montélimar | Départemental 3 | [Fiche TheFootData](https://thefootdata.com/en/clubs/football-club-montelimar) |
+| 18 | FOOTBALL CLUB MONTELIMAR | Montélimar | R3 (équipe 1) / D3 (équipe 2) / D4 (équipe 3) | [Fiche TheFootData](https://thefootdata.com/en/clubs/football-club-montelimar) |
 | 19 | JS LIVRONNAISE | Livron-sur-Drôme | Départemental 3 / Départemental 4 | [Fiche TheFootData](https://thefootdata.com/en/clubs/j-s-livronnaise) |
 | 20 | US DROME-PROVENCE | Grignan | Départemental 3 / Départemental 5 | [Fiche TheFootData](https://thefootdata.com/en/clubs/us-drome-provence) |
 
