@@ -3420,7 +3420,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Hautes-Alpes",
       "country": "France"
     },
- ],
+  ],
   "Angleterre": [
     {
       "city": "Abbey Wood",
