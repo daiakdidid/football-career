@@ -4003,7 +4003,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/en/clubs/fc-chabeuillois"
           }
         }
-    }
+    },
     {
       city: "Chatuzange-le-Goubet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC GOUBETOIS"],
@@ -4039,7 +4039,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/clubs/entente-crest-aouste"
           }
         }
-    }
+    },
     {
       city: "Donzère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["C.O. DONZEROIS"],
@@ -4076,7 +4076,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/en/clubs/a-s-veore-montoison"
           }
         }
-    }
+    },
     {
       city: "Grignan", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["US DROME-PROVENCE"],
@@ -4113,7 +4113,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre"
           }
         }
-    }
+    },
     {
       city: "Livron-sur-Drôme", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["JS LIVRONNAISE"],
@@ -4176,7 +4176,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/clubs/u-montilienne-s"
           }
         }
-    }
+    },
     {
       city: "Montélier", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["US MONTELIER"],
@@ -4205,7 +4205,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/en/clubs/us-montelier"
           }
         }
-    }
+    },
     {
       city: "Montmeyran", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["US MONTMEYRAN"],
@@ -4236,7 +4236,7 @@ window.FOOTBALL_GAME_DATA = {
             "activityVerificationNote": "La fiche secondaire affiche « Status P », mais documente une équipe en Départemental 5 poule E, 24 matches et des feuilles de résultats en 2026-2027. L'activité senior est donc retenue avec réserve sur ce libellé de statut."
           }
         }
-    }
+    },
     {
       city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["ATOM'SPORTS FOOTBALL PIERRELATTE"],
@@ -4266,7 +4266,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/clubs/atomsports-football-pierrelatte"
           }
         }
-    }
+    },
     {
       city: "Portes-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["FC PORTOIS"],
@@ -4303,7 +4303,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/clubs/perseverante-s-romanaise"
           }
         }
-    }
+    },
     {
       city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["FC SAUZET"],
@@ -4332,7 +4332,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/clubs/fc-sauzet"
           }
         }
-    }
+    },
     {
       city: "Valence", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "26", clubsPrecision: "city",
       clubs: ["O. DE VALENCE","AS PORTUGAISE VALENCE"],
@@ -4384,7 +4384,7 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/en/clubs/as-portugaise-valence"
           }
         }
-    }
+    },
     {
       city: "Aviron", region: "Normandie", country: "France", clubsPrecision: "city",
       clubs: ["FC PLATEAU NORD AVIRON"],
