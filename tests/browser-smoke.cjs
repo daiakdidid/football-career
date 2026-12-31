@@ -823,6 +823,9 @@ const { chromium } = require("playwright");
           /groupement|grpt|entente/i.test(club.name)
         ).map(club => club.name),
         cityDirectoryAveyronCount: aveyronCityDirectory.length,
+        unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
+        espalionGroupmentDocumented: String(clubs.find(club => club.name === "US Espalionnaise")?.details.youthCompetition || "").includes("Espalion/Bozouls"),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -839,6 +842,9 @@ const { chromium } = require("playwright");
         aveyronTwentyClubCoverage.missingEvidence.length ||
         aveyronTwentyClubCoverage.excludedGroupements.length ||
         aveyronTwentyClubCoverage.cityDirectoryAveyronCount !== 20 ||
+        aveyronTwentyClubCoverage.unsupportedAgeGates.length ||
+        aveyronTwentyClubCoverage.unsupportedMaximumAge.length ||
+        !aveyronTwentyClubCoverage.espalionGroupmentDocumented ||
         aveyronTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aveyron doit proposer 20 clubs autonomes distincts dans 20 communes, avec sources et implantations correctes : " + JSON.stringify(aveyronTwentyClubCoverage));
     }
