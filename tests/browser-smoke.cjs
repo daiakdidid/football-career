@@ -625,8 +625,8 @@ const { chromium } = require("playwright");
 
 
     const aubeTwentyClubCoverage = await page.evaluate(() => {
-      const expectedNames = ["ESTAC","Sainte Savine Football","AS Payns","FC Nogentais","Bar-sur-Aube FC","Barrissoyes Champagne","Rosières OM","JS Saint-Julien FC","FC Saint-Méziéry","Étoile de Lusigny","Académie Sportive de Pont Sainte Marie","Ervy FC","RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney","Torvilliers Athletic Club","Vaudes Animation / JSV","Essor SC du Melda","FC Traînel"];
-      const expectedCities = ["Troyes","Verrières","Payns","Nogent-sur-Seine","Bar-sur-Aube","Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Saint-Parres-les-Vaudes","Saint-Lyé","Traînel"];
+      const expectedNames = ["ESTAC","Sainte Savine Football","AS Payns","FC Nogentais","Bar-sur-Aube FC","Riviere de Corps FC","Rosières OM","JS Saint-Julien FC","FC Saint-Méziéry","Étoile de Lusigny","Académie Sportive de Pont Sainte Marie","Ervy FC","RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney","Torvilliers Athletic Club","JS Vaudoise","Essor SC du Melda","FC Traînel"];
+      const expectedCities = ["Troyes","Verrières","Payns","Nogent-sur-Seine","Bar-sur-Aube","La Rivière-de-Corps","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Saint-Parres-les-Vaudes","Saint-Lyé","Traînel"];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
       const aubeDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aube");
@@ -659,10 +659,11 @@ const { chromium } = require("playwright");
           !club.details.source
         ).map(club => club.name),
         missingCityDirectory,
+        unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
         cityDirectoryAubeCount: aubeDirectoryEntries.length,
         uniqueCityDirectoryAube,
         excludedOutOfDepartmentClub: clubs.some(club => club.name === "Romilly Champagne FC"),
-        creneYPathway: clubs.find(club => club.name === "FC Creney")?.details.youthPathway || "",
+        creneYPathwayVerified: Boolean(clubs.find(club => club.name === "FC Creney")?.details?.youthPathway?.includes("PSM/Creney")),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -678,10 +679,11 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.wrongCity.length ||
         aubeTwentyClubCoverage.missingEvidence.length ||
         aubeTwentyClubCoverage.missingCityDirectory.length ||
+        aubeTwentyClubCoverage.unsupportedAgeGates.length ||
         aubeTwentyClubCoverage.cityDirectoryAubeCount !== 20 ||
         aubeTwentyClubCoverage.uniqueCityDirectoryAube !== 20 ||
         aubeTwentyClubCoverage.excludedOutOfDepartmentClub ||
-        !aubeTwentyClubCoverage.creneYPathway.includes("PSM/Creney") ||
+        !aubeTwentyClubCoverage.creneYPathwayVerified ||
         aubeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aube doit proposer 20 clubs distincts dans 20 communes du département 10, avec sources et implantations correctes : " + JSON.stringify(aubeTwentyClubCoverage));
     }
