@@ -1,43 +1,67 @@
 # Département 04 — Alpes-de-Haute-Provence : audit du vivier de 20 clubs 2026-2027
 
 **État : intégré sur la branche d'audit ; validation finale en attente des tests, de la revue et du déploiement.**  
-**Périmètre :** 20 clubs actifs du département 04, référencés dans `game-data.js`.
+**Périmètre :** 20 clubs réels du département 04, référencés dans `game-data.js` ; 19 disposent d'un relevé d'équipe 2026-2027, et le dernier relevé détaillé d'AS Saint-André est 2025-2026.
 
 ## Méthode de sélection
 
 Le District des Alpes couvre les Alpes-de-Haute-Provence (04) et les Hautes-Alpes (05). Il ne faut donc pas prendre les 43 clubs du District pour 43 clubs du département 04.
 
-Le répertoire 2026-2027 de TheFootData distingue les clubs du District et leur commune, avec une indication lorsqu'un club n'a engagé des équipes que lors d'une saison antérieure. Le vivier retient **20 clubs du département 04 présents comme actifs dans ce répertoire**, en excluant :
+Le répertoire du District des Alpes de TheFootData distingue les clubs du District et leur commune. Il indique 43 clubs pour le District (04 et 05), dont 40 avec une participation cette saison ou la précédente, et signale les fiches plus anciennes. Le vivier retient **20 clubs du département 04 avec une activité récente**, en excluant :
 - les groupements de jeunes utilisés auparavant comme s'il s'agissait de clubs seniors autonomes ;
 - les fiches explicitement marquées « last season » pour 2024-2025 ou plus ancien ;
 - les clubs de futsal seuls et les clubs du département 05.
 
-Cette sélection est croisée avec les publications du District des Alpes : composition des groupes jeunes 2026-2027, procès-verbal d'Assemblée générale et listes d'équipes éducatives. TheFootData est une source secondaire dérivée des données de compétition ; les publications du District restent les références institutionnelles pour les compétitions et les affiliations. Les 20 communes sont les communes indiquées par le répertoire courant ; elles servent de points d'ancrage dans le jeu, pas nécessairement d'adresse du siège administratif.
+Cette sélection est croisée avec les publications du District des Alpes : composition des groupes jeunes 2026-2027 et procès-verbal d'Assemblée générale. TheFootData est une source secondaire dérivée des données de compétition ; les publications du District restent les références institutionnelles pour les compétitions et les affiliations. Les 20 communes sont les communes indiquées par les fiches individuelles ; elles servent de points d'ancrage dans le jeu, pas nécessairement d'adresse du siège administratif.
 
 ## Les 20 clubs retenus
 
-| # | Nom affiché dans le jeu | Dénomination de référence | Commune de référence |
-|---:|---|---|---|
-| 1 | CA Digne 04 | C.A. Digne 04 F. | Digne-les-Bains |
-| 2 | EP Manosque | Ent. Provençale de Manosque | Manosque |
-| 3 | US Moyenne Durance | Union Sportive Moyenne Durance | Château-Arnoux-Saint-Auban |
-| 4 | FC Sisteron | FC de Sisteron | Sisteron |
-| 5 | AS Forcalquier | AS Forcalquier | Forcalquier |
-| 6 | AFC Sainte-Tulle Pierrevert | Am. F.C. Sainte Tulle Pierrevert | Pierrevert |
-| 7 | US VIVO 04 | U.S. Vivo 04 | Villeneuve |
-| 8 | Association SCR Riezois | Association SCR Riezois | Riez |
-| 9 | AS Saint-André Alpes Castellane | A.S. St Andre Alpes Castellane | Saint-André-les-Alpes |
-| 10 | Barcelonnette FC | Barcelonnette F.C. | Barcelonnette |
-| 11 | FC Volonnais | F.C. Volonnais | Volonne |
-| 12 | FC Malijai | F.C. Malijai | Malijai |
-| 13 | Oraison Sport | Oraison Sp. | Oraison |
-| 14 | Alliance Sportive Valensole Gréoux | Alliance S. Valensole Greoux | Gréoux-les-Bains |
-| 15 | US Aiglun F. | U.S. Aiglun F. | Aiglun |
-| 16 | US La Blanche Seyne Les Alpes | U.S. La Blanche Seyne Les Alpes | Seyne |
-| 17 | FC Céreste Reillanne | Football Club Céreste Reillanne | Saint-Michel-l'Observatoire |
-| 18 | US Châteauneuf Aubignosc Peipin | U.S. Châteauneuf Aubignosc Peipin | Peipin |
-| 19 | CO St Martinois St Martin Brom | C.O. St Martinois St Martin Brom | Saint-Martin-de-Brômes |
-| 20 | AS Dauphinoise | Association Sportive Dauphin Football | Saint-Maime |
+| # | Nom affiché dans le jeu | Dénomination de référence | Commune de référence | Niveau / limite documentée |
+|---:|---|---|---|---|
+| 1 | CA Digne 04 | C.A. Digne 04 F. | Digne-les-Bains | Senior D1 ; U14/U16 |
+| 2 | EP Manosque | Ent. Provençale de Manosque | Manosque | Senior D2 ; U14/U16/U18 |
+| 3 | US Moyenne Durance | Union Sportive Moyenne Durance | Château-Arnoux-Saint-Auban | Seniors D1/D3 ; U14/U16/U18 |
+| 4 | FC Sisteron | FC de Sisteron | Sisteron | Senior D3 ; U16 |
+| 5 | AS Forcalquier | AS Forcalquier | Forcalquier | Senior D1/D2 ; U14/U16/U18 |
+| 6 | AFC Sainte-Tulle Pierrevert | Am. F.C. Sainte Tulle Pierrevert | Pierrevert | Senior D1 ; U19/U17/U15/U13 |
+| 7 | US VIVO 04 | U.S. Vivo 04 | Villeneuve | Senior D1 ; groupement jeunes distinct |
+| 8 | Association SCR Riezois | Association SCR Riezois | Riez | Senior D3 ; U15/U13 |
+| 9 | AS Saint-André Alpes Castellane | A.S. St Andre Alpes Castellane | Saint-André-les-Alpes | U15/U13 et futsal ; dernier relevé détaillé 2025-2026 ; limite 18 ans |
+| 10 | Barcelonnette FC | Barcelonnette F.C. | Barcelonnette | Senior D2 ; U15/U13 |
+| 11 | FC Volonnais | F.C. Volonnais | Volonne | Senior D3 |
+| 12 | FC Malijai | F.C. Malijai | Malijai | Senior D2 ; U16 D2 |
+| 13 | Oraison Sport | Oraison Sp. | Oraison | Senior D2 |
+| 14 | Alliance Sportive Valensole Gréoux | Alliance S. Valensole Greoux | Gréoux-les-Bains | U19/U17/U15/U13 ; senior D1 listé sans match enregistré ; limite 18 ans |
+| 15 | US Aiglun F. | U.S. Aiglun F. | Aiglun | Senior D2 |
+| 16 | US La Blanche Seyne Les Alpes | U.S. La Blanche Seyne Les Alpes | Seyne | U15 D1/U13 ; pas d'équipe senior 11 ; limite 18 ans |
+| 17 | FC Céreste Reillanne | Football Club Céreste Reillanne | Saint-Michel-l'Observatoire | Senior D3 |
+| 18 | US Châteauneuf Aubignosc Peipin | U.S. Châteauneuf Aubignosc Peipi | Peipin | Senior D2 |
+| 19 | CO St Martinois St Martin Brom | C.O. St Martinois St Martin Brom | Saint-Martin-de-Brômes | Senior D3 |
+| 20 | AS Dauphinoise | Association Sportive Dauphin Football | Saint-Maime | Senior D2 |
+
+
+## Fiches individuelles et vérification des équipes
+
+- **CA Digne 04** — https://thefootdata.com/en/clubs/ca-digne-04-f
+- **EP Manosque** — https://thefootdata.com/en/clubs/ent-provencale-de-manosque
+- **US Moyenne Durance** — https://thefootdata.com/en/clubs/union-sportive-moyenne-durance
+- **FC Sisteron** — https://thefootdata.com/en/clubs/fc-de-sisteron
+- **AS Forcalquier** — https://thefootdata.com/en/clubs/as-forcalquier
+- **AFC Sainte-Tulle Pierrevert** — https://thefootdata.com/en/clubs/am-fc-sainte-tulle-pierrevert
+- **US VIVO 04** — https://thefootdata.com/en/clubs/u-s-vivo-04
+- **Association SCR Riezois** — https://thefootdata.com/en/clubs/association-scr-riezois
+- **AS Saint-André Alpes Castellane** — https://thefootdata.com/en/clubs/as-st-andre-alpes-castellane
+- **Barcelonnette FC** — https://thefootdata.com/en/clubs/barcelonnette-fc
+- **FC Volonnais** — https://thefootdata.com/en/clubs/fc-volonnais
+- **FC Malijai** — https://thefootdata.com/en/clubs/f-c-malijai
+- **Oraison Sport** — https://thefootdata.com/en/clubs/oraison-sp
+- **Alliance Sportive Valensole Gréoux** — https://thefootdata.com/en/clubs/alliance-s-valensole-greoux
+- **US Aiglun F.** — https://thefootdata.com/en/clubs/us-aiglun-f
+- **US La Blanche Seyne Les Alpes** — https://thefootdata.com/en/clubs/us-la-blanche-seyne-les-alpes
+- **FC Céreste Reillanne** — https://thefootdata.com/en/clubs/football-club-cereste-reillanne
+- **US Châteauneuf Aubignosc Peipin** — https://thefootdata.com/en/clubs/us-chateauneuf-aubignosc-peipi
+- **CO St Martinois St Martin Brom** — https://thefootdata.com/en/clubs/co-st-martinois-st-martin-brom
+- **AS Dauphinoise** — https://thefootdata.com/en/clubs/association-sportive-dauphin-football
 
 ## Corrections apportées à l'ancien vivier
 
