@@ -660,6 +660,7 @@ const { chromium } = require("playwright");
         ).map(club => club.name),
         missingCityDirectory,
         unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
         cityDirectoryAubeCount: aubeDirectoryEntries.length,
         uniqueCityDirectoryAube,
         excludedOutOfDepartmentClub: clubs.some(club => club.name === "Romilly Champagne FC"),
@@ -680,6 +681,7 @@ const { chromium } = require("playwright");
         aubeTwentyClubCoverage.missingEvidence.length ||
         aubeTwentyClubCoverage.missingCityDirectory.length ||
         aubeTwentyClubCoverage.unsupportedAgeGates.length ||
+        aubeTwentyClubCoverage.unsupportedMaximumAge.length ||
         aubeTwentyClubCoverage.cityDirectoryAubeCount !== 20 ||
         aubeTwentyClubCoverage.uniqueCityDirectoryAube !== 20 ||
         aubeTwentyClubCoverage.excludedOutOfDepartmentClub ||
