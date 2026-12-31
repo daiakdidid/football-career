@@ -1123,6 +1123,153 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs dans l'Eure-et-Loir : OK");
 
+
+    const finistereTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        [
+                "F.C. GOUESNOU",
+                "Gouesnou"
+        ],
+        [
+                "F.C. LAMPAULAIS",
+                "Lampaul-Plouarzel"
+        ],
+        [
+                "F. A. DE LA RADE LOGONNA DAOULAS",
+                "Logonna-Daoulas"
+        ],
+        [
+                "A.S. LANDEDA",
+                "Landéda"
+        ],
+        [
+                "ET. TREGOROISE DE PLOUGASNOU",
+                "Plougasnou"
+        ],
+        [
+                "U.S. PLOUIGNEAU",
+                "Plouigneau"
+        ],
+        [
+                "A.S. SANTEC",
+                "Santec"
+        ],
+        [
+                "PAPILLONS BLEUS DE SPEZET",
+                "Spézet"
+        ],
+        [
+                "U.S. LANDELEAUSIENNE",
+                "Landeleau"
+        ],
+        [
+                "ET.S. PLEYBER CHRIST",
+                "Pleyber-Christ"
+        ],
+        [
+                "ENT.S. CARANTEC HENVIC",
+                "Carantec"
+        ],
+        [
+                "CHEVALIERS NOTRE DAME LE FOLGOET",
+                "Le Folgoët"
+        ],
+        [
+                "ARZELLIZ PLOUDALMEZEAU",
+                "Ploudalmézeau"
+        ],
+        [
+                "LA ST PIERRE DE MILIZAC",
+                "Milizac-Guipronvel"
+        ],
+        [
+                "PLOUGASTEL F.C.",
+                "Plougastel-Daoulas"
+        ],
+        [
+                "U.S. PLOUGONVELIN",
+                "Plougonvelin"
+        ],
+        [
+                "J.S. PLOGASTEL",
+                "Plogastel-Saint-Germain"
+        ],
+        [
+                "C.A. FORESTOIS",
+                "La Forêt-Fouesnant"
+        ],
+        [
+                "F.C. ROSPORDEN",
+                "Rosporden"
+        ],
+        [
+                "ET.S. BEUZECOISE",
+                "Beuzec-Cap-Sizun"
+        ]
+];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "29" &&
+        location.region === "Bretagne" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name, city: location.clubDetails?.[name]?.city || location.city,
+        details: location.clubDetails?.[name] || {}
+      })));
+      const directory = (window.cityDirectory?.France || []).filter(entry=>entry.region==="Finistère");
+      const requiredCities = [...new Set(expected.map(item=>item[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club=>club.name)).size,
+        uniqueCities: new Set(clubs.map(club=>club.city)).size,
+        missing: expected.filter(([name,city])=>!clubs.some(club=>club.name===name&&club.city===city)),
+        unexpected: clubs.filter(club=>!expected.some(([name])=>name===club.name)).map(club=>club.name),
+        wrongCity: clubs.filter(club=>!expected.some(([name,city])=>name===club.name&&club.city===city)).map(club=>club.name),
+        missingEvidence: clubs.filter(club=>
+          !club.details.officialName || club.details.city!==club.city ||
+          club.details.districtGroup!=="District Finistère" ||
+          club.details.clubType!=="11-a-side" || !club.details.activity2026_27 ||
+          !club.details.seniorCompetition || !club.details.locationSource ||
+          club.details.locationSourceType!=="secondary" ||
+          !club.details.currentActivitySource ||
+          club.details.currentActivitySourceType!=="secondary" ||
+          !club.details.officialCompetitionSource ||
+          club.details.officialCompetitionSourceType!=="official" ||
+          !club.details.officialSeniorCalendarSource ||
+          club.details.officialSeniorCalendarSourceType!=="official" ||
+          !club.details.officialCommuneSource ||
+          club.details.officialCommuneSourceType!=="official" ||
+          !club.details.clubProfileSource || !club.details.source
+        ).map(club=>club.name),
+        unsupportedAgeGates: clubs.filter(club=>
+          club.details.minAge!=null || club.details.maxAge!=null ||
+          club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
+        ).map(club=>club.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(entry=>entry.city===city)),
+        ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
+        noEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({youthCompetition:"U13"},5),
+          isClubEligibleAtAge({competitionEvidence:{}},12),
+          isClubEligibleAtAge({clubType:"11-a-side"},17)
+        ]
+      };
+    });
+    if (finistereTwentyClubCoverage.count!==20 ||
+        finistereTwentyClubCoverage.uniqueCount!==20 ||
+        finistereTwentyClubCoverage.uniqueCities!==20 ||
+        finistereTwentyClubCoverage.missing.length ||
+        finistereTwentyClubCoverage.unexpected.length ||
+        finistereTwentyClubCoverage.wrongCity.length ||
+        finistereTwentyClubCoverage.missingEvidence.length ||
+        finistereTwentyClubCoverage.unsupportedAgeGates.length ||
+        finistereTwentyClubCoverage.missingCityDirectory.length ||
+        finistereTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
+        finistereTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
+      throw new Error("Finistère must contain 20 documented autonomous senior clubs across 20 communes, without unsupported U13 age gates: "+JSON.stringify(finistereTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans le Finistère : OK");
+
+
     const dordogneTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["BERGERAC PERIGORD FC","Bergerac"],
