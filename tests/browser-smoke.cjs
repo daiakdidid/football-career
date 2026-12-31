@@ -512,12 +512,12 @@ const { chromium } = require("playwright");
         "CS Sedan Ardennes","ENT.S Charleville","US Flize","FC Bogny-sur-Meuse","AS Bourg Rocroi",
         "FC de Haybes","Rethel Sportif Football","AS de Mouzon","US Bazeilles","US Les Ayvelles",
         "ES Juniville","RC Nouzonville","Liart/Signy L'Abbaye FC","Qui Vive Douzy","AM.S d'Asfeld",
-        "AM.S Tagnon","OCPAM"
+        "AM.S Tagnon","US Machault"
       ];
       const expectedCities = [
         "Renwez","Warcq","Villers-Semeuse","Sedan","Charleville-Mézières","Flize",
         "Bogny-sur-Meuse","Rocroi","Haybes","Rethel","Mouzon","Bazeilles","Les Ayvelles",
-        "Juniville","Nouzonville","Signy-l'Abbaye","Pure","Asfeld","Tagnon","Prix-lès-Mézières"
+        "Juniville","Nouzonville","Signy-l'Abbaye","Pure","Asfeld","Tagnon","Machault"
       ];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
@@ -563,6 +563,65 @@ const { chromium } = require("playwright");
         ardennesTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("Les Ardennes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(ardennesTwentyClubCoverage));
     }
+
+
+    const ariegeTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = ["FC de Foix","FC Pamiers","FC Saint-Girons","ES Saint-Jean-du-Falga","FC Laroque-d'Olmes","FC Coussa-Hers","Emulation Nautique de Mazères","Entente Football SPAM","AS Foix-Vernajoul","FC de Saverdun","ASM Auzat","ES Le Fossat","US Mas-d'Azil","US Montaut","Entente La Varilhoise - Saint-Jean-de-Verges","AS Rieux-de-Pelleport","Luzenac Ariège Pyrénées","FC du Séronais","US Verniolle","FC Pays d'Olmes"];
+      const expectedCities = ["Foix","Pamiers","Saint-Girons","Saint-Jean-du-Falga","Laroque-d'Olmes","Les Pujols","Mazères","Mercus-Garrabet","Vernajoul","Saverdun","Auzat","Le Fossat","Le Mas-d'Azil","Montaut","Varilhes","Rieux-de-Pelleport","Luzenac","La Bastide-de-Sérou","Verniolle","Lavelanet"];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const cityDirectory = window.cityDirectory?.France || [];
+      const missingCityDirectory = expectedCities.filter(city =>
+        !cityDirectory.some(entry => entry.city === city && entry.region === "Ariège")
+      );
+      const clubs = window.FOOTBALL_GAME_DATA.locations
+        .filter(location => location.departmentNumber === "09" &&
+          location.region === "Occitanie" && location.country === "France")
+        .flatMap(location => (location.clubs || []).map(name => ({
+          name,
+          city: location.city,
+          details: location.clubDetails?.[name] || {}
+        })));
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        uniqueCities: new Set(clubs.map(club => club.city)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        unexpected: clubs.filter(club => !expectedNames.includes(club.name)).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.districtGroup ||
+          !club.details.locationSource ||
+          !club.details.officialCompetitionSource ||
+          !club.details.currentActivitySource ||
+          !club.details.clubProfileSource ||
+          !club.details.source
+        ).map(club => club.name),
+        missingCityDirectory,
+        excludedGroupements: clubs.some(club =>
+          club.name === "Groupement Pays Basse Ariège" ||
+          club.name === "Basse Ariège Lauragais École Football Club"
+        ),
+        ageEvidenceDoesNotBlock: [
+          isClubEligibleAtAge({}, 5),
+          isClubEligibleAtAge({ youthCompetition: "" }, 12),
+          isClubEligibleAtAge({ competitionEvidence: {} }, 17)
+        ]
+      };
+    });
+    if (ariegeTwentyClubCoverage.count !== 20 ||
+        ariegeTwentyClubCoverage.uniqueCount !== 20 ||
+        ariegeTwentyClubCoverage.uniqueCities !== 20 ||
+        ariegeTwentyClubCoverage.missing.length ||
+        ariegeTwentyClubCoverage.unexpected.length ||
+        ariegeTwentyClubCoverage.wrongCity.length ||
+        ariegeTwentyClubCoverage.missingEvidence.length ||
+        ariegeTwentyClubCoverage.missingCityDirectory.length ||
+        ariegeTwentyClubCoverage.excludedGroupements ||
+        ariegeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
+      throw new Error("L'Ariège doit proposer 20 clubs distincts dans 20 communes, avec sources et département corrects : " + JSON.stringify(ariegeTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs dans l'Ariège : OK");
 
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
