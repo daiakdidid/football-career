@@ -546,6 +546,13 @@ const { chromium } = require("playwright");
           !club.details.currentActivitySource
         ).map(club => club.name),
         missingCityDirectory,
+        unsupportedAgeGates: clubs.filter(club => club.details.minAge != null && Number(club.details.verifiedMinAge) !== Number(club.details.minAge)).map(club => club.name),
+        unsupportedMaximumAge: clubs.filter(club => club.details.maxAge != null && Number(club.details.verifiedMaxAge) !== Number(club.details.maxAge)).map(club => club.name),
+        asBramaiseAdultOnly: (() => {
+          const club = clubs.find(item => item.name === "AS Bramaise");
+          return Boolean(club && club.details.minAge === 18 && club.details.verifiedMinAge === 18 &&
+            !isClubEligibleAtAge(club.details, 17) && isClubEligibleAtAge(club.details, 18));
+        })(),
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
           isClubEligibleAtAge({ youthCompetition: "" }, 12),
@@ -759,6 +766,9 @@ const { chromium } = require("playwright");
         audeTwentyClubCoverage.missingEvidence.length ||
         audeTwentyClubCoverage.excludedGroupements.length ||
         audeTwentyClubCoverage.cityDirectoryAudeCount !== 20 ||
+        audeTwentyClubCoverage.unsupportedAgeGates.length ||
+        audeTwentyClubCoverage.unsupportedMaximumAge.length ||
+        !audeTwentyClubCoverage.asBramaiseAdultOnly ||
         audeTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aude doit proposer 20 clubs autonomes distincts dans 20 communes, avec sources et implantations correctes : " + JSON.stringify(audeTwentyClubCoverage));
     }
