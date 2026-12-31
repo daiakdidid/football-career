@@ -210,7 +210,7 @@ const { chromium } = require("playwright");
       frenchPro: getSeniorCompetitionLabel({ name:"OGC Nice", country:"France", leagueInfo:{ division:"Ligue 1" } }),
       psgAlias: getSeniorCompetitionLabel({ name:"PSG", country:"France" }),
       frenchAmateur: getSeniorCompetitionLabel({ name:"ASPTT Nice", seniorCompetition:"Seniors D4 District" }),
-      localAmateur: getSeniorCompetitionLabel({ name:"Stade Laurentin Football", country:"France", type:"amateur", professional:false }),
+      localAmateur: getSeniorCompetitionLabel({ name:"Stade Laurentin Football", country:"France", seniorCompetition:"Seniors 1 : Départemental 4 (D4) · Seniors 2 : Départemental 5 (D5)", type:"amateur", professional:false }),
       unknown: getSeniorCompetitionLabel({ name:"Club non documenté", country:"France" }),
       playerLevel: getClubCompetitionDisplay({ name:"Paris Saint-Germain", country:"France" }, 16),
       unknownAmateurDoesNotInventLeague: getSeniorCompetitionLabel({ name:"Stade Laurentin Football", country:"France", type:"amateur", professional:false }) !== "Ligue 1" &&
@@ -219,7 +219,7 @@ const { chromium } = require("playwright");
     if (seniorCompetitionLabels.frenchPro !== "Ligue 1" ||
         seniorCompetitionLabels.psgAlias !== "Ligue 1" ||
         seniorCompetitionLabels.frenchAmateur !== "Seniors D4 District" ||
-        seniorCompetitionLabels.localAmateur !== "Football amateur · division exacte non renseignée" ||
+        seniorCompetitionLabels.localAmateur !== "Seniors 1 : Départemental 4 (D4) · Seniors 2 : Départemental 5 (D5)" ||
         seniorCompetitionLabels.unknown !== "Niveau senior non référencé" ||
         !seniorCompetitionLabels.playerLevel.includes("Équipe première : Ligue 1") ||
         !seniorCompetitionLabels.playerLevel.includes("Ta catégorie : U17") || !seniorCompetitionLabels.unknownAmateurDoesNotInventLeague) {
