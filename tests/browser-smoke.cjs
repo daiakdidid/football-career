@@ -212,14 +212,14 @@ const { chromium } = require("playwright");
     const aubeTwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "ESTAC","Sainte Savine Football","Romilly Champagne FC","FC Nogentais",
-        "Bar-sur-Aube FC","Barrissoyes Champagne","Rosières OM","JS Saint-Julien FC",
+        "Bar-sur-Aube FC","Riviere de Corps FC","Rosières OM","JS Saint-Julien FC",
         "FC Saint-Méziéry","Étoile de Lusigny","AS Pont-Sainte-Marie","Ervy FC",
         "RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney",
         "Torvilliers Athletic Club","AS Payns","Essor SC du Melda","FC Traînel"
       ];
       const expectedCities = [
         "Troyes","Sainte-Savine","Romilly-sur-Seine","Nogent-sur-Seine","Bar-sur-Aube",
-        "Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Méziéry",
+        "La Rivière-de-Corps","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Méziéry",
         "Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc",
         "Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers",
         "Payns","Saint-Lyé","Traînel"
