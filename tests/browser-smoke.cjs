@@ -94,7 +94,7 @@ const { chromium } = require("playwright");
     const ainTwentyClubCoverage = await page.evaluate(() => {
       const expected = [
         ["Saint-Maurice-de-Beynost","Ain Sud",["U7","U9","U11","U13"],["U13","U14","U15","U16","U17","U18","U20"]],
-        ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],["U13","U15","U17","U18"]],
+        ["Ambérieu-en-Bugey","Ambérieu FC",["U7","U9","U11","U13"],["U13","U15","U17","U19"]],
         ["Trévoux","AS Misérieux Trévoux",["U7","U9","U11","U13"],["U13","U15","U16","U17","U18","U20"]],
         ["Montréal-la-Cluse","AS Montréal-la-Cluse",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
         ["Belley","CS Belley",["U7","U9","U11","U13"],["U13","U15","U17","U18","U20"]],
@@ -121,7 +121,7 @@ const { chromium } = require("playwright");
         const secondaryEvidence = details?.secondaryCompetitionEvidence || {};
         const competitions = [...new Set([...primaryCompetitions, ...Object.keys(secondaryEvidence)])].sort();
         const secondaryEvidenceMatch = Object.entries(secondaryEvidence).every(([category, source]) =>
-          /^U(?:14|15|16|17|18|20)$/.test(category) && /^https:\/\//.test(source));
+          /^U(?:14|15|16|17|18|19|20)$/.test(category) && /^https:\/\//.test(source));
         const startChoiceMatrixMatch = Array.from({ length: 16 }, (_, index) => index + 5).every(age => {
           const selected = getStartClubOptions(location, age).some(option => option.name === name);
           const expected = age <= 6 ? groups.includes("U7")
@@ -133,7 +133,8 @@ const { chromium } = require("playwright");
             : age === 15 ? competitions.includes("U16") || competitions.includes("U17")
             : age === 16 ? competitions.includes("U17")
             : age === 17 ? competitions.includes("U18") || competitions.includes("U20")
-            : age <= 19 ? competitions.includes("U20")
+            : age === 18 ? competitions.includes("U19") || competitions.includes("U20")
+            : age === 19 ? competitions.includes("U20")
             : false;
           return selected === expected;
         });
@@ -144,7 +145,7 @@ const { chromium } = require("playwright");
           competitionsMatch: JSON.stringify(competitions) === JSON.stringify(competitionsExpected.slice().sort()),
           secondaryEvidenceMatch,
           primaryEvidenceMatch: Object.entries(details?.competitionEvidence || {}).every(([category, source]) =>
-            /^U(?:13|14|15|16|17|18|20)$/.test(category) && /^https:\/\//.test(source)),
+            /^U(?:13|14|15|16|17|18|19|20)$/.test(category) && /^https:\/\//.test(source)),
           proposedEvidenceMatch: /^https:\/\//.test(details?.proposedCompetitionEvidence?.U13 || ""),
           startChoiceMatrixMatch,
           maximumAgeMatch: getClubMaximumAge(details, 18) === (competitions.includes("U20") ? 19 : 18),
@@ -157,7 +158,7 @@ const { chromium } = require("playwright");
           u12u13: details ? isClubEligibleAtAge(details, 11) && isClubEligibleAtAge(details, 12) : false,
           u14u15: details ? isClubEligibleAtAge(details, 13) === (competitions.includes("U14") || competitions.includes("U15")) && isClubEligibleAtAge(details, 14) === competitions.includes("U15") : false,
           u16u17: details ? isClubEligibleAtAge(details, 15) === (competitions.includes("U16") || competitions.includes("U17")) && isClubEligibleAtAge(details, 16) === competitions.includes("U17") : false,
-          u18u19: details ? isClubEligibleAtAge(details, 17) === (competitions.includes("U18") || competitions.includes("U20")) && isClubEligibleAtAge(details, 18) === competitions.includes("U20") : false
+          u18u19: details ? isClubEligibleAtAge(details, 17) === (competitions.includes("U18") || competitions.includes("U20")) && isClubEligibleAtAge(details, 18) === (competitions.includes("U19") || competitions.includes("U20")) : false
         };
       });
     });
