@@ -18,7 +18,7 @@ Le vivier comprend 20 clubs autonomes répartis dans 15 communes. Les 18 clubs e
 | 6 | Afa. | Afa | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
 | 7 | Olympique Alatais | Alata | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
 | 8 | SVARR | Propriano | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
-| 9 | AS Rocca Taravu | Propriano | Seniors Régional 4, équipe active 2026-2027 | [SportCorico](https://www.sportcorico.com/clubs/squadra-valincu-alta-rocca-rizzanese-1) |
+| 9 | AS Rocca Taravu | Propriano | Seniors Régional 4, équipe active 2026-2027 | [SportCorico](https://www.sportcorico.com/clubs/squadra-valincu-alta-rocca-rizzanese-1) · [PV Ligue Corse 23/11/2026](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/8a79a6eeac1fc493c5151806695186cd.pdf#page=2) |
 | 10 | AS Porto-Vecchio | Porto-Vecchio | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
 | 11 | JS Bonifacio | Bonifacio | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
 | 12 | FC Sud | Sainte-Lucie-de-Porto-Vecchio | U13 et seniors | [Mon Petit Club](https://monpetitclub.fr/clubs/fc-sud-20190/) |
@@ -29,7 +29,7 @@ Le vivier comprend 20 clubs autonomes répartis dans 15 communes. Les 18 clubs e
 | 17 | AJO Sartene | Sartène | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
 | 18 | FC Saint Jean | Cauro | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
 | 19 | AS Cargesienne | Cargèse | U13 Ligue Corse | [Ligue Corse / FFF](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/701fcc28dffaa592849df00e8c5c85c0.pdf) |
-| 20 | FC Sotta | Sotta | Seniors Régional 4, équipe active 2026-2027 | [SportCorico](https://www.sportcorico.com/clubs/fc-sotta) |
+| 20 | FC Sotta | Sotta | Seniors Régional 4, équipe active 2026-2027 | [SportCorico](https://www.sportcorico.com/clubs/fc-sotta) · [PV Ligue Corse 16/11/2026](https://corse.fff.fr/wp-content/uploads/sites/13/bsk-pdf-manager/881512dd178a2aa76c566a4d99e1b532.pdf#page=3) |
 
 ## Méthode et limites
 
