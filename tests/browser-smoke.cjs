@@ -625,8 +625,8 @@ const { chromium } = require("playwright");
 
 
     const aubeTwentyClubCoverage = await page.evaluate(() => {
-      const expectedNames = ["ESTAC","Sainte Savine Football","AJ Saint Aubinoise","FC Nogentais","Bar-sur-Aube FC","Barrissoyes Champagne","Rosières OM","JS Saint-Julien FC","FC Saint-Méziéry","Étoile de Lusigny","Académie Sportive de Pont Sainte Marie","Ervy FC","RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney","Torvilliers Athletic Club","Vaudes Animation / JSV","Essor SC du Melda","FC Traînel"];
-      const expectedCities = ["Troyes","Verrières","Saint-Aubin","Nogent-sur-Seine","Bar-sur-Aube","Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Saint-Parres-les-Vaudes","Saint-Lyé","Traînel"];
+      const expectedNames = ["ESTAC","Sainte Savine Football","AS Payns","FC Nogentais","Bar-sur-Aube FC","Barrissoyes Champagne","Rosières OM","JS Saint-Julien FC","FC Saint-Méziéry","Étoile de Lusigny","Académie Sportive de Pont Sainte Marie","Ervy FC","RCS Chapelaine","Saint-André Football","FC Bréviandes","FC Creney","Torvilliers Athletic Club","Vaudes Animation / JSV","Essor SC du Melda","FC Traînel"];
+      const expectedCities = ["Troyes","Verrières","Payns","Nogent-sur-Seine","Bar-sur-Aube","Bar-sur-Seine","Rosières-près-Troyes","Saint-Julien-les-Villas","Saint-Mesmin","Lusigny-sur-Barse","Pont-Sainte-Marie","Ervy-le-Châtel","La Chapelle-Saint-Luc","Saint-André-les-Vergers","Bréviandes","Creney-près-Troyes","Torvilliers","Saint-Parres-les-Vaudes","Saint-Lyé","Traînel"];
       const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
       const aubeDirectoryEntries = cityDirectory.filter(entry => entry.region === "Aube");
