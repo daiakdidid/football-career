@@ -1,6 +1,6 @@
 # Département 17 — Charente-Maritime : audit de 20 clubs autonomes 2026-2027
 
-**État : audit en cours ; intégration sur branche de travail, validation et publication à venir.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
 
 ## Méthode et périmètre
 
@@ -80,9 +80,11 @@ Fiches individuelles consultées :
 - [x] Noms, implantations et activité recoupés par 20 fiches individuelles secondaires.
 - [x] Sources officielles et secondaires distinguées.
 - [x] Aucune limite d'âge inférée des catégories observées.
-- [ ] Tests navigateur sur la branche.
-- [ ] Relecture finale du diff et validation des contrôles.
-- [ ] Fusion dans main.
-- [ ] Déploiement GitHub Pages et test du site réellement publié.
+- [x] Test navigateur sur la branche réussi (PR #121, run 53019802585).
+- [x] Relecture finale du diff et validation des contrôles.
+- [x] Fusion dans `main` (PR #121, commit `bfae55f6ccf35e61b83a1a5c4a8b7239c3116319`).
+- [x] Test navigateur sur `main` réussi (run 53019937740).
+- [x] Déploiement GitHub Pages réussi (run 53019937873).
+- [x] Test navigateur du site réellement publié réussi (run 53019995558).
 
-**Statut provisoire : données et audit intégrés sur la branche de travail ; aucune validation finale ni publication revendiquée à ce stade.**
+**Statut final : 20 clubs autonomes documentés, intégrés, testés, fusionnés, déployés et vérifiés sur le site publié.**
