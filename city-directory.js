@@ -2256,7 +2256,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Notre-Dame-de-Sanilhac",
+      "city": "Sanilhac",
       "region": "Nouvelle-Aquitaine",
       "country": "France"
     },
