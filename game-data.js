@@ -989,6 +989,146 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Pays d'Olmes": { officialName: "Football Club Pays d'Olmes", districtGroup: "District de l'Ariège 2026-2027", districtDirectorySource: "https://thefootdata.com/en/districts/ariege", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1", clubProfileSource: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/", minAge: 6, maxAge: 18, youthCompetition: "Séniors départementaux · école de football ouverte aux 5-15 ans annoncée en 2026 ; engagements jeunes à confirmer", source: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/" } }
     },
     {
+      city: "Troyes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["ESTAC"],
+      clubDetails: {
+        "ESTAC": { city: "Troyes", officialName: "ESTAC", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Sainte-Savine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Sainte Savine Football"],
+      clubDetails: {
+        "Sainte Savine Football": { city: "Sainte-Savine", officialName: "Sainte Savine Football", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Romilly-sur-Seine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Romilly Champagne FC"],
+      clubDetails: {
+        "Romilly Champagne FC": { city: "Romilly-sur-Seine", officialName: "Romilly Champagne FC", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Nogent-sur-Seine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["FC Nogentais"],
+      clubDetails: {
+        "FC Nogentais": { city: "Nogent-sur-Seine", officialName: "FC Nogentais", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Bar-sur-Aube", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Bar-sur-Aube FC"],
+      clubDetails: {
+        "Bar-sur-Aube FC": { city: "Bar-sur-Aube", officialName: "Bar-sur-Aube FC", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Bar-sur-Seine", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Barrissoyes Champagne"],
+      clubDetails: {
+        "Barrissoyes Champagne": { city: "Bar-sur-Seine", officialName: "Barrissoyes Champagne", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Rosières-près-Troyes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Rosières OM"],
+      clubDetails: {
+        "Rosières OM": { city: "Rosières-près-Troyes", officialName: "Rosières OM", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2/D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Saint-Julien-les-Villas", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["JS Saint-Julien FC"],
+      clubDetails: {
+        "JS Saint-Julien FC": { city: "Saint-Julien-les-Villas", officialName: "J.S. Saint-Julien FC", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Saint-Méziéry", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["FC Saint-Méziéry"],
+      clubDetails: {
+        "FC Saint-Méziéry": { city: "Saint-Méziéry", officialName: "FC Saint-Méziéry", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Lusigny-sur-Barse", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Étoile de Lusigny"],
+      clubDetails: {
+        "Étoile de Lusigny": { city: "Lusigny-sur-Barse", officialName: "Étoile de Lusigny", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D1/D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Pont-Sainte-Marie", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["AS Pont-Sainte-Marie"],
+      clubDetails: {
+        "AS Pont-Sainte-Marie": { city: "Pont-Sainte-Marie", officialName: "AS de Pont Sainte Marie", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Ervy-le-Châtel", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Ervy FC"],
+      clubDetails: {
+        "Ervy FC": { city: "Ervy-le-Châtel", officialName: "Ervy Football Club", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "La Chapelle-Saint-Luc", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["RCS Chapelaine"],
+      clubDetails: {
+        "RCS Chapelaine": { city: "La Chapelle-Saint-Luc", officialName: "RC des Sportifs Chapelains", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D3 · saison 2026-2027 (RCSC)", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Saint-André-les-Vergers", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Saint-André Football"],
+      clubDetails: {
+        "Saint-André Football": { city: "Saint-André-les-Vergers", officialName: "Saint-André Football", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Bréviandes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["FC Bréviandes"],
+      clubDetails: {
+        "FC Bréviandes": { city: "Bréviandes", officialName: "FC Bréviandes", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Creney-près-Troyes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["FC Creney"],
+      clubDetails: {
+        "FC Creney": { city: "Creney-près-Troyes", officialName: "FC Creney", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "Parcours jeunes en entente PSM/Creney · U15 D1 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Torvilliers", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Torvilliers Athletic Club"],
+      clubDetails: {
+        "Torvilliers Athletic Club": { city: "Torvilliers", officialName: "Torvilliers Athletic Club", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8c56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8c56f.pdf" }
+      }
+    },
+    {
+      city: "Payns", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["AS Payns"],
+      clubDetails: {
+        "AS Payns": { city: "Payns", officialName: "Association Sportive Payns", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Saint-Lyé", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["Essor SC du Melda"],
+      clubDetails: {
+        "Essor SC du Melda": { city: "Saint-Lyé", officialName: "Essor Sporting Club du Melda", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U13 D2 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
+      city: "Traînel", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
+      clubs: ["FC Traînel"],
+      clubDetails: {
+        "FC Traînel": { city: "Traînel", officialName: "FC Traînel", districtGroup: "District Aube 2026-2027", locationSource: "https://www.sportcorico.com/clubs-par-region/football/grand-est/aube", locationSourceType: "secondary-current-club-directory", officialCompetitionSource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/ba16cb2d30da18fe8474ae732e029560.pdf", currentActivitySource: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf", youthCompetition: "U15 à 8 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" }
+      }
+    },
+    {
       city: "Carcassonne", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["Carcassonne FAC"],
       clubDetails: { "Carcassonne FAC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/carcassonne-fac-25260/" } }
