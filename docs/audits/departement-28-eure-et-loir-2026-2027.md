@@ -1,6 +1,6 @@
 # Département 28 — Eure-et-Loir : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 ## Périmètre et méthode
 
@@ -59,10 +59,10 @@ Les fiches individuelles TheFootData constituent les sources secondaires de cont
 - [x] Sources officielles et secondaires distinguées.
 - [x] Équipe première et réserves différenciées dans les cas utiles.
 - [x] Suppression des barrières d'âge U13 non prouvées.
-- [ ] Test navigateur sur la branche.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main`.
-- [ ] Déploiement GitHub Pages.
-- [ ] Vérification du site publié.
+- [x] Test navigateur sur la branche (GitHub Actions, run 997).
+- [x] Fusion dans `main` (PR #162, commit `ced33defede82b91925d242ceefb3352306d287f`).
+- [x] Tests navigateur sur `main` (GitHub Actions, run 998 puis run 999 après mise à jour de `main`).
+- [x] Déploiement GitHub Pages (run 762, succès).
+- [x] Vérification du site publié par navigateur (Live browser verification, run 625, succès).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 28 clôturé.** La version fusionnée a passé les tests navigateur sur `main`, le déploiement GitHub Pages et le test navigateur du site public. La disponibilité réelle à 5 ans reste à confirmer club par club et n'est pas affirmée pour l'ensemble du vivier.
