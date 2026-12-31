@@ -18,6 +18,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - **FC Saint-Méziéry** est rattaché à **Saint-Mesmin (10280)**, commune de son adresse de club, et non à Saint-Méziéry.
 - **Vaudes Animation / JS Vaudoise** est rattaché à **Saint-Parres-les-Vaudes**, commune recensée pour la structure dans le répertoire du District.
 - **Essor SC du Melda** est rattaché à **Saint-Lyé**, commune recensée pour le club, et non à Fontaine-les-Grès.
+- **Barrissoyes Champagne** et **Vaudes Animation / JSV** sont des structures de groupement/entente pour les équipes jeunes et ne sont pas comptées comme clubs autonomes supplémentaires. Elles sont remplacées par Riviere de Corps FC (La Rivière-de-Corps, U13 D3) et US Vendeuvre-Dienville (Vendeuvre-sur-Barse, seniors D1/D2).
 - **FC Creney** est conservé : le District Aube a publié le 1er décembre 2026 une activité conjointe avec l'ESC Melda, avec animations U7/U9/U11 et matchs U13 au stade municipal de Creney.
 - **FC Traînel** est conservé comme club aubois actif : il est engagé en seniors D2 et en U15 à 8 en 2026-2027. Aucune équipe U13 actuelle n'est revendiquée dans cette fiche.
 - **AS Payns** remplace Romilly Champagne FC : le club est basé à Payns, engagé en U13 D3 et en seniors D3 en 2026-2027, d'après les documents du District.
@@ -31,7 +32,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 | 3 | AS Payns | Payns | U13 D3 et seniors D3 · saison 2026-2027 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 4 | FC Nogentais | Nogent-sur-Seine | U13 D1 ; équipes seniors et jeunes du District | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 5 | Bar-sur-Aube FC | Bar-sur-Aube | Seniors R3/D2 · U18F · U17 · U15/U13 district | [SportCorico — Bar-sur-Aube FC](https://www.sportcorico.com/clubs/bar-sur-aube-football-club) |
-| 6 | Barrissoyes Champagne | Bar-sur-Seine | U13 D1 et D3 ; autres équipes du District | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
+| 6 | Riviere de Corps FC | La Rivière-de-Corps | U13 D3, poule D · saison 2026-2027 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 7 | Rosières OM | Rosières-près-Troyes | U13 D1 et D3 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 8 | JS Saint-Julien FC | Saint-Julien-les-Villas | U13 D1 ; plusieurs équipes jeunes | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 9 | FC Saint-Méziéry | Saint-Mesmin | Seniors R1 · U19 D1 · U17 R2 · U15/U13 D1 | [TheFootData — FC Saint-Méziéry](https://thefootdata.com/clubs/fc-saint-meziery?saison=2026) |
@@ -43,7 +44,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 | 15 | FC Bréviandes | Bréviandes | U13 D2 ; équipes jeunes et seniors | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 16 | FC Creney | Creney-près-Troyes | Animations U7/U9/U11 et matchs U13 via le parcours en entente PSM/Creney, confirmés par le District en décembre 2026 | [District Aube — journée solidaire Creney FC / ESC Melda](https://district-aube.fff.fr/simple/le-creney-fc-et-lesc-melda-unissent-leurs-forces-pour-le-telethon/) |
 | 17 | Torvilliers Athletic Club | Torvilliers | École de football dès 5 ans · U13 D2 · U15 à 8 · seniors D2/D3 | [Mairie de Torvilliers — TAC](https://www.torvilliers.fr/tac-torvilliers-athletic-club) |
-| 18 | Vaudes Animation / JSV | Saint-Parres-les-Vaudes | U13 D2 et D3 · saison 2026-2027 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
+| 18 | US Vendeuvre-Dienville | Vendeuvre-sur-Barse | Seniors D1/D2 · saison 2026-2027 | [District Aube — composition des poules seniors](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/c9430e64b0e2566e3292e26497cebc65.pdf#page=4) |
 | 19 | Essor SC du Melda | Saint-Lyé | U13 D2 · équipes jeunes et seniors | [TheFootData — District Aube](https://thefootdata.com/en/districts/aube) |
 | 20 | FC Traînel | Traînel | Seniors D2 · U15 à 8 · loisirs seniors ; U13 non confirmé | [SportCorico — FC Traînel](https://www.sportcorico.com/clubs/fc-trainel) |
 
@@ -69,7 +70,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 
 ## Contrôles de validation
 
-- [x] 20 clubs distincts.
+- [x] 20 clubs autonomes distincts, sans compter les ententes Barrissoyes Champagne et Vaudes Animation/JSV.
 - [x] 20 communes de référence distinctes et toutes situées dans l'Aube.
 - [x] Numéro de département 10 renseigné dans les 20 fiches.
 - [x] Les sources de localisation et d'activité sont renseignées.
