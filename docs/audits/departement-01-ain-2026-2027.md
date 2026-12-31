@@ -38,7 +38,7 @@ La source recense les catégories U7, U9, U11 et U13 et leurs responsables. La s
 | FC Veyle Saône | VEYLE SAONE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
 | Football Bourg-en-Bresse Péronnas 01 | BOURG EN BRESSE PERONNAS 01 | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
 | Oyonnax Plastics Vallée FC | PLASTICS VALLEE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
-| US Replonges | REPLO​NGES | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
+| US Replonges | REPLONGES | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
 | Valserhône Foot | VALSERHONE | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
 | AS Attignat | ATTIGNAT | U7, U9, U11, U13 | Responsable listé dans les quatre catégories |
 
