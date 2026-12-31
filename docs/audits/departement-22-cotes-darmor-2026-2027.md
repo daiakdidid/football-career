@@ -1,6 +1,6 @@
 # Département 22 — Côtes-d'Armor : audit du vivier de 20 clubs 2026-2027
 
-**État : audit sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné et publié le 31 décembre 2026.**
 
 **Périmètre :** 20 clubs distincts dans 19 communes. Les 20 associations retenues figurent dans la liste officielle des équipes U13 engagées au 22 août 2026, publiée par le District de Football des Côtes-d'Armor. Deux clubs distincts sont implantés à Dinan.
 
@@ -55,10 +55,10 @@ Les groupements et ententes figurant dans le document officiel du District ne so
 - [x] Présence des 19 communes dans le répertoire géographique du jeu.
 - [x] Sources officielles de compétition et source secondaire de localisation enregistrées dans les fiches.
 - [x] Suppression des bornes d'âge U13 génériques non justifiées.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site réellement publié réussi.
+- [x] Test navigateur sur la branche réussi (run 53027822955).
+- [x] Fusion dans `main` (PR #141, commit `11d795290e0b3dc3e60173eac81dc919bbbffc4f`).
+- [x] Tests navigateur sur `main` réussis (run 53027925759).
+- [x] Déploiement GitHub Pages réussi (run 53027925630).
+- [x] Test navigateur du site réellement publié réussi (run 53027981557).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 22 validé, fusionné, déployé et vérifié sur le site publié.**
