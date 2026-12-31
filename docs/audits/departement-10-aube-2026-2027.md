@@ -1,6 +1,6 @@
 # Département 10 — Aube : restauration et audit du vivier de 20 clubs 2026-2027
 
-**État : vivier de 20 clubs déjà fusionné et publié ; correctif des seuils d'âge en cours de validation.**  
+**État : vivier de 20 clubs déjà fusionné et publié ; seuils d'âge révisés et testés sur la branche, fusion finale en attente.**  
 **Contexte :** la PR #48 avait intégré 20 clubs dans l'Aube le 31 décembre 2026. La réorganisation ultérieure des données du Grand Est a supprimé ces entrées de `main`. Cette branche les restaure et corrige les erreurs d'implantation et de rattachement détectées lors du nouvel audit.
 
 ## Méthode et niveau de preuve
@@ -53,34 +53,36 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 1. **District Aube — Commission des compétitions, PV n°5 du 23 septembre 2026, saison 2026-2027.** L'annexe 1 valide les poules U13 D1, D2 et D3 :  
    https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf
 
-2. **TheFootData — District Aube.** Répertoire de 84 clubs avec communes de référence ; il situe notamment Sainte Savine Football à Verrières, FC Saint-Méziéry à Saint-Mesmin, Essor SC du Melda à Saint-Lyé, Vaudes Animation à Saint-Parres-les-Vaudes et Romilly Champagne FC à Saint-Just-Sauvage (51) :  
+2. **TheFootData — District Aube.** Répertoire de 84 clubs avec communes de référence ; il situe notamment Sainte Savine Football à Verrières, FC Saint-Méziéry à Saint-Mesmin, Essor SC du Melda à Saint-Lyé et Romilly Champagne FC à Saint-Just-Sauvage (51) :  
    https://thefootdata.com/en/districts/aube
 
 3. **District Aube — Championnats seniors 2026-2027.**  
    https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf
 
-5. **JS Vaudoise — site officiel et équipes 2026-2027.** Le club confirme son adresse à Saint-Parres-les-Vaudes et ses catégories U6/U7 à U16/U17 :\n   https://www.jsvaudoise.fr/\n\n4. **District Aube — journée solidaire Creney FC / ESC Melda, 1er décembre 2026.** La publication annonce des animations U7, U9, U11 et des matchs U13 à Creney :  
+4. **JS Vaudoise — site officiel et équipes 2026-2027.** Le club confirme son adresse à Saint-Parres-les-Vaudes et ses catégories U6/U7 à U16/U17 :  
+   https://www.jsvaudoise.fr/
+
+5. **District Aube — journée solidaire Creney FC / ESC Melda, 1er décembre 2026.** La publication annonce des animations U7, U9, U11 et des matchs U13 à Creney :  
    https://district-aube.fff.fr/simple/le-creney-fc-et-lesc-melda-unissent-leurs-forces-pour-le-telethon/
 
-5. **Ville de Torvilliers — Torvilliers Athletic Club.** Le club municipal indique une école de football de 5 à 16 ans et deux équipes seniors :  
+6. **Ville de Torvilliers — Torvilliers Athletic Club.** Le club municipal indique une école de football de 5 à 16 ans et deux équipes seniors :  
    https://www.torvilliers.fr/tac-torvilliers-athletic-club
 
-6. **Ville de La Chapelle-Saint-Luc — RCSC Football.** La fiche municipale confirme l'activité football loisir et compétition pour enfants et adultes :  
+7. **Ville de La Chapelle-Saint-Luc — RCSC Football.** La fiche municipale confirme l'activité football loisir et compétition pour enfants et adultes :  
    https://ville-la-chapelle-st-luc.fr/annuaire-assos/racing-club-des-sportifs-chapelains-football-rcsc/
+
+8. **District Aube — PV de la Commission Jeunes, saison 2024-2025.** Le document identifie Barrissoyes Champagne comme groupement, ce qui justifie de ne pas le compter comme club autonome :  
+   https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/b6c83ea4ce889bca325b538a2d82903a.pdf#page=5
 
 ## Contrôles de validation
 
-- [x] 20 clubs autonomes distincts, sans compter les ententes Barrissoyes Champagne et Vaudes Animation/JSV.
-- [x] 20 communes de référence distinctes et toutes situées dans l'Aube.
-- [x] Numéro de département 10 renseigné dans les 20 fiches.
-- [x] Les sources de localisation et d'activité sont renseignées.
-- [x] Romilly Champagne FC, localisé dans la Marne, est exclu du vivier de l'Aube.
-- [x] Les implantations de Sainte Savine Football, FC Saint-Méziéry, JS Vaudoise et Essor SC du Melda sont corrigées.
-- [x] Les catégories jeunes non documentées ne bloquent pas arbitrairement l'accès au vivier.
-- [x] Seuls les seuils minimums documentés sont imposés : 6 ans pour RCS Chapelaine et FC Creney, 5 ans pour Torvilliers et JS Vaudoise, 13 ans pour FC Traînel, 18 ans pour AS Payns.
-- [x] Aucun maximum de 18 ans non vérifié ne bloque l'accès aux équipes seniors.
-- [x] Tests navigateur sur la branche concluants (Actions run 53009299900).
-- [x] Fusion dans `main` (PR #94, commit `ac74602c1f59f854f286c92a9e53cc99cf58b402`).
-- [x] Déploiement GitHub Pages réussi (Actions run 53009442165).\n- [x] Test navigateur du site réellement publié réussi (Actions run 53009497912).
+- [x] 20 clubs autonomes distincts dans 20 communes de l'Aube.
+- [x] Romilly Champagne FC, localisé dans la Marne, est exclu du vivier.
+- [x] Les groupements Barrissoyes Champagne et Vaudes Animation/JSV ne sont pas comptés comme clubs autonomes.
+- [x] Les implantations de Sainte Savine Football, FC Saint-Méziéry et Essor SC du Melda sont corrigées.
+- [x] Les seuils minimums non sourcés ne sont pas imposés ; seuls les minima documentés sont appliqués.
+- [x] Tests navigateur sur la branche concluants (Actions run [53010624814](https://github.com/daiakdidid/football-career/actions/runs/53010624814)).
+- [ ] Correctif des seuils d'âge fusionné dans `main`.
+- [ ] Déploiement GitHub Pages et test du site publié après ce correctif concluants.
 
-**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
+**Statut final : correctif des seuils d'âge en attente de fusion et de vérification publique.**
