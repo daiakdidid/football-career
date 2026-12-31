@@ -1428,104 +1428,383 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Villefranche-de-Rouergue", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Villefranche-de-Rouergue", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
       clubs: ["St. Villefranchois"],
-      clubDetails: { "St. Villefranchois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      clubDetails: {
+        "St. Villefranchois": {
+          city: "Villefranche-de-Rouergue",
+          officialName: "St. Villefranchois",
+          activity2026_27: "Seniors D1/D2/D3 · U13 D1/D3 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D1/D3 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/st-villefranchois",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/st-villefranchois",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/st-villefranchois"
+        }
+      }
     },
     {
-      city: "Rignac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Montbazens Rignac Grpt"],
-      clubDetails: { "Montbazens Rignac Grpt": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Rignac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["US Montbazens Rignac"],
+      clubDetails: {
+        "US Montbazens Rignac": {
+          city: "Rignac",
+          officialName: "Union Sportive Montbazens Rignac",
+          activity2026_27: "Seniors D2/D3/D5 2026-2027",
+          youthCompetition: "Parcours jeunes Montbazens-Rignac mutualisé ; le groupement n'est pas compté comme club autonome",
+          locationSource: "https://thefootdata.com/en/clubs/union-sportive-montbazens-rignac",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/union-sportive-montbazens-rignac",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/union-sportive-montbazens-rignac"
+        }
+      }
     },
     {
-      city: "Rieupeyroux", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Rieupeyroux Salvetat"],
-      clubDetails: { "Rieupeyroux Salvetat": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Rieupeyroux", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Foot Segala Rieupeyroux Salvetat"],
+      clubDetails: {
+        "Foot Segala Rieupeyroux Salvetat": {
+          city: "Rieupeyroux",
+          officialName: "Foot Segala Rieupeyroux Salvetat",
+          activity2026_27: "Seniors D1/D3 · U13 D1 · équipes U15/U17 2026-2027",
+          youthCompetition: "U13 D1, U15 et U17",
+          locationSource: "https://thefootdata.com/en/clubs/foot-segala-rieupeyroux-salvetat",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/foot-segala-rieupeyroux-salvetat",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/foot-segala-rieupeyroux-salvetat"
+        }
+      }
     },
     {
-      city: "Baraqueville", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Espoir Foot 88 Grpt"],
-      clubDetails: { "Espoir Foot 88 Grpt": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Baraqueville", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Espoir Football Club 88"],
+      clubDetails: {
+        "Espoir Football Club 88": {
+          city: "Baraqueville",
+          officialName: "Espoir Football Club 88",
+          activity2026_27: "Seniors D2/D4 · U13 et U11 2026-2027",
+          youthCompetition: "U13 et U11",
+          locationSource: "https://thefootdata.com/en/clubs/espoir-football-club-88",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/espoir-football-club-88",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/espoir-football-club-88"
+        }
+      }
     },
     {
-      city: "Millau", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Millau"],
-      clubDetails: { "Millau": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Millau", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["SO Millavois"],
+      clubDetails: {
+        "SO Millavois": {
+          city: "Millau",
+          officialName: "S.O. Millavois",
+          activity2026_27: "Seniors R3/D1/D2 · U13 D1/D2 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D1/D2 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/so-millavois",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/so-millavois",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/so-millavois"
+        }
+      }
     },
     {
-      city: "Rodez", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Rodez Aveyron"],
-      clubDetails: { "Rodez Aveyron": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Rodez", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Rodez Aveyron Football"],
+      clubDetails: {
+        "Rodez Aveyron Football": {
+          city: "Rodez",
+          officialName: "Rodez Aveyron Football",
+          activity2026_27: "Ligue 2 · équipes U15 à U19 et formation 2026-2027",
+          youthCompetition: "U15, U16, U17, U18 et U19",
+          locationSource: "https://rodezaveyronfootball.com/paul-lignon/",
+          locationSourceType: "official-home-stadium",
+          locationNote: "Le siège et le centre d'entraînement du club sont à Onet-le-Château ; le stade résident Paul-Lignon est situé à Rodez. La commune de référence du jeu est le stade principal.",
+          currentActivitySource: "https://thefootdata.com/en/clubs/rodez-aveyron-f",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/rodez-aveyron-f"
+        }
+      }
     },
     {
-      city: "Sébazac-Concourès", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Comtal Grpt"],
-      clubDetails: { "Comtal Grpt": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Sébazac-Concourès", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["FC Comtal"],
+      clubDetails: {
+        "FC Comtal": {
+          city: "Sébazac-Concourès",
+          officialName: "Fc Comtal",
+          activity2026_27: "Seniors D4 · U15/U17/U18/U19 2026-2027",
+          youthCompetition: "U15, U17, U18 et U19 ; pas d'U13 actuel confirmé",
+          locationSource: "https://thefootdata.com/en/clubs/fc-comtal",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-comtal",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/fc-comtal"
+        }
+      }
     },
     {
-      city: "Luc-la-Primaube", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Luc Primaube"],
-      clubDetails: { "Luc Primaube": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Luc-la-Primaube", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Luc Primaube FC"],
+      clubDetails: {
+        "Luc Primaube FC": {
+          city: "Luc-la-Primaube",
+          officialName: "Luc Primaube F.C.",
+          activity2026_27: "Seniors R3/D1 · U13 D1/D2 · équipes U15/U17 2026-2027",
+          youthCompetition: "U13 D1/D2, U15 et U17",
+          locationSource: "https://thefootdata.com/en/clubs/luc-primaube-fc",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/luc-primaube-fc",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/luc-primaube-fc"
+        }
+      }
     },
     {
-      city: "Onet-le-Château", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Onet Le Château"],
-      clubDetails: { "Onet Le Château": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Onet-le-Château", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Onet Le Chateau Football"],
+      clubDetails: {
+        "Onet Le Chateau Football": {
+          city: "Onet-le-Château",
+          officialName: "Onet Le Chateau Football",
+          activity2026_27: "Seniors R2/D1/D2 · U13 D1/D2 · équipes U15/U17 2026-2027",
+          youthCompetition: "U13 D1/D2, U15 et U17",
+          locationSource: "https://thefootdata.com/en/clubs/onet-le-chateau-football",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/onet-le-chateau-football",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/onet-le-chateau-football"
+        }
+      }
     },
     {
-      city: "Le Monastère", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["F.C. Monastérien"],
-      clubDetails: { "F.C. Monastérien": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Le Monastère", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["FC Monasterien"],
+      clubDetails: {
+        "FC Monasterien": {
+          city: "Le Monastère",
+          officialName: "F.C. Monasterien",
+          activity2026_27: "Seniors D2/D4 · U13 D1 · équipes U15/U17 2026-2027",
+          youthCompetition: "U13 D1, U15 et U17",
+          locationSource: "https://thefootdata.com/en/clubs/fc-monasterien",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-monasterien",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/fc-monasterien"
+        }
+      }
     },
     {
-      city: "Druelle-Balsac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Druelle"],
-      clubDetails: { "Druelle": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Druelle-Balsac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Druelle FC"],
+      clubDetails: {
+        "Druelle FC": {
+          city: "Druelle-Balsac",
+          officialName: "Druelle F. C.",
+          activity2026_27: "Seniors D1/D3/D4 · U17/U15/U13 2026-2027",
+          youthCompetition: "U17, U15 et U13",
+          locationSource: "https://thefootdata.com/en/clubs/druelle-f-c",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/druelle-f-c",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/druelle-f-c"
+        }
+      }
     },
     {
-      city: "Aubin", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Combes"],
-      clubDetails: { "Combes": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Aubin", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Et.S. Combes"],
+      clubDetails: {
+        "Et.S. Combes": {
+          city: "Aubin",
+          officialName: "Et.S. Combes",
+          activity2026_27: "Seniors D2/D3/D5 · U17 D2 · U15 D2 · U11 2026-2027",
+          youthCompetition: "U17 D2, U15 D2 et U11",
+          locationSource: "https://thefootdata.com/en/clubs/ets-combes",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ets-combes",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/ets-combes"
+        }
+      }
     },
+
     {
-      city: "Aubin", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["J.S. Bassin Aveyron"],
-      clubDetails: { "J.S. Bassin Aveyron": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
-    },
-    {
-      city: "Villeneuve", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Villeneuve", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
       clubs: ["Ouest Aveyron Football"],
-      clubDetails: { "Ouest Aveyron Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      clubDetails: {
+        "Ouest Aveyron Football": {
+          city: "Villeneuve",
+          officialName: "Ouest Aveyron Football",
+          activity2026_27: "Seniors D2/D4 · U13 D2/D4 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D2/D4 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/ouest-aveyron-football",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/ouest-aveyron-football",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/ouest-aveyron-football"
+        }
+      }
     },
     {
-      city: "Olemps", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Olemps"],
-      clubDetails: { "Olemps": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Naucelle", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["FC Naucellois"],
+      clubDetails: {
+        "FC Naucellois": {
+          city: "Naucelle", officialName: "F.C. Naucellois",
+          activity2026_27: "Seniors D2/D4 · U13 D3 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D3 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/fc-naucellois",
+          locationSourceType: "secondary-fff-club-register",
+          currentActivitySource: "https://thefootdata.com/en/clubs/fc-naucellois",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/fc-naucellois"
+        }
+      }
     },
     {
-      city: "Saint-Geniez-d'Olt", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["St Geniez d'Olt"],
-      clubDetails: { "St Geniez d'Olt": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Olemps", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["AS Olemps"],
+      clubDetails: {
+        "AS Olemps": {
+          city: "Olemps",
+          officialName: "A.S. Olemps",
+          activity2026_27: "Seniors D1/D3 · U13 D2 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D2 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/as-olemps",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-olemps",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/as-olemps"
+        }
+      }
     },
     {
-      city: "Espalion", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Espalion/Bozouls"],
-      clubDetails: { "Espalion/Bozouls": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Saint-Geniez-d'Olt", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["AS de St Geniez d'Olt"],
+      clubDetails: {
+        "AS de St Geniez d'Olt": {
+          city: "Saint-Geniez-d'Olt",
+          officialName: "A.S. De St Geniez D'Olt",
+          activity2026_27: "Seniors D1/D4 · U13 D2 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D2 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt"
+        }
+      }
     },
     {
-      city: "Aguessac", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Aguessac"],
-      clubDetails: { "Aguessac": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Espalion", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["US Espalionnaise"],
+      clubDetails: {
+        "US Espalionnaise": {
+          city: "Espalion",
+          officialName: "U.S. Espalionnaise",
+          activity2026_27: "Seniors D1/D3 · équipes jeunes répertoriées 2026-2027",
+          youthCompetition: "Parcours jeunes en partie mutualisé avec Bozouls ; le groupement n'est pas compté comme club autonome",
+          locationSource: "https://thefootdata.com/en/clubs/us-espalionnaise",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-espalionnaise",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/us-espalionnaise"
+        }
+      }
     },
     {
-      city: "Saint-Affrique", region: "Occitanie", country: "France", clubsPrecision: "city",
+      city: "Aguessac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["AS d'Aguessac"],
+      clubDetails: {
+        "AS d'Aguessac": {
+          city: "Aguessac",
+          officialName: "A.S. D'Aguessac",
+          activity2026_27: "Seniors D1/D3/D5 · U17 D2 · U15 D2 · U13 D4 · U11 D1 2026-2027",
+          youthCompetition: "U17 D2, U15 D2, U13 D4 et U11 D1",
+          locationSource: "https://thefootdata.com/en/clubs/as-daguessac",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/as-daguessac",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/as-daguessac"
+        }
+      }
+    },
+    {
+      city: "Saint-Affrique", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
       clubs: ["St. St Affricain"],
-      clubDetails: { "St. St Affricain": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      clubDetails: {
+        "St. St Affricain": {
+          city: "Saint-Affrique",
+          officialName: "St. St Affricain",
+          activity2026_27: "Seniors D1/D2 · U13 D1/D3 · équipes jeunes 2026-2027",
+          youthCompetition: "U13 D1/D3 et équipes jeunes",
+          locationSource: "https://thefootdata.com/en/clubs/st-st-affricain",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/st-st-affricain",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/st-st-affricain"
+        }
+      }
     },
     {
-      city: "Réquista", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Réquista"],
-      clubDetails: { "Réquista": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
+      city: "Réquista", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["US Requistanaise"],
+      clubDetails: {
+        "US Requistanaise": {
+          city: "Réquista",
+          officialName: "U.S. Requistanaise",
+          activity2026_27: "Seniors D1/D3 · parcours jeune Réquista/Pareloup documenté en 2026-2027",
+          youthCompetition: "Parcours jeunes mutualisé Réquista/Pareloup ; non assimilé à un club autonome",
+          locationSource: "https://thefootdata.com/en/clubs/us-requistanaise",
+          locationSourceType: "secondary-fff-club-register",
+          locationNote: "",
+          currentActivitySource: "https://thefootdata.com/en/clubs/us-requistanaise",
+          competitionRulesSource: "https://aveyron.fff.fr/simple/composition-des-poules-seniors/",
+          youthRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+          source: "https://thefootdata.com/en/clubs/us-requistanaise"
+        }
+      }
     },
     {
       city: "Septèmes-les-Vallons", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
