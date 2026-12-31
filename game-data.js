@@ -4944,8 +4944,7 @@ window.FOOTBALL_GAME_DATA = {
           source: "https://thefootdata.com/en/clubs/la-gauloise-le-gault-st-denis"
         }
       }
-    }
-
+    },
     {
       city: "Brest", region: "Bretagne", country: "France", clubsPrecision: "city",
       clubs: ["AS BRESTOISE"],
