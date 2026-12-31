@@ -11,11 +11,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Aguessac",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Aiglun",
       "region": "Alpes-de-Haute-Provence",
       "country": "France"
@@ -166,11 +161,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Aubin",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Aubusson",
       "region": "Creuse",
       "country": "France"
@@ -233,11 +223,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bagard",
       "region": "Gard",
-      "country": "France"
-    },
-    {
-      "city": "Baraqueville",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -1011,11 +996,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Druelle-Balsac",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Dugny",
       "region": "Seine-Saint-Denis",
       "country": "France"
@@ -1073,11 +1053,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Erquy",
       "region": "Côtes-d'Armor",
-      "country": "France"
-    },
-    {
-      "city": "Espalion",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -1621,11 +1596,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Le Monastère",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Le Pescher",
       "region": "Corrèze",
       "country": "France"
@@ -1806,11 +1776,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Luc-la-Primaube",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Luc-sur-Orbieu",
       "region": "Aude",
       "country": "France"
@@ -1983,11 +1948,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Metz",
       "region": "Moselle",
-      "country": "France"
-    },
-    {
-      "city": "Millau",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -2251,18 +2211,8 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Olemps",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Oletta",
       "region": "Haute-Corse",
-      "country": "France"
-    },
-    {
-      "city": "Onet-le-Château",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -2556,11 +2506,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Réquista",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Revel",
       "region": "Haute-Garonne",
       "country": "France"
@@ -2576,18 +2521,8 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Rieupeyroux",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Riez",
       "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Rignac",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -2608,11 +2543,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Rochemaure",
       "region": "Ardèche",
-      "country": "France"
-    },
-    {
-      "city": "Rodez",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -2678,11 +2608,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Sadroc",
       "region": "Corrèze",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Affrique",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -2763,11 +2688,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Gatien-des-Bois",
       "region": "Calvados",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Geniez-d'Olt",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -3023,11 +2943,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Schirrhein",
       "region": "Bas-Rhin",
-      "country": "France"
-    },
-    {
-      "city": "Sébazac-Concourès",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -3371,11 +3286,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Villefranche-de-Rouergue",
-      "region": "Aveyron",
-      "country": "France"
-    },
-    {
       "city": "Villejuif",
       "region": "Val-de-Marne",
       "country": "France"
@@ -3398,11 +3308,6 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Villenave-d'Ornon",
       "region": "Gironde",
-      "country": "France"
-    },
-    {
-      "city": "Villeneuve",
-      "region": "Aveyron",
       "country": "France"
     },
     {
@@ -3778,6 +3683,101 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Traînel",
       "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Villefranche-de-Rouergue",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Millau",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Onet-le-Château",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Luc-la-Primaube",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Le Monastère",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Druelle-Balsac",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Aubin",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Villeneuve",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Olemps",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Geniez-d'Olt-et-d'Aubrac",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Aguessac",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Affrique",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Rodez",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "La Fouillade",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Naucelle",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Belmont-sur-Rance",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Sévérac-d'Aveyron",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Savignac",
+      "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Parthem",
+      "region": "Aveyron",
       "country": "France"
     },
   ],
