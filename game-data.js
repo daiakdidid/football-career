@@ -886,7 +886,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Prix-lès-Mézières", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["OCPAM"],
-      clubDetails: { "OCPAM": { officialName: "Olympique Charleville Prix Ardenne Métropole", youthCompetition: "U13 M3 · saison 2026-2027 ; école de football U6-U13 documentée par le club", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.ocpam.fr/contact-club", locationSourceType: "official-club-site", currentActivitySource: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z/3-u13-bjjz", source: "https://www.ocpam.fr/" } }
+      clubDetails: { "OCPAM": { minAge: 6, verifiedMinAge: 6, officialName: "Olympique Charleville Prix Ardenne Métropole", youthCompetition: "U13 M3 · saison 2026-2027 ; école de football U6-U13 documentée par le club", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.ocpam.fr/contact-club", locationSourceType: "official-club-site", currentActivitySource: "https://scorenco.com/football/clubs/as-prix-les-mezieres-2k6z/3-u13-bjjz", source: "https://www.ocpam.fr/" } }
     },
     {
       city: "Troyes", region: "Grand Est", country: "France", departmentNumber: "10", clubsPrecision: "city",
