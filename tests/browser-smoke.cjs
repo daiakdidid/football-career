@@ -97,6 +97,7 @@ const { chromium } = require("playwright");
         "Brissy-Hamégicourt","Charmes","Itancourt","Ribemont","Coucy-le-Château-Auffrique",
         "Chauny","Chavignon","Belleu","Braine"
       ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
       const cityDirectory = window.cityDirectory?.France || [];
       const missingCityDirectory = expectedCities.filter(city =>
         !cityDirectory.some(entry => entry.city === city && entry.region === "Aisne")
@@ -120,6 +121,8 @@ const { chromium } = require("playwright");
           !club.details.officialName ||
           !club.details.districtGroup
         ).map(club => club.name),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        groupCounts: ["A","B","C"].map(group => clubs.filter(club => club.details.districtGroup === "U13 D1 groupe " + group).length),
         missingCityDirectory,
         ageEvidenceDoesNotBlock: [
           isClubEligibleAtAge({}, 5),
@@ -132,6 +135,8 @@ const { chromium } = require("playwright");
         aisneTwentyClubCoverage.uniqueCount !== 20 ||
         aisneTwentyClubCoverage.missing.length ||
         aisneTwentyClubCoverage.missingLocationEvidence.length ||
+        aisneTwentyClubCoverage.wrongCity.length ||
+        aisneTwentyClubCoverage.groupCounts.join(",") !== "8,9,3" ||
         aisneTwentyClubCoverage.missingCityDirectory.length ||
         aisneTwentyClubCoverage.ageEvidenceDoesNotBlock.some(value => value !== true)) {
       throw new Error("L'Aisne doit proposer 20 clubs documentés sans verrouillage par preuves de catégories : " + JSON.stringify(aisneTwentyClubCoverage));
