@@ -3173,6 +3173,146 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Brou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["ETOILE DE BROU"],
+      clubDetails: {
+        "ETOILE DE BROU": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/et-brou" }
+      }
+    },
+    {
+      city: "Bû", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["RCBU ABONDANT"],
+      clubDetails: {
+        "RCBU ABONDANT": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/racing-club-bu-abondant" }
+      }
+    },
+    {
+      city: "Chartres", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["C'CHARTRES FOOTBALL"],
+      clubDetails: {
+        "C'CHARTRES FOOTBALL": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/cchartres-football" }
+      }
+    },
+    {
+      city: "Châteauneuf-en-Thymerais", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AS CHATEAUNEUF EN THYMERAIS"],
+      clubDetails: {
+        "AS CHATEAUNEUF EN THYMERAIS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/avs-chateauneuf-en-thymerais" }
+      }
+    },
+    {
+      city: "Dreux", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["FC DROUAIS"],
+      clubDetails: {
+        "FC DROUAIS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-drouais-dreux" }
+      }
+    },
+    {
+      city: "Épernon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AM. EPERNON"],
+      clubDetails: {
+        "AM. EPERNON": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/am-epernon" }
+      }
+    },
+    {
+      city: "Illiers-Combray", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["UNI.POP. ILLIERS COMBRAY"],
+      clubDetails: {
+        "UNI.POP. ILLIERS COMBRAY": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/unipop-illiers-combray" }
+      }
+    },
+    {
+      city: "Janville", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AS TOURY-JANVILLE"],
+      clubDetails: {
+        "AS TOURY-JANVILLE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/as-toury-janville" }
+      }
+    },
+    {
+      city: "Lucé", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["FC LUCE OUEST"],
+      clubDetails: {
+        "FC LUCE OUEST": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-luce-ouest" }
+      }
+    },
+    {
+      city: "Luisant", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["LUISANT AC"],
+      clubDetails: {
+        "LUISANT AC": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/luisant-ac" }
+      }
+    },
+    {
+      city: "Maintenon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["ES MAINTENON PIERRES"],
+      clubDetails: {
+        "ES MAINTENON PIERRES": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ents-maintenon-pierres-f" }
+      }
+    },
+    {
+      city: "Mainvilliers", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["CS MAINVILLIERS"],
+      clubDetails: {
+        "CS MAINVILLIERS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/cs-mainvilliers-football" }
+      }
+    },
+    {
+      city: "Nogent-le-Roi", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["ES NOGENT LE ROI"],
+      clubDetails: {
+        "ES NOGENT LE ROI": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ents-nogent-le-roi" }
+      }
+    },
+    {
+      city: "Nogent-le-Rotrou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AM.S. NOGENT LE ROTROU"],
+      clubDetails: {
+        "AM.S. NOGENT LE ROTROU": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ams-nogent-le-rotrou" }
+      }
+    },
+    {
+      city: "Saint-Georges-sur-Eure", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["FC ST GEORGES SUR EURE"],
+      clubDetails: {
+        "FC ST GEORGES SUR EURE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-st-georges-s-eure" }
+      }
+    },
+    {
+      city: "Saint-Rémy-sur-Avre", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["FC REMOIS ST REMY SUR AVRE"],
+      clubDetails: {
+        "FC REMOIS ST REMY SUR AVRE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/fc-remois-st-remy-sur-avre" }
+      }
+    },
+    {
+      city: "Sours", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AM. SOURS"],
+      clubDetails: {
+        "AM. SOURS": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/am-sours" }
+      }
+    },
+    {
+      city: "Tréon", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AM.S. TREON"],
+      clubDetails: {
+        "AM.S. TREON": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/ams-treon" }
+      }
+    },
+    {
+      city: "Villemeux-sur-Eure", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AS VILLEMEUX"],
+      clubDetails: {
+        "AS VILLEMEUX": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/as-villemeux-s-eure" }
+      }
+    },
+    {
+      city: "Ymonville", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
+      clubs: ["AV. YMONVILLE"],
+      clubDetails: {
+        "AV. YMONVILLE": { minAge: 11, maxAge: 13, youthCompetition: "Critérium U13 D1/D2/D3 · 2026-2027", source: "https://thefootdata.com/en/clubs/av-ymonville" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
