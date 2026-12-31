@@ -234,6 +234,46 @@ const { chromium } = require("playwright");
       throw new Error("Le décor de stade doit être disponible pour les carrières seniors : " + JSON.stringify(stadiumBackgroundRules));
     }
 
+    const completeLeagueDirectoryCoverage = await page.evaluate(() => {
+      const countries = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"];
+      const coverage = {};
+      const missing = [];
+      for (const country of countries) {
+        const leagues = gameData.leagueDirectory?.[country] || [];
+        coverage[country] = { leagues: leagues.length, clubs: 0 };
+        for (const league of leagues) {
+          for (const name of league.clubs || []) {
+            coverage[country].clubs += 1;
+            const label = getSeniorCompetitionLabel({ name, country });
+            if (label !== league.division) missing.push({ country, name, expected: league.division, actual: label });
+          }
+        }
+      }
+      return { coverage, missing };
+    });
+    if (completeLeagueDirectoryCoverage.missing.length ||
+        Object.keys(completeLeagueDirectoryCoverage.coverage).length !== 5 ||
+        Object.values(completeLeagueDirectoryCoverage.coverage).some(item => item.clubs === 0)) {
+      throw new Error("Chaque club du référentiel national doit afficher sa division saisonnière exacte : " + JSON.stringify(completeLeagueDirectoryCoverage));
+    }
+
+    const clubAliasCoverage = await page.evaluate(() => ({
+      psg: getSeniorCompetitionLabel({ name:"PSG", country:"France" }),
+      manUtd: getSeniorCompetitionLabel({ name:"Man Utd", country:"Angleterre" }),
+      bayern: getSeniorCompetitionLabel({ name:"Bayern Munich", country:"Allemagne" }),
+      inter: getSeniorCompetitionLabel({ name:"Inter Milan", country:"Italie" }),
+      barca: getSeniorCompetitionLabel({ name:"Barça", country:"Espagne" }),
+      staleLeagueInfo: getSeniorCompetitionLabel({ name:"Paris Saint-Germain", country:"France", leagueInfo:{ division:"Ligue 3", tier:3 } })
+    }));
+    if (clubAliasCoverage.psg !== "Ligue 1" ||
+        clubAliasCoverage.manUtd !== "Premier League" ||
+        clubAliasCoverage.bayern !== "Bundesliga" ||
+        clubAliasCoverage.inter !== "Serie A" ||
+        clubAliasCoverage.barca !== "Primera División" ||
+        clubAliasCoverage.staleLeagueInfo !== "Ligue 1") {
+      throw new Error("Les alias de clubs et le référentiel courant doivent prévaloir sur les données périmées : " + JSON.stringify(clubAliasCoverage));
+    }
+
     const fiveCountrySeniorDivisions = await page.evaluate(() => {
       const countries = ["France", "Italie", "Allemagne", "Angleterre", "Espagne"];
       return Object.fromEntries(countries.map(country => {
