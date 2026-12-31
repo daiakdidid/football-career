@@ -312,6 +312,27 @@ const { chromium } = require("playwright");
       throw new Error("Les réserves des Hauts-de-France ne doivent pas écraser le niveau de l'équipe première : " + JSON.stringify(hautsDeFranceReserveDistinction));
     }
 
+    const normandyReserveDistinction = await page.evaluate(() => ({
+      havreFirst: getSeniorCompetitionLabel({ name:"Le Havre AC", country:"France" }),
+      havreReserve: getSeniorCompetitionLabel({ name:"Le Havre AC 2", country:"France" }),
+      rouenFirst: getSeniorCompetitionLabel({ name:"FC Rouen 1899", country:"France" }),
+      rouenReserve: getSeniorCompetitionLabel({ name:"FC Rouen 2", country:"France" }),
+      quevillyReserve: getSeniorCompetitionLabel({ name:"Quevilly Rouen Métropole 2", country:"France" }),
+      avranchesReserve: getSeniorCompetitionLabel({ name:"US Avranches 2", country:"France" }),
+      granvilleReserve: getSeniorCompetitionLabel({ name:"US Granville 2", country:"France" }),
+      tourlaville: getSeniorCompetitionLabel({ name:"AS Tourlaville", country:"France" })
+    }));
+    if (normandyReserveDistinction.havreFirst !== "Ligue 1" ||
+        normandyReserveDistinction.havreReserve !== "Régional 1 Normandie" ||
+        normandyReserveDistinction.rouenFirst !== "Ligue 3" ||
+        normandyReserveDistinction.rouenReserve !== "Régional 1 Normandie" ||
+        normandyReserveDistinction.quevillyReserve !== "Régional 1 Normandie" ||
+        normandyReserveDistinction.avranchesReserve !== "Régional 1 Normandie" ||
+        normandyReserveDistinction.granvilleReserve !== "Régional 1 Normandie" ||
+        normandyReserveDistinction.tourlaville !== "Régional 1 Normandie") {
+      throw new Error("Les équipes réserves normandes doivent être distinguées des équipes premières : " + JSON.stringify(normandyReserveDistinction));
+    }
+
     const completeLeagueDirectoryCoverage = await page.evaluate(() => {
       const countries = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"];
       const coverage = {};
