@@ -1008,6 +1008,37 @@ const { chromium } = require("playwright");
     }
     console.log("Couverture de 20 clubs autonomes en Cantal : OK");
 
+
+    const charenteTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["AS St Yrieix 16","Saint-Yrieix-sur-Charente"],["FC La Roche-Rivières","La Rochefoucauld"],
+        ["JS Angoulême Basseau","Angoulême"],["JA Bel-Air","Angoulême"],["CS Angoulême Leroy","Angoulême"],
+        ["Angoulême Charente FC","Soyaux"],["AS Soyaux","Soyaux"],["Jarnac Sports","Jarnac"],
+        ["OFC Ruelle","Ruelle-sur-Touvre"],["UA Cognac Football","Châteaubernard"],["ES Mornac","Mornac"],
+        ["AS Aigre","Aigre"],["Stade Ruffécois","Ruffec"],["AJ Montmoreau","Montmoreau"],
+        ["AL St-Brice 16","Saint-Brice"],["CS Saint-Michel","Saint-Michel"],["US Abzac","Abzac"],
+        ["JS Exideuil","Exideuil"],["US Etagnac","Etagnac"],["SC Agris","Agris"]
+      ];
+      const locations=window.FOOTBALL_GAME_DATA.locations.filter(l=>l.departmentNumber==="16"&&l.region==="Nouvelle-Aquitaine"&&l.country==="France");
+      const clubs=locations.flatMap(l=>(l.clubs||[]).map(name=>({name,city:l.city,details:l.clubDetails?.[name]||{}})));
+      const directory=window.cityDirectory?.France||[];
+      const cities=[...new Set(expected.map(x=>x[1]))];
+      return {
+        count:clubs.length,uniqueCount:new Set(clubs.map(c=>c.name)).size,uniqueCities:new Set(clubs.map(c=>c.city)).size,
+        missing:expected.filter(([n,c])=>!clubs.some(x=>x.name===n&&x.city===c)),
+        unexpected:clubs.filter(c=>!expected.some(([n])=>n===c.name)).map(c=>c.name),
+        missingEvidence:clubs.filter(c=>!c.details.officialName||c.details.city!==c.city||c.details.districtGroup!=="District de la Charente"||!c.details.activity2026_27||!c.details.locationSource||c.details.locationSourceType!=="secondary"||!c.details.currentActivitySource||!["official","secondary"].includes(c.details.currentActivitySourceType)||!c.details.districtDirectorySource||!c.details.source||!c.details.officialCompetitionSource).map(c=>c.name),
+        unsupportedAgeGates:clubs.filter(c=>c.details.minAge!=null||c.details.maxAge!=null).map(c=>c.name),
+        missingCityDirectory:cities.filter(c=>!directory.some(x=>x.city===c&&x.region==="Charente")),
+        excludedGroupements:clubs.some(c=>/^(GJ |Groupement|Entente)/i.test(c.name)),
+        ageEligibility:[isClubEligibleAtAge({},5),isClubEligibleAtAge({},12),isClubEligibleAtAge({},17)]
+      };
+    });
+    if(charenteTwentyClubCoverage.count!==20||charenteTwentyClubCoverage.uniqueCount!==20||charenteTwentyClubCoverage.uniqueCities!==17||charenteTwentyClubCoverage.missing.length||charenteTwentyClubCoverage.unexpected.length||charenteTwentyClubCoverage.missingEvidence.length||charenteTwentyClubCoverage.unsupportedAgeGates.length||charenteTwentyClubCoverage.missingCityDirectory.length||charenteTwentyClubCoverage.excludedGroupements||charenteTwentyClubCoverage.ageEligibility.some(v=>v!==true)){
+      throw new Error("La Charente doit proposer 20 clubs autonomes documentés dans 17 communes : "+JSON.stringify(charenteTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Charente : OK");
+
     const bouchesTwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "FC Septèmes-Consolat","AS Grans","Gardanne-Biver FC","AS Gémenos","AS Rognac",
