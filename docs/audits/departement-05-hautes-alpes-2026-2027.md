@@ -1,7 +1,7 @@
 # Département 05 — Hautes-Alpes : audit du vivier de 20 clubs 2026-2027
 
 **État : intégré sur la branche d'audit ; validation finale en attente des tests navigateur, de la revue, de la fusion et du contrôle GitHub Pages.**  
-**Périmètre :** 20 structures footballistiques distinctes, 16 communes de référence, toutes rattachées au département des Hautes-Alpes (05).
+**Périmètre :** 20 structures footballistiques distinctes, 17 communes de référence, toutes rattachées au département des Hautes-Alpes (05).
 
 ## Méthode et niveau de preuve
 
@@ -11,7 +11,7 @@ La sélection combine trois types de sources, sans les confondre :
 2. **Sources de clubs et répertoires d'associations** : elles confirment l'existence, le siège communal déclaré et l'objet footballistique des structures locales, même lorsqu'aucune équipe engagée en 2026-2027 n'a été retrouvée.
 3. **Références secondaires** : elles complètent les fiches d'équipes ou les historiques lorsque les documents officiels ne donnent pas toutes les informations.
 
-**Important :** une association inscrite au RNA avec un objet football n'est pas automatiquement la preuve d'une équipe actuellement engagée en championnat. Pour cinq structures, la présence d'une équipe compétitive en 2026-2027 n'a pas été confirmée. Elles sont signalées comme telles dans les données du jeu ; aucun niveau ni aucune catégorie d'âge ne leur est inventé. Leur disponibilité effective pour une inscription ou un transfert doit être confirmée avant de simuler une signature. Les deux structures particulières — futsal et groupement féminin — sont aussi explicitement typées pour ne pas les confondre avec un club masculin de football à 11.
+**Important :** une association inscrite au RNA avec un objet football n'est pas automatiquement la preuve d'une équipe actuellement engagée en championnat. Pour sept structures, la présence d'une équipe indépendante engagée en 2026-2027 n'a pas été confirmée (deux sont impliquées dans des ententes de jeunes). Elles sont signalées comme telles dans les données du jeu ; aucun niveau ni aucune catégorie d'âge ne leur est inventé. Leur disponibilité effective pour une inscription ou un transfert doit être confirmée avant de simuler une signature. Les deux structures particulières — futsal et groupement féminin — sont aussi explicitement typées pour ne pas les confondre avec un club masculin de football à 11.
 
 ## Les 20 structures intégrées
 
@@ -23,10 +23,10 @@ La sélection combine trois types de sources, sans les confondre :
 | 4 | AS Embrunaise | Embrun | Football à 11 ; jeunes 2026-2027 et seniors District |
 | 5 | Chorges Olympique | Chorges | Club de football associatif ; engagement 2026-2027 à confirmer |
 | 6 | L'avance FC | La Bâtie-Neuve (stade principal) et Chorges (second terrain) | Football à 11 ; club local et ententes de jeunes/seniors documentées |
-| 7 | FC la Saulce | La Saulce | Club de football associatif ; engagement indépendant 2026-2027 à confirmer |
+| 7 | FC la Saulce | La Saulce | Club associatif ; participation U16 via l'Entente La Saulce/Avance, sans équipe indépendante confirmée |
 | 8 | Gap Foot 05 | Gap | Football à 11 ; équipes jeunes et seniors de niveau régional 2026-2027 |
 | 9 | St Crepin Eygliers Sp. | Eygliers | Football à 11 ; seniors District 3 en 2026-2027 |
-| 10 | Groupement Feminin des Alpes | Gap | Groupement de football féminin ; filière distincte |
+| 10 | Groupement Feminin des Alpes | Eygliers | Groupement de football féminin ; filière distincte |
 | 11 | L'argentiere Sp. | L'Argentière-la-Bessée | Football à 11 ; seniors District 1 en 2026-2027 |
 | 12 | La Roche Sports | La Roche-des-Arnauds | Football à 11 ; seniors District 2 en 2026-2027 |
 | 13 | Laragne Sp. | Laragne-Montéglin | Football à 11 ; seniors District 2 et jeunes 2026-2027 |
