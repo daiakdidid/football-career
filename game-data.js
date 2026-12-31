@@ -4406,7 +4406,6 @@ window.FOOTBALL_GAME_DATA = {
 
 
     {
-    {
       city: "Dammarie", region: "Centre-Val de Loire", country: "France", departmentNumber: "28", clubsPrecision: "city",
       clubs: ["DAMMARIE FOOT BOIS GUESLIN"],
       clubDetails: {
