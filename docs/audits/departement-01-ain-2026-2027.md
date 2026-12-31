@@ -303,6 +303,6 @@ Source primaire : Bulletin officiel du District de l'Ain n°23 du 17 décembre 2
 
 ### Contrôle des plateaux U7/U9/U11 — pièces de suivi de décembre 2026
 
-Le même bulletin indique des feuilles de plateau manquantes pour des équipes U11 de Bourg Sud (plusieurs poules), US Culoz Grand Colombier et pour des équipes U9 et U7 de clubs nommés. Ces mentions confirment l'existence de participations ou de feuilles de suivi pour les équipes expressément citées, mais ne constituent pas une liste exhaustive des clubs engagés. Le document rappelle aussi les possibilités d'ajout ou de retrait d'équipes avant la reprise de la troisième phase le 30 janvier 2027.
+Le même bulletin indique des feuilles de plateau manquantes pour des équipes U11 de Bourg Sud (poules H et D) et US Culoz Grand Colombier (poule J) ; pour U9, AS Saint-Laurentin (poule T) et FC Priay (poule O) ; pour U7, Bourg Sud (poule E Bresse) et Foot Trois Rivières (poule O Val de Saône). Ces mentions confirment l'existence de participations ou de feuilles de suivi pour les équipes expressément citées, mais ne constituent pas une liste exhaustive des clubs engagés. Le document rappelle aussi les possibilités d'ajout ou de retrait d'équipes avant la reprise de la troisième phase le 30 janvier 2027.
 
 **Limite de portée :** les lignes relatives aux feuilles manquantes ne doivent pas être interprétées comme l'ensemble des engagements U7/U9/U11 du département. Elles sont utilisées comme preuves ponctuelles uniquement pour les équipes explicitement nommées.
