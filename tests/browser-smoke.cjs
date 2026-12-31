@@ -1147,7 +1147,8 @@ const { chromium } = require("playwright");
           !club.details.districtGroup ||
           !club.details.activity2026_27 ||
           !Array.isArray(club.details.seniorTeams2026_27) ||
-          club.details.seniorTeams2026_27.length === 0 ||
+          (club.details.seniorTeams2026_27.length === 0 &&
+            !/aucune équipe senior masculine compétitive recensée/i.test(club.details.activity2026_27 || "")) ||
           !club.details.locationSource ||
           club.details.locationSourceType !== "secondary" ||
           !club.details.currentActivitySource ||
