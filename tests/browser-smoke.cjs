@@ -76,6 +76,7 @@ const { chromium } = require("playwright");
         "U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20" ||
         ainAgeEligibility.categoryResults.slice(0, 8).some(item => !item.eligible) ||
         ainAgeEligibility.categoryResults.slice(8, 10).some(item => !item.eligible) ||
+        ainAgeEligibility.categoryResults.slice(10, 12).some(item => item.eligible) ||
         ainAgeEligibility.categoryResults.slice(12).some(item => item.eligible) ||
         ainAgeEligibility.u15.join(",") !== "true,true,false" ||
         ainAgeEligibility.u17.join(",") !== "true,true,false" ||
