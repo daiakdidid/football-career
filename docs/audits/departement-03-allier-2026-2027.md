@@ -35,8 +35,8 @@ Cette distinction évite de présenter un groupement de jeunes comme un club sen
 | 16 | UST Huriel | US de la Toque Huriel | Huriel | U13 D3 |
 | 17 | US Lusigny | US Lusignoise | Lusigny | U13 D3 |
 | 18 | SC Avermes | Sporting Club Avermois | Avermes | U13 D4 |
-| 19 | AS Néris | Association Sportive Nérisienne | Néris-les-Bains | U13 D5 |
-| 20 | US Vallon | US Vallonnaise | Vallon-en-Sully | U13 D4 |
+| 19 | AS Néris | AS Néris | Néris-les-Bains | U13 D5 |
+| 20 | US Vallon | US Vallon | Vallon-en-Sully | U13 D4 |
 
 ## Références officielles de compétition
 
