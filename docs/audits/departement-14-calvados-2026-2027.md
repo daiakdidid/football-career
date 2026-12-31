@@ -1,6 +1,6 @@
 # Département 14 — Calvados : audit de 20 clubs 2026-2027
 
-**État : correction documentaire et technique en cours de validation.** Le vivier de 20 clubs est intégré ; cet audit corrige une erreur de qualification de l'activité senior de FC Vital ACDC. La validation de cette correction sera acquise après tests et nouvelle publication.
+**État : validé, fusionné et publié le 31 décembre 2026.** La correction de l'identité et de l'activité de FC Vital ACDC est intégrée et vérifiée sur le site publié.
 
 ## Méthode et niveau de preuve
 
@@ -90,7 +90,9 @@ Les ententes et groupements de jeunes ne sont pas comptés comme clubs autonomes
 - [x] Correction de l'identité actuelle et des équipes de FC Vital ACDC ; aucune équipe senior masculine inventée.
 - [x] Tests navigateur sur la branche réussis (PR #112, run 53015834106).
 - [x] Relecture finale du diff et validation des contrôles.
-- [ ] Fusion dans `main`.
-- [ ] Déploiement GitHub Pages et test du site réellement publié.
+- [x] Fusion dans `main` (PR #112, commit `7e30414568c062e6f697b8cf2844810cd4376011`).
+- [x] Tests navigateur sur `main` réussis (run 53015974861).
+- [x] Déploiement GitHub Pages réussi (run 53015974855, tentative 2).
+- [x] Test navigateur du site réellement publié réussi (run 53016080902).
 
-**Statut : correction préparée ; validation technique et nouvelle publication encore en attente.**
+**Statut final : département 14 corrigé, validé, fusionné, déployé et vérifié sur le site publié.**
