@@ -8,18 +8,34 @@
 
 La sélection retient des associations de football identifiables, présentes dans les compétitions officielles du District en 2026-2027. Les groupements de jeunes (GJ) ne sont pas comptés comme clubs autonomes supplémentaires. Lorsque le calendrier indique une équipe réserve (suffixe « (2) »), le club reste compté une seule fois ; l'activité de l'association et de son équipe première est vérifiée séparément dans le répertoire public.
 
-Les calendriers D1, D2-A et D2-B constituent la preuve officielle d'engagement en compétition. Le répertoire Mon Petit Club, qui déclare reprendre le référentiel public FFF, sert au recoupement des noms et des communes. Les fiches de club consultées confirment notamment les adresses et les équipes engagées pour la saison 2026-2027.
+Les calendriers D1, D2-A et D2-B constituent la preuve officielle d'engagement en compétition. Le répertoire TheFootData du District et les 20 fiches individuelles servent au recoupement des noms, affiliations, adresses et communes. Ces fiches sont des sources secondaires ; elles ne remplacent pas les calendriers officiels du District pour prouver l'engagement en compétition.
 
 Sources :
 - District de la Creuse, *Calendriers des Seniors 2026-2027* : https://foot23.fff.fr/simple/calendriers-des-seniors-garcons-et-filles/
 - District de la Creuse, *Départemental 1 — Poule unique 2026-2027* : https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/550f1f04669c16c7f42a1056cdef94c7.pdf
 - District de la Creuse, *Départemental 2 — Poule A 2026-2027* : https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/6d7695323553520962066eaf69dd2939.pdf
 - District de la Creuse, *Départemental 2 — Poule B 2026-2027* : https://foot23.fff.fr/wp-content/uploads/sites/30/bsk-pdf-manager/d4bb991c80543cc80e27a898c8c37fa8.pdf
-- Mon Petit Club, répertoire du District de la Creuse (référentiel public FFF) : https://monpetitclub.fr/districts/district-de-la-creuse-45/
-- Mon Petit Club, fiche US Auzances : https://monpetitclub.fr/clubs/us-auzances-4245/
-- Mon Petit Club, fiche JS Chambonnaise : https://www.sportcorico.com/clubs/js-chambonnaise
-- Mon Petit Club, fiche ES Évaux-Budelière : https://monpetitclub.fr/clubs/es-evaux-budeliere-4478/
-- Mon Petit Club, fiche USC Bourganeuf (contrôle de recoupement territorial, non retenu dans le vivier final) : https://monpetitclub.fr/clubs/usc-bourganeuf-101041/
+- TheFootData, [répertoire des clubs du District de la Creuse](https://thefootdata.com/en/districts/creuse).
+- TheFootData, [U.S. Auzances](https://thefootdata.com/en/clubs/us-auzances).
+- TheFootData, [Av.S. De Gouzon](https://thefootdata.com/en/clubs/avs-de-gouzon).
+- TheFootData, [Am. S. De Bussiere Dunoise](https://thefootdata.com/en/clubs/am-s-de-bussiere-dunoise).
+- TheFootData, [C.A. Peyrat La Noniere](https://thefootdata.com/en/clubs/ca-peyrat-la-noniere).
+- TheFootData, [C.Om. Chenerailles](https://thefootdata.com/en/clubs/com-chenerailles).
+- TheFootData, [C.S. Boussac](https://thefootdata.com/en/clubs/cs-boussac).
+- TheFootData, [Ent.F. Aubussonnais](https://thefootdata.com/en/clubs/entf-aubussonnais).
+- TheFootData, [Ent.S. Benevent Marsac](https://thefootdata.com/en/clubs/ents-benevent-marsac).
+- TheFootData, [Ent.S. Dun-Naillat](https://thefootdata.com/en/clubs/ents-dun-naillat).
+- TheFootData, [Ent.S. Evaux Budeliere](https://thefootdata.com/en/clubs/ents-evaux-budeliere).
+- TheFootData, [Ent.S. Marchoise Noth/st Priest](https://thefootdata.com/en/clubs/ents-marchoise-noth-st-priest).
+- TheFootData, [Fc Gueret](https://thefootdata.com/en/clubs/fc-gueret).
+- TheFootData, [Rapid F.C. Ste Feyre](https://thefootdata.com/en/clubs/rapid-fc-ste-feyre).
+- TheFootData, [J.S. Chambonnaise](https://thefootdata.com/en/clubs/js-chambonnaise).
+- TheFootData, [U. Stes S. Merinchal](https://thefootdata.com/en/clubs/u-stes-s-merinchal).
+- TheFootData, [S.C. Sardentais](https://thefootdata.com/en/clubs/sc-sardentais).
+- TheFootData, [Ent.St Sylvain Gartempe Montaigu](https://thefootdata.com/en/clubs/entst-sylvain-gartempe-montaigu).
+- TheFootData, [A.S. St Sebastien-Azerables](https://thefootdata.com/en/clubs/as-st-sebastien-azerables).
+- TheFootData, [U.S. St Fiel](https://thefootdata.com/en/clubs/us-st-fiel).
+- TheFootData, [U.S. Versillacoise](https://thefootdata.com/en/clubs/us-versillacoise).
 
 ## Les 20 clubs retenus
 
