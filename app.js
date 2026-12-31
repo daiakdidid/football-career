@@ -1,4 +1,4 @@
-const APP_VERSION = "0.8.4";
+const APP_VERSION = "0.8.5";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
 const gameData = window.FOOTBALL_GAME_DATA;
@@ -1244,10 +1244,31 @@ function isFffAccreditedTrainingCenter(clubName) {
   return Boolean(gameData.accreditedTrainingCenters?.clubs?.includes(canonicalName));
 }
 
+function normalizeClubLookupName(value) {
+  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(/\\b(fc|afc|cf|sc)\\b/g, "").replace(/\\s+/g, " ").trim();
+}
+
 function findLeagueMembership(clubName, country) {
   const countryLeagues = gameData.leagueDirectory?.[country] || [];
+  const aliases = {
+    "psg": "Paris Saint-Germain",
+    "paris saint germain": "Paris Saint-Germain",
+    "paris saint-germain": "Paris Saint-Germain",
+    "paris football club": "Paris FC",
+    "racing club de lens": "RC Lens",
+    "racing club de strasbourg": "RC Strasbourg",
+    "stade rennais fc": "Stade Rennais",
+    "stade brestois": "Stade Brestois 29",
+    "montpellier herault sc": "Montpellier HSC",
+    "as saint etienne": "AS Saint-Étienne"
+  };
+  const rawName = String(clubName || "").trim();
+  const canonicalName = aliases[rawName.toLowerCase()] || rawName;
+  const target = normalizeClubLookupName(canonicalName);
   for (const league of countryLeagues) {
-    if (league.clubs.includes(clubName)) return league;
+    if (league.clubs.some(name => normalizeClubLookupName(name) === target)) return league;
   }
   return null;
 }
@@ -1457,10 +1478,11 @@ function clubSelectionScreen(careerId, firstClub = false) {
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             ${firstClub
-              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong>${career.age >= 16 ? `<div class="club-competition-meta">${escapeHtml(getClubCompetitionDisplay(club, career.age))}</div>` : ""}</span>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
+                  ${career.age >= 16 ? `<div class="club-competition-meta">${escapeHtml(getClubCompetitionDisplay(club, career.age))}</div>` : ""}
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
           </button>
@@ -1649,9 +1671,20 @@ function getSeniorCompetitionLabel(club) {
   const league = club.leagueInfo || findLeagueMembership(club.name, club.country);
   if (league?.division) return league.division;
   if (league?.name) return league.name;
+  if (club.professional || club.type === "professional") return "Club professionnel · division non référencée";
+  if (club.type === "amateur" || club.professional === false) return "Football amateur · division exacte non renseignée";
   return "Niveau senior non référencé";
 }
 window.getSeniorCompetitionLabel = getSeniorCompetitionLabel;
+
+function getClubCompetitionDisplay(club, age = 16) {
+  const seniorLevel = getSeniorCompetitionLabel(club);
+  const playerCategory = age >= 6 && age <= 18 ? "U" + (Number(age) + 1) : "Seniors";
+  return age >= 16
+    ? "Équipe première : " + seniorLevel + " · Ta catégorie : " + playerCategory
+    : seniorLevel;
+}
+window.getClubCompetitionDisplay = getClubCompetitionDisplay;
 
 function getClubOpportunityLabel(club) {
   if (club.stayOffer) return "Rester · club te conserve";
@@ -5214,7 +5247,7 @@ function careerOverviewScreen(careerId) {
           </article>`).join("")}</div>` : `<p class="career-empty-state">Ton histoire commence ici. Tes saisons et tes clubs apparaîtront dans cette rubrique.</p>`}
       </section>
       ${milestones.length ? `<section class="career-highlights-section"><h3>Temps forts personnels</h3><ul>${milestones.map(season => `<li><strong>${escapeHtml(season.clubName)}</strong> · ${escapeHtml(season.year)} : meilleure note de ${season.rating}/100.</li>`).join("")}</ul></section>` : ""}
-      <section class="career-current-status"><h3>Situation actuelle</h3><p><strong>${escapeHtml(career.currentClub?.name || "Sans club")}</strong> · ${escapeHtml(status)} · Rôle actuel : <strong>${escapeHtml(getCurrentSquadRole(career))}</strong> · Confiance du staff : ${trustLabel.toLowerCase()}.</p></section>
+      <section class="career-current-status"><h3>Situation actuelle</h3><p><strong>${escapeHtml(career.currentClub?.name || "Sans club")}</strong> · ${escapeHtml(status)} · Rôle actuel : <strong>${escapeHtml(getCurrentSquadRole(career))}</strong> · Confiance du staff : ${trustLabel.toLowerCase()}.</p>${career.age >= 16 && career.currentClub ? `<p class="club-competition-meta">Niveau du club : ${escapeHtml(getSeniorCompetitionLabel(career.currentClub))} · Catégorie du joueur : ${escapeHtml(ageLevel(career.age, career.currentClub.professional || career.currentClub.type === "professional", career.currentClub.country || career.location?.country))}</p>` : ""}</section>
       <details class="career-details"><summary>Voir mes qualités et ma progression</summary>
         ${renderAttributePanel(career)}
         ${latestSeason ? renderSeasonAttributeProgression(latestSeason) : ""}
