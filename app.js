@@ -4540,7 +4540,7 @@ function simulateSeasonScreen(careerId) {
           entries.forEach(({ name, details, index }) => {
             const key = name + "|" + location.country;
             if (!name || foreignSeen.has(key) ||
-                age < (details.minAge ?? 14) || age > (details.maxAge ?? 35) || isClubEligibleAtAge(details, age) === false) return;
+                age < (details.minAge ?? 14) || age > getClubMaximumAge(details, 35) || isClubEligibleAtAge(details, age) === false) return;
             const reputation = Number(details.reputation ?? 35);
             const requiredRating = Math.max(62, 48 + reputation * 0.42);
             if (rating < requiredRating) return;
