@@ -836,12 +836,12 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Rethel", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["Rethel Sportif Football"],
-      clubDetails: { "Rethel Sportif Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 et autres équipes jeunes · accueil à partir de 6 ans", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://villederethel.fr/directory/foot-rethel/", locationSourceType: "municipal-official", currentActivitySource: "https://districtfoot08.fff.fr/wp-content/uploads/sites/57/2026/07/Groupes-Seniors-H.pdf", source: "https://villederethel.fr/directory/foot-rethel/" } }
+      clubDetails: { "Rethel Sportif Football": { minAge: 6, maxAge: 18, youthCompetition: "École de football et U13 D1 · équipe senior 2 en District 2 · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://villederethel.fr/directory/foot-rethel/", locationSourceType: "municipal-official", currentActivitySource: "https://districtfoot08.fff.fr/wp-content/uploads/sites/57/2026/07/Groupes-Seniors-H.pdf", source: "https://villederethel.fr/directory/foot-rethel/" } }
     },
     {
       city: "Mouzon", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
       clubs: ["AS de Mouzon"],
-      clubDetails: { "AS de Mouzon": { minAge: 6, maxAge: 18, youthCompetition: "Baby-foot dès 3 ans · U13 D3 · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.mouzon.fr/vivre-a-mouzon/associations/", locationSourceType: "municipal-official", currentActivitySource: "https://districtfoot08.fff.fr/wp-content/uploads/sites/57/2026/07/Groupes-Seniors-H.pdf", source: "https://www.mouzon.fr/vivre-a-mouzon/associations/" } }
+      clubDetails: { "AS de Mouzon": { minAge: 3, maxAge: 18, youthCompetition: "Baby-foot dès 3 ans · U13 D3 · saison 2026-2027", districtGroup: "District des Ardennes 2026-2027", locationSource: "https://www.mouzon.fr/vivre-a-mouzon/associations/", locationSourceType: "municipal-official", currentActivitySource: "https://districtfoot08.fff.fr/wp-content/uploads/sites/57/2026/07/Groupes-Seniors-H.pdf", source: "https://www.mouzon.fr/vivre-a-mouzon/associations/" } }
     },
     {
       city: "Bazeilles", region: "Grand Est", country: "France", departmentNumber: "08", clubsPrecision: "city",
