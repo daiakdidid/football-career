@@ -1431,6 +1431,361 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Villefranche-de-Rouergue", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["St. Villefranchois"],
+      clubDetails: {
+      "St. Villefranchois": {
+        officialName: "St. Villefranchois", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D2/D5 · U17 D2 · U15 D2 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : St. Villefranchois 1, 2 et 3",
+        locationSource: "https://thefootdata.com/en/clubs/st-villefranchois",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/st-villefranchois",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/st-villefranchois",
+        source: "https://thefootdata.com/en/clubs/st-villefranchois"
+      }
+      }
+    },
+    {
+      city: "Millau", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["S.O. Millavois"],
+      clubDetails: {
+      "S.O. Millavois": {
+        officialName: "S.O. Millavois", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D2/D4 · U19 R2 · équipes féminines ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Millau 1, 2 et 3",
+        locationSource: "https://thefootdata.com/en/clubs/so-millavois",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/so-millavois",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/so-millavois",
+        source: "https://thefootdata.com/en/clubs/so-millavois"
+      }
+      }
+    },
+    {
+      city: "Onet-le-Château", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Rodez Aveyron Football", "Onet Le Château Football"],
+      clubDetails: {
+      "Rodez Aveyron Football": {
+        officialName: "Rodez Aveyron Football", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors Ligue 2/N2/R2 · U19 R1/D1 · U17 R1/D1 · U15 R1/D2 · U13 D1",
+        youthCompetition: "U13 phase 1 2026-2027 : Rodez Aveyron 1 et 2 ; Rodez Aveyron F. 1 et 3",
+        locationSource: "https://thefootdata.com/en/clubs/rodez-aveyron-f",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/rodez-aveyron-f",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/rodez-aveyron-f",
+        source: "https://thefootdata.com/en/clubs/rodez-aveyron-f"
+      },
+      "Onet Le Château Football": {
+        officialName: "Onet Le Château Football", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors N2/R2/D1 · U19 R1/D1 · U17 D1/D2 · U15 D1/D2 · U13 D1",
+        youthCompetition: "U13 phase 1 2026-2027 : Onet Le Château 1, 2, 3 et 4",
+        locationSource: "https://thefootdata.com/en/clubs/onet-le-chateau-football",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/onet-le-chateau-football",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/onet-le-chateau-football",
+        source: "https://thefootdata.com/en/clubs/onet-le-chateau-football"
+      }
+      }
+    },
+    {
+      city: "Luc-la-Primaube", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Luc Primaube FC"],
+      clubDetails: {
+      "Luc Primaube FC": {
+        officialName: "Luc Primaube F.C.", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D1/D3/D5 · équipes jeunes ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Luc Primaube 1, 2 et 3",
+        locationSource: "https://thefootdata.com/en/clubs/luc-primaube-fc",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/luc-primaube-fc",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/luc-primaube-fc",
+        source: "https://thefootdata.com/en/clubs/luc-primaube-fc"
+      }
+      }
+    },
+    {
+      city: "Le Monastère", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["FC Monastérien"],
+      clubDetails: {
+      "FC Monastérien": {
+        officialName: "F.C. Monasterien", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D2 · féminines D2 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : F.C. Monastérien 1 et 2",
+        locationSource: "https://thefootdata.com/en/clubs/fc-monasterien",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-monasterien",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/fc-monasterien",
+        source: "https://thefootdata.com/en/clubs/fc-monasterien"
+      }
+      }
+    },
+    {
+      city: "Druelle-Balsac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Druelle FC"],
+      clubDetails: {
+      "Druelle FC": {
+        officialName: "Druelle F. C.", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D2/D3 · féminines R1 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Druelle 1, 2 et 3",
+        locationSource: "https://thefootdata.com/en/clubs/druelle-f-c",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/druelle-f-c",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/druelle-f-c",
+        source: "https://thefootdata.com/en/clubs/druelle-f-c"
+      }
+      }
+    },
+    {
+      city: "Aubin", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["ES Combes"],
+      clubDetails: {
+      "ES Combes": {
+        officialName: "Et.S. Combes", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D2/D3/D5 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Combes 1 et 2",
+        locationSource: "https://thefootdata.com/en/clubs/ets-combes",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ets-combes",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/ets-combes",
+        source: "https://thefootdata.com/en/clubs/ets-combes"
+      }
+      }
+    },
+    {
+      city: "Villeneuve", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Ouest Aveyron Football"],
+      clubDetails: {
+      "Ouest Aveyron Football": {
+        officialName: "Ouest Aveyron Football", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D2 ; équipes jeunes ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Ouest Aveyron Football 1",
+        locationSource: "https://thefootdata.com/en/clubs/ouest-aveyron-football",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/ouest-aveyron-football",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/ouest-aveyron-football",
+        source: "https://thefootdata.com/en/clubs/ouest-aveyron-football"
+      }
+      }
+    },
+    {
+      city: "Olemps", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["AS Olemps"],
+      clubDetails: {
+      "AS Olemps": {
+        officialName: "A.S. Olemps", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D3/D5 · féminines ; U13 phase 1 2026-2027 (Olemps 1 ; Olemps 2 retirée)",
+        youthCompetition: "U13 phase 1 2026-2027 : Olemps 1 ; Olemps 2 retirée",
+        locationSource: "https://thefootdata.com/en/clubs/as-olemps",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-olemps",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/as-olemps",
+        source: "https://thefootdata.com/en/clubs/as-olemps"
+      }
+      }
+    },
+    {
+      city: "Saint-Geniez-d'Olt-et-d'Aubrac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["AS Saint-Geniez-d'Olt"],
+      clubDetails: {
+      "AS Saint-Geniez-d'Olt": {
+        officialName: "A.S. De St Geniez D'Olt", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D1/D4 · féminines D2 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : St Geniez d'Olt 1",
+        locationSource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt",
+        source: "https://thefootdata.com/en/clubs/as-de-st-geniez-dolt"
+      }
+      }
+    },
+    {
+      city: "Aguessac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["AS Aguessac"],
+      clubDetails: {
+      "AS Aguessac": {
+        officialName: "A.S. D'Aguessac", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D1/D3/D5 ; équipes jeunes ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Aguessac 1",
+        locationSource: "https://thefootdata.com/en/clubs/as-daguessac",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/as-daguessac",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/as-daguessac",
+        source: "https://thefootdata.com/en/clubs/as-daguessac"
+      }
+      }
+    },
+    {
+      city: "Saint-Affrique", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["St. St Affricain"],
+      clubDetails: {
+      "St. St Affricain": {
+        officialName: "St. St Affricain", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D1/D2/D3 ; équipes jeunes ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : St. St Affricain 1 et 2",
+        locationSource: "https://thefootdata.com/en/clubs/st-st-affricain",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/st-st-affricain",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/st-st-affricain",
+        source: "https://thefootdata.com/en/clubs/st-st-affricain"
+      }
+      }
+    },
+    {
+      city: "Rodez", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["ASC Mahorais"],
+      clubDetails: {
+      "ASC Mahorais": {
+        officialName: "A.S.C. Mahorais", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D2/D4 · football d'animation ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Mahorais 1",
+        locationSource: "https://thefootdata.com/en/clubs/asc-mahorais",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/asc-mahorais",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/asc-mahorais",
+        source: "https://thefootdata.com/en/clubs/asc-mahorais"
+      }
+      }
+    },
+    {
+      city: "La Fouillade", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["US Bas Rouergue"],
+      clubDetails: {
+      "US Bas Rouergue": {
+        officialName: "U. S. Du Bas Rouergue", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D1/D3/D5 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Bas Rouergue 1",
+        locationSource: "https://thefootdata.com/en/clubs/u-s-du-bas-rouergue",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/u-s-du-bas-rouergue",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/u-s-du-bas-rouergue",
+        source: "https://thefootdata.com/en/clubs/u-s-du-bas-rouergue"
+      }
+      }
+    },
+    {
+      city: "Naucelle", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["FC Naucellois"],
+      clubDetails: {
+      "FC Naucellois": {
+        officialName: "F.C. Naucellois", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D2/D4/D5 ; équipes jeunes ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Naucelle 1",
+        locationSource: "https://thefootdata.com/en/clubs/fc-naucellois",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-naucellois",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/fc-naucellois",
+        source: "https://thefootdata.com/en/clubs/fc-naucellois"
+      }
+      }
+    },
+    {
+      city: "Belmont-sur-Rance", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["JS Rance et Rougier"],
+      clubDetails: {
+      "JS Rance et Rougier": {
+        officialName: "J.S. Rance Et Rougier", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D2/D4 ; équipes jeunes ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : J.S. Rance Rougier 1",
+        locationSource: "https://thefootdata.com/en/clubs/js-rance-et-rougier",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/js-rance-et-rougier",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/js-rance-et-rougier",
+        source: "https://thefootdata.com/en/clubs/js-rance-et-rougier"
+      }
+      }
+    },
+    {
+      city: "Sévérac-d'Aveyron", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["FC Sources de l'Aveyron"],
+      clubDetails: {
+      "FC Sources de l'Aveyron": {
+        officialName: "F.C. Sources De L'Aveyron", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors R3/D2/D5 · féminines D1/D2 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Sources de l'Aveyron 1 et 2",
+        locationSource: "https://thefootdata.com/en/clubs/fc-sources-de-laveyron",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/fc-sources-de-laveyron",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/fc-sources-de-laveyron",
+        source: "https://thefootdata.com/en/clubs/fc-sources-de-laveyron"
+      }
+      }
+    },
+    {
+      city: "Savignac", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["Foot Rouergue"],
+      clubDetails: {
+      "Foot Rouergue": {
+        officialName: "Foot Rouergue", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "Seniors D3/D4 · féminines D1 ; U13 phase 1 2026-2027",
+        youthCompetition: "U13 phase 1 2026-2027 : Foot Rouergue 1",
+        locationSource: "https://thefootdata.com/en/clubs/foot-rouergue",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/foot-rouergue",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/foot-rouergue",
+        source: "https://thefootdata.com/en/clubs/foot-rouergue"
+      }
+      }
+    },
+    {
+      city: "Saint-Parthem", region: "Occitanie", country: "France", departmentNumber: "12", clubsPrecision: "city",
+      clubs: ["US Rives du Lot"],
+      clubDetails: {
+      "US Rives du Lot": {
+        officialName: "U.S. Des Rives Du Lot", districtGroup: "District Aveyron Football 2026-2027", competitionRulesSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        activity2026_27: "U17 D1 · U15 D1 · U13 D2 ; activité jeunes confirmée",
+        youthCompetition: "U13 phase 1 2026-2027 : Rives Du Lot 1",
+        locationSource: "https://thefootdata.com/en/clubs/us-des-rives-du-lot",
+        locationSourceType: "secondary-club-profile",
+        districtDirectorySource: "https://thefootdata.com/en/districts/aveyron",
+        currentActivitySource: "https://thefootdata.com/en/clubs/us-des-rives-du-lot",
+        officialCompetitionSource: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf",
+        clubProfileSource: "https://thefootdata.com/en/clubs/us-des-rives-du-lot",
+        source: "https://thefootdata.com/en/clubs/us-des-rives-du-lot"
+      }
+      }
+    },
+
+    {
       city: "Villefranche-de-Rouergue", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["St. Villefranchois"],
       clubDetails: { "St. Villefranchois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · poules départementales 2026-2027", source: "https://aveyron.fff.fr/wp-content/uploads/sites/68/2026/09/U13-POULES-D1-D2-D3-D4-Phase-1-2026-27-4.pdf" } }
