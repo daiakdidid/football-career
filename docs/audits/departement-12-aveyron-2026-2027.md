@@ -54,7 +54,10 @@ Le cas de **Rodez Aveyron Football** est traité séparément : le profil de clu
    [Répertoire des clubs et communes](https://thefootdata.com/en/districts/aveyron)  
    Référentiel secondaire recensant les clubs affiliés au District Aveyron, avec commune, numéro d'affiliation, équipes et compétitions. Les fiches individuelles du tableau sont utilisées pour recouper les dénominations, l'implantation et l'activité de la saison. Ce référentiel n'est pas présenté comme une publication officielle du District.
 
-4. **Rodez Aveyron Football — Stade Paul-Lignon.**  
+4. **INSEE — Commune de Saint Geniez d'Olt et d'Aubrac (code 12224).** L'ancienne commune de Saint-Geniez-d'Olt est devenue une commune déléguée au sein de la commune nouvelle le 1er janvier 2016 ; la base du jeu utilise le nom officiel actuel.
+   https://www.insee.fr/fr/metadonnees/geographie/commune/12224-saint-geniez-dolt-et-daubrac
+
+5. **Rodez Aveyron Football — Stade Paul-Lignon.**  
    [Page officielle du club](https://rodezaveyronfootball.com/paul-lignon/)  
    Confirme que le Stade Paul-Lignon, stade résident du RAF, est situé au centre de Rodez. La fiche du jeu utilise Rodez comme commune de référence pour le stade principal, et non le Domaine de Vabre à Onet-le-Château.
 
@@ -62,7 +65,7 @@ Le cas de **Rodez Aveyron Football** est traité séparément : le profil de clu
 
 - Les 20 clubs forment le vivier du département 12, avec 20 communes de référence distinctes.
 - Les groupements Espoir Foot 88, Espalion/Bozouls, Montbazens Rignac et Comtal ne sont pas comptés comme clubs autonomes ; les fiches du jeu utilisent les clubs indépendants correspondants.
-- Pour US Requistanaise et US Montbazens Rignac, les parcours jeunes mutualisés sont documentés séparément et ne sont pas assimilés à des équipes autonomes du club.
+- Pour US Requistanaise, US Montbazens Rignac et US Espalionnaise, les parcours jeunes mutualisés sont documentés séparément et ne sont pas assimilés à des équipes autonomes du club.
 - FC Comtal est conservé comme club réel et actif, mais aucune équipe U13 actuelle n'est affirmée dans la fiche.
 - Les preuves de catégories jeunes restent informatives et ne bloquent pas arbitrairement l'accès au vivier. Les règles générales d'âge, de niveau, de proximité et de réalisme de carrière continuent de s'appliquer.
 - Les transferts doivent tenir compte des distances, du niveau, de l'âge, des performances et des possibilités d'accueil réelles.
