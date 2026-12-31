@@ -1,8 +1,13 @@
 # Département 06 — Alpes-Maritimes : audit du vivier de 20 clubs 2026-2027
 
 **État : validé, fusionné et publié le 31 décembre 2026.**  
-**PR :** https://github.com/daiakdidid/football-career/pull/83 — fusionnée dans `main` (commit `7c7cb2642e6d956621624dde2ddee2894275a413`).  
-**Périmètre :** 20 clubs réels du District de la Côte d'Azur, intégrés dans `game-data.js` et associés à leurs communes dans `city-directory.js`.
+**PR initiale :** https://github.com/daiakdidid/football-career/pull/83 — fusionnée dans `main`.  
+**Finalisation du contrôle niçois :** PR #128, fusionnée dans `main` (commit `0d2e44a1013593793bae3d68022b5e021be0402a`).  
+**Périmètre :** 20 clubs principaux issus des compétitions du District de la Côte d'Azur, plus deux clubs niçois supplémentaires actifs et documentés (USONAC St Roch Vieux Nice et Cercle Artistique Sportif des Eaux), soit 22 possibilités réelles dans le jeu.
+
+## Finalisation du vivier niçois
+
+Le contrôle strict a révélé deux clubs supplémentaires déjà présents dans le bassin de Nice, mais absents du tableau principal des 20 : **USONAC St Roch Vieux Nice** et **Cercle Artistique Sportif des Eaux**. Ils sont conservés comme options supplémentaires, leurs fiches ont été complétées et leurs sources d'activité/localisation sont référencées. Le test vérifie désormais 22 options dans 15 communes, sans filtrer les entrées inattendues.
 
 ## Méthode de sélection
 
@@ -67,10 +72,10 @@ La sélection écarte les groupements de jeunes utilisés seuls comme s'il s'agi
 - [x] Les 15 communes de référence portent le département « 06 » dans les données du jeu.
 - [x] Les 15 communes figurent dans le répertoire des villes sélectionnables.
 - [x] Les groupements de jeunes ne sont pas comptés comme clubs autonomes.
-- [x] Test navigateur sur la branche de travail réussi (Actions run 53004867196).
-- [x] Test navigateur sur `main` réussi (Actions run 53005008441).
+- [x] Test navigateur sur la branche de travail réussi après contrôle strict des 22 options (PR #128, Actions run 53022619225).
+- [x] Test navigateur sur `main` réussi (Actions run 53022751141).
 - [x] Pull request revue et fusionnée dans `main`.
-- [x] Déploiement GitHub Pages réussi (Actions run 53005008347).
-- [x] Test navigateur du site publié réussi (Actions run 53005059074).
+- [x] Déploiement GitHub Pages réussi (Actions run 53022751071).
+- [x] Test navigateur du site publié réussi (Actions run 53022798062).
 
 **Statut final : validé.**
