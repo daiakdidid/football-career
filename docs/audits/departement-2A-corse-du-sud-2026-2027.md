@@ -1,6 +1,6 @@
 # Département 2A — Corse-du-Sud (saison 2026-2027)
 
-**État : audit et intégration sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
 
 ## Périmètre
 
@@ -46,10 +46,10 @@ Le vivier comprend 20 clubs autonomes répartis dans 15 communes. Les 18 clubs e
 - [x] 15 communes présentes dans le répertoire des villes.
 - [x] Les deux clubs seniors R4 sont identifiés sans inventer de catégories jeunes.
 - [x] Les preuves U13 ne sont pas utilisées comme limites d'âge automatiques.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site publié réussi.
+- [x] Test navigateur sur la branche réussi (PR #135, run 53024685449).
+- [x] Fusion dans `main` (PR #135, commit `7646eade6bdc4516eb0b98a89965f1557ca220d6`).
+- [x] Tests navigateur sur `main` réussis (run 53024846565).
+- [x] Déploiement GitHub Pages réussi (run 53024846437).
+- [x] Test navigateur du site publié réussi (run 53024891608).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 2A validé, fusionné, déployé et vérifié sur le site publié.**
