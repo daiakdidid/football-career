@@ -19,7 +19,7 @@ Les communes ci-dessous sont celles retenues dans les fiches du jeu. Les sources
 | Club | Commune principale du jeu | Niveau de source | Référence |
 |---|---|---|---|
 | Ain Sud | Saint-Maurice-de-Beynost | Secondaire FFF | https://monpetitclub.fr/clubs/ain-sud-25312/ |
-| Ambérieu FC | Ambérieu-en-Bugey | Secondaire FFF | https://www.sportcorico.com/clubs/amberieu-fc |
+| Ambérieu FC | Ambérieu-en-Bugey | Secondaire FFF | https://thefootdata.com/clubs/amberieu-fc?saison=2026 |
 | AS Misérieux Trévoux | Trévoux (installations également à Misérieux) | Site officiel du club | https://asmt-foot.fr/presentation/ |
 | AS Montréal-la-Cluse | Montréal-la-Cluse | Secondaire FFF | https://monpetitclub.fr/clubs/as-montreal-la-cluse-3827/ |
 | CS Belley | Belley | Secondaire FFF | https://monpetitclub.fr/clubs/cs-belley-2181/ |
