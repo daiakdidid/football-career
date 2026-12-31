@@ -776,7 +776,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Étables", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC du Plateau Ardéchois"],
-      clubDetails: { "FC du Plateau Ardéchois": { officialName: "FC du Plateau Ardéchois", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.footfcpa07.com/licencefoot-fff-fcpa-footballclubplateauardechois", minAge: 12, maxAge: 18, youthCompetition: "U13 D3 · U15 brassage · U17 brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-du-plateau-ardechois" } }
+      clubDetails: { "FC du Plateau Ardéchois": { officialName: "FC du Plateau Ardéchois", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://www.footfcpa07.com/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.footfcpa07.com/licencefoot-fff-fcpa-footballclubplateauardechois", minAge: 12, maxAge: 18, youthCompetition: "U13 D3 · U15 brassage · U17 brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-du-plateau-ardechois" } }
     },
     {
       city: "Villeneuve-de-Berg", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
