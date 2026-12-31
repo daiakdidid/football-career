@@ -2899,6 +2899,140 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Beaumont-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["ENTENTE SPORTIVE BEAUMONTELEGER"],
+      clubDetails: {
+        "ENTENTE SPORTIVE BEAUMONTELEGER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-sportive-beaumonteleger" }
+      }
+    },
+    {
+      city: "Bourg-de-Péage", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC PEAGEOIS"],
+      clubDetails: {
+        "FC PEAGEOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-peageois" }
+      }
+    },
+    {
+      city: "Bourg-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC BOURG LES VALENCE"],
+      clubDetails: {
+        "FC BOURG LES VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-bourg-les-valence" }
+      }
+    },
+    {
+      city: "Chabeuil", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC CHABEUILLOIS"],
+      clubDetails: {
+        "FC CHABEUILLOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-chabeuillois" }
+      }
+    },
+    {
+      city: "Chatuzange-le-Goubet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC GOUBETOIS"],
+      clubDetails: {
+        "FC GOUBETOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-goubetois" }
+      }
+    },
+    {
+      city: "Crest", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["ENTENTE CREST AOUSTE"],
+      clubDetails: {
+        "ENTENTE CREST AOUSTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/entente-crest-aouste" }
+      }
+    },
+    {
+      city: "Donzère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["C.O. DONZEROIS"],
+      clubDetails: {
+        "C.O. DONZEROIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/co-donzerois" }
+      }
+    },
+    {
+      city: "Étoile-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["AS VEORE MONTOISON"],
+      clubDetails: {
+        "AS VEORE MONTOISON": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-veore-montoison" }
+      }
+    },
+    {
+      city: "Grignan", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US DROME-PROVENCE"],
+      clubDetails: {
+        "US DROME-PROVENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/us-drome-provence" }
+      }
+    },
+    {
+      city: "Hauterives", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC HAUTERIVE US GRAND SERRE"],
+      clubDetails: {
+        "FC HAUTERIVE US GRAND SERRE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/fc-hauterive-us-grand-serre" }
+      }
+    },
+    {
+      city: "Livron-sur-Drôme", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["JS LIVRONNAISE"],
+      clubDetails: {
+        "JS LIVRONNAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/j-s-livronnaise" }
+      }
+    },
+    {
+      city: "Montélimar", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FOOTBALL CLUB MONTELIMAR", "U. MONTILIENNE S."],
+      clubDetails: {
+        "FOOTBALL CLUB MONTELIMAR": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/football-club-montelimar" },
+        "U. MONTILIENNE S.": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/u-montilienne-s" }
+      }
+    },
+    {
+      city: "Montélier", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US MONTELIER"],
+      clubDetails: {
+        "US MONTELIER": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/us-montelier" }
+      }
+    },
+    {
+      city: "Montmeyran", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["US MONTMEYRAN"],
+      clubDetails: {
+        "US MONTMEYRAN": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-montmeyran" }
+      }
+    },
+    {
+      city: "Pierrelatte", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["ATOM'SPORTS FOOTBALL PIERRELATTE"],
+      clubDetails: {
+        "ATOM'SPORTS FOOTBALL PIERRELATTE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/atomsports-football-pierrelatte" }
+      }
+    },
+    {
+      city: "Portes-lès-Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC PORTOIS"],
+      clubDetails: {
+        "FC PORTOIS": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-portois" }
+      }
+    },
+    {
+      city: "Romans-sur-Isère", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["PERSEVERANTE S. ROMANAISE"],
+      clubDetails: {
+        "PERSEVERANTE S. ROMANAISE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/perseverante-s-romanaise" }
+      }
+    },
+    {
+      city: "Sauzet", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["FC SAUZET"],
+      clubDetails: {
+        "FC SAUZET": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-sauzet" }
+      }
+    },
+    {
+      city: "Valence", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      clubs: ["O. DE VALENCE"],
+      clubDetails: {
+        "O. DE VALENCE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · saison 2026-2027", source: "https://thefootdata.com/en/clubs/o-de-valence" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
