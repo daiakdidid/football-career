@@ -3706,7 +3706,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Bar-sur-Seine",
+      "city": "La Rivière-de-Corps",
       "region": "Aube",
       "country": "France"
     },
