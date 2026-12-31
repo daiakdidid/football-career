@@ -1501,7 +1501,7 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "La Rochefoucauld",
+      "city": "La Rochefoucauld-en-Angoumois",
       "region": "Charente",
       "country": "France"
     },
@@ -3896,12 +3896,12 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Etagnac",
+      "city": "Étagnac",
       "region": "Charente",
       "country": "France"
     },
     {
-      "city": "Exideuil",
+      "city": "Exideuil-sur-Vienne",
       "region": "Charente",
       "country": "France"
     }
