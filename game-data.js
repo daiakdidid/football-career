@@ -684,104 +684,109 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "US Valbonne Sophia Antipolis": { officialName: "US Valbonne Sophia Antipolis", districtGroup: "District de la Côte d'Azur 2026-2027", locationSource: "https://thefootdata.com/en/districts/cote-d-azur", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://cotedazur.fff.fr/simple/page/3/", minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 et U13 Niveau Espoir · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-valbonne-sophia-antipolis" } }
     },
     {
-      city: "Sarras", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Annonay", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
+      clubs: ["FC Annonay"],
+      clubDetails: { "FC Annonay": { minAge: 6, maxAge: 18, officialName: "F.C. Annonay", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://thefootdata.com/clubs/fc-annonay?saison=2026", youthCompetition: "U13 D2 et D4 · U15 D2/D5 · U17 D1 · U19/U20 · saison 2026-2027", source: "https://thefootdata.com/clubs/fc-annonay?saison=2026" } }
+    },
+    {
+      city: "Sarras", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["Entente Sarras Sports Saint-Vallier"],
-      clubDetails: { "Entente Sarras Sports Saint-Vallier": { minAge: 6, maxAge: 18, youthCompetition: "U13 D4 et U13 D6 · U15 D2 · U17 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ent-sarras-sports-st-vallier" } }
+      clubDetails: { "Entente Sarras Sports Saint-Vallier": { officialName: "Entente Sarras Sports Saint-Vallier", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/ent-sarras-sports-st-vallier", minAge: 6, maxAge: 18, youthCompetition: "U13 D4 et U13 D6 · U15 D2 · U17 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ent-sarras-sports-st-vallier" } }
     },
     {
-      city: "Aubenas", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Aubenas", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["AV.S Sud Ardèche Football"],
-      clubDetails: { "AV.S Sud Ardèche Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1, D3 et D4 · U15 D1/D2 · U17 D1/D2 · U18 Régional 2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/av-s-sud-ardeche-football" } }
+      clubDetails: { "AV.S Sud Ardèche Football": { officialName: "AV.S Sud Ardèche Football", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/av-s-sud-ardeche-football", minAge: 6, maxAge: 18, youthCompetition: "U13 D1, D3 et D4 · U15 D1/D2 · U17 D1/D2 · U18 Régional 2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/av-s-sud-ardeche-football" } }
     },
     {
-      city: "Veyras", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Veyras", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["O. Centre Ardèche"],
-      clubDetails: { "O. Centre Ardèche": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1, D4 et D5 · U15 D1/brassage · U17 D1 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/o-centre-ardeche" } }
+      clubDetails: { "O. Centre Ardèche": { officialName: "O. Centre Ardèche", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/o-centre-ardeche", minAge: 6, maxAge: 18, youthCompetition: "U13 D1, D4 et D5 · U15 D1/brassage · U17 D1 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/o-centre-ardeche" } }
     },
     {
-      city: "Saint-Didier-sous-Aubenas", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Saint-Didier-sous-Aubenas", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["US Bas Vivarais"],
       clubDetails: { "US Bas Vivarais": { minAge: 14, maxAge: 18, youthCompetition: "U15, U17 et U18 féminines · saison 2026-2027 ; école jeunes partagée avec les clubs voisins selon catégories", source: "https://www.sportcorico.com/clubs/union-sportive-bas-vivarais" } }
     },
     {
-      city: "Le Cheylard", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Le Cheylard", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC Cheylarois"],
-      clubDetails: { "FC Cheylarois": { minAge: 14, maxAge: 18, youthCompetition: "U15 garçons et U16-U18 féminines · saison 2026-2027 ; pas d'équipe U13 engagée identifiée", source: "https://monpetitclub.fr/clubs/fc-cheylarois-2216/" } }
+      clubDetails: { "FC Cheylarois": { officialName: "FC Cheylarois", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://monpetitclub.fr/clubs/fc-cheylarois-2216/", minAge: 14, maxAge: 18, youthCompetition: "U15 garçons et U16-U18 féminines · saison 2026-2027 ; pas d'équipe U13 engagée identifiée", source: "https://monpetitclub.fr/clubs/fc-cheylarois-2216/" } }
     },
     {
-      city: "Lalevade-d'Ardèche", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Lalevade-d'Ardèche", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["USPHC"],
-      clubDetails: { "USPHC": { minAge: 14, maxAge: 18, youthCompetition: "U15, U17 et U18 · saison 2026-2027 ; pas d'équipe U13 engagée identifiée", source: "https://monpetitclub.fr/clubs/usphc-186927/" } }
+      clubDetails: { "USPHC": { officialName: "U.S. Portes Hautes Cévennes", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://monpetitclub.fr/clubs/usphc-186927/", minAge: 14, maxAge: 18, youthCompetition: "U15, U17 et U18 · saison 2026-2027 ; pas d'équipe U13 engagée identifiée", source: "https://monpetitclub.fr/clubs/usphc-186927/" } }
     },
     {
-      city: "Satillieu", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Satillieu", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["US du Val d'Ay"],
-      clubDetails: { "US du Val d'Ay": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 et D6 · U15 D1/brassage · U17 D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/u-s-du-val-d-ay" } }
+      clubDetails: { "US du Val d'Ay": { officialName: "US du Val d'Ay", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/u-s-du-val-d-ay", minAge: 6, maxAge: 18, youthCompetition: "U13 D1 et D6 · U15 D1/brassage · U17 D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/u-s-du-val-d-ay" } }
     },
     {
-      city: "Mauves", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Mauves", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["Racing Club Malvinois"],
-      clubDetails: { "Racing Club Malvinois": { minAge: 6, maxAge: 18, youthCompetition: "École de football et catégories jeunes ; club affilié au District Drôme-Ardèche, niveaux 2026-2027 à confirmer", source: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/" } }
+      clubDetails: { "Racing Club Malvinois": { officialName: "Racing Club Malvinois", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/rc-malvinois-mauves", minAge: 6, maxAge: 18, youthCompetition: "École de football et catégories jeunes ; club affilié au District Drôme-Ardèche, niveaux 2026-2027 à confirmer", source: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/" } }
     },
     {
-      city: "Lamastre", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Lamastre", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["AS Vallée du Doux"],
-      clubDetails: { "AS Vallée du Doux": { minAge: 6, maxAge: 18, youthCompetition: "École de football U11 et U13 · reprise des entraînements publiée pour 2026-2027", source: "https://www.asvd.fr/saison-2026-2027/actualites-du-club/reprise-des-entrainements-u11-et-u13-1268891" } }
+      clubDetails: { "AS Vallée du Doux": { officialName: "AS Vallée du Doux", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.asvd.fr/saison-2026-2027/actualites-du-club/reprise-des-entrainements-u11-et-u13-1268891", minAge: 6, maxAge: 18, youthCompetition: "École de football U11 et U13 · reprise des entraînements publiée pour 2026-2027", source: "https://www.asvd.fr/saison-2026-2027/actualites-du-club/reprise-des-entrainements-u11-et-u13-1268891" } }
     },
     {
-      city: "Boulieu-lès-Annonay", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Boulieu-lès-Annonay", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["ES Boulieu les Annonay"],
-      clubDetails: { "ES Boulieu les Annonay": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2 et D6 · U15 brassage · U17 D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/es-boulieu-les-annonay" } }
+      clubDetails: { "ES Boulieu les Annonay": { officialName: "ES Boulieu les Annonay", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/es-boulieu-les-annonay", minAge: 6, maxAge: 18, youthCompetition: "U13 D2 et D6 · U15 brassage · U17 D2 · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/es-boulieu-les-annonay" } }
     },
     {
-      city: "Charmes-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Charmes-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC Eyrieux Embroye"],
-      clubDetails: { "FC Eyrieux Embroye": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D5 · U15 D2 · U17 D1 · U20 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-eyrieux-embroye" } }
+      clubDetails: { "FC Eyrieux Embroye": { officialName: "FC Eyrieux Embroye", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/fc-eyrieux-embroye", minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D5 · U15 D2 · U17 D1 · U20 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-eyrieux-embroye" } }
     },
     {
-      city: "Davézieux", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Davézieux", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["US Davézieux Vidalon"],
-      clubDetails: { "US Davézieux Vidalon": { minAge: 6, maxAge: 18, youthCompetition: "U13 D1 à D4 · U15 régional et District · U16/U17/U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-davezieux-vidalon" } }
+      clubDetails: { "US Davézieux Vidalon": { officialName: "US Davézieux Vidalon", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/us-davezieux-vidalon", minAge: 6, maxAge: 18, youthCompetition: "U13 D1 à D4 · U15 régional et District · U16/U17/U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-davezieux-vidalon" } }
     },
     {
-      city: "Rochemaure", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Rochemaure", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["US Rochemaure"],
-      clubDetails: { "US Rochemaure": { minAge: 12, maxAge: 18, youthCompetition: "U13 D4 et U15 brassage · saison 2026-2027 ; entente jeunes avec US Meysse selon les catégories", source: "https://www.sportcorico.com/clubs/us-rochemaure" } }
+      clubDetails: { "US Rochemaure": { officialName: "US Rochemaure", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/us-rochemaure", minAge: 12, maxAge: 18, youthCompetition: "U13 D4 et U15 brassage · saison 2026-2027 ; entente jeunes avec US Meysse selon les catégories", source: "https://www.sportcorico.com/clubs/us-rochemaure" } }
     },
     {
-      city: "Bourg-Saint-Andéol", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Bourg-Saint-Andéol", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["Sporting Club Bourguésan"],
-      clubDetails: { "Sporting Club Bourguésan": { minAge: 6, maxAge: 18, youthCompetition: "Filière jeunes U7 à U18 et équipes U13, U15, U17 · saison 2026-2027", source: "https://scb07.footeo.com/" } }
+      clubDetails: { "Sporting Club Bourguésan": { officialName: "Sporting Club Bourguésan", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://scb07.footeo.com/", minAge: 6, maxAge: 18, youthCompetition: "Filière jeunes U7 à U18 et équipes U13, U15, U17 · saison 2026-2027", source: "https://scb07.footeo.com/" } }
     },
     {
-      city: "Vinezac", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Vinezac", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC des Jeunes de Vinezac"],
-      clubDetails: { "FC des Jeunes de Vinezac": { minAge: 6, maxAge: 18, youthCompetition: "U13 D5 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/f-c-des-jeunes-de-vinezac/jeunes-de-vinezac" } }
+      clubDetails: { "FC des Jeunes de Vinezac": { officialName: "FC des Jeunes de Vinezac", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/f-c-des-jeunes-de-vinezac/jeunes-de-vinezac", minAge: 6, maxAge: 18, youthCompetition: "U13 D5 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/f-c-des-jeunes-de-vinezac/jeunes-de-vinezac" } }
     },
     {
-      city: "Saint-Jean-de-Muzols", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Saint-Jean-de-Muzols", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC Muzolais"],
-      clubDetails: { "FC Muzolais": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2 et D6 · U15 D2 · U17 D1/brassage · U20 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-muzolais" } }
+      clubDetails: { "FC Muzolais": { officialName: "FC Muzolais", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/fc-muzolais", minAge: 6, maxAge: 18, youthCompetition: "U13 D2 et D6 · U15 D2 · U17 D1/brassage · U20 D1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-muzolais" } }
     },
     {
-      city: "La Voulte-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "La Voulte-sur-Rhône", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC Rhône Vallées"],
-      clubDetails: { "FC Rhône Vallées": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2 et D4 · U15 D2 · U17 D2 · U20 Régional 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/f-c-rhone-vallees" } }
+      clubDetails: { "FC Rhône Vallées": { officialName: "FC Rhône Vallées", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/f-c-rhone-vallees", minAge: 6, maxAge: 18, youthCompetition: "U13 D2 et D4 · U15 D2 · U17 D2 · U20 Régional 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/f-c-rhone-vallees" } }
     },
     {
-      city: "Étables", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Étables", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["FC du Plateau Ardéchois"],
-      clubDetails: { "FC du Plateau Ardéchois": { minAge: 12, maxAge: 18, youthCompetition: "U13 D3 · U15 brassage · U17 brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-du-plateau-ardechois" } }
+      clubDetails: { "FC du Plateau Ardéchois": { officialName: "FC du Plateau Ardéchois", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.footfcpa07.com/licencefoot-fff-fcpa-footballclubplateauardechois", minAge: 12, maxAge: 18, youthCompetition: "U13 D3 · U15 brassage · U17 brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-du-plateau-ardechois" } }
     },
     {
-      city: "Villeneuve-de-Berg", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Villeneuve-de-Berg", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["AS Berg Helvie"],
-      clubDetails: { "AS Berg Helvie": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 brassage · U17 brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/a-s-berg-helvie" } }
+      clubDetails: { "AS Berg Helvie": { officialName: "AS Berg Helvie", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/a-s-berg-helvie", minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 brassage · U17 brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/a-s-berg-helvie" } }
     },
     {
-      city: "Cornas", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
+      city: "Cornas", region: "Auvergne-Rhône-Alpes", country: "France", departmentNumber: "07", clubsPrecision: "city",
       clubs: ["AS Cornas"],
-      clubDetails: { "AS Cornas": { minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 D2/brassage · U17 D2/brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-cornas" } }
+      clubDetails: { "AS Cornas": { officialName: "AS Cornas", districtGroup: "District Drôme-Ardèche 2026-2027", districtDirectorySource: "https://drome-ardeche.fff.fr/les-clubs-par-secteurs/", locationSource: "https://thefootdata.com/en/districts/drome-ardeche", locationSourceType: "secondary-current-club-directory", currentActivitySource: "https://www.sportcorico.com/clubs/as-cornas", minAge: 6, maxAge: 18, youthCompetition: "U13 D2, D3 et D6 · U15 D2/brassage · U17 D2/brassage · U18 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-cornas" } }
     },
     {
       city: "Renwez", region: "Grand Est", country: "France", clubsPrecision: "city",
