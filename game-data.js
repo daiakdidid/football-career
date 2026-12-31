@@ -3727,10 +3727,10 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Périgueux", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
+      city: "Marsac-sur-l'Isle", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["PERIGUEUX FOOT"],
       clubDetails: {
-        "PERIGUEUX FOOT": { officialName: "Perigueux F.", city: "Périgueux", districtGroup: "District Foot Dordogne-Perigord", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 3 · saison 2026-2027", seniorCompetition: "Régional 3 / Départemental 3", locationSource: "https://thefootdata.com/en/clubs/perigueux-f", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/perigueux-f", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", officialClubDirectorySource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", officialClubDirectorySourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/perigueux-f", source: "https://thefootdata.com/en/clubs/perigueux-f" }
+        "PERIGUEUX FOOT": { officialName: "Perigueux F.", city: "Marsac-sur-l'Isle", districtGroup: "District Foot Dordogne-Perigord", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 3 · saison 2026-2027", seniorCompetition: "Régional 3 / Départemental 3", locationSource: "https://perigueux.fr/perigueux-au-quotidien/lannuaire-des-associations/perigueux-foot.html", locationSourceType: "official", currentActivitySource: "https://thefootdata.com/en/clubs/perigueux-f", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", officialClubDirectorySource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", officialClubDirectorySourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/perigueux-f", officialAddressSource: "https://perigueux.fr/perigueux-au-quotidien/lannuaire-des-associations/perigueux-foot.html", officialAddressSourceType: "official", source: "https://thefootdata.com/en/clubs/perigueux-f" }
       }
     },
     {
@@ -3755,10 +3755,10 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
-      city: "Notre-Dame-de-Sanilhac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
+      city: "Sanilhac", region: "Nouvelle-Aquitaine", country: "France", departmentNumber: "24", clubsPrecision: "city",
       clubs: ["SANILHACOIS SA"],
       clubDetails: {
-        "SANILHACOIS SA": { officialName: "Sp.A. Sanilhacois", city: "Notre-Dame-de-Sanilhac", districtGroup: "District Foot Dordogne-Perigord", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 3 · saison 2026-2027", seniorCompetition: "Régional 3 / Départemental 3", locationSource: "https://thefootdata.com/en/clubs/spa-sanilhacois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/spa-sanilhacois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", officialClubDirectorySource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", officialClubDirectorySourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/spa-sanilhacois", source: "https://thefootdata.com/en/clubs/spa-sanilhacois" }
+        "SANILHACOIS SA": { officialName: "Sp.A. Sanilhacois", city: "Sanilhac", districtGroup: "District Foot Dordogne-Perigord", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 / Départemental 3 · saison 2026-2027", seniorCompetition: "Régional 3 / Départemental 3", locationSource: "https://thefootdata.com/en/clubs/spa-sanilhacois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/spa-sanilhacois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://dordogne-perigord.fff.fr/wp-content/uploads/sites/22/bsk-pdf-manager/0005d4cfee24290c28b7b6592a27e428.pdf", officialCompetitionSourceType: "official", officialClubDirectorySource: "https://dordogne-perigord.fff.fr/les-sites-des-clubs-du-district/", officialClubDirectorySourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/spa-sanilhacois", officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/commune/24312-sanilhac", officialCommuneSourceType: "official", source: "https://thefootdata.com/en/clubs/spa-sanilhacois" }
       }
     },
     {
