@@ -1,6 +1,6 @@
 # Département 2B — Haute-Corse (saison 2026-2027)
 
-**État : audit et intégration sur branche ; validation finale après tests, fusion et publication.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
 
 ## Périmètre
 
@@ -50,10 +50,10 @@ Deux entrées auparavant présentes dans le jeu ont été retirées du décompte
 - [x] Les sections féminines SCB et FJEB ne sont pas comptées comme clubs supplémentaires.
 - [x] FC Lupinu et US Vezzani sont identifiés comme clubs autonomes, avec activité documentée.
 - [x] Les preuves U13 ne sont pas utilisées comme limites d'âge automatiques.
-- [ ] Test navigateur sur la branche réussi.
-- [ ] Fusion dans `main`.
-- [ ] Tests navigateur sur `main` réussis.
-- [ ] Déploiement GitHub Pages réussi.
-- [ ] Test navigateur du site publié réussi.
+- [x] Test navigateur sur la branche réussi (PR #137, run 53025269420).
+- [x] Fusion dans `main` (PR #137, commit `1ea5bf8a290e488290adefec8c8c5bbbeb528cf8`).
+- [x] Tests navigateur sur `main` réussis (run 53025411606).
+- [x] Déploiement GitHub Pages réussi (run 53025411626).
+- [x] Test navigateur du site publié réussi (run 53025458443).
 
-**Statut final : en attente des tests, de la fusion et de la vérification du site publié.**
+**Statut final : département 2B validé, fusionné, déployé et vérifié sur le site publié.**
