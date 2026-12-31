@@ -32,14 +32,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Belley", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["CS Belley"],
       clubDetails: {
-        "CS Belley": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "CS Belley": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U15":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
       city: "Bourg-en-Bresse", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Bourg Sud"],
       clubDetails: {
-        "Bourg Sud": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Bourg Sud": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -67,14 +67,14 @@ window.FOOTBALL_GAME_DATA = {
       city: "Thoissey", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Entente Val de Saône"],
       clubDetails: {
-        "Entente Val de Saône": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Entente Val de Saône": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
       city: "Marboz", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["ESB Marboz"],
       clubDetails: {
-        "ESB Marboz": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Espoir Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "ESB Marboz": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors ; club labellisé Espoir Jeunes 2025-2028", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -116,7 +116,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Bellignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["Oyonnax Plastics Vallée FC"],
       clubDetails: {
-        "Oyonnax Plastics Vallée FC": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "Oyonnax Plastics Vallée FC": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U17":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D1 · équipes jeunes et seniors", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
     {
@@ -137,7 +137,7 @@ window.FOOTBALL_GAME_DATA = {
       city: "Attignat", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city",
       clubs: ["AS Attignat"],
       clubDetails: {
-        "AS Attignat": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D4 · équipe 2 engagée en 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
+        "AS Attignat": { minAge: 6, maxAge: 18, competitionEvidence: {"U13":"https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf","U20":"https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf"}, youthContactGroups: ["U7","U9","U11","U13"], youthContactSource: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/12/Coordonnees-educateurs-2026-2027.pdf", youthCompetition: "U13 D4 · équipe 2 engagée en 2026-2027", source: "https://ain.fff.fr/wp-content/uploads/sites/7/2026/08/Proposition-de-Niveaux-U13-saison-26-27.pdf" }
       }
     },
 
