@@ -896,17 +896,17 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Foix", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC de Foix"],
-      clubDetails: { "FC de Foix": { minAge: 6, maxAge: 18, youthCompetition: "U13, U15, U17 et U20 engagés · niveaux District et Régional selon catégorie · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/clubs/fc-de-foix?equipe=8025-SEM-2&saison=2026" } }
+      clubDetails: { "FC de Foix": { minAge: 6, maxAge: 18, youthCompetition: "U13, U15, U17 et U20 engagés · niveaux District et Régional selon catégorie · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/clubs/fc-de-foix?equipe=8025-SEM-2&saison=2026" } }
     },
     {
       city: "Pamiers", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC Pamiers"],
-      clubDetails: { "FC Pamiers": { minAge: 6, maxAge: 18, youthCompetition: "Club labellisé Jeunes FFF Crédit Agricole · label Espoir 2024-2027 ; équipes jeunes engagées, niveaux détaillés à confirmer par catégorie", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://media.fff.fr/uploads/documents/clubs_labellises-ca-jeunes-24-27.pdf#page=4" } }
+      clubDetails: { "FC Pamiers": { minAge: 6, maxAge: 18, youthCompetition: "Club labellisé Jeunes FFF Crédit Agricole · label Espoir 2024-2027 ; équipes jeunes engagées, niveaux détaillés à confirmer par catégorie", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://media.fff.fr/uploads/documents/clubs_labellises-ca-jeunes-24-27.pdf#page=4" } }
     },
     {
       city: "Saint-Girons", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC Saint-Girons"],
-      clubDetails: { "FC Saint-Girons": { minAge: 13, maxAge: 18, youthCompetition: "U15 D1/D3 · U17 D3 · U19 D2 · U18 féminines à 8 · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/clubs/fc-st-girons?equipe=8925-U13-1" } }
+      clubDetails: { "FC Saint-Girons": { minAge: 13, maxAge: 18, youthCompetition: "U15 D1/D3 · U17 D3 · U19 D2 · U18 féminines à 8 · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/clubs/fc-st-girons?equipe=8925-U13-1" } }
     },
     {
       city: "Saint-Jean-du-Falga", region: "Occitanie", country: "France", clubsPrecision: "city",
@@ -916,12 +916,12 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Laroque-d'Olmes", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC Laroque-d'Olmes"],
-      clubDetails: { "FC Laroque-d'Olmes": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District · U17 D1 · U19 Niveau B · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/clubs/fc-laroque-dolmes?equipe=10368-U15-1&saison=2026" } }
+      clubDetails: { "FC Laroque-d'Olmes": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District · U17 D1 · U19 Niveau B · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/clubs/fc-laroque-dolmes?equipe=10368-U15-1&saison=2026" } }
     },
     {
       city: "Les Pujols", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC Coussa-Hers"],
-      clubDetails: { "FC Coussa-Hers": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District/D2 · U17 D1 · football d'animation · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/clubs/fc-coussa-hers?equipe=186598-SEM-1&saison=2026" } }
+      clubDetails: { "FC Coussa-Hers": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District/D2 · U17 D1 · football d'animation · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/clubs/fc-coussa-hers?equipe=186598-SEM-1&saison=2026" } }
     },
     {
       city: "Mazères", region: "Occitanie", country: "France", clubsPrecision: "city",
@@ -936,7 +936,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Vernajoul", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["AS Foix-Vernajoul"],
-      clubDetails: { "AS Foix-Vernajoul": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District · U17 D1 · football d'animation · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/clubs/association-sportive-foix-vernajoul?equipe=179763-SEM-1&saison=2026" } }
+      clubDetails: { "AS Foix-Vernajoul": { minAge: 11, maxAge: 18, youthCompetition: "U13 · U15 District · U17 D1 · football d'animation · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/clubs/association-sportive-foix-vernajoul?equipe=179763-SEM-1&saison=2026" } }
     },
     {
       city: "Tarascon-sur-Ariège", region: "Occitanie", country: "France", clubsPrecision: "city",
@@ -946,22 +946,22 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Auzat", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["ASM Auzat"],
-      clubDetails: { "ASM Auzat": { minAge: 6, maxAge: 18, youthCompetition: "École de football relancée, environ 15 jeunes du secteur accueillis en 2026 ; catégories et niveaux précis à confirmer", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://www.ladepeche.fr/2026/06/14/lasm-accede-a-la-d1-et-poursuit-sa-croissance-13418453.php" } }
+      clubDetails: { "ASM Auzat": { minAge: 6, maxAge: 18, youthCompetition: "École de football relancée, environ 15 jeunes du secteur accueillis en 2026 ; catégories et niveaux précis à confirmer", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://www.ladepeche.fr/2026/06/14/lasm-accede-a-la-d1-et-poursuit-sa-croissance-13418453.php" } }
     },
     {
       city: "Le Fossat", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["ES Le Fossat"],
-      clubDetails: { "ES Le Fossat": { minAge: 6, maxAge: 18, youthCompetition: "Formation jeunes mutualisée au sein du Groupement Football Arize-Lèze · U7 à U17 documentés ; engagements 2026-2027 à vérifier par équipe", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://www.ladepeche.fr/2021/09/22/usm-football-lecole-de-foot-reprend-du-service-9805386.php" } }
+      clubDetails: { "ES Le Fossat": { minAge: 6, maxAge: 18, youthCompetition: "Formation jeunes mutualisée au sein du Groupement Football Arize-Lèze · U7 à U17 documentés ; engagements 2026-2027 à vérifier par équipe", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://www.ladepeche.fr/2021/09/22/usm-football-lecole-de-foot-reprend-du-service-9805386.php" } }
     },
     {
       city: "Le Mas-d'Azil", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["US Mas-d'Azil"],
-      clubDetails: { "US Mas-d'Azil": { minAge: 6, maxAge: 18, youthCompetition: "Formation jeunes mutualisée au sein du Groupement Football Arize-Lèze · U7 à U17 documentés ; engagements 2026-2027 à vérifier par équipe", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://www.ladepeche.fr/2021/09/22/usm-football-lecole-de-foot-reprend-du-service-9805386.php" } }
+      clubDetails: { "US Mas-d'Azil": { minAge: 6, maxAge: 18, youthCompetition: "Formation jeunes mutualisée au sein du Groupement Football Arize-Lèze · U7 à U17 documentés ; engagements 2026-2027 à vérifier par équipe", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://www.ladepeche.fr/2021/09/22/usm-football-lecole-de-foot-reprend-du-service-9805386.php" } }
     },
     {
       city: "Montaut", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["US Montaut"],
-      clubDetails: { "US Montaut": { minAge: 16, maxAge: 18, youthCompetition: "U17 Départemental 1 · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/en/clubs/us-de-montaut?equipe=6784-SEM-2&saison=2026" } }
+      clubDetails: { "US Montaut": { minAge: 16, maxAge: 18, youthCompetition: "U17 Départemental 1 · saison 2026-2027", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/en/clubs/us-de-montaut?equipe=6784-SEM-2&saison=2026" } }
     },
     {
       city: "Varilhes", region: "Occitanie", country: "France", clubsPrecision: "city",
@@ -971,27 +971,27 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Rieux-de-Pelleport", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["AS Rieux-de-Pelleport"],
-      clubDetails: { "AS Rieux-de-Pelleport": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 1 et 2 seniors en 2026-2027 ; pas d'équipe jeune actuelle identifiée", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1" } }
+      clubDetails: { "AS Rieux-de-Pelleport": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 1 et 2 seniors en 2026-2027 ; pas d'équipe jeune actuelle identifiée", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1" } }
     },
     {
       city: "Luzenac", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["Luzenac Ariège Pyrénées"],
-      clubDetails: { "Luzenac Ariège Pyrénées": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en compétitions seniors départementales 2026-2027 ; filière jeune actuelle non confirmée dans les engagements consultés", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1" } }
+      clubDetails: { "Luzenac Ariège Pyrénées": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en compétitions seniors départementales 2026-2027 ; filière jeune actuelle non confirmée dans les engagements consultés", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1" } }
     },
     {
       city: "La Bastide-de-Sérou", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC du Séronais"],
-      clubDetails: { "FC du Séronais": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 3 seniors 2026-2027 ; filière jeune actuelle non confirmée dans les engagements consultés", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1" } }
+      clubDetails: { "FC du Séronais": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 3 seniors 2026-2027 ; filière jeune actuelle non confirmée dans les engagements consultés", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1" } }
     },
     {
       city: "Verniolle", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["US Verniolle"],
-      clubDetails: { "US Verniolle": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 4 seniors 2026-2027 ; pas d'équipe jeune actuelle identifiée", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://thefootdata.com/clubs/us-verniolle?saison=2026" } }
+      clubDetails: { "US Verniolle": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 4 seniors 2026-2027 ; pas d'équipe jeune actuelle identifiée", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://thefootdata.com/clubs/us-verniolle?saison=2026" } }
     },
     {
       city: "Lavelanet", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
       clubs: ["FC Pays d'Olmes"],
-      clubDetails: { "FC Pays d'Olmes": { minAge: 6, maxAge: 15, youthCompetition: "École de football ouverte aux enfants de 5 à 15 ans annoncée à Lavelanet en 2026 ; engagements compétitifs 2026-2027 à confirmer", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/simple/competitions-organisation-calendrier-general/", source: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/" } }
+      clubDetails: { "FC Pays d'Olmes": { minAge: 5, maxAge: 15, youthCompetition: "École de football ouverte aux enfants de 5 à 15 ans annoncée à Lavelanet en 2026 ; engagements compétitifs 2026-2027 à confirmer", districtGroup: "District de l'Ariège 2026-2027", locationSource: "https://thefootdata.com/en/districts/ariege", locationSourceType: "secondary-district-directory", currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf", source: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/" } }
     },
     {
       city: "Saverdun", region: "Occitanie", country: "France", departmentNumber: "09", clubsPrecision: "city",
@@ -1004,7 +1004,7 @@ window.FOOTBALL_GAME_DATA = {
           districtGroup: "District de l'Ariège 2026-2027",
           locationSource: "https://thefootdata.com/en/districts/ariege",
           locationSourceType: "secondary-district-directory",
-          currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-saverdun",
+          currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf",
           source: "https://thefootdata.com/en/clubs/fc-de-saverdun"
         }
       }
@@ -1020,7 +1020,7 @@ window.FOOTBALL_GAME_DATA = {
           districtGroup: "District de l'Ariège 2026-2027",
           locationSource: "https://thefootdata.com/en/districts/ariege",
           locationSourceType: "secondary-district-directory",
-          currentActivitySource: "https://thefootdata.com/en/clubs/fc-mirepoix",
+          currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf",
           source: "https://thefootdata.com/en/clubs/fc-mirepoix"
         }
       }
@@ -1036,7 +1036,7 @@ window.FOOTBALL_GAME_DATA = {
           districtGroup: "District de l'Ariège 2026-2027",
           locationSource: "https://thefootdata.com/en/districts/ariege",
           locationSourceType: "secondary-district-directory",
-          currentActivitySource: "https://thefootdata.com/en/clubs/fc-vernetois",
+          currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf",
           source: "https://thefootdata.com/en/clubs/fc-vernetois"
         }
       }
@@ -1052,7 +1052,7 @@ window.FOOTBALL_GAME_DATA = {
           districtGroup: "District de l'Ariège 2026-2027",
           locationSource: "https://thefootdata.com/en/districts/ariege",
           locationSourceType: "secondary-district-directory",
-          currentActivitySource: "https://thefootdata.com/en/clubs/escosse-fc",
+          currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf",
           source: "https://thefootdata.com/en/clubs/escosse-fc"
         }
       }
@@ -1068,7 +1068,7 @@ window.FOOTBALL_GAME_DATA = {
           districtGroup: "District de l'Ariège 2026-2027",
           locationSource: "https://thefootdata.com/en/districts/ariege",
           locationSourceType: "secondary-district-directory",
-          currentActivitySource: "https://thefootdata.com/en/clubs/us-lescure",
+          currentActivitySource: "https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf",
           source: "https://thefootdata.com/en/clubs/us-lescure"
         }
       }
