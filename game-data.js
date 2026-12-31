@@ -1083,6 +1083,106 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "FC Traînel": { minAge: 11, maxAge: 18, youthCompetition: "U13 D3 · saison 2026-2027", source: "https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf" } }
     },
     {
+      city: "Carcassonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Carcassonne FAC"],
+      clubDetails: { "Carcassonne FAC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/carcassonne-fac-25260/" } }
+    },
+    {
+      city: "Villemoustaussou", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Trapel FC"],
+      clubDetails: { "Trapel FC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fc-trapel-25307/" } }
+    },
+    {
+      city: "Trèbes", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Trèbes FC"],
+      clubDetails: { "Trèbes FC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fc-trebes-3444/" } }
+    },
+    {
+      city: "Capendu", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Alaric"],
+      clubDetails: { "FC Alaric": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fc-alaric-186936/" } }
+    },
+    {
+      city: "Saint-Hilaire", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["St-Hilaire Vallée"],
+      clubDetails: { "St-Hilaire Vallée": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/st-hilaire-vallee-131801/" } }
+    },
+    {
+      city: "Saint-Nazaire-d'Aude", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["GRPT OCSM / FCSA"],
+      clubDetails: { "GRPT OCSM / FCSA": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/grpt-ocsm-fcsa-206302/" } }
+    },
+    {
+      city: "Cuxac-d'Aude", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Cuxac Aude O"],
+      clubDetails: { "Cuxac Aude O": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/cuxac-aude-o-12225/" } }
+    },
+    {
+      city: "Narbonne", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FU Narbonne"],
+      clubDetails: { "FU Narbonne": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/fu-narbonne-20587/" } }
+    },
+    {
+      city: "Castelnaudary", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Castelnaudary FC"],
+      clubDetails: { "Castelnaudary FC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/castelnaudary-20586/" } }
+    },
+    {
+      city: "Bram", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Groupement Piège Lauragais Malepère"],
+      clubDetails: { "Groupement Piège Lauragais Malepère": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/piege-laurag-malepere-183692/" } }
+    },
+    {
+      city: "Cazilhac", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Cazilhac"],
+      clubDetails: { "FC Cazilhac": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://www.sportcorico.com/clubs/f-c-briolet" } }
+    },
+    {
+      city: "Luc-sur-Orbieu", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Luc FC"],
+      clubDetails: { "Luc FC": { minAge: 11, maxAge: 18, youthCompetition: "U13 · équipe jeune attestée", source: "https://www.sportcorico.com/clubs/luc-football-club" } }
+    },
+    {
+      city: "La Palme", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["FC Corbières Méditerranée"],
+      clubDetails: { "FC Corbières Méditerranée": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://www.sportcorico.com/clubs/f-ccorbieres-mediterranee" } }
+    },
+    {
+      city: "Lézignan-Corbières", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["UF Lézignanais"],
+      clubDetails: { "UF Lézignanais": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/uf-lezignanais-100504/" } }
+    },
+    {
+      city: "Leucate", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["LFC"],
+      clubDetails: { "LFC": { minAge: 13, maxAge: 18, youthCompetition: "U15/U14 · équipe jeune attestée", source: "https://monpetitclub.fr/clubs/lfc-201868/" } }
+    },
+    {
+      city: "Saint-Papoul", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Ste Om.S. St Papoul"],
+      clubDetails: { "Ste Om.S. St Papoul": { minAge: 11, maxAge: 18, youthCompetition: "U13 · équipes jeunes attestées", source: "https://www.sportcorico.com/clubs/ste-oms-st-papoul" } }
+    },
+    {
+      city: "La Digne-d'Amont", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Le Cougaing"],
+      clubDetails: { "Le Cougaing": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/le-cougaing-15781/" } }
+    },
+    {
+      city: "Pépieux", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["US du Minervois"],
+      clubDetails: { "US du Minervois": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/us-du-minervois-26179/" } }
+    },
+    {
+      city: "Aigues-Vives", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["AFC"],
+      clubDetails: { "AFC": { minAge: 11, maxAge: 18, youthCompetition: "U13/U12 · équipes jeunes attestées", source: "https://monpetitclub.fr/clubs/afc-201864/" } }
+    },
+    {
+      city: "Arzens", region: "Occitanie", country: "France", clubsPrecision: "city",
+      clubs: ["Arzens ES"],
+      clubDetails: { "Arzens ES": { minAge: 11, maxAge: 18, youthCompetition: "U13 · équipe engagée en phase 2 2026-2027", source: "https://aude.fff.fr/wp-content/uploads/sites/75/bsk-pdf-manager/047d8fe32e2404cc6f5de3f0f25c7c6f.pdf" } }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
