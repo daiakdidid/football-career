@@ -1,6 +1,7 @@
 # Département 22 — Côtes-d'Armor : audit du vivier de 20 clubs 2026-2027
 
-**État : validé, fusionné et publié le 31 décembre 2026.**
+**État : validé, fusionné et publié le 31 décembre 2026.**  
+**PR initiale :** [#141](https://github.com/daiakdidid/football-career/pull/141). **Correction géographique :** [#143](https://github.com/daiakdidid/football-career/pull/143), fusionnée dans `main` (commit `4cab9c633080fd8353d09c2a6de005b7b1807d31`).
 
 **Périmètre :** 20 clubs distincts dans 20 communes. Les 20 associations retenues figurent dans la liste officielle des équipes U13 engagées au 22 août 2026, publiée par le District de Football des Côtes-d'Armor. Le Racing Club de Dinan est implanté à Taden (siège et terrain), tandis que Dinan Léhon FC est implanté à Léhon. Ces communes limitrophes sont distinctes de Dinan.
 
@@ -58,10 +59,10 @@ Les groupements et ententes figurant dans le document officiel du District ne so
 - [x] Présence des 20 communes dans le répertoire géographique du jeu.
 - [x] Sources officielles de compétition et source secondaire de localisation enregistrées dans les fiches.
 - [x] Suppression des bornes d'âge U13 génériques non justifiées.
-- [x] Test navigateur sur la branche réussi (run 53027822955).
-- [x] Fusion dans `main` (PR #141, commit `11d795290e0b3dc3e60173eac81dc919bbbffc4f`).
-- [x] Tests navigateur sur `main` réussis (run 53027925759).
-- [x] Déploiement GitHub Pages réussi (run 53027925630).
-- [x] Test navigateur du site réellement publié réussi (run 53027981557).
+- [x] Test navigateur sur la branche corrigée réussi (run 53028303539).
+- [x] Fusion dans `main` après correction (PR #143, commit `4cab9c633080fd8353d09c2a6de005b7b1807d31`).
+- [x] Tests navigateur sur `main` réussis (run 53028431985).
+- [x] Déploiement GitHub Pages réussi (run 53028432013).
+- [x] Test navigateur du site réellement publié réussi (run 53028478882).
 
 **Statut final : département 22 validé, fusionné, déployé et vérifié sur le site publié.**
