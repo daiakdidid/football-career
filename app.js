@@ -1192,10 +1192,14 @@ function getClubMaximumAge(details = {}, defaultMaximum = 35) {
 window.getClubMaximumAge = getClubMaximumAge;
 
 function isClubEligibleAtAge(details = {}, age) {
-  // Les sources d'équipes jeunes servent à documenter le club, pas à
-  // verrouiller artificiellement les choix ou transferts du joueur.
+  // Les sources d'équipes jeunes restent documentaires : elles ne bloquent
+  // pas l'accès au vivier. Seule une limite minimale explicitement vérifiée
+  // (ex. structure adulte/futsal loisir) est appliquée.
   const numericAge = Number(age);
-  return Number.isFinite(numericAge) ? true : false;
+  if (!Number.isFinite(numericAge)) return false;
+  const verifiedMinimumAge = Number(details.verifiedMinAge);
+  if (Number.isFinite(verifiedMinimumAge) && numericAge < verifiedMinimumAge) return false;
+  return true;
 }
 window.getFrenchYouthCategory = getFrenchYouthCategory;
 window.isClubEligibleAtAge = isClubEligibleAtAge;

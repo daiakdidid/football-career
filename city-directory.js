@@ -3339,6 +3339,76 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Saint-Maime",
       "region": "Alpes-de-Haute-Provence",
       "country": "France"
+    },
+    {
+      "city": "Tallard",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Chabottes",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Embrun",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Chorges",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "La Saulce",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Gap",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Eygliers",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "L'Argentière-la-Bessée",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "La Roche-des-Arnauds",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Laragne-Montéglin",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Briançon",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Veynes",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "Lazer",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "La Faurie",
+      "region": "Hautes-Alpes",
+      "country": "France"
     }
   ],
   "Angleterre": [
