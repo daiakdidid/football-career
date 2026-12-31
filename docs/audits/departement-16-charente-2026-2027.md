@@ -1,6 +1,6 @@
 # Département 16 — Charente : audit de 20 clubs autonomes 2026-2027
 
-**État : tests navigateur de branche réussis ; fusion, déploiement et vérification publique restent à effectuer.**
+**État : validé, fusionné, déployé et vérifié sur le site publié le 31 décembre 2026.**
 
 ## Méthode et périmètre
 
@@ -72,7 +72,9 @@ Fiches individuelles consultées pour les quatre clubs ajoutés :
 - [x] Aucune limite d'âge inférée de la seule présence en U13.
 - [x] Tests navigateur sur la branche réussis (run 53017750886 ; couverture Charente explicitement confirmée dans les logs).
 - [x] Relecture finale du diff et validation des contrôles.
-- [ ] Fusion dans main.
-- [ ] Déploiement GitHub Pages et test du site réellement publié.
+- [x] Fusion dans `main` (PR #117, commit `d68f4aa1472d094d45ff33fa7d348cb88e7aac5e`).
+- [x] Tests navigateur sur `main` réussis (run 53018010630).
+- [x] Déploiement GitHub Pages réussi (run 53018010628).
+- [x] Vérification navigateur du site réellement publié réussie (run 53018058310).
 
-**Statut provisoire : données et audit intégrés sur la branche de travail ; aucune validation finale ni publication revendiquée à ce stade.**
+**Statut final : 20 clubs autonomes documentés, intégrés, testés, fusionnés, déployés et vérifiés sur le site publié.**
