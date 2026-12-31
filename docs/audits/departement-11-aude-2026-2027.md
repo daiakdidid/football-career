@@ -1,6 +1,6 @@
 # Département 11 — Aude : audit du vivier de 20 clubs 2026-2027
 
-**État : audit en cours — non validé tant que les tests de branche, la fusion et le contrôle du site publié ne sont pas concluants.**  
+**État : validé, fusionné et publié le 31 décembre 2026.**  
 **Périmètre :** les 20 fiches du département 11 dans `game-data.js`, avec 20 communes de référence déjà présentes dans le répertoire géographique.
 
 ## Méthode de sélection
@@ -83,9 +83,9 @@ La commune indiquée est une commune de référence pour le jeu. Elle ne préten
 - [x] Les deux groupements précédemment comptés comme clubs autonomes sont remplacés.
 - [x] Dénominations et communes recoupées avec les fiches de club.
 - [x] Sources de localisation et d'activité enregistrées dans les fiches.
-- [ ] Test navigateur sur la branche de travail.
-- [ ] Revue du diff et fusion dans `main`.
-- [ ] Déploiement GitHub Pages.
-- [ ] Test navigateur du site réellement publié.
+- [x] Test navigateur sur la branche de travail réussi (Actions run 53010487779).
+- [x] Revue du diff et fusion dans `main` (PR #98, commit `6a5bec933ce4e01d921ad863c85133932abfeeda`).
+- [x] Déploiement GitHub Pages réussi (Actions run 53010613475).
+- [x] Test navigateur du site réellement publié réussi (Actions run 53010660861).
 
-**Statut final : non validé — en attente des contrôles automatisés et de la revue.**
+**Statut final : validé, intégré dans `main` et vérifié sur le site publié.**
