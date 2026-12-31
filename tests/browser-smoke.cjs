@@ -585,6 +585,55 @@ const { chromium } = require("playwright");
       throw new Error("L'Ardèche doit proposer les 20 clubs principaux et US Bas Vivarais, correctement localisés et documentés : " + JSON.stringify(ardecheTwentyClubCoverage));
     }
 
+    const corseDuSudTwentyClubCoverage = await page.evaluate(() => {
+      const expected = [
+        ["AC Ajaccien","Ajaccio"],["Gazelec FC Ajaccio","Ajaccio"],["JS Ajaccio","Ajaccio"],
+        ["AS et C. des Cannes","Ajaccio"],["Ent. Gallia Salines Ajaccio","Ajaccio"],
+        ["Afa.","Afa"],["Olympique Alatais","Alata"],["SVARR","Propriano"],
+        ["AS Rocca Taravu","Propriano"],["AS Porto-Vecchio","Porto-Vecchio"],
+        ["JS Bonifacio","Bonifacio"],["FC Sud","Sainte-Lucie-de-Porto-Vecchio"],
+        ["AS Pietrosella","Pietrosella"],["FC Bastelicaccia","Bastelicaccia"],
+        ["FC Eccica Suarella","Eccica-Suarella"],["SC Bocognano Gravona","Bocognano"],
+        ["AJO Sartene","Sartène"],["FC Saint Jean","Cauro"],["AS Cargesienne","Cargèse"],
+        ["FC Sotta","Sotta"]
+      ];
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(l =>
+        l.departmentNumber === "2A" && l.region === "Corse" && l.country === "France"
+      );
+      const clubs = locations.flatMap(l => (l.clubs || []).map(name => ({
+        name, city: l.clubDetails?.[name]?.city || l.city, location: l,
+        details: l.clubDetails?.[name] || {}
+      })));
+      const directory = window.cityDirectory?.France || [];
+      const requiredCities = [...new Set(expected.map(x=>x[1]))];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(c=>c.name)).size,
+        uniqueCities: new Set(clubs.map(c=>c.city)).size,
+        locationCount: locations.length,
+        missing: expected.filter(([n,c])=>!clubs.some(x=>x.name===n&&x.city===c)),
+        unexpected: clubs.filter(c=>!expected.some(([n])=>n===c.name)).map(c=>c.name),
+        wrongCity: clubs.filter(c=>!expected.some(([n,city])=>n===c.name&&city===c.city)).map(c=>c.name),
+        missingEvidence: clubs.filter(c=>!c.details.officialName||!c.details.districtGroup||
+          !c.details.locationSource||!c.details.currentActivitySource||!c.details.officialCompetitionSource||
+          !c.details.clubProfileSource||!c.details.source||!c.details.activity2026_27).map(c=>c.name),
+        unsupportedAgeGates: clubs.filter(c=>c.details.minAge!=null||c.details.maxAge!=null).map(c=>c.name),
+        missingCityDirectory: requiredCities.filter(city=>!directory.some(x=>x.city===city&&x.region==="Corse-du-Sud")),
+        untaggedLocations: locations.filter(l=>l.departmentNumber!=="2A").map(l=>l.city),
+        ageEvidenceDoesNotBlock: [isClubEligibleAtAge({},5),isClubEligibleAtAge({youthCompetition:""},12),isClubEligibleAtAge({competitionEvidence:{}},17)]
+      };
+    });
+    if(corseDuSudTwentyClubCoverage.count!==20||corseDuSudTwentyClubCoverage.uniqueCount!==20||
+      corseDuSudTwentyClubCoverage.uniqueCities!==15||corseDuSudTwentyClubCoverage.locationCount!==15||
+      corseDuSudTwentyClubCoverage.missing.length||corseDuSudTwentyClubCoverage.unexpected.length||
+      corseDuSudTwentyClubCoverage.wrongCity.length||corseDuSudTwentyClubCoverage.missingEvidence.length||
+      corseDuSudTwentyClubCoverage.unsupportedAgeGates.length||corseDuSudTwentyClubCoverage.missingCityDirectory.length||
+      corseDuSudTwentyClubCoverage.untaggedLocations.length||
+      corseDuSudTwentyClubCoverage.ageEvidenceDoesNotBlock.some(v=>v!==true)){
+      throw new Error("La Corse-du-Sud doit proposer 20 clubs autonomes documentés dans 15 communes : "+JSON.stringify(corseDuSudTwentyClubCoverage));
+    }
+    console.log("Couverture de 20 clubs autonomes en Corse-du-Sud : OK");
+
     const ardennesTwentyClubCoverage = await page.evaluate(() => {
       const expectedNames = [
         "AS Tournes Renwez Mazures Arreux Montcornet","Joyeuse de Warcq","CA Villers-Semeuse",

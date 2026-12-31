@@ -3066,6 +3066,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Sotta",
+      "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
       "city": "Souilly",
       "region": "Meuse",
       "country": "France"
