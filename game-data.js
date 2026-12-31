@@ -4385,146 +4385,26 @@ window.FOOTBALL_GAME_DATA = {
           }
         }
     },
-    {
-      city: "Aviron", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC PLATEAU NORD AVIRON"],
-      clubDetails: {
-        "FC PLATEAU NORD AVIRON": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-plateau-nord-aviron" }
-      }
-    },
-    {
-      city: "Beuzeville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AC BEUZEVILLE"],
-      clubDetails: {
-        "AC BEUZEVILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/ac-beuzeville" }
-      }
-    },
-    {
-      city: "Breteuil", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS BRETOLIENNE"],
-      clubDetails: {
-        "AS BRETOLIENNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/a-s-bretolienne" }
-      }
-    },
-    {
-      city: "Brionne", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC BRIONNE"],
-      clubDetails: {
-        "FC BRIONNE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-brionne" }
-      }
-    },
-    {
-      city: "Bourg-Achard", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC DU ROUMOIS NORD"],
-      clubDetails: {
-        "FC DU ROUMOIS NORD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-du-roumois-nord" }
-      }
-    },
-    {
-      city: "Évreux", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ESJM"],
-      clubDetails: {
-        "ESJM": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/esjm" }
-      }
-    },
-    {
-      city: "Étrépagny", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["US ETREPAGNY"],
-      clubDetails: {
-        "US ETREPAGNY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/us-etrepagny" }
-      }
-    },
-    {
-      city: "Ézy-sur-Eure", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC EZY SUR EURE"],
-      clubDetails: {
-        "FC EZY SUR EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-ezy-s-eure" }
-      }
-    },
-    {
-      city: "Fleury-sur-Andelle", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["AS VALLEE DE L'ANDELLE"],
-      clubDetails: {
-        "AS VALLEE DE L'ANDELLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/as-la-vallee-de-landelle" }
-      }
-    },
-    {
-      city: "Harcourt", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC HARCOURT"],
-      clubDetails: {
-        "FC HARCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-harcourt" }
-      }
-    },
-    {
-      city: "Léry", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["RC LERY"],
-      clubDetails: {
-        "RC LERY": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/rc-lery" }
-      }
-    },
-    {
-      city: "Louviers", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC SEINE-EURE"],
-      clubDetails: {
-        "FC SEINE-EURE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-seine-eure" }
-      }
-    },
-    {
-      city: "Ménilles", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["PACY MENILLES RC"],
-      clubDetails: {
-        "PACY MENILLES RC": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/pacy-menilles-racing-club" }
-      }
-    },
-    {
-      city: "Nonancourt", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC AVRAIS NONANCOURT"],
-      clubDetails: {
-        "FC AVRAIS NONANCOURT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/fc-avrais-nonancourt" }
-      }
-    },
-    {
-      city: "Normanville", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["ES NORMANVILLE"],
-      clubDetails: {
-        "ES NORMANVILLE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/ent-s-normanville" }
-      }
-    },
-    {
-      city: "Pont-Audemer", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["CA PONT-AUDEMER"],
-      clubDetails: {
-        "CA PONT-AUDEMER": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/cerc-a-pont-audemer" }
-      }
-    },
-    {
-      city: "Rugles", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["US RUGLES LYRE"],
-      clubDetails: {
-        "US RUGLES LYRE": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/u-s-rugles-lyre" }
-      }
-    },
-    {
-      city: "Saint-Sébastien-de-Morsent", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["SAINT SEBASTIEN FOOT"],
-      clubDetails: {
-        "SAINT SEBASTIEN FOOT": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/saint-sebastien-f" }
-      }
-    },
-    {
-      city: "Val-de-Reuil", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC VAL DE REUIL"],
-      clubDetails: {
-        "FC VAL DE REUIL": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/f-c-val-de-reuil" }
-      }
-    },
-    {
-      city: "Vexin-sur-Epte", region: "Normandie", country: "France", clubsPrecision: "city",
-      clubs: ["FC HENNEZIS VEXIN SUD"],
-      clubDetails: {
-        "FC HENNEZIS VEXIN SUD": { minAge: 11, maxAge: 13, youthCompetition: "U13G · brassage bas 2026-2027", source: "https://thefootdata.com/en/clubs/football-club-hennezis-vexin-sud" }
-      }
-    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {
       city: "Brou", region: "Centre-Val de Loire", country: "France", clubsPrecision: "city",
       clubs: ["ETOILE DE BROU"],
@@ -5960,6 +5840,147 @@ window.FOOTBALL_GAME_DATA = {
             "source": "https://thefootdata.com/en/clubs/union-sportive-beaufort-aouste"
           }
         }
+    }
+,
+    {
+      city: "Saint-Ouen-du-Tilleul", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["F.A. DU ROUMOIS"],
+      clubDetails: {
+        "F.A. DU ROUMOIS": { officialName: "F.A. Du Roumois", city: "Saint-Ouen-du-Tilleul", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/fa-du-roumois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fa-du-roumois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fa-du-roumois", source: "https://thefootdata.com/en/clubs/fa-du-roumois" }
+      }
+    },
+    {
+      city: "Thiberville", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["S.C. THIBERVILLE"],
+      clubDetails: {
+        "S.C. THIBERVILLE": { officialName: "S.C. Thiberville", city: "Thiberville", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/sc-thiberville", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/sc-thiberville", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/sc-thiberville", source: "https://thefootdata.com/en/clubs/sc-thiberville" }
+      }
+    },
+    {
+      city: "Montfort-sur-Risle", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["F.C. VAL DE RISLE"],
+      clubDetails: {
+        "F.C. VAL DE RISLE": { officialName: "F.C. Val De Risle", city: "Montfort-sur-Risle", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/fc-val-de-risle", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-val-de-risle", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-val-de-risle", source: "https://thefootdata.com/en/clubs/fc-val-de-risle" }
+      }
+    },
+    {
+      city: "Clef Vallée d'Eure", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["LA CROIX VALLEE EURE F."],
+      clubDetails: {
+        "LA CROIX VALLEE EURE F.": { officialName: "La Croix Vallee Eure F.", city: "Clef Vallée d'Eure", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f", source: "https://thefootdata.com/en/clubs/la-croix-vallee-eure-f", locationNote: "Site situé à La Croix-Saint-Leufroy, commune déléguée de Clef Vallée d'Eure.", officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/commune/27191-clef-vallee-deure", officialCommuneSourceType: "official" }
+      }
+    },
+    {
+      city: "Conches-en-Ouche", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["U.S. CONCHOISE"],
+      clubDetails: {
+        "U.S. CONCHOISE": { officialName: "U.S. Conchoise", city: "Conches-en-Ouche", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027", seniorCompetition: "Régional 2 (équipe 1) / Départemental 1 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/us-conchoise", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-conchoise", currentActivitySourceType: "secondary", officialCompetitionSource: "https://normandie.fff.fr/simple/page/8/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-conchoise", source: "https://thefootdata.com/en/clubs/us-conchoise" }
+      }
+    },
+    {
+      city: "Saint-Marcel", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["ST MARCEL F."],
+      clubDetails: {
+        "ST MARCEL F.": { officialName: "St Marcel F.", city: "Saint-Marcel", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 3 (équipe 3) · saison 2026-2027", seniorCompetition: "Régional 1 (équipe 1) / Départemental 1 (équipe 2) / Départemental 3 (équipe 3)", locationSource: "https://thefootdata.com/en/clubs/st-marcel-f", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/st-marcel-f", currentActivitySourceType: "secondary", officialCompetitionSource: "https://normandie.fff.fr/simple/page/8/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/st-marcel-f", source: "https://thefootdata.com/en/clubs/st-marcel-f" }
+      }
+    },
+    {
+      city: "Courcelles-sur-Seine", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["A.S. COURCELLOISE"],
+      clubDetails: {
+        "A.S. COURCELLOISE": { officialName: "A. S. Courcelloise", city: "Courcelles-sur-Seine", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/a-s-courcelloise", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/a-s-courcelloise", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/a-s-courcelloise", source: "https://thefootdata.com/en/clubs/a-s-courcelloise" }
+      }
+    },
+    {
+      city: "Rugles", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["U.S. RUGLES LYRE"],
+      clubDetails: {
+        "U.S. RUGLES LYRE": { officialName: "U. S. Rugles Lyre", city: "Rugles", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/u-s-rugles-lyre", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/u-s-rugles-lyre", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/u-s-rugles-lyre", source: "https://thefootdata.com/en/clubs/u-s-rugles-lyre" }
+      }
+    },
+    {
+      city: "Val-de-Reuil", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["F.C. VAL DE REUIL"],
+      clubDetails: {
+        "F.C. VAL DE REUIL": { officialName: "F. C. Val De Reuil", city: "Val-de-Reuil", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Régional 2 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027", seniorCompetition: "Régional 2 (équipe 1) / Départemental 1 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/f-c-val-de-reuil", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/f-c-val-de-reuil", currentActivitySourceType: "secondary", officialCompetitionSource: "https://normandie.fff.fr/simple/page/8/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/f-c-val-de-reuil", source: "https://thefootdata.com/en/clubs/f-c-val-de-reuil" }
+      }
+    },
+    {
+      city: "Normanville", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["ENT. S. NORMANVILLE"],
+      clubDetails: {
+        "ENT. S. NORMANVILLE": { officialName: "Ent. S. Normanville", city: "Normanville", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/ent-s-normanville", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/ent-s-normanville", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/ent-s-normanville", source: "https://thefootdata.com/en/clubs/ent-s-normanville" }
+      }
+    },
+    {
+      city: "Le Neubourg", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["FOOTBALL CLUB DU PAYS DU NEUBOURG"],
+      clubDetails: {
+        "FOOTBALL CLUB DU PAYS DU NEUBOURG": { officialName: "Football Club Du Pays Du Neubourg", city: "Le Neubourg", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 1 · saison 2026-2027", seniorCompetition: "Départemental 1", locationSource: "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg", source: "https://thefootdata.com/en/clubs/football-club-du-pays-du-neubourg" }
+      }
+    },
+    {
+      city: "Saint-Sébastien-de-Morsent", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["SAINT SEBASTIEN F."],
+      clubDetails: {
+        "SAINT SEBASTIEN F.": { officialName: "Saint Sebastien F.", city: "Saint-Sébastien-de-Morsent", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Régional 3 (équipe 1) / Départemental 1 (équipe 2) · saison 2026-2027", seniorCompetition: "Régional 3 (équipe 1) / Départemental 1 (équipe 2)", locationSource: "https://thefootdata.com/en/clubs/saint-sebastien-f", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/saint-sebastien-f", currentActivitySourceType: "secondary", officialCompetitionSource: "https://normandie.fff.fr/simple/page/8/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/saint-sebastien-f", source: "https://thefootdata.com/en/clubs/saint-sebastien-f" }
+      }
+    },
+    {
+      city: "Hondouville", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["AM. S. HONDOUVILLE"],
+      clubDetails: {
+        "AM. S. HONDOUVILLE": { officialName: "Am. S. Hondouville", city: "Hondouville", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/am-s-hondouville", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/am-s-hondouville", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/am-s-hondouville", source: "https://thefootdata.com/en/clubs/am-s-hondouville" }
+      }
+    },
+    {
+      city: "Éturqueraye", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["AM. S. ROUTOT"],
+      clubDetails: {
+        "AM. S. ROUTOT": { officialName: "Am. S. Routot", city: "Éturqueraye", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/am-s-routot", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/am-s-routot", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/am-s-routot", source: "https://thefootdata.com/en/clubs/am-s-routot" }
+      }
+    },
+    {
+      city: "La Bonneville-sur-Iton", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["C.S. BONNEVILLOIS"],
+      clubDetails: {
+        "C.S. BONNEVILLOIS": { officialName: "C.S. Bonnevillois", city: "La Bonneville-sur-Iton", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/cs-bonnevillois", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/cs-bonnevillois", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/cs-bonnevillois", source: "https://thefootdata.com/en/clubs/cs-bonnevillois" }
+      }
+    },
+    {
+      city: "Prey", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["F.C. DE PREY"],
+      clubDetails: {
+        "F.C. DE PREY": { officialName: "F.C. De Prey", city: "Prey", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/fc-de-prey", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-de-prey", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-de-prey", source: "https://thefootdata.com/en/clubs/fc-de-prey" }
+      }
+    },
+    {
+      city: "Trouville-la-Haule", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["F.C. INTERCOMMUNAL LE BEL AIR"],
+      clubDetails: {
+        "F.C. INTERCOMMUNAL LE BEL AIR": { officialName: "F.C. Intercommunal Le Bel Air", city: "Trouville-la-Haule", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/fc-intercommunal-le-bel-air", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/fc-intercommunal-le-bel-air", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/fc-intercommunal-le-bel-air", source: "https://thefootdata.com/en/clubs/fc-intercommunal-le-bel-air" }
+      }
+    },
+    {
+      city: "Mesnil-en-Ouche", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["U.S. BARROISE"],
+      clubDetails: {
+        "U.S. BARROISE": { officialName: "U.S. Barroise", city: "Mesnil-en-Ouche", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/us-barroise", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-barroise", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-barroise", source: "https://thefootdata.com/en/clubs/us-barroise", locationNote: "Site situé à La Barre-en-Ouche, commune déléguée de Mesnil-en-Ouche.", officialCommuneSource: "https://www.insee.fr/fr/metadonnees/geographie/commune-deleguee/27041-la-barre-en-ouche", officialCommuneSourceType: "official" }
+      }
+    },
+    {
+      city: "Cormeilles", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["U.S. CORMEILLES - LIEUREY"],
+      clubDetails: {
+        "U.S. CORMEILLES - LIEUREY": { officialName: "U.S. Cormeilles - Lieurey", city: "Cormeilles", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/us-cormeilles-lieurey", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-cormeilles-lieurey", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-cormeilles-lieurey", source: "https://thefootdata.com/en/clubs/us-cormeilles-lieurey" }
+      }
+    },
+    {
+      city: "Saint-Germain-la-Campagne", region: "Normandie", country: "France", departmentNumber: "27", clubsPrecision: "city",
+      clubs: ["U.S. DE ST-GERMAIN LA CAMPAGNE"],
+      clubDetails: {
+        "U.S. DE ST-GERMAIN LA CAMPAGNE": { officialName: "U.S. De St-Germain La Campagne", city: "Saint-Germain-la-Campagne", districtGroup: "District de l'Eure", clubType: "11-a-side", activity2026_27: "Seniors · Départemental 2 · saison 2026-2027", seniorCompetition: "Départemental 2", locationSource: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne", locationSourceType: "secondary", currentActivitySource: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne", currentActivitySourceType: "secondary", officialCompetitionSource: "https://eure.fff.fr/simple/page/6/", officialCompetitionSourceType: "official", officialSeniorCalendarSource: "https://eure.fff.fr/simple/page/6/", officialSeniorCalendarSourceType: "official", clubProfileSource: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne", source: "https://thefootdata.com/en/clubs/us-de-st-germain-la-campagne" }
+      }
     }
 
   ],

@@ -4171,6 +4171,86 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Saint-Agnant-de-Versillat",
       "region": "Creuse",
       "country": "France"
+    },
+    {
+      "city": "Saint-Ouen-du-Tilleul",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Thiberville",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Montfort-sur-Risle",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Clef Vallée d'Eure",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Conches-en-Ouche",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Marcel",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Courcelles-sur-Seine",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Le Neubourg",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Hondouville",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Éturqueraye",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "La Bonneville-sur-Iton",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Prey",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Trouville-la-Haule",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Mesnil-en-Ouche",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Cormeilles",
+      "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Germain-la-Campagne",
+      "region": "Eure",
+      "country": "France"
     }
   ],
   "Angleterre": [
