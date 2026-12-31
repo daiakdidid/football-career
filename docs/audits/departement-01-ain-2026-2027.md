@@ -84,6 +84,33 @@ Règlement : https://ain.fff.fr/wp-content/uploads/sites/7/2026/10/REGLEMENT-CHA
 
 Le rapprochement des 20 clubs reste incomplet : les bulletins ci-dessus ne couvrent pas tous les clubs ni toutes les catégories. Aucun âge U15 à U20 ne doit être ajouté automatiquement aux fiches club sur la seule base du règlement ou d'une mention concernant un autre club.
 
+## Référentiel officiel des âges — saison 2026-2027
+
+L'article 66 des Règlements Généraux de la FFF fixe les catégories par année de naissance, et non par l'âge civil isolé. Pour la saison 2026-2027 :
+
+| Catégorie | Année(s) de naissance |
+|---|---:|
+| U6 | 2021 et 2022 dès 5 ans |
+| U7 | 2020 |
+| U8 | 2019 |
+| U9 | 2018 |
+| U10 | 2017 |
+| U11 | 2016 |
+| U12 | 2015 |
+| U13 | 2014 |
+| U14 | 2013 |
+| U15 | 2012 |
+| U16 | 2011 |
+| U17 | 2010 |
+| U18 | 2009 |
+| U19 | 2008 |
+| U20 | 2007 |
+
+Source primaire : Règlements Généraux de la FFF, saison 2026-2027, article 66, page 34 : https://media.fff.fr/uploads/documents/reglements-generaux-de-la-fff-saison-2026-2027.pdf
+
+La FFF précise que le football des enfants se pratique en groupes U6/U7, U8/U9, U10/U11 et U12/U13, et que la licence est possible dès 5 ans. Source : https://www.fff.fr/8-les-footballs/70-le-foot-pour-les-enfants.html
+
+**Conséquence pour la simulation :** il faut dériver la catégorie depuis l'année de naissance et la saison simulée. Il ne faut pas assimiler mécaniquement l'âge affiché dans l'interface à une catégorie, ni considérer U7/U9/U11/U13 comme une preuve d'accueil individuel de tous les âges correspondants sans vérifier le fonctionnement réel de chaque club.
 ## Défauts techniques connus dans le jeu
 
 Dans `app.js`, la fonction `isEligibleAtAge` se fonde actuellement sur `minAge` et `maxAge`, avec une exception U6 pour les enfants de 5 ans. Les fiches Ain ont toutes `minAge: 6` et `maxAge: 18`, alors que la source de compétition actuellement attachée est U13.
