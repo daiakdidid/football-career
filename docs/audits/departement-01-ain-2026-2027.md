@@ -64,18 +64,18 @@ Les bulletins officiels de la Commission Sportive Jeunes apportent des preuves d
 
 | Catégorie | Clubs parmi les 20 fiches Ain cités | Nature de la preuve |
 |---|---|---|
-| U15 | Belley CS, Bresse Tonic Foot, Valserhône Foot | Courriers/rencontres de compétition cités dans les bulletins des 27 octobre et 17 novembre 2026 |
-| U17 | Belley CS, Veyle Saône FC, Dombes Bresse FC, Bresse Tonic Foot | Rencontres reprogrammées mentionnées dans le bulletin du 27 octobre 2026 |
-| U17 | Bourg Sud, Oyonnax PVFC | Modifications de rencontres U17 mentionnées dans le bulletin du 15 décembre 2026 |
+| U15 | Belley CS, Valserhône Foot | Rencontres/traitements de compétition cités respectivement dans les bulletins des 27 octobre et 17 novembre 2026 |
+| U17 | Belley CS, Dombes Bresse FC, Veyle Saône FC | Rencontres reprogrammées mentionnées dans le bulletin du 27 octobre 2026 |
+| U17 | ESB Marboz, Entente Val de Saône (Thoissey) | Engagements/rencontres mentionnés dans le bulletin du 3 novembre 2026 |\n| U17 | Bourg Sud, Oyonnax PVFC | Modifications de rencontres U17 mentionnées dans le bulletin du 15 décembre 2026 |
 | U20 | Viriat CS, Dombes Bresse FC, Veyle Saône FC | Rencontres de poules mentionnées dans le bulletin du 27 octobre 2026 |
 | U20 | Attignat AS | Demande de modification d'horaire d'une rencontre de poule A mentionnée le 17 novembre 2026 |
 
 Sources officielles :
-- Bulletin officiel n°16 du 29 octobre 2026, réunion du 27 octobre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf
+- Bulletin officiel du 29 octobre 2026, réunion du 27 octobre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/f3fae32beee9e4985723e85b7c63121e.pdf\n- Bulletin officiel du 5 novembre 2026, réunion du 3 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/76ab26716e6b785e71c017b27fa31986.pdf
 - Bulletin officiel n°19 du 19 novembre 2026, réunion du 17 novembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/c79563af931f7302469b5477cb644026.pdf
 - Bulletin officiel n°23 du 17 décembre 2026, réunion du 15 décembre : https://ain.fff.fr/wp-content/uploads/sites/7/bsk-pdf-manager/fe6adaf774f860e76ef042d08000fea4.pdf
 
-Le règlement officiel 2026-2027 distingue les catégories et âges admissibles :
+Le règlement officiel 2026-2027 distingue les catégories et âges admissibles en compétition :
 - U15 : joueurs U14 et U15 ;
 - U17 : joueurs U16 et U17 ;
 - U20 : joueurs U18, U19 et U20.
@@ -104,13 +104,27 @@ L'article 66 des Règlements Généraux de la FFF fixe les catégories par anné
 | U17 | 2010 |
 | U18 | 2009 |
 | U19 | 2008 |
-| U20 | 2007 |
+| U20 | 2007 (catégorie d'âge ; les règlements du championnat U20 autorisent aussi les joueurs U18 et U19) |
 
-Source primaire : Règlements Généraux de la FFF, saison 2026-2027, article 66, page 34 : https://media.fff.fr/uploads/documents/reglements-generaux-de-la-fff-saison-2026-2027.pdf
+Source primaire : Règlements Généraux de la FFF, saison 2026-2027, article 66, page 34 : https://media.fff.fr/uploads/documents/reglements-generaux-de-la-fff-saison-2026-2027.pdf\n\n**Précision U20 :** l'article 66 classe les joueurs nés en 2007 en U20. Le règlement du championnat U20 du District autorise également les joueurs U18 et U19 à participer à cette compétition. Cela ne transforme pas leur catégorie d'âge individuelle en U20 ; cela signifie qu'ils sont éligibles à une équipe U20.
 
 La FFF précise que le football des enfants se pratique en groupes U6/U7, U8/U9, U10/U11 et U12/U13, et que la licence est possible dès 5 ans. Source : https://www.fff.fr/8-les-footballs/70-le-foot-pour-les-enfants.html
 
 **Conséquence pour la simulation :** il faut dériver la catégorie depuis l'année de naissance et la saison simulée. Il ne faut pas assimiler mécaniquement l'âge affiché dans l'interface à une catégorie, ni considérer U7/U9/U11/U13 comme une preuve d'accueil individuel de tous les âges correspondants sans vérifier le fonctionnement réel de chaque club.
+## Traduction des preuves dans les données du jeu
+
+Les 20 fiches Ain portent désormais deux types d'information distincts :
+- `youthContactGroups` : catégories U7/U9/U11/U13 pour lesquelles le document du District nomme un responsable. Dans le modèle, un responsable U7 documente le groupe de pratique U6-U7, U9 documente U8-U9, U11 documente U10-U11 et U13 documente U12-U13. Il s'agit d'une preuve de contact/organisation, **pas d'une garantie d'inscription ni d'une preuve de compétition**.
+- `proposedCompetitionEvidence` : la proposition U13 2026-2027, conservée comme proposition et non présentée comme engagement définitif.
+- `competitionEvidence` : uniquement les catégories adolescentes pour lesquelles un bulletin officiel permet de retrouver une rencontre ou un engagement pendant la saison 2026-2027.
+
+Pour les clubs avec une preuve de championnat U15, l'éligibilité est étendue aux catégories d'âge U14 et U15 ; U17 étend à U16 et U17 ; U20 étend à U18, U19 et U20 conformément au règlement de la compétition.
+
+## Correction technique engagée
+
+Une fonction commune `isClubEligibleAtAge` est ajoutée et utilisée dans le premier choix de club, les contacts de recrutement, les changements de club, les clubs étrangers et les propositions de clubs voisins. Pour les fiches disposant de preuves structurées, la catégorie est calculée selon la règle de la saison française (âge affiché + 1 pour la catégorie au démarrage 2026-2027), puis comparée aux catégories documentées. Les fiches historiques sans ces champs conservent provisoirement leur comportement antérieur afin de ne pas modifier sans audit les autres départements.
+
+Un test navigateur couvre les catégories U6 à U20, les extensions U15/U17/U20, les fiches historiques sans preuve structurée et le cas d'Essor Bresse Saône sans responsable U7.
 ## Défauts techniques connus dans le jeu
 
 Dans `app.js`, la fonction `isEligibleAtAge` se fonde actuellement sur `minAge` et `maxAge`, avec une exception U6 pour les enfants de 5 ans. Les fiches Ain ont toutes `minAge: 6` et `maxAge: 18`, alors que la source de compétition actuellement attachée est U13.
