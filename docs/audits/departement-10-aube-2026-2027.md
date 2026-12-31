@@ -1,6 +1,6 @@
 # Département 10 — Aube : restauration et audit du vivier de 20 clubs 2026-2027
 
-**État : validé, fusionné et publié le 31 décembre 2026.**  
+**État : vivier de 20 clubs déjà fusionné et publié ; correctif des seuils d'âge en cours de validation.**  
 **Contexte :** la PR #48 avait intégré 20 clubs dans l'Aube le 31 décembre 2026. La réorganisation ultérieure des données du Grand Est a supprimé ces entrées de `main`. Cette branche les restaure et corrige les erreurs d'implantation et de rattachement détectées lors du nouvel audit.
 
 ## Méthode et niveau de preuve
