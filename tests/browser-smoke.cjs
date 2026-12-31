@@ -234,6 +234,30 @@ const { chromium } = require("playwright");
       throw new Error("Le décor de stade doit être disponible pour les carrières seniors : " + JSON.stringify(stadiumBackgroundRules));
     }
 
+    const lowerNationalTierCoverage = await page.evaluate(() => {
+      const expected = {
+        France: { "National 1": 48, "National 2": 111 },
+        Allemagne: { "Regionalliga": 91 },
+        Italie: { "Serie D": 162 },
+        Espagne: { "Segunda Federación": 90 }
+      };
+      const actual = {};
+      for (const [country, divisions] of Object.entries(expected)) {
+        actual[country] = {};
+        for (const [division, count] of Object.entries(divisions)) {
+          const league = (gameData.leagueDirectory?.[country] || []).find(item => item.division === division);
+          const actualCount = league?.clubs?.length || 0;
+          actual[country][division] = actualCount;
+          if (actualCount !== count) throw new Error(country + " " + division + " : " + actualCount + " clubs au lieu de " + count);
+          for (const name of league.clubs) {
+            if (getSeniorCompetitionLabel({ name, country }) !== division) {
+              throw new Error("Division erronée pour " + name + " (" + country + ") : " + getSeniorCompetitionLabel({ name, country }));
+            }
+          }
+        }
+      }
+      return actual;
+    });
     const completeLeagueDirectoryCoverage = await page.evaluate(() => {
       const countries = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"];
       const coverage = {};
