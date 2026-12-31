@@ -593,6 +593,96 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "US Veynes Serres Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 départemental et U16 D2 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/union-sportive-veynes-serres-football" } }
     },
     {
+      city: "Cagnes-sur-Mer", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS Cagnes le Cros Football"],
+      clubDetails: { "AS Cagnes le Cros Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U13 Niveau 1 · pré-engagement officiel 2026-2027", source: "https://www.sportcorico.com/clubs/as-cagnes-le-cros-football" } }
+    },
+    {
+      city: "Mougins", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["FC de Mougins Côte d'Azur"],
+      clubDetails: { "FC de Mougins Côte d'Azur": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-de-mougins-cote-d-azur" } }
+    },
+    {
+      city: "Roquebrune-Cap-Martin", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS Roquebrune Cap Martin"],
+      clubDetails: { "AS Roquebrune Cap Martin": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-roquebrune-cap-martin" } }
+    },
+    {
+      city: "Le Cannet", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["ENT.S du Cannet Rocheville"],
+      clubDetails: { "ENT.S du Cannet Rocheville": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U13 Niveau 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/ents-du-cannet-rocheville" } }
+    },
+    {
+      city: "Grasse", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["RC Grasse"],
+      clubDetails: { "RC Grasse": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · pré-engagement officiel 2026-2027", source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf" } }
+    },
+    {
+      city: "Antibes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS Fontonne Antibes"],
+      clubDetails: { "AS Fontonne Antibes": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · école de football U6-U13 et catégories jusqu'aux U18", source: "https://www.asfontonne-antibes.com/u13" } }
+    },
+    {
+      city: "Carros", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["FC de Carros"],
+      clubDetails: { "FC de Carros": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U13 Niveau Espoir · saison 2026-2027", source: "https://www.sportcorico.com/clubs/fc-de-carros" } }
+    },
+    {
+      city: "Mandelieu-la-Napoule", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["US Mandelieu la Napoule"],
+      clubDetails: { "US Mandelieu la Napoule": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U13 Niveau 1 · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-mandelieu-la-napoule" } }
+    },
+    {
+      city: "Roquefort-les-Pins", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS Roquefortoise"],
+      clubDetails: { "AS Roquefortoise": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U13 Niveau Espoir · saison 2026-2027", source: "https://www.sportcorico.com/clubs/as-roquefortoise" } }
+    },
+    {
+      city: "La Gaude", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Entente Sportive des Baous"],
+      clubDetails: { "Entente Sportive des Baous": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U12 Niveau 1 · pré-engagement officiel 2026-2027", source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf" } }
+    },
+    {
+      city: "Colomars", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["FC Colomars"],
+      clubDetails: { "FC Colomars": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium et U12 Espoir · saison 2026-2027", source: "https://www.sportcorico.com/clubs/football-club-colomars?season=2026-2027" } }
+    },
+    {
+      city: "Biot", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["US Biotoise"],
+      clubDetails: { "US Biotoise": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 et U13 Niveau Espoir · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-biotoise" } }
+    },
+    {
+      city: "Menton", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Rapid Omnisports Menton"],
+      clubDetails: { "Rapid Omnisports Menton": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 · saison 2026-2027 ; école de football", source: "https://www.menton.fr/RAPID-OMNISPORT-MENTON.html" } }
+    },
+    {
+      city: "Pégomas", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["US Pégomas"],
+      clubDetails: { "US Pégomas": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 et U13 Niveau Espoir · saison 2026-2027", source: "https://monpetitclub.fr/clubs/us-pegomas-6207/" } }
+    },
+    {
+      city: "Tourrettes-sur-Loup", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Tourrettes/Loup"],
+      clubDetails: { "Tourrettes/Loup": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 et U13 Niveau Espoir · saison 2026-2027", source: "https://cotedazur.fff.fr/wp-content/uploads/sites/63/2026/07/Notice-dEngagements-FR-U12-U13-SAISON-26-27-1.pdf" } }
+    },
+    {
+      city: "Mouans-Sartoux", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["SP.C. Mouans-Sartoux"],
+      clubDetails: { "SP.C. Mouans-Sartoux": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 · saison 2026-2027 ; plusieurs équipes jeunes et féminines", source: "https://www.sportcorico.com/clubs/spc-mouans-sartoux" } }
+    },
+    {
+      city: "Villeneuve-Loubet", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["Villeneuve Loubet Football"],
+      clubDetails: { "Villeneuve Loubet Football": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 et U13 féminin · saison 2026-2027", source: "https://www.sportcorico.com/clubs/villeneuve-loubet-football" } }
+    },
+    {
+      city: "Valbonne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["US Valbonne Sophia Antipolis"],
+      clubDetails: { "US Valbonne Sophia Antipolis": { minAge: 6, maxAge: 18, youthCompetition: "U13 Niveau 1 et U13 Niveau Espoir · saison 2026-2027", source: "https://www.sportcorico.com/clubs/us-valbonne-sophia-antipolis" } }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
@@ -700,7 +790,11 @@ window.FOOTBALL_GAME_DATA = {
         stadium: "Centre d'entraînement et de formation · complexe André Donati"
       }]
     },
-    { city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubs: ["AS Cannes", "AS Monaco", "RC Grasse"], academies: [{ name: "OGC Nice", level: "Ligue 1 · centre de formation", stadium: "Allianz Riviera" }] },
+    {
+      city: "Cannes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
+      clubs: ["AS Cannes"],
+      clubDetails: { "AS Cannes": { minAge: 6, maxAge: 18, youthCompetition: "U13 Critérium · pré-engagement officiel 2026-2027 ; autres catégories jusqu'aux U19", source: "https://www.sportcorico.com/clubs/as-cannes" } }
+    },
     { city: "Lyon", region: "Auvergne-Rhône-Alpes", country: "France", clubsPrecision: "city", clubs: ["FC Lyon", "Lyon-La Duchère", "FC Lyon Croix Rousse", "Football Club Gerland", "Sporting Lyon Confluence", "AS de Montchat Lyon", "Eveil de Lyon"], clubDetails: {
       "FC Lyon": { minAge: 5, youthCompetition: "Foot initiation U5-U9 ; école de foot U10-U13 ; foot à 11 dès U14. U5-U9 sans critère sportif dans la limite des places ; catégories supérieures sur test", reputation: 45, source: "https://fclyon.fr/devenir-joueur-joueuse/" },
       "Lyon-La Duchère": { minAge: 5, youthCompetition: "Pratique jeunes et seniors ; équipes U13 à seniors recensées, section féminine", reputation: 42, source: "https://www.oslyon.com/sports-pratiques/football/" },
