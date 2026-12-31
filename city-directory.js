@@ -4131,13 +4131,13 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "city": "Saint-Agnant-de-Versillat",
       "region": "Creuse",
       "country": "France"
-    }
-  ],,
+    },
     {
       "city": "Brantôme",
       "region": "Nouvelle-Aquitaine",
       "country": "France"
     }
+  ],
   "Angleterre": [
     {
       "city": "Abbey Wood",
