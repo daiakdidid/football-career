@@ -13,15 +13,15 @@ Le vivier retient **20 clubs identifiés comme clubs affiliés distincts**, avec
 
 | # | Nom dans le jeu | Commune de référence | Repère d'activité 2026-2027 | Source de fiche / localisation |
 |---:|---|---|---|---|
-| 1 | FC de Foix | Foix | Seniors D1 et D3 · équipes jeunes recensées | https://thefootdata.com/en/clubs/fc-de-foix |
-| 2 | FC Pamiers | Pamiers | Seniors régionaux et départementaux ; équipe 3 en D2 | https://thefootdata.com/en/districts/ariege |
+| 1 | FC de Foix | Foix | Seniors D1 et D3 · équipes jeunes recensées | https://thefootdata.com/clubs/fc-de-foix?equipe=8025-SEM-2&saison=2026 |
+| 2 | FC Pamiers | Pamiers | Seniors régionaux et départementaux ; équipe 3 en D2 | https://media.fff.fr/uploads/documents/clubs_labellises-ca-jeunes-24-27.pdf#page=4 |
 | 3 | FC Saint-Girons | Saint-Girons | R3 ; réinscriptions U7 à U18 en 2026-2027 | https://footstgirons.jimdofree.com/ |
-| 4 | FC Laroque-d'Olmes | Laroque-d'Olmes | Seniors D1 et D2 | https://thefootdata.com/en/clubs/fc-laroque-d-olmes |
+| 4 | FC Laroque-d'Olmes | Laroque-d'Olmes | Seniors D1 et D2 | https://thefootdata.com/clubs/fc-laroque-dolmes?equipe=10368-U15-1&saison=2026 |
 | 5 | FC Coussa-Hers | Les Pujols | Seniors D1 et D4 ; équipes jeunes recensées | https://thefootdata.com/en/districts/ariege |
-| 6 | AS Foix-Vernajoul | Vernajoul | Seniors D4, U17 D1 et U15 District | https://thefootdata.com/en/clubs/association-sportive-foix-vernajoul |
+| 6 | AS Foix-Vernajoul | Vernajoul | Seniors D4, U17 D1 et U15 District | https://thefootdata.com/clubs/association-sportive-foix-vernajoul?equipe=179763-SEM-1&saison=2026 |
 | 7 | ASM Auzat | Auzat | Seniors D1 et D3 | https://www.ladepeche.fr/2026/06/09/football-las-montcalm-auzat-repart-avec-de-nouvelles-ambitions-12700000.php |
-| 8 | ES Le Fossat | Le Fossat | Seniors R3 et D1 ; école de football | https://www.ladepeche.fr/2026/06/09/football-le-fossat-es-repart-pour-une-nouvelle-saison-12700001.php |
-| 9 | US Mas-d'Azil | Le Mas-d'Azil | Seniors D2 et D4 ; formation jeunes mutualisée | https://www.ladepeche.fr/2026/06/09/football-le-mas-dazil-recherche-des-jeunes-12700002.php |
+| 8 | ES Le Fossat | Le Fossat | Seniors R3 et D1 ; école de football | https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1 |
+| 9 | US Mas-d'Azil | Le Mas-d'Azil | Seniors D2 et D4 ; formation jeunes mutualisée | https://ariegefoot.fff.fr/wp-content/uploads/sites/67/2026/07/POULES-COMPETITIONS-26-27.pdf#page=1 |
 | 10 | US Montaut | Montaut | Seniors D2 et D3 ; U17 recensés | https://thefootdata.com/en/districts/ariege |
 | 11 | AS Rieux-de-Pelleport | Rieux-de-Pelleport | Seniors D1 et D2 | https://thefootdata.com/en/districts/ariege |
 | 12 | Luzenac Ariège Pyrénées | Luzenac | Seniors D1 et D2 | https://thefootdata.com/en/districts/ariege |
