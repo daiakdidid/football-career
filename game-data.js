@@ -461,7 +461,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Riez", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["Association SCR Riezois"],
-      clubDetails: { "Association SCR Riezois": { minAge: 6, maxAge: 18, city: "Riez", officialName: "Association SCR Riezois", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes" } } }
+      clubDetails: { "Association SCR Riezois": { minAge: 6, maxAge: 18, city: "Riez", officialName: "Association SCR Riezois", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Club actif dans le répertoire 2026-2027 du District des Alpes.", source: "https://thefootdata.com/en/districts/alpes", youthPathway: "Le GJ Bassin du Largue est un groupement de jeunes distinct ; ne pas le confondre avec le club Association SCR Riezois." } } }
     },
     {
       city: "Saint-André-les-Alpes", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
@@ -496,7 +496,7 @@ window.FOOTBALL_GAME_DATA = {
     {
       city: "Aiglun", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
       clubs: ["US Aiglun F."],
-      clubDetails: { "US Aiglun F.": { minAge: 6, maxAge: 18, city: "Aiglun", officialName: "U.S. Aiglun F.", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Senior D2 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://www.sportcorico.com/clubs/us-aiglun-f" } } }
+      clubDetails: { "US Aiglun F.": { minAge: 6, maxAge: 18, city: "Aiglun", officialName: "U.S. Aiglun F.", districtGroup: "Répertoire District des Alpes 2026-2027", locationSource: "https://thefootdata.com/en/districts/alpes", locationSourceType: "secondary-current-club-directory", youthCompetition: "Senior D2 · saison 2026-2027", source: "https://thefootdata.com/en/districts/alpes", currentActivitySource: "https://www.sportcorico.com/clubs/us-aiglun-f", youthPathway: "Le GJ Aiglun-Le Brusquet est un groupement de jeunes distinct ; ne pas le confondre avec le club senior US Aiglun F." } } }
     },
     {
       city: "Seyne", region: "Provence-Alpes-Côte d'Azur", country: "France", clubsPrecision: "city",
