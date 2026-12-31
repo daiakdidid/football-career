@@ -31,6 +31,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Aimargues",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Aix-en-Provence",
       "region": "Bouches-du-Rhône",
       "country": "France"
@@ -48,6 +53,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Aléria",
       "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
+      "city": "Alès",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -166,6 +176,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bagard",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Bar-sur-Aube",
       "region": "Aube",
       "country": "France"
@@ -211,6 +226,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Beaucaire",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Beaumont-lès-Valence",
       "region": "Drôme",
       "country": "France"
@@ -218,6 +238,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Beaune",
       "region": "Côte-d'Or",
+      "country": "France"
+    },
+    {
+      "city": "Beauvoisin",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -303,6 +328,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bouëx",
       "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Bouillargues",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -426,6 +456,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Caissargues",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Calais",
       "region": "Pas-de-Calais",
       "country": "France"
@@ -438,6 +473,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Calvi",
       "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
+      "city": "Calvisson",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -488,6 +528,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Cazilhac",
       "region": "Aude",
+      "country": "France"
+    },
+    {
+      "city": "Cendras",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -1096,6 +1141,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Langlade",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Langogne",
       "region": "Lozère",
       "country": "France"
@@ -1123,6 +1173,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Le Folgoët",
       "region": "Finistère",
+      "country": "France"
+    },
+    {
+      "city": "Le Grau-du-Roi",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -1158,6 +1213,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Le Tronquay",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Le Vigan",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -1338,6 +1398,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Marennes",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Marguerittes",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -2081,6 +2146,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Gilles",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Saint-Hilaire",
       "region": "Aude",
       "country": "France"
@@ -2236,6 +2306,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Salindres",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "San-Nicolao",
       "region": "Haute-Corse",
       "country": "France"
@@ -2318,6 +2393,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Seurre",
       "region": "Côte-d'Or",
+      "country": "France"
+    },
+    {
+      "city": "Sommières",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -2471,6 +2551,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Uzès",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Val-d'Izé",
       "region": "Ille-et-Vilaine",
       "country": "France"
@@ -2511,8 +2596,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Vauvert",
+      "region": "Gard",
+      "country": "France"
+    },
+    {
       "city": "Venelles",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Vergèze",
+      "region": "Gard",
       "country": "France"
     },
     {
@@ -2533,6 +2628,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vescovato",
       "region": "Haute-Corse",
+      "country": "France"
+    },
+    {
+      "city": "Vestric-et-Candiac",
+      "region": "Gard",
       "country": "France"
     },
     {
