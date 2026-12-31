@@ -16,6 +16,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Aiglun",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Aignan",
       "region": "Gers",
       "country": "France"
@@ -101,6 +106,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Antibes",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
       "city": "Arcachon",
       "region": "Gironde",
       "country": "France"
@@ -128,6 +138,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Arzens",
       "region": "Aude",
+      "country": "France"
+    },
+    {
+      "city": "Athies-sous-Laon",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -186,6 +201,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Avermes",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Avignon",
       "region": "Vaucluse",
       "country": "France"
@@ -218,6 +238,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Baraqueville",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Barcelonnette",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -291,6 +316,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bellerive-sur-Allier",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Belleu",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
       "city": "Bénévent-l'Abbaye",
       "region": "Creuse",
       "country": "France"
@@ -326,6 +361,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bézenet",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Biguglia",
       "region": "Haute-Corse",
       "country": "France"
@@ -343,6 +383,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bocognano",
       "region": "Corse-du-Sud",
+      "country": "France"
+    },
+    {
+      "city": "Bohain-en-Vermandois",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -386,6 +431,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Bourbon-l'Archambault",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Bourg-Achard",
       "region": "Eure",
       "country": "France"
@@ -426,6 +476,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Braine",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
       "city": "Bram",
       "region": "Aude",
       "country": "France"
@@ -451,6 +506,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Briançon",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "Brignac-la-Plaine",
       "region": "Corrèze",
       "country": "France"
@@ -458,6 +518,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Brionne",
       "region": "Eure",
+      "country": "France"
+    },
+    {
+      "city": "Brissy-Hamégicourt",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -473,6 +538,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Bû",
       "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Buire",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -493,6 +563,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Caen",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Cagnes-sur-Mer",
+      "region": "Alpes-Maritimes",
       "country": "France"
     },
     {
@@ -556,6 +631,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Carros",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
       "city": "Castanet-Tolosan",
       "region": "Haute-Garonne",
       "country": "France"
@@ -616,6 +696,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Chabottes",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "Chambéry",
       "region": "Savoie",
       "country": "France"
@@ -651,8 +736,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Charmes",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
       "city": "Chartres",
       "region": "Eure-et-Loir",
+      "country": "France"
+    },
+    {
+      "city": "Château-Arnoux-Saint-Auban",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -681,6 +776,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Chauny",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Chavignon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
       "city": "Chessy",
       "region": "Seine-et-Marne",
       "country": "France"
@@ -693,6 +798,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Chirens",
       "region": "Isère",
+      "country": "France"
+    },
+    {
+      "city": "Chorges",
+      "region": "Hautes-Alpes",
       "country": "France"
     },
     {
@@ -721,6 +831,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Commentry",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Concarneau",
       "region": "Finistère",
       "country": "France"
@@ -728,6 +843,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Condé-en-Normandie",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Corbeny",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -743,6 +863,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Cosnac",
       "region": "Corrèze",
+      "country": "France"
+    },
+    {
+      "city": "Coucy-le-Château-Auffrique",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -791,6 +916,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Cusset",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Cuxac-d'Aude",
       "region": "Aude",
       "country": "France"
@@ -816,6 +946,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Digne-les-Bains",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Dijon",
       "region": "Côte-d'Or",
       "country": "France"
@@ -833,6 +968,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Doeuil-sur-le-Mignon",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Domérat",
+      "region": "Allier",
       "country": "France"
     },
     {
@@ -881,6 +1021,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Ébreuil",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Eccica-Suarella",
       "region": "Corse-du-Sud",
       "country": "France"
@@ -893,6 +1038,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Éguilles",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Embrun",
+      "region": "Hautes-Alpes",
       "country": "France"
     },
     {
@@ -948,6 +1098,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Excideuil",
       "region": "Nouvelle-Aquitaine",
+      "country": "France"
+    },
+    {
+      "city": "Eygliers",
+      "region": "Hautes-Alpes",
       "country": "France"
     },
     {
@@ -1016,6 +1171,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Forcalquier",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Foug",
       "region": "Meurthe-et-Moselle",
       "country": "France"
@@ -1048,6 +1208,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Gagny",
       "region": "Seine-Saint-Denis",
+      "country": "France"
+    },
+    {
+      "city": "Gannat",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Gap",
+      "region": "Hautes-Alpes",
       "country": "France"
     },
     {
@@ -1101,8 +1271,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Grasse",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
       "city": "Grenoble",
       "region": "Isère",
+      "country": "France"
+    },
+    {
+      "city": "Gréoux-les-Bains",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -1118,6 +1298,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Guéret",
       "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Guignicourt",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -1161,6 +1346,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Huriel",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Illiers-Combray",
       "region": "Eure-et-Loir",
       "country": "France"
@@ -1168,6 +1358,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Issy-les-Moulineaux",
       "region": "Hauts-de-Seine",
+      "country": "France"
+    },
+    {
+      "city": "Itancourt",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -1201,6 +1396,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "L'Argentière-la-Bessée",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "L'Île-Rousse",
       "region": "Haute-Corse",
       "country": "France"
@@ -1213,6 +1413,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "La Brède",
       "region": "Gironde",
+      "country": "France"
+    },
+    {
+      "city": "La Capelle",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -1236,6 +1441,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "La Faurie",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
+      "city": "La Gaude",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
       "city": "La Palme",
       "region": "Aude",
       "country": "France"
@@ -1246,6 +1461,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "La Roche-des-Arnauds",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "La Rochefoucauld",
       "region": "Charente",
       "country": "France"
@@ -1253,6 +1473,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "La Rochelle",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "La Saulce",
+      "region": "Hautes-Alpes",
       "country": "France"
     },
     {
@@ -1316,13 +1541,38 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Laon",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
+      "city": "Lapalisse",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
+      "city": "Laragne-Montéglin",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "Larche",
       "region": "Corrèze",
       "country": "France"
     },
     {
+      "city": "Lazer",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "Le Bois-d'Oingt",
       "region": "Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Le Cannet",
+      "region": "Alpes-Maritimes",
       "country": "France"
     },
     {
@@ -1556,6 +1806,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Lusigny",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Lusigny-sur-Barse",
       "region": "Aube",
       "country": "France"
@@ -1586,8 +1841,23 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Malijai",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Manciet",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Mandelieu-la-Napoule",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Manosque",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -1608,6 +1878,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Marignane",
       "region": "Bouches-du-Rhône",
+      "country": "France"
+    },
+    {
+      "city": "Marle",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -1676,6 +1951,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Menton",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
       "city": "Metz",
       "region": "Moselle",
       "country": "France"
@@ -1731,6 +2011,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Montcornet",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
       "city": "Montélier",
       "region": "Drôme",
       "country": "France"
@@ -1743,6 +2028,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Montfermeil",
       "region": "Seine-Saint-Denis",
+      "country": "France"
+    },
+    {
+      "city": "Montluçon",
+      "region": "Allier",
       "country": "France"
     },
     {
@@ -1801,8 +2091,23 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Mougins",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Moulins",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Moult",
       "region": "Calvados",
+      "country": "France"
+    },
+    {
+      "city": "Moy-de-l'Aisne",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -1853,6 +2158,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Narbonne",
       "region": "Aude",
+      "country": "France"
+    },
+    {
+      "city": "Néris-les-Bains",
+      "region": "Allier",
       "country": "France"
     },
     {
@@ -1936,6 +2246,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Oraison",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Orléans",
       "region": "Loiret",
       "country": "France"
@@ -1968,6 +2283,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pavie",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Pégomas",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Peipin",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2008,6 +2333,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Pierrelatte",
       "region": "Drôme",
+      "country": "France"
+    },
+    {
+      "city": "Pierrevert",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2221,6 +2551,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Ribemont",
+      "region": "Aisne",
+      "country": "France"
+    },
+    {
       "city": "Ribérac",
       "region": "Nouvelle-Aquitaine",
       "country": "France"
@@ -2228,6 +2563,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Rieupeyroux",
       "region": "Aveyron",
+      "country": "France"
+    },
+    {
+      "city": "Riez",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2268,6 +2608,16 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Romilly-sur-Seine",
       "region": "Aube",
+      "country": "France"
+    },
+    {
+      "city": "Roquebrune-Cap-Martin",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
+      "city": "Roquefort-les-Pins",
+      "region": "Alpes-Maritimes",
       "country": "France"
     },
     {
@@ -2338,6 +2688,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-André-de-Cubzac",
       "region": "Gironde",
+      "country": "France"
+    },
+    {
+      "city": "Saint-André-les-Alpes",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2451,8 +2806,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Saint-Maime",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Saint-Malo",
       "region": "Ille-et-Vilaine",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Martin-de-Brômes",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2473,6 +2838,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Michel",
       "region": "Charente",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Michel-l'Observatoire",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2508,6 +2878,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Saint-Pierre-d'Oléron",
       "region": "Charente-Maritime",
+      "country": "France"
+    },
+    {
+      "city": "Saint-Quentin",
+      "region": "Aisne",
       "country": "France"
     },
     {
@@ -2671,8 +3046,18 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Seyne",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Simorre",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Sisteron",
+      "region": "Alpes-de-Haute-Provence",
       "country": "France"
     },
     {
@@ -2703,6 +3088,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Talant",
       "region": "Côte-d'Or",
+      "country": "France"
+    },
+    {
+      "city": "Tallard",
+      "region": "Hautes-Alpes",
       "country": "France"
     },
     {
@@ -2811,6 +3201,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Trévol",
+      "region": "Allier",
+      "country": "France"
+    },
+    {
       "city": "Trouy",
       "region": "Cher",
       "country": "France"
@@ -2851,6 +3246,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Valbonne",
+      "region": "Alpes-Maritimes",
+      "country": "France"
+    },
+    {
       "city": "Valdahon",
       "region": "Doubs",
       "country": "France"
@@ -2863,6 +3263,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vallière",
       "region": "Creuse",
+      "country": "France"
+    },
+    {
+      "city": "Vallon-en-Sully",
+      "region": "Allier",
       "country": "France"
     },
     {
@@ -2926,6 +3331,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Veynes",
+      "region": "Hautes-Alpes",
+      "country": "France"
+    },
+    {
       "city": "Vézac",
       "region": "Cantal",
       "country": "France"
@@ -2933,6 +3343,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Vic-Fezensac",
       "region": "Gers",
+      "country": "France"
+    },
+    {
+      "city": "Vichy",
+      "region": "Allier",
       "country": "France"
     },
     {
@@ -2953,6 +3368,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
     {
       "city": "Villars-sous-Écot",
       "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Villefranche-d'Allier",
+      "region": "Allier",
       "country": "France"
     },
     {
@@ -2991,6 +3411,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Villeneuve",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Villepreux",
       "region": "Yvelines",
       "country": "France"
@@ -3021,6 +3446,11 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
+      "city": "Volonne",
+      "region": "Alpes-de-Haute-Provence",
+      "country": "France"
+    },
+    {
       "city": "Voutezac",
       "region": "Corrèze",
       "country": "France"
@@ -3036,378 +3466,13 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "country": "France"
     },
     {
-      "city": "Zuydcoote",
-      "region": "Nord",
-      "country": "France"
-    },
-    {
-      "city": "Laon",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "La Capelle",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Marle",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Montcornet",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Guignicourt",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Corbeny",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Buire",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Athies-sous-Laon",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Bohain-en-Vermandois",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Quentin",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Moy-de-l'Aisne",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Brissy-Hamégicourt",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Charmes",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Itancourt",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Ribemont",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Coucy-le-Château-Auffrique",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Chauny",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Chavignon",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Belleu",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Braine",
-      "region": "Aisne",
-      "country": "France"
-    },
-    {
-      "city": "Montluçon",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Moulins",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
       "city": "Yzeure",
       "region": "Allier",
       "country": "France"
     },
     {
-      "city": "Vichy",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Cusset",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Domérat",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Commentry",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Gannat",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Lapalisse",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Bellerive-sur-Allier",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Villefranche-d'Allier",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Trévol",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Bourbon-l'Archambault",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Ébreuil",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Bézenet",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Huriel",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Lusigny",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Avermes",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Néris-les-Bains",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Vallon-en-Sully",
-      "region": "Allier",
-      "country": "France"
-    },
-    {
-      "city": "Digne-les-Bains",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Manosque",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Château-Arnoux-Saint-Auban",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Sisteron",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Forcalquier",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Pierrevert",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Villeneuve",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Riez",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Saint-André-les-Alpes",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Barcelonnette",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Volonne",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Malijai",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Oraison",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Gréoux-les-Bains",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Aiglun",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Seyne",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Michel-l'Observatoire",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Peipin",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Martin-de-Brômes",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Saint-Maime",
-      "region": "Alpes-de-Haute-Provence",
-      "country": "France"
-    },
-    {
-      "city": "Tallard",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Chabottes",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Embrun",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Chorges",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "La Saulce",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Gap",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Eygliers",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "L'Argentière-la-Bessée",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "La Roche-des-Arnauds",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Laragne-Montéglin",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Briançon",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Veynes",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "Lazer",
-      "region": "Hautes-Alpes",
-      "country": "France"
-    },
-    {
-      "city": "La Faurie",
-      "region": "Hautes-Alpes",
+      "city": "Zuydcoote",
+      "region": "Nord",
       "country": "France"
     }
   ],

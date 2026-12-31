@@ -394,6 +394,62 @@ const { chromium } = require("playwright");
       throw new Error("Les Hautes-Alpes doivent proposer 20 structures football réelles, typées et correctement localisées : " + JSON.stringify(hautesAlpes20ClubCoverage));
     }
 
+    const alpesMaritimesTwentyClubCoverage = await page.evaluate(() => {
+      const expectedNames = [
+        "Cavigal Nice Sports Football","ASPTT Nice","Gazelec Sports Nice",
+        "Entente Saint-Sylvestre Nice Nord","Montet Bornala Club de Nice","AS des Moulins",
+        "AS Cannes","AS Cagnes le Cros Football","FC de Mougins Côte d'Azur",
+        "AS Roquebrune Cap Martin","ENT.S du Cannet Rocheville","RC Grasse",
+        "AS Fontonne Antibes","FC de Carros","US Mandelieu la Napoule","AS Roquefortoise",
+        "US Pégomas","Rapid Omnisports Menton","US Valbonne Sophia Antipolis",
+        "Entente Sportive des Baous"
+      ];
+      const expectedCities = [
+        "Nice","Nice","Nice","Nice","Nice","Nice","Cannes","Cagnes-sur-Mer",
+        "Mougins","Roquebrune-Cap-Martin","Le Cannet","Grasse","Antibes","Carros",
+        "Mandelieu-la-Napoule","Roquefort-les-Pins","Pégomas","Menton","Valbonne","La Gaude"
+      ];
+      const expectedCityByName = Object.fromEntries(expectedNames.map((name, index) => [name, expectedCities[index]]));
+      const locations = window.FOOTBALL_GAME_DATA.locations.filter(location =>
+        location.departmentNumber === "06" &&
+        location.region === "Provence-Alpes-Côte d'Azur" &&
+        location.country === "France"
+      );
+      const clubs = locations.flatMap(location => (location.clubs || []).map(name => ({
+        name,
+        city: location.clubDetails?.[name]?.city || location.city,
+        location,
+        details: location.clubDetails?.[name] || {}
+      }))).filter(club => expectedNames.includes(club.name));
+      const requiredCities = [...new Set(expectedCities)];
+      const cityDirectory = window.cityDirectory?.France || [];
+      return {
+        count: clubs.length,
+        uniqueCount: new Set(clubs.map(club => club.name)).size,
+        missing: expectedNames.filter(name => !clubs.some(club => club.name === name)),
+        wrongCity: clubs.filter(club => club.city !== expectedCityByName[club.name]).map(club => club.name),
+        missingLocationEvidence: clubs.filter(club =>
+          !club.details.officialName ||
+          !club.details.locationSource ||
+          !club.details.districtGroup ||
+          !club.details.currentActivitySource?.startsWith("https://cotedazur.fff.fr/")
+        ).map(club => club.name),
+        missingCityDirectory: requiredCities.filter(city =>
+          !cityDirectory.some(entry => entry.city === city && entry.region === "Alpes-Maritimes")
+        ),
+        untaggedLocations: clubs.filter(club => club.location.departmentNumber !== "06").map(club => club.name)
+      };
+    });
+    if (alpesMaritimesTwentyClubCoverage.count !== 20 ||
+        alpesMaritimesTwentyClubCoverage.uniqueCount !== 20 ||
+        alpesMaritimesTwentyClubCoverage.missing.length ||
+        alpesMaritimesTwentyClubCoverage.wrongCity.length ||
+        alpesMaritimesTwentyClubCoverage.missingLocationEvidence.length ||
+        alpesMaritimesTwentyClubCoverage.missingCityDirectory.length ||
+        alpesMaritimesTwentyClubCoverage.untaggedLocations.length) {
+      throw new Error("Les Alpes-Maritimes doivent proposer 20 clubs réels, localisés et documentés : " + JSON.stringify(alpesMaritimesTwentyClubCoverage));
+    }
+
     const trainingCentreLabels = await page.evaluate(() => ({
       invited: getClubOpportunityLabel({ contact:true, academy:true, recruitmentType:"training-center" }),
       amateur: getClubOpportunityLabel({ contact:true, academy:false, type:"amateur" }),
