@@ -1,6 +1,6 @@
 # Département 10 — Aube : restauration et audit du vivier de 20 clubs 2026-2027
 
-**État : validé, fusionné et publié le 31 décembre 2026.**  
+**État : vivier de 20 clubs déjà fusionné et publié ; correctif des seuils d'âge en cours de validation.**  
 **Contexte :** la PR #48 avait intégré 20 clubs dans l'Aube le 31 décembre 2026. La réorganisation ultérieure des données du Grand Est a supprimé ces entrées de `main`. Cette branche les restaure et corrige les erreurs d'implantation et de rattachement détectées lors du nouvel audit.
 
 ## Méthode et niveau de preuve
@@ -9,19 +9,19 @@ La sélection comprend 20 clubs distincts dans 20 communes de l'Aube. Les engage
 
 Les communes de référence sont contrôlées à partir du répertoire des 84 clubs du District Aube et des fiches de clubs de saison. Le répertoire est une source secondaire ; les documents du District et les pages officielles des communes/associations sont privilégiés lorsqu'ils existent.
 
-Une catégorie non documentée n'est pas inventée et ne constitue pas un blocage automatique à l'accès au vivier. Les niveaux indiqués sont des repères d'activité, pas une promesse de sélection ni de place disponible.
+Une catégorie non documentée n'est pas inventée et ne constitue pas un blocage automatique à l'accès au vivier. Les seuils minimums ne sont imposés que lorsqu'une source confirme explicitement un âge d'accueil ; les autres clubs conservent le seuil général de 5 ans. Aucun maximum de 18 ans non vérifié n'est appliqué. Les niveaux indiqués sont des repères d'activité, pas une promesse de sélection ni de place disponible.
 
 ## Corrections majeures apportées
 
 - **Romilly Champagne FC est retiré** : sa fiche de saison le localise à Saint-Just-Sauvage, dans la Marne (51), et non dans l'Aube. Le club ne peut donc pas compter dans le vivier du département 10.
 - **Sainte Savine Football** est rattaché à **Verrières (10390)**, où se trouvent son adresse de club et son siège recensés pour 2026-2027, et non à Sainte-Savine.
 - **FC Saint-Méziéry** est rattaché à **Saint-Mesmin (10280)**, commune de son adresse de club, et non à Saint-Méziéry.
-- **Vaudes Animation / JS Vaudoise** est rattaché à **Saint-Parres-les-Vaudes**, commune recensée pour la structure dans le répertoire du District.
+- **JS Vaudoise** est rattaché à **Saint-Parres-les-Vaudes** ; **Vaudes Animation** est un club distinct basé à Vaudes. Le libellé combiné « Vaudes Animation / JSV » désigne une équipe de jeunes commune, pas un club autonome supplémentaire.
 - **Essor SC du Melda** est rattaché à **Saint-Lyé**, commune recensée pour le club, et non à Fontaine-les-Grès.
-- **Barrissoyes Champagne** et **Vaudes Animation / JSV** sont des structures de groupement/entente pour les équipes jeunes et ne sont pas comptées comme clubs autonomes supplémentaires. Elles sont remplacées par Riviere de Corps FC (La Rivière-de-Corps, U13 D3) et US Vendeuvre-Dienville (Vendeuvre-sur-Barse, seniors D1/D2).
+- **Barrissoyes Champagne** est un groupement et n'est pas compté comme club autonome. Le libellé combiné **Vaudes Animation / JSV** désigne une équipe de jeunes commune ; il n'est pas compté comme club autonome. Ils sont remplacés dans le vivier par Riviere de Corps FC (La Rivière-de-Corps, U13 D3) et JS Vaudoise (Saint-Parres-les-Vaudes), club autonome disposant d'équipes U6/U7 à U16/U17 et de seniors.
 - **FC Creney** est conservé : le District Aube a publié le 1er décembre 2026 une activité conjointe avec l'ESC Melda, avec animations U7/U9/U11 et matchs U13 au stade municipal de Creney.
 - **FC Traînel** est conservé comme club aubois actif : il est engagé en seniors D2 et en U15 à 8 en 2026-2027. Aucune équipe U13 actuelle n'est revendiquée dans cette fiche.
-- **AS Payns** remplace Romilly Champagne FC : le club est basé à Payns, engagé en U13 D3 et en seniors D3 en 2026-2027, d'après les documents du District.
+- **AS Payns** remplace Romilly Champagne FC : le club est basé à Payns et engagé en seniors D3 ainsi qu'en foot loisir seniors en 2026-2027. Aucune filière jeune actuelle n'est confirmée dans la fiche de saison ; l'accès au vivier est donc réservé aux joueurs adultes.
 
 ## Les 20 clubs retenus
 
@@ -29,7 +29,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 |---:|---|---|---|---|
 | 1 | ESTAC | Troyes | U13 D1 ; structure de formation de l'ESTAC | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 2 | Sainte Savine Football | Verrières | Seniors D3 · U19 D1 · U15 D1 · U13 D1 | [TheFootData — Sainte Savine Football](https://thefootdata.com/clubs/sainte-savine-football?saison=2026) |
-| 3 | AS Payns | Payns | U13 D3 et seniors D3 · saison 2026-2027 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
+| 3 | AS Payns | Payns | Seniors D3 et foot loisir seniors · saison 2026-2027 ; filière jeune non confirmée | [Fiche SportCorico — AS Payns](https://www.sportcorico.com/clubs/association-sportive-payns?season=2026-2027) |
 | 4 | FC Nogentais | Nogent-sur-Seine | U13 D1 ; équipes seniors et jeunes du District | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 5 | Bar-sur-Aube FC | Bar-sur-Aube | Seniors R3/D2 · U18F · U17 · U15/U13 district | [SportCorico — Bar-sur-Aube FC](https://www.sportcorico.com/clubs/bar-sur-aube-football-club) |
 | 6 | Riviere de Corps FC | La Rivière-de-Corps | U13 D3, poule D · saison 2026-2027 | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
@@ -44,7 +44,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 | 15 | FC Bréviandes | Bréviandes | U13 D2 ; équipes jeunes et seniors | [District Aube — poules U13 2026-2027](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/3d32760907999b64765d742df8edc56f.pdf#page=6) |
 | 16 | FC Creney | Creney-près-Troyes | Animations U7/U9/U11 et matchs U13 via le parcours en entente PSM/Creney, confirmés par le District en décembre 2026 | [District Aube — journée solidaire Creney FC / ESC Melda](https://district-aube.fff.fr/simple/le-creney-fc-et-lesc-melda-unissent-leurs-forces-pour-le-telethon/) |
 | 17 | Torvilliers Athletic Club | Torvilliers | École de football dès 5 ans · U13 D2 · U15 à 8 · seniors D2/D3 | [Mairie de Torvilliers — TAC](https://www.torvilliers.fr/tac-torvilliers-athletic-club) |
-| 18 | US Vendeuvre-Dienville | Vendeuvre-sur-Barse | Seniors D1/D2 · saison 2026-2027 | [District Aube — composition des poules seniors](https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/c9430e64b0e2566e3292e26497cebc65.pdf#page=4) |
+| 18 | JS Vaudoise | Saint-Parres-les-Vaudes | U6/U7 à U16/U17 ; seniors D1/D2 · saison 2026-2027 | [Site officiel JS Vaudoise](https://www.jsvaudoise.fr/) |
 | 19 | Essor SC du Melda | Saint-Lyé | U13 D2 · équipes jeunes et seniors | [TheFootData — District Aube](https://thefootdata.com/en/districts/aube) |
 | 20 | FC Traînel | Traînel | Seniors D2 · U15 à 8 · loisirs seniors ; U13 non confirmé | [SportCorico — FC Traînel](https://www.sportcorico.com/clubs/fc-trainel) |
 
@@ -59,7 +59,7 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 3. **District Aube — Championnats seniors 2026-2027.**  
    https://district-aube.fff.fr/wp-content/uploads/sites/58/bsk-pdf-manager/2c4fafea00d423f5f142f9dae8e580f8.pdf
 
-4. **District Aube — journée solidaire Creney FC / ESC Melda, 1er décembre 2026.** La publication annonce des animations U7, U9, U11 et des matchs U13 à Creney :  
+5. **JS Vaudoise — site officiel et équipes 2026-2027.** Le club confirme son adresse à Saint-Parres-les-Vaudes et ses catégories U6/U7 à U16/U17 :\n   https://www.jsvaudoise.fr/\n\n4. **District Aube — journée solidaire Creney FC / ESC Melda, 1er décembre 2026.** La publication annonce des animations U7, U9, U11 et des matchs U13 à Creney :  
    https://district-aube.fff.fr/simple/le-creney-fc-et-lesc-melda-unissent-leurs-forces-pour-le-telethon/
 
 5. **Ville de Torvilliers — Torvilliers Athletic Club.** Le club municipal indique une école de football de 5 à 16 ans et deux équipes seniors :  
@@ -75,8 +75,10 @@ Une catégorie non documentée n'est pas inventée et ne constitue pas un blocag
 - [x] Numéro de département 10 renseigné dans les 20 fiches.
 - [x] Les sources de localisation et d'activité sont renseignées.
 - [x] Romilly Champagne FC, localisé dans la Marne, est exclu du vivier de l'Aube.
-- [x] Les implantations de Sainte Savine Football, FC Saint-Méziéry, Vaudes Animation et Essor SC du Melda sont corrigées.
+- [x] Les implantations de Sainte Savine Football, FC Saint-Méziéry, JS Vaudoise et Essor SC du Melda sont corrigées.
 - [x] Les catégories jeunes non documentées ne bloquent pas arbitrairement l'accès au vivier.
+- [x] Seuls les seuils minimums documentés sont imposés : 6 ans pour RCS Chapelaine et FC Creney, 5 ans pour Torvilliers et JS Vaudoise, 13 ans pour FC Traînel, 18 ans pour AS Payns.
+- [x] Aucun maximum de 18 ans non vérifié ne bloque l'accès aux équipes seniors.
 - [x] Tests navigateur sur la branche concluants (Actions run 53009299900).
 - [x] Fusion dans `main` (PR #94, commit `ac74602c1f59f854f286c92a9e53cc99cf58b402`).
 - [x] Déploiement GitHub Pages réussi (Actions run 53009442165).\n- [x] Test navigateur du site réellement publié réussi (Actions run 53009497912).
