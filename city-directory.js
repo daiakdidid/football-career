@@ -5653,6 +5653,57 @@ window.FOOTBALL_CITY_DIRECTORY = {
       "region": "Caserta",
       "country": "Italie"
     }
+,
+    {
+      "city": "Baume-les-Dames",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Doubs",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Cluse-et-Mijoux",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Le Russey",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Villers-le-Lac",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Roches-lès-Blamont",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Les Fontenelles",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Les Auxons",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Saône",
+      "region": "Doubs",
+      "country": "France"
+    },
+    {
+      "city": "Aubonne",
+      "region": "Doubs",
+      "country": "France"
+    }
   ],
   "Allemagne": [
     {
