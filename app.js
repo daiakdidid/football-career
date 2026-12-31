@@ -1185,7 +1185,9 @@ function getClubMaximumAge(details = {}, defaultMaximum = 18) {
   const maximum = Number(details.maxAge ?? defaultMaximum);
   // Une équipe U20 peut accueillir les catégories U18, U19 et U20.
   // À 19 ans dans la simulation 2026-2027, le joueur relève de U20.
-  return details.competitionEvidence?.U20 ? Math.max(maximum, 19) : maximum;
+  const primaryEvidence = details.competitionEvidence || {};
+  const secondaryEvidence = details.secondaryCompetitionEvidence || {};
+  return (primaryEvidence.U20 || secondaryEvidence.U20) ? Math.max(maximum, 19) : maximum;
 }
 
 window.getClubMaximumAge = getClubMaximumAge;
@@ -1194,10 +1196,14 @@ function isClubEligibleAtAge(details = {}, age) {
   const numericAge = Number(age);
   if (!Number.isFinite(numericAge)) return false;
   const hasContactEvidence = Array.isArray(details.youthContactGroups);
-  const competitionEvidence = details.competitionEvidence && typeof details.competitionEvidence === "object"
+  const primaryEvidence = details.competitionEvidence && typeof details.competitionEvidence === "object"
     ? details.competitionEvidence
-    : null;
-  const hasCompetitionEvidence = Boolean(competitionEvidence && Object.keys(competitionEvidence).length);
+    : {};
+  const secondaryEvidence = details.secondaryCompetitionEvidence && typeof details.secondaryCompetitionEvidence === "object"
+    ? details.secondaryCompetitionEvidence
+    : {};
+  const competitionEvidence = { ...primaryEvidence, ...secondaryEvidence };
+  const hasCompetitionEvidence = Object.keys(competitionEvidence).length > 0;
   if (numericAge > 19) return true;
 
   if (hasContactEvidence || hasCompetitionEvidence) {
