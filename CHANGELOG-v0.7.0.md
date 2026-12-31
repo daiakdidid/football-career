@@ -17,6 +17,9 @@ Cette version regroupe les évolutions récemment intégrées sur la branche pri
 - Distinction entre stade de match et centre d'entraînement.
 - Pas de stade attribué lorsque l'information n'est pas vérifiée.
 
+### Référencement U13
+- Département 24 – Dordogne : 20 clubs U13 de la saison 2026-2027 référencés dans 19 communes, à partir des données du District Dordogne-Périgord.
+
 ### Identification du build
 - Version affichée dans la barre supérieure : **v0.7.0**.
 
