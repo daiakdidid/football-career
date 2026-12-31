@@ -978,11 +978,6 @@ window.FOOTBALL_GAME_DATA = {
       clubDetails: { "US Verniolle": { minAge: 18, maxAge: 18, youthCompetition: "Club engagé en Départemental 4 seniors 2026-2027 ; pas d'équipe jeune actuelle identifiée", source: "https://thefootdata.com/clubs/us-verniolle?saison=2026" } }
     },
     {
-      city: "Villeneuve-d'Olmes", region: "Occitanie", country: "France", clubsPrecision: "city",
-      clubs: ["Espoirs Villeneuvois"],
-      clubDetails: { "Espoirs Villeneuvois": { minAge: 18, maxAge: 18, youthCompetition: "Équipe senior masculine D4 et équipe féminine à 8 en 2026-2027 ; école de jeunes annoncée comme projet, pas encore confirmée", source: "https://www.ladepeche.fr/2026/08/13/espoirs-villeneuvois-coup-denvoi-de-la-1re-saison-13508476.php" } }
-    },
-    {
       city: "Lavelanet", region: "Occitanie", country: "France", clubsPrecision: "city",
       clubs: ["FC Pays d'Olmes"],
       clubDetails: { "FC Pays d'Olmes": { minAge: 6, maxAge: 15, youthCompetition: "École de football ouverte aux enfants de 5 à 15 ans annoncée à Lavelanet en 2026 ; engagements compétitifs 2026-2027 à confirmer", source: "https://www.pyreneescathares.com/offres/football-club-du-pays-dolmes-lavelanet-fr-6355570/" } }
