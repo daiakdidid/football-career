@@ -729,7 +729,8 @@ const { chromium } = require("playwright");
           club.details.verifiedMinAge!=null || club.details.verifiedMaxAge!=null
         ).map(club=>club.name),
         missingCityDirectory: requiredCities.filter(city=>!armorDirectory.some(entry=>entry.city===city)),
-        uniqueCityDirectory: new Set(armorDirectory.map(entry=>entry.city)).size,
+        requiredCityCount: requiredCities.length,
+        duplicateExpectedDirectoryCities: requiredCities.filter(city=>armorDirectory.filter(entry=>entry.city===city).length!==1),
         untaggedLocations: locations.filter(location=>location.departmentNumber!=="22").map(location=>location.city),
         ageAccess: [5,8,11,13,16,18].map(age=>isClubEligibleAtAge({},age)),
         noEvidenceDoesNotBlock: [
@@ -741,15 +742,16 @@ const { chromium } = require("playwright");
     });
     if (cotesArmorTwentyClubCoverage.count!==20 ||
         cotesArmorTwentyClubCoverage.uniqueCount!==20 ||
-        cotesArmorTwentyClubCoverage.uniqueCities!==19 ||
-        cotesArmorTwentyClubCoverage.locationCount!==19 ||
+        cotesArmorTwentyClubCoverage.uniqueCities!==20 ||
+        cotesArmorTwentyClubCoverage.locationCount!==20 ||
         cotesArmorTwentyClubCoverage.missing.length ||
         cotesArmorTwentyClubCoverage.unexpected.length ||
         cotesArmorTwentyClubCoverage.wrongCity.length ||
         cotesArmorTwentyClubCoverage.missingEvidence.length ||
         cotesArmorTwentyClubCoverage.unsupportedAgeGates.length ||
         cotesArmorTwentyClubCoverage.missingCityDirectory.length ||
-        cotesArmorTwentyClubCoverage.uniqueCityDirectory!==21 ||
+        cotesArmorTwentyClubCoverage.requiredCityCount!==20 ||
+        cotesArmorTwentyClubCoverage.duplicateExpectedDirectoryCities.length ||
         cotesArmorTwentyClubCoverage.untaggedLocations.length ||
         cotesArmorTwentyClubCoverage.ageAccess.some(value=>value!==true) ||
         cotesArmorTwentyClubCoverage.noEvidenceDoesNotBlock.some(value=>value!==true)) {
