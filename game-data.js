@@ -2264,6 +2264,134 @@ window.FOOTBALL_GAME_DATA = {
       }
     },
     {
+      city: "Pouilly-en-Auxois", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS de Pouilly-en-Auxois"],
+      clubDetails: {
+        "AS de Pouilly-en-Auxois": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Talant", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Cercle Football Talant"],
+      clubDetails: {
+        "Cercle Football Talant": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Varois-et-Chaignot", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Tilles FC"],
+      clubDetails: {
+        "Tilles FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Pontailler-sur-Saône", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC Mirebellois Pontailler Lamarche"],
+      clubDetails: {
+        "FC Mirebellois Pontailler Lamarche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Dijon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Dijon ULFE","US Cheminots Dijonnais","AS Fontaine d'Ouche"],
+      clubDetails: {
+        "Dijon ULFE": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" },
+        "US Cheminots Dijonnais": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" },
+        "AS Fontaine d'Ouche": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Quetigny", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS Quetigny"],
+      clubDetails: {
+        "AS Quetigny": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Marsannay-la-Côte", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Cercle Laïque Marsannay"],
+      clubDetails: {
+        "Cercle Laïque Marsannay": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Neuilly-Crimolois", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["FC Neuilly-Crimolois-Sennecey"],
+      clubDetails: {
+        "FC Neuilly-Crimolois-Sennecey": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Gevrey-Chambertin", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS Gevrey-Chambertin"],
+      clubDetails: {
+        "AS Gevrey-Chambertin": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Beaune", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS Beaunoise"],
+      clubDetails: {
+        "AS Beaunoise": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Genlis", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS Genlis"],
+      clubDetails: {
+        "AS Genlis": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Seurre", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS Seurre PB"],
+      clubDetails: {
+        "AS Seurre PB": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Saint-Apollinaire", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["AS Saint-Apollinaire"],
+      clubDetails: {
+        "AS Saint-Apollinaire": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Chevigny-Saint-Sauveur", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Chevigny Saint-Sauveur Football"],
+      clubDetails: {
+        "Chevigny Saint-Sauveur Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Selongey", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["IS-Selongey Football"],
+      clubDetails: {
+        "IS-Selongey Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Fontaine-lès-Dijon", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Fontaine-lès-Dijon FC"],
+      clubDetails: {
+        "Fontaine-lès-Dijon FC": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Daix", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["ASFC Daix"],
+      clubDetails: {
+        "ASFC Daix": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
+      city: "Montbard", region: "Bourgogne-Franche-Comté", country: "France", clubsPrecision: "city",
+      clubs: ["Montbard Venarey Football"],
+      clubDetails: {
+        "Montbard Venarey Football": { minAge: 11, maxAge: 13, youthCompetition: "U13 · championnat départemental 2026-2027", source: "https://cote-dor.fff.fr/wp-content/uploads/sites/49/bsk-pdf-manager/b704a44e19244eda37a0693e5478be27.pdf" }
+      }
+    },
+    {
       city: "Nice", region: "Provence-Alpes-Côte d'Azur", country: "France",
       // Clubs basés dans la commune de Nice : Cavigal, ASPTT et Gazelec.
       // Sources : Ville de Nice, District Côte d'Azur FFF et sites officiels des clubs.
