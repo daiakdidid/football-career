@@ -4902,6 +4902,7 @@ const { chromium } = require("playwright");
       const standoutYoungCareer={...localCareer,age:9};
       const standoutLocalCandidates=getCareerStoryEventCandidates(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13});
       const localFollowUpChoices=getCareerStoryChoices("local-club-follow-up");
+      const followUpReport=renderCareerOpportunityPanel(career,{...season,storyEvent:{id:"local-club-follow-up"}});
       const earlyLocalEvent=getCareerStoryEvent(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13},0.3);
       const localMarketEligibility={
         age11SameCity:isDomesticMarketLocationEligible({...localCareer,age:11,location:{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}},{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}),
@@ -4911,7 +4912,7 @@ const { chromium } = require("playwright");
       const storyPanel=renderStoryEventPanel({storyEvent:{id:"local-youth-football-day",title:"Une journée de football dans ton secteur",text:"Une opposition différente."}});
       const report=renderIndividualAttributeComparison(season);
       const opportunities=renderCareerOpportunityPanel(career,season);
-      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,standoutFollowUp:standoutLocalCandidates.some(item=>item.id==="local-club-follow-up"),localFollowUpChoices:localFollowUpChoices.length,earlyLocalEvent:earlyLocalEvent?.id||null,localMarketEligibility,storyPanel};
+      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,standoutFollowUp:standoutLocalCandidates.some(item=>item.id==="local-club-follow-up"),localFollowUpChoices:localFollowUpChoices.length,followUpReport,followUpChoiceText:localFollowUpChoices[0]?.description||"",earlyLocalEvent:earlyLocalEvent?.id||null,localMarketEligibility,storyPanel};
     });
     if (!seasonalPresentation.report.includes("Bilan sportif individuel") ||
         !seasonalPresentation.report.includes("Juin 2028") ||
@@ -4921,7 +4922,7 @@ const { chromium } = require("playwright");
         !seasonalPresentation.opportunities.includes("Observation sans invitation") ||
         !seasonalPresentation.opportunities.includes("Invitation à un essai à étudier") ||
         !seasonalPresentation.opportunities.includes("aucune invitation n’en découle automatiquement") ||
-        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || !seasonalPresentation.standoutFollowUp || seasonalPresentation.localFollowUpChoices !== 2 || seasonalPresentation.earlyLocalEvent !== "local-club-follow-up" || !seasonalPresentation.localMarketEligibility.age11SameCity || seasonalPresentation.localMarketEligibility.age11OtherCity || !seasonalPresentation.localMarketEligibility.age12SameRegion || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
+        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || !seasonalPresentation.standoutFollowUp || seasonalPresentation.localFollowUpChoices !== 2 || !seasonalPresentation.followUpChoiceText.includes("aucun contact automatique") || !seasonalPresentation.followUpReport.includes("aucun club contacté") || seasonalPresentation.earlyLocalEvent !== "local-club-follow-up" || !seasonalPresentation.localMarketEligibility.age11SameCity || seasonalPresentation.localMarketEligibility.age11OtherCity || !seasonalPresentation.localMarketEligibility.age12SameRegion || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
       throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts : "+JSON.stringify({report:seasonalPresentation.report,opportunities:seasonalPresentation.opportunities,localEvent:seasonalPresentation.localEvent,localChoices:seasonalPresentation.localChoices,storyButtons:(seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length}));
     }
     console.log("Deux parcours opposés sur trois saisons : OK");
