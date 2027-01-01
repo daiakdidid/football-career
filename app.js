@@ -1910,11 +1910,13 @@ function isDomesticMarketLocationEligible(career, location, clubDetails = {}, op
   if (age >= 18) return true;
   const currentCity = career.location?.city || null;
   const targetCity = location?.city || null;
-  if (age < 14) return Boolean(currentCity && targetCity === currentCity);
+  if (age < 12) return Boolean(currentCity && targetCity === currentCity);
   if (currentCity && targetCity === currentCity) return true;
   const currentRegion = career.location?.region || career.location?.department || null;
   const targetRegion = location?.region || location?.department || null;
-  if (currentRegion && targetRegion === currentRegion) return true;
+  // À partir de 12 ans, un joueur déjà performant peut être évalué dans sa région,
+  // sans ouvrir trop tôt un marché national ou des déplacements disproportionnés.
+  if (age >= 12 && currentRegion && targetRegion === currentRegion) return true;
   // Une exception nationale reste possible pour un jeune remarquable,
   // mais uniquement si le club a un besoin crédible à son poste.
   const rating = Number(opportunity.rating ?? career.stats?.rating ?? 0);
@@ -4540,11 +4542,17 @@ function getCareerStoryEventCandidates(career, previousSeason) {
       impact: { training: 2, confidence: 1, coachTrust: 1 } });
   }
 
-  if (age >= 7 && age <= 12 && appearances >= 8 && participation >= 0.35 &&
+  if (age >= 7 && age <= 12 && appearances >= 6 && participation >= 0.30 &&
       Boolean(career.location?.region || career.location?.city) && available("local-youth-football-day", 3)) {
     candidates.push({ id: "local-youth-football-day", title: "Une journée de football dans ton secteur",
       text: "Ton éducateur te propose de participer à une journée réunissant plusieurs équipes de jeunes du secteur. Tu découvriras une opposition différente et de nouveaux joueurs. Ce rendez-vous local n’est pas une détection professionnelle et ne garantit aucun contact avec un club.",
       impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } });
+  }
+  if (age >= 9 && age <= 13 && rating >= 58 && appearances >= 10 && participation >= 0.45 &&
+      available("local-club-follow-up", 4)) {
+    candidates.push({ id: "local-club-follow-up", title: "Un club du secteur souhaite te revoir",
+      text: "Après plusieurs prestations régulières, un club de ton secteur demande à suivre ton évolution et souhaite te revoir lors d'une prochaine rencontre. Il ne s'agit ni d'une offre ni d'une place garantie : tes parents et ton éducateur pourront d'abord échanger avec le club.",
+      impact: { exposure: 2, confidence: 1, awareness: 1 } });
   }
 
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
@@ -4591,9 +4599,14 @@ window.getCareerStoryEventCandidates = getCareerStoryEventCandidates;
 function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
   if (!candidates.length) return null;
+  const earlyLocalEvent = candidates.find(item =>
+    item.id === "local-youth-football-day" || item.id === "local-club-follow-up"
+  );
+  // Les premières opportunités locales doivent réellement apparaître pendant les années jeunes.
+  // Elles restent conditionnées par le temps de jeu, les performances et un délai de réapparition.
+  if (earlyLocalEvent && randomValue <= 0.42) return earlyLocalEvent;
   const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
-  const localYouthEvent = candidates.some(item => item.id === "local-youth-football-day");
-  const eventChance = trajectoryEvent ? 0.3 : localYouthEvent ? 0.22 : 0.14;
+  const eventChance = trajectoryEvent ? 0.3 : 0.14;
   if (randomValue > eventChance) return null;
   return randomItem(candidates);
 }
@@ -4620,6 +4633,10 @@ function getCareerStoryChoices(eventId) {
     "local-youth-football-day": [
       { id: "accept-local-football-day", title: "Participer à la journée locale", description: "Tu découvres d’autres équipes et affrontes une opposition différente. Tu restes inscrit dans ton club actuel.", impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } },
       { id: "decline-local-football-day", title: "Privilégier les activités de ton club", description: "Tu déclines cette journée pour garder tes repères et ta récupération.", impact: { training: 0.5, recovery: 1, coachTrust: 0.5 } }
+    ],
+    "local-club-follow-up": [
+      { id: "accept-local-follow-up", title: "Accepter d'être revu", description: "Tes parents et ton éducateur organisent un nouvel échange avec le club. Tu peux être observé à nouveau, sans promesse de recrutement.", impact: { exposure: 2, confidence: 1, awareness: 1 } },
+      { id: "stay-with-current-club", title: "Continuer dans ton club actuel", description: "Tu préfères consolider ton niveau et ton temps de jeu avant d'envisager un changement.", impact: { playingTime: 1, training: 1, recovery: 1 } }
     ],
     "competition-arrival": [
       { id: "work-for-place", title: "Répondre par le travail", description: "Tu intensifies ton investissement pour défendre ta place dans la rotation.", impact: { training: 1, playingTime: 1 } },
