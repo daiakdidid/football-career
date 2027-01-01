@@ -1393,3 +1393,50 @@ textarea {
   .consequence-review .consequence-stats strong { font-size: 26px; }
   .consequence-offer { align-items: flex-start; flex-direction: column; gap: 3px; }
 }
+
+
+/* Parcours de création et bilans inspirés des fiches de carrière Mathis1 */
+.development-objective-field { display: grid; gap: 10px; }
+.choice-option {
+  display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px;
+  border: 1px solid var(--border, #dce4dc); border-radius: 14px;
+  background: var(--surface, #fff); cursor: pointer; line-height: 1.35;
+}
+.choice-option:has(input:checked) {
+  border-color: #1b7c42; background: #edf8ef;
+  box-shadow: inset 0 0 0 1px #1b7c42;
+}
+.choice-option input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: #171717; flex: 0 0 auto; }
+.choice-option span { display: grid; gap: 5px; }
+.choice-option strong { font-size: 15px; }
+.choice-option small { color: #647067; font-size: 12px; line-height: 1.45; }
+.club-button:has(.first-club-summary) {
+  display: block; width: 100%; padding: 16px; text-align: left;
+  border: 1px solid #dfe5df; border-radius: 15px; background: #fff;
+}
+.first-club-summary { display: grid; gap: 7px; }
+.first-club-summary > strong { font-size: 16px; }
+.first-club-summary > small { color: #68736b; font-size: 12px; }
+.first-club-type {
+  justify-self: start; padding: 5px 9px; border-radius: 999px;
+  background: #e9f5eb; color: #28663a; font-size: 11px; font-weight: 750;
+}
+.first-club-summary > small:last-child { line-height: 1.45; }
+.development-report { margin: 18px 0; padding: 17px; }
+.development-report h3 { margin: 0 0 5px; }
+.development-rating-list { margin-top: 16px; }
+.development-rating-head, .development-rating-row {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid #e1e5e1;
+}
+.development-rating-head { font-size: 13px; }
+.development-rating-row span { font-size: 14px; }
+.development-rating-row strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+.development-profile { margin: 16px 0 0; line-height: 1.55; }
+.season-observations { margin-top: 17px; }
+.season-observations h4 { margin: 0 0 8px; }
+.season-observations ul { margin: 0; padding-left: 20px; }
+.season-observations li { margin: 7px 0; line-height: 1.45; }
+.development-objective-summary { margin: 12px 0; }
+.development-objective-summary p { margin: 7px 0 4px; font-weight: 700; }
+.development-objective-summary small { color: #647067; line-height: 1.45; }
