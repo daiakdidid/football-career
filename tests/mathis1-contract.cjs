@@ -335,6 +335,8 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         fiveCountryFootballSystems,
         representativeStartLocations,
         allFiveCountriesHaveStartClubPools,
+        unverifiedInternationalFallbacksAreBlocked,
+        unverifiedInternationalFallbackDiagnostics,
         birthplaceCountryOverridesCurrentFallback,
         legacyCareerUsesKnownLocationCountry,
         injuryRiskNoMatches: calculateSeasonInjuryRisk({ age: 12, appearances: 0, totalMatches: 20 }),
