@@ -159,6 +159,7 @@ function ensureCareerShape(career) {
   }));
   return career;
 }
+window.ensureCareerShape = ensureCareerShape;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
