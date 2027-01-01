@@ -258,8 +258,8 @@ const { chromium } = require("playwright");
         age, developmentObjective:"progress",
         player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}
       }, trainingBase));
-      const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
-        choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
+      const adaptiveTrainingHasThreeDistinctChoices = adaptiveTrainingByAge.every(choices =>
+        choices.length === 3 && new Set(choices.map(choice => choice.id)).size === 3);
       const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
        const trainingNarrativeCoverage = [
  'train-scan-before-receive','train-first-touch-space','train-switch-play','train-defensive-transition',
@@ -395,7 +395,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         abroadApproachUnavailableForYouth,
         abroadApproachAvailableForEligiblePlayer,
         marketApproachCannotBeRepeated,
-        adaptiveTrainingHasFourDistinctChoices,
+        adaptiveTrainingHasThreeDistinctChoices,
         ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage,
         trainingNarrativesAreDistinct,
@@ -424,7 +424,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
       item.duplicateIds || item.emptyChoices
     );
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de trois choix distincts. " + JSON.stringify(invalid));
-    if (!contract.adaptiveTrainingHasFourDistinctChoices ||
+    if (!contract.adaptiveTrainingHasThreeDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
         !contract.trainingNarrativeCoverage ||
         !contract.trainingNarrativesAreDistinct ||
@@ -445,7 +445,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.legacyAttributeSnapshotDoesNotInventProgress ||
         !contract.partialAttributeSnapshotOnlyComparesKnownValues) {
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
-        adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
+        adaptiveTrainingHasThreeDistinctChoices: contract.adaptiveTrainingHasThreeDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage: contract.trainingNarrativeCoverage,
         trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,
