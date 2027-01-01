@@ -3026,6 +3026,7 @@ function getSeasonDevelopmentSummary(season) {
  return {
   decisions:labels,
   trainingGains:Array.isArray(season?.trainingSkillGains)?season.trainingSkillGains.slice():[],
+  competitionGains:Array.isArray(season?.competitionSkillGains)?season.competitionSkillGains.slice():[],
   matchExperience:Array.isArray(season?.experienceLearning)?season.experienceLearning.slice():[],
   totalGains:Array.isArray(season?.skillGains)?season.skillGains.slice():[]
  };
@@ -3086,7 +3087,7 @@ function renderDevelopmentReport(career, season = null, initial = false) {
       `:`<p>${escapeHtml("Cette saison constitue le premier bilan enregistré.")}</p>`}</div>`;
     })() : ""}
     ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}
-    ${season ? (() => { const report=getSeasonDevelopmentSummary(season); return `<div class="season-development-impact"><h4>Travail et progression réels</h4><p><strong>Choix de développement :</strong> ${report.decisions.length ? report.decisions.map(item=>"Choix "+item.number+" : "+escapeHtml(item.title)).join(" · ") : "Aucun choix enregistré"}.</p><p><strong>Compétences améliorées par les choix d’entraînement :</strong> ${report.trainingGains.length ? report.trainingGains.map(escapeHtml).join(" · ") : "Aucun gain direct mesurable issu des choix d’entraînement cette saison."}</p><p><strong>Apprentissage lié aux matchs :</strong> ${report.matchExperience.length ? report.matchExperience.map(escapeHtml).join(" · ") : "Aucun gain d’expérience de match mesurable."}</p><p><strong>Évolution totale enregistrée :</strong> ${report.totalGains.length ? report.totalGains.map(escapeHtml).join(" · ") : "Aucune hausse nette mesurable cette saison."}</p><small>Les progrès dépendent aussi de l’âge, du temps de jeu, de la régularité et de l’environnement d’entraînement. Un choix ne garantit pas une hausse immédiate.</small>${season.storyEvent ? `<p><strong>Événement marquant :</strong> ${escapeHtml(season.storyEvent.title)} — ${escapeHtml(season.storyEvent.text)}</p>` : ""}${season.event ? `<p class="season-event-narrative">${escapeHtml(season.event)}</p>` : ""}</div><div class="season-observations"><h4>Bilan sportif</h4><ul>
+    ${season ? (() => { const report=getSeasonDevelopmentSummary(season); return `<div class="season-development-impact"><h4>Travail et progression réels</h4><p><strong>Choix de développement :</strong> ${report.decisions.length ? report.decisions.map(item=>"Choix "+item.number+" : "+escapeHtml(item.title)).join(" · ") : "Aucun choix enregistré"}.</p><p><strong>Compétences améliorées par les choix d’entraînement :</strong> ${report.trainingGains.length ? report.trainingGains.map(escapeHtml).join(" · ") : "Aucun gain direct mesurable issu des choix d’entraînement cette saison."}</p><p><strong>Compétences influencées par ton comportement en compétition :</strong> ${report.competitionGains.length ? report.competitionGains.map(escapeHtml).join(" · ") : "Aucun gain direct mesurable issu de ce choix cette saison."}</p><p><strong>Apprentissage lié aux matchs :</strong> ${report.matchExperience.length ? report.matchExperience.map(escapeHtml).join(" · ") : "Aucun gain d’expérience de match mesurable."}</p><p><strong>Évolution totale enregistrée :</strong> ${report.totalGains.length ? report.totalGains.map(escapeHtml).join(" · ") : "Aucune hausse nette mesurable cette saison."}</p><small>Les progrès dépendent aussi de l’âge, du temps de jeu, de la régularité et de l’environnement d’entraînement. Un choix ne garantit pas une hausse immédiate.</small>${season.storyEvent ? `<p><strong>Événement marquant :</strong> ${escapeHtml(season.storyEvent.title)} — ${escapeHtml(season.storyEvent.text)}</p>` : ""}${season.event ? `<p class="season-event-narrative">${escapeHtml(season.event)}</p>` : ""}</div><div class="season-observations"><h4>Bilan sportif</h4><ul>
       <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
       <li>Progression : ${season.rating >= 60 ? "des progrès visibles, à confirmer dans la durée." : season.rating >= 40 ? "une progression mesurée, avec des étapes encore à franchir." : "une saison difficile qui demande du travail et de la patience."}</li>
       <li>Difficulté : ${season.appearances < Math.max(1,(season.totalTeamMatches || 1)*.35) ? "le temps de jeu est resté limité." : "maintenir la régularité lorsque le rythme augmente."}</li>
@@ -4700,24 +4701,42 @@ function simulateSeasonScreen(careerId) {
   };
   const skillGainSummary = [];
   const trainingSkillGains = [];
+  const competitionSkillGains = [];
   const attributesBefore = { ...career.player.attributes };
   const currentSeasonFocus = {};
+  const trainingFocus = {};
+  const competitionFocus = {};
   decisions.forEach(decision => Object.entries(decision.skills || {}).forEach(([key, amount]) => {
-    currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + Number(amount || 0);
+    const numericAmount = Number(amount || 0);
+    currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + numericAmount;
+    const target = Number(decision.index) === 0 ? trainingFocus : competitionFocus;
+    target[key] = (target[key] || 0) + numericAmount;
   }));
-  // Les choix de développement influencent aussi la qualité des actions en match.
-  // Le bonus reste modéré et dépend des compétences réellement travaillées.
+  // Les deux décisions influencent les attributs, mais leurs contributions
+  // restent séparées dans le bilan. La progression réelle est calculée une
+  // seule fois par compétence afin de préserver le plafonnement du moteur.
   const decisionFocus = { ...currentSeasonFocus };
   Object.entries(skillGains).forEach(([key, amount]) => {
     if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
     const previousFocus = Math.max(0, Number(career.developmentProfile.focusCounts[key] || 0) - Number(currentSeasonFocus[key] || 0));
     const environment = getClubDevelopmentEnvironment(career.currentClub);
     const progression = calculateAttributeProgression(career, key, amount, age, previousFocus, environment.growth);
-    const gain = progression.gain;
     const before = career.player.attributes[key];
-    career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, progression.ceiling);
+    career.player.attributes[key] = clamp(Math.round((before + progression.gain) * 10) / 10, 1, progression.ceiling);
     const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
-    if (actualGain > 0) { const label = `+${actualGain} ${skillNames[key] || key}`; skillGainSummary.push(label); trainingSkillGains.push(label); }
+    if (actualGain > 0) {
+      const label = `+${actualGain} ${skillNames[key] || key}`;
+      skillGainSummary.push(label);
+      const trainingAmount = Number(trainingFocus[key] || 0);
+      const competitionAmount = Number(competitionFocus[key] || 0);
+      const totalDecisionAmount = trainingAmount + competitionAmount;
+      const trainingGain = totalDecisionAmount > 0
+        ? Math.round(actualGain * trainingAmount / totalDecisionAmount * 10) / 10
+        : 0;
+      const competitionGain = Math.round((actualGain - trainingGain) * 10) / 10;
+      if (trainingGain > 0) trainingSkillGains.push(`+${trainingGain} ${skillNames[key] || key}`);
+      if (competitionGain > 0) competitionSkillGains.push(`+${competitionGain} ${skillNames[key] || key}`);
+    }
   });
   const ratingBefore = career.stats.rating;
   const baseMatches = age <= 7 ? 18 : age <= 10 ? 22 : age <= 14 ? 26 : 30;
@@ -5363,6 +5382,7 @@ function simulateSeasonScreen(careerId) {
     rating,
     skillGains: skillGainSummary,
     trainingSkillGains,
+    competitionSkillGains,
     experienceLearning: experienceLearningSummary,
     developmentPath: developmentIdentity.label,
     developmentFocus: developmentIdentity.focus,
