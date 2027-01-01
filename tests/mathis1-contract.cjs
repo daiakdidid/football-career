@@ -229,6 +229,14 @@ const { chromium } = require("playwright");
       const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
         choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
       const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
+       const seasonalAnchorGroups = [
+         [{id:'control',skills:{control:1}},{id:'train-dribble',skills:{dribbling:1}},{id:'passing',skills:{passing:1}},{id:'games',skills:{technique:1}}],
+         [{id:'finish',skills:{finishing:1}},{id:'vision',skills:{vision:1}},{id:'defend',skills:{defending:1}},{id:'weak-foot',skills:{control:1}}],
+         [{id:'train-pace',skills:{acceleration:1}},{id:'stamina',skills:{stamina:1}},{id:'balance',skills:{power:1}},{id:'recovery',skills:{stamina:.5}}],
+         [{id:'train-role',skills:{positioning:1}},{id:'versatile',skills:{vision:1}},{id:'composure',skills:{composure:1}},{id:'coordination',skills:{technique:1}}]
+       ];
+       const seasonalAnchorIds = [1,3,4].map(seasonNumber => getNonRepeatingTrainingChoices({seasonNumber,player:{position:'Attaquant',attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key=>[key,40]))}},seasonalAnchorGroups).map(choice=>choice.id));
+       const trainingRotationPreservesCoreDevelopment = seasonalAnchorIds[0].includes('train-dribble') && seasonalAnchorIds[1].includes('train-pace') && seasonalAnchorIds[2].includes('train-role');
        const rotationPool = [[
   {id:'rotate-a',title:'A',skills:{passing:.5,vision:.3}},{id:'rotate-b',title:'B',skills:{finishing:.5,control:.3}},
   {id:'rotate-c',title:'C',skills:{defending:.5,positioning:.3}},{id:'rotate-d',title:'D',skills:{stamina:.5,agility:.3}}
