@@ -94,6 +94,12 @@ function hasRecentAcademyContact(career, academyName, age = career.age) {
 }
 window.hasRecentAcademyContact = hasRecentAcademyContact;
 
+function getCareerFootballCountry(career) {
+  const country = career?.footballCountry || career?.player?.birthCountry || career?.location?.country || career?.currentClub?.country;
+  return bigFive.includes(country) ? country : (bigFive.includes(career?.location?.country) ? career.location.country : "France");
+}
+window.getCareerFootballCountry = getCareerFootballCountry;
+
 function ensureCareerShape(career) {
   if (!career) return null;
   career.seasons ||= [];
@@ -136,6 +142,9 @@ function ensureCareerShape(career) {
   career.academyProRoll ??= Math.random();
   career.lastAcademyContactAge ??= -10;
   career.location ||= locations.find(location => location.city === career.currentClub?.city && location.country === career.currentClub?.country) || locations[0];
+  career.footballCountry ||= career.player?.birthCountry || career.location?.country || career.currentClub?.country || "France";
+  career.player.birthCountry ||= career.footballCountry;
+  career.player.birthCity ||= career.location?.city || career.currentClub?.city || null;
   career.stats ||= { appearances: 0, starts: 0, goals: 0, assists: 0, rating: 30 };
   career.stats.rating ??= 30;
   career.player ||= {};
@@ -913,7 +922,7 @@ function createScreen() {
         <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" value="" required maxlength="30" autocomplete="given-name" placeholder="Ton prénom" /></div>
         <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" value="" required maxlength="30" autocomplete="family-name" placeholder="Ton nom" /></div>
         <div class="field"><label for="startAge">Âge au début de carrière</label><input id="startAge" name="startAge" type="number" min="5" max="18" value="5" required /></div>
-        <div class="field"><label for="birthCity">Ville de naissance</label><input id="birthCity" name="birthCity" value="Nice" required maxlength="50" /></div>
+        <div class="field"><label>Ville de naissance</label><p class="field-hint">La ville sélectionnée dans « Lieu de départ » devient la ville de naissance et détermine le pays footballistique initial.</p></div>
         <div class="field"><label for="nationality">Nationalité</label><input id="nationality" name="nationality" value="Française" required maxlength="50" /></div>
         <fieldset class="field">
           <legend>Lieu de départ</legend>
@@ -1110,7 +1119,8 @@ function createScreen() {
       lastName,
       startAge: age,
       birthYear: currentYear - age,
-      birthCity: form.get("birthCity").trim(),
+      birthCity: chosenPlace.city,
+      birthCountry: chosenPlace.country,
       nationality: form.get("nationality").trim(),
       qualities: [...selectedQualities],
       foot,
@@ -1139,6 +1149,7 @@ function createScreen() {
       updatedAt: new Date().toISOString(),
       player,
       location,
+      footballCountry: chosenPlace.country,
       age,
       startYear: currentYear,
       year: currentYear,
