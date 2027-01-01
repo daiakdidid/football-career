@@ -1841,6 +1841,7 @@ function isEnglishPyramidMarketLocationEligible(career, location, opportunity = 
   if (career?.location?.country !== "Angleterre" || location?.country !== "Angleterre") return false;
   const age = Number(career.age || 0);
   if (age >= 18) return true;
+  if (career.location?.city && location.city === career.location.city) return true;
   const currentRegion = career.location?.region || career.location?.department || null;
   const targetRegion = location.region || location.department || null;
   if (currentRegion && targetRegion === currentRegion) return true;
