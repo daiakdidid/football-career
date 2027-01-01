@@ -68,6 +68,23 @@ const { chromium } = require("playwright");
       const midfielderDeclineStartsAt30 = Object.keys(calculateAgeRelatedDecline({ age: 30, position: "Milieu", appearances: 30, totalMatches: 30 })).length > 0;
       const goalkeeperDeclineWaitsUntil34 = Object.keys(calculateAgeRelatedDecline({ age: 33, position: "Gardien", appearances: 30, totalMatches: 30 })).length === 0 && Object.keys(calculateAgeRelatedDecline({ age: 34, position: "Gardien", appearances: 30, totalMatches: 30 })).length > 0;
       const noExposureNoDecline = Object.keys(calculateAgeRelatedDecline({ age: 36, position: "Milieu", appearances: 0, totalMatches: 30 })).length === 0;
+      const localClubOptions = getStartClubOptions({
+        country: "France", city: "Ville test", clubsPrecision: "city",
+        clubDetails: {
+          "Club local U12": { minAge: 10, maxAge: 12, youthCompetition: "U12 district" },
+          "Club trop jeune": { minAge: 5, maxAge: 9, youthCompetition: "U9 district" }
+        },
+        nearbyClubs: [
+          { name: "Club voisin U12", city: "Commune voisine", distanceKm: 8, minAge: 10, maxAge: 14, youthCompetition: "U12 district" },
+          { name: "Club voisin U12", city: "Commune voisine", distanceKm: 8, minAge: 10, maxAge: 14, youthCompetition: "U12 district" }
+        ]
+      }, 11);
+      const localClubEligibilityContract = {
+        includesEligibleLocal: localClubOptions.some(item => item.name === "Club local U12"),
+        includesEligibleNearby: localClubOptions.some(item => item.name === "Club voisin U12" && item.precision === "nearby" && item.distanceKm === 8),
+        excludesWrongAge: !localClubOptions.some(item => item.name === "Club trop jeune"),
+        noDuplicateClubs: new Set(localClubOptions.map(item => item.name)).size === localClubOptions.length
+      };
       const legacySave = {
         id: "legacy-mathis1-fixture", age: 11, year: 2033, startYear: 2027,
         seasonNumber: 7, status: "saison-terminee", talent: 48,
@@ -135,7 +152,8 @@ const { chromium } = require("playwright");
         youthLearnsMoreThanOlderPlayer: youthMatchLearning.vision > seniorMatchLearning.vision,
         midfielderDeclineStartsAt30,
         goalkeeperDeclineWaitsUntil34,
-        noExposureNoDecline
+        noExposureNoDecline,
+        localClubEligibilityContract
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -170,6 +188,9 @@ const { chromium } = require("playwright");
         olderRivalsDeclined: contract.olderRivalsDeclined,
         rivalPotentialsPersisted: contract.rivalPotentialsPersisted
       }));
+    }
+    if (!Object.values(contract.localClubEligibilityContract).every(Boolean)) {
+      throw new Error("Les clubs proposés doivent respecter l’âge, conserver la proximité connue et éviter les doublons : " + JSON.stringify(contract.localClubEligibilityContract));
     }
     if (!contract.migrationPreservesChosenClub || !contract.migrationPreservesCareerRecord || !contract.migrationDoesNotInventProfessionalStatus) {
       throw new Error("La migration doit conserver le club choisi et l'historique sans inventer de statut professionnel : " + JSON.stringify({
