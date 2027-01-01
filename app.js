@@ -683,8 +683,13 @@ function getCityClubHubName(city) {
   // Priorité à une ville-relais déjà documentée dans le même département,
   // comté, province ou Land. On évite ainsi d'envoyer une petite commune vers
   // une métropole située à plusieurs centaines de kilomètres.
-  const targetArea = (cityDirectory[city.country] || [])
-    .find(item => item.city.toLocaleLowerCase() === city.city.toLocaleLowerCase())?.region || city.region;
+  const knownCities = cityDirectory[city.country] || [];
+  const knownCity = knownCities.find(item => item.city.toLocaleLowerCase() === city.city.toLocaleLowerCase());
+  const knownRegion = knownCities.some(item => item.region === city.region);
+  // Une zone administrative inconnue ne constitue pas une preuve de proximité.
+  // Sans ville ou région présente dans le répertoire, aucun relais ne peut être choisi.
+  if (city.country !== "France" && !knownCity && !knownRegion) return null;
+  const targetArea = knownCity?.region || city.region;
   const sameAreaAnchors = locations.filter(item => {
     if (item.country !== city.country || item.city === city.city || !item.clubs?.length) return false;
     const area = (cityDirectory[item.country] || [])
