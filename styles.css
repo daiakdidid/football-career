@@ -1524,3 +1524,5 @@ textarea {
 .individual-attribute-report .attribute-delta{font-weight:700}
 .career-opportunity-panel small{display:block;margin-top:12px;color:var(--muted,#666)}
 @media(max-width:520px){.individual-attribute-report th,.individual-attribute-report td,.career-opportunity-panel th,.career-opportunity-panel td{font-size:.88rem;padding:9px 4px}.seasonal-choice{padding:12px}}
+
+.individual-profile{margin-top:16px;padding:14px;border:1px solid var(--line,#e5e7eb);border-radius:12px}.individual-profile p{margin:7px 0}
