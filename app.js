@@ -4225,6 +4225,7 @@ function seasonResultScreen(careerId, decisionIndex) {
         </div>
         ${renderCareerChapter(career, lastSeason)}
         ${renderCareerOpportunityPanel(career, lastSeason)}
+        ${renderStoryEventPanel(lastSeason)}
         ${renderDevelopmentReport(career, lastSeason, false)}
         ${renderIndividualAttributeComparison(lastSeason)}
         ${renderSeasonProgressionDetail(lastSeason, career)}
