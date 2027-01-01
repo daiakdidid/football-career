@@ -3526,7 +3526,7 @@ function renderRecruitmentHistory(career) {
   }));
   const recent = [...entries, ...observations]
     .sort((a,b) => String(b.recordedAt || "").localeCompare(String(a.recordedAt || "")))
-    .slice(-5).reverse();
+    .slice(0,5);
   if (!recent.length) return "";
   return '<section class="event-card recruitment-history"><h3>Historique des détections</h3>' +
     recent.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(entry.displayLabel) +
