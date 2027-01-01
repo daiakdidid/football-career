@@ -230,7 +230,7 @@ const { chromium } = require("playwright");
       const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
       const objectiveTrainingOptions = ["progress","playing-time","competition"].map(objective =>
         getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[3]);
-      const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.id)).size === 3 &&
+      const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.title)).size === 3 &&
         objectiveTrainingOptions.some(choice => Number(choice.impact?.playingTime || 0) > 0) &&
         objectiveTrainingOptions.some(choice => Number(choice.impact?.exposure || 0) > 0);
       const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
