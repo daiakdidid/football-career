@@ -1910,11 +1910,13 @@ function isDomesticMarketLocationEligible(career, location, clubDetails = {}, op
   if (age >= 18) return true;
   const currentCity = career.location?.city || null;
   const targetCity = location?.city || null;
-  if (age < 14) return Boolean(currentCity && targetCity === currentCity);
+  if (age < 12) return Boolean(currentCity && targetCity === currentCity);
   if (currentCity && targetCity === currentCity) return true;
   const currentRegion = career.location?.region || career.location?.department || null;
   const targetRegion = location?.region || location?.department || null;
-  if (currentRegion && targetRegion === currentRegion) return true;
+  // À partir de 12 ans, un joueur déjà performant peut être évalué dans sa région,
+  // sans ouvrir trop tôt un marché national ou des déplacements disproportionnés.
+  if (age >= 12 && currentRegion && targetRegion === currentRegion) return true;
   // Une exception nationale reste possible pour un jeune remarquable,
   // mais uniquement si le club a un besoin crédible à son poste.
   const rating = Number(opportunity.rating ?? career.stats?.rating ?? 0);
@@ -2028,14 +2030,18 @@ function attemptMarketMove(careerId, scope) {
       const reputation = Number(details.reputation ?? 20);
       const maximumReach = rating + (sameCountry ? 14 : 8) + (career.talent - 50) * 0.18;
       if (reputation > maximumReach) return;
+      const clubCity = details.city || location.city;
+      const clubLocation = locations.find(item =>
+        item.country === location.country && item.city === clubCity
+      ) || { ...location, city: clubCity };
       const positionNeed = getPositionRecruitmentNeed(career, { name: clubName, country: location.country });
-      if (sameCountry && !isDomesticMarketLocationEligible(career, location, details, {
+      if (sameCountry && !isDomesticMarketLocationEligible(career, clubLocation, details, {
         rating, appearances, participation, positionNeed
       })) return;
-      const candidate = makeClub(clubName, location, age, index, {
+      const candidate = makeClub(clubName, clubLocation, age, index, {
         ...details,
         locationPrecision: 'city',
-        clubCity: details.city || location.city,
+        clubCity,
         contact: true,
         contactAge: age,
         reputation,
@@ -3090,6 +3096,9 @@ function renderCareerOpportunityPanel(career, season) {
   if (season.storyEvent?.id === "local-youth-football-day") {
     rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Journée locale de football · découverte d’une opposition différente, sans détection professionnelle</td></tr>');
   }
+  if (season.storyEvent?.id === "local-club-follow-up") {
+    rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Piste de progression locale évoquée par l’éducateur · aucun club contacté</td></tr>');
+  }
   [...history,...observations].sort((a,b)=>String(a.recordedAt||"").localeCompare(String(b.recordedAt||""))).forEach(item => {
     const status = labels[item.stage] || labels[item.result] || item.result || item.stage || "Contact enregistré";
     rows.push('<tr><td>'+escapeHtml(item.clubName || "Club non précisé")+'</td><td>'+escapeHtml(status)+'</td></tr>');
@@ -3102,7 +3111,9 @@ function renderCareerOpportunityPanel(career, season) {
       ? "Une invitation à un essai n’est pas une offre. Un essai ne garantit pas une place ni un contrat."
       : history.length
         ? "Chaque étape est affichée séparément : observation, invitation, essai, offre et engagement ne sont pas interchangeables."
-        : "Aucun contact officiel n’est enregistré pour cette saison. Une journée locale ou un match observé ne constitue pas à lui seul une détection professionnelle.";
+        : season.storyEvent?.id === "local-club-follow-up"
+          ? "Ton éducateur estime qu'un niveau supérieur pourrait te convenir. Aucun club n'a encore pris contact : une démarche réelle reste nécessaire."
+          : "Aucun contact officiel n’est enregistré pour cette saison. Une journée locale ou un match observé ne constitue pas à lui seul une détection professionnelle.";
   return '<section class="event-card career-opportunity-panel"><h3>3. Les premières opportunités</h3><p>'+escapeHtml(detail)+'</p>' +
     (uniqueRows.length ? '<div class="table-wrap"><table><thead><tr><th>Club</th><th>Situation</th></tr></thead><tbody>'+uniqueRows.join("")+'</tbody></table></div>' : '<p>Aucun intérêt confirmé pour le moment. Continue à jouer et à progresser dans ton environnement actuel.</p>')+
     '<small>Les opportunités affichées proviennent uniquement des contacts et événements enregistrés dans ta carrière. Aucune détection ni offre n’est inventée.</small></section>';
@@ -4244,7 +4255,8 @@ function seasonResultScreen(careerId, decisionIndex) {
             : `<small>Aucune proposition extérieure.</small>`}
           ${completedBoth && hasSeason ? `<div class="market-search-actions">
             <p>Tu peux aussi prendre l’initiative. Une démarche ne garantit aucune réponse ni aucun essai.</p>
-            ${getMarketApproachAvailability(career, "country") ? `<button class="secondary-button" data-action="market-attempt" data-scope="country">Démarcher des clubs dans mon pays</button>` : ""}
+            <small>${decision.age < 12 ? "Avant 12 ans, les démarches restent limitées aux clubs de ta ville." : decision.age < 14 ? "De 12 à 13 ans, les démarches peuvent s’étendre aux clubs de ta région." : decision.age < 18 ? "Avant 18 ans, les démarches restent encadrées par la proximité et ton niveau réel." : "À partir de 18 ans, le marché peut s’élargir selon ton niveau et les besoins des clubs."}</small>
+            ${getMarketApproachAvailability(career, "country") ? `<button class="secondary-button" data-action="market-attempt" data-scope="country">Démarcher des clubs ${decision.age < 12 ? "dans ma ville" : decision.age < 18 ? "dans ma région" : "dans mon pays"}</button>` : ""}
             ${getMarketApproachAvailability(career, "abroad") ? `<button class="secondary-button" data-action="market-attempt" data-scope="abroad">Tenter une démarche à l’étranger</button>` : ""}
           </div>` : ""}
         </div>
@@ -4540,11 +4552,17 @@ function getCareerStoryEventCandidates(career, previousSeason) {
       impact: { training: 2, confidence: 1, coachTrust: 1 } });
   }
 
-  if (age >= 7 && age <= 12 && appearances >= 8 && participation >= 0.35 &&
+  if (age >= 7 && age <= 12 && appearances >= 6 && participation >= 0.30 &&
       Boolean(career.location?.region || career.location?.city) && available("local-youth-football-day", 3)) {
     candidates.push({ id: "local-youth-football-day", title: "Une journée de football dans ton secteur",
       text: "Ton éducateur te propose de participer à une journée réunissant plusieurs équipes de jeunes du secteur. Tu découvriras une opposition différente et de nouveaux joueurs. Ce rendez-vous local n’est pas une détection professionnelle et ne garantit aucun contact avec un club.",
       impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } });
+  }
+  if (age >= 9 && age <= 13 && rating >= 58 && appearances >= 10 && participation >= 0.45 &&
+      available("local-club-follow-up", 4)) {
+    candidates.push({ id: "local-club-follow-up", title: "Un club du secteur souhaite te revoir",
+      text: "Après plusieurs prestations régulières, ton éducateur estime que tu pourrais te confronter à un niveau supérieur. Il te propose d'identifier avec tes parents un club adapté dans ton secteur. Aucun club ne t'a encore contacté : il s'agit d'une piste à explorer, pas d'une invitation ni d'une offre.",
+      impact: { exposure: 2, confidence: 1, awareness: 1 } });
   }
 
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
@@ -4591,10 +4609,15 @@ window.getCareerStoryEventCandidates = getCareerStoryEventCandidates;
 function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
   if (!candidates.length) return null;
-  const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
-  const localYouthEvent = candidates.some(item => item.id === "local-youth-football-day");
-  const eventChance = trajectoryEvent ? 0.3 : localYouthEvent ? 0.22 : 0.14;
-  if (randomValue > eventChance) return null;
+  const trajectoryCandidates = candidates.filter(item => item.id.startsWith("trajectory-"));
+  // Les trajectoires individuelles gardent la priorité : elles structurent la personnalité du joueur.
+  if (trajectoryCandidates.length && randomValue <= 0.3) return randomItem(trajectoryCandidates);
+  const standoutLocalEvent = candidates.find(item => item.id === "local-club-follow-up");
+  const earlyLocalEvent = candidates.find(item => item.id === "local-youth-football-day");
+  // Une saison remarquable ouvre une piste de progression plus exigeante avant l'événement générique.
+  if (standoutLocalEvent && randomValue <= 0.42) return standoutLocalEvent;
+  if (earlyLocalEvent && randomValue <= 0.42) return earlyLocalEvent;
+  if (randomValue > 0.14) return null;
   return randomItem(candidates);
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
@@ -4620,6 +4643,10 @@ function getCareerStoryChoices(eventId) {
     "local-youth-football-day": [
       { id: "accept-local-football-day", title: "Participer à la journée locale", description: "Tu découvres d’autres équipes et affrontes une opposition différente. Tu restes inscrit dans ton club actuel.", impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } },
       { id: "decline-local-football-day", title: "Privilégier les activités de ton club", description: "Tu déclines cette journée pour garder tes repères et ta récupération.", impact: { training: 0.5, recovery: 1, coachTrust: 0.5 } }
+    ],
+    "local-club-follow-up": [
+      { id: "accept-local-follow-up", title: "Explorer un club du secteur", description: "Avec tes parents et ton éducateur, tu peux identifier un club réel adapté à ton âge et à ton niveau. Cela ne crée aucun contact automatique : une démarche devra être faite ensuite.", impact: { exposure: 1, confidence: 1, awareness: 2 } },
+      { id: "stay-with-current-club", title: "Continuer dans ton club actuel", description: "Tu préfères consolider ton niveau et ton temps de jeu avant d'envisager un changement.", impact: { playingTime: 1, training: 1, recovery: 1 } }
     ],
     "competition-arrival": [
       { id: "work-for-place", title: "Répondre par le travail", description: "Tu intensifies ton investissement pour défendre ta place dans la rotation.", impact: { training: 1, playingTime: 1 } },
