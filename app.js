@@ -2933,7 +2933,8 @@ function renderDevelopmentReport(career, season = null, initial = false) {
       ${scores.map(item=>`<div class="development-rating-row"><span>${item.label}</span><strong>${item.score}/20</strong></div>`).join("")}
     </div>
     <p class="development-profile"><strong>Ton profil :</strong> ${profile} ${best ? `Ton point fort actuel est ${best.label.toLowerCase()} ; ` : ""}${weak ? `tu peux notamment progresser en ${weak.label.toLowerCase()}.` : ""}</p>
-    ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}\n    ${season ? `<div class="season-observations"><h4>Bilan sportif</h4><ul>
+    ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}
+    ${season ? `<div class="season-observations"><h4>Bilan sportif</h4><ul>
       <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
       <li>Progression : ${season.rating >= 60 ? "des progrès visibles, à confirmer dans la durée." : season.rating >= 40 ? "une progression mesurée, avec des étapes encore à franchir." : "une saison difficile qui demande du travail et de la patience."}</li>
       <li>Difficulté : ${season.appearances < Math.max(1,(season.totalTeamMatches || 1)*.35) ? "le temps de jeu est resté limité." : "maintenir la régularité lorsque le rythme augmente."}</li>
@@ -2954,7 +2955,8 @@ function firstSeasonIntroScreen(careerId) {
       <h2 class="section-title">${escapeHtml(career.currentClub.name)}</h2>
       <p class="subtitle">${escapeHtml(career.currentClub.city)} · ${escapeHtml(career.currentClub.level)}</p>
       ${career.age >= 16 ? `<p class="club-competition-meta">Niveau du club : ${escapeHtml(getSeniorCompetitionLabel(career.currentClub))} · Catégorie du joueur : ${escapeHtml(getClubCompetitionDisplay(career.currentClub, career.age).split("Ta catégorie : ")[1] || "Seniors")}</p>` : ""}
-      ${renderCareerChapter(career)}\n      ${renderCareerAtmosphere(career)}
+      ${renderCareerChapter(career)}
+      ${renderCareerAtmosphere(career)}
       <div class="event-card compact-intro">
         <strong>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</strong>
         <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
@@ -3194,7 +3196,7 @@ function getSeasonDecisionSet(career) {
     item.seasonNumber === career.seasonNumber && item.index === 0
   );
   if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 4) {
-    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 3 };
+    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 4 };
     saveState();
   }
   const secondDecisionAlreadyMade = career.decisions.some(item =>
@@ -3885,7 +3887,8 @@ function seasonResultScreen(careerId, decisionIndex) {
         <span>${escapeHtml(formatImpact(decision.impact) || "Effet intégré à ta progression.")}</span>
       </div>
       ${hasSeason ? `
-        ${renderCareerChapter(career, lastSeason)}\n        ${renderDevelopmentReport(career, lastSeason, false)}
+        ${renderCareerChapter(career, lastSeason)}
+        ${renderDevelopmentReport(career, lastSeason, false)}
         <div class="event-card season-review compact-review consequence-review">
           <div class="consequence-section-heading"><h3>Bilan de saison</h3><span>${escapeHtml(lastSeason.squadRole || "Effectif")}</span></div>
           <div class="review-stats consequence-stats">
