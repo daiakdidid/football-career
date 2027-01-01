@@ -220,6 +220,7 @@ const { chromium } = require("playwright");
       }) === "Italie";
       const legacyCareerUsesKnownLocationCountry = getCareerFootballCountry({ location: { country: "Espagne" } }) === "Espagne";
       const olderBefore = olderTrajectory.rivals.map(rival => rival.level);
+      const olderAfter = simulateCareerRivals(olderTrajectory, { age: 32, totalTeamMatches: 20 }, () => .5);
       const trainingBase = [{id:"base-a",title:"Base A"},{id:"base-b",title:"Base B"},{id:"base-c",title:"Base C"},{id:"base-d",title:"Base D"}];
       const adaptiveTrainingByAge = [6, 10, 14, 17].map(age => getAdaptiveTrainingChoices({
         age, developmentObjective:"progress",
