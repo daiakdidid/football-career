@@ -3978,6 +3978,17 @@ function renderCoachFeedbackPanel(feedback) {
 window.renderCoachFeedbackPanel = renderCoachFeedbackPanel;
 
 function renderRecruitmentHistory(career) {
+  const stageLabels = {
+    observation: "Observation sans invitation",
+    "follow-up": "Suivi par le recruteur",
+    "trial-invitation": "Invitation à un essai",
+    "invitation-declined": "Invitation refusée",
+    offer: "Offre reçue",
+    "offer-declined": "Offre refusée",
+    "trial-failed": "Essai non concluant",
+    "trial-no-vacancy": "Essai concluant · aucune place",
+    signed: "Engagement confirmé"
+  };
   const entries = (career.recruitmentHistory || []).map(entry => ({
     ...entry,
     displayLabel: ({
@@ -3989,20 +4000,31 @@ function renderRecruitmentHistory(career) {
       encouraging: "Essai concluant, aucune place disponible",
       accepted: "Proposition acceptée",
       "accepted-direct-offer": "Offre directe acceptée"
-    }[entry.result] || entry.stage || entry.result)
+    }[entry.result] || stageLabels[entry.stage] || entry.stage || entry.result || "Contact enregistré")
   }));
   const observations = (career.scoutingObservations || []).map(entry => ({
     ...entry,
-    clubName: "Observateur non identifié",
-    displayLabel: "Observation sans invitation"
+    displayLabel: stageLabels[entry.stage] || "Observation sans invitation"
   }));
   const recent = [...entries, ...observations]
     .sort((a,b) => String(b.recordedAt || "").localeCompare(String(a.recordedAt || "")))
     .slice(0,5);
-  if (!recent.length) return "";
-  return '<section class="event-card recruitment-history"><h3>Historique des détections</h3>' +
-    recent.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(entry.displayLabel) +
-      ' <small>À ' + Number(entry.age || 0) + ' ans' + (entry.reason ? ' · ' + escapeHtml(entry.reason) : '') + '</small></p>').join('') +
+  const active = (career.interests || []).map(club => ({
+    clubName: club.name || "Club intéressé",
+    label: club.directOffer ? "Offre directe à étudier" : "Invitation à un essai à étudier",
+    detail: [club.city, club.country].filter(Boolean).join(", "),
+    directOffer: Boolean(club.directOffer)
+  }));
+  if (!recent.length && !active.length) return "";
+  return '<section class="event-card recruitment-history"><h3>Marché des clubs · tes contacts</h3>' +
+    (active.length ? '<div class="recruitment-active"><strong>Opportunités en attente</strong>' +
+      active.map(item => '<p class="recruitment-active-item"><strong>' + escapeHtml(item.clubName) + '</strong> · ' + escapeHtml(item.label) +
+        (item.detail ? '<small>' + escapeHtml(item.detail) + '</small>' : '') + '</p>').join('') +
+      '<small>Tu peux étudier ces possibilités dans « Choisir mon club pour la suite ». Une invitation n’est pas une offre et un essai ne garantit pas une place.</small></div>' : '') +
+    (recent.length ? '<div class="recruitment-timeline"><strong>Historique récent</strong>' +
+      recent.map(entry => '<p><strong>' + escapeHtml(entry.clubName || "Club non précisé") + '</strong> · ' + escapeHtml(entry.displayLabel) +
+        ' <small>À ' + Number(entry.age || 0) + ' ans' + (entry.reason ? ' · ' + escapeHtml(entry.reason) : '') + '</small></p>').join('') +
+      '</div>' : '<p>Aucun contact passé enregistré pour le moment.</p>') +
     '</section>';
 }
 window.renderRecruitmentHistory = renderRecruitmentHistory;
@@ -6045,6 +6067,7 @@ function careerOverviewScreen(careerId) {
       </section>
       ${milestones.length ? `<section class="career-highlights-section"><h3>Temps forts personnels</h3><ul>${milestones.map(season => `<li><strong>${escapeHtml(season.clubName)}</strong> · ${escapeHtml(season.year)} : meilleure note de ${season.rating}/100.</li>`).join("")}</ul></section>` : ""}
       <section class="career-current-status"><h3>Situation actuelle</h3><p><strong>${escapeHtml(career.currentClub?.name || "Sans club")}</strong> · ${escapeHtml(status)} · Rôle actuel : <strong>${escapeHtml(getCurrentSquadRole(career))}</strong> · Confiance du staff : ${trustLabel.toLowerCase()}.</p>${career.age >= 16 && career.currentClub ? `<p class="club-competition-meta">Niveau du club : ${escapeHtml(getSeniorCompetitionLabel(career.currentClub))} · Catégorie du joueur : ${escapeHtml(ageLevel(career.age, career.currentClub.professional || career.currentClub.type === "professional", career.currentClub.country || career.location?.country))}</p>` : ""}</section>
+      ${renderRecruitmentHistory(career)}
       <details class="career-details"><summary>Voir mes qualités et ma progression</summary>
         ${renderAttributePanel(career)}
         ${latestSeason ? renderSeasonAttributeProgression(latestSeason) : ""}

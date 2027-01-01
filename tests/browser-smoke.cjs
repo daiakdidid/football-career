@@ -22,6 +22,20 @@ const { chromium } = require("playwright");
     if (await page.title() !== "Zéro à Pro") throw new Error("Titre de page incorrect.");
     if (await page.locator("#home-country-choice").count()) throw new Error("Le choix du pays doit être absent de l’accueil.");
 
+    const recruitmentPanel = await page.evaluate(() => renderRecruitmentHistory({
+      interests:[{name:"Club Exemple",city:"Nice",country:"France",contact:true}],
+      recruitmentHistory:[{clubName:"AS Test",age:15,result:"refused",stage:"trial-failed",reason:"Essai non concluant"}],
+      scoutingObservations:[{clubName:"FC Observation",age:14,stage:"observation",reason:"Suivi des performances"}]
+    }));
+    if (!recruitmentPanel.includes("Marché des clubs · tes contacts") ||
+        !recruitmentPanel.includes("Opportunités en attente") ||
+        !recruitmentPanel.includes("Club Exemple") ||
+        !recruitmentPanel.includes("FC Observation") ||
+        !recruitmentPanel.includes("Essai non concluant") ||
+        !recruitmentPanel.includes("Observation sans invitation")) {
+      throw new Error("Le suivi visible du marché doit distinguer les opportunités en attente, les observations et les résultats d'essai : " + recruitmentPanel);
+    }
+
     const firstClubProximity = await page.evaluate(() => {
       const career = {clubs:[
         {id:"regional-academy",name:"Centre régional éloigné",locationPrecision:"regional",academy:true,reputation:99},
