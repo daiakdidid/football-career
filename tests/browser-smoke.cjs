@@ -3893,9 +3893,11 @@ const { chromium } = require("playwright");
     await clubs.first().waitFor();
     if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
     const firstClubSummary = (await clubs.first().locator(".first-club-summary").innerText()).trim();
-    if (!firstClubSummary.includes(" : ") || firstClubSummary.length > 100 ||
-        await clubs.first().locator(".club-meta, .club-profile:not(.first-club-summary), .level").count()) {
-      throw new Error("La première sélection de club doit afficher uniquement « nom : caractéristique », de façon concise. Reçu : " + firstClubSummary);
+    if (!firstClubSummary.startsWith((await clubs.first().innerText()).trim().split("\\n")[0]) ||
+        !firstClubSummary.includes("Club amateur") && !firstClubSummary.includes("École de football") && !firstClubSummary.includes("Formation structurée") && !firstClubSummary.includes("Club du secteur") ||
+        firstClubSummary.length > 500 ||
+        !(await clubs.first().locator(".first-club-type").count())) {
+      throw new Error("Le premier choix doit présenter le club, son environnement et une conséquence lisible. Reçu : " + firstClubSummary);
     }
     await clubs.first().click();
     await page.locator(".career-details summary").click();
