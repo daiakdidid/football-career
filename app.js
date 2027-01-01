@@ -2170,6 +2170,36 @@ function buildSeasonChapterScene(career) {
   return {id, priority:true, lines};
 }
 
+function getTrainingNarrative(choiceId, title = '') {
+ const specific={
+ 'train-scan-before-receive':{coach:'Regarde avant meme que le ballon parte. Cette information doit te permettre de jouer plus vite, pas de te precipiter.',teammate:'Je vais essayer de te proposer une solution avant meme que tu recoives.'},
+ 'train-first-touch-space':{coach:'Ton premier contact doit preparer la suite. Sors de la pression des le controle si tu le peux.',teammate:'Je vais te donner le ballon dans le bon pied pour faciliter ton premier contact.'},
+ 'train-switch-play':{coach:'Changer le jeu est utile seulement si tu as identifie l’espace libre. Ne force pas la passe longue.',teammate:'Quand tu renverses le jeu au bon moment, on a plus de place de l’autre cote.'},
+ 'train-defensive-transition':{coach:'A la perte du ballon, protege l’axe et replace-toi avant de vouloir recuperer a tout prix.',teammate:'Si on reagit ensemble a la perte, on laissera moins d’espaces.'},
+ 'train-timing-runs':{coach:'Un bon appel n’est pas forcement une course rapide. Le depart doit correspondre au moment ou le porteur peut te trouver.',teammate:'Je vais lever la tete plus tot pour te servir au bon moment.'},
+ 'train-finishing-variety':{coach:'Tu as travaille plusieurs gestes de finition. En match, choisis celui qui correspond a ton equilibre et a la position du gardien.',teammate:'Je vais essayer de te trouver dans differentes zones pour varier tes finitions.'},
+ 'train-press-resistance':{coach:'Resister au pressing ne veut pas dire garder le ballon trop longtemps. Protege-le, puis trouve la passe utile.',teammate:'Je vais rester proche de toi pour offrir une solution courte quand tu es presse.'},
+ 'train-support-angle':{coach:'Apres ta passe, deplace-toi pour offrir un nouvel angle et permettre a l’equipe de conserver le ballon.',teammate:'Si tu te rends disponible apres avoir donne, on pourra enchainer davantage.'},
+ 'train-aerial-timing':{coach:'Le jeu aerien depend de la lecture de trajectoire. Le bon timing vaut mieux qu’un duel engage trop tot.',teammate:'Je vais mieux doser mes centres pour que tu puisses attaquer le ballon.'},
+ 'train-combination-play':{coach:'Les remises a deux demandent de la precision et un deplacement immediat. La passe n’est que le debut de l’action.',teammate:'On peut repeter nos appels courts pour jouer plus vite ensemble.'},
+ 'train-change-of-rhythm':{coach:'Changer de rythme sert a desequilibrer l’adversaire. Alterne acceleration et temporisation.',teammate:'Je vais essayer de suivre tes changements de rythme et de proposer une solution.'},
+ 'train-set-piece-delivery':{coach:'Sur coup de pied arrete, la precision et la decision comptent plus que la puissance.',teammate:'Je vais travailler mes deplacements dans la surface pour mieux attaquer tes ballons.'},
+ 'keeper-cross-claim':{coach:'Sur un centre, prends l’information tot : trajectoire, adversaires et position des partenaires. La sortie doit etre decidee.',teammate:'Je vais mieux proteger la zone et ecouter tes annonces avant de defendre le ballon.'},
+ 'keeper-rebound-control':{coach:'Apres une premiere parade, replace-toi vite et garde les yeux sur le ballon. L’action continue.',teammate:'Je vais suivre les frappes repoussees pour t’eviter une deuxieme intervention seul.'},
+ 'keeper-angle-reduction':{coach:'Ton placement doit evoluer avec la position du porteur. Ne reste pas fige au milieu du but si l’angle change.',teammate:'Je vais essayer de mieux fermer le tireur pour te laisser lire la frappe.'},
+ 'keeper-one-on-one':{coach:'Dans un face-a-face, ne te jette pas trop tot. Reste equilibre et oblige l’attaquant a prendre sa decision.',teammate:'Je vais essayer de retarder l’attaquant avant qu’il arrive seul devant toi.'},
+ 'keeper-communication':{coach:'Une consigne precoce aide toute la defense. Parle clairement et seulement quand l’information est utile.',teammate:'Tes annonces m’aident a savoir si je dois attaquer le ballon ou couvrir derriere.'},
+ 'keeper-short-build':{coach:'La relance courte doit etre preparee avant la reception. Si la pression ferme les solutions, choisis une option plus directe.',teammate:'Je vais m’ecarter pour te proposer une passe simple et ne pas t’enfermer.'},
+ 'keeper-set-position':{coach:'Tes appuis doivent etre prets avant la frappe. Quelques ajustements bien faits peuvent rendre l’intervention plus simple.',teammate:'Je vais essayer de gener le tireur sans masquer ta vision du ballon.'},
+ 'keeper-high-ball':{coach:'Sur les ballons aeriens, decide tot si tu peux intervenir. Si la sortie n’est pas sure, reste place et protege ton but.',teammate:'Je vais mieux proteger ton espace et eviter de te gener quand tu annonces ta sortie.'}
+ };
+ if(specific[choiceId]) return specific[choiceId];
+ const text=String(title||'').toLowerCase();
+ const coach=text.includes('contrôle')?'Le premier contrôle te permet de gagner du temps. Pense à regarder avant que le ballon arrive.':text.includes('technique')?'Les gestes, c’est bien, mais il faut choisir le bon moment pour les tenter.':text.includes('vitesse')?'Tu as travaillé les courses. Varie aussi tes appels, pas seulement ta vitesse.':text.includes('puissance')?'Utilise ton corps sans faire faute et protège mieux le ballon.':text.includes('passe')?'La bonne décision est parfois de jouer simple.':text.includes('endurance')||text.includes('récup')?'La récupération fait partie du travail, elle aussi.':'Le travail choisi doit maintenant se voir dans tes décisions sur le terrain.';
+ const teammate=text.includes('passe')?'Oui, je veux mieux voir les appels avant de donner le ballon.':text.includes('vitesse')?'Oui, mais il faut aussi que je choisisse mieux quand accélérer.':'Oui. J’essaie surtout de progresser sans brûler les étapes.';
+ return {coach,teammate};
+}
+window.getTrainingNarrative=getTrainingNarrative;
 function dialogueInterludeScreen(careerId, decisionIndex) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -2222,20 +2252,14 @@ function dialogueInterludeScreen(careerId, decisionIndex) {
           {speaker:"Entraîneur",line:training.includes("récupérer") || training.includes("récupération") ? "Savoir lever le pied au bon moment fait aussi partie de la progression." : "Une qualité devient utile quand tu sais quand et pourquoi l'utiliser."}
         ]});
       }
-      const trainingReaction = training.includes("contrôles") ? "Le premier contrôle, c'est ce qui te permet de gagner du temps. Pense à regarder avant que le ballon arrive."
-        : training.includes("technique") ? "Les gestes, c'est bien, mais il faut choisir le bon moment pour les tenter."
-        : training.includes("vitesse") ? "Tu as travaillé les courses. Maintenant, pense aussi à varier tes appels, pas seulement à courir vite."
-        : training.includes("puissance") ? "Tu as mis l'accent sur les duels. Utilise ton corps sans faire faute et protège mieux le ballon."
-        : training.includes("passes") ? "Tu as travaillé la passe et la vision. La bonne décision est parfois de jouer simple."
-        : training.includes("endurance") ? "Tu as choisi de mieux tenir dans la durée. La récupération fait partie du travail, elle aussi."
-        : "Le travail de la semaine doit maintenant se voir dans tes choix sur le terrain.";
+      const trainingNarrative = getTrainingNarrative(firstChoice.choiceId, training);
       scenes.push({id:"reaction-training",lines:[
-        {speaker:"Entraîneur",line:`J'ai vu ton choix de travail : « ${training} ». ${trainingReaction}`},
+        {speaker:"Entraîneur",line:`J'ai vu ton choix de travail : « ${training} ». ${trainingNarrative.coach}`},
         {speaker:playerName,line:"Je veux essayer de l'appliquer en match, pas seulement pendant les exercices."}
       ]});
       scenes.push({id:"teammate-training",lines:[
         {speaker:teammate,line:"Tu as changé un peu ta façon de travailler cette semaine ?"},
-        {speaker:playerName,line:training.includes("passes") ? "Oui, je veux mieux voir les appels avant de donner le ballon." : training.includes("vitesse") ? "Oui, mais il faut aussi que je choisisse mieux quand accélérer." : "Oui. J'essaie surtout de progresser sans brûler les étapes."},
+        {speaker:playerName,line:trainingNarrative.teammate},
         {speaker:"Entraîneur",line:"C'est ce qu'on évaluera sur le terrain."}
       ]});
       if (developmentIdentity.established && selectedFocus?.[0] === developmentIdentity.skill) {
