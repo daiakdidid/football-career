@@ -275,6 +275,13 @@ const seasonDevelopmentSummary = getSeasonDevelopmentSummary(seasonDevelopmentFi
 const seasonReportSeparatesTrainingAndMatchLearning = seasonDevelopmentSummary.decisions.length===2 && seasonDevelopmentSummary.decisions[0].title==='Conduite de balle' && seasonDevelopmentSummary.trainingGains.length===1 && seasonDevelopmentSummary.matchExperience.length===1 && seasonDevelopmentSummary.totalGains.length===2;
 const legacySeasonFixture = getSeasonDevelopmentSummary({decisions:['Ancien choix 1','Ancien choix 2'],skillGains:['+0.1 contrôle']});
 const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 && legacySeasonFixture.decisions[0].title==='Ancien choix 1' && legacySeasonFixture.trainingGains.length===0 && legacySeasonFixture.totalGains.length===1;
+
+      const previousSeasonFixture={seasonNumber:1,position:'Milieu',appearances:10,totalTeamMatches:20,starts:4,goals:2,assists:3,rating:52};
+      const currentSeasonFixture={seasonNumber:2,position:'Attaquant',appearances:15,totalTeamMatches:25,starts:9,goals:6,assists:4,rating:61};
+      const seasonComparison=getSeasonComparison(currentSeasonFixture,previousSeasonFixture);
+      const seasonComparisonTracksContext = seasonComparison.available && seasonComparison.appearances.delta===5 && seasonComparison.participation.delta===10 && seasonComparison.starts.delta===5 && seasonComparison.goals.delta===4 && seasonComparison.assists.delta===1 && seasonComparison.positionChanged;
+      const firstSeasonComparisonIsHonest = !getSeasonComparison(currentSeasonFixture,null).available;
+      const missingMatchTotalsDoNotInventParticipation = getSeasonComparison({appearances:8},{appearances:10}).participation.current===null && getSeasonComparison({appearances:8},{appearances:10}).participation.delta===null;
       const careerChaptersProgressWithAge = [6,10,14,17,22,27,32,36].map(age =>
         getCareerChapter({age}).title);
       const careerChaptersAreAgeSpecific = new Set(careerChaptersProgressWithAge).size === careerChaptersProgressWithAge.length;
@@ -335,6 +342,11 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects,
         trainingRespectsPosition,
+        seasonReportSeparatesTrainingAndMatchLearning,
+        legacySeasonReportRemainsSafe,
+        seasonComparisonTracksContext,
+        firstSeasonComparisonIsHonest,
+        missingMatchTotalsDoNotInventParticipation,
         careerChaptersAreAgeSpecific
       };
     });
@@ -353,7 +365,12 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.trainingRotationOffersVariedSkills ||
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
         !contract.trainingRespectsPosition ||
-        !contract.careerChaptersAreAgeSpecific) {
+        !contract.careerChaptersAreAgeSpecific ||
+        !contract.seasonReportSeparatesTrainingAndMatchLearning ||
+        !contract.legacySeasonReportRemainsSafe ||
+        !contract.seasonComparisonTracksContext ||
+        !contract.firstSeasonComparisonIsHonest ||
+        !contract.missingMatchTotalsDoNotInventParticipation) {
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
