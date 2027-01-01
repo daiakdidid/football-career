@@ -1889,6 +1889,19 @@ function getEnglishPyramidMarketCandidates(career) {
 }
 window.getEnglishPyramidMarketCandidates = getEnglishPyramidMarketCandidates;
 
+function getMarketApproachAvailability(career, scope) {
+  if (!career || !career.currentClub || !["country", "abroad"].includes(scope)) return false;
+  const age = Number(career.age || 0);
+  const attemptKey = [career.age, career.seasonNumber, scope].join(":");
+  if (career.marketApproaches?.[attemptKey]) return false;
+  if (scope === "abroad") {
+    const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber) || career.seasons?.slice(-1)[0];
+    const appearances = Number(lastSeason?.appearances || 0);
+    return age >= 16 && Number(career.stats?.rating || 0) >= 58 && appearances >= 5 && Number(career.coachTrust || 0) >= 48;
+  }
+  return true;
+}
+window.getMarketApproachAvailability = getMarketApproachAvailability;
 function attemptMarketMove(careerId, scope) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career || !career.currentClub || !['country', 'abroad'].includes(scope)) return clubSelectionScreen(careerId, false);
@@ -1900,16 +1913,12 @@ function attemptMarketMove(careerId, scope) {
   const participation = appearances / total;
   const rating = Number(career.stats?.rating || 0);
   const sameCountry = scope === 'country';
-  if (!sameCountry && (age < 16 || rating < 58 || appearances < 5 || career.coachTrust < 48)) {
+  if (!getMarketApproachAvailability(career, scope)) {
     showToast('Un départ à l’étranger serait prématuré : ton âge, ton niveau, ton temps de jeu ou la confiance du staff ne suffisent pas.');
     return clubSelectionScreen(careerId, false);
   }
   const attemptKey = [career.age, career.seasonNumber, scope].join(':');
   career.marketApproaches ||= {};
-  if (career.marketApproaches[attemptKey]) {
-    showToast('Tu as déjà tenté cette démarche pour ce mercato.');
-    return clubSelectionScreen(careerId, false);
-  }
   career.marketApproaches[attemptKey] = true;
   const candidatePool = [];
   const seen = new Set();
