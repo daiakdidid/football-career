@@ -3004,35 +3004,64 @@ function getAdaptiveTrainingChoices(career, baseChoices = []) {
   const age = Number(career?.age || 5);
   const position = career?.player?.position || "Milieu";
   const objective = career?.developmentObjective || career?.player?.developmentObjective || "progress";
-  const ageChoice = age <= 7
-    ? {id:"age-foundation-games",title:"Apprendre par les jeux et les petits défis",detail:"Développer les appuis, la coordination et le plaisir de toucher souvent le ballon, sans charge physique excessive.",skills:{control:.35,technique:.35,agility:.25,vision:.15},impact:{training:.8,fatigue:-.5}}
-    : age <= 11
-      ? {id:"age-scan-before-play",title:"Prendre l'information avant de recevoir",detail:"Lever la tête, identifier une solution et enchaîner contrôle et passe dans les jeux réduits.",skills:{vision:.45,control:.35,passing:.3},impact:{awareness:1,training:.8}}
-      : age <= 15
-        ? {id:"age-game-speed",title:"Décider plus vite quand le jeu s'accélère",detail:"Travailler les choix sous pression et la répétition des efforts avec une charge adaptée à la croissance.",skills:{vision:.35,composure:.3,technique:.25,stamina:.15},impact:{awareness:1,training:.8,fatigue:.25}}
-        : {id:"age-senior-demands",title:"M'adapter aux exigences du football adulte",detail:"Améliorer l'intensité des actions, la prise d'information et la récupération entre les efforts.",skills:{stamina:.3,composure:.3,positioning:.25},impact:{training:.8,recovery:.5,fatigue:.3}};
-  const roleSkill = position === "Gardien" ? "positioning"
-    : position === "Défenseur" ? "defending"
-      : position === "Attaquant" ? "finishing" : "passing";
   const weights = getPositionAttributeWeights(position) || {};
   const weakest = Object.keys(weights).sort((a,b) =>
     Number(career?.player?.attributes?.[a] || 0) - Number(career?.player?.attributes?.[b] || 0)
-  )[0] || roleSkill;
+  )[0] || (position === "Gardien" ? "positioning" : position === "Défenseur" ? "defending" : position === "Attaquant" ? "finishing" : "passing");
   const labels = {control:"contrôle du ballon",technique:"technique",passing:"qualité de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente",kicking:"jeu au pied",command:"communication"};
-  let objectiveChoice;
-  if (objective === "playing-time") {
-    objectiveChoice = {id:"objective-match-availability",title:"Être plus disponible pour enchaîner les matchs",detail:"Mieux gérer l'effort et la récupération pour aider l'équipe quand une occasion de jouer se présente.",skills:{stamina:.35,agility:.15,composure:.15},impact:{playingTime:1,recovery:1,fatigue:-.6}};
-  } else if (objective === "competition") {
-    const focus = position === "Gardien" ? {reflexes:.35,composure:.25,command:.2}
-      : position === "Défenseur" ? {defending:.35,positioning:.3,composure:.15}
-        : position === "Attaquant" ? {finishing:.35,positioning:.25,composure:.2}
-          : {vision:.35,passing:.25,composure:.2};
-    objectiveChoice = {id:"objective-pressure-standard",title:"M'entraîner sous pression à mon poste",detail:"Accepter des exercices plus exigeants et apprendre à garder de la justesse quand le temps et l'espace manquent.",skills:focus,impact:{training:1,exposure:.4,fatigue:.6}};
-  } else {
-    objectiveChoice = {id:"objective-individual-weakness",title:"Construire mon point faible : " + (labels[weakest] || weakest),detail:"Suivre un travail individuel régulier sur une qualité utile à mon poste, sans négliger les autres bases.",skills:{[weakest]:.7},impact:{training:1,awareness:.25,fatigue:.25}};
+  const ageGuidance = age <= 7
+    ? "À cet âge, privilégie les jeux courts, la coordination et les contacts fréquents avec le ballon."
+    : age <= 11
+      ? "À cet âge, travaille les bases techniques et la prise d'information dans des situations variées."
+      : age <= 15
+        ? "À cet âge, apprends à exécuter les gestes justes quand le rythme et la concurrence augmentent."
+        : "À ce stade, adapte l'intensité, la récupération et les exigences tactiques au football adulte.";
+  const roleSkill = position === "Gardien" ? "reflexes"
+    : position === "Défenseur" ? "defending"
+      : position === "Attaquant" ? "finishing" : "vision";
+  const choices = (baseChoices || []).slice(0,4).map((choice,index) => ({
+    ...choice, skills:{...(choice.skills || {})}, impact:{...(choice.impact || {})}
+  }));
+  if (choices[0]) {
+    choices[0].detail = (choices[0].detail || "") + " " + ageGuidance;
+    if (age <= 7) choices[0].skills.agility = Number(choices[0].skills.agility || 0) + .12;
+    else if (age >= 16) choices[0].skills.composure = Number(choices[0].skills.composure || 0) + .12;
   }
-  const selected = [...(baseChoices || []).slice(0,2), ageChoice, objectiveChoice];
-  return selected.filter((choice,index,list) => list.findIndex(item => item.id === choice.id) === index).slice(0,4);
+  if (choices[1]) {
+    const roleLabel = position === "Gardien" ? "spécifique au poste de gardien"
+      : position === "Défenseur" ? "adapté au rôle défensif"
+        : position === "Attaquant" ? "orienté vers le jeu offensif" : "adapté au jeu du milieu";
+    choices[1].detail = (choices[1].detail || "") + " Le contenu est " + roleLabel + ".";
+    choices[1].skills[roleSkill] = Number(choices[1].skills[roleSkill] || 0) + .12;
+  }
+  if (choices[2]) {
+    choices[2].detail = (choices[2].detail || "") + " Point de vigilance individuel : " + (labels[weakest] || weakest) + ".";
+    choices[2].skills[weakest] = Number(choices[2].skills[weakest] || 0) + .18;
+  }
+  if (choices[3]) {
+    if (objective === "playing-time") {
+      choices[3].title += " · priorité à la disponibilité";
+      choices[3].detail = (choices[3].detail || "") + " Ton objectif donne la priorité à la récupération et à la capacité d'enchaîner les matchs.";
+      choices[3].skills.stamina = Number(choices[3].skills.stamina || 0) + .2;
+      choices[3].impact.playingTime = Number(choices[3].impact.playingTime || 0) + 1;
+      choices[3].impact.recovery = Number(choices[3].impact.recovery || 0) + 1;
+      choices[3].impact.fatigue = Number(choices[3].impact.fatigue || 0) - .5;
+    } else if (objective === "competition") {
+      choices[3].title += " · exigence renforcée";
+      choices[3].detail = (choices[3].detail || "") + " Ton objectif t'expose à un travail plus exigeant, avec une charge et une concurrence plus fortes.";
+      choices[3].skills[roleSkill] = Number(choices[3].skills[roleSkill] || 0) + .2;
+      choices[3].skills.composure = Number(choices[3].skills.composure || 0) + .15;
+      choices[3].impact.training = Number(choices[3].impact.training || 0) + .5;
+      choices[3].impact.exposure = Number(choices[3].impact.exposure || 0) + .4;
+      choices[3].impact.fatigue = Number(choices[3].impact.fatigue || 0) + .4;
+    } else {
+      choices[3].title += " · travail individualisé";
+      choices[3].detail = (choices[3].detail || "") + " Ton objectif privilégie un travail régulier sur ton point faible : " + (labels[weakest] || weakest) + ".";
+      choices[3].skills[weakest] = Number(choices[3].skills[weakest] || 0) + .35;
+      choices[3].impact.training = Number(choices[3].impact.training || 0) + .5;
+    }
+  }
+  return choices;
 }
 window.getAdaptiveTrainingChoices = getAdaptiveTrainingChoices;
 
