@@ -1913,6 +1913,27 @@ function getEnglishPyramidMarketCandidates(career) {
 }
 window.getEnglishPyramidMarketCandidates = getEnglishPyramidMarketCandidates;
 
+function isDomesticMarketLocationEligible(career, location, clubDetails = {}, opportunity = {}) {
+  if (location?.country !== career?.location?.country) return false;
+  const age = Number(career.age || 0);
+  if (age >= 18) return true;
+  if (age < 14) return Boolean(career.location?.city && location.city === career.location.city);
+  const currentRegion = career.location?.region || career.location?.department || null;
+  const targetRegion = location.region || location.department || null;
+  if (currentRegion && targetRegion === currentRegion) return true;
+  if (!currentRegion && career.location?.city && location.city === career.location.city) return true;
+  // Un joueur remarquable peut susciter l'intérêt hors de sa région dès 14 ans,
+  // uniquement si le club a un besoin crédible à son poste.
+  const rating = Number(opportunity.rating ?? career.stats?.rating ?? 0);
+  const appearances = Number(opportunity.appearances || 0);
+  const participation = Number(opportunity.participation || 0);
+  const positionNeed = Number(opportunity.positionNeed || 0);
+  const reputation = Number(clubDetails.reputation ?? 20);
+  const ageThreshold = age < 16 ? 65 : 60;
+  return age >= 14 && rating >= Math.max(ageThreshold, reputation + 10) &&
+    appearances >= 10 && participation >= 0.65 && positionNeed >= 70;
+}
+window.isDomesticMarketLocationEligible = isDomesticMarketLocationEligible;
 function getMarketApproachAvailability(career, scope) {
   if (!career || !career.currentClub || !["country", "abroad"].includes(scope)) return false;
   const age = Number(career.age || 0);
@@ -1946,9 +1967,8 @@ function attemptMarketMove(careerId, scope) {
   career.marketApproaches[attemptKey] = true;
   const candidatePool = [];
   const seen = new Set();
-  const currentRegion = career.location?.region || career.location?.department || null;
   locations.filter(location => sameCountry
-    ? location.country === career.location.country && (age < 14 ? location.city === career.location.city : age < 18 ? (currentRegion ? (location.region || location.department) === currentRegion : location.city === career.location.city) : true)
+    ? location.country === career.location.country
     : location.country !== career.location.country)
     .forEach(location => (location.nearbyClubs || []).forEach((details, index) => {
       const clubName = details.name;
@@ -1959,6 +1979,10 @@ function attemptMarketMove(careerId, scope) {
       const reputation = Number(details.reputation ?? 20);
       const maximumReach = rating + (sameCountry ? 14 : 8) + (career.talent - 50) * 0.18;
       if (reputation > maximumReach) return;
+      const positionNeed = getPositionRecruitmentNeed(career, { name: clubName, country: location.country });
+      if (sameCountry && !isDomesticMarketLocationEligible(career, location, details, {
+        rating, appearances, participation, positionNeed
+      })) return;
       const candidate = makeClub(clubName, location, age, index, {
         ...details,
         locationPrecision: 'city',
@@ -1969,7 +1993,7 @@ function attemptMarketMove(careerId, scope) {
         trialChance: clamp(0.18 + (rating - reputation) * 0.012 + participation * 0.16 + (career.coachTrust - 50) * 0.002, 0.08, 0.68)
       });
       candidate.marketApproach = scope;
-      candidate.positionNeed = getPositionRecruitmentNeed(career, candidate);
+      candidate.positionNeed = positionNeed;
       candidate.trialChance = clamp(candidate.trialChance + (candidate.positionNeed - 50) * 0.0025, 0.06, 0.72);
       candidate.directOffer = Boolean((candidate.professional || candidate.type === 'professional') &&
         age >= (candidate.country === 'Angleterre' ? 17 : 16) &&
