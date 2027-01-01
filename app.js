@@ -2953,14 +2953,14 @@ function getSeasonComparison(season, previousSeason = null) {
  if (!season) return {available:false,reason:"Aucune saison à comparer."};
  if (!previousSeason) return {available:false,reason:"Cette saison constitue le premier bilan enregistré."};
  const n=value=>Number.isFinite(Number(value))?Number(value):0;
- const ca=n(season.appearances),pa=n(previousSeason.appearances),cm=n(season.totalTeamMatches)||ca,pm=n(previousSeason.totalTeamMatches)||pa;
+ const ca=n(season.appearances),pa=n(previousSeason.appearances),cm=n(season.totalTeamMatches),pm=n(previousSeason.totalTeamMatches);
  const cs=n(season.starts),ps=n(previousSeason.starts),cg=n(season.goals),pg=n(previousSeason.goals),cAs=n(season.assists),pAs=n(previousSeason.assists);
  const rate=(value,matches)=>matches?value/matches:0;
  return {
   available:true,positionChanged:Boolean(season.position&&previousSeason.position&&season.position!==previousSeason.position),
   previousPosition:previousSeason.position||"Poste non renseigné",currentPosition:season.position||"Poste non renseigné",
   appearances:{current:ca,previous:pa,delta:ca-pa},
-  participation:{current:Math.round(rate(ca,cm)*100),previous:Math.round(rate(pa,pm)*100),delta:Math.round((rate(ca,cm)-rate(pa,pm))*100)},
+  participation:{current:cm>0?Math.round(rate(ca,cm)*100):null,previous:pm>0?Math.round(rate(pa,pm)*100):null,delta:cm>0&&pm>0?Math.round((rate(ca,cm)-rate(pa,pm))*100):null},
   starts:{current:cs,previous:ps,delta:cs-ps},
   goals:{current:cg,previous:pg,delta:cg-pg,rate:Math.round(rate(cg,ca)*100)/100,previousRate:Math.round(rate(pg,pa)*100)/100},
   assists:{current:cAs,previous:pAs,delta:cAs-pAs,rate:Math.round(rate(cAs,ca)*100)/100,previousRate:Math.round(rate(pAs,pa)*100)/100},
@@ -2995,7 +2995,7 @@ function renderDevelopmentReport(career, season = null, initial = false) {
       const delta=value=>value>0?"+"+value:String(value);
       return `<div class="season-observations season-comparison"><h4>Comparaison avec la saison précédente</h4>${comparison.available?`
         <p><strong>Temps de jeu :</strong> ${comparison.appearances.current} match(s), contre ${comparison.appearances.previous} (${delta(comparison.appearances.delta)}).</p>
-        <p><strong>Place dans l'équipe :</strong> ${comparison.participation.current}% des matchs, contre ${comparison.participation.previous}% (${delta(comparison.participation.delta)} points).</p>
+        ${comparison.participation.current!==null&&comparison.participation.previous!==null?`<p><strong>Place dans l'équipe :</strong> ${comparison.participation.current}% des matchs, contre ${comparison.participation.previous}% (${delta(comparison.participation.delta)} points).</p>`:`<p><strong>Place dans l'équipe :</strong> comparaison indisponible, le nombre total de matchs n'est pas enregistré pour les deux saisons.</p>`}
         <p><strong>Titularisations :</strong> ${comparison.starts.current}, contre ${comparison.starts.previous} (${delta(comparison.starts.delta)}).</p>
         <p><strong>Production offensive :</strong> ${comparison.goals.current} but(s) et ${comparison.assists.current} passe(s), contre ${comparison.goals.previous} et ${comparison.assists.previous}. Par match joué : ${comparison.goals.rate} but et ${comparison.assists.rate} passe(s), contre ${comparison.goals.previousRate} et ${comparison.assists.previousRate}.</p>
         <p><strong>Évaluation :</strong> ${comparison.rating.current.toFixed(1)}, contre ${comparison.rating.previous.toFixed(1)} (${delta(comparison.rating.delta)}).</p>
