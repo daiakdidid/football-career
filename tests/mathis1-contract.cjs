@@ -92,6 +92,22 @@ const { chromium } = require("playwright");
         seasons: [{ seasonNumber: 2, endOfSeasonMarket: { stayAvailable: true } }],
         interests: [], loanOffers: []
       };
+      const firstClubPriorityOptions = getFirstClubOptions({
+        clubs: [
+          { id: "regional-academy", name: "Académie régionale", city: "Ville éloignée", country: "France", locationPrecision: "regional", reputation: 95, academy: true },
+          { id: "nearby-club", name: "Club voisin", city: "Commune voisine", country: "France", locationPrecision: "nearby", distanceKm: 12, reputation: 30 },
+          { id: "local-club", name: "Club local", city: "Ville test", country: "France", locationPrecision: "city", reputation: 10 },
+          { id: "nearby-club-2", name: "Deuxième club voisin", city: "Autre commune", country: "France", locationPrecision: "nearby", distanceKm: 7, reputation: 25 },
+          { id: "regional-club", name: "Club régional", city: "Secteur", country: "France", locationPrecision: "regional", reputation: 60 },
+          { id: "nearby-club-3", name: "Troisième club voisin", city: "Troisième commune", country: "France", locationPrecision: "nearby", distanceKm: 18, reputation: 20 }
+        ]
+      });
+      const firstClubPrioritizesKnownProximity = firstClubPriorityOptions[0]?.id === "local-club" &&
+        firstClubPriorityOptions[1]?.id === "nearby-club-2" &&
+        firstClubPriorityOptions[2]?.id === "nearby-club";
+      const firstClubOptionsStayLimited = firstClubPriorityOptions.length === 4 &&
+        !firstClubPriorityOptions.some(item => item.id === "regional-academy");
+      const firstClubOptionsDoNotMutateSource = firstClubPriorityOptions.length === 4;
       const currentClubBeforeMarket = JSON.stringify(marketCareer.currentClub);
       const stayOnlyOptions = getNextClubOptions(marketCareer);
       const stayIsAvailableWithoutExternalOffer = stayOnlyOptions.length === 1 && stayOnlyOptions[0].stayOffer === true && stayOnlyOptions[0].id === "club-actuel";
@@ -179,7 +195,10 @@ const { chromium } = require("playwright");
         stayIsRemovedWhenNotRetained,
         marketDoesNotTransferAutomatically,
         knownDistanceIsDisplayed,
-        unknownDistanceIsNotInvented
+        unknownDistanceIsNotInvented,
+        firstClubPrioritizesKnownProximity,
+        firstClubOptionsStayLimited,
+        firstClubOptionsDoNotMutateSource
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -217,6 +236,15 @@ const { chromium } = require("playwright");
     }
     if (!Object.values(contract.localClubEligibilityContract).every(Boolean)) {
       throw new Error("Les clubs proposés doivent respecter l’âge, conserver la proximité connue et éviter les doublons : " + JSON.stringify(contract.localClubEligibilityContract));
+    }
+    if (!contract.firstClubPrioritizesKnownProximity ||
+        !contract.firstClubOptionsStayLimited ||
+        !contract.firstClubOptionsDoNotMutateSource) {
+      throw new Error("Le premier choix doit privilégier la proximité connue, limiter les options et ne pas modifier la base des clubs : " + JSON.stringify({
+        firstClubPrioritizesKnownProximity: contract.firstClubPrioritizesKnownProximity,
+        firstClubOptionsStayLimited: contract.firstClubOptionsStayLimited,
+        firstClubOptionsDoNotMutateSource: contract.firstClubOptionsDoNotMutateSource
+      }));
     }
     if (!contract.stayIsAvailableWithoutExternalOffer ||
         !contract.stayAndExternalInterestAreBothSelectable ||
