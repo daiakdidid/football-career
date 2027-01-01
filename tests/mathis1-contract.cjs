@@ -92,7 +92,7 @@ const { chromium } = require("playwright");
         seasons: [{ seasonNumber: 2, endOfSeasonMarket: { stayAvailable: true } }],
         interests: [], loanOffers: []
       };
-      const firstClubPriorityOptions = getFirstClubOptions({
+      const firstClubPriorityCareer = {
         clubs: [
           { id: "regional-academy", name: "Académie régionale", city: "Ville éloignée", country: "France", locationPrecision: "regional", reputation: 95, academy: true },
           { id: "nearby-club", name: "Club voisin", city: "Commune voisine", country: "France", locationPrecision: "nearby", distanceKm: 12, reputation: 30 },
@@ -101,13 +101,16 @@ const { chromium } = require("playwright");
           { id: "regional-club", name: "Club régional", city: "Secteur", country: "France", locationPrecision: "regional", reputation: 60 },
           { id: "nearby-club-3", name: "Troisième club voisin", city: "Troisième commune", country: "France", locationPrecision: "nearby", distanceKm: 18, reputation: 20 }
         ]
-      });
+      };
+      const firstClubSourceOrderBefore = firstClubPriorityCareer.clubs.map(item => item.id).join(",");
+      const firstClubPriorityOptions = getFirstClubOptions(firstClubPriorityCareer);
+      const firstClubSourceOrderAfter = firstClubPriorityCareer.clubs.map(item => item.id).join(",");
       const firstClubPrioritizesKnownProximity = firstClubPriorityOptions[0]?.id === "local-club" &&
         firstClubPriorityOptions[1]?.id === "nearby-club-2" &&
         firstClubPriorityOptions[2]?.id === "nearby-club";
       const firstClubOptionsStayLimited = firstClubPriorityOptions.length === 4 &&
         !firstClubPriorityOptions.some(item => item.id === "regional-academy");
-      const firstClubOptionsDoNotMutateSource = firstClubPriorityOptions.length === 4;
+      const firstClubOptionsDoNotMutateSource = firstClubSourceOrderBefore === firstClubSourceOrderAfter;
       const currentClubBeforeMarket = JSON.stringify(marketCareer.currentClub);
       const stayOnlyOptions = getNextClubOptions(marketCareer);
       const stayIsAvailableWithoutExternalOffer = stayOnlyOptions.length === 1 && stayOnlyOptions[0].stayOffer === true && stayOnlyOptions[0].id === "club-actuel";
