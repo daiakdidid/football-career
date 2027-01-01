@@ -61,6 +61,13 @@ const { chromium } = require("playwright");
         currentClub: { name: "Club test" },
         rivals: []
       };
+      const noMatchLearning = getMatchExperienceLearning({ player: { position: "Milieu" } }, 0, 0, 20, 70, 12);
+      const youthMatchLearning = getMatchExperienceLearning({ player: { position: "Milieu" } }, 18, 14, 20, 70, 12);
+      const seniorMatchLearning = getMatchExperienceLearning({ player: { position: "Milieu" } }, 18, 14, 20, 70, 25);
+      const noEarlyDecline = Object.keys(calculateAgeRelatedDecline({ age: 29, position: "Milieu", appearances: 30, totalMatches: 30 })).length === 0;
+      const midfielderDeclineStartsAt30 = Object.keys(calculateAgeRelatedDecline({ age: 30, position: "Milieu", appearances: 30, totalMatches: 30 })).length > 0;
+      const goalkeeperDeclineWaitsUntil34 = Object.keys(calculateAgeRelatedDecline({ age: 33, position: "Gardien", appearances: 30, totalMatches: 30 })).length === 0 && Object.keys(calculateAgeRelatedDecline({ age: 34, position: "Gardien", appearances: 30, totalMatches: 30 })).length > 0;
+      const noExposureNoDecline = Object.keys(calculateAgeRelatedDecline({ age: 36, position: "Milieu", appearances: 0, totalMatches: 30 })).length === 0;
       const legacySave = {
         id: "legacy-mathis1-fixture", age: 11, year: 2033, startYear: 2027,
         seasonNumber: 7, status: "saison-terminee", talent: 48,
@@ -123,7 +130,12 @@ const { chromium } = require("playwright");
         rivalPotentialsPersisted: youngTrajectory.rivals.every(rival => typeof rival.potential === "number"),
         migrationPreservesChosenClub,
         migrationPreservesCareerRecord,
-        migrationDoesNotInventProfessionalStatus
+        migrationDoesNotInventProfessionalStatus,
+        noMatchLearningIsZero: Object.keys(noMatchLearning).length === 0,
+        youthLearnsMoreThanOlderPlayer: youthMatchLearning.vision > seniorMatchLearning.vision,
+        midfielderDeclineStartsAt30,
+        goalkeeperDeclineWaitsUntil34,
+        noExposureNoDecline
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -164,6 +176,16 @@ const { chromium } = require("playwright");
         migrationPreservesChosenClub: contract.migrationPreservesChosenClub,
         migrationPreservesCareerRecord: contract.migrationPreservesCareerRecord,
         migrationDoesNotInventProfessionalStatus: contract.migrationDoesNotInventProfessionalStatus
+      }));
+    }
+    if (!contract.noMatchLearningIsZero || !contract.youthLearnsMoreThanOlderPlayer ||
+        !contract.midfielderDeclineStartsAt30 || !contract.goalkeeperDeclineWaitsUntil34 || !contract.noExposureNoDecline) {
+      throw new Error("L'expérience de match et le déclin lié à l'âge doivent respecter l'exposition et les seuils par poste : " + JSON.stringify({
+        noMatchLearningIsZero: contract.noMatchLearningIsZero,
+        youthLearnsMoreThanOlderPlayer: contract.youthLearnsMoreThanOlderPlayer,
+        midfielderDeclineStartsAt30: contract.midfielderDeclineStartsAt30,
+        goalkeeperDeclineWaitsUntil34: contract.goalkeeperDeclineWaitsUntil34,
+        noExposureNoDecline: contract.noExposureNoDecline
       }));
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript : " + pageErrors.join(" | "));
