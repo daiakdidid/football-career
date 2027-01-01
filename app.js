@@ -695,21 +695,26 @@ function getCityClubHubName(city) {
   // alphabétique parmi les villes-relais : cela évite qu'une petite commune
   // soit rattachée à un club éloigné simplement parce que sa ville commence
   // plus tôt dans l'alphabet.
-  const countryGroups = groups[city.country] || {};
-  const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
-  if (hubName) return hubName;
+  // Les correspondances larges historiques ne sont conservées que pour
+  // la France, où elles servent de dernier recours avec les bassins régionaux.
+  // Pour les quatre autres pays, un relais n'est valide que si une fiche de
+  // club existe dans exactement la même zone administrative connue.
+  if (city.country === "France") {
+    const countryGroups = groups.France || {};
+    const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
+    if (hubName) return hubName;
+  }
 
-  // Si aucune zone n'est cartographiée, on conserve un relais documenté
-  // dans le même département, comté, province ou Land.
   if (sameAreaAnchors.length) {
     sameAreaAnchors.sort((a, b) => a.city.localeCompare(b.city));
     return sameAreaAnchors[0].city;
   }
-  return city.country === "France" ? "Paris" :
-    city.country === "Angleterre" ? "Birmingham" :
-    city.country === "Espagne" ? "Madrid" :
-    city.country === "Italie" ? "Milan" : "Frankfurt";
+
+  // Aucun relais national générique : mieux vaut signaler l'absence de bassin
+  // vérifié que présenter un club distant comme régional.
+  return city.country === "France" ? "Paris" : null;
 }
+window.getCityClubHubName = getCityClubHubName;
 
 function getFrenchAmateurRegion(region) {
   const regions = {
