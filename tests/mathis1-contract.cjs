@@ -266,6 +266,14 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
       const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
       const attackerPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Attaquant",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
       const trainingRespectsPosition = goalkeeperPressureChoice.skills.reflexes > 0 && attackerPressureChoice.skills.finishing > 0;
+       const seasonDevelopmentFixture = {
+ decisions:['Ancien choix 1','Ancien choix 2'],
+ decisionChoices:[{index:1,title:'Travail tactique'},{index:0,title:'Conduite de balle'}],
+ trainingSkillGains:['+0.2 dribble'],experienceLearning:['+0.1 vision du jeu'],skillGains:['+0.2 dribble','+0.1 vision du jeu']
+};
+const seasonDevelopmentSummary = getSeasonDevelopmentSummary(seasonDevelopmentFixture);
+const seasonReportSeparatesTrainingAndMatchLearning = seasonDevelopmentSummary.decisions.length===2 && seasonDevelopmentSummary.decisions[0].title==='Conduite de balle' && seasonDevelopmentSummary.trainingGains.length===1 && seasonDevelopmentSummary.matchExperience.length===1 && seasonDevelopmentSummary.totalGains.length===2;
+const legacySeasonReportRemainsSafe = getSeasonDevelopmentSummary({decisions:['Ancien choix']}).trainingGains.length===0 && getSeasonDevelopmentSummary({decisions:['Ancien choix']}).decisions.length===0;
       const careerChaptersProgressWithAge = [6,10,14,17,22,27,32,36].map(age =>
         getCareerChapter({age}).title);
       const careerChaptersAreAgeSpecific = new Set(careerChaptersProgressWithAge).size === careerChaptersProgressWithAge.length;
