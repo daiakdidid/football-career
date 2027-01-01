@@ -3073,6 +3073,8 @@ function getNonRepeatingTrainingChoices(career, choiceGroups = [], supplements =
  const weights=getPositionAttributeWeights(career?.player?.position||'Milieu')||{},attributes=career?.player?.attributes||{};
  const score=choice=>{const skills=Object.keys(choice.skills||{});const need=skills.reduce((sum,key)=>sum+Number(weights[key]||0)*Math.max(0,75-Number(attributes[key]||25)),0);const rotation=((season*17+[...choice.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%23)/100;return need+Math.min(.12,skills.length*.025)+rotation;};
  const selected=[],remaining=pool.slice();
+ const seasonalAnchor=choiceGroups?.[season-1]?.[season===1?1:0];
+ if(seasonalAnchor&&!recentIds.has(seasonalAnchor.id)){const anchorIndex=remaining.findIndex(item=>item.id===seasonalAnchor.id);if(anchorIndex>=0)selected.push(remaining.splice(anchorIndex,1)[0]);}
  while(selected.length<4&&remaining.length){const ranked=remaining.map(choice=>({choice,score:score(choice)})).sort((a,b)=>b.score-a.score);const next=ranked.find(item=>selected.every(existing=>Object.keys(item.choice.skills||{}).filter(key=>Object.prototype.hasOwnProperty.call(existing.skills||{},key)).length<2))||ranked[0];selected.push(next.choice);remaining.splice(remaining.findIndex(item=>item.id===next.choice.id),1);}
  return selected;
 }
