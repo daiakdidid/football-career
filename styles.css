@@ -1440,3 +1440,8 @@ textarea {
 .development-objective-summary { margin: 12px 0; }
 .development-objective-summary p { margin: 7px 0 4px; font-weight: 700; }
 .development-objective-summary small { color: #647067; line-height: 1.45; }
+
+.first-club-context {
+  display: block; margin: 7px 2px 2px; color: #647067;
+  font-size: 12px; line-height: 1.45; font-weight: 450;
+}
