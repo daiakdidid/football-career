@@ -540,6 +540,7 @@ function getAmateurClubPool(location) {
 }
 
 function getStartClubOptions(location, age) {
+  if (location?.unverifiedLocation) return [];
   // Un lieu international absent du répertoire ne peut hériter d'un bassin
   // national ou d'un relais arbitraire via la logique de repli.
   if (location?.country && location.country !== "France") {
@@ -836,9 +837,12 @@ function cityToLocation(city) {
   // documenté dans le même secteur géographique. Le jeu ne fabrique ni club,
   // ni adresse, ni distance : la ville de référence reste distincte du joueur.
   const hubName = getCityClubHubName(city);
-  const hub = locations.find(location => location.country === city.country && location.city === hubName)
-    || starterLocationOverrides[city.country]?.[hubName];
+  const hub = hubName
+    ? (locations.find(location => location.country === city.country && location.city === hubName)
+      || starterLocationOverrides[city.country]?.[hubName])
+    : null;
   const amateurRegion = city.country === "France" ? getFrenchAmateurRegion(city.region) : null;
+  const unverifiedInternationalLocation = city.country !== "France" && !hubName;
   const regionalClubs = amateurRegion ? gameData.amateurClubs?.France?.regions?.[amateurRegion] : null;
   return {
     city: city.city,
@@ -851,7 +855,8 @@ function cityToLocation(city) {
     clubsPrecision: "regional",
     amateurRegion,
     referenceCity: hub?.city || null,
-    regionalClubPool: Boolean(regionalClubs?.length)
+    regionalClubPool: Boolean(regionalClubs?.length),
+    unverifiedLocation: unverifiedInternationalLocation
   };
 }
 
