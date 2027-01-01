@@ -273,7 +273,8 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
 };
 const seasonDevelopmentSummary = getSeasonDevelopmentSummary(seasonDevelopmentFixture);
 const seasonReportSeparatesTrainingAndMatchLearning = seasonDevelopmentSummary.decisions.length===2 && seasonDevelopmentSummary.decisions[0].title==='Conduite de balle' && seasonDevelopmentSummary.trainingGains.length===1 && seasonDevelopmentSummary.matchExperience.length===1 && seasonDevelopmentSummary.totalGains.length===2;
-const legacySeasonReportRemainsSafe = getSeasonDevelopmentSummary({decisions:['Ancien choix']}).trainingGains.length===0 && getSeasonDevelopmentSummary({decisions:['Ancien choix']}).decisions.length===0;
+const legacySeasonFixture = getSeasonDevelopmentSummary({decisions:['Ancien choix 1','Ancien choix 2'],skillGains:['+0.1 contrôle']});
+const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 && legacySeasonFixture.decisions[0].title==='Ancien choix 1' && legacySeasonFixture.trainingGains.length===0 && legacySeasonFixture.totalGains.length===1;
       const careerChaptersProgressWithAge = [6,10,14,17,22,27,32,36].map(age =>
         getCareerChapter({age}).title);
       const careerChaptersAreAgeSpecific = new Set(careerChaptersProgressWithAge).size === careerChaptersProgressWithAge.length;
