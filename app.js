@@ -1562,7 +1562,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
               ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
-                  <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
+                  <div class="club-meta">${escapeHtml(getClubMarketLocationLabel(club))} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
                   ${career.age >= 16 ? `<div class="club-competition-meta">${escapeHtml(getClubCompetitionDisplay(club, career.age))}</div>` : ""}
                 </span>
                 <span class="level">${escapeHtml(getClubOpportunityLabel(club))}</span>`}
@@ -1784,6 +1784,17 @@ function getClubOpportunityLabel(club) {
 }
 window.getClubOpportunityLabel = getClubOpportunityLabel;
 
+function getClubMarketLocationLabel(club) {
+  const city = String(club?.city || "").trim();
+  const distance = club?.distanceKm;
+  if (distance !== null && distance !== undefined && distance !== "" && Number.isFinite(Number(distance))) {
+    return (city ? city + " · " : "") + Math.round(Number(distance)) + " km";
+  }
+  if (club?.locationPrecision === "regional") return city ? city + " · secteur régional" : "Secteur régional";
+  return city || club?.country || "Localisation non précisée";
+}
+window.getClubMarketLocationLabel = getClubMarketLocationLabel;
+
 function getNextClubOptions(career) {
   const options = [];
   const location = career.location || locations.find(item => item.city === career.currentClub?.city) || locations[0];
@@ -1815,6 +1826,9 @@ function getNextClubOptions(career) {
   // un changement de club doit partir d'un contact réel ou d'une démarche explicite.
   return options;
 }
+window.getNextClubOptions = getNextClubOptions;
+
+
 
 const ENGLISH_PYRAMID_CLUB_CITIES = {
   "Chester":"Chester","Hereford":"Hereford","Truro City":"Truro","Oxford City":"Oxford",
