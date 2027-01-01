@@ -194,10 +194,19 @@ const { chromium } = require("playwright");
           rivalSeed(3, 62, 86, .7), rivalSeed(4, 60, 84, .6), rivalSeed(5, 58, 82, .8)
         ]
       };
+      const fiveCountryFootballSystems = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"].every(country =>
+        getCareerFootballCountry({ footballCountry: country, location: { country: "France" } }) === country);
+      const birthplaceCountryOverridesCurrentFallback = getCareerFootballCountry({
+        player: { birthCountry: "Italie" }, location: { country: "France" }
+      }) === "Italie";
+      const legacyCareerUsesKnownLocationCountry = getCareerFootballCountry({ location: { country: "Espagne" } }) === "Espagne";
       const olderBefore = olderTrajectory.rivals.map(rival => rival.level);
       const olderAfter = simulateCareerRivals(olderTrajectory, { age: 32, totalTeamMatches: 20 }, () => .5);
       return {
         cases,
+        fiveCountryFootballSystems,
+        birthplaceCountryOverridesCurrentFallback,
+        legacyCareerUsesKnownLocationCountry,
         injuryRiskNoMatches: calculateSeasonInjuryRisk({ age: 12, appearances: 0, totalMatches: 20 }),
         ageFactors: [5, 8, 10, 13, 16, 18].map(age => [age, getAcademyRecruitmentAgeFactor(age)]),
         recruitmentStages,
@@ -249,6 +258,9 @@ const { chromium } = require("playwright");
       item.duplicateIds || item.emptyChoices
     );
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
+    if (!contract.fiveCountryFootballSystems || !contract.birthplaceCountryOverridesCurrentFallback || !contract.legacyCareerUsesKnownLocationCountry) {
+      throw new Error("Le modèle Mathis1 doit identifier correctement le pays footballistique parmi les cinq pays et préserver la compatibilité des anciennes sauvegardes.");
+    }
     if (contract.injuryRiskNoMatches !== 0) throw new Error("Une saison sans match ne doit pas générer de risque d'exposition aux blessures.");
     if (contract.ageFactors.some(([age, factor]) => age < 8 && factor !== 0)) {
       throw new Error("Un suivi de centre ne peut pas être déclenché avant l'âge prévu par le modèle.");
