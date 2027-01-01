@@ -304,6 +304,8 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
         marketApproachCannotBeRepeated,
         adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct,
+        trainingRotationAvoidsRecentChoice,
+        trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects,
         trainingRespectsPosition,
         careerChaptersAreAgeSpecific
@@ -318,12 +320,16 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
     if (!contract.adaptiveTrainingHasFourDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
+        !contract.trainingRotationAvoidsRecentChoice ||
+        !contract.trainingRotationOffersVariedSkills ||
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
         !contract.trainingRespectsPosition ||
         !contract.careerChaptersAreAgeSpecific) {
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
+        trainingRotationAvoidsRecentChoice: contract.trainingRotationAvoidsRecentChoice,
+        trainingRotationOffersVariedSkills: contract.trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects: contract.developmentObjectivesHaveDistinctTrainingEffects,
         trainingRespectsPosition: contract.trainingRespectsPosition,
         careerChaptersAreAgeSpecific: contract.careerChaptersAreAgeSpecific
