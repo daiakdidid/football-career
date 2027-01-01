@@ -3068,7 +3068,8 @@ window.getAdaptiveTrainingChoices = getAdaptiveTrainingChoices;
 function getNonRepeatingTrainingChoices(career, choiceGroups = [], supplements = []) {
  const season=Math.max(1,Number(career?.seasonNumber||1));
  const recentIds=new Set((career?.decisions||[]).filter(item=>item.index===0&&season-Number(item.seasonNumber||0)<=4).map(item=>item.choiceId).filter(Boolean));
- const pool=[...(choiceGroups||[]).flat(),...(supplements||[])].filter(choice=>choice?.id&&!recentIds.has(choice.id)).map(choice=>({...choice,skills:{...(choice.skills||{})},impact:{...(choice.impact||{})}}));
+ const seenIds=new Set();
+ const pool=[...(choiceGroups||[]).flat(),...(supplements||[])].filter(choice=>{if(!choice?.id||recentIds.has(choice.id)||seenIds.has(choice.id))return false;seenIds.add(choice.id);return true;}).map(choice=>({...choice,skills:{...(choice.skills||{})},impact:{...(choice.impact||{})}}));
  const weights=getPositionAttributeWeights(career?.player?.position||'Milieu')||{},attributes=career?.player?.attributes||{};
  const score=choice=>{const skills=Object.keys(choice.skills||{});const need=skills.reduce((sum,key)=>sum+Number(weights[key]||0)*Math.max(0,75-Number(attributes[key]||25)),0);const rotation=((season*17+[...choice.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%23)/100;return need+Math.min(.12,skills.length*.025)+rotation;};
  const selected=[],remaining=pool.slice();
@@ -3259,8 +3260,8 @@ function getSeasonDecisionSet(career) {
   const firstDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 0
   );
-  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 4) {
-    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 4 };
+  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 5) {
+    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 5 };
     saveState();
   }
   const secondDecisionAlreadyMade = career.decisions.some(item =>
