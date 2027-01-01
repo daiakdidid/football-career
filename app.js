@@ -59,6 +59,20 @@ function recordRecruitmentHistory(career, club, result, details = {}) {
     age: Number(career.age || 0),
     result,
     recruitmentType: club.recruitmentType || (club.academy ? "training-center" : "club"),
+    stage: details.stage || ({
+      observed: "observation",
+      interested: "follow-up",
+      invited: "trial-invitation",
+      offered: "offer",
+      refused: "trial-failed",
+      encouraging: "trial-no-vacancy",
+      declined: "offer-declined",
+      "declined-direct-offer": "offer-declined",
+      accepted: "signed",
+      "accepted-direct-offer": "signed"
+    }[result] || "contact"),
+    outcome: details.outcome || result,
+    offerType: details.offerType || club.acceptedOfferType || (club.directOffer ? "direct-offer" : null),
     scoutingScore: Number(details.scoutingScore ?? club.scoutingScore ?? 0) || null,
     reason: details.reason || null,
     recordedAt: new Date().toISOString()
@@ -98,6 +112,7 @@ function ensureCareerShape(career) {
   career.player.attributes ||= buildInitialAttributes(career);
   career.interests ||= [];
   career.recruitmentHistory ||= [];
+  career.scoutingObservations ||= [];
   career.loanOffers ||= [];
   career.loan ||= null;
   career.contract ||= null;
@@ -1587,12 +1602,14 @@ function clubSelectionScreen(careerId, firstClub = false) {
         if (!directAccept) {
           career.interests = career.interests.filter(item => item.id !== club.id);
           career.lastTrialOutcome = { club: club.name, result: "declined-direct-offer", age: career.age };
+          recordRecruitmentHistory(career, club, "declined-direct-offer", { stage: "offer-declined", reason: "Offre directe refusée par le joueur" });
           saveState();
           showToast("Tu déclines l’offre. Tu peux étudier les autres possibilités.");
           return clubSelectionScreen(careerId, false);
         }
         club.acceptedOfferType = "recrutement direct";
         career.lastTrialOutcome = { club: club.name, result: "accepted-direct-offer", age: career.age };
+        recordRecruitmentHistory(career, club, "accepted-direct-offer", { stage: "signed", offerType: "recrutement direct", reason: "Offre directe acceptée par le joueur" });
       } else if (club.contact) {
         const isTrainingCenterTrial = club.recruitmentType === "training-center" || club.academy || club.trainingCenterAccredited;
         if (isTrainingCenterTrial) {
@@ -1602,7 +1619,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
           if (!attendTrial) {
             career.interests = career.interests.filter(item => item.id !== club.id);
             career.lastTrialOutcome = { club: club.name, result: "declined", age: career.age };
-            if (isTrainingCenterTrial) recordRecruitmentHistory(career, club, "declined", { scoutingScore: club.scoutingScore, reason: "Invitation refusée par le joueur" });
+            recordRecruitmentHistory(career, club, "declined", { scoutingScore: club.scoutingScore, stage: "invitation-declined", reason: "Invitation à l'essai refusée par le joueur" });
             career.updatedAt = new Date().toISOString();
             saveState();
             showToast("Tu déclines l'essai. Tu restes dans ton club actuel.");
@@ -1625,7 +1642,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         if (Math.random() >= trialChance) {
           career.interests = [];
           career.lastTrialOutcome = { club: club.name, result: "refused", age: career.age };
-          if (isTrainingCenterTrial) recordRecruitmentHistory(career, club, "refused", { scoutingScore: club.scoutingScore, reason: "Essai non concluant" });
+          recordRecruitmentHistory(career, club, "refused", { scoutingScore: club.scoutingScore, stage: "trial-failed", reason: "Essai non concluant" });
           career.updatedAt = new Date().toISOString();
           saveState();
           showToast("L'essai n'a pas convaincu le staff. Tu restes dans ton club.");
@@ -1640,7 +1657,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         if (Math.random() > squadNeed) {
           career.interests = [];
           career.lastTrialOutcome = { club: club.name, result: "encouraging", age: career.age };
-          if (isTrainingCenterTrial) recordRecruitmentHistory(career, club, "encouraging", { scoutingScore: club.scoutingScore, reason: "Essai encourageant, sans place disponible" });
+          recordRecruitmentHistory(career, club, "encouraging", { scoutingScore: club.scoutingScore, stage: "trial-no-vacancy", reason: "Essai encourageant, mais aucune place disponible" });
           career.updatedAt = new Date().toISOString();
           saveState();
           showToast("Essai encourageant, mais le club ne propose pas de place cette saison.");
@@ -1662,6 +1679,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         if (!accepts) {
           career.interests = [];
           career.lastTrialOutcome = { club: club.name, result: "declined", age: career.age };
+          recordRecruitmentHistory(career, club, "declined", { stage: "offer-declined", offerType, reason: "Proposition après essai refusée par le joueur" });
           career.updatedAt = new Date().toISOString();
           saveState();
           showToast("Tu déclines la proposition et restes dans ton club actuel.");
@@ -1681,7 +1699,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
           career.freeAgent = false;
         }
         career.lastTrialOutcome = { club: club.name, result: "accepted", age: career.age, role: proposedRole };
-        if (isTrainingCenterTrial) recordRecruitmentHistory(career, club, "accepted", { scoutingScore: club.scoutingScore, reason: proposedRole });
+        recordRecruitmentHistory(career, club, "accepted", { scoutingScore: club.scoutingScore, stage: "signed", offerType, reason: proposedRole });
       }
       if (career.currentClub && career.currentClub.id !== club.id) {
         career.clubHistory.push({ age: career.age, year: career.year, club: career.currentClub.name, nextClub: club.name });
@@ -3488,11 +3506,30 @@ function renderCoachFeedbackPanel(feedback) {
 window.renderCoachFeedbackPanel = renderCoachFeedbackPanel;
 
 function renderRecruitmentHistory(career) {
-  const entries = (career.recruitmentHistory || []).slice(-3).reverse();
-  if (!entries.length) return "";
-  const labels = { invited: "Invitation reçue", declined: "Invitation refusée", refused: "Essai non concluant", encouraging: "Essai encourageant", accepted: "Place acceptée" };
+  const entries = (career.recruitmentHistory || []).map(entry => ({
+    ...entry,
+    displayLabel: ({
+      invited: "Invitation à un essai",
+      offered: "Offre reçue",
+      declined: "Proposition refusée",
+      "declined-direct-offer": "Offre directe refusée",
+      refused: "Essai non concluant",
+      encouraging: "Essai concluant, aucune place disponible",
+      accepted: "Proposition acceptée",
+      "accepted-direct-offer": "Offre directe acceptée"
+    }[entry.result] || entry.stage || entry.result)
+  }));
+  const observations = (career.scoutingObservations || []).map(entry => ({
+    ...entry,
+    clubName: "Observateur non identifié",
+    displayLabel: "Observation sans invitation"
+  }));
+  const recent = [...entries, ...observations]
+    .sort((a,b) => String(b.recordedAt || "").localeCompare(String(a.recordedAt || "")))
+    .slice(0,5);
+  if (!recent.length) return "";
   return '<section class="event-card recruitment-history"><h3>Historique des détections</h3>' +
-    entries.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(labels[entry.result] || entry.result) +
+    recent.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(entry.displayLabel) +
       ' <small>À ' + Number(entry.age || 0) + ' ans' + (entry.reason ? ' · ' + escapeHtml(entry.reason) : '') + '</small></p>').join('') +
     '</section>';
 }
@@ -4150,6 +4187,19 @@ function simulateSeasonScreen(careerId) {
   const previousSeasonForEvent = career.seasons[career.seasons.length - 1] || null;
   const storyEvent = getCareerStoryEvent(career, previousSeasonForEvent);
   if (storyEvent) {
+    if (storyEvent.id === "scout-observation") {
+      career.scoutingObservations ||= [];
+      career.scoutingObservations.push({
+        age,
+        seasonNumber: career.seasonNumber,
+        clubName: career.currentClub?.name || "Club actuel",
+        stage: "observation",
+        outcome: "observed",
+        reason: "Un observateur suit les performances sans invitation ni promesse de recrutement.",
+        recordedAt: new Date().toISOString()
+      });
+      if (career.scoutingObservations.length > 40) career.scoutingObservations.shift();
+    }
     Object.entries(storyEvent.impact || {}).forEach(([key, value]) => {
       career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
     });
@@ -4575,7 +4625,11 @@ function simulateSeasonScreen(careerId) {
     }
     if (requestedCandidate) {
       career.interests.push(requestedCandidate);
-      if (requestedCandidate.recruitmentType === "training-center") recordRecruitmentHistory(career, requestedCandidate, "invited", { scoutingScore: requestedCandidate.scoutingScore });
+      recordRecruitmentHistory(career, requestedCandidate, requestedCandidate.directOffer ? "offered" : "invited", {
+        scoutingScore: requestedCandidate.scoutingScore,
+        stage: requestedCandidate.directOffer ? "offer" : "trial-invitation",
+        reason: requestedCandidate.directOffer ? "Proposition directe générée après évaluation" : "Invitation à un essai après évaluation"
+      });
       career.lastAcademyContactAge = age;
       eventParts.push(`${requestedCandidate.name} te propose un essai. Tu restes libre de l'accepter ou de le refuser.`);
     } else if (!career.pendingRecruitmentRequest && localCandidates.length) {
@@ -4596,7 +4650,7 @@ function simulateSeasonScreen(careerId) {
       if (academyCandidate && Math.random() < academyContactChance) {
         career.lastAcademyContactAge = age;
         career.interests.push(academyCandidate);
-        recordRecruitmentHistory(career, academyCandidate, "invited", { scoutingScore: academyCandidate.scoutingScore });
+        recordRecruitmentHistory(career, academyCandidate, "invited", { scoutingScore: academyCandidate.scoutingScore, stage: "trial-invitation", reason: "Invitation à un essai en centre de formation" });
         eventParts.push(`${academyCandidate.name} a observé tes performances et t'invite à un essai dans son centre de formation. Tu peux accepter ou refuser cette invitation.`);
       } else {
         const candidate = chooseRecruitmentCandidate(career, localCandidates.filter(club => !club.academy), rating);
@@ -4618,6 +4672,10 @@ function simulateSeasonScreen(careerId) {
           if (Math.random() < contactChance) {
             career.lastAcademyContactAge = age;
             career.interests.push(candidate);
+            recordRecruitmentHistory(career, candidate, candidate.directOffer ? "offered" : "invited", {
+              stage: candidate.directOffer ? "offer" : "trial-invitation",
+              reason: candidate.directOffer ? "Proposition directe après observation" : "Invitation à un essai après observation"
+            });
             eventParts.push(candidate.internationalInterest
               ? `${candidate.name} (${candidate.country}) s'intéresse à toi après tes performances. Le club te propose ${candidate.directOffer ? "un recrutement" : "un essai"}.`
               : age >= 18
@@ -4697,6 +4755,7 @@ function simulateSeasonScreen(careerId) {
         reputation: 90, contact: true, contactAge: age
       });
       career.interests.push(offer);
+      recordRecruitmentHistory(career, offer, "offered", { stage: "offer", offerType: "premier contrat professionnel", reason: "Proposition professionnelle après évaluation" });
       eventParts.push(`${recruiter.name} souhaite te proposer une opportunité professionnelle. Tu dois encore choisir de l'accepter.`);
     }
   }
@@ -4721,6 +4780,7 @@ function simulateSeasonScreen(careerId) {
         internationalInterest: true
       });
       career.interests.push(offer);
+      recordRecruitmentHistory(career, offer, "invited", { stage: "trial-invitation", reason: "Invitation internationale après une saison remarquée" });
       eventParts.push(offer.name + " (" + destination.country + ") t'invite à un essai après une saison remarquée.");
     }
   }
