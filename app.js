@@ -2860,6 +2860,30 @@ function getCareerEnvironment(career) {
   };
 }
 
+function getCareerChapter(career) {
+  const age = Number(career?.age || 5);
+  if (age <= 7) return {title:"Découvrir le football",stage:"Les premiers gestes",text:"Le ballon, les copains, les repères et le plaisir de jouer passent avant les statistiques. Les progrès sont irréguliers et c'est normal."};
+  if (age <= 11) return {title:"Construire les bases",stage:"Apprentissage",text:"Tu développes tes gestes, ta coordination et ta compréhension du jeu. Les éducateurs observent surtout ton assiduité, ton écoute et ta capacité à apprendre."};
+  if (age <= 15) return {title:"Trouver ton identité de joueur",stage:"Structuration",text:"Les différences de niveau deviennent plus visibles. Tu dois consolider tes points forts, corriger tes lacunes et apprendre à répondre à une concurrence plus précise."};
+  if (age <= 18) return {title:"Franchir le cap vers le football adulte",stage:"Transition",text:"Le rythme, l'intensité et les exigences tactiques augmentent. Une place dans un groupe ne garantit ni du temps de jeu ni un avenir professionnel."};
+  if (age <= 23) return {title:"Gagner ta place chez les seniors",stage:"Installation",text:"La carrière se joue désormais sur les performances répétées, la disponibilité, le niveau de compétition et les opportunités réellement accessibles."};
+  if (age <= 29) return {title:"Confirmer et durer",stage:"Maturité",text:"Tu dois maintenir ton niveau, t'adapter aux adversaires et faire des choix cohérents pour conserver un rôle utile dans ton équipe."};
+  if (age <= 34) return {title:"Préserver ton niveau",stage:"Expérience",text:"La récupération, la gestion de la charge et l'expérience prennent davantage de poids. Chaque saison demande d'adapter ton jeu."};
+  return {title:"Prolonger ta carrière",stage:"Derniers chapitres",text:"Le temps de jeu et le niveau peuvent évoluer. Ton expérience, ta condition physique et les besoins des clubs déterminent la suite."};
+}
+function renderCareerChapter(career, season = null) {
+  const age = Number(season?.age ?? career?.age ?? 5);
+  const chapter = getCareerChapter({ ...career, age });
+  const seasonNumber = Number(season?.seasonNumber ?? career?.seasonNumber ?? 1);
+  return `<section class="event-card career-chapter">
+    <div class="consequence-section-heading"><h3>${escapeHtml(chapter.title)}</h3><span>${escapeHtml(chapter.stage)}</span></div>
+    <p>${escapeHtml(chapter.text)}</p>
+    <small>Chapitre ${seasonNumber} · ${age} ans · ${escapeHtml(career.currentClub?.name || "Club non renseigné")}</small>
+  </section>`;
+}
+window.getCareerChapter = getCareerChapter;
+window.renderCareerChapter = renderCareerChapter;
+
 function renderCareerAtmosphere(career, compact = false) {
   const environment = getCareerEnvironment(career);
   return `<section class="career-atmosphere${compact ? " is-compact" : ""}">
@@ -2909,6 +2933,7 @@ function renderDevelopmentReport(career, season = null, initial = false) {
       ${scores.map(item=>`<div class="development-rating-row"><span>${item.label}</span><strong>${item.score}/20</strong></div>`).join("")}
     </div>
     <p class="development-profile"><strong>Ton profil :</strong> ${profile} ${best ? `Ton point fort actuel est ${best.label.toLowerCase()} ; ` : ""}${weak ? `tu peux notamment progresser en ${weak.label.toLowerCase()}.` : ""}</p>
+    ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}
     ${season ? `<div class="season-observations"><h4>Bilan sportif</h4><ul>
       <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
       <li>Progression : ${season.rating >= 60 ? "des progrès visibles, à confirmer dans la durée." : season.rating >= 40 ? "une progression mesurée, avec des étapes encore à franchir." : "une saison difficile qui demande du travail et de la patience."}</li>
@@ -2930,6 +2955,7 @@ function firstSeasonIntroScreen(careerId) {
       <h2 class="section-title">${escapeHtml(career.currentClub.name)}</h2>
       <p class="subtitle">${escapeHtml(career.currentClub.city)} · ${escapeHtml(career.currentClub.level)}</p>
       ${career.age >= 16 ? `<p class="club-competition-meta">Niveau du club : ${escapeHtml(getSeniorCompetitionLabel(career.currentClub))} · Catégorie du joueur : ${escapeHtml(getClubCompetitionDisplay(career.currentClub, career.age).split("Ta catégorie : ")[1] || "Seniors")}</p>` : ""}
+      ${renderCareerChapter(career)}
       ${renderCareerAtmosphere(career)}
       <div class="event-card compact-intro">
         <strong>${escapeHtml(career.player.firstName)} ${escapeHtml(career.player.lastName)}</strong>
@@ -2974,6 +3000,71 @@ function getPositionAdvice(career) {
   return { position: recommended, reason: reasons[recommended], scoreGap: Math.round(score - scores[current]) };
 }
 
+function getAdaptiveTrainingChoices(career, baseChoices = []) {
+  const age = Number(career?.age || 5);
+  const position = career?.player?.position || "Milieu";
+  const objective = career?.developmentObjective || career?.player?.developmentObjective || "progress";
+  const weights = getPositionAttributeWeights(position) || {};
+  const weakest = Object.keys(weights).sort((a,b) =>
+    Number(career?.player?.attributes?.[a] || 0) - Number(career?.player?.attributes?.[b] || 0)
+  )[0] || (position === "Gardien" ? "positioning" : position === "Défenseur" ? "defending" : position === "Attaquant" ? "finishing" : "passing");
+  const labels = {control:"contrôle du ballon",technique:"technique",passing:"qualité de passe",pace:"vitesse",power:"puissance",stamina:"endurance",finishing:"finition",defending:"défense",vision:"vision du jeu",acceleration:"accélération",agility:"agilité",dribbling:"dribble",aerial:"jeu aérien",positioning:"placement",composure:"sang-froid",reflexes:"réflexes",handling:"prises de balle",diving:"détente",kicking:"jeu au pied",command:"communication"};
+  const ageGuidance = age <= 7
+    ? "À cet âge, privilégie les jeux courts, la coordination et les contacts fréquents avec le ballon."
+    : age <= 11
+      ? "À cet âge, travaille les bases techniques et la prise d'information dans des situations variées."
+      : age <= 15
+        ? "À cet âge, apprends à exécuter les gestes justes quand le rythme et la concurrence augmentent."
+        : "À ce stade, adapte l'intensité, la récupération et les exigences tactiques au football adulte.";
+  const roleSkill = position === "Gardien" ? "reflexes"
+    : position === "Défenseur" ? "defending"
+      : position === "Attaquant" ? "finishing" : "vision";
+  const choices = (baseChoices || []).slice(0,4).map((choice,index) => ({
+    ...choice, skills:{...(choice.skills || {})}, impact:{...(choice.impact || {})}
+  }));
+  if (choices[0]) {
+    choices[0].detail = (choices[0].detail || "") + " " + ageGuidance;
+    if (age <= 7) choices[0].skills.agility = Number(choices[0].skills.agility || 0) + .12;
+    else if (age >= 16) choices[0].skills.composure = Number(choices[0].skills.composure || 0) + .12;
+  }
+  if (choices[1]) {
+    const roleLabel = position === "Gardien" ? "spécifique au poste de gardien"
+      : position === "Défenseur" ? "adapté au rôle défensif"
+        : position === "Attaquant" ? "orienté vers le jeu offensif" : "adapté au jeu du milieu";
+    choices[1].detail = (choices[1].detail || "") + " Le contenu est " + roleLabel + ".";
+    choices[1].skills[roleSkill] = Number(choices[1].skills[roleSkill] || 0) + .12;
+  }
+  if (choices[2]) {
+    choices[2].detail = (choices[2].detail || "") + " Point de vigilance individuel : " + (labels[weakest] || weakest) + ".";
+    choices[2].skills[weakest] = Number(choices[2].skills[weakest] || 0) + .18;
+  }
+  if (choices[3]) {
+    if (objective === "playing-time") {
+      choices[3].title += " · priorité à la disponibilité";
+      choices[3].detail = (choices[3].detail || "") + " Ton objectif donne la priorité à la récupération et à la capacité d'enchaîner les matchs.";
+      choices[3].skills.stamina = Number(choices[3].skills.stamina || 0) + .2;
+      choices[3].impact.playingTime = Number(choices[3].impact.playingTime || 0) + 1;
+      choices[3].impact.recovery = Number(choices[3].impact.recovery || 0) + 1;
+      choices[3].impact.fatigue = Number(choices[3].impact.fatigue || 0) - .5;
+    } else if (objective === "competition") {
+      choices[3].title += " · exigence renforcée";
+      choices[3].detail = (choices[3].detail || "") + " Ton objectif t'expose à un travail plus exigeant, avec une charge et une concurrence plus fortes.";
+      choices[3].skills[roleSkill] = Number(choices[3].skills[roleSkill] || 0) + .2;
+      choices[3].skills.composure = Number(choices[3].skills.composure || 0) + .15;
+      choices[3].impact.training = Number(choices[3].impact.training || 0) + .5;
+      choices[3].impact.exposure = Number(choices[3].impact.exposure || 0) + .4;
+      choices[3].impact.fatigue = Number(choices[3].impact.fatigue || 0) + .4;
+    } else {
+      choices[3].title += " · travail individualisé";
+      choices[3].detail = (choices[3].detail || "") + " Ton objectif privilégie un travail régulier sur ton point faible : " + (labels[weakest] || weakest) + ".";
+      choices[3].skills[weakest] = Number(choices[3].skills[weakest] || 0) + .35;
+      choices[3].impact.training = Number(choices[3].impact.training || 0) + .5;
+    }
+  }
+  return choices;
+}
+window.getAdaptiveTrainingChoices = getAdaptiveTrainingChoices;
+
 function decisionTemplates(age, career = null) {
   const season = Math.max(1, Number(career?.seasonNumber || 1));
   const position = career?.player?.position || "Milieu";
@@ -3004,7 +3095,7 @@ function decisionTemplates(age, career = null) {
     ]
   ];
   const trainingTitles=["Ce que je veux améliorer","Le travail de la semaine","Un point à développer","Mon prochain cap"];
-  const training={version:3,title:trainingTitles[(season-1)%4],choices:trainingSets[(season-1)%4].map(x=>({...x}))};
+  const training={version:4,title:trainingTitles[(season-1)%4],choices:getAdaptiveTrainingChoices(career, trainingSets[(season-1)%4].map(x=>({...x})))};
   if (position === "Gardien") {
     const goalkeeperTrainingSets = [
       [
@@ -3033,7 +3124,7 @@ function decisionTemplates(age, career = null) {
       ]
     ];
     training.title = ["Les bases du poste","Sécuriser mes interventions","Lire le jeu","Gagner en maîtrise"][(season-1)%4];
-    training.choices = goalkeeperTrainingSets[(season-1)%4].map(choice => ({...choice}));
+    training.choices = getAdaptiveTrainingChoices(career, goalkeeperTrainingSets[(season-1)%4].map(choice => ({...choice})));
   }
   const goals=age<=10?2:age<=14?4:6, assists=age<=10?1:age<=14?3:4;
 
@@ -3133,8 +3224,8 @@ function getSeasonDecisionSet(career) {
   const firstDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 0
   );
-  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 3) {
-    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 3 };
+  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 4) {
+    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 4 };
     saveState();
   }
   const secondDecisionAlreadyMade = career.decisions.some(item =>
@@ -3825,6 +3916,7 @@ function seasonResultScreen(careerId, decisionIndex) {
         <span>${escapeHtml(formatImpact(decision.impact) || "Effet intégré à ta progression.")}</span>
       </div>
       ${hasSeason ? `
+        ${renderCareerChapter(career, lastSeason)}
         ${renderDevelopmentReport(career, lastSeason, false)}
         <div class="event-card season-review compact-review consequence-review">
           <div class="consequence-section-heading"><h3>Bilan de saison</h3><span>${escapeHtml(lastSeason.squadRole || "Effectif")}</span></div>

@@ -221,6 +221,25 @@ const { chromium } = require("playwright");
       const legacyCareerUsesKnownLocationCountry = getCareerFootballCountry({ location: { country: "Espagne" } }) === "Espagne";
       const olderBefore = olderTrajectory.rivals.map(rival => rival.level);
       const olderAfter = simulateCareerRivals(olderTrajectory, { age: 32, totalTeamMatches: 20 }, () => .5);
+      const trainingBase = [{id:"base-a",title:"Base A"},{id:"base-b",title:"Base B"},{id:"base-c",title:"Base C"},{id:"base-d",title:"Base D"}];
+      const adaptiveTrainingByAge = [6, 10, 14, 17].map(age => getAdaptiveTrainingChoices({
+        age, developmentObjective:"progress",
+        player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}
+      }, trainingBase));
+      const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
+        choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
+      const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
+      const objectiveTrainingOptions = ["progress","playing-time","competition"].map(objective =>
+        getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[3]);
+      const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.title)).size === 3 &&
+        objectiveTrainingOptions.some(choice => Number(choice.impact?.playingTime || 0) > 0) &&
+        objectiveTrainingOptions.some(choice => Number(choice.impact?.exposure || 0) > 0);
+      const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
+      const attackerPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Attaquant",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
+      const trainingRespectsPosition = goalkeeperPressureChoice.skills.reflexes > 0 && attackerPressureChoice.skills.finishing > 0;
+      const careerChaptersProgressWithAge = [6,10,14,17,22,27,32,36].map(age =>
+        getCareerChapter({age}).title);
+      const careerChaptersAreAgeSpecific = new Set(careerChaptersProgressWithAge).size === careerChaptersProgressWithAge.length;
       return {
         cases,
         fiveCountryFootballSystems,
@@ -269,7 +288,12 @@ const { chromium } = require("playwright");
         domesticApproachAvailable,
         abroadApproachUnavailableForYouth,
         abroadApproachAvailableForEligiblePlayer,
-        marketApproachCannotBeRepeated
+        marketApproachCannotBeRepeated,
+        adaptiveTrainingHasFourDistinctChoices,
+        ageTrainingOptionsAreDistinct,
+        developmentObjectivesHaveDistinctTrainingEffects,
+        trainingRespectsPosition,
+        careerChaptersAreAgeSpecific
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -279,6 +303,19 @@ const { chromium } = require("playwright");
       item.duplicateIds || item.emptyChoices
     );
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
+    if (!contract.adaptiveTrainingHasFourDistinctChoices ||
+        !contract.ageTrainingOptionsAreDistinct ||
+        !contract.developmentObjectivesHaveDistinctTrainingEffects ||
+        !contract.trainingRespectsPosition ||
+        !contract.careerChaptersAreAgeSpecific) {
+      throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
+        adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
+        ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
+        developmentObjectivesHaveDistinctTrainingEffects: contract.developmentObjectivesHaveDistinctTrainingEffects,
+        trainingRespectsPosition: contract.trainingRespectsPosition,
+        careerChaptersAreAgeSpecific: contract.careerChaptersAreAgeSpecific
+      }));
+    }
     if (!contract.allFiveCountriesHaveStartClubPools) {
       throw new Error("Chaque pays de naissance doit pouvoir proposer au moins un bassin de clubs de départ dans le bon pays : " + JSON.stringify(contract.representativeStartLocations));
     }
