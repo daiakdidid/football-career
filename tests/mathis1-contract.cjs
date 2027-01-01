@@ -69,7 +69,7 @@ const { chromium } = require("playwright");
       const goalkeeperDeclineWaitsUntil34 = Object.keys(calculateAgeRelatedDecline({ age: 33, position: "Gardien", appearances: 30, totalMatches: 30 })).length === 0 && Object.keys(calculateAgeRelatedDecline({ age: 34, position: "Gardien", appearances: 30, totalMatches: 30 })).length > 0;
       const noExposureNoDecline = Object.keys(calculateAgeRelatedDecline({ age: 36, position: "Milieu", appearances: 0, totalMatches: 30 })).length === 0;
       const localClubOptions = getStartClubOptions({
-        country: "France", city: "Ville test", clubsPrecision: "city",
+        country: "France", city: "Ville test", clubsPrecision: "city", clubs: ["Club local U12", "Club trop jeune"],
         clubDetails: {
           "Club local U12": { minAge: 10, maxAge: 12, youthCompetition: "U12 district" },
           "Club trop jeune": { minAge: 5, maxAge: 9, youthCompetition: "U9 district" }
