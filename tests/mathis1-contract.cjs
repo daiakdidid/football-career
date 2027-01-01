@@ -315,10 +315,10 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
        const seasonDevelopmentFixture = {
  decisions:['Ancien choix 1','Ancien choix 2'],
  decisionChoices:[{index:1,title:'Travail tactique'},{index:0,title:'Conduite de balle'}],
- trainingSkillGains:['+0.2 dribble'],experienceLearning:['+0.1 vision du jeu'],skillGains:['+0.2 dribble','+0.1 vision du jeu']
+ trainingSkillGains:['+0.2 dribble'],competitionSkillGains:['+0.1 sang-froid'],experienceLearning:['+0.1 vision du jeu'],skillGains:['+0.2 dribble','+0.1 sang-froid','+0.1 vision du jeu']
 };
 const seasonDevelopmentSummary = getSeasonDevelopmentSummary(seasonDevelopmentFixture);
-const seasonReportSeparatesTrainingAndMatchLearning = seasonDevelopmentSummary.decisions.length===2 && seasonDevelopmentSummary.decisions[0].title==='Conduite de balle' && seasonDevelopmentSummary.trainingGains.length===1 && seasonDevelopmentSummary.matchExperience.length===1 && seasonDevelopmentSummary.totalGains.length===2;
+const seasonReportSeparatesTrainingAndCompetitionAndMatchLearning = seasonDevelopmentSummary.decisions.length===2 && seasonDevelopmentSummary.decisions[0].title==='Conduite de balle' && seasonDevelopmentSummary.trainingGains.length===1 && seasonDevelopmentSummary.competitionGains.length===1 && seasonDevelopmentSummary.matchExperience.length===1 && seasonDevelopmentSummary.totalGains.length===3;
 const legacySeasonFixture = getSeasonDevelopmentSummary({decisions:['Ancien choix 1','Ancien choix 2'],skillGains:['+0.1 contrôle']});
 const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 && legacySeasonFixture.decisions[0].title==='Ancien choix 1' && legacySeasonFixture.trainingGains.length===0 && legacySeasonFixture.totalGains.length===1;
 
@@ -406,7 +406,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects,
         trainingRespectsPosition,
-        seasonReportSeparatesTrainingAndMatchLearning,
+        seasonReportSeparatesTrainingAndCompetitionAndMatchLearning,
         legacySeasonReportRemainsSafe,
         seasonComparisonTracksContext,
         firstSeasonComparisonIsHonest,
