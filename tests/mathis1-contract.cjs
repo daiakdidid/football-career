@@ -194,6 +194,25 @@ const { chromium } = require("playwright");
           rivalSeed(3, 62, 86, .7), rivalSeed(4, 60, 84, .6), rivalSeed(5, 58, 82, .8)
         ]
       };
+      const representativeStartLocations = [
+        { city: "Nice", region: "Alpes-Maritimes", country: "France" },
+        { city: "London", region: "Westminster", country: "Angleterre" },
+        { city: "Milan", region: "Milan", country: "Italie" },
+        { city: "Barcelona", region: "Barcelona", country: "Espagne" },
+        { city: "Munich", region: "Bavaria", country: "Allemagne" }
+      ].map(place => {
+        const location = cityToLocation(place);
+        const clubs = getStartClubOptions(location, 11);
+        return {
+          country: place.country,
+          resolvedCountry: location.country,
+          clubCount: clubs.length,
+          clubs: clubs.map(club => club.name),
+          hasClubPool: clubs.length > 0
+        };
+      });
+      const allFiveCountriesHaveStartClubPools = representativeStartLocations.every(item =>
+        item.resolvedCountry === item.country && item.hasClubPool);
       const fiveCountryFootballSystems = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"].every(country =>
         getCareerFootballCountry({ footballCountry: country, location: { country: "France" } }) === country);
       const birthplaceCountryOverridesCurrentFallback = getCareerFootballCountry({
@@ -205,6 +224,8 @@ const { chromium } = require("playwright");
       return {
         cases,
         fiveCountryFootballSystems,
+        representativeStartLocations,
+        allFiveCountriesHaveStartClubPools,
         birthplaceCountryOverridesCurrentFallback,
         legacyCareerUsesKnownLocationCountry,
         injuryRiskNoMatches: calculateSeasonInjuryRisk({ age: 12, appearances: 0, totalMatches: 20 }),
@@ -258,6 +279,9 @@ const { chromium } = require("playwright");
       item.duplicateIds || item.emptyChoices
     );
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
+    if (!contract.allFiveCountriesHaveStartClubPools) {
+      throw new Error("Chaque pays de naissance doit pouvoir proposer au moins un bassin de clubs de départ dans le bon pays : " + JSON.stringify(contract.representativeStartLocations));
+    }
     if (!contract.fiveCountryFootballSystems || !contract.birthplaceCountryOverridesCurrentFallback || !contract.legacyCareerUsesKnownLocationCountry) {
       throw new Error("Le modèle Mathis1 doit identifier correctement le pays footballistique parmi les cinq pays et préserver la compatibilité des anciennes sauvegardes.");
     }
