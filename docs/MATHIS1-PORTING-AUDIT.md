@@ -30,7 +30,7 @@ Version de l'application : 0.9.1.
 - Les performances et attributs influencent la sélection, les titularisations et le rapport de détection.
 - `evaluateScoutingProfile`, `getRecruitmentPerformanceIndex` et `scoreRecruitmentCandidate` relient les évaluations, les statistiques et les caractéristiques du club.
 - `recordRecruitmentHistory` conserve un historique des événements de recrutement.
-- `simulateCareerRivals` fait évoluer cinq concurrents et produit des bilans statistiques distincts.
+- `simulateCareerRivals` fait évoluer cinq concurrents avec un potentiel individuel, une progression dépendante de l’âge et de la forme, une stagnation possible au plafond, un déclin avec l’âge et un risque de blessure distinct.
 - Les sauvegardes existantes sont migrées par `ensureCareerShape`.
 
 ## Points à auditer et renforcer avant fusion
