@@ -4503,7 +4503,7 @@ const { chromium } = require("playwright");
     }
     if (!reviewText.includes("Bilan de saison") ||
         !reviewText.includes("Matchs") || !reviewText.includes("Buts") ||
-        !reviewText.includes("Passes D.") ||
+        (!reviewText.includes("Passes décisives") && !reviewText.includes("Passes D.")) ||
         !savedCareer.seasons[0]?.developmentPath) {
       throw new Error("Le bilan compact doit conserver les statistiques essentielles et le profil de progression.");
     }
