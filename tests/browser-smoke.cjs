@@ -4890,6 +4890,24 @@ const { chromium } = require("playwright");
       throw new Error("La page Ma carrière ne présente pas le profil complet sur 20.");
     }
 
+
+    const seasonalPresentation = await page.evaluate(() => {
+      const season = {seasonNumber:2,year:"2028-2029",clubName:"South Cerney Youth FC",attributesBefore:{vision:50,composure:50,passing:50,control:50,technique:45,agility:40,pace:35},attributesAfter:{vision:65,composure:55,passing:60,control:55,technique:50,agility:45,pace:40},endOfSeasonMarket:{stayAvailable:true}};
+      const career = {seasonNumber:2,currentClub:{name:"South Cerney Youth FC"},interests:[{name:"Cirencester Town FC",city:"Cirencester",country:"Angleterre",directOffer:false}],recruitmentHistory:[{seasonNumber:2,age:8,clubName:"Cirencester Town FC",stage:"trial-invitation",recordedAt:"2028-05-01"}],scoutingObservations:[{seasonNumber:2,age:8,clubName:"Gloucestershire youth observer",stage:"observation",recordedAt:"2028-04-01"}]};
+      const report=renderIndividualAttributeComparison(season);
+      const opportunities=renderCareerOpportunityPanel(career,season);
+      return {report,opportunities};
+    });
+    if (!seasonalPresentation.report.includes("Bilan sportif individuel") ||
+        !seasonalPresentation.report.includes("Début saison") ||
+        !seasonalPresentation.report.includes("Fin saison") ||
+        !seasonalPresentation.report.includes("Vision du jeu") ||
+        !seasonalPresentation.opportunities.includes("Les premières opportunités") ||
+        !seasonalPresentation.opportunities.includes("Observation sans invitation") ||
+        !seasonalPresentation.opportunities.includes("Invitation à un essai à étudier") ||
+        !seasonalPresentation.opportunities.includes("aucune invitation n’en découle automatiquement")) {
+      throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts.");
+    }
     console.log("Deux parcours opposés sur trois saisons : OK");
     console.log("Différences durables de focus et d'attributs : OK");
 
