@@ -436,7 +436,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
         !contract.trainingRespectsPosition ||
         !contract.careerChaptersAreAgeSpecific ||
-        !contract.seasonReportSeparatesTrainingAndMatchLearning ||
+        !contract.seasonReportSeparatesTrainingAndCompetitionAndMatchLearning ||
         !contract.legacySeasonReportRemainsSafe ||
         !contract.seasonComparisonTracksContext ||
         !contract.firstSeasonComparisonIsHonest ||
