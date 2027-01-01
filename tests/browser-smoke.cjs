@@ -4351,9 +4351,9 @@ const { chromium } = require("playwright");
           concise:set[1].choices.every(choice=>getConciseChoiceDetail(choice).length<=66)};
       });
     });
-    if (decisionChoiceCount.some(item=>item.training!==4||item.second!==4||
-        item.unique!==4||!item.concise)) {
-      throw new Error("Chaque décision doit proposer exactement quatre choix distincts et concis : "+JSON.stringify(decisionChoiceCount));
+    if (decisionChoiceCount.some(item=>item.training!==3||item.second!==3||
+        item.unique!==3||!item.concise)) {
+      throw new Error("Chaque décision doit proposer exactement trois choix distincts et concis : "+JSON.stringify(decisionChoiceCount));
     }
     const goalkeeperProfile = await page.evaluate(() => {
       const keeper = {
