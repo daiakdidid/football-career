@@ -2934,7 +2934,7 @@ function renderDevelopmentReport(career, season = null, initial = false) {
     </div>
     <p class="development-profile"><strong>Ton profil :</strong> ${profile} ${best ? `Ton point fort actuel est ${best.label.toLowerCase()} ; ` : ""}${weak ? `tu peux notamment progresser en ${weak.label.toLowerCase()}.` : ""}</p>
     ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}
-    ${season ? `<div class="season-observations"><h4>Bilan sportif</h4><ul>
+    ${season ? `<div class="season-development-impact"><h4>Travail et progression réels</h4><p><strong>Choix de développement :</strong> ${escapeHtml((season.decisionChoices || []).find(item => item.index === 0)?.title || (season.decisions || [])[0] || "Aucun choix enregistré")}.</p><p><strong>Compétences effectivement améliorées :</strong> ${(season.skillGains || []).length ? (season.skillGains || []).map(escapeHtml).join(" · ") : "Aucun gain mesurable cette saison ; aucune hausse visible pour le moment."}</p>${season.storyEvent ? `<p><strong>Événement marquant :</strong> ${escapeHtml(season.storyEvent.title)} — ${escapeHtml(season.storyEvent.text)}</p>` : ""}${season.event ? `<p class="season-event-narrative">${escapeHtml(season.event)}</p>` : ""}</div><div class="season-observations"><h4>Bilan sportif</h4><ul>
       <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
       <li>Progression : ${season.rating >= 60 ? "des progrès visibles, à confirmer dans la durée." : season.rating >= 40 ? "une progression mesurée, avec des étapes encore à franchir." : "une saison difficile qui demande du travail et de la patience."}</li>
       <li>Difficulté : ${season.appearances < Math.max(1,(season.totalTeamMatches || 1)*.35) ? "le temps de jeu est resté limité." : "maintenir la régularité lorsque le rythme augmente."}</li>
@@ -3065,6 +3065,21 @@ function getAdaptiveTrainingChoices(career, baseChoices = []) {
 }
 window.getAdaptiveTrainingChoices = getAdaptiveTrainingChoices;
 
+function getNonRepeatingTrainingChoices(career, choiceGroups = [], supplements = []) {
+ const season=Math.max(1,Number(career?.seasonNumber||1));
+ const recentIds=new Set((career?.decisions||[]).filter(item=>item.index===0&&season-Number(item.seasonNumber||0)<=4).map(item=>item.choiceId).filter(Boolean));
+ const seenIds=new Set();
+ const pool=[...(choiceGroups||[]).flat(),...(supplements||[])].filter(choice=>{if(!choice?.id||recentIds.has(choice.id)||seenIds.has(choice.id))return false;seenIds.add(choice.id);return true;}).map(choice=>({...choice,skills:{...(choice.skills||{})},impact:{...(choice.impact||{})}}));
+ const preferredIds=new Set((choiceGroups?.[0]||[]).map(choice=>choice.id));
+ const weights=getPositionAttributeWeights(career?.player?.position||'Milieu')||{},attributes=career?.player?.attributes||{};
+ const score=choice=>{const skills=Object.keys(choice.skills||{});const need=skills.reduce((sum,key)=>sum+Number(weights[key]||0)*Math.max(0,75-Number(attributes[key]||25)),0);const rotation=((season*17+[...choice.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%23)/100;return (preferredIds.has(choice.id)?1000:0)+need+Math.min(.12,skills.length*.025)+rotation;};
+ const selected=[],remaining=pool.slice();
+ const seasonalAnchor=choiceGroups?.[season-1]?.[season===1?1:0];
+ if(seasonalAnchor&&!recentIds.has(seasonalAnchor.id)){const anchorIndex=remaining.findIndex(item=>item.id===seasonalAnchor.id);if(anchorIndex>=0)selected.push(remaining.splice(anchorIndex,1)[0]);}
+ while(selected.length<4&&remaining.length){const ranked=remaining.map(choice=>({choice,score:score(choice)})).sort((a,b)=>b.score-a.score);const next=ranked.find(item=>selected.every(existing=>Object.keys(item.choice.skills||{}).filter(key=>Object.prototype.hasOwnProperty.call(existing.skills||{},key)).length<2))||ranked[0];selected.push(next.choice);remaining.splice(remaining.findIndex(item=>item.id===next.choice.id),1);}
+ return selected;
+}
+window.getNonRepeatingTrainingChoices=getNonRepeatingTrainingChoices;
 function decisionTemplates(age, career = null) {
   const season = Math.max(1, Number(career?.seasonNumber || 1));
   const position = career?.player?.position || "Milieu";
@@ -3094,8 +3109,22 @@ function decisionTemplates(age, career = null) {
       {id:"train-coordination",title:"Améliorer ma coordination",detail:"Enchaîner appuis, changements de direction et gestes techniques.",skills:{technique:.65,pace:.25},impact:{training:1,fatigue:.4}}
     ]
   ];
+ const supplementalTraining=[
+ {id:'train-scan-before-receive',title:'Prendre l’information avant de recevoir',detail:'Regarder autour de soi avant la passe et orienter le premier contrôle.',skills:{vision:.55,control:.45,composure:.2},impact:{awareness:1,training:.5}},
+ {id:'train-first-touch-space',title:'Orienter mon contrôle vers l’espace libre',detail:'Utiliser le premier contact pour sortir de la pression et préparer l’action suivante.',skills:{control:.7,technique:.35,agility:.2},impact:{training:1,fatigue:.25}},
+ {id:'train-switch-play',title:'Changer le côté du jeu',detail:'Identifier le côté libre et ajuster la qualité des transmissions longues.',skills:{passing:.65,vision:.5,kicking:.25},impact:{awareness:.8,training:.5}},
+ {id:'train-defensive-transition',title:'Réagir dès la perte du ballon',detail:'Se replacer rapidement et fermer la première solution adverse.',skills:{defending:.55,positioning:.45,stamina:.2},impact:{training:.7,fatigue:.35}},
+ {id:'train-timing-runs',title:'Mieux choisir le moment de mes appels',detail:'Varier les courses et partir au bon moment plutôt que courir systématiquement.',skills:{positioning:.6,acceleration:.35,vision:.2},impact:{awareness:.7,training:.5}},
+ {id:'train-finishing-variety',title:'Varier mes gestes dans la surface',detail:'Travailler les frappes placées, les reprises et les choix face au gardien.',skills:{finishing:.7,composure:.35,control:.2},impact:{training:1,fatigue:.4}},
+ {id:'train-press-resistance',title:'Conserver le ballon sous pression',detail:'Protéger la balle, jouer en appui et ressortir sans précipitation.',skills:{control:.55,passing:.4,power:.2},impact:{confidence:.4,training:.6}},
+ {id:'train-support-angle',title:'Proposer de meilleurs angles de soutien',detail:'Se rendre disponible après la passe et offrir une solution au porteur.',skills:{vision:.5,stamina:.3,passing:.3},impact:{awareness:.8,training:.4}},
+ {id:'train-aerial-timing',title:'Améliorer mon timing dans le jeu aérien',detail:'Lire la trajectoire et choisir le moment du saut sans rechercher le contact inutile.',skills:{aerial:.65,positioning:.3,power:.2},impact:{training:.7,fatigue:.3}},
+ {id:'train-combination-play',title:'Enchaîner les passes à deux',detail:'Travailler les remises, les appels courts et les déplacements après transmission.',skills:{passing:.55,control:.4,technique:.25},impact:{awareness:.7,training:.5}},
+ {id:'train-change-of-rhythm',title:'Changer de rythme avec le ballon',detail:'Alterner conduite, accélération et temporisation selon l’adversaire.',skills:{dribbling:.45,agility:.4,acceleration:.3},impact:{training:.8,fatigue:.45}},
+ {id:'train-set-piece-delivery',title:'Travailler la précision sur coups de pied arrêtés',detail:'Répéter les centres, les passes arrêtées et les trajectoires adaptées.',skills:{kicking:.55,passing:.35,vision:.2},impact:{training:.6,awareness:.5}}
+ ];
   const trainingTitles=["Ce que je veux améliorer","Le travail de la semaine","Un point à développer","Mon prochain cap"];
-  const training={version:4,title:trainingTitles[(season-1)%4],choices:getAdaptiveTrainingChoices(career, trainingSets[(season-1)%4].map(x=>({...x})))};
+  const training={version:5,title:trainingTitles[(season-1)%4],choices:getAdaptiveTrainingChoices(career,getNonRepeatingTrainingChoices(career,[trainingSets[(season-1)%4],...trainingSets.filter((_,index)=>index!==(season-1)%4)],supplementalTraining))};
   if (position === "Gardien") {
     const goalkeeperTrainingSets = [
       [
@@ -3124,7 +3153,17 @@ function decisionTemplates(age, career = null) {
       ]
     ];
     training.title = ["Les bases du poste","Sécuriser mes interventions","Lire le jeu","Gagner en maîtrise"][(season-1)%4];
-    training.choices = getAdaptiveTrainingChoices(career, goalkeeperTrainingSets[(season-1)%4].map(choice => ({...choice})));
+    const goalkeeperSupplement=[
+      {id:'keeper-cross-claim',title:'Mieux lire les centres',detail:'Prendre l’information tôt et décider de sortir ou de rester sur sa ligne.',skills:{handling:.5,positioning:.4,command:.3},impact:{awareness:.8,confidence:.3}},
+      {id:'keeper-rebound-control',title:'Gérer les deuxièmes ballons',detail:'Se replacer après une première parade et sécuriser la zone proche.',skills:{reflexes:.5,handling:.45,agility:.25},impact:{training:.8,fatigue:.3}},
+      {id:'keeper-angle-reduction',title:'Réduire l’angle avant la frappe',detail:'Ajuster sa position en fonction du porteur et de la profondeur.',skills:{positioning:.65,vision:.3,agility:.2},impact:{awareness:.7,training:.4}},
+      {id:'keeper-one-on-one',title:'Gérer les face-à-face',detail:'Rester équilibré, retarder l’attaquant et choisir le bon moment pour intervenir.',skills:{composure:.4,reflexes:.4,diving:.3},impact:{training:.8,confidence:.25}},
+      {id:'keeper-communication',title:'Donner des consignes plus précoces',detail:'Annoncer les informations utiles avant que la situation ne devienne urgente.',skills:{command:.6,vision:.3,composure:.2},impact:{awareness:.9,confidence:.2}},
+      {id:'keeper-short-build',title:'Construire court depuis la surface',detail:'Offrir une ligne de passe et jouer proprement malgré le pressing.',skills:{kicking:.45,passing:.4,control:.25},impact:{training:.6,awareness:.6}},
+      {id:'keeper-set-position',title:'Stabiliser mes appuis avant l’action',detail:'Trouver une position équilibrée avant les frappes et les centres.',skills:{agility:.4,positioning:.45,reflexes:.25},impact:{training:.7,fatigue:.25}},
+      {id:'keeper-high-ball',title:'Sécuriser les sorties aériennes',detail:'Lire la trajectoire, protéger sa zone et choisir le bon geste.',skills:{handling:.5,diving:.4,command:.25},impact:{training:.7,confidence:.25}}
+    ];
+    training.choices=getAdaptiveTrainingChoices(career,getNonRepeatingTrainingChoices(career,[goalkeeperTrainingSets[(season-1)%4],...goalkeeperTrainingSets.filter((_,index)=>index!==(season-1)%4)],goalkeeperSupplement));
   }
   const goals=age<=10?2:age<=14?4:6, assists=age<=10?1:age<=14?3:4;
 
@@ -3224,8 +3263,8 @@ function getSeasonDecisionSet(career) {
   const firstDecisionAlreadyMade = career.decisions.some(item =>
     item.seasonNumber === career.seasonNumber && item.index === 0
   );
-  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 4) {
-    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 4 };
+  if (!firstDecisionAlreadyMade && career.decisionSets[key][0]?.version !== 5) {
+    career.decisionSets[key][0] = { ...decisionTemplates(career.age, career)[0], version: 5 };
     saveState();
   }
   const secondDecisionAlreadyMade = career.decisions.some(item =>

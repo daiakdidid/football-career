@@ -1481,3 +1481,5 @@ textarea {
   .career-chapter .consequence-section-heading { align-items: flex-start; }
   .career-chapter .consequence-section-heading > span { max-width: 48%; }
 }
+
+.season-development-impact{margin-top:16px;padding-top:14px;border-top:1px solid var(--border,#e1e5e1)}.season-development-impact h4{margin:0 0 8px}.season-development-impact p{margin:7px 0;line-height:1.5}.season-event-narrative{color:var(--muted,#647067)}
