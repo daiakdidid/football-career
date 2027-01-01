@@ -3051,6 +3051,64 @@ function getSeasonComparison(season, previousSeason = null) {
  };
 }
 window.getSeasonComparison=getSeasonComparison;
+function renderIndividualAttributeComparison(season) {
+  if (!season) return "";
+  const before = season.attributesBefore || {};
+  const after = season.attributesAfter || season.attributes || {};
+  const keys = ["vision","composure","passing","control","technique","agility","pace"];
+  const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
+  const measured = keys.filter(key => Number.isFinite(Number(before[key])) && Number.isFinite(Number(after[key]))).map(key => ({
+    key,label:labels[key],start:Math.round(Number(before[key])/5*10)/10,end:Math.round(Number(after[key])/5*10)/10
+  }));
+  const rows = measured.map(item => {
+    const delta = Math.round((item.end-item.start)*10)/10;
+    return '<tr><td>'+item.label+'</td><td>'+item.start+'/20</td><td>'+item.end+'/20</td><td class="attribute-delta">'+(delta>0?'+':'')+delta+'</td></tr>';
+  }).join("");
+  if (!rows) return '<section class="event-card individual-attribute-report"><h3>Bilan sportif individuel</h3><p>Les relevés de début et de fin de saison ne sont pas tous deux disponibles pour cette carrière.</p></section>';
+  const best = measured.slice().sort((a,b)=>b.end-a.end)[0];
+  const weak = measured.slice().sort((a,b)=>a.end-b.end)[0];
+  const years = String(season.year || "").match(/(\d{4})\D+(\d{4})/);
+  const startLabel = years ? "Juin "+years[1] : "Début saison";
+  const endLabel = years ? "Juin "+years[2] : "Fin saison";
+  const profile = '<div class="individual-profile"><strong>Ton profil commence à se dessiner</strong><p>Ton point fort actuel est '+escapeHtml(best.label.toLowerCase())+' ('+best.end+'/20).</p><p><strong>Point faible :</strong> '+escapeHtml(weak.label.toLowerCase())+' ('+weak.end+'/20), un axe à travailler progressivement.</p></div>';
+  return '<section class="event-card individual-attribute-report"><h3>2. Bilan sportif individuel</h3><p class="field-hint">Évaluations indicatives sur 20, calculées à partir des attributs enregistrés.</p><div class="table-wrap"><table><thead><tr><th>Compétence</th><th>'+startLabel+'</th><th>'+endLabel+'</th><th>Évolution</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+profile+'</section>';
+}
+window.renderIndividualAttributeComparison = renderIndividualAttributeComparison;
+
+function renderCareerOpportunityPanel(career, season) {
+  if (!career || !season) return "";
+  const seasonNumber = Number(season.seasonNumber || career.seasonNumber || 0);
+  const history = (career.recruitmentHistory || []).filter(item =>
+    Number(item.seasonNumber || 0) === seasonNumber ||
+    (item.seasonNumber == null && Number(item.age || -1) === Number(season.age || -2))
+  );
+  const observations = (career.scoutingObservations || []).filter(item => Number(item.seasonNumber || 0) === seasonNumber);
+  const pending = career.interests || [];
+  const labels = {observation:"Observation sans invitation", "follow-up":"Suivi par un recruteur", "trial-invitation":"Invitation à un essai", offer:"Offre concrète", signed:"Engagement confirmé", "trial-failed":"Essai non concluant", "trial-no-vacancy":"Essai encourageant, aucune place disponible", "invitation-declined":"Invitation refusée", "offer-declined":"Offre refusée"};
+  const rows = [];
+  if (season.endOfSeasonMarket?.stayAvailable !== false) rows.push('<tr><td>'+escapeHtml(season.clubName || career.currentClub?.name || "Club actuel")+'</td><td>Tu peux poursuivre dans ton club actuel</td></tr>');
+  if (season.storyEvent?.id === "local-youth-football-day") {
+    rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Journée locale de football · découverte d’une opposition différente, sans détection professionnelle</td></tr>');
+  }
+  [...history,...observations].sort((a,b)=>String(a.recordedAt||"").localeCompare(String(b.recordedAt||""))).forEach(item => {
+    const status = labels[item.stage] || labels[item.result] || item.result || item.stage || "Contact enregistré";
+    rows.push('<tr><td>'+escapeHtml(item.clubName || "Club non précisé")+'</td><td>'+escapeHtml(status)+'</td></tr>');
+  });
+  pending.forEach(item => rows.push('<tr><td>'+escapeHtml(item.name || "Club intéressé")+'</td><td>'+ (item.directOffer ? "Offre directe à étudier" : "Invitation à un essai à étudier")+'</td></tr>'));
+  const uniqueRows = [...new Set(rows)];
+  const detail = observations.length
+    ? "Une observation signifie qu’un club a suivi ton évolution, mais aucune invitation n’en découle automatiquement."
+    : pending.length
+      ? "Une invitation à un essai n’est pas une offre. Un essai ne garantit pas une place ni un contrat."
+      : history.length
+        ? "Chaque étape est affichée séparément : observation, invitation, essai, offre et engagement ne sont pas interchangeables."
+        : "Aucun contact officiel n’est enregistré pour cette saison. Une journée locale ou un match observé ne constitue pas à lui seul une détection professionnelle.";
+  return '<section class="event-card career-opportunity-panel"><h3>3. Les premières opportunités</h3><p>'+escapeHtml(detail)+'</p>' +
+    (uniqueRows.length ? '<div class="table-wrap"><table><thead><tr><th>Club</th><th>Situation</th></tr></thead><tbody>'+uniqueRows.join("")+'</tbody></table></div>' : '<p>Aucun intérêt confirmé pour le moment. Continue à jouer et à progresser dans ton environnement actuel.</p>')+
+    '<small>Les opportunités affichées proviennent uniquement des contacts et événements enregistrés dans ta carrière. Aucune détection ni offre n’est inventée.</small></section>';
+}
+window.renderCareerOpportunityPanel = renderCareerOpportunityPanel;
+
 function renderDevelopmentReport(career, season = null, initial = false) {
   const keys = ["vision","composure","passing","control","technique","agility","pace"];
   const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle du ballon",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
@@ -3469,18 +3527,21 @@ function seasonDecisionScreen(careerId, decisionIndex) {
     <section class="screen">
       ${topbar(`Décision ${decisionIndex + 1}/2`)}
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)}</p>
-      <h2 class="section-title">${escapeHtml(decision.title)}</h2>
+      <h2 class="section-title">Décision ${decisionIndex + 1} — ${decisionIndex === 0 ? "Ton développement" : "Ton ambition sportive"}</h2>
       <div class="decision-context">
-        <strong>${decisionIndex === 0 ? "Ton axe de progression" : "Le regard du staff"}</strong>
+        <strong>${decisionIndex === 0 ? "Le travail proposé par ton éducateur" : "La situation de la saison"}</strong>
         <p>${escapeHtml(getSeasonDecisionContext(career, decisionIndex))}</p>
       </div>
-      <p class="subtitle">${decisionIndex === 0 ? "Choisis le travail qui guidera ta progression cette saison." : "Choisis comment répondre à cette situation pendant la saison."}</p>
-      <div class="choice-list">
-        ${decision.choices.map(choice => `
-          <button class="choice-button" data-choice="${choice.id}">
-            <strong>${escapeHtml(choice.title)}</strong>
+      <div class="decision-question"><strong>${decisionIndex === 0 ? "Sur quoi vas-tu travailler ?" : "Quelle attitude adoptes-tu ?"}</strong>
+        <p>${decisionIndex === 0 ? "Choisis une priorité concrète, adaptée à ton poste et à tes qualités actuelles." : "Ton choix influencera ton comportement, ta progression et la confiance du staff."}</p>
+      </div>
+      <div class="choice-list seasonal-decision-choices">
+        ${decision.choices.slice(0,3).map((choice,index) => `
+          <button class="choice-button seasonal-choice" data-choice="${choice.id}">
+            <span class="choice-letter">${String.fromCharCode(65+index)}.</span>
+            <span class="choice-copy"><strong>${escapeHtml(choice.title)}</strong>
             <span>${escapeHtml(choice.detail || getConciseChoiceDetail(choice))}</span>
-            ${formatChoiceDetails(choice)}
+            ${formatChoiceDetails(choice)}</span>
           </button>
         `).join("")}
       </div>
@@ -4166,7 +4227,10 @@ function seasonResultScreen(careerId, decisionIndex) {
           ${renderSeasonDecisionImpact(lastSeason)}
         </div>
         ${renderCareerChapter(career, lastSeason)}
+        ${renderCareerOpportunityPanel(career, lastSeason)}
+        ${renderStoryEventPanel(lastSeason)}
         ${renderDevelopmentReport(career, lastSeason, false)}
+        ${renderIndividualAttributeComparison(lastSeason)}
         ${renderSeasonProgressionDetail(lastSeason, career)}
         <div class="event-card end-season-market compact-market">
           <h3>Prochaine étape</h3>
@@ -4476,6 +4540,13 @@ function getCareerStoryEventCandidates(career, previousSeason) {
       impact: { training: 2, confidence: 1, coachTrust: 1 } });
   }
 
+  if (age >= 7 && age <= 12 && appearances >= 8 && participation >= 0.35 &&
+      Boolean(career.location?.region || career.location?.city) && available("local-youth-football-day", 3)) {
+    candidates.push({ id: "local-youth-football-day", title: "Une journée de football dans ton secteur",
+      text: "Ton éducateur te propose de participer à une journée réunissant plusieurs équipes de jeunes du secteur. Tu découvriras une opposition différente et de nouveaux joueurs. Ce rendez-vous local n’est pas une détection professionnelle et ne garantit aucun contact avec un club.",
+      impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } });
+  }
+
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
     candidates.push({ id: "scout-observation", title: "Un recruteur prend des notes",
       text: "Un observateur assiste à plusieurs de tes matchs. Il ne promet rien, mais ton nom entre dans son suivi." + getScoutObservationLine(career),
@@ -4521,7 +4592,9 @@ function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
   if (!candidates.length) return null;
   const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
-  if (randomValue > (trajectoryEvent ? 0.3 : 0.14)) return null;
+  const localYouthEvent = candidates.some(item => item.id === "local-youth-football-day");
+  const eventChance = trajectoryEvent ? 0.3 : localYouthEvent ? 0.22 : 0.14;
+  if (randomValue > eventChance) return null;
   return randomItem(candidates);
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
@@ -4543,6 +4616,10 @@ function getCareerStoryChoices(eventId) {
     "scout-observation": [
       { id: "request-feedback", title: "Demander un retour au recruteur", description: "Tu montres ton intérêt sans réclamer de promesse. Ton profil gagne en visibilité.", impact: { exposure: 2, confidence: 1 } },
       { id: "stay-focused", title: "Rester concentré sur ton club", description: "Tu privilégies la régularité et la récupération plutôt que de te disperser.", impact: { training: 1, recovery: 1 } }
+    ],
+    "local-youth-football-day": [
+      { id: "accept-local-football-day", title: "Participer à la journée locale", description: "Tu découvres d’autres équipes et affrontes une opposition différente. Tu restes inscrit dans ton club actuel.", impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } },
+      { id: "decline-local-football-day", title: "Privilégier les activités de ton club", description: "Tu déclines cette journée pour garder tes repères et ta récupération.", impact: { training: 0.5, recovery: 1, coachTrust: 0.5 } }
     ],
     "competition-arrival": [
       { id: "work-for-place", title: "Répondre par le travail", description: "Tu intensifies ton investissement pour défendre ta place dans la rotation.", impact: { training: 1, playingTime: 1 } },

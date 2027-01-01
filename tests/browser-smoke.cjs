@@ -4707,6 +4707,8 @@ const { chromium } = require("playwright");
             target:{type:"starts",value:0.5,label:"être titulaire dans au moins la moitié de tes apparitions"},
             impact:{playingTime:1.5,training:.5,confidence:.25}
           });
+          // L’interface ne présente que trois choix : placer le choix testé dans ces trois options.
+          set.choices = [minutesChoice,...set.choices.filter(choice=>choice.id!=="second-role-minutes")].slice(0,3);
           saveState();
           seasonDecisionScreen(career.id, 1);
         });
@@ -4890,6 +4892,29 @@ const { chromium } = require("playwright");
       throw new Error("La page Ma carrière ne présente pas le profil complet sur 20.");
     }
 
+
+    const seasonalPresentation = await page.evaluate(() => {
+      const season = {seasonNumber:2,year:"2028-2029",clubName:"South Cerney Youth FC",attributesBefore:{vision:50,composure:50,passing:50,control:50,technique:45,agility:40,pace:35},attributesAfter:{vision:65,composure:55,passing:60,control:55,technique:50,agility:45,pace:40},endOfSeasonMarket:{stayAvailable:true}};
+      const career = {seasonNumber:2,currentClub:{name:"South Cerney Youth FC"},interests:[{name:"Cirencester Town FC",city:"Cirencester",country:"Angleterre",directOffer:false}],recruitmentHistory:[{seasonNumber:2,age:8,clubName:"Cirencester Town FC",stage:"trial-invitation",recordedAt:"2028-05-01"}],scoutingObservations:[{seasonNumber:2,age:8,clubName:"Gloucestershire youth observer",stage:"observation",recordedAt:"2028-04-01"}]};
+      const localCareer={age:9,seasonNumber:3,location:{city:"Cirencester",region:"Gloucestershire"},currentClub:{name:"South Cerney Youth FC"},storyEvents:[],trajectory:{id:"classic"}};
+      const localCandidates=getCareerStoryEventCandidates(localCareer,{rating:52,appearances:12,totalTeamMatches:22,starts:8});
+      const localChoices=getCareerStoryChoices("local-youth-football-day");
+      const storyPanel=renderStoryEventPanel({storyEvent:{id:"local-youth-football-day",title:"Une journée de football dans ton secteur",text:"Une opposition différente."}});
+      const report=renderIndividualAttributeComparison(season);
+      const opportunities=renderCareerOpportunityPanel(career,season);
+      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,storyPanel};
+    });
+    if (!seasonalPresentation.report.includes("Bilan sportif individuel") ||
+        !seasonalPresentation.report.includes("Juin 2028") ||
+        !seasonalPresentation.report.includes("Juin 2029") ||
+        !seasonalPresentation.report.includes("Vision du jeu") ||
+        !seasonalPresentation.opportunities.includes("Les premières opportunités") ||
+        !seasonalPresentation.opportunities.includes("Observation sans invitation") ||
+        !seasonalPresentation.opportunities.includes("Invitation à un essai à étudier") ||
+        !seasonalPresentation.opportunities.includes("aucune invitation n’en découle automatiquement") ||
+        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
+      throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts : "+JSON.stringify({report:seasonalPresentation.report,opportunities:seasonalPresentation.opportunities,localEvent:seasonalPresentation.localEvent,localChoices:seasonalPresentation.localChoices,storyButtons:(seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length}));
+    }
     console.log("Deux parcours opposés sur trois saisons : OK");
     console.log("Différences durables de focus et d'attributs : OK");
 
