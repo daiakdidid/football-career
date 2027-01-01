@@ -420,10 +420,10 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
     const invalid = contract.cases.filter(item =>
       item.decisionCount !== 2 ||
       item.choiceCounts.length !== 2 ||
-      item.choiceCounts.some(count => count !== 4) ||
+      item.choiceCounts.some(count => count !== 3) ||
       item.duplicateIds || item.emptyChoices
     );
-    if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
+    if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de trois choix distincts. " + JSON.stringify(invalid));
     if (!contract.adaptiveTrainingHasFourDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
         !contract.trainingNarrativeCoverage ||
@@ -577,7 +577,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
       }));
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript : " + pageErrors.join(" | "));
-    console.log("Contrat Mathis1 : 24 profils âge/poste, deux décisions et quatre choix distincts : OK");
+    console.log("Contrat Mathis1 : 24 profils âge/poste, deux décisions et trois choix distincts : OK");
     console.log("Contrôles de base âge/recrutement et blessures : OK");
   } finally {
     await browser.close();
