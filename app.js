@@ -2754,6 +2754,31 @@ function renderAttributePanel(career) {
 }
 
  
+function getSeasonAttributeChanges(season) {
+  const before = season?.attributesBefore;
+  const after = season?.attributesAfter || season?.attributes;
+  if (!before || !after || typeof before !== "object" || typeof after !== "object") {
+    return {available:false,reason:"Les relevés de début et de fin de saison ne sont pas tous deux enregistrés.",improved:[],stable:[],regressed:[],compared:0};
+  }
+  const compared = ATTRIBUTE_KEYS.filter(key =>
+    Object.prototype.hasOwnProperty.call(before,key) &&
+    Object.prototype.hasOwnProperty.call(after,key) &&
+    before[key] !== null && after[key] !== null &&
+    Number.isFinite(Number(before[key])) && Number.isFinite(Number(after[key]))
+  ).map(key => {
+    const delta = Math.round(((Number(after[key])-Number(before[key]))/5)*10)/10;
+    return {key,before:Number(before[key]),after:Number(after[key]),delta};
+  });
+  if (!compared.length) return {available:false,reason:"Aucune compétence ne possède deux valeurs comparables pour cette saison.",improved:[],stable:[],regressed:[],compared:0};
+  return {
+    available:true,reason:null,compared:compared.length,
+    improved:compared.filter(item=>item.delta>0),
+    stable:compared.filter(item=>item.delta===0),
+    regressed:compared.filter(item=>item.delta<0)
+  };
+}
+window.getSeasonAttributeChanges=getSeasonAttributeChanges;
+
 function renderSeasonAttributeProgression(season) {
   const labels = {
     control: "Contrôle de balle", technique: "Technique", passing: "Qualité de passe",
@@ -2764,19 +2789,18 @@ function renderSeasonAttributeProgression(season) {
     reflexes: "Réflexes", handling: "Prises de balle", diving: "Détente et plongeons",
     kicking: "Jeu au pied", command: "Commandement"
   };
-  const before = season?.attributesBefore || {};
-  const after = season?.attributesAfter || season?.attributes || {};
-  const changes = ATTRIBUTE_KEYS.map(key => ({
-    key,
-    label: labels[key] || key,
-    delta: Math.round((Number(after[key] || 0) - Number(before[key] || 0)) / 5 * 10) / 10
-  })).filter(item => item.delta > 0);
+  const report = getSeasonAttributeChanges(season);
+  const list = (items,sign) => items.map(item=>`<li>${escapeHtml(labels[item.key]||item.key)} : ${sign}${Math.abs(item.delta)}/20</li>`).join("");
   return `
     <div class="event-card season-attribute-progression" style="margin-top:8px">
       <h3>Évolution des qualités cette saison</h3>
-      ${changes.length
-        ? `<ul>${changes.map(item => `<li>${escapeHtml(item.label)} : +${item.delta}/20</li>`).join("")}</ul>`
-        : "<p>Aucune progression mesurable sur ces qualités cette saison. Le travail et les choix des prochaines saisons pourront relancer leur évolution.</p>"}
+      ${!report.available ? `<p>${escapeHtml(report.reason)}</p>` : `
+        <p><strong>${report.improved.length}</strong> en progrès · <strong>${report.stable.length}</strong> stables · <strong>${report.regressed.length}</strong> en recul.</p>
+        ${report.improved.length ? `<p><strong>En progrès</strong></p><ul>${list(report.improved,"+")}</ul>` : ""}
+        ${report.stable.length ? `<p><strong>Stables</strong></p><ul>${list(report.stable,"")}</ul>` : ""}
+        ${report.regressed.length ? `<p><strong>En recul</strong></p><ul>${list(report.regressed,"−")}</ul>` : ""}
+        <small>Comparaison fondée sur ${report.compared} compétence(s) disposant de deux relevés réels.</small>
+      `}
     </div>
   `;
 }
@@ -2811,19 +2835,27 @@ function renderSeasonStatDetail(season) {
 }
 
 function renderSeasonProgressionDetail(season, career) {
-  const before = season?.attributesBefore || {};
-  const after = season?.attributesAfter || season?.attributes || {};
-  const readinessBefore = getPlayerReadinessProfile({player:{...(career.player || {}),attributes:before}});
-  const readinessAfter = season?.playerReadiness || getPlayerReadinessProfile(career);
-  const dimensions = [{label:'Technique',before:readinessBefore.technical,after:readinessAfter.technical},{label:'Décisions',before:readinessBefore.decisions,after:readinessAfter.decisions},{label:'Tactique',before:readinessBefore.tactical,after:readinessAfter.tactical}];
+  const report = getSeasonAttributeChanges(season);
+  const after = season?.attributesAfter;
+  const before = season?.attributesBefore;
+  const dimensions = report.available && ATTRIBUTE_KEYS.every(key => Object.prototype.hasOwnProperty.call(before,key) && Object.prototype.hasOwnProperty.call(after,key))
+    ? (() => {
+        const readinessBefore=getPlayerReadinessProfile({player:{...(career.player||{}),attributes:before}});
+        const readinessAfter=season?.playerReadiness||getPlayerReadinessProfile({player:{...(career.player||{}),attributes:after}});
+        return [{label:'Technique',before:readinessBefore.technical,after:readinessAfter.technical},{label:'Décisions',before:readinessBefore.decisions,after:readinessAfter.decisions},{label:'Tactique',before:readinessBefore.tactical,after:readinessAfter.tactical}];
+      })() : [];
   const labels = {control:'Contrôle',technique:'Technique',passing:'Passe',pace:'Vitesse',power:'Puissance',stamina:'Endurance',finishing:'Finition',defending:'Défense',vision:'Vision',acceleration:'Accélération',agility:'Agilité',dribbling:'Dribble',aerial:'Jeu aérien',positioning:'Placement',composure:'Sang-froid',reflexes:'Réflexes',handling:'Prises de balle',diving:'Détente',kicking:'Jeu au pied',command:'Commandement'};
-  const changes = ATTRIBUTE_KEYS.map(key => ({key,delta:Math.round(((Number(after[key] || 0)-Number(before[key] || 0))/5)*10)/10})).filter(item => item.delta !== 0).sort((a,b) => Math.abs(b.delta)-Math.abs(a.delta)).slice(0,5);
-  return '<div class="event-card season-progression-detail"><h3>Progression du joueur</h3><p class="review-role">Évolution du profil global sur la saison (sur 100)</p>' +
-    dimensions.map(item => '<p class="review-role"><strong>' + item.label + '</strong> : ' + item.before + ' → ' + item.after + ' (' + (item.after-item.before>0?'+':'') + (item.after-item.before) + ')</p>').join('') +
-    '<p class="review-role"><strong>Compétences les plus modifiées</strong></p>' +
-    (changes.length ? '<ul>' + changes.map(item => '<li>' + escapeHtml(labels[item.key] || item.key) + ' : ' + (item.delta>0?'+':'') + item.delta + '/20</li>').join('') + '</ul>' : '<p>Aucune variation mesurable sur les compétences cette saison.</p>') +
-    (season?.experienceLearning?.length ? '<p class="review-role"><strong>Apprentissage en match</strong></p><ul>' + season.experienceLearning.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' : '<p class="review-role">Pas de progression liée aux matchs cette saison : le temps de jeu a été insuffisant ou les gains trop faibles pour être mesurés.</p>') +
-    '<small>Les choix d’entraînement orientent les progrès. Les matchs développent aussi les automatismes propres au poste, mais les gains restent modestes et dépendent du niveau de performance, du temps de jeu, de l’âge et du potentiel.</small></div>';
+  const list = (items,sign) => items.map(item=>'<li>'+escapeHtml(labels[item.key]||item.key)+' : '+sign+Math.abs(item.delta)+'/20</li>').join('');
+  return '<div class="event-card season-progression-detail"><h3>Progression technique de la saison</h3>' +
+    (dimensions.length ? '<p class="review-role">Profil global : technique, décisions et tactique comparés entre les deux relevés.</p>'+dimensions.map(item=>'<p class="review-role"><strong>'+item.label+'</strong> : '+item.before+' → '+item.after+' ('+(item.after-item.before>0?'+':'')+(item.after-item.before)+')</p>').join('') : '') +
+    (!report.available ? '<p>'+escapeHtml(report.reason)+'</p>' :
+      '<p><strong>'+report.improved.length+'</strong> compétences en progrès · <strong>'+report.stable.length+'</strong> stables · <strong>'+report.regressed.length+'</strong> en recul.</p>'+
+      (report.improved.length?'<p class="review-role"><strong>Progrès</strong></p><ul>'+list(report.improved,'+')+'</ul>':'')+
+      (report.stable.length?'<p class="review-role"><strong>Stagnations</strong></p><ul>'+list(report.stable,'')+'</ul>':'')+
+      (report.regressed.length?'<p class="review-role"><strong>Régressions</strong></p><ul>'+list(report.regressed,'−')+'</ul>':'')+
+      '<small>Analyse calculée sur '+report.compared+' compétence(s) avec des valeurs présentes au début et à la fin de saison.</small>') +
+    (season?.experienceLearning?.length ? '<p class="review-role"><strong>Apprentissage en match</strong></p><ul>' + season.experienceLearning.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' : '<p class="review-role">Aucun apprentissage de match mesurable n’est enregistré pour cette saison.</p>') +
+    '<small>Les tendances reflètent les valeurs enregistrées, pas une promesse de progression future. L’âge, le temps de jeu, la régularité, le poste et le potentiel influencent l’évolution.</small></div>';
 }
 function renderSeasonDecisionImpact(season) {
   const decisions = (season?.decisionChoices || []).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
@@ -4027,6 +4059,7 @@ function seasonResultScreen(careerId, decisionIndex) {
       ${hasSeason ? `
         ${renderCareerChapter(career, lastSeason)}
         ${renderDevelopmentReport(career, lastSeason, false)}
+        ${renderSeasonProgressionDetail(lastSeason, career)}
         <div class="event-card season-review compact-review consequence-review">
           <div class="consequence-section-heading"><h3>Bilan de saison</h3><span>${escapeHtml(lastSeason.squadRole || "Effectif")}</span></div>
           <div class="review-stats consequence-stats">
