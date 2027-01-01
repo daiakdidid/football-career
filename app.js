@@ -544,6 +544,15 @@ function getAmateurClubPool(location) {
 }
 
 function getStartClubOptions(location, age) {
+  if (location?.unverifiedLocation) return [];
+  // Un lieu international absent du répertoire ne peut hériter d'un bassin
+  // national ou d'un relais arbitraire via la logique de repli.
+  if (location?.country && location.country !== "France") {
+    const knownCities = cityDirectory[location.country] || [];
+    const knownCity = knownCities.some(item => item.city.toLocaleLowerCase() === String(location.city || "").toLocaleLowerCase());
+    const knownRegion = knownCities.some(item => item.region === location.region);
+    if (!knownCity && !knownRegion) return [];
+  }
   const localNames = getAmateurClubPool(location);
   const localOptions = localNames.map(name => {
     const knownLocation = findKnownClubLocation(name, location.country);
@@ -687,8 +696,13 @@ function getCityClubHubName(city) {
   // Priorité à une ville-relais déjà documentée dans le même département,
   // comté, province ou Land. On évite ainsi d'envoyer une petite commune vers
   // une métropole située à plusieurs centaines de kilomètres.
-  const targetArea = (cityDirectory[city.country] || [])
-    .find(item => item.city.toLocaleLowerCase() === city.city.toLocaleLowerCase())?.region || city.region;
+  const knownCities = cityDirectory[city.country] || [];
+  const knownCity = knownCities.find(item => item.city.toLocaleLowerCase() === city.city.toLocaleLowerCase());
+  const knownRegion = knownCities.some(item => item.region === city.region);
+  // Une zone administrative inconnue ne constitue pas une preuve de proximité.
+  // Sans ville ou région présente dans le répertoire, aucun relais ne peut être choisi.
+  if (city.country !== "France" && !knownCity && !knownRegion) return null;
+  const targetArea = knownCity?.region || city.region;
   const sameAreaAnchors = locations.filter(item => {
     if (item.country !== city.country || item.city === city.city || !item.clubs?.length) return false;
     const area = (cityDirectory[item.country] || [])
@@ -699,21 +713,26 @@ function getCityClubHubName(city) {
   // alphabétique parmi les villes-relais : cela évite qu'une petite commune
   // soit rattachée à un club éloigné simplement parce que sa ville commence
   // plus tôt dans l'alphabet.
-  const countryGroups = groups[city.country] || {};
-  const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
-  if (hubName) return hubName;
+  // Les correspondances larges historiques ne sont conservées que pour
+  // la France, où elles servent de dernier recours avec les bassins régionaux.
+  // Pour les quatre autres pays, un relais n'est valide que si une fiche de
+  // club existe dans exactement la même zone administrative connue.
+  if (city.country === "France") {
+    const countryGroups = groups.France || {};
+    const hubName = Object.entries(countryGroups).find(([, regions]) => regions.includes(city.region))?.[0];
+    if (hubName) return hubName;
+  }
 
-  // Si aucune zone n'est cartographiée, on conserve un relais documenté
-  // dans le même département, comté, province ou Land.
   if (sameAreaAnchors.length) {
     sameAreaAnchors.sort((a, b) => a.city.localeCompare(b.city));
     return sameAreaAnchors[0].city;
   }
-  return city.country === "France" ? "Paris" :
-    city.country === "Angleterre" ? "Birmingham" :
-    city.country === "Espagne" ? "Madrid" :
-    city.country === "Italie" ? "Milan" : "Frankfurt";
+
+  // Aucun relais national générique : mieux vaut signaler l'absence de bassin
+  // vérifié que présenter un club distant comme régional.
+  return city.country === "France" ? "Paris" : null;
 }
+window.getCityClubHubName = getCityClubHubName;
 
 function getFrenchAmateurRegion(region) {
   const regions = {
@@ -822,9 +841,12 @@ function cityToLocation(city) {
   // documenté dans le même secteur géographique. Le jeu ne fabrique ni club,
   // ni adresse, ni distance : la ville de référence reste distincte du joueur.
   const hubName = getCityClubHubName(city);
-  const hub = locations.find(location => location.country === city.country && location.city === hubName)
-    || starterLocationOverrides[city.country]?.[hubName];
+  const hub = hubName
+    ? (locations.find(location => location.country === city.country && location.city === hubName)
+      || starterLocationOverrides[city.country]?.[hubName])
+    : null;
   const amateurRegion = city.country === "France" ? getFrenchAmateurRegion(city.region) : null;
+  const unverifiedInternationalLocation = city.country !== "France" && !hubName;
   const regionalClubs = amateurRegion ? gameData.amateurClubs?.France?.regions?.[amateurRegion] : null;
   return {
     city: city.city,
@@ -837,7 +859,8 @@ function cityToLocation(city) {
     clubsPrecision: "regional",
     amateurRegion,
     referenceCity: hub?.city || null,
-    regionalClubPool: Boolean(regionalClubs?.length)
+    regionalClubPool: Boolean(regionalClubs?.length),
+    unverifiedLocation: unverifiedInternationalLocation
   };
 }
 

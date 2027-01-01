@@ -3370,7 +3370,12 @@ const { chromium } = require("playwright");
         for (const city of cities) {
           const location = cityToLocation(city);
           const clubs = getStartClubOptions(location, 5);
-          if (!clubs.length) missing.push({ country, city:city.city, region:city.region });
+          // Une ville internationale sans relais administratif documenté peut
+          // légitimement ne proposer aucun bassin tant que ses clubs locaux
+          // n'ont pas été vérifiés. La France conserve son contrôle de couverture.
+          if (!clubs.length && (country === "France" || getCityClubHubName(city))) {
+            missing.push({ country, city:city.city, region:city.region });
+          }
         }
       }
       return { counts, total:Object.values(counts).reduce((sum, count) => sum + count, 0), missing };
@@ -3440,7 +3445,12 @@ const { chromium } = require("playwright");
           for (const age of ages) {
             const options = getStartClubOptions(location, age);
             totals[age] = (totals[age] || 0) + options.length;
-            if (!options.length) missing.push({country, city:city.city, region:city.region, age});
+            // Les villes internationales sans bassin vérifié ne doivent pas
+            // être artificiellement rattachées à un club éloigné. En revanche,
+            // tout bassin documenté reste contrôlé pour chaque âge testé.
+            if (!options.length && (country === "France" || getCityClubHubName(city))) {
+              missing.push({country, city:city.city, region:city.region, age});
+            }
           }
         }
       }
