@@ -1506,3 +1506,21 @@ textarea {
 .decision-context strong { display: block; margin-bottom: 5px; font-size: 14px; }
 .decision-context p { margin: 0; line-height: 1.5; color: var(--text, #252925); }
 .choice-button .choice-effect { display: block; margin-top: 7px; color: var(--muted, #647067); font-size: 12px; line-height: 1.35; }
+
+
+/* Seasonal decision and career report layout */
+.decision-question{margin:18px 0 12px;padding:14px 16px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--surface,#fff)}
+.decision-question>strong{font-size:1.08rem}
+.decision-question p{margin:6px 0 0;color:var(--muted,#666)}
+.seasonal-decision-choices{display:grid;gap:10px}
+.seasonal-choice{display:grid!important;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:10px;text-align:left!important}
+.choice-letter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,#d7d7d7);border-radius:50%;font-weight:750}
+.choice-copy{display:grid;gap:5px;min-width:0}
+.choice-copy>strong{font-size:1rem}
+.individual-attribute-report .table-wrap,.career-opportunity-panel .table-wrap{overflow-x:auto}
+.individual-attribute-report table,.career-opportunity-panel table{width:100%;border-collapse:collapse}
+.individual-attribute-report th,.individual-attribute-report td,.career-opportunity-panel th,.career-opportunity-panel td{padding:10px 6px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left}
+.individual-attribute-report th:not(:first-child),.individual-attribute-report td:not(:first-child){text-align:right;white-space:nowrap}
+.individual-attribute-report .attribute-delta{font-weight:700}
+.career-opportunity-panel small{display:block;margin-top:12px;color:var(--muted,#666)}
+@media(max-width:520px){.individual-attribute-report th,.individual-attribute-report td,.career-opportunity-panel th,.career-opportunity-panel td{font-size:.88rem;padding:9px 4px}.seasonal-choice{padding:12px}}
