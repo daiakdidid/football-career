@@ -281,6 +281,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
       const seasonComparison=getSeasonComparison(currentSeasonFixture,previousSeasonFixture);
       const seasonComparisonTracksContext = seasonComparison.available && seasonComparison.appearances.delta===5 && seasonComparison.participation.delta===10 && seasonComparison.starts.delta===5 && seasonComparison.goals.delta===4 && seasonComparison.assists.delta===1 && seasonComparison.positionChanged;
       const firstSeasonComparisonIsHonest = !getSeasonComparison(currentSeasonFixture,null).available;
+      const missingMatchTotalsDoNotInventParticipation = getSeasonComparison({appearances:8},{appearances:10}).participation.current===null && getSeasonComparison({appearances:8},{appearances:10}).participation.delta===null;
       const careerChaptersProgressWithAge = [6,10,14,17,22,27,32,36].map(age =>
         getCareerChapter({age}).title);
       const careerChaptersAreAgeSpecific = new Set(careerChaptersProgressWithAge).size === careerChaptersProgressWithAge.length;
@@ -345,6 +346,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         legacySeasonReportRemainsSafe,
         seasonComparisonTracksContext,
         firstSeasonComparisonIsHonest,
+        missingMatchTotalsDoNotInventParticipation,
         careerChaptersAreAgeSpecific
       };
     });
@@ -363,7 +365,12 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.trainingRotationOffersVariedSkills ||
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
         !contract.trainingRespectsPosition ||
-        !contract.careerChaptersAreAgeSpecific) {
+        !contract.careerChaptersAreAgeSpecific ||
+        !contract.seasonReportSeparatesTrainingAndMatchLearning ||
+        !contract.legacySeasonReportRemainsSafe ||
+        !contract.seasonComparisonTracksContext ||
+        !contract.firstSeasonComparisonIsHonest ||
+        !contract.missingMatchTotalsDoNotInventParticipation) {
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
