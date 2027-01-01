@@ -1499,3 +1499,10 @@ textarea {
   .season-hero-review .season-hero-stats strong { font-size: 27px; }
   .season-hero-review .season-hero-stats small { font-size: 10px; }
 }
+
+
+/* Décisions saisonnières : contexte du staff et effets des choix. */
+.decision-context { margin: 16px 0; padding: 15px 16px; border-left: 3px solid var(--accent, #557a62); border-radius: 10px; background: var(--surface-muted, #f3f5f2); }
+.decision-context strong { display: block; margin-bottom: 5px; font-size: 14px; }
+.decision-context p { margin: 0; line-height: 1.5; color: var(--text, #252925); }
+.choice-button .choice-effect { display: block; margin-top: 7px; color: var(--muted, #647067); font-size: 12px; line-height: 1.35; }
