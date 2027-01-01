@@ -3057,15 +3057,21 @@ function renderIndividualAttributeComparison(season) {
   const after = season.attributesAfter || season.attributes || {};
   const keys = ["vision","composure","passing","control","technique","agility","pace"];
   const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
-  const rows = keys.filter(key => Number.isFinite(Number(before[key])) && Number.isFinite(Number(after[key])))
-    .map(key => {
-      const start = Math.round(Number(before[key]) / 5 * 10) / 10;
-      const end = Math.round(Number(after[key]) / 5 * 10) / 10;
-      const delta = Math.round((end-start)*10)/10;
-      return '<tr><td>'+labels[key]+'</td><td>'+start+'/20</td><td>'+end+'/20</td><td class="attribute-delta">'+(delta>0?'+':'')+delta+'</td></tr>';
-    }).join("");
+  const measured = keys.filter(key => Number.isFinite(Number(before[key])) && Number.isFinite(Number(after[key]))).map(key => ({
+    key,label:labels[key],start:Math.round(Number(before[key])/5*10)/10,end:Math.round(Number(after[key])/5*10)/10
+  }));
+  const rows = measured.map(item => {
+    const delta = Math.round((item.end-item.start)*10)/10;
+    return '<tr><td>'+item.label+'</td><td>'+item.start+'/20</td><td>'+item.end+'/20</td><td class="attribute-delta">'+(delta>0?'+':'')+delta+'</td></tr>';
+  }).join("");
   if (!rows) return '<section class="event-card individual-attribute-report"><h3>Bilan sportif individuel</h3><p>Les relevés de début et de fin de saison ne sont pas tous deux disponibles pour cette carrière.</p></section>';
-  return '<section class="event-card individual-attribute-report"><h3>2. Bilan sportif individuel</h3><p class="field-hint">Évaluations indicatives sur 20, calculées à partir des attributs enregistrés.</p><div class="table-wrap"><table><thead><tr><th>Compétence</th><th>Début saison</th><th>Fin saison</th><th>Évolution</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
+  const best = measured.slice().sort((a,b)=>b.end-a.end)[0];
+  const weak = measured.slice().sort((a,b)=>a.end-b.end)[0];
+  const years = String(season.year || "").match(/(\d{4})\D+(\d{4})/);
+  const startLabel = years ? "Juin "+years[1] : "Début saison";
+  const endLabel = years ? "Juin "+years[2] : "Fin saison";
+  const profile = '<div class="individual-profile"><strong>Ton profil commence à se dessiner</strong><p>Ton point fort actuel est '+escapeHtml(best.label.toLowerCase())+' ('+best.end+'/20).</p><p><strong>Point faible :</strong> '+escapeHtml(weak.label.toLowerCase())+' ('+weak.end+'/20), un axe à travailler progressivement.</p></div>';
+  return '<section class="event-card individual-attribute-report"><h3>2. Bilan sportif individuel</h3><p class="field-hint">Évaluations indicatives sur 20, calculées à partir des attributs enregistrés.</p><div class="table-wrap"><table><thead><tr><th>Compétence</th><th>'+startLabel+'</th><th>'+endLabel+'</th><th>Évolution</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+profile+'</section>';
 }
 window.renderIndividualAttributeComparison = renderIndividualAttributeComparison;
 
