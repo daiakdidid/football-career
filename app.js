@@ -1837,6 +1837,15 @@ const ENGLISH_PYRAMID_CLUB_CITIES = {
   "Bolton Wanderers":"Bolton","Bradford City":"Bradford","Doncaster Rovers":"Doncaster","Leicester City":"Leicester","Stockport County":"Manchester","Reading":"Reading",
   "Birmingham City":"Birmingham","Southampton":"Southampton","Norwich City":"Norwich","Middlesbrough":"Middlesbrough","Blackburn Rovers":"Blackburn","Preston North End":"Preston","Watford":"Watford","Coventry City":"Coventry","Portsmouth":"Portsmouth","Bristol City":"Bristol"
 };
+function isEnglishPyramidMarketLocationEligible(career, location) {
+  if (career?.location?.country !== "Angleterre" || location?.country !== "Angleterre") return false;
+  const age = Number(career.age || 0);
+  if (age >= 18) return true;
+  const currentRegion = career.location?.region || career.location?.department || null;
+  if (currentRegion) return (location.region || location.department || null) === currentRegion;
+  return Boolean(career.location?.city && location.city === career.location.city);
+}
+window.isEnglishPyramidMarketLocationEligible = isEnglishPyramidMarketLocationEligible;
 function getEnglishPyramidMarketCandidates(career) {
   if (career.location?.country !== "Angleterre" || Number(career.age || 0) < 16) return [];
   const currentLeague = career.currentClub?.leagueInfo || findLeagueMembership(career.currentClub?.name, "Angleterre");
@@ -1860,7 +1869,7 @@ function getEnglishPyramidMarketCandidates(career) {
     if (!city || name === career.currentClub?.name || rating < minimumRating(league.tier)) return;
     const location = locations.find(item => item.country === "Angleterre" && item.city === city) ||
       cityEntries.find(item => item.city === city);
-    if (!location) return;
+    if (!location || !isEnglishPyramidMarketLocationEligible(career, location)) return;
     if (candidates.some(item => item.name.toLowerCase() === name.toLowerCase())) return;
     const reputation = 12 + (6 - league.tier) * 4;
     const club = makeClub(name, location, career.age, league.tier, {
