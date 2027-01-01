@@ -111,6 +111,16 @@ const { chromium } = require("playwright");
       const firstClubOptionsStayLimited = firstClubPriorityOptions.length === 4 &&
         !firstClubPriorityOptions.some(item => item.id === "regional-academy");
       const firstClubOptionsDoNotMutateSource = firstClubSourceOrderBefore === firstClubSourceOrderAfter;
+      const domesticApproachAvailable = getMarketApproachAvailability(marketCareer, "country");
+      const abroadApproachUnavailableForYouth = !getMarketApproachAvailability(marketCareer, "abroad");
+      const eligibleAbroadCareer = {
+        age: 17, seasonNumber: 3, currentClub: { id: "club-17" },
+        stats: { rating: 65 }, coachTrust: 60,
+        seasons: [{ seasonNumber: 3, appearances: 12, totalTeamMatches: 20 }], marketApproaches: {}
+      };
+      const abroadApproachAvailableForEligiblePlayer = getMarketApproachAvailability(eligibleAbroadCareer, "abroad");
+      eligibleAbroadCareer.marketApproaches["17:3:abroad"] = true;
+      const marketApproachCannotBeRepeated = !getMarketApproachAvailability(eligibleAbroadCareer, "abroad");
       const currentClubBeforeMarket = JSON.stringify(marketCareer.currentClub);
       const stayOnlyOptions = getNextClubOptions(marketCareer);
       const stayIsAvailableWithoutExternalOffer = stayOnlyOptions.length === 1 && stayOnlyOptions[0].stayOffer === true && stayOnlyOptions[0].id === "club-actuel";
@@ -201,7 +211,11 @@ const { chromium } = require("playwright");
         unknownDistanceIsNotInvented,
         firstClubPrioritizesKnownProximity,
         firstClubOptionsStayLimited,
-        firstClubOptionsDoNotMutateSource
+        firstClubOptionsDoNotMutateSource,
+        domesticApproachAvailable,
+        abroadApproachUnavailableForYouth,
+        abroadApproachAvailableForEligiblePlayer,
+        marketApproachCannotBeRepeated
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -247,6 +261,17 @@ const { chromium } = require("playwright");
         firstClubPrioritizesKnownProximity: contract.firstClubPrioritizesKnownProximity,
         firstClubOptionsStayLimited: contract.firstClubOptionsStayLimited,
         firstClubOptionsDoNotMutateSource: contract.firstClubOptionsDoNotMutateSource
+      }));
+    }
+    if (!contract.domesticApproachAvailable ||
+        !contract.abroadApproachUnavailableForYouth ||
+        !contract.abroadApproachAvailableForEligiblePlayer ||
+        !contract.marketApproachCannotBeRepeated) {
+      throw new Error("Les démarches de mercato doivent respecter les seuils d’âge et de niveau, et rester limitées à une tentative par mercato : " + JSON.stringify({
+        domesticApproachAvailable: contract.domesticApproachAvailable,
+        abroadApproachUnavailableForYouth: contract.abroadApproachUnavailableForYouth,
+        abroadApproachAvailableForEligiblePlayer: contract.abroadApproachAvailableForEligiblePlayer,
+        marketApproachCannotBeRepeated: contract.marketApproachCannotBeRepeated
       }));
     }
     if (!contract.stayIsAvailableWithoutExternalOffer ||
