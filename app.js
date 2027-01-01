@@ -2872,8 +2872,8 @@ function getCareerChapter(career) {
   return {title:"Prolonger ta carrière",stage:"Derniers chapitres",text:"Le temps de jeu et le niveau peuvent évoluer. Ton expérience, ta condition physique et les besoins des clubs déterminent la suite."};
 }
 function renderCareerChapter(career, season = null) {
-  const chapter = getCareerChapter(career);
   const age = Number(season?.age ?? career?.age ?? 5);
+  const chapter = getCareerChapter({ ...career, age });
   const seasonNumber = Number(season?.seasonNumber ?? career?.seasonNumber ?? 1);
   return `<section class="event-card career-chapter">
     <div class="consequence-section-heading"><h3>${escapeHtml(chapter.title)}</h3><span>${escapeHtml(chapter.stage)}</span></div>
