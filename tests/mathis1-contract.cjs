@@ -85,6 +85,26 @@ const { chromium } = require("playwright");
         excludesWrongAge: !localClubOptions.some(item => item.name === "Club trop jeune"),
         noDuplicateClubs: new Set(localClubOptions.map(item => item.name)).size === localClubOptions.length
       };
+      const marketCareer = {
+        age: 11, seasonNumber: 2,
+        currentClub: { id: "club-actuel", name: "Club actuel", city: "Ville test", country: "France", type: "amateur" },
+        location: { city: "Ville test", country: "France" },
+        seasons: [{ seasonNumber: 2, endOfSeasonMarket: { stayAvailable: true } }],
+        interests: [], loanOffers: []
+      };
+      const currentClubBeforeMarket = JSON.stringify(marketCareer.currentClub);
+      const stayOnlyOptions = getNextClubOptions(marketCareer);
+      const stayIsAvailableWithoutExternalOffer = stayOnlyOptions.length === 1 && stayOnlyOptions[0].stayOffer === true && stayOnlyOptions[0].id === "club-actuel";
+      marketCareer.interests = [{ id: "club-voisin", name: "Club voisin", city: "Commune voisine", country: "France", distanceKm: 8, locationPrecision: "nearby", contact: true }];
+      const stayAndInterestOptions = getNextClubOptions(marketCareer);
+      const stayAndExternalInterestAreBothSelectable = stayAndInterestOptions.length === 2 && stayAndInterestOptions.some(item => item.stayOffer) && stayAndInterestOptions.some(item => item.id === "club-voisin");
+      marketCareer.seasons[0].endOfSeasonMarket.stayAvailable = false;
+      const notRetainedOptions = getNextClubOptions(marketCareer);
+      const stayIsRemovedWhenNotRetained = !notRetainedOptions.some(item => item.stayOffer);
+      const marketDoesNotTransferAutomatically = JSON.stringify(marketCareer.currentClub) === currentClubBeforeMarket;
+      const knownDistanceIsDisplayed = getClubMarketLocationLabel({ city: "Commune voisine", distanceKm: 8 }) === "Commune voisine · 8 km";
+      const unknownDistanceIsNotInvented = getClubMarketLocationLabel({ city: "Ville régionale", locationPrecision: "regional" }) === "Ville régionale · secteur régional";
+
       const legacySave = {
         id: "legacy-mathis1-fixture", age: 11, year: 2033, startYear: 2027,
         seasonNumber: 7, status: "saison-terminee", talent: 48,
@@ -153,7 +173,13 @@ const { chromium } = require("playwright");
         midfielderDeclineStartsAt30,
         goalkeeperDeclineWaitsUntil34,
         noExposureNoDecline,
-        localClubEligibilityContract
+        localClubEligibilityContract,
+        stayIsAvailableWithoutExternalOffer,
+        stayAndExternalInterestAreBothSelectable,
+        stayIsRemovedWhenNotRetained,
+        marketDoesNotTransferAutomatically,
+        knownDistanceIsDisplayed,
+        unknownDistanceIsNotInvented
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -191,6 +217,21 @@ const { chromium } = require("playwright");
     }
     if (!Object.values(contract.localClubEligibilityContract).every(Boolean)) {
       throw new Error("Les clubs proposés doivent respecter l’âge, conserver la proximité connue et éviter les doublons : " + JSON.stringify(contract.localClubEligibilityContract));
+    }
+    if (!contract.stayIsAvailableWithoutExternalOffer ||
+        !contract.stayAndExternalInterestAreBothSelectable ||
+        !contract.stayIsRemovedWhenNotRetained ||
+        !contract.marketDoesNotTransferAutomatically ||
+        !contract.knownDistanceIsDisplayed ||
+        !contract.unknownDistanceIsNotInvented) {
+      throw new Error("Le marché de l'intersaison doit préserver le club actuel, afficher uniquement les distances connues et ne jamais transférer automatiquement : " + JSON.stringify({
+        stayIsAvailableWithoutExternalOffer: contract.stayIsAvailableWithoutExternalOffer,
+        stayAndExternalInterestAreBothSelectable: contract.stayAndExternalInterestAreBothSelectable,
+        stayIsRemovedWhenNotRetained: contract.stayIsRemovedWhenNotRetained,
+        marketDoesNotTransferAutomatically: contract.marketDoesNotTransferAutomatically,
+        knownDistanceIsDisplayed: contract.knownDistanceIsDisplayed,
+        unknownDistanceIsNotInvented: contract.unknownDistanceIsNotInvented
+      }));
     }
     if (!contract.migrationPreservesChosenClub || !contract.migrationPreservesCareerRecord || !contract.migrationDoesNotInventProfessionalStatus) {
       throw new Error("La migration doit conserver le club choisi et l'historique sans inventer de statut professionnel : " + JSON.stringify({
