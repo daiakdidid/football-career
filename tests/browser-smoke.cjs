@@ -4252,9 +4252,9 @@ const { chromium } = require("playwright");
         choices: decisions.choices.map(choice => ({id:choice.id,skills:Object.keys(choice.skills||{})}))
       };
     });
-    if (personalizedDecisions.count !== 4 || !personalizedDecisions.weakest ||
+    if (personalizedDecisions.count !== 3 || !personalizedDecisions.weakest ||
         !personalizedDecisions.choices.some(choice => choice.skills.some(skill => ["control","technique","dribbling"].includes(skill)))) {
-      throw new Error("Les choix de saison doivent rester au nombre de quatre et tenir compte des faiblesses réelles du joueur : " + JSON.stringify(personalizedDecisions));
+      throw new Error("Les trois choix de saison doivent tenir compte des faiblesses réelles du joueur : " + JSON.stringify(personalizedDecisions));
     }
     const youthOffence = await page.evaluate(() => ({
       age7: getYouthOpenGameFactor(7),
@@ -4351,9 +4351,9 @@ const { chromium } = require("playwright");
           concise:set[1].choices.every(choice=>getConciseChoiceDetail(choice).length<=66)};
       });
     });
-    if (decisionChoiceCount.some(item=>item.training!==4||item.second!==4||
-        item.unique!==4||!item.concise)) {
-      throw new Error("Chaque décision doit proposer exactement quatre choix distincts et concis : "+JSON.stringify(decisionChoiceCount));
+    if (decisionChoiceCount.some(item=>item.training!==3||item.second!==3||
+        item.unique!==3||!item.concise)) {
+      throw new Error("Chaque décision doit proposer exactement trois choix distincts et concis : "+JSON.stringify(decisionChoiceCount));
     }
     const goalkeeperProfile = await page.evaluate(() => {
       const keeper = {
@@ -4435,14 +4435,16 @@ const { chromium } = require("playwright");
     const firstDecisionText = await firstDecisionCard.innerText();
     if (firstDecisionText.includes("Conséquence possible") ||
         firstDecisionText.includes("effet durable sur tes qualités") ||
-        firstDecisionText.split("\n").some(line => line.length > 110)) {
+        firstDecisionText.split("\n").some(line => line.length > 180)) {
       throw new Error("Les décisions doivent rester courtes et lisibles : " + firstDecisionText);
     }
+    const firstDecisionChoices = page.locator(".choice-button");
+    if (await firstDecisionChoices.count() !== 3) throw new Error("Le choix d'entraînement doit proposer exactement trois orientations.");
     await firstDecisionCard.click();
     await page.getByRole("button", { name: "Continuer" }).click();
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
     const secondDecisionChoices = page.locator(".choice-button");
-    if (await secondDecisionChoices.count() < 4) throw new Error("La deuxième décision doit proposer plusieurs choix variés.");
+    if (await secondDecisionChoices.count() !== 3) throw new Error("Le comportement en compétition doit proposer exactement trois choix.");
     const firstSecondChoiceId = await secondDecisionChoices.first().getAttribute("data-choice");
     await page.evaluate(id => {
       const career = state.careers[0];

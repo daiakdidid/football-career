@@ -3171,7 +3171,7 @@ function getAdaptiveTrainingChoices(career, baseChoices = []) {
   const roleSkill = position === "Gardien" ? "reflexes"
     : position === "Défenseur" ? "defending"
       : position === "Attaquant" ? "finishing" : "vision";
-  const choices = (baseChoices || []).slice(0,4).map((choice,index) => ({
+  const choices = (baseChoices || []).slice(0,3).map((choice,index) => ({
     ...choice, skills:{...(choice.skills || {})}, impact:{...(choice.impact || {})}
   }));
   if (choices[0]) {
@@ -3190,27 +3190,27 @@ function getAdaptiveTrainingChoices(career, baseChoices = []) {
     choices[2].detail = (choices[2].detail || "") + " Point de vigilance individuel : " + (labels[weakest] || weakest) + ".";
     choices[2].skills[weakest] = Number(choices[2].skills[weakest] || 0) + .18;
   }
-  if (choices[3]) {
+  if (choices[2]) {
     if (objective === "playing-time") {
-      choices[3].title += " · priorité à la disponibilité";
-      choices[3].detail = (choices[3].detail || "") + " Ton objectif donne la priorité à la récupération et à la capacité d'enchaîner les matchs.";
-      choices[3].skills.stamina = Number(choices[3].skills.stamina || 0) + .2;
-      choices[3].impact.playingTime = Number(choices[3].impact.playingTime || 0) + 1;
-      choices[3].impact.recovery = Number(choices[3].impact.recovery || 0) + 1;
-      choices[3].impact.fatigue = Number(choices[3].impact.fatigue || 0) - .5;
+      choices[2].title += " · priorité à la disponibilité";
+      choices[2].detail = (choices[2].detail || "") + " Ton objectif donne la priorité à la récupération et à la capacité d'enchaîner les matchs.";
+      choices[2].skills.stamina = Number(choices[2].skills.stamina || 0) + .2;
+      choices[2].impact.playingTime = Number(choices[2].impact.playingTime || 0) + 1;
+      choices[2].impact.recovery = Number(choices[2].impact.recovery || 0) + 1;
+      choices[2].impact.fatigue = Number(choices[2].impact.fatigue || 0) - .5;
     } else if (objective === "competition") {
-      choices[3].title += " · exigence renforcée";
-      choices[3].detail = (choices[3].detail || "") + " Ton objectif t'expose à un travail plus exigeant, avec une charge et une concurrence plus fortes.";
-      choices[3].skills[roleSkill] = Number(choices[3].skills[roleSkill] || 0) + .2;
-      choices[3].skills.composure = Number(choices[3].skills.composure || 0) + .15;
-      choices[3].impact.training = Number(choices[3].impact.training || 0) + .5;
-      choices[3].impact.exposure = Number(choices[3].impact.exposure || 0) + .4;
-      choices[3].impact.fatigue = Number(choices[3].impact.fatigue || 0) + .4;
+      choices[2].title += " · exigence renforcée";
+      choices[2].detail = (choices[2].detail || "") + " Ton objectif t'expose à un travail plus exigeant, avec une charge et une concurrence plus fortes.";
+      choices[2].skills[roleSkill] = Number(choices[2].skills[roleSkill] || 0) + .2;
+      choices[2].skills.composure = Number(choices[2].skills.composure || 0) + .15;
+      choices[2].impact.training = Number(choices[2].impact.training || 0) + .5;
+      choices[2].impact.exposure = Number(choices[2].impact.exposure || 0) + .4;
+      choices[2].impact.fatigue = Number(choices[2].impact.fatigue || 0) + .4;
     } else {
-      choices[3].title += " · travail individualisé";
-      choices[3].detail = (choices[3].detail || "") + " Ton objectif privilégie un travail régulier sur ton point faible : " + (labels[weakest] || weakest) + ".";
-      choices[3].skills[weakest] = Number(choices[3].skills[weakest] || 0) + .35;
-      choices[3].impact.training = Number(choices[3].impact.training || 0) + .5;
+      choices[2].title += " · travail individualisé";
+      choices[2].detail = (choices[2].detail || "") + " Ton objectif privilégie un travail régulier sur ton point faible : " + (labels[weakest] || weakest) + ".";
+      choices[2].skills[weakest] = Number(choices[2].skills[weakest] || 0) + .35;
+      choices[2].impact.training = Number(choices[2].impact.training || 0) + .5;
     }
   }
   return choices;
@@ -3226,7 +3226,8 @@ function getNonRepeatingTrainingChoices(career, choiceGroups = [], supplements =
  const weights=getPositionAttributeWeights(career?.player?.position||'Milieu')||{},attributes=career?.player?.attributes||{};
  const score=choice=>{const skills=Object.keys(choice.skills||{});const need=skills.reduce((sum,key)=>sum+Number(weights[key]||0)*Math.max(0,75-Number(attributes[key]||25)),0);const rotation=((season*17+[...choice.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%23)/100;return (preferredIds.has(choice.id)?1000:0)+need+Math.min(.12,skills.length*.025)+rotation;};
  const selected=[],remaining=pool.slice();
- const seasonalAnchor=choiceGroups?.[season-1]?.[season===1?1:0];
+ const seasonalAnchorIndex=season===1?1:season===2?2:season===3?3:0;
+ const seasonalAnchor=choiceGroups?.[0]?.[seasonalAnchorIndex];
  if(seasonalAnchor&&!recentIds.has(seasonalAnchor.id)){const anchorIndex=remaining.findIndex(item=>item.id===seasonalAnchor.id);if(anchorIndex>=0)selected.push(remaining.splice(anchorIndex,1)[0]);}
  while(selected.length<4&&remaining.length){const ranked=remaining.map(choice=>({choice,score:score(choice)})).sort((a,b)=>b.score-a.score);const next=ranked.find(item=>selected.every(existing=>Object.keys(item.choice.skills||{}).filter(key=>Object.prototype.hasOwnProperty.call(existing.skills||{},key)).length<2))||ranked[0];selected.push(next.choice);remaining.splice(remaining.findIndex(item=>item.id===next.choice.id),1);}
  return selected;
@@ -3395,7 +3396,7 @@ function decisionTemplates(age, career = null) {
   });
   const candidateChoices = distinctChoices.length >= 4 ? distinctChoices : uniqueChoices;
   const rankedChoices=candidateChoices.map(choice=>({choice,score:choicePriority(choice)})).sort((a,b)=>b.score-a.score);
-  const choices=rankedChoices.slice(0,4).map(item=>item.choice);
+  const choices=rankedChoices.slice(0,3).map(item=>item.choice);
   const firstChoiceId = firstDecision?.choiceId || "";
   const firstWasTechnical = firstChoiceId.startsWith("train-") || firstChoiceId.startsWith("keeper-");
   const secondTitle = recovering ? "Comment gérer mon retour ?" :

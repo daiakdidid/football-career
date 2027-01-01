@@ -258,8 +258,8 @@ const { chromium } = require("playwright");
         age, developmentObjective:"progress",
         player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}
       }, trainingBase));
-      const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
-        choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
+      const adaptiveTrainingHasThreeDistinctChoices = adaptiveTrainingByAge.every(choices =>
+        choices.length === 3 && new Set(choices.map(choice => choice.id)).size === 3);
       const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
        const trainingNarrativeCoverage = [
  'train-scan-before-receive','train-first-touch-space','train-switch-play','train-defensive-transition',
@@ -305,12 +305,12 @@ const rotationSecond=getNonRepeatingTrainingChoices(rotationCareer,rotationPool)
 const trainingRotationAvoidsRecentChoice=rotationFirst.length===4&&rotationSecond.length===4&&!rotationSecond.some(choice=>choice.id===rotationFirst[0].id);
 const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>rotationSecond.slice(index+1).every(other=>Object.keys(choice.skills||{}).filter(key=>Object.prototype.hasOwnProperty.call(other.skills||{},key)).length<2));
       const objectiveTrainingOptions = ["progress","playing-time","competition"].map(objective =>
-        getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[3]);
+        getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[2]);
       const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.title)).size === 3 &&
         objectiveTrainingOptions.some(choice => Number(choice.impact?.playingTime || 0) > 0) &&
         objectiveTrainingOptions.some(choice => Number(choice.impact?.exposure || 0) > 0);
-      const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
-      const attackerPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Attaquant",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
+      const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[2];
+      const attackerPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Attaquant",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[2];
       const trainingRespectsPosition = goalkeeperPressureChoice.skills.reflexes > 0 && attackerPressureChoice.skills.finishing > 0;
        const seasonDevelopmentFixture = {
  decisions:['Ancien choix 1','Ancien choix 2'],
@@ -395,7 +395,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         abroadApproachUnavailableForYouth,
         abroadApproachAvailableForEligiblePlayer,
         marketApproachCannotBeRepeated,
-        adaptiveTrainingHasFourDistinctChoices,
+        adaptiveTrainingHasThreeDistinctChoices,
         ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage,
         trainingNarrativesAreDistinct,
@@ -420,11 +420,11 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
     const invalid = contract.cases.filter(item =>
       item.decisionCount !== 2 ||
       item.choiceCounts.length !== 2 ||
-      item.choiceCounts.some(count => count !== 4) ||
+      item.choiceCounts.some(count => count !== 3) ||
       item.duplicateIds || item.emptyChoices
     );
-    if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
-    if (!contract.adaptiveTrainingHasFourDistinctChoices ||
+    if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de trois choix distincts. " + JSON.stringify(invalid));
+    if (!contract.adaptiveTrainingHasThreeDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
         !contract.trainingNarrativeCoverage ||
         !contract.trainingNarrativesAreDistinct ||
@@ -445,7 +445,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.legacyAttributeSnapshotDoesNotInventProgress ||
         !contract.partialAttributeSnapshotOnlyComparesKnownValues) {
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
-        adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
+        adaptiveTrainingHasThreeDistinctChoices: contract.adaptiveTrainingHasThreeDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage: contract.trainingNarrativeCoverage,
         trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,
@@ -577,7 +577,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
       }));
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript : " + pageErrors.join(" | "));
-    console.log("Contrat Mathis1 : 24 profils âge/poste, deux décisions et quatre choix distincts : OK");
+    console.log("Contrat Mathis1 : 24 profils âge/poste, deux décisions et trois choix distincts : OK");
     console.log("Contrôles de base âge/recrutement et blessures : OK");
   } finally {
     await browser.close();
