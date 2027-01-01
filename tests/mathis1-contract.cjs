@@ -72,7 +72,7 @@ const { chromium } = require("playwright");
         country: "France", city: "Ville test", clubsPrecision: "city", clubs: ["Club local U12", "Club trop jeune"],
         clubDetails: {
           "Club local U12": { minAge: 10, maxAge: 12, youthCompetition: "U12 district" },
-          "Club trop jeune": { minAge: 5, maxAge: 9, youthCompetition: "U9 district" }
+          "Club trop jeune": { verifiedMinAge: 12, youthCompetition: "adultes uniquement" }
         },
         nearbyClubs: [
           { name: "Club voisin U12", city: "Commune voisine", distanceKm: 8, minAge: 10, maxAge: 14, youthCompetition: "U12 district" },
