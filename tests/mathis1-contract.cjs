@@ -111,6 +111,24 @@ const { chromium } = require("playwright");
       const firstClubOptionsStayLimited = firstClubPriorityOptions.length === 4 &&
         !firstClubPriorityOptions.some(item => item.id === "regional-academy");
       const firstClubOptionsDoNotMutateSource = firstClubSourceOrderBefore === firstClubSourceOrderAfter;
+      const englandYouthCareer = { age: 17, location: { country: "Angleterre", city: "Cirencester", region: "Gloucestershire" } };
+      const englandNearbyMarketLocation = { country: "Angleterre", city: "Gloucester", region: "Gloucestershire" };
+      const englandDistantMarketLocation = { country: "Angleterre", city: "London", region: "Greater London" };
+      const englandYouthMarketStaysRegional = isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandNearbyMarketLocation) &&
+        !isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation);
+      const englandSeniorCareerCanSearchNationally = isEnglishPyramidMarketLocationEligible({ age: 18, location: englandYouthCareer.location }, englandDistantMarketLocation);
+      const englandUnknownRegionStaysInHomeCity = isEnglishPyramidMarketLocationEligible({ age: 17, location: { country: "Angleterre", city: "Cirencester" } },
+        { country: "Angleterre", city: "Cirencester", region: "Gloucestershire" }) &&
+        !isEnglishPyramidMarketLocationEligible({ age: 17, location: { country: "Angleterre", city: "Cirencester" } }, englandDistantMarketLocation);
+      const standoutYouthPlayerCanAttractDistantClub = isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation, {
+        tier: 5, rating: 62, appearances: 12, participation: 0.75, positionNeed: 82
+      });
+      const ordinaryYouthPlayerCannotAttractDistantClub = !isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation, {
+        tier: 5, rating: 55, appearances: 12, participation: 0.75, positionNeed: 82
+      });
+      const distantClubWithoutPositionNeedCannotRecruitYouth = !isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation, {
+        tier: 5, rating: 62, appearances: 12, participation: 0.75, positionNeed: 55
+      });
       const domesticApproachAvailable = getMarketApproachAvailability(marketCareer, "country");
       const abroadApproachUnavailableForYouth = !getMarketApproachAvailability(marketCareer, "abroad");
       const eligibleAbroadCareer = {
@@ -212,6 +230,12 @@ const { chromium } = require("playwright");
         firstClubPrioritizesKnownProximity,
         firstClubOptionsStayLimited,
         firstClubOptionsDoNotMutateSource,
+        englandYouthMarketStaysRegional,
+        englandSeniorCareerCanSearchNationally,
+        englandUnknownRegionStaysInHomeCity,
+        standoutYouthPlayerCanAttractDistantClub,
+        ordinaryYouthPlayerCannotAttractDistantClub,
+        distantClubWithoutPositionNeedCannotRecruitYouth,
         domesticApproachAvailable,
         abroadApproachUnavailableForYouth,
         abroadApproachAvailableForEligiblePlayer,
@@ -261,6 +285,21 @@ const { chromium } = require("playwright");
         firstClubPrioritizesKnownProximity: contract.firstClubPrioritizesKnownProximity,
         firstClubOptionsStayLimited: contract.firstClubOptionsStayLimited,
         firstClubOptionsDoNotMutateSource: contract.firstClubOptionsDoNotMutateSource
+      }));
+    }
+    if (!contract.englandYouthMarketStaysRegional ||
+        !contract.englandSeniorCareerCanSearchNationally ||
+        !contract.englandUnknownRegionStaysInHomeCity ||
+        !contract.standoutYouthPlayerCanAttractDistantClub ||
+        !contract.ordinaryYouthPlayerCannotAttractDistantClub ||
+        !contract.distantClubWithoutPositionNeedCannotRecruitYouth) {
+      throw new Error("Le marché anglais doit rester régional sauf exception sportive crédible : " + JSON.stringify({
+        englandYouthMarketStaysRegional: contract.englandYouthMarketStaysRegional,
+        englandSeniorCareerCanSearchNationally: contract.englandSeniorCareerCanSearchNationally,
+        englandUnknownRegionStaysInHomeCity: contract.englandUnknownRegionStaysInHomeCity,
+        standoutYouthPlayerCanAttractDistantClub: contract.standoutYouthPlayerCanAttractDistantClub,
+        ordinaryYouthPlayerCannotAttractDistantClub: contract.ordinaryYouthPlayerCannotAttractDistantClub,
+        distantClubWithoutPositionNeedCannotRecruitYouth: contract.distantClubWithoutPositionNeedCannotRecruitYouth
       }));
     }
     if (!contract.domesticApproachAvailable ||
