@@ -112,7 +112,7 @@ const { chromium } = require("playwright");
         !firstClubPriorityOptions.some(item => item.id === "regional-academy");
       const firstClubOptionsDoNotMutateSource = firstClubSourceOrderBefore === firstClubSourceOrderAfter;
       const englandYouthCareer = { age: 17, location: { country: "Angleterre", city: "Cirencester", region: "Gloucestershire" } };
-      const englandNearbyMarketLocation = { country: "Angleterre", city: "Swindon", region: "Gloucestershire" };
+      const englandNearbyMarketLocation = { country: "Angleterre", city: "Gloucester", region: "Gloucestershire" };
       const englandDistantMarketLocation = { country: "Angleterre", city: "London", region: "Greater London" };
       const englandYouthMarketStaysRegional = isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandNearbyMarketLocation) &&
         !isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation);
