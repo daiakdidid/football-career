@@ -1889,6 +1889,19 @@ function getEnglishPyramidMarketCandidates(career) {
 }
 window.getEnglishPyramidMarketCandidates = getEnglishPyramidMarketCandidates;
 
+function getMarketApproachAvailability(career, scope) {
+  if (!career || !career.currentClub || !["country", "abroad"].includes(scope)) return false;
+  const age = Number(career.age || 0);
+  const attemptKey = [career.age, career.seasonNumber, scope].join(":");
+  if (career.marketApproaches?.[attemptKey]) return false;
+  if (scope === "abroad") {
+    const lastSeason = career.seasons?.find(item => item.seasonNumber === career.seasonNumber) || career.seasons?.slice(-1)[0];
+    const appearances = Number(lastSeason?.appearances || 0);
+    return age >= 16 && Number(career.stats?.rating || 0) >= 58 && appearances >= 5 && Number(career.coachTrust || 0) >= 48;
+  }
+  return true;
+}
+window.getMarketApproachAvailability = getMarketApproachAvailability;
 function attemptMarketMove(careerId, scope) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career || !career.currentClub || !['country', 'abroad'].includes(scope)) return clubSelectionScreen(careerId, false);
@@ -1900,16 +1913,12 @@ function attemptMarketMove(careerId, scope) {
   const participation = appearances / total;
   const rating = Number(career.stats?.rating || 0);
   const sameCountry = scope === 'country';
-  if (!sameCountry && (age < 16 || rating < 58 || appearances < 5 || career.coachTrust < 48)) {
-    showToast('Un départ à l’étranger serait prématuré : ton âge, ton niveau, ton temps de jeu ou la confiance du staff ne suffisent pas.');
+  if (!getMarketApproachAvailability(career, scope)) {
+    showToast(scope === 'abroad' ? 'Un départ à l’étranger serait prématuré : ton âge, ton niveau, ton temps de jeu ou la confiance du staff ne suffisent pas.' : 'Tu as déjà tenté cette démarche pour ce mercato.');
     return clubSelectionScreen(careerId, false);
   }
   const attemptKey = [career.age, career.seasonNumber, scope].join(':');
   career.marketApproaches ||= {};
-  if (career.marketApproaches[attemptKey]) {
-    showToast('Tu as déjà tenté cette démarche pour ce mercato.');
-    return clubSelectionScreen(careerId, false);
-  }
   career.marketApproaches[attemptKey] = true;
   const candidatePool = [];
   const seen = new Set();
@@ -3740,6 +3749,11 @@ function seasonResultScreen(careerId, decisionIndex) {
           ${marketOffers.length
             ? `<div class="consequence-offers">${marketOffers.map(offer => `<div class="consequence-offer"><strong>${escapeHtml(offer.name)}</strong><span>${escapeHtml(offer.directOffer ? "Offre" : offer.loanOffer ? "Prêt" : offer.academy ? "Essai · centre de formation" : "Essai")}</span>${decision.age >= 16 ? `<small class="club-competition-meta">${escapeHtml(getSeniorCompetitionLabel(offer))}</small>` : ""}</div>`).join("")}</div>`
             : `<small>Aucune proposition extérieure.</small>`}
+          ${completedBoth && hasSeason ? `<div class="market-search-actions">
+            <p>Tu peux aussi prendre l’initiative. Une démarche ne garantit aucune réponse ni aucun essai.</p>
+            ${getMarketApproachAvailability(career, "country") ? `<button class="secondary-button" data-action="market-attempt" data-scope="country">Démarcher des clubs dans mon pays</button>` : ""}
+            ${getMarketApproachAvailability(career, "abroad") ? `<button class="secondary-button" data-action="market-attempt" data-scope="abroad">Tenter une démarche à l’étranger</button>` : ""}
+          </div>` : ""}
         </div>
       ` : ""}
       ${completedBoth && !hasSeason
