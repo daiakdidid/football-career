@@ -2937,8 +2937,10 @@ function getDevelopmentObjectiveDescription(objective) {
 }
 window.getDevelopmentObjectiveLabel = getDevelopmentObjectiveLabel;
 function getSeasonDevelopmentSummary(season) {
- const decisions=(season?.decisionChoices||[]).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
- const labels=decisions.map((item,index)=>({number:index+1,title:item.title||item.choice||season?.decisions?.[index]||'Choix enregistré'}));
+ const recordedChoices=Array.isArray(season?.decisionChoices)&&season.decisionChoices.length
+  ? season.decisionChoices.slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0))
+  : (Array.isArray(season?.decisions)?season.decisions.map((choice,index)=>({index,title:choice})):[]);
+ const labels=recordedChoices.map((item,index)=>({number:index+1,title:item.title||item.choice||'Choix enregistré'}));
  return {
   decisions:labels,
   trainingGains:Array.isArray(season?.trainingSkillGains)?season.trainingSkillGains.slice():[],
