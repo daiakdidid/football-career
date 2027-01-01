@@ -2949,6 +2949,25 @@ function getSeasonDevelopmentSummary(season) {
  };
 }
 window.getSeasonDevelopmentSummary=getSeasonDevelopmentSummary;
+function getSeasonComparison(season, previousSeason = null) {
+ if (!season) return {available:false,reason:"Aucune saison à comparer."};
+ if (!previousSeason) return {available:false,reason:"Cette saison constitue le premier bilan enregistré."};
+ const n=value=>Number.isFinite(Number(value))?Number(value):0;
+ const ca=n(season.appearances),pa=n(previousSeason.appearances),cm=n(season.totalTeamMatches)||ca,pm=n(previousSeason.totalTeamMatches)||pa;
+ const cs=n(season.starts),ps=n(previousSeason.starts),cg=n(season.goals),pg=n(previousSeason.goals),cAs=n(season.assists),pAs=n(previousSeason.assists);
+ const rate=(value,matches)=>matches?value/matches:0;
+ return {
+  available:true,positionChanged:Boolean(season.position&&previousSeason.position&&season.position!==previousSeason.position),
+  previousPosition:previousSeason.position||"Poste non renseigné",currentPosition:season.position||"Poste non renseigné",
+  appearances:{current:ca,previous:pa,delta:ca-pa},
+  participation:{current:Math.round(rate(ca,cm)*100),previous:Math.round(rate(pa,pm)*100),delta:Math.round((rate(ca,cm)-rate(pa,pm))*100)},
+  starts:{current:cs,previous:ps,delta:cs-ps},
+  goals:{current:cg,previous:pg,delta:cg-pg,rate:Math.round(rate(cg,ca)*100)/100,previousRate:Math.round(rate(pg,pa)*100)/100},
+  assists:{current:cAs,previous:pAs,delta:cAs-pAs,rate:Math.round(rate(cAs,ca)*100)/100,previousRate:Math.round(rate(pAs,pa)*100)/100},
+  rating:{current:n(season.rating),previous:n(previousSeason.rating),delta:Math.round((n(season.rating)-n(previousSeason.rating))*10)/10}
+ };
+}
+window.getSeasonComparison=getSeasonComparison;
 function renderDevelopmentReport(career, season = null, initial = false) {
   const keys = ["vision","composure","passing","control","technique","agility","pace"];
   const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle du ballon",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
@@ -2970,6 +2989,20 @@ function renderDevelopmentReport(career, season = null, initial = false) {
       ${scores.map(item=>`<div class="development-rating-row"><span>${item.label}</span><strong>${item.score}/20</strong></div>`).join("")}
     </div>
     <p class="development-profile"><strong>Ton profil :</strong> ${profile} ${best ? `Ton point fort actuel est ${best.label.toLowerCase()} ; ` : ""}${weak ? `tu peux notamment progresser en ${weak.label.toLowerCase()}.` : ""}</p>
+    ${season ? (() => {
+      const previousSeason=career.seasons.filter(item=>Number(item.seasonNumber||0)<Number(season.seasonNumber||0)).sort((a,b)=>Number(b.seasonNumber||0)-Number(a.seasonNumber||0))[0]||null;
+      const comparison=getSeasonComparison(season,previousSeason);
+      const delta=value=>value>0?"+"+value:String(value);
+      return `<div class="season-observations season-comparison"><h4>Comparaison avec la saison précédente</h4>${comparison.available?`
+        <p><strong>Temps de jeu :</strong> ${comparison.appearances.current} match(s), contre ${comparison.appearances.previous} (${delta(comparison.appearances.delta)}).</p>
+        <p><strong>Place dans l'équipe :</strong> ${comparison.participation.current}% des matchs, contre ${comparison.participation.previous}% (${delta(comparison.participation.delta)} points).</p>
+        <p><strong>Titularisations :</strong> ${comparison.starts.current}, contre ${comparison.starts.previous} (${delta(comparison.starts.delta)}).</p>
+        <p><strong>Production offensive :</strong> ${comparison.goals.current} but(s) et ${comparison.assists.current} passe(s), contre ${comparison.goals.previous} et ${comparison.assists.previous}. Par match joué : ${comparison.goals.rate} but et ${comparison.assists.rate} passe(s), contre ${comparison.goals.previousRate} et ${comparison.assists.previousRate}.</p>
+        <p><strong>Évaluation :</strong> ${comparison.rating.current.toFixed(1)}, contre ${comparison.rating.previous.toFixed(1)} (${delta(comparison.rating.delta)}).</p>
+        ${comparison.positionChanged?`<p><strong>Poste :</strong> ${escapeHtml(comparison.previousPosition)} → ${escapeHtml(comparison.currentPosition)}. Les statistiques doivent être interprétées en tenant compte de ce changement de rôle.</p>`: ""}
+        <small>Une comparaison brute ne suffit pas à mesurer la progression : le poste, l'âge, le niveau de compétition et le contexte de l'équipe comptent aussi.</small>
+      `:`<p>${escapeHtml("Cette saison constitue le premier bilan enregistré.")}</p>`}</div>`;
+    })() : ""}
     ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}
     ${season ? (() => { const report=getSeasonDevelopmentSummary(season); return `<div class="season-development-impact"><h4>Travail et progression réels</h4><p><strong>Choix de développement :</strong> ${report.decisions.length ? report.decisions.map(item=>"Choix "+item.number+" : "+escapeHtml(item.title)).join(" · ") : "Aucun choix enregistré"}.</p><p><strong>Compétences améliorées par les choix d’entraînement :</strong> ${report.trainingGains.length ? report.trainingGains.map(escapeHtml).join(" · ") : "Aucun gain direct mesurable issu des choix d’entraînement cette saison."}</p><p><strong>Apprentissage lié aux matchs :</strong> ${report.matchExperience.length ? report.matchExperience.map(escapeHtml).join(" · ") : "Aucun gain d’expérience de match mesurable."}</p><p><strong>Évolution totale enregistrée :</strong> ${report.totalGains.length ? report.totalGains.map(escapeHtml).join(" · ") : "Aucune hausse nette mesurable cette saison."}</p><small>Les progrès dépendent aussi de l’âge, du temps de jeu, de la régularité et de l’environnement d’entraînement. Un choix ne garantit pas une hausse immédiate.</small>${season.storyEvent ? `<p><strong>Événement marquant :</strong> ${escapeHtml(season.storyEvent.title)} — ${escapeHtml(season.storyEvent.text)}</p>` : ""}${season.event ? `<p class="season-event-narrative">${escapeHtml(season.event)}</p>` : ""}</div><div class="season-observations"><h4>Bilan sportif</h4><ul>
       <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
