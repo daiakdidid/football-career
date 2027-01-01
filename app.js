@@ -1532,7 +1532,15 @@ function originStoryScreen(careerId) {
     '<div class="event-card dialogue-scene"><h3>' + escapeHtml(fullName) + '</h3><p>' + escapeHtml(opening) + '</p><p>' + escapeHtml(trajectoryText) + '</p><p><strong>Premier objectif :</strong> ' + escapeHtml(trajectory.earlyGoal) + '</p>' +
     '<p><strong>Parent :</strong> « On va regarder les clubs du coin et du secteur. Tu choisiras selon le niveau et le trajet. »</p>' +
     '<p class="field-hint">' + escapeHtml(clubSearchNote) + '</p></div>' +
-    '<button class="primary-button" data-action="show-first-clubs">Voir les clubs</button></section>';
+    '<section class="event-card career-origin-profile"><h3>Ton profil au départ</h3><ul>' +
+    '<li>Né en ' + escapeHtml(String(career.player.birthYear || (career.startYear - age))) + ' à ' + escapeHtml(career.player.birthCity || city) + '</li>' +
+    '<li>Nationalité : ' + escapeHtml(career.player.nationality || "non renseignée") + '</li>' +
+    '<li>Pied fort : ' + escapeHtml(career.player.foot || "non renseigné") + '</li>' +
+    '<li>Atouts : ' + escapeHtml((career.player.qualities || []).join(", ") || "aucun atout particulier") + '</li>' +
+    '<li>Début du football : ' + escapeHtml(String(career.startAge || age)) + ' ans</li>' +
+    '<li>Lieu de vie actuel : ' + escapeHtml(city) + (country ? ', ' + escapeHtml(country) : '') + '</li>' +
+    '</ul><p class="field-hint">Ces éléments décrivent ton point de départ. Ils ne prédisent pas la réussite de ta carrière.</p></section>' +
+    '<button class="primary-button" data-action="show-first-clubs">Voir les clubs accessibles autour de moi</button></section>';
 }
 function clubSelectionScreen(careerId, firstClub = false) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
