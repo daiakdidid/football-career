@@ -3092,6 +3092,9 @@ function renderCareerOpportunityPanel(career, season) {
   if (season.storyEvent?.id === "local-youth-football-day") {
     rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Journée locale de football · découverte d’une opposition différente, sans détection professionnelle</td></tr>');
   }
+  if (season.storyEvent?.id === "local-club-follow-up") {
+    rows.push('<tr><td>Club du secteur · identité à confirmer</td><td>Demande de suivi rapportée par l’éducateur · ni essai confirmé ni offre</td></tr>');
+  }
   [...history,...observations].sort((a,b)=>String(a.recordedAt||"").localeCompare(String(b.recordedAt||""))).forEach(item => {
     const status = labels[item.stage] || labels[item.result] || item.result || item.stage || "Contact enregistré";
     rows.push('<tr><td>'+escapeHtml(item.clubName || "Club non précisé")+'</td><td>'+escapeHtml(status)+'</td></tr>');
@@ -3104,7 +3107,9 @@ function renderCareerOpportunityPanel(career, season) {
       ? "Une invitation à un essai n’est pas une offre. Un essai ne garantit pas une place ni un contrat."
       : history.length
         ? "Chaque étape est affichée séparément : observation, invitation, essai, offre et engagement ne sont pas interchangeables."
-        : "Aucun contact officiel n’est enregistré pour cette saison. Une journée locale ou un match observé ne constitue pas à lui seul une détection professionnelle.";
+        : season.storyEvent?.id === "local-club-follow-up"
+          ? "Ton éducateur rapporte un intérêt local à confirmer. Le nom du club et la suite doivent être vérifiés avant de parler d'une invitation."
+          : "Aucun contact officiel n’est enregistré pour cette saison. Une journée locale ou un match observé ne constitue pas à lui seul une détection professionnelle.";
   return '<section class="event-card career-opportunity-panel"><h3>3. Les premières opportunités</h3><p>'+escapeHtml(detail)+'</p>' +
     (uniqueRows.length ? '<div class="table-wrap"><table><thead><tr><th>Club</th><th>Situation</th></tr></thead><tbody>'+uniqueRows.join("")+'</tbody></table></div>' : '<p>Aucun intérêt confirmé pour le moment. Continue à jouer et à progresser dans ton environnement actuel.</p>')+
     '<small>Les opportunités affichées proviennent uniquement des contacts et événements enregistrés dans ta carrière. Aucune détection ni offre n’est inventée.</small></section>';
@@ -4246,6 +4251,7 @@ function seasonResultScreen(careerId, decisionIndex) {
             : `<small>Aucune proposition extérieure.</small>`}
           ${completedBoth && hasSeason ? `<div class="market-search-actions">
             <p>Tu peux aussi prendre l’initiative. Une démarche ne garantit aucune réponse ni aucun essai.</p>
+            <small>\${decision.age < 12 ? "Avant 12 ans, les démarches restent limitées aux clubs de ta ville." : decision.age < 14 ? "De 12 à 13 ans, les démarches peuvent s’étendre aux clubs de ta région." : decision.age < 18 ? "Avant 18 ans, les démarches restent encadrées par la proximité et ton niveau réel." : "À partir de 18 ans, le marché peut s’élargir selon ton niveau et les besoins des clubs."}</small>
             ${getMarketApproachAvailability(career, "country") ? `<button class="secondary-button" data-action="market-attempt" data-scope="country">Démarcher des clubs dans mon pays</button>` : ""}
             ${getMarketApproachAvailability(career, "abroad") ? `<button class="secondary-button" data-action="market-attempt" data-scope="abroad">Tenter une démarche à l’étranger</button>` : ""}
           </div>` : ""}
