@@ -3070,8 +3070,9 @@ function getNonRepeatingTrainingChoices(career, choiceGroups = [], supplements =
  const recentIds=new Set((career?.decisions||[]).filter(item=>item.index===0&&season-Number(item.seasonNumber||0)<=4).map(item=>item.choiceId).filter(Boolean));
  const seenIds=new Set();
  const pool=[...(choiceGroups||[]).flat(),...(supplements||[])].filter(choice=>{if(!choice?.id||recentIds.has(choice.id)||seenIds.has(choice.id))return false;seenIds.add(choice.id);return true;}).map(choice=>({...choice,skills:{...(choice.skills||{})},impact:{...(choice.impact||{})}}));
+ const preferredIds=new Set((choiceGroups?.[0]||[]).map(choice=>choice.id));
  const weights=getPositionAttributeWeights(career?.player?.position||'Milieu')||{},attributes=career?.player?.attributes||{};
- const score=choice=>{const skills=Object.keys(choice.skills||{});const need=skills.reduce((sum,key)=>sum+Number(weights[key]||0)*Math.max(0,75-Number(attributes[key]||25)),0);const rotation=((season*17+[...choice.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%23)/100;return need+Math.min(.12,skills.length*.025)+rotation;};
+ const score=choice=>{const skills=Object.keys(choice.skills||{});const need=skills.reduce((sum,key)=>sum+Number(weights[key]||0)*Math.max(0,75-Number(attributes[key]||25)),0);const rotation=((season*17+[...choice.id].reduce((sum,char)=>sum+char.charCodeAt(0),0))%23)/100;return (preferredIds.has(choice.id)?1000:0)+need+Math.min(.12,skills.length*.025)+rotation;};
  const selected=[],remaining=pool.slice();
  const seasonalAnchor=choiceGroups?.[season-1]?.[season===1?1:0];
  if(seasonalAnchor&&!recentIds.has(seasonalAnchor.id)){const anchorIndex=remaining.findIndex(item=>item.id===seasonalAnchor.id);if(anchorIndex>=0)selected.push(remaining.splice(anchorIndex,1)[0]);}
@@ -3123,7 +3124,7 @@ function decisionTemplates(age, career = null) {
  {id:'train-set-piece-delivery',title:'Travailler la précision sur coups de pied arrêtés',detail:'Répéter les centres, les passes arrêtées et les trajectoires adaptées.',skills:{kicking:.55,passing:.35,vision:.2},impact:{training:.6,awareness:.5}}
  ];
   const trainingTitles=["Ce que je veux améliorer","Le travail de la semaine","Un point à développer","Mon prochain cap"];
-  const training={version:5,title:trainingTitles[(season-1)%4],choices:getAdaptiveTrainingChoices(career,getNonRepeatingTrainingChoices(career,trainingSets,supplementalTraining))};
+  const training={version:5,title:trainingTitles[(season-1)%4],choices:getAdaptiveTrainingChoices(career,getNonRepeatingTrainingChoices(career,[trainingSets[(season-1)%4],...trainingSets.filter((_,index)=>index!==(season-1)%4)],supplementalTraining))};
   if (position === "Gardien") {
     const goalkeeperTrainingSets = [
       [
@@ -3162,7 +3163,7 @@ function decisionTemplates(age, career = null) {
       {id:'keeper-set-position',title:'Stabiliser mes appuis avant l’action',detail:'Trouver une position équilibrée avant les frappes et les centres.',skills:{agility:.4,positioning:.45,reflexes:.25},impact:{training:.7,fatigue:.25}},
       {id:'keeper-high-ball',title:'Sécuriser les sorties aériennes',detail:'Lire la trajectoire, protéger sa zone et choisir le bon geste.',skills:{handling:.5,diving:.4,command:.25},impact:{training:.7,confidence:.25}}
     ];
-    training.choices=getAdaptiveTrainingChoices(career,getNonRepeatingTrainingChoices(career,goalkeeperTrainingSets,goalkeeperSupplement));
+    training.choices=getAdaptiveTrainingChoices(career,getNonRepeatingTrainingChoices(career,[goalkeeperTrainingSets[(season-1)%4],...goalkeeperTrainingSets.filter((_,index)=>index!==(season-1)%4)],goalkeeperSupplement));
   }
   const goals=age<=10?2:age<=14?4:6, assists=age<=10?1:age<=14?3:4;
 
