@@ -4897,9 +4897,10 @@ const { chromium } = require("playwright");
       const localCareer={age:9,seasonNumber:3,location:{city:"Cirencester",region:"Gloucestershire"},currentClub:{name:"South Cerney Youth FC"},storyEvents:[],trajectory:{id:"classic"}};
       const localCandidates=getCareerStoryEventCandidates(localCareer,{rating:52,appearances:12,totalTeamMatches:22,starts:8});
       const localChoices=getCareerStoryChoices("local-youth-football-day");
+      const storyPanel=renderStoryEventPanel({storyEvent:{id:"local-youth-football-day",title:"Une journée de football dans ton secteur",text:"Une opposition différente."}});
       const report=renderIndividualAttributeComparison(season);
       const opportunities=renderCareerOpportunityPanel(career,season);
-      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length};
+      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,storyPanel};
     });
     if (!seasonalPresentation.report.includes("Bilan sportif individuel") ||
         !seasonalPresentation.report.includes("Début saison") ||
@@ -4909,7 +4910,7 @@ const { chromium } = require("playwright");
         !seasonalPresentation.opportunities.includes("Observation sans invitation") ||
         !seasonalPresentation.opportunities.includes("Invitation à un essai à étudier") ||
         !seasonalPresentation.opportunities.includes("aucune invitation n’en découle automatiquement") ||
-        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2) {
+        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
       throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts.");
     }
     console.log("Deux parcours opposés sur trois saisons : OK");
