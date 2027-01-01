@@ -3893,9 +3893,10 @@ const { chromium } = require("playwright");
     await clubs.first().waitFor();
     if (await clubs.count() !== 4) throw new Error("Le départ à Nice doit présenter quatre choix de clubs distincts ; reçus : " + await clubs.count());
     const firstClubSummary = (await clubs.first().locator(".first-club-summary").innerText()).trim();
-    if (!firstClubSummary.includes(" : ") || firstClubSummary.length > 100 ||
+    const firstClubContext = (await clubs.first().locator(".first-club-context").innerText()).trim();
+    if (!firstClubSummary.includes(" : ") || firstClubSummary.length > 100 || !firstClubContext ||
         await clubs.first().locator(".club-meta, .club-profile:not(.first-club-summary), .level").count()) {
-      throw new Error("La première sélection de club doit afficher uniquement « nom : caractéristique », de façon concise. Reçu : " + firstClubSummary);
+      throw new Error("Le premier choix doit garder un intitulé concis et afficher un contexte distinct. Reçu : " + firstClubSummary + " / " + firstClubContext);
     }
     await clubs.first().click();
     await page.locator(".career-details summary").click();

@@ -352,7 +352,9 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
     : trajectory === "atypical" && age >= 16 ? 1.09
       : trajectory === "atypical" && age <= 12 ? 0.96 : 1;
   const trainingPriority = getAttributeTrainingPriority(career, key);
-  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor * trainingPriority);
+  const objective = career?.developmentObjective || career?.player?.developmentObjective || "progress";
+  const objectiveFactor = objective === "progress" ? 1.12 : objective === "playing-time" ? 0.96 : 1.02;
+  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor * trainingPriority * objectiveFactor);
   return {
     gain: Math.round(Math.max(0, Math.min(1.5, rawGain, remainingPotential)) * 10) / 10,
     ceiling,
@@ -380,7 +382,9 @@ function getMatchExperienceLearning(career, appearances, starts, totalMatches, r
   };
   const quality = clamp(Number(rating || 30) / 70, 0.55, 1.12);
   const ageFactor = Number(age || 16) <= 14 ? 1.08 : Number(age || 16) <= 21 ? 1 : 0.88;
-  const amount = Math.round(0.45 * exposure * quality * ageFactor * 100) / 100;
+  const objective = career?.developmentObjective || career?.player?.developmentObjective || "progress";
+  const objectiveFactor = objective === "playing-time" ? 1.15 : objective === "competition" ? 1.08 : 0.92;
+  const amount = Math.round(0.45 * exposure * quality * ageFactor * objectiveFactor * 100) / 100;
   return Object.fromEntries((focusByPosition[position] || focusByPosition["Milieu"]).map(key => [key, amount]));
 }
 window.getMatchExperienceLearning = getMatchExperienceLearning;
@@ -974,11 +978,17 @@ function createScreen() {
         <fieldset class="field">
           <legend>Poste</legend>
           <select name="position">
-            <option value="coach">Le coach décidera</option>
+            <option value="discover">Je découvre le football, aucune préférence</option>
             ${positions.map(p => `<option value="${p}">${p}</option>`).join("")}
           </select>
         </fieldset>
-        <p class="field-hint">Le passage au professionnalisme reste rare, même en centre de formation.</p>
+        <fieldset class="field development-objective-field">
+          <legend>Ton objectif de développement ?</legend>
+          <label class="choice-option"><input type="radio" name="developmentObjective" value="progress" checked><span><strong>Progresser avant tout, même si je joue moins</strong><small>Privilégier un encadrement et un travail adaptés à ton évolution, même si le temps de jeu est plus limité.</small></span></label>
+          <label class="choice-option"><input type="radio" name="developmentObjective" value="playing-time"><span><strong>Jouer le plus possible pour apprendre</strong><small>Rechercher un environnement où tu peux participer régulièrement, sans garantie d'être titulaire.</small></span></label>
+          <label class="choice-option"><input type="radio" name="developmentObjective" value="competition"><span><strong>Rechercher la compétition et la difficulté</strong><small>Accepter une concurrence plus forte et des exigences élevées pour te mesurer à un niveau supérieur.</small></span></label>
+        </fieldset>
+        <p class="field-hint">Le passage au professionnalisme reste rare, même en centre de formation. Aucun objectif ne garantit une réussite.</p>
         <button class="primary-button" type="submit">Générer mon départ</button>
       </form>
     </section>
@@ -1109,7 +1119,7 @@ function createScreen() {
     const chosenPlace = randomItem(candidates);
     const location = cityToLocation(chosenPlace);
     const selectedPosition = form.get("position");
-    const positionAssignedByCoach = selectedPosition === "coach";
+    const positionAssignedByCoach = selectedPosition === "discover" || selectedPosition === "coach";
     const position = positionAssignedByCoach ? randomItem(positions) : selectedPosition;
     const currentYear = new Date().getFullYear();
     const firstName = form.get("firstName").trim();
@@ -1125,7 +1135,8 @@ function createScreen() {
       qualities: [...selectedQualities],
       foot,
       position,
-      positionAssignedByCoach
+      positionAssignedByCoach,
+      developmentObjective: form.get("developmentObjective") || "progress"
     };
     const talent = 1 + Math.floor(Math.random() * 100);
     const clubOptions = getStartClubOptions(location, age);
@@ -1148,6 +1159,7 @@ function createScreen() {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       player,
+      developmentObjective: player.developmentObjective || "progress",
       location,
       footballCountry: chosenPlace.country,
       age,
@@ -1570,7 +1582,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             ${firstClub
-              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span><small class="first-club-context">${escapeHtml(getClubMarketLocationLabel(club))} · ${escapeHtml(club.country)} — ${escapeHtml(getFirstClubChoiceConsequence(club))}</small>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(getClubMarketLocationLabel(club))} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
@@ -2860,6 +2872,53 @@ function renderCareerAtmosphere(career, compact = false) {
   </section>`;
 }
 
+
+function getDevelopmentObjectiveLabel(objective) {
+  return ({
+    progress: "Progresser avant tout, même si je joue moins",
+    "playing-time": "Jouer le plus possible pour apprendre",
+    competition: "Rechercher la compétition et la difficulté"
+  })[objective] || "Progresser avant tout, même si je joue moins";
+}
+function getDevelopmentObjectiveDescription(objective) {
+  return ({
+    progress: "Le développement technique et la qualité de l'encadrement passent avant le volume de jeu. Un rôle réduit peut être accepté si l'environnement permet de progresser.",
+    "playing-time": "Le temps de jeu et l'expérience en situation réelle sont prioritaires. Le choix du club doit rester cohérent avec le niveau et les possibilités réelles.",
+    competition: "Le joueur recherche un cadre exigeant et une concurrence plus forte. Le risque de moins jouer est assumé, sans confondre difficulté et progression garantie."
+  })[objective] || "Le développement se construit progressivement, sans garantie de réussite.";
+}
+window.getDevelopmentObjectiveLabel = getDevelopmentObjectiveLabel;
+function renderDevelopmentReport(career, season = null, initial = false) {
+  const keys = ["vision","composure","passing","control","technique","agility","pace"];
+  const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle du ballon",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
+  const attrs = career.player?.attributes || {};
+  const scores = keys.map(key => ({key,label:labels[key],score:Math.round((Number(attrs[key] || 20) / 5) * 10) / 10}));
+  const best = scores.slice().sort((a,b)=>b.score-a.score)[0];
+  const weak = scores.slice().sort((a,b)=>a.score-b.score)[0];
+  const profile = initial
+    ? "Tu découvres encore le football. Certaines facilités apparaissent, mais tes gestes et tes décisions restent en construction."
+    : season?.appearances
+      ? "Ton profil évolue avec les entraînements et les situations vécues en match. Les points forts ne dispensent pas de travailler les bases."
+      : "Tu as encore peu d'occasions de te mesurer en match. Les évaluations restent provisoires et devront être confirmées sur le terrain.";
+  const title = initial ? "Ton premier bilan" : "Ton bilan de saison";
+  const period = initial ? "Évaluation de départ — sur 20, indicative et non officielle." :
+    `Bilan de la saison ${season?.year || career.year} — évaluation indicative sur 20.`;
+  return `<section class="event-card development-report">
+    <h3>${title}</h3><p class="field-hint">${period}</p>
+    <div class="development-rating-list"><div class="development-rating-head"><strong>Qualité</strong><strong>Niveau</strong></div>
+      ${scores.map(item=>`<div class="development-rating-row"><span>${item.label}</span><strong>${item.score}/20</strong></div>`).join("")}
+    </div>
+    <p class="development-profile"><strong>Ton profil :</strong> ${profile} ${best ? `Ton point fort actuel est ${best.label.toLowerCase()} ; ` : ""}${weak ? `tu peux notamment progresser en ${weak.label.toLowerCase()}.` : ""}</p>
+    ${season ? `<div class="season-observations"><h4>Bilan sportif</h4><ul>
+      <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
+      <li>Progression : ${season.rating >= 60 ? "des progrès visibles, à confirmer dans la durée." : season.rating >= 40 ? "une progression mesurée, avec des étapes encore à franchir." : "une saison difficile qui demande du travail et de la patience."}</li>
+      <li>Difficulté : ${season.appearances < Math.max(1,(season.totalTeamMatches || 1)*.35) ? "le temps de jeu est resté limité." : "maintenir la régularité lorsque le rythme augmente."}</li>
+      <li>Point fort : ${best ? best.label.toLowerCase() : "l'investissement au quotidien"}.</li>
+      <li>Point à travailler : ${weak ? weak.label.toLowerCase() : "la constance"}.</li>
+    </ul></div>` : ""}
+  </section>`;
+}
+
 function firstSeasonIntroScreen(careerId) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   if (!career) return homeScreen();
@@ -2877,6 +2936,8 @@ function firstSeasonIntroScreen(careerId) {
         <p>${escapeHtml(career.player.position)} · ${escapeHtml(career.player.nationality)}</p>
         <p>Deux décisions vont orienter ta saison. Le temps de jeu et le travail feront le reste.</p>
       </div>
+      ${renderDevelopmentReport(career, null, true)}
+      <div class="event-card development-objective-summary"><strong>Ton objectif de développement</strong><p>${escapeHtml(getDevelopmentObjectiveLabel(career.developmentObjective))}</p><small>${escapeHtml(getDevelopmentObjectiveDescription(career.developmentObjective))}</small></div>
       <details class="career-details">
         <summary>Voir mes qualités</summary>
         ${renderAttributePanel(career)}
@@ -3764,6 +3825,7 @@ function seasonResultScreen(careerId, decisionIndex) {
         <span>${escapeHtml(formatImpact(decision.impact) || "Effet intégré à ta progression.")}</span>
       </div>
       ${hasSeason ? `
+        ${renderDevelopmentReport(career, lastSeason, false)}
         <div class="event-card season-review compact-review consequence-review">
           <div class="consequence-section-heading"><h3>Bilan de saison</h3><span>${escapeHtml(lastSeason.squadRole || "Effectif")}</span></div>
           <div class="review-stats consequence-stats">
