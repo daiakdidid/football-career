@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check app.js && node --check game-data.js && node --check city-directory.js && node --check tests/browser-smoke.cjs
+        run: node --check app.js && node --check game-data.js && node --check city-directory.js && node --check tests/browser-smoke.cjs && node --check tests/mathis1-contract.cjs
       - name: Install Playwright
         run: |
           npm install --no-save --package-lock=false playwright@1.58.2
@@ -37,3 +37,5 @@ jobs:
           exit 1
       - name: Test the game in Chromium
         run: node tests/browser-smoke.cjs
+      - name: Test the Mathis1 career contract
+        run: node tests/mathis1-contract.cjs
