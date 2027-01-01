@@ -3078,7 +3078,10 @@ window.renderIndividualAttributeComparison = renderIndividualAttributeComparison
 function renderCareerOpportunityPanel(career, season) {
   if (!career || !season) return "";
   const seasonNumber = Number(season.seasonNumber || career.seasonNumber || 0);
-  const history = (career.recruitmentHistory || []).filter(item => Number(item.seasonNumber || 0) === seasonNumber);
+  const history = (career.recruitmentHistory || []).filter(item =>
+    Number(item.seasonNumber || 0) === seasonNumber ||
+    (item.seasonNumber == null && Number(item.age || -1) === Number(season.age || -2))
+  );
   const observations = (career.scoutingObservations || []).filter(item => Number(item.seasonNumber || 0) === seasonNumber);
   const pending = career.interests || [];
   const labels = {observation:"Observation sans invitation", "follow-up":"Suivi par un recruteur", "trial-invitation":"Invitation à un essai", offer:"Offre concrète", signed:"Engagement confirmé", "trial-failed":"Essai non concluant", "trial-no-vacancy":"Essai encourageant, aucune place disponible", "invitation-declined":"Invitation refusée", "offer-declined":"Offre refusée"};
