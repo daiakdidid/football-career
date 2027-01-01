@@ -85,6 +85,12 @@ const { chromium } = require("playwright");
         excludesWrongAge: !localClubOptions.some(item => item.name === "Club trop jeune"),
         noDuplicateClubs: new Set(localClubOptions.map(item => item.name)).size === localClubOptions.length
       };
+      const unknownClubLocation = getStartClubOptions({
+        country: "Allemagne", city: "Small town", region: "Bavaria",
+        clubsPrecision: "regional", referenceCity: "Munich",
+        clubs: ["Unverified regional club"]
+      }, 11)[0];
+      const unknownClubDoesNotInheritReferenceCity = unknownClubLocation?.city == null;
       const marketCareer = {
         age: 11, seasonNumber: 2,
         currentClub: { id: "club-actuel", name: "Club actuel", city: "Ville test", country: "France", type: "amateur" },
@@ -362,6 +368,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         goalkeeperDeclineWaitsUntil34,
         noExposureNoDecline,
         localClubEligibilityContract,
+        unknownClubDoesNotInheritReferenceCity,
         stayIsAvailableWithoutExternalOffer,
         stayAndExternalInterestAreBothSelectable,
         stayIsRemovedWhenNotRetained,
@@ -489,6 +496,9 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
     }
     if (!Object.values(contract.localClubEligibilityContract).every(Boolean)) {
       throw new Error("Les clubs proposés doivent respecter l’âge, conserver la proximité connue et éviter les doublons : " + JSON.stringify(contract.localClubEligibilityContract));
+    }
+    if (!contract.unknownClubDoesNotInheritReferenceCity) {
+      throw new Error("Un club régional sans localisation vérifiée ne doit pas hériter de la ville-relais comme s'il y était situé.");
     }
     if (!contract.firstClubPrioritizesKnownProximity ||
         !contract.firstClubOptionsStayLimited ||
