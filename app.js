@@ -540,6 +540,14 @@ function getAmateurClubPool(location) {
 }
 
 function getStartClubOptions(location, age) {
+  // Un lieu international absent du répertoire ne peut hériter d'un bassin
+  // national ou d'un relais arbitraire via la logique de repli.
+  if (location?.country && location.country !== "France") {
+    const knownCities = cityDirectory[location.country] || [];
+    const knownCity = knownCities.some(item => item.city.toLocaleLowerCase() === String(location.city || "").toLocaleLowerCase());
+    const knownRegion = knownCities.some(item => item.region === location.region);
+    if (!knownCity && !knownRegion) return [];
+  }
   const localNames = getAmateurClubPool(location);
   const localOptions = localNames.map(name => {
     const knownLocation = findKnownClubLocation(name, location.country);
