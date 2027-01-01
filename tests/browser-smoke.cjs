@@ -4913,7 +4913,7 @@ const { chromium } = require("playwright");
         !seasonalPresentation.opportunities.includes("Invitation à un essai à étudier") ||
         !seasonalPresentation.opportunities.includes("aucune invitation n’en découle automatiquement") ||
         !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
-      throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts.");
+      throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts : "+JSON.stringify({report:seasonalPresentation.report,opportunities:seasonalPresentation.opportunities,localEvent:seasonalPresentation.localEvent,localChoices:seasonalPresentation.localChoices,storyButtons:(seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length}));
     }
     console.log("Deux parcours opposés sur trois saisons : OK");
     console.log("Différences durables de focus et d'attributs : OK");
