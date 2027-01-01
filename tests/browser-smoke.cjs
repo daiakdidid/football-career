@@ -4478,8 +4478,15 @@ const { chromium } = require("playwright");
     if (savedCareer.seasons[0]?.seasonTarget && typeof savedCareer.seasons[0].seasonTarget.achieved !== "boolean") throw new Error("Le résultat de l’objectif n’est pas conservé.");
     if (typeof savedCareer.coachTrust !== "number" || typeof savedCareer.seasons[0].coachTrust !== "number") throw new Error("La confiance du staff n est pas intégrée au bilan.");
     if (!reviewText.includes("Bilan de saison")) throw new Error("Le bilan de saison ne s'affiche pas.");
-    if (!reviewText.includes("Matchs") || !reviewText.includes("Buts") || !reviewText.includes("Passes D.")) {
+    if (!reviewText.includes("Matchs") || !reviewText.includes("Buts") ||
+        (!reviewText.includes("Passes décisives") && !reviewText.includes("Passes D."))) {
       throw new Error("Le bilan compact doit afficher les trois statistiques essentielles.");
+    }
+    const matchIndex = reviewText.indexOf("Matchs");
+    const goalsIndex = reviewText.indexOf("Buts", matchIndex);
+    const assistsIndex = Math.max(reviewText.indexOf("Passes décisives", goalsIndex), reviewText.indexOf("Passes D.", goalsIndex));
+    if (matchIndex < 0 || goalsIndex < 0 || assistsIndex < goalsIndex) {
+      throw new Error("Les statistiques doivent apparaître dans l'ordre matchs, buts, passes décisives.");
     }
     if (reviewText.includes("Dans les coulisses") || reviewText.includes("Identité de jeu en construction") ||
         reviewText.includes("Marge de progression")) {
