@@ -4107,19 +4107,20 @@ function seasonResultScreen(careerId, decisionIndex) {
         <span>${escapeHtml(formatImpact(decision.impact) || "Effet intégré à ta progression.")}</span>
       </div>
       ${hasSeason ? `
-        ${renderCareerChapter(career, lastSeason)}
-        ${renderDevelopmentReport(career, lastSeason, false)}
-        ${renderSeasonProgressionDetail(lastSeason, career)}
-        <div class="event-card season-review compact-review consequence-review">
+        <div class="event-card season-review compact-review consequence-review season-hero-review">
           <div class="consequence-section-heading"><h3>Bilan de saison</h3><span>${escapeHtml(lastSeason.squadRole || "Effectif")}</span></div>
-          <div class="review-stats consequence-stats">
+          <p class="season-hero-kicker">TES STATISTIQUES DE LA SAISON</p>
+          <div class="review-stats consequence-stats season-hero-stats">
             <span><strong>${lastSeason.appearances}</strong><small>Matchs</small></span>
             <span><strong>${lastSeason.goals}</strong><small>Buts</small></span>
-            <span><strong>${lastSeason.assists}</strong><small>Passes D.</small></span>
+            <span><strong>${lastSeason.assists}</strong><small>Passes décisives</small></span>
           </div>
           <p class="review-role">${lastSeason.starts} titularisations · Note moyenne ${lastSeason.rating}/100</p>
           ${renderSeasonDecisionImpact(lastSeason)}
         </div>
+        ${renderCareerChapter(career, lastSeason)}
+        ${renderDevelopmentReport(career, lastSeason, false)}
+        ${renderSeasonProgressionDetail(lastSeason, career)}
         <div class="event-card end-season-market compact-market">
           <h3>Prochaine étape</h3>
           <p>${!marketDecision
