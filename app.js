@@ -4700,24 +4700,42 @@ function simulateSeasonScreen(careerId) {
   };
   const skillGainSummary = [];
   const trainingSkillGains = [];
+  const competitionSkillGains = [];
   const attributesBefore = { ...career.player.attributes };
   const currentSeasonFocus = {};
+  const trainingFocus = {};
+  const competitionFocus = {};
   decisions.forEach(decision => Object.entries(decision.skills || {}).forEach(([key, amount]) => {
-    currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + Number(amount || 0);
+    const numericAmount = Number(amount || 0);
+    currentSeasonFocus[key] = (currentSeasonFocus[key] || 0) + numericAmount;
+    const target = Number(decision.index) === 0 ? trainingFocus : competitionFocus;
+    target[key] = (target[key] || 0) + numericAmount;
   }));
-  // Les choix de développement influencent aussi la qualité des actions en match.
-  // Le bonus reste modéré et dépend des compétences réellement travaillées.
+  // Les deux décisions influencent les attributs, mais leurs contributions
+  // restent séparées dans le bilan. La progression réelle est calculée une
+  // seule fois par compétence afin de préserver le plafonnement du moteur.
   const decisionFocus = { ...currentSeasonFocus };
   Object.entries(skillGains).forEach(([key, amount]) => {
     if (!Object.prototype.hasOwnProperty.call(career.player.attributes, key)) return;
     const previousFocus = Math.max(0, Number(career.developmentProfile.focusCounts[key] || 0) - Number(currentSeasonFocus[key] || 0));
     const environment = getClubDevelopmentEnvironment(career.currentClub);
     const progression = calculateAttributeProgression(career, key, amount, age, previousFocus, environment.growth);
-    const gain = progression.gain;
     const before = career.player.attributes[key];
-    career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, progression.ceiling);
+    career.player.attributes[key] = clamp(Math.round((before + progression.gain) * 10) / 10, 1, progression.ceiling);
     const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
-    if (actualGain > 0) { const label = `+${actualGain} ${skillNames[key] || key}`; skillGainSummary.push(label); trainingSkillGains.push(label); }
+    if (actualGain > 0) {
+      const label = `+${actualGain} ${skillNames[key] || key}`;
+      skillGainSummary.push(label);
+      const trainingAmount = Number(trainingFocus[key] || 0);
+      const competitionAmount = Number(competitionFocus[key] || 0);
+      const totalDecisionAmount = trainingAmount + competitionAmount;
+      const trainingGain = totalDecisionAmount > 0
+        ? Math.round(actualGain * trainingAmount / totalDecisionAmount * 10) / 10
+        : 0;
+      const competitionGain = Math.round((actualGain - trainingGain) * 10) / 10;
+      if (trainingGain > 0) trainingSkillGains.push(`+${trainingGain} ${skillNames[key] || key}`);
+      if (competitionGain > 0) competitionSkillGains.push(`+${competitionGain} ${skillNames[key] || key}`);
+    }
   });
   const ratingBefore = career.stats.rating;
   const baseMatches = age <= 7 ? 18 : age <= 10 ? 22 : age <= 14 ? 26 : 30;
@@ -5363,6 +5381,7 @@ function simulateSeasonScreen(careerId) {
     rating,
     skillGains: skillGainSummary,
     trainingSkillGains,
+    competitionSkillGains,
     experienceLearning: experienceLearningSummary,
     developmentPath: developmentIdentity.label,
     developmentFocus: developmentIdentity.focus,
