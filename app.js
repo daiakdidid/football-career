@@ -1919,6 +1919,7 @@ function isDomesticMarketLocationEligible(career, location, clubDetails = {}, op
   const age = Number(career.age || 0);
   if (age >= 18) return true;
   if (age < 14) return Boolean(career.location?.city && location.city === career.location.city);
+  if (career.location?.city && location.city === career.location.city) return true;
   const currentRegion = career.location?.region || career.location?.department || null;
   const targetRegion = location.region || location.department || null;
   if (currentRegion && targetRegion === currentRegion) return true;
