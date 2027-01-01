@@ -2936,6 +2936,17 @@ function getDevelopmentObjectiveDescription(objective) {
   })[objective] || "Le développement se construit progressivement, sans garantie de réussite.";
 }
 window.getDevelopmentObjectiveLabel = getDevelopmentObjectiveLabel;
+function getSeasonDevelopmentSummary(season) {
+ const decisions=(season?.decisionChoices||[]).slice().sort((a,b)=>Number(a.index||0)-Number(b.index||0));
+ const labels=decisions.map((item,index)=>({number:index+1,title:item.title||item.choice||season?.decisions?.[index]||'Choix enregistré'}));
+ return {
+  decisions:labels,
+  trainingGains:Array.isArray(season?.trainingSkillGains)?season.trainingSkillGains.slice():[],
+  matchExperience:Array.isArray(season?.experienceLearning)?season.experienceLearning.slice():[],
+  totalGains:Array.isArray(season?.skillGains)?season.skillGains.slice():[]
+ };
+}
+window.getSeasonDevelopmentSummary=getSeasonDevelopmentSummary;
 function renderDevelopmentReport(career, season = null, initial = false) {
   const keys = ["vision","composure","passing","control","technique","agility","pace"];
   const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle du ballon",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
@@ -2958,13 +2969,13 @@ function renderDevelopmentReport(career, season = null, initial = false) {
     </div>
     <p class="development-profile"><strong>Ton profil :</strong> ${profile} ${best ? `Ton point fort actuel est ${best.label.toLowerCase()} ; ` : ""}${weak ? `tu peux notamment progresser en ${weak.label.toLowerCase()}.` : ""}</p>
     ${season ? (() => { const review = buildSeasonReview(season, career); return `<div class="season-observations season-story-review"><h4>Lecture de ta saison</h4><p>${escapeHtml(review.summary)}</p><p><strong>Ce qui ressort :</strong> ${escapeHtml(review.strength)}.</p><p><strong>Le prochain chantier :</strong> ${escapeHtml(review.improvement)}</p><p>${escapeHtml(review.narrative)}</p></div>`; })() : ""}
-    ${season ? `<div class="season-development-impact"><h4>Travail et progression réels</h4><p><strong>Choix de développement :</strong> ${escapeHtml((season.decisionChoices || []).find(item => item.index === 0)?.title || (season.decisions || [])[0] || "Aucun choix enregistré")}.</p><p><strong>Compétences effectivement améliorées :</strong> ${(season.skillGains || []).length ? (season.skillGains || []).map(escapeHtml).join(" · ") : "Aucun gain mesurable cette saison ; aucune hausse visible pour le moment."}</p>${season.storyEvent ? `<p><strong>Événement marquant :</strong> ${escapeHtml(season.storyEvent.title)} — ${escapeHtml(season.storyEvent.text)}</p>` : ""}${season.event ? `<p class="season-event-narrative">${escapeHtml(season.event)}</p>` : ""}</div><div class="season-observations"><h4>Bilan sportif</h4><ul>
+    ${season ? (() => { const report=getSeasonDevelopmentSummary(season); return `<div class="season-development-impact"><h4>Travail et progression réels</h4><p><strong>Choix de développement :</strong> ${report.decisions.length ? report.decisions.map(item=>"Choix "+item.number+" : "+escapeHtml(item.title)).join(" · ") : "Aucun choix enregistré"}.</p><p><strong>Compétences améliorées par les choix d’entraînement :</strong> ${report.trainingGains.length ? report.trainingGains.map(escapeHtml).join(" · ") : "Aucun gain direct mesurable issu des choix d’entraînement cette saison."}</p><p><strong>Apprentissage lié aux matchs :</strong> ${report.matchExperience.length ? report.matchExperience.map(escapeHtml).join(" · ") : "Aucun gain d’expérience de match mesurable."}</p><p><strong>Évolution totale enregistrée :</strong> ${report.totalGains.length ? report.totalGains.map(escapeHtml).join(" · ") : "Aucune hausse nette mesurable cette saison."}</p><small>Les progrès dépendent aussi de l’âge, du temps de jeu, de la régularité et de l’environnement d’entraînement. Un choix ne garantit pas une hausse immédiate.</small>${season.storyEvent ? `<p><strong>Événement marquant :</strong> ${escapeHtml(season.storyEvent.title)} — ${escapeHtml(season.storyEvent.text)}</p>` : ""}${season.event ? `<p class="season-event-narrative">${escapeHtml(season.event)}</p>` : ""}</div><div class="season-observations"><h4>Bilan sportif</h4><ul>
       <li>Assiduité : ${season.appearances ? "tu as participé à " + season.appearances + " rencontre(s)." : "aucune apparition en match cette saison."}</li>
       <li>Progression : ${season.rating >= 60 ? "des progrès visibles, à confirmer dans la durée." : season.rating >= 40 ? "une progression mesurée, avec des étapes encore à franchir." : "une saison difficile qui demande du travail et de la patience."}</li>
       <li>Difficulté : ${season.appearances < Math.max(1,(season.totalTeamMatches || 1)*.35) ? "le temps de jeu est resté limité." : "maintenir la régularité lorsque le rythme augmente."}</li>
       <li>Point fort : ${best ? best.label.toLowerCase() : "l'investissement au quotidien"}.</li>
       <li>Point à travailler : ${weak ? weak.label.toLowerCase() : "la constance"}.</li>
-    </ul></div>` : ""}
+    </ul></div>`; })() : ""}
   </section>`;
 }
 
@@ -4545,6 +4556,7 @@ function simulateSeasonScreen(careerId) {
     kicking: "jeu au pied", command: "commandement"
   };
   const skillGainSummary = [];
+  const trainingSkillGains = [];
   const attributesBefore = { ...career.player.attributes };
   const currentSeasonFocus = {};
   decisions.forEach(decision => Object.entries(decision.skills || {}).forEach(([key, amount]) => {
@@ -4562,7 +4574,7 @@ function simulateSeasonScreen(careerId) {
     const before = career.player.attributes[key];
     career.player.attributes[key] = clamp(Math.round((before + gain) * 10) / 10, 1, progression.ceiling);
     const actualGain = Math.round((career.player.attributes[key] - before) * 10) / 10;
-    if (actualGain > 0) skillGainSummary.push(`+${actualGain} ${skillNames[key] || key}`);
+    if (actualGain > 0) { const label = `+${actualGain} ${skillNames[key] || key}`; skillGainSummary.push(label); trainingSkillGains.push(label); }
   });
   const ratingBefore = career.stats.rating;
   const baseMatches = age <= 7 ? 18 : age <= 10 ? 22 : age <= 14 ? 26 : 30;
@@ -5207,6 +5219,7 @@ function simulateSeasonScreen(careerId) {
     },
     rating,
     skillGains: skillGainSummary,
+    trainingSkillGains,
     experienceLearning: experienceLearningSummary,
     developmentPath: developmentIdentity.label,
     developmentFocus: developmentIdentity.focus,
