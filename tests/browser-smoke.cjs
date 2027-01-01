@@ -4707,6 +4707,8 @@ const { chromium } = require("playwright");
             target:{type:"starts",value:0.5,label:"être titulaire dans au moins la moitié de tes apparitions"},
             impact:{playingTime:1.5,training:.5,confidence:.25}
           });
+          // L’interface ne présente que trois choix : placer le choix testé dans ces trois options.
+          set.choices = [minutesChoice,...set.choices.filter(choice=>choice.id!=="second-role-minutes")].slice(0,3);
           saveState();
           seasonDecisionScreen(career.id, 1);
         });
