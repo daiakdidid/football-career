@@ -255,6 +255,16 @@ const { chromium } = require("playwright");
  'keeper-communication','keeper-short-build','keeper-set-position','keeper-high-ball'
 ].every(id=>{const narrative=getTrainingNarrative(id,id);return narrative.coach.length>35&&narrative.teammate.length>25;});
 const trainingNarrativesAreDistinct = new Set(['train-scan-before-receive','train-first-touch-space','train-switch-play','keeper-cross-claim'].map(id=>getTrainingNarrative(id,id).coach)).size===4;
+      const chapterBase = { age: 15, seasonNumber: 2, player: { firstName: "Mathis" }, currentClub: { name: "Club actuel" }, seasons: [] };
+      const firstChapter = buildSeasonChapterScene({ ...chapterBase, seasonNumber: 1 });
+      const newClubChapter = buildSeasonChapterScene({ ...chapterBase, clubHistory: [{ age: 15, nextClub: "Club actuel" }] });
+      const injuryChapter = buildSeasonChapterScene({ ...chapterBase, seasons: [{ seasonNumber: 1, injury: { weeks: 8 } }] });
+      const limitedMinutesChapter = buildSeasonChapterScene({ ...chapterBase, seasons: [{ seasonNumber: 1, appearances: 2, totalTeamMatches: 20 }] });
+      const seasonNarrativeRespondsToRealContext = firstChapter.id.includes("first-season") &&
+        newClubChapter.id.includes("new-club") && injuryChapter.id.includes("injury") &&
+        limitedMinutesChapter.id.includes("limited-minutes");
+      const seasonNarrativeDoesNotInventRecruitment = !firstChapter.lines.some(line =>
+        /recruteur|offre|essai|recrut/i.test(line.line));
        const seasonalAnchorGroups = [
          [{id:'control',skills:{control:1}},{id:'train-dribble',skills:{dribbling:1}},{id:'passing',skills:{passing:1}},{id:'games',skills:{technique:1}}],
          [{id:'finish',skills:{finishing:1}},{id:'vision',skills:{vision:1}},{id:'defend',skills:{defending:1}},{id:'weak-foot',skills:{control:1}}],
@@ -367,7 +377,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage,
-        trainingNarrativesAreDistinct,
+        trainingNarrativesAreDistinct,\n        seasonNarrativeRespondsToRealContext,\n        seasonNarrativeDoesNotInventRecruitment,
         trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects,
@@ -393,7 +403,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
     if (!contract.adaptiveTrainingHasFourDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
         !contract.trainingNarrativeCoverage ||
-        !contract.trainingNarrativesAreDistinct ||
+        !contract.trainingNarrativesAreDistinct ||\n        !contract.seasonNarrativeRespondsToRealContext ||\n        !contract.seasonNarrativeDoesNotInventRecruitment ||
         !contract.trainingRotationAvoidsRecentChoice ||
         !contract.trainingRotationOffersVariedSkills ||
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
@@ -411,7 +421,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage: contract.trainingNarrativeCoverage,
-        trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,
+        trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,\n        seasonNarrativeRespondsToRealContext: contract.seasonNarrativeRespondsToRealContext,\n        seasonNarrativeDoesNotInventRecruitment: contract.seasonNarrativeDoesNotInventRecruitment,
         trainingRotationAvoidsRecentChoice: contract.trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills: contract.trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects: contract.developmentObjectivesHaveDistinctTrainingEffects,
