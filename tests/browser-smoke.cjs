@@ -4903,7 +4903,7 @@ const { chromium } = require("playwright");
       const standoutLocalCandidates=getCareerStoryEventCandidates(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13});
       const localFollowUpChoices=getCareerStoryChoices("local-club-follow-up");
       const followUpReport=renderCareerOpportunityPanel(career,{...season,storyEvent:{id:"local-club-follow-up"}});
-      const earlyLocalEvent=getCareerStoryEvent(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13},0.3);
+      const earlyLocalEvent=getCareerStoryEvent(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13},0.35);
       const localMarketEligibility={
         age11SameCity:isDomesticMarketLocationEligible({...localCareer,age:11,location:{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}},{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}),
         age11OtherCity:isDomesticMarketLocationEligible({...localCareer,age:11,location:{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}},{city:"Stroud",region:"Gloucestershire",country:"Angleterre"}),
