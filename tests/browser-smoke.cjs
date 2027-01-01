@@ -4252,9 +4252,9 @@ const { chromium } = require("playwright");
         choices: decisions.choices.map(choice => ({id:choice.id,skills:Object.keys(choice.skills||{})}))
       };
     });
-    if (personalizedDecisions.count !== 4 || !personalizedDecisions.weakest ||
+    if (personalizedDecisions.count !== 3 || !personalizedDecisions.weakest ||
         !personalizedDecisions.choices.some(choice => choice.skills.some(skill => ["control","technique","dribbling"].includes(skill)))) {
-      throw new Error("Les choix de saison doivent rester au nombre de quatre et tenir compte des faiblesses réelles du joueur : " + JSON.stringify(personalizedDecisions));
+      throw new Error("Les trois choix de saison doivent tenir compte des faiblesses réelles du joueur : " + JSON.stringify(personalizedDecisions));
     }
     const youthOffence = await page.evaluate(() => ({
       age7: getYouthOpenGameFactor(7),
