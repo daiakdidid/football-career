@@ -1837,13 +1837,24 @@ const ENGLISH_PYRAMID_CLUB_CITIES = {
   "Bolton Wanderers":"Bolton","Bradford City":"Bradford","Doncaster Rovers":"Doncaster","Leicester City":"Leicester","Stockport County":"Manchester","Reading":"Reading",
   "Birmingham City":"Birmingham","Southampton":"Southampton","Norwich City":"Norwich","Middlesbrough":"Middlesbrough","Blackburn Rovers":"Blackburn","Preston North End":"Preston","Watford":"Watford","Coventry City":"Coventry","Portsmouth":"Portsmouth","Bristol City":"Bristol"
 };
-function isEnglishPyramidMarketLocationEligible(career, location) {
+function isEnglishPyramidMarketLocationEligible(career, location, opportunity = {}) {
   if (career?.location?.country !== "Angleterre" || location?.country !== "Angleterre") return false;
   const age = Number(career.age || 0);
   if (age >= 18) return true;
   const currentRegion = career.location?.region || career.location?.department || null;
-  if (currentRegion) return (location.region || location.department || null) === currentRegion;
-  return Boolean(career.location?.city && location.city === career.location.city);
+  const targetRegion = location.region || location.department || null;
+  if (currentRegion && targetRegion === currentRegion) return true;
+  if (!currentRegion && career.location?.city && location.city === career.location.city) return true;
+  // Exception sportive : un jeune qui domine sa catégorie peut attirer un club
+  // d'une autre région, mais seulement si le club a un besoin crédible à son poste.
+  const tier = Number(opportunity.tier || 0);
+  const rating = Number(opportunity.rating ?? career.stats?.rating ?? 0);
+  const appearances = Number(opportunity.appearances || 0);
+  const participation = Number(opportunity.participation || 0);
+  const positionNeed = Number(opportunity.positionNeed || 0);
+  const minimumRating = ({2:76,3:68,4:60,5:53,6:46}[tier] || 99) + 8;
+  return age >= 16 && tier >= 2 && tier <= 6 && rating >= minimumRating &&
+    appearances >= 10 && participation >= 0.65 && positionNeed >= 70;
 }
 window.isEnglishPyramidMarketLocationEligible = isEnglishPyramidMarketLocationEligible;
 function getEnglishPyramidMarketCandidates(career) {
@@ -1869,8 +1880,12 @@ function getEnglishPyramidMarketCandidates(career) {
     if (!city || name === career.currentClub?.name || rating < minimumRating(league.tier)) return;
     const location = locations.find(item => item.country === "Angleterre" && item.city === city) ||
       cityEntries.find(item => item.city === city);
-    if (!location || !isEnglishPyramidMarketLocationEligible(career, location)) return;
+    if (!location) return;
     if (candidates.some(item => item.name.toLowerCase() === name.toLowerCase())) return;
+    const positionNeed = getPositionRecruitmentNeed(career, { name, country: "Angleterre" });
+    if (!isEnglishPyramidMarketLocationEligible(career, location, {
+      tier: league.tier, rating, appearances, participation, positionNeed
+    })) return;
     const reputation = 12 + (6 - league.tier) * 4;
     const club = makeClub(name, location, career.age, league.tier, {
       type: league.tier <= 4 ? "professional" : "amateur",
@@ -1891,7 +1906,7 @@ function getEnglishPyramidMarketCandidates(career) {
     club.directOffer = league.tier <= 4 && career.age >= 17 &&
       rating >= minimumRating(league.tier) + 9 && participation >= 0.65 &&
       Number(career.coachTrust || 0) >= 55;
-    club.positionNeed = getPositionRecruitmentNeed(career, club);
+    club.positionNeed = positionNeed;
     candidates.push(club);
   }));
   return candidates;
