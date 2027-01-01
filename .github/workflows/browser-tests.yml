@@ -2,7 +2,7 @@ name: Browser smoke tests
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "integration/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
