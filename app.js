@@ -112,6 +112,7 @@ function ensureCareerShape(career) {
   career.player.attributes ||= buildInitialAttributes(career);
   career.interests ||= [];
   career.recruitmentHistory ||= [];
+  career.scoutingObservations ||= [];
   career.loanOffers ||= [];
   career.loan ||= null;
   career.contract ||= null;
@@ -3505,11 +3506,30 @@ function renderCoachFeedbackPanel(feedback) {
 window.renderCoachFeedbackPanel = renderCoachFeedbackPanel;
 
 function renderRecruitmentHistory(career) {
-  const entries = (career.recruitmentHistory || []).slice(-3).reverse();
-  if (!entries.length) return "";
-  const labels = { invited: "Invitation reçue", declined: "Invitation refusée", refused: "Essai non concluant", encouraging: "Essai encourageant", accepted: "Place acceptée" };
+  const entries = (career.recruitmentHistory || []).map(entry => ({
+    ...entry,
+    displayLabel: ({
+      invited: "Invitation à un essai",
+      offered: "Offre reçue",
+      declined: "Proposition refusée",
+      "declined-direct-offer": "Offre directe refusée",
+      refused: "Essai non concluant",
+      encouraging: "Essai concluant, aucune place disponible",
+      accepted: "Proposition acceptée",
+      "accepted-direct-offer": "Offre directe acceptée"
+    }[entry.result] || entry.stage || entry.result)
+  }));
+  const observations = (career.scoutingObservations || []).map(entry => ({
+    ...entry,
+    clubName: "Observateur non identifié",
+    displayLabel: "Observation sans invitation"
+  }));
+  const recent = [...entries, ...observations]
+    .sort((a,b) => String(b.recordedAt || "").localeCompare(String(a.recordedAt || "")))
+    .slice(-5).reverse();
+  if (!recent.length) return "";
   return '<section class="event-card recruitment-history"><h3>Historique des détections</h3>' +
-    entries.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(labels[entry.result] || entry.result) +
+    recent.map(entry => '<p><strong>' + escapeHtml(entry.clubName) + '</strong> · ' + escapeHtml(entry.displayLabel) +
       ' <small>À ' + Number(entry.age || 0) + ' ans' + (entry.reason ? ' · ' + escapeHtml(entry.reason) : '') + '</small></p>').join('') +
     '</section>';
 }
@@ -4167,6 +4187,19 @@ function simulateSeasonScreen(careerId) {
   const previousSeasonForEvent = career.seasons[career.seasons.length - 1] || null;
   const storyEvent = getCareerStoryEvent(career, previousSeasonForEvent);
   if (storyEvent) {
+    if (storyEvent.id === "scout-observation") {
+      career.scoutingObservations ||= [];
+      career.scoutingObservations.push({
+        age,
+        seasonNumber: career.seasonNumber,
+        clubName: career.currentClub?.name || "Club actuel",
+        stage: "observation",
+        outcome: "observed",
+        reason: "Un observateur suit les performances sans invitation ni promesse de recrutement.",
+        recordedAt: new Date().toISOString()
+      });
+      if (career.scoutingObservations.length > 40) career.scoutingObservations.shift();
+    }
     Object.entries(storyEvent.impact || {}).forEach(([key, value]) => {
       career.pendingEffects[key] = (career.pendingEffects[key] || 0) + value;
     });
