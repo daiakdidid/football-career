@@ -59,10 +59,7 @@ const { chromium } = require("playwright");
       const rivalCareer = {
         age: 12, talent: 45, stats: { rating: 38 },
         currentClub: { name: "Club test" },
-        rivals: [
-          { id: "r1", firstName: "Test", lastName: "Un", position: "Attaquant", age: 12, level: 35, consistency: .7, seasons: [] },
-          { id: "r2", firstName: "Test", lastName: "Deux", position: "Milieu", age: 12, level: 48, consistency: .8, seasons: [] }
-        ]
+        rivals: []
       };
       const playerRatingBeforeRivals = rivalCareer.stats.rating;
       const rivalSnapshots = simulateCareerRivals(rivalCareer, { age: 12, totalTeamMatches: 22 });
@@ -102,7 +99,7 @@ const { chromium } = require("playwright");
     if (!(contract.strongRecruitmentIndex > contract.weakRecruitmentIndex)) {
       throw new Error("Les performances de saison doivent influencer l'indice de recrutement.");
     }
-    if (contract.rivalCount !== 2 || !contract.rivalsHaveIndependentSeasonHistory ||
+    if (contract.rivalCount !== 5 || !contract.rivalsHaveIndependentSeasonHistory ||
         contract.playerRatingBeforeRivals !== contract.playerRatingAfterRivals) {
       throw new Error("Les concurrents doivent évoluer dans leur propre historique, sans modifier les statistiques du joueur.");
     }
