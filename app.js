@@ -1559,7 +1559,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             ${firstClub
-              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong><div class="club-meta">${escapeHtml(club.city || career.location?.city || "Secteur local")} · ${escapeHtml(club.country || career.location?.country || "")}${Number.isFinite(Number(club.distanceKm)) ? ` · ${escapeHtml(String(club.distanceKm))} km` : ""}</div><div class="club-competition-meta">${escapeHtml(getClubCompetitionDisplay(club, career.age))}</div><p class="club-description">${escapeHtml(getClubProfileDescription(career, club))}</p><small class="field-hint">${escapeHtml(club.locationPrecision === "regional" ? "Club du bassin régional" : club.locationPrecision === "nearby" ? "Club d’une commune voisine" : "Club situé dans la ville de départ")}</small></span>`
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(club.city)} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
