@@ -194,6 +194,12 @@ const { chromium } = require("playwright");
           rivalSeed(3, 62, 86, .7), rivalSeed(4, 60, 84, .6), rivalSeed(5, 58, 82, .8)
         ]
       };
+      const unknownClubLocation = getStartClubOptions({
+        country: "Allemagne", city: "Small town", region: "Bavaria",
+        clubsPrecision: "regional", referenceCity: "Munich",
+        clubs: ["Unverified regional club"]
+      }, 11)[0];
+      const unknownClubDoesNotInheritReferenceCity = unknownClubLocation?.city == null;
       const representativeStartLocations = [
         { city: "Nice", region: "Alpes-Maritimes", country: "France" },
         { city: "London", region: "Westminster", country: "Angleterre" },
@@ -226,6 +232,7 @@ const { chromium } = require("playwright");
         fiveCountryFootballSystems,
         representativeStartLocations,
         allFiveCountriesHaveStartClubPools,
+        unknownClubDoesNotInheritReferenceCity,
         birthplaceCountryOverridesCurrentFallback,
         legacyCareerUsesKnownLocationCountry,
         injuryRiskNoMatches: calculateSeasonInjuryRisk({ age: 12, appearances: 0, totalMatches: 20 }),
@@ -279,6 +286,9 @@ const { chromium } = require("playwright");
       item.duplicateIds || item.emptyChoices
     );
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
+    if (!contract.unknownClubDoesNotInheritReferenceCity) {
+      throw new Error("Un club régional sans localisation vérifiée ne doit pas hériter de la ville-relais comme s'il y était situé.");
+    }
     if (!contract.allFiveCountriesHaveStartClubPools) {
       throw new Error("Chaque pays de naissance doit pouvoir proposer au moins un bassin de clubs de départ dans le bon pays : " + JSON.stringify(contract.representativeStartLocations));
     }
