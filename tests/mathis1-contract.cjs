@@ -100,7 +100,7 @@ const { chromium } = require("playwright");
         playerRatingAfterRivals: rivalCareer.stats.rating,
         youngRivalImproved: youngAfter[0].level > youngBefore[0],
         cappedRivalStagnated: youngAfter[1].level === youngBefore[1],
-        olderRivalsDeclined: olderAfter.every((rival, index) => rival.level < olderBefore[index]),
+        olderRivalsDeclined: olderTrajectory.rivals.every((rival, index) => rival.level < olderBefore[index]),
         rivalPotentialsPersisted: youngTrajectory.rivals.every(rival => typeof rival.potential === "number")
       };
     });
