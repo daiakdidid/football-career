@@ -1,3 +1,4 @@
+// Audit: international starter pools must never inherit an unverified national hub.
 const APP_VERSION = "0.9.1";
 const app = document.querySelector("#app");
 const STORAGE_KEY = "football-career-v1";
