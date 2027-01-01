@@ -129,6 +129,24 @@ const { chromium } = require("playwright");
       const distantClubWithoutPositionNeedCannotRecruitYouth = !isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation, {
         tier: 5, rating: 62, appearances: 12, participation: 0.75, positionNeed: 55
       });
+      const domesticStandoutCareer = { age: 15, location: { country: "France", city: "Cirencester", region: "Gloucestershire" }, stats: { rating: 70 } };
+      const domesticDistantLocation = { country: "France", city: "London", region: "Greater London" };
+      const domesticStandoutCanAttractDistantClub = isDomesticMarketLocationEligible(domesticStandoutCareer, domesticDistantLocation,
+        { reputation: 55 }, { rating: 70, appearances: 12, participation: 0.75, positionNeed: 82 });
+      const domesticOrdinaryPlayerCannotAttractDistantClub = !isDomesticMarketLocationEligible(domesticStandoutCareer, domesticDistantLocation,
+        { reputation: 55 }, { rating: 60, appearances: 12, participation: 0.75, positionNeed: 82 });
+      const domesticDistantClubWithoutNeedCannotRecruit = !isDomesticMarketLocationEligible(domesticStandoutCareer, domesticDistantLocation,
+        { reputation: 55 }, { rating: 70, appearances: 12, participation: 0.75, positionNeed: 55 });
+      const domesticSameRegionRemainsAccessible = isDomesticMarketLocationEligible(domesticStandoutCareer,
+        { country: "France", city: "Gloucester", region: "Gloucestershire" }, {}, { rating: 30 });
+      const domesticUnderFourteenStaysLocal = !isDomesticMarketLocationEligible({ age: 13, location: { country: "France", city: "Cirencester", region: "Gloucestershire" } },
+        domesticDistantLocation, { reputation: 55 }, { rating: 90, appearances: 20, participation: 1, positionNeed: 100 });
+      const domesticSeniorCanSearchNationally = isDomesticMarketLocationEligible({ age: 18, location: { country: "Italie", city: "Turin", region: "Piedmont" } },
+        { country: "Italie", city: "Rome", region: "Lazio" });
+      const domesticExceptionalRuleAppliesAcrossFiveCountries = ["France","Angleterre","Italie","Espagne","Allemagne"].every(country =>
+        isDomesticMarketLocationEligible({ age: 16, location: { country, city: "Home", region: "Home Region" }, stats: { rating: 72 } },
+          { country, city: "Away", region: "Away Region" }, { reputation: 55 },
+          { rating: 72, appearances: 14, participation: 0.8, positionNeed: 75 }));
       const domesticApproachAvailable = getMarketApproachAvailability(marketCareer, "country");
       const abroadApproachUnavailableForYouth = !getMarketApproachAvailability(marketCareer, "abroad");
       const eligibleAbroadCareer = {
@@ -335,6 +353,13 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         standoutYouthPlayerCanAttractDistantClub,
         ordinaryYouthPlayerCannotAttractDistantClub,
         distantClubWithoutPositionNeedCannotRecruitYouth,
+        domesticStandoutCanAttractDistantClub,
+        domesticOrdinaryPlayerCannotAttractDistantClub,
+        domesticDistantClubWithoutNeedCannotRecruit,
+        domesticSameRegionRemainsAccessible,
+        domesticUnderFourteenStaysLocal,
+        domesticSeniorCanSearchNationally,
+        domesticExceptionalRuleAppliesAcrossFiveCountries,
         domesticApproachAvailable,
         abroadApproachUnavailableForYouth,
         abroadApproachAvailableForEligiblePlayer,
@@ -452,6 +477,15 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         ordinaryYouthPlayerCannotAttractDistantClub: contract.ordinaryYouthPlayerCannotAttractDistantClub,
         distantClubWithoutPositionNeedCannotRecruitYouth: contract.distantClubWithoutPositionNeedCannotRecruitYouth
       }));
+    }
+    if (!contract.domesticStandoutCanAttractDistantClub ||
+        !contract.domesticOrdinaryPlayerCannotAttractDistantClub ||
+        !contract.domesticDistantClubWithoutNeedCannotRecruit ||
+        !contract.domesticSameRegionRemainsAccessible ||
+        !contract.domesticUnderFourteenStaysLocal ||
+        !contract.domesticSeniorCanSearchNationally ||
+        !contract.domesticExceptionalRuleAppliesAcrossFiveCountries) {
+      throw new Error("Le marché national doit autoriser les exceptions sportives crédibles dans les cinq pays sans supprimer les garde-fous d'âge et de besoin du club.");
     }
     if (!contract.domesticApproachAvailable ||
         !contract.abroadApproachUnavailableForYouth ||
