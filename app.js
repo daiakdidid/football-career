@@ -2889,8 +2889,8 @@ function getDevelopmentObjectiveDescription(objective) {
 }
 window.getDevelopmentObjectiveLabel = getDevelopmentObjectiveLabel;
 function renderDevelopmentReport(career, season = null, initial = false) {
-  const keys = ["vision","composure","passing","control","technique","coordination","pace"];
-  const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle du ballon",technique:"Technique",coordination:"Coordination",pace:"Vitesse"};
+  const keys = ["vision","composure","passing","control","technique","agility","pace"];
+  const labels = {vision:"Vision du jeu",composure:"Concentration",passing:"Passes",control:"Contrôle du ballon",technique:"Technique",agility:"Coordination",pace:"Vitesse"};
   const attrs = career.player?.attributes || {};
   const scores = keys.map(key => ({key,label:labels[key],score:Math.round((Number(attrs[key] || 20) / 5) * 10) / 10}));
   const best = scores.slice().sort((a,b)=>b.score-a.score)[0];
