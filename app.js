@@ -1582,7 +1582,7 @@ function clubSelectionScreen(careerId, firstClub = false) {
         ${options.map(club => `
           <button class="club-button" data-club="${club.id}">
             ${firstClub
-              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)}</strong><small class="club-meta">${escapeHtml(getClubMarketLocationLabel(club))} · ${escapeHtml(club.country)}</small><span class="first-club-type">${escapeHtml(getFirstClubChoiceLabel(club))}</span><small>${escapeHtml(getFirstClubChoiceConsequence(club))}</small></span>` 
+              ? `<span class="first-club-summary"><strong>${escapeHtml(club.name)} : ${escapeHtml(getFirstClubChoiceLabel(club))}</strong></span><small class="first-club-context">${escapeHtml(getClubMarketLocationLabel(club))} · ${escapeHtml(club.country)} — ${escapeHtml(getFirstClubChoiceConsequence(club))}</small>`
               : `<span>
                   <strong>${escapeHtml(club.name)}</strong>
                   <div class="club-meta">${escapeHtml(getClubMarketLocationLabel(club))} · ${escapeHtml(club.country)} · ${escapeHtml(club.level)}</div>
