@@ -4905,8 +4905,8 @@ const { chromium } = require("playwright");
       return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,storyPanel};
     });
     if (!seasonalPresentation.report.includes("Bilan sportif individuel") ||
-        !seasonalPresentation.report.includes("Début saison") ||
-        !seasonalPresentation.report.includes("Fin saison") ||
+        !seasonalPresentation.report.includes("Juin 2028") ||
+        !seasonalPresentation.report.includes("Juin 2029") ||
         !seasonalPresentation.report.includes("Vision du jeu") ||
         !seasonalPresentation.opportunities.includes("Les premières opportunités") ||
         !seasonalPresentation.opportunities.includes("Observation sans invitation") ||
