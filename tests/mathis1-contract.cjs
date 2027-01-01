@@ -111,6 +111,15 @@ const { chromium } = require("playwright");
       const firstClubOptionsStayLimited = firstClubPriorityOptions.length === 4 &&
         !firstClubPriorityOptions.some(item => item.id === "regional-academy");
       const firstClubOptionsDoNotMutateSource = firstClubSourceOrderBefore === firstClubSourceOrderAfter;
+      const englandYouthCareer = { age: 17, location: { country: "Angleterre", city: "Cirencester", region: "Gloucestershire" } };
+      const englandNearbyMarketLocation = { country: "Angleterre", city: "Swindon", region: "Gloucestershire" };
+      const englandDistantMarketLocation = { country: "Angleterre", city: "London", region: "Greater London" };
+      const englandYouthMarketStaysRegional = isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandNearbyMarketLocation) &&
+        !isEnglishPyramidMarketLocationEligible(englandYouthCareer, englandDistantMarketLocation);
+      const englandSeniorCareerCanSearchNationally = isEnglishPyramidMarketLocationEligible({ age: 18, location: englandYouthCareer.location }, englandDistantMarketLocation);
+      const englandUnknownRegionStaysInHomeCity = isEnglishPyramidMarketLocationEligible({ age: 17, location: { country: "Angleterre", city: "Cirencester" } },
+        { country: "Angleterre", city: "Cirencester", region: "Gloucestershire" }) &&
+        !isEnglishPyramidMarketLocationEligible({ age: 17, location: { country: "Angleterre", city: "Cirencester" } }, englandDistantMarketLocation);
       const domesticApproachAvailable = getMarketApproachAvailability(marketCareer, "country");
       const abroadApproachUnavailableForYouth = !getMarketApproachAvailability(marketCareer, "abroad");
       const eligibleAbroadCareer = {
@@ -212,6 +221,9 @@ const { chromium } = require("playwright");
         firstClubPrioritizesKnownProximity,
         firstClubOptionsStayLimited,
         firstClubOptionsDoNotMutateSource,
+        englandYouthMarketStaysRegional,
+        englandSeniorCareerCanSearchNationally,
+        englandUnknownRegionStaysInHomeCity,
         domesticApproachAvailable,
         abroadApproachUnavailableForYouth,
         abroadApproachAvailableForEligiblePlayer,
@@ -261,6 +273,15 @@ const { chromium } = require("playwright");
         firstClubPrioritizesKnownProximity: contract.firstClubPrioritizesKnownProximity,
         firstClubOptionsStayLimited: contract.firstClubOptionsStayLimited,
         firstClubOptionsDoNotMutateSource: contract.firstClubOptionsDoNotMutateSource
+      }));
+    }
+    if (!contract.englandYouthMarketStaysRegional ||
+        !contract.englandSeniorCareerCanSearchNationally ||
+        !contract.englandUnknownRegionStaysInHomeCity) {
+      throw new Error("Le marché anglais doit rester régional avant 18 ans et s'élargir à l'échelle nationale à partir de 18 ans : " + JSON.stringify({
+        englandYouthMarketStaysRegional: contract.englandYouthMarketStaysRegional,
+        englandSeniorCareerCanSearchNationally: contract.englandSeniorCareerCanSearchNationally,
+        englandUnknownRegionStaysInHomeCity: contract.englandUnknownRegionStaysInHomeCity
       }));
     }
     if (!contract.domesticApproachAvailable ||
