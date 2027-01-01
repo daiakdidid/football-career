@@ -3336,30 +3336,67 @@ function getRivalCompetitionEffect(career) {
 }
 window.getRivalCompetitionEffect = getRivalCompetitionEffect;
 
-function simulateCareerRivals(career, season) {
+function simulateCareerRivals(career, season, randomFn = Math.random) {
   return ensureCareerRivals(career).map(rival => {
     const matches = Math.max(8, Number(season.totalTeamMatches || 18));
     const currentAge = Number(season.age || career.age || rival.age || 8);
-    const growth = currentAge <= 12 ? 1.8 : currentAge <= 16 ? 1.1 : currentAge <= 20 ? 0.55 : 0.25;
-    rival.level = Math.min(88, Number(rival.level || 40) + growth * (0.65 + rival.consistency * 0.55));
+    const consistency = clamp(Number(rival.consistency || 0.7), 0.35, 0.98);
+    const currentLevel = Number(rival.level || 40);
+    rival.potential ??= clamp(currentLevel + 18 + (consistency - 0.5) * 18, 45, 94);
+    rival.developmentFactor ??= clamp(0.78 + consistency * 0.35, 0.75, 1.15);
+    rival.injuryHistory ||= [];
+    rival.seasons ||= [];
+
+    // Les trajectoires individuelles ne progressent pas toutes au même rythme :
+    // l'âge, la régularité, le potentiel restant et la dernière saison comptent.
+    const ageGrowth = currentAge <= 12 ? 1.15
+      : currentAge <= 16 ? 0.78
+        : currentAge <= 20 ? 0.42
+          : currentAge <= 25 ? 0.15
+            : currentAge <= 29 ? -0.05 : -0.38;
+    const headroom = clamp((Number(rival.potential) - currentLevel) / 18, 0, 1);
+    const previousSeason = rival.seasons[rival.seasons.length - 1];
+    const previousForm = previousSeason
+      ? clamp((Number(previousSeason.rating || 6.5) - 6.5) * 0.12, -0.22, 0.22)
+      : 0;
+    const individualNoise = (randomFn() - 0.5) * 0.7;
+    const growth = ageGrowth * Number(rival.developmentFactor) * headroom + previousForm + individualNoise;
+    rival.level = Math.round(clamp(currentLevel + growth, 18, Number(rival.potential)) * 10) / 10;
     rival.age = currentAge;
-    const appearances = Math.round(matches * Math.max(0.28, Math.min(0.96, 0.54 + rival.consistency * 0.30 + (rival.level - 50) * 0.002)));
-    const starts = Math.min(appearances,Math.round(appearances * rival.consistency));
+
+    const lastInjury = rival.injuryHistory[rival.injuryHistory.length - 1];
+    const recurrenceRisk = lastInjury && currentAge - Number(lastInjury.age || currentAge) <= 2 ? 0.012 : 0;
+    const ageInjuryRisk = currentAge >= 30 ? 0.012 : currentAge >= 25 ? 0.005 : 0;
+    const injuryChance = clamp(0.018 + recurrenceRisk + ageInjuryRisk, 0.012, 0.06);
+    const injuryWeeks = randomFn() < injuryChance ? 2 + Math.floor(randomFn() * 7) : 0;
+    if (injuryWeeks) {
+      rival.injuryHistory.push({ age: currentAge, weeks: injuryWeeks });
+      if (rival.injuryHistory.length > 8) rival.injuryHistory.shift();
+    }
+    const availability = injuryWeeks ? clamp(1 - injuryWeeks / (matches * 0.55), 0.45, 1) : 1;
+    const appearances = Math.round(matches * clamp(
+      0.54 + consistency * 0.30 + (rival.level - 50) * 0.002, 0.28, 0.96
+    ) * availability);
+    const starts = Math.min(appearances, Math.round(appearances * consistency));
     const attackingRole = rival.position === "Attaquant" ? 1 : rival.position === "Milieu" ? .62 : rival.position === "Défenseur" ? .18 : .03;
     const creativeRole = rival.position === "Milieu" ? .22 : rival.position === "Attaquant" ? .12 : .055;
-    const goals = Math.max(0,Math.round(appearances*attackingRole*rival.level/100*(.20+rival.consistency*.12)+(Math.random()-.5)*2));
-    const assists = Math.max(0,Math.round(appearances*creativeRole*rival.level/100+(Math.random()-.5)*2));
+    const goals = Math.max(0, Math.round(appearances * attackingRole * rival.level / 100 *
+      (.20 + consistency * .12) + (randomFn() - .5) * 2));
+    const assists = Math.max(0, Math.round(appearances * creativeRole * rival.level / 100 +
+      (randomFn() - .5) * 2));
     const cleanSheets = rival.position === "Gardien" || rival.position === "Défenseur"
-      ? Math.max(0,Math.round(appearances*(.18+rival.level/260)+(Math.random()-.5)*2)) : 0;
-    const rating = Math.round(clamp(48+rival.level*.34+rival.consistency*9+(Math.random()-.5)*8,42,88))/10;
+      ? Math.max(0, Math.round(appearances * (.18 + rival.level / 260) + (randomFn() - .5) * 2)) : 0;
+    const rating = Math.round(clamp(
+      48 + rival.level * .34 + consistency * 9 + (randomFn() - .5) * 8, 42, 88
+    )) / 10;
     const snapshot = {
-      id:rival.id,name:rival.firstName+" "+rival.lastName,position:rival.position,
-      level:Math.round(rival.level),appearances,starts,goals,assists,cleanSheets,rating,
-      clubName:rival.clubName || career.currentClub?.name || "Club local"
+      id: rival.id, name: rival.firstName + " " + rival.lastName, position: rival.position,
+      level: Math.round(rival.level), potential: Math.round(Number(rival.potential)),
+      appearances, starts, goals, assists, cleanSheets, rating, injuryWeeks,
+      clubName: rival.clubName || career.currentClub?.name || "Club local"
     };
-    rival.seasons ||= [];
     rival.seasons.push(snapshot);
-    if(rival.seasons.length>12) rival.seasons.shift();
+    if (rival.seasons.length > 12) rival.seasons.shift();
     return snapshot;
   });
 }
