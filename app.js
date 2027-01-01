@@ -2846,7 +2846,7 @@ function renderSeasonProgressionDetail(season, career) {
       })() : [];
   const labels = {control:'Contrôle',technique:'Technique',passing:'Passe',pace:'Vitesse',power:'Puissance',stamina:'Endurance',finishing:'Finition',defending:'Défense',vision:'Vision',acceleration:'Accélération',agility:'Agilité',dribbling:'Dribble',aerial:'Jeu aérien',positioning:'Placement',composure:'Sang-froid',reflexes:'Réflexes',handling:'Prises de balle',diving:'Détente',kicking:'Jeu au pied',command:'Commandement'};
   const list = (items,sign) => items.map(item=>'<li>'+escapeHtml(labels[item.key]||item.key)+' : '+sign+Math.abs(item.delta)+'/20</li>').join('');
-  return '<div class="event-card season-progression-detail"><h3>Progression technique de la saison</h3>' +
+  return '<div class="event-card season-progression-detail"><h3>Progression du joueur</h3><p class="review-role">Bilan technique détaillé de la saison</p>' +
     (dimensions.length ? '<p class="review-role">Profil global : technique, décisions et tactique comparés entre les deux relevés.</p>'+dimensions.map(item=>'<p class="review-role"><strong>'+item.label+'</strong> : '+item.before+' → '+item.after+' ('+(item.after-item.before>0?'+':'')+(item.after-item.before)+')</p>').join('') : '') +
     (!report.available ? '<p>'+escapeHtml(report.reason)+'</p>' :
       '<p><strong>'+report.improved.length+'</strong> compétences en progrès · <strong>'+report.stable.length+'</strong> stables · <strong>'+report.regressed.length+'</strong> en recul.</p>'+
