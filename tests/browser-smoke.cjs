@@ -4899,10 +4899,19 @@ const { chromium } = require("playwright");
       const localCareer={age:9,seasonNumber:3,location:{city:"Cirencester",region:"Gloucestershire"},currentClub:{name:"South Cerney Youth FC"},storyEvents:[],trajectory:{id:"classic"}};
       const localCandidates=getCareerStoryEventCandidates(localCareer,{rating:52,appearances:12,totalTeamMatches:22,starts:8});
       const localChoices=getCareerStoryChoices("local-youth-football-day");
+      const standoutYoungCareer={...localCareer,age:9};
+      const standoutLocalCandidates=getCareerStoryEventCandidates(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13});
+      const localFollowUpChoices=getCareerStoryChoices("local-club-follow-up");
+      const earlyLocalEvent=getCareerStoryEvent(standoutYoungCareer,{rating:64,appearances:16,totalTeamMatches:20,starts:13},0.3);
+      const localMarketEligibility={
+        age11SameCity:isDomesticMarketLocationEligible({...localCareer,age:11,location:{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}},{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}),
+        age11OtherCity:isDomesticMarketLocationEligible({...localCareer,age:11,location:{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}},{city:"Stroud",region:"Gloucestershire",country:"Angleterre"}),
+        age12SameRegion:isDomesticMarketLocationEligible({...localCareer,age:12,location:{city:"Cirencester",region:"Gloucestershire",country:"Angleterre"}},{city:"Stroud",region:"Gloucestershire",country:"Angleterre"})
+      };
       const storyPanel=renderStoryEventPanel({storyEvent:{id:"local-youth-football-day",title:"Une journée de football dans ton secteur",text:"Une opposition différente."}});
       const report=renderIndividualAttributeComparison(season);
       const opportunities=renderCareerOpportunityPanel(career,season);
-      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,storyPanel};
+      return {report,opportunities,localEvent:localCandidates.some(item=>item.id==="local-youth-football-day"),localChoices:localChoices.length,standoutFollowUp:standoutLocalCandidates.some(item=>item.id==="local-club-follow-up"),localFollowUpChoices:localFollowUpChoices.length,earlyLocalEvent:earlyLocalEvent?.id||null,localMarketEligibility,storyPanel};
     });
     if (!seasonalPresentation.report.includes("Bilan sportif individuel") ||
         !seasonalPresentation.report.includes("Juin 2028") ||
@@ -4912,7 +4921,7 @@ const { chromium } = require("playwright");
         !seasonalPresentation.opportunities.includes("Observation sans invitation") ||
         !seasonalPresentation.opportunities.includes("Invitation à un essai à étudier") ||
         !seasonalPresentation.opportunities.includes("aucune invitation n’en découle automatiquement") ||
-        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
+        !seasonalPresentation.localEvent || seasonalPresentation.localChoices !== 2 || !seasonalPresentation.standoutFollowUp || seasonalPresentation.localFollowUpChoices !== 2 || seasonalPresentation.earlyLocalEvent !== "local-club-follow-up" || !seasonalPresentation.localMarketEligibility.age11SameCity || seasonalPresentation.localMarketEligibility.age11OtherCity || !seasonalPresentation.localMarketEligibility.age12SameRegion || (seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length !== 2) {
       throw new Error("Le bilan individuel et les premières opportunités ne sont pas présentés avec des statuts distincts : "+JSON.stringify({report:seasonalPresentation.report,opportunities:seasonalPresentation.opportunities,localEvent:seasonalPresentation.localEvent,localChoices:seasonalPresentation.localChoices,storyButtons:(seasonalPresentation.storyPanel.match(/data-action="story-event-choice"/g)||[]).length}));
     }
     console.log("Deux parcours opposés sur trois saisons : OK");
