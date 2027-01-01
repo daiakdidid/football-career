@@ -3445,7 +3445,12 @@ const { chromium } = require("playwright");
           for (const age of ages) {
             const options = getStartClubOptions(location, age);
             totals[age] = (totals[age] || 0) + options.length;
-            if (!options.length) missing.push({country, city:city.city, region:city.region, age});
+            // Les villes internationales sans bassin vérifié ne doivent pas
+            // être artificiellement rattachées à un club éloigné. En revanche,
+            // tout bassin documenté reste contrôlé pour chaque âge testé.
+            if (!options.length && (country === "France" || getCityClubHubName(city))) {
+              missing.push({country, city:city.city, region:city.region, age});
+            }
           }
         }
       }
