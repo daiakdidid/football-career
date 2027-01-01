@@ -305,12 +305,12 @@ const rotationSecond=getNonRepeatingTrainingChoices(rotationCareer,rotationPool)
 const trainingRotationAvoidsRecentChoice=rotationFirst.length===4&&rotationSecond.length===4&&!rotationSecond.some(choice=>choice.id===rotationFirst[0].id);
 const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>rotationSecond.slice(index+1).every(other=>Object.keys(choice.skills||{}).filter(key=>Object.prototype.hasOwnProperty.call(other.skills||{},key)).length<2));
       const objectiveTrainingOptions = ["progress","playing-time","competition"].map(objective =>
-        getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[3]);
+        getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[2]);
       const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.title)).size === 3 &&
         objectiveTrainingOptions.some(choice => Number(choice.impact?.playingTime || 0) > 0) &&
         objectiveTrainingOptions.some(choice => Number(choice.impact?.exposure || 0) > 0);
-      const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
-      const attackerPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Attaquant",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[3];
+      const goalkeeperPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Gardien",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[2];
+      const attackerPressureChoice = getAdaptiveTrainingChoices({age:16,developmentObjective:"competition",player:{position:"Attaquant",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}},trainingBase)[2];
       const trainingRespectsPosition = goalkeeperPressureChoice.skills.reflexes > 0 && attackerPressureChoice.skills.finishing > 0;
        const seasonDevelopmentFixture = {
  decisions:['Ancien choix 1','Ancien choix 2'],
