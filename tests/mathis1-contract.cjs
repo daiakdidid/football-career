@@ -229,6 +229,19 @@ const { chromium } = require("playwright");
       const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
         choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
       const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
+       const rotationPool = [[
+  {id:'rotate-a',title:'A',skills:{passing:.5,vision:.3}},{id:'rotate-b',title:'B',skills:{finishing:.5,control:.3}},
+  {id:'rotate-c',title:'C',skills:{defending:.5,positioning:.3}},{id:'rotate-d',title:'D',skills:{stamina:.5,agility:.3}}
+],[
+  {id:'rotate-e',title:'E',skills:{dribbling:.5,pace:.3}},{id:'rotate-f',title:'F',skills:{aerial:.5,power:.3}},
+  {id:'rotate-g',title:'G',skills:{composure:.5,technique:.3}},{id:'rotate-h',title:'H',skills:{reflexes:.5,handling:.3}}
+]];
+const rotationCareer={seasonNumber:1,decisions:[],player:{position:'Milieu',attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key=>[key,40]))}};
+const rotationFirst=getNonRepeatingTrainingChoices(rotationCareer,rotationPool);
+rotationCareer.decisions.push({seasonNumber:1,index:0,choiceId:rotationFirst[0].id});rotationCareer.seasonNumber=2;
+const rotationSecond=getNonRepeatingTrainingChoices(rotationCareer,rotationPool);
+const trainingRotationAvoidsRecentChoice=rotationFirst.length===4&&rotationSecond.length===4&&!rotationSecond.some(choice=>choice.id===rotationFirst[0].id);
+const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>rotationSecond.slice(index+1).every(other=>Object.keys(choice.skills||{}).filter(key=>Object.prototype.hasOwnProperty.call(other.skills||{},key)).length<2));
       const objectiveTrainingOptions = ["progress","playing-time","competition"].map(objective =>
         getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[3]);
       const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.title)).size === 3 &&
