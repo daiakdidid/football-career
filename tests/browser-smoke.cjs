@@ -4438,11 +4438,13 @@ const { chromium } = require("playwright");
         firstDecisionText.split("\n").some(line => line.length > 110)) {
       throw new Error("Les décisions doivent rester courtes et lisibles : " + firstDecisionText);
     }
+    const firstDecisionChoices = page.locator(".choice-button");
+    if (await firstDecisionChoices.count() !== 3) throw new Error("Le choix d'entraînement doit proposer exactement trois orientations.");
     await firstDecisionCard.click();
     await page.getByRole("button", { name: "Continuer" }).click();
     await page.getByRole("button", { name: "Faire mon deuxième choix" }).click();
     const secondDecisionChoices = page.locator(".choice-button");
-    if (await secondDecisionChoices.count() < 4) throw new Error("La deuxième décision doit proposer plusieurs choix variés.");
+    if (await secondDecisionChoices.count() !== 3) throw new Error("Le comportement en compétition doit proposer exactement trois choix.");
     const firstSecondChoiceId = await secondDecisionChoices.first().getAttribute("data-choice");
     await page.evaluate(id => {
       const career = state.careers[0];
