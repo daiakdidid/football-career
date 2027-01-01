@@ -560,7 +560,7 @@ function getStartClubOptions(location, age) {
       name,
       details: location.clubDetails?.[name] || {},
       precision: location.clubsPrecision === "city" ? "city" : "regional",
-      city: location.clubDetails?.[name]?.city || (location.clubsPrecision === "city" ? location.city : (knownLocation?.city || location.referenceCity || null)),
+      city: location.clubDetails?.[name]?.city || (location.clubsPrecision === "city" ? location.city : (knownLocation?.city || null)),
       clubRegion: knownLocation?.region || null
     };
   });
