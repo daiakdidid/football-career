@@ -2030,14 +2030,18 @@ function attemptMarketMove(careerId, scope) {
       const reputation = Number(details.reputation ?? 20);
       const maximumReach = rating + (sameCountry ? 14 : 8) + (career.talent - 50) * 0.18;
       if (reputation > maximumReach) return;
+      const clubCity = details.city || location.city;
+      const clubLocation = locations.find(item =>
+        item.country === location.country && item.city === clubCity
+      ) || { ...location, city: clubCity };
       const positionNeed = getPositionRecruitmentNeed(career, { name: clubName, country: location.country });
-      if (sameCountry && !isDomesticMarketLocationEligible(career, location, details, {
+      if (sameCountry && !isDomesticMarketLocationEligible(career, clubLocation, details, {
         rating, appearances, participation, positionNeed
       })) return;
-      const candidate = makeClub(clubName, location, age, index, {
+      const candidate = makeClub(clubName, clubLocation, age, index, {
         ...details,
         locationPrecision: 'city',
-        clubCity: details.city || location.city,
+        clubCity,
         contact: true,
         contactAge: age,
         reputation,
