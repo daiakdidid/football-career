@@ -3437,6 +3437,24 @@ function getSeasonDecisionSet(career) {
   }
   return career.decisionSets[key];
 }
+function getSeasonDecisionContext(career, decisionIndex) {
+  const previous = career.seasons?.slice(-1)[0] || null;
+  if (decisionIndex === 0) {
+    const position = career.player?.position || "ton poste";
+    return `À ${career.age} ans, au poste de ${position.toLowerCase()}, l'objectif est de travailler un axe précis sans négliger le plaisir de jouer. Choisis une priorité adaptée à ton niveau actuel.`;
+  }
+  if (!previous) {
+    return "Le staff veut voir comment tu appliques tes premiers apprentissages en match. Ton comportement et tes choix compteront autant que le résultat.";
+  }
+  const appearances = Number(previous.appearances || 0);
+  const goals = Number(previous.goals || 0);
+  const assists = Number(previous.assists || 0);
+  if (!appearances) {
+    return "Tu n'as pas encore disputé de match officiel la saison passée. Le staff attend surtout de la patience, de l'assiduité et des progrès visibles à l'entraînement.";
+  }
+  return `La saison passée, tu as disputé ${appearances} match(s), marqué ${goals} but(s) et délivré ${assists} passe(s) décisive(s). Le staff attend que tu transformes cette expérience en progrès concrets pour l'équipe.`;
+}
+
 function seasonDecisionScreen(careerId, decisionIndex) {
   const career = ensureCareerShape(state.careers.find(item => item.id === careerId));
   activeCareerId = careerId;
@@ -3450,12 +3468,17 @@ function seasonDecisionScreen(careerId, decisionIndex) {
       ${topbar(`Décision ${decisionIndex + 1}/2`)}
       <p class="eyebrow">Âge ${career.age} ans · ${escapeHtml(career.currentClub.name)}</p>
       <h2 class="section-title">${escapeHtml(decision.title)}</h2>
-      <p class="subtitle">Choisis une option pour cette saison.</p>
+      <div class="decision-context">
+        <strong>${decisionIndex === 0 ? "Ton axe de progression" : "Le regard du staff"}</strong>
+        <p>${escapeHtml(getSeasonDecisionContext(career, decisionIndex))}</p>
+      </div>
+      <p class="subtitle">${decisionIndex === 0 ? "Choisis le travail qui guidera ta progression cette saison." : "Choisis comment répondre à cette situation pendant la saison."}</p>
       <div class="choice-list">
         ${decision.choices.map(choice => `
           <button class="choice-button" data-choice="${choice.id}">
             <strong>${escapeHtml(choice.title)}</strong>
-            <span>${escapeHtml(getConciseChoiceDetail(choice))}</span>
+            <span>${escapeHtml(choice.detail || getConciseChoiceDetail(choice))}</span>
+            ${formatChoiceDetails(choice)}
           </button>
         `).join("")}
       </div>
