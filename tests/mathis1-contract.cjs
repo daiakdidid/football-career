@@ -377,7 +377,9 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage,
-        trainingNarrativesAreDistinct,\n        seasonNarrativeRespondsToRealContext,\n        seasonNarrativeDoesNotInventRecruitment,
+        trainingNarrativesAreDistinct,
+        seasonNarrativeRespondsToRealContext,
+        seasonNarrativeDoesNotInventRecruitment,
         trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects,
@@ -403,7 +405,9 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
     if (!contract.adaptiveTrainingHasFourDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
         !contract.trainingNarrativeCoverage ||
-        !contract.trainingNarrativesAreDistinct ||\n        !contract.seasonNarrativeRespondsToRealContext ||\n        !contract.seasonNarrativeDoesNotInventRecruitment ||
+        !contract.trainingNarrativesAreDistinct ||
+        !contract.seasonNarrativeRespondsToRealContext ||
+        !contract.seasonNarrativeDoesNotInventRecruitment ||
         !contract.trainingRotationAvoidsRecentChoice ||
         !contract.trainingRotationOffersVariedSkills ||
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
@@ -421,7 +425,9 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
         trainingNarrativeCoverage: contract.trainingNarrativeCoverage,
-        trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,\n        seasonNarrativeRespondsToRealContext: contract.seasonNarrativeRespondsToRealContext,\n        seasonNarrativeDoesNotInventRecruitment: contract.seasonNarrativeDoesNotInventRecruitment,
+        trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,
+        seasonNarrativeRespondsToRealContext: contract.seasonNarrativeRespondsToRealContext,
+        seasonNarrativeDoesNotInventRecruitment: contract.seasonNarrativeDoesNotInventRecruitment,
         trainingRotationAvoidsRecentChoice: contract.trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills: contract.trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects: contract.developmentObjectivesHaveDistinctTrainingEffects,
