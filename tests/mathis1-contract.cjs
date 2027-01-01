@@ -213,20 +213,12 @@ const { chromium } = require("playwright");
       });
       const allFiveCountriesHaveStartClubPools = representativeStartLocations.every(item =>
         item.resolvedCountry === item.country && item.hasClubPool);
-      const unverifiedInternationalFallbackDetails = ["Angleterre", "Italie", "Espagne", "Allemagne"].map(country => {
+      const unverifiedInternationalFallbacksAreBlocked = ["Angleterre", "Italie", "Espagne", "Allemagne"].every(country => {
         const unknownCity = { city: "Testville", region: "Unmapped Test Region", country };
         const location = cityToLocation(unknownCity);
-        return {
-          country,
-          hub: getCityClubHubName(unknownCity),
-          clubs: getStartClubOptions(location, 11).map(option => ({ name: option.name, city: option.city })),
-          locationClubs: location.clubs,
-          referenceCity: location.referenceCity
-        };
+        return getCityClubHubName(unknownCity) === null &&
+          getStartClubOptions(location, 11).length === 0;
       });
-      const unverifiedInternationalFallbacksAreBlocked = unverifiedInternationalFallbackDetails.every(item =>
-        item.hub === null && item.clubs.length === 0
-      );
       const fiveCountryFootballSystems = ["France", "Angleterre", "Italie", "Espagne", "Allemagne"].every(country =>
         getCareerFootballCountry({ footballCountry: country, location: { country: "France" } }) === country);
       const birthplaceCountryOverridesCurrentFallback = getCareerFootballCountry({
@@ -297,7 +289,7 @@ const { chromium } = require("playwright");
       throw new Error("Chaque pays de naissance doit pouvoir proposer au moins un bassin de clubs de départ dans le bon pays : " + JSON.stringify(contract.representativeStartLocations));
     }
     if (!contract.unverifiedInternationalFallbacksAreBlocked) {
-      throw new Error("Une ville internationale sans bassin local documenté ne doit pas hériter artificiellement d'un relais national : " + JSON.stringify(contract.unverifiedInternationalFallbackDetails));
+      throw new Error("Une ville internationale sans bassin local documenté ne doit pas hériter artificiellement d'un relais national.");
     }
     if (!contract.fiveCountryFootballSystems || !contract.birthplaceCountryOverridesCurrentFallback || !contract.legacyCareerUsesKnownLocationCountry) {
       throw new Error("Le modèle Mathis1 doit identifier correctement le pays footballistique parmi les cinq pays et préserver la compatibilité des anciennes sauvegardes.");
