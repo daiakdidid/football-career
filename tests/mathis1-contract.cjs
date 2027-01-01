@@ -227,7 +227,7 @@ const { chromium } = require("playwright");
       }, trainingBase));
       const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
         choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
-      const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[2].id)).size === 4;
+      const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
       const objectiveTrainingOptions = ["progress","playing-time","competition"].map(objective =>
         getAdaptiveTrainingChoices({age:14,developmentObjective:objective,player:{position:"Milieu",attributes:Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key,40]))}}, trainingBase)[3]);
       const developmentObjectivesHaveDistinctTrainingEffects = new Set(objectiveTrainingOptions.map(choice => choice.id)).size === 3 &&
