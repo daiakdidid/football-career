@@ -4609,14 +4609,15 @@ window.getCareerStoryEventCandidates = getCareerStoryEventCandidates;
 function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
   if (!candidates.length) return null;
+  const trajectoryCandidates = candidates.filter(item => item.id.startsWith("trajectory-"));
+  // Les trajectoires individuelles gardent la priorité : elles structurent la personnalité du joueur.
+  if (trajectoryCandidates.length && randomValue <= 0.3) return randomItem(trajectoryCandidates);
   const standoutLocalEvent = candidates.find(item => item.id === "local-club-follow-up");
   const earlyLocalEvent = candidates.find(item => item.id === "local-youth-football-day");
   // Une saison remarquable ouvre une piste de progression plus exigeante avant l'événement générique.
   if (standoutLocalEvent && randomValue <= 0.42) return standoutLocalEvent;
   if (earlyLocalEvent && randomValue <= 0.42) return earlyLocalEvent;
-  const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
-  const eventChance = trajectoryEvent ? 0.3 : 0.14;
-  if (randomValue > eventChance) return null;
+  if (randomValue > 0.14) return null;
   return randomItem(candidates);
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
