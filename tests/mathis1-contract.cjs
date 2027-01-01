@@ -260,6 +260,10 @@ const trainingNarrativesAreDistinct = new Set(['train-scan-before-receive','trai
       const newClubChapter = buildSeasonChapterScene({ ...chapterBase, clubHistory: [{ age: 15, nextClub: "Club actuel" }] });
       const injuryChapter = buildSeasonChapterScene({ ...chapterBase, seasons: [{ seasonNumber: 1, injury: { weeks: 8 } }] });
       const limitedMinutesChapter = buildSeasonChapterScene({ ...chapterBase, seasons: [{ seasonNumber: 1, appearances: 2, totalTeamMatches: 20 }] });
+      const lowMinutesWithAssistsChapter = buildSeasonChapterScene({ ...chapterBase, seasons: [{ seasonNumber: 1, appearances: 2, totalTeamMatches: 20, assists: 5 }] });
+      const positionChangeChapter = buildSeasonChapterScene({ ...chapterBase, seasons: [{ seasonNumber: 1, appearances: 18, starts: 16, totalTeamMatches: 20, rating: 76, positionChange: { from: "Milieu", to: "Attaquant" } }] });
+      const decisiveNarrativeContextHasPriority = lowMinutesWithAssistsChapter.id.includes("limited-minutes") &&
+        positionChangeChapter.id.includes("position-change");
       const seasonNarrativeRespondsToRealContext = firstChapter.id.includes("first-season") &&
         newClubChapter.id.includes("new-club") && injuryChapter.id.includes("injury") &&
         limitedMinutesChapter.id.includes("limited-minutes");
@@ -379,6 +383,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         trainingNarrativeCoverage,
         trainingNarrativesAreDistinct,
         seasonNarrativeRespondsToRealContext,
+        decisiveNarrativeContextHasPriority,
         seasonNarrativeDoesNotInventRecruitment,
         trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills,
@@ -407,6 +412,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.trainingNarrativeCoverage ||
         !contract.trainingNarrativesAreDistinct ||
         !contract.seasonNarrativeRespondsToRealContext ||
+        !contract.decisiveNarrativeContextHasPriority ||
         !contract.seasonNarrativeDoesNotInventRecruitment ||
         !contract.trainingRotationAvoidsRecentChoice ||
         !contract.trainingRotationOffersVariedSkills ||
@@ -427,6 +433,7 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         trainingNarrativeCoverage: contract.trainingNarrativeCoverage,
         trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,
         seasonNarrativeRespondsToRealContext: contract.seasonNarrativeRespondsToRealContext,
+        decisiveNarrativeContextHasPriority: contract.decisiveNarrativeContextHasPriority,
         seasonNarrativeDoesNotInventRecruitment: contract.seasonNarrativeDoesNotInventRecruitment,
         trainingRotationAvoidsRecentChoice: contract.trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills: contract.trainingRotationOffersVariedSkills,
