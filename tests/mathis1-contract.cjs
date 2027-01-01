@@ -229,6 +229,14 @@ const { chromium } = require("playwright");
       const adaptiveTrainingHasFourDistinctChoices = adaptiveTrainingByAge.every(choices =>
         choices.length === 4 && new Set(choices.map(choice => choice.id)).size === 4);
       const ageTrainingOptionsAreDistinct = new Set(adaptiveTrainingByAge.map(choices => choices[0].detail)).size === 4;
+       const trainingNarrativeCoverage = [
+ 'train-scan-before-receive','train-first-touch-space','train-switch-play','train-defensive-transition',
+ 'train-timing-runs','train-finishing-variety','train-press-resistance','train-support-angle',
+ 'train-aerial-timing','train-combination-play','train-change-of-rhythm','train-set-piece-delivery',
+ 'keeper-cross-claim','keeper-rebound-control','keeper-angle-reduction','keeper-one-on-one',
+ 'keeper-communication','keeper-short-build','keeper-set-position','keeper-high-ball'
+].every(id=>{const narrative=getTrainingNarrative(id,id);return narrative.coach.length>35&&narrative.teammate.length>25;});
+const trainingNarrativesAreDistinct = new Set(['train-scan-before-receive','train-first-touch-space','train-switch-play','keeper-cross-claim'].map(id=>getTrainingNarrative(id,id).coach)).size===4;
        const seasonalAnchorGroups = [
          [{id:'control',skills:{control:1}},{id:'train-dribble',skills:{dribbling:1}},{id:'passing',skills:{passing:1}},{id:'games',skills:{technique:1}}],
          [{id:'finish',skills:{finishing:1}},{id:'vision',skills:{vision:1}},{id:'defend',skills:{defending:1}},{id:'weak-foot',skills:{control:1}}],
@@ -312,6 +320,8 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
         marketApproachCannotBeRepeated,
         adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct,
+        trainingNarrativeCoverage,
+        trainingNarrativesAreDistinct,
         trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects,
@@ -328,6 +338,8 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
     if (invalid.length) throw new Error("Contrat Mathis1 non respecté : chaque saison doit présenter deux décisions de quatre choix distincts. " + JSON.stringify(invalid));
     if (!contract.adaptiveTrainingHasFourDistinctChoices ||
         !contract.ageTrainingOptionsAreDistinct ||
+        !contract.trainingNarrativeCoverage ||
+        !contract.trainingNarrativesAreDistinct ||
         !contract.trainingRotationAvoidsRecentChoice ||
         !contract.trainingRotationOffersVariedSkills ||
         !contract.developmentObjectivesHaveDistinctTrainingEffects ||
@@ -336,6 +348,8 @@ const trainingRotationOffersVariedSkills=rotationSecond.every((choice,index)=>ro
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
+        trainingNarrativeCoverage: contract.trainingNarrativeCoverage,
+        trainingNarrativesAreDistinct: contract.trainingNarrativesAreDistinct,
         trainingRotationAvoidsRecentChoice: contract.trainingRotationAvoidsRecentChoice,
         trainingRotationOffersVariedSkills: contract.trainingRotationOffersVariedSkills,
         developmentObjectivesHaveDistinctTrainingEffects: contract.developmentObjectivesHaveDistinctTrainingEffects,
