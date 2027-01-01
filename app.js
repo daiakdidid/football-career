@@ -352,7 +352,9 @@ function calculateAttributeProgression(career, key, amount, age, previousFocus =
     : trajectory === "atypical" && age >= 16 ? 1.09
       : trajectory === "atypical" && age <= 12 ? 0.96 : 1;
   const trainingPriority = getAttributeTrainingPriority(career, key);
-  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor * trainingPriority);
+  const objective = career?.developmentObjective || career?.player?.developmentObjective || "progress";
+  const objectiveFactor = objective === "progress" ? 1.12 : objective === "playing-time" ? 0.96 : 1.02;
+  const rawGain = Math.max(0, Number(amount) * ageFactor * (1 + repetitionBonus) * Number(environmentGrowth || 1) * trajectoryFactor * ceilingProximityFactor * trainingPriority * objectiveFactor);
   return {
     gain: Math.round(Math.max(0, Math.min(1.5, rawGain, remainingPotential)) * 10) / 10,
     ceiling,
@@ -380,7 +382,9 @@ function getMatchExperienceLearning(career, appearances, starts, totalMatches, r
   };
   const quality = clamp(Number(rating || 30) / 70, 0.55, 1.12);
   const ageFactor = Number(age || 16) <= 14 ? 1.08 : Number(age || 16) <= 21 ? 1 : 0.88;
-  const amount = Math.round(0.45 * exposure * quality * ageFactor * 100) / 100;
+  const objective = career?.developmentObjective || career?.player?.developmentObjective || "progress";
+  const objectiveFactor = objective === "playing-time" ? 1.15 : objective === "competition" ? 1.08 : 0.92;
+  const amount = Math.round(0.45 * exposure * quality * ageFactor * objectiveFactor * 100) / 100;
   return Object.fromEntries((focusByPosition[position] || focusByPosition["Milieu"]).map(key => [key, amount]));
 }
 window.getMatchExperienceLearning = getMatchExperienceLearning;
