@@ -282,6 +282,11 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
       const seasonComparisonTracksContext = seasonComparison.available && seasonComparison.appearances.delta===5 && seasonComparison.participation.delta===10 && seasonComparison.starts.delta===5 && seasonComparison.goals.delta===4 && seasonComparison.assists.delta===1 && seasonComparison.positionChanged;
       const firstSeasonComparisonIsHonest = !getSeasonComparison(currentSeasonFixture,null).available;
       const missingMatchTotalsDoNotInventParticipation = getSeasonComparison({appearances:8},{appearances:10}).participation.current===null && getSeasonComparison({appearances:8},{appearances:10}).participation.delta===null;
+      const attributeTrendFixture={attributesBefore:{control:40,technique:50,passing:60},attributesAfter:{control:45,technique:50,passing:55}};
+      const attributeTrend=getSeasonAttributeChanges(attributeTrendFixture);
+      const attributeProgressionClassifiesAllTrends=attributeTrend.available&&attributeTrend.improved.length===1&&attributeTrend.improved[0].key==='control'&&attributeTrend.improved[0].delta===1&&attributeTrend.stable.length===1&&attributeTrend.stable[0].key==='technique'&&attributeTrend.regressed.length===1&&attributeTrend.regressed[0].key==='passing'&&attributeTrend.regressed[0].delta===-1;
+      const legacyAttributeSnapshotDoesNotInventProgress=!getSeasonAttributeChanges({attributesAfter:{control:55}}).available&&!getSeasonAttributeChanges({attributesBefore:{control:40}}).available;
+      const partialAttributeSnapshotOnlyComparesKnownValues=getSeasonAttributeChanges({attributesBefore:{control:40,technique:50},attributesAfter:{control:45}}).compared===1;
       const careerChaptersProgressWithAge = [6,10,14,17,22,27,32,36].map(age =>
         getCareerChapter({age}).title);
       const careerChaptersAreAgeSpecific = new Set(careerChaptersProgressWithAge).size === careerChaptersProgressWithAge.length;
@@ -347,6 +352,9 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         seasonComparisonTracksContext,
         firstSeasonComparisonIsHonest,
         missingMatchTotalsDoNotInventParticipation,
+        attributeProgressionClassifiesAllTrends,
+        legacyAttributeSnapshotDoesNotInventProgress,
+        partialAttributeSnapshotOnlyComparesKnownValues,
         careerChaptersAreAgeSpecific
       };
     });
@@ -370,7 +378,10 @@ const legacySeasonReportRemainsSafe = legacySeasonFixture.decisions.length===2 &
         !contract.legacySeasonReportRemainsSafe ||
         !contract.seasonComparisonTracksContext ||
         !contract.firstSeasonComparisonIsHonest ||
-        !contract.missingMatchTotalsDoNotInventParticipation) {
+        !contract.missingMatchTotalsDoNotInventParticipation ||
+        !contract.attributeProgressionClassifiesAllTrends ||
+        !contract.legacyAttributeSnapshotDoesNotInventProgress ||
+        !contract.partialAttributeSnapshotOnlyComparesKnownValues) {
       throw new Error("Les choix de développement doivent varier selon l'âge, l'objectif et le poste, et les chapitres de carrière doivent évoluer avec l'âge : " + JSON.stringify({
         adaptiveTrainingHasFourDistinctChoices: contract.adaptiveTrainingHasFourDistinctChoices,
         ageTrainingOptionsAreDistinct: contract.ageTrainingOptionsAreDistinct,
