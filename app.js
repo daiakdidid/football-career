@@ -3084,6 +3084,9 @@ function renderCareerOpportunityPanel(career, season) {
   const labels = {observation:"Observation sans invitation", "follow-up":"Suivi par un recruteur", "trial-invitation":"Invitation à un essai", offer:"Offre concrète", signed:"Engagement confirmé", "trial-failed":"Essai non concluant", "trial-no-vacancy":"Essai encourageant, aucune place disponible", "invitation-declined":"Invitation refusée", "offer-declined":"Offre refusée"};
   const rows = [];
   if (season.endOfSeasonMarket?.stayAvailable !== false) rows.push('<tr><td>'+escapeHtml(season.clubName || career.currentClub?.name || "Club actuel")+'</td><td>Tu peux poursuivre dans ton club actuel</td></tr>');
+  if (season.storyEvent?.id === "local-youth-football-day") {
+    rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Journée locale de football · découverte d’une opposition différente, sans détection professionnelle</td></tr>');
+  }
   [...history,...observations].sort((a,b)=>String(a.recordedAt||"").localeCompare(String(b.recordedAt||""))).forEach(item => {
     const status = labels[item.stage] || labels[item.result] || item.result || item.stage || "Contact enregistré";
     rows.push('<tr><td>'+escapeHtml(item.clubName || "Club non précisé")+'</td><td>'+escapeHtml(status)+'</td></tr>');
@@ -4533,6 +4536,13 @@ function getCareerStoryEventCandidates(career, previousSeason) {
       impact: { training: 2, confidence: 1, coachTrust: 1 } });
   }
 
+  if (age >= 7 && age <= 12 && appearances >= 8 && participation >= 0.35 &&
+      Boolean(career.location?.region || career.location?.city) && available("local-youth-football-day", 3)) {
+    candidates.push({ id: "local-youth-football-day", title: "Une journée de football dans ton secteur",
+      text: "Ton éducateur te propose de participer à une journée réunissant plusieurs équipes de jeunes du secteur. Tu découvriras une opposition différente et de nouveaux joueurs. Ce rendez-vous local n’est pas une détection professionnelle et ne garantit aucun contact avec un club.",
+      impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } });
+  }
+
   if (age >= 14 && rating >= 60 && appearances >= 10 && participation >= 0.45 && available("scout-observation", 5)) {
     candidates.push({ id: "scout-observation", title: "Un recruteur prend des notes",
       text: "Un observateur assiste à plusieurs de tes matchs. Il ne promet rien, mais ton nom entre dans son suivi." + getScoutObservationLine(career),
@@ -4578,7 +4588,9 @@ function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
   if (!candidates.length) return null;
   const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
-  if (randomValue > (trajectoryEvent ? 0.3 : 0.14)) return null;
+  const localYouthEvent = candidates.some(item => item.id === "local-youth-football-day");
+  const eventChance = trajectoryEvent ? 0.3 : localYouthEvent ? 0.22 : 0.14;
+  if (randomValue > eventChance) return null;
   return randomItem(candidates);
 }
 window.getCareerStoryEvent = getCareerStoryEvent;
@@ -4600,6 +4612,10 @@ function getCareerStoryChoices(eventId) {
     "scout-observation": [
       { id: "request-feedback", title: "Demander un retour au recruteur", description: "Tu montres ton intérêt sans réclamer de promesse. Ton profil gagne en visibilité.", impact: { exposure: 2, confidence: 1 } },
       { id: "stay-focused", title: "Rester concentré sur ton club", description: "Tu privilégies la régularité et la récupération plutôt que de te disperser.", impact: { training: 1, recovery: 1 } }
+    ],
+    "local-youth-football-day": [
+      { id: "accept-local-football-day", title: "Participer à la journée locale", description: "Tu découvres d’autres équipes et affrontes une opposition différente. Tu restes inscrit dans ton club actuel.", impact: { exposure: 1, awareness: 1, confidence: 1, fatigue: 0.5 } },
+      { id: "decline-local-football-day", title: "Privilégier les activités de ton club", description: "Tu déclines cette journée pour garder tes repères et ta récupération.", impact: { training: 0.5, recovery: 1, coachTrust: 0.5 } }
     ],
     "competition-arrival": [
       { id: "work-for-place", title: "Répondre par le travail", description: "Tu intensifies ton investissement pour défendre ta place dans la rotation.", impact: { training: 1, playingTime: 1 } },
