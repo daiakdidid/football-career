@@ -4251,8 +4251,8 @@ function seasonResultScreen(careerId, decisionIndex) {
             : `<small>Aucune proposition extérieure.</small>`}
           ${completedBoth && hasSeason ? `<div class="market-search-actions">
             <p>Tu peux aussi prendre l’initiative. Une démarche ne garantit aucune réponse ni aucun essai.</p>
-            <small>\${decision.age < 12 ? "Avant 12 ans, les démarches restent limitées aux clubs de ta ville." : decision.age < 14 ? "De 12 à 13 ans, les démarches peuvent s’étendre aux clubs de ta région." : decision.age < 18 ? "Avant 18 ans, les démarches restent encadrées par la proximité et ton niveau réel." : "À partir de 18 ans, le marché peut s’élargir selon ton niveau et les besoins des clubs."}</small>
-            ${getMarketApproachAvailability(career, "country") ? `<button class="secondary-button" data-action="market-attempt" data-scope="country">Démarcher des clubs dans mon pays</button>` : ""}
+            <small>${decision.age < 12 ? "Avant 12 ans, les démarches restent limitées aux clubs de ta ville." : decision.age < 14 ? "De 12 à 13 ans, les démarches peuvent s’étendre aux clubs de ta région." : decision.age < 18 ? "Avant 18 ans, les démarches restent encadrées par la proximité et ton niveau réel." : "À partir de 18 ans, le marché peut s’élargir selon ton niveau et les besoins des clubs."}</small>
+            ${getMarketApproachAvailability(career, "country") ? `<button class="secondary-button" data-action="market-attempt" data-scope="country">Démarcher des clubs ${decision.age < 12 ? "dans ma ville" : decision.age < 18 ? "dans ma région" : "dans mon pays"}</button>` : ""}
             ${getMarketApproachAvailability(career, "abroad") ? `<button class="secondary-button" data-action="market-attempt" data-scope="abroad">Tenter une démarche à l’étranger</button>` : ""}
           </div>` : ""}
         </div>
