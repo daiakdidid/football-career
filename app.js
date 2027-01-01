@@ -2116,7 +2116,7 @@ function buildSeasonChapterScene(career) {
       {speaker:playerName,line:"Je veux savoir ce que je dois corriger concrètement pour regagner ta confiance."},
       {speaker:"Entraîneur",line:"De la régularité, de l'écoute et des choix justes dans ton rôle. On jugera sur les faits."}
     );
-  } else if (previous && Number(previous.assists || 0) >= 3 && appearances >= 6) {
+  } else if (previous && Number(previous.assists || 0) >= 3 && appearances >= 6 && participation >= 0.22) {
     id += "-teammate-combination";
     lines.push(
       {speaker:"Coéquipier",line:"Tu as délivré " + Number(previous.assists) + " passes décisives la saison dernière. J'ai apprécié nos combinaisons, surtout quand tu as pris l'information avant de recevoir."},
@@ -2130,7 +2130,7 @@ function buildSeasonChapterScene(career) {
       {speaker:playerName,line:"Je veux comprendre ce qui m'a empêché d'avoir plus de minutes, et ce que je peux changer."},
       {speaker:"Entraîneur",line:"On va regarder ton rôle, tes performances à l'entraînement et la concurrence. Je ne peux pas te promettre une place."}
     );
-  } else if (previous && participation >= 0.65 && Number(previous.rating || 0) >= 65) {
+  } else if (previous && !previous.positionChange && participation >= 0.65 && Number(previous.rating || 0) >= 65) {
     id += "-established-role";
     lines.push(
       {speaker:"Entraîneur",line:"Tu as disputé " + appearances + " des " + totalMatches + " matches de la saison dernière, avec une note moyenne de " + Number(previous.rating) + "/99. C'est une base intéressante, pas une garantie pour la suite."},
