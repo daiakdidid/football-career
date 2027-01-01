@@ -4560,7 +4560,7 @@ function getCareerStoryEventCandidates(career, previousSeason) {
   }
   if (age >= 9 && age <= 13 && rating >= 58 && appearances >= 10 && participation >= 0.45 &&
       available("local-club-follow-up", 4)) {
-    candidates.push({ id: "local-club-follow-up", title: "Un club du secteur souhaite te revoir",
+    candidates.push({ id: "local-club-follow-up", title: "Ton éducateur évoque un niveau supérieur",
       text: "Après plusieurs prestations régulières, ton éducateur estime que tu pourrais te confronter à un niveau supérieur. Il te propose d'identifier avec tes parents un club adapté dans ton secteur. Aucun club ne t'a encore contacté : il s'agit d'une piste à explorer, pas d'une invitation ni d'une offre.",
       impact: { exposure: 2, confidence: 1, awareness: 1 } });
   }
@@ -4645,7 +4645,7 @@ function getCareerStoryChoices(eventId) {
       { id: "decline-local-football-day", title: "Privilégier les activités de ton club", description: "Tu déclines cette journée pour garder tes repères et ta récupération.", impact: { training: 0.5, recovery: 1, coachTrust: 0.5 } }
     ],
     "local-club-follow-up": [
-      { id: "accept-local-follow-up", title: "Explorer un club du secteur", description: "Avec tes parents et ton éducateur, tu peux identifier un club réel adapté à ton âge et à ton niveau. Cela ne crée aucun contact automatique : une démarche devra être faite ensuite.", impact: { exposure: 1, confidence: 1, awareness: 2 } },
+      { id: "accept-local-follow-up", title: "Demander une démarche vers un club du secteur", description: "Avec tes parents et ton éducateur, tu demandes à être présenté à un club réel de niveau supérieur dans ton secteur. Le club peut refuser ou ne pas répondre : aucun essai ni transfert n’est garanti.", request: "higher-level", impact: { exposure: 1, confidence: 1, awareness: 2 } },
       { id: "stay-with-current-club", title: "Continuer dans ton club actuel", description: "Tu préfères consolider ton niveau et ton temps de jeu avant d'envisager un changement.", impact: { playingTime: 1, training: 1, recovery: 1 } }
     ],
     "competition-arrival": [
