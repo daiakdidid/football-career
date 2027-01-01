@@ -61,6 +61,25 @@ const { chromium } = require("playwright");
         currentClub: { name: "Club test" },
         rivals: []
       };
+      const legacySave = {
+        id: "legacy-mathis1-fixture", age: 11, year: 2033, startYear: 2027,
+        seasonNumber: 7, status: "saison-terminee", talent: 48,
+        currentClub: { id: "south-cerney", name: "South Cerney Youth FC", type: "amateur", country: "Angleterre", city: "South Cerney" },
+        professional: true, academy: false,
+        player: { position: "Milieu", qualities: ["Vif d'esprit", "Observateur"], attributes: { vision: 48, technique: 46 } },
+        stats: { appearances: 21, goals: 7, assists: 5, rating: 57 },
+        seasons: [{ seasonNumber: 6, age: 10, clubName: "South Cerney Youth FC", appearances: 21, goals: 7, assists: 5 }],
+        decisions: [{ id: "old-choice", title: "Ancien choix" }],
+        clubHistory: [{ age: 8, club: "Cirencester Town FC", nextClub: "South Cerney Youth FC" }]
+      };
+      const legacyClubBefore = legacySave.currentClub.id;
+      const legacyHistoryBefore = JSON.stringify(legacySave.clubHistory);
+      const migratedLegacySave = ensureCareerShape(legacySave);
+      const migratedClubAfterFirstPass = migratedLegacySave.currentClub.id;
+      const migratedLegacySaveAgain = ensureCareerShape(migratedLegacySave);
+      const migrationPreservesChosenClub = migratedLegacySaveAgain.currentClub.id === legacyClubBefore && migratedClubAfterFirstPass === legacyClubBefore && JSON.stringify(migratedLegacySaveAgain.clubHistory) === legacyHistoryBefore;
+      const migrationPreservesCareerRecord = migratedLegacySaveAgain.stats.appearances === 21 && migratedLegacySaveAgain.stats.goals === 7 && migratedLegacySaveAgain.stats.assists === 5 && migratedLegacySaveAgain.seasons.length === 1 && migratedLegacySaveAgain.seasons[0].clubName === "South Cerney Youth FC";
+      const migrationDoesNotInventProfessionalStatus = migratedLegacySaveAgain.professional === false && migratedLegacySaveAgain.currentClub.type === "amateur";
       const playerRatingBeforeRivals = rivalCareer.stats.rating;
       const rivalSnapshots = simulateCareerRivals(rivalCareer, { age: 12, totalTeamMatches: 22 });
       const rivalSeed = (id, level, potential, consistency) => ({
@@ -101,7 +120,10 @@ const { chromium } = require("playwright");
         youngRivalImproved: youngAfter[0].level > youngBefore[0],
         cappedRivalStagnated: youngAfter[1].level === youngBefore[1],
         olderRivalsDeclined: olderTrajectory.rivals.every((rival, index) => rival.level < olderBefore[index]),
-        rivalPotentialsPersisted: youngTrajectory.rivals.every(rival => typeof rival.potential === "number")
+        rivalPotentialsPersisted: youngTrajectory.rivals.every(rival => typeof rival.potential === "number"),
+        migrationPreservesChosenClub,
+        migrationPreservesCareerRecord,
+        migrationDoesNotInventProfessionalStatus
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -135,6 +157,13 @@ const { chromium } = require("playwright");
         cappedRivalStagnated: contract.cappedRivalStagnated,
         olderRivalsDeclined: contract.olderRivalsDeclined,
         rivalPotentialsPersisted: contract.rivalPotentialsPersisted
+      }));
+    }
+    if (!contract.migrationPreservesChosenClub || !contract.migrationPreservesCareerRecord || !contract.migrationDoesNotInventProfessionalStatus) {
+      throw new Error("La migration doit conserver le club choisi et l'historique sans inventer de statut professionnel : " + JSON.stringify({
+        migrationPreservesChosenClub: contract.migrationPreservesChosenClub,
+        migrationPreservesCareerRecord: contract.migrationPreservesCareerRecord,
+        migrationDoesNotInventProfessionalStatus: contract.migrationDoesNotInventProfessionalStatus
       }));
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript : " + pageErrors.join(" | "));
