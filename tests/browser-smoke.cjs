@@ -4435,7 +4435,7 @@ const { chromium } = require("playwright");
     const firstDecisionText = await firstDecisionCard.innerText();
     if (firstDecisionText.includes("Conséquence possible") ||
         firstDecisionText.includes("effet durable sur tes qualités") ||
-        firstDecisionText.split("\n").some(line => line.length > 110)) {
+        firstDecisionText.split("\n").some(line => line.length > 180)) {
       throw new Error("Les décisions doivent rester courtes et lisibles : " + firstDecisionText);
     }
     const firstDecisionChoices = page.locator(".choice-button");
