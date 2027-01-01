@@ -63,6 +63,29 @@ const { chromium } = require("playwright");
       };
       const playerRatingBeforeRivals = rivalCareer.stats.rating;
       const rivalSnapshots = simulateCareerRivals(rivalCareer, { age: 12, totalTeamMatches: 22 });
+      const rivalSeed = (id, level, potential, consistency) => ({
+        id: "youth-rival-" + id, firstName: "Rival", lastName: String(id),
+        position: id === 1 ? "Attaquant" : "Milieu", age: 12, level,
+        potential, consistency, developmentFactor: 1, seasons: [], injuryHistory: []
+      });
+      const youngTrajectory = {
+        age: 12, currentClub: { name: "Club test" }, stats: { rating: 40 },
+        rivals: [
+          rivalSeed(1, 40, 90, .9), rivalSeed(2, 40, 40, .9),
+          rivalSeed(3, 42, 90, .7), rivalSeed(4, 38, 75, .6), rivalSeed(5, 45, 80, .8)
+        ]
+      };
+      const youngBefore = youngTrajectory.rivals.map(rival => rival.level);
+      const youngAfter = simulateCareerRivals(youngTrajectory, { age: 12, totalTeamMatches: 20 }, () => .5);
+      const olderTrajectory = {
+        age: 32, currentClub: { name: "Club test" }, stats: { rating: 40 },
+        rivals: [
+          rivalSeed(1, 65, 90, .9), rivalSeed(2, 64, 88, .8),
+          rivalSeed(3, 62, 86, .7), rivalSeed(4, 60, 84, .6), rivalSeed(5, 58, 82, .8)
+        ]
+      };
+      const olderBefore = olderTrajectory.rivals.map(rival => rival.level);
+      const olderAfter = simulateCareerRivals(olderTrajectory, { age: 32, totalTeamMatches: 20 }, () => .5);
       return {
         cases,
         injuryRiskNoMatches: calculateSeasonInjuryRisk({ age: 12, appearances: 0, totalMatches: 20 }),
@@ -74,7 +97,11 @@ const { chromium } = require("playwright");
         rivalCount: rivalSnapshots.length,
         rivalsHaveIndependentSeasonHistory: rivalCareer.rivals.every(rival => rival.seasons.length === 1),
         playerRatingBeforeRivals,
-        playerRatingAfterRivals: rivalCareer.stats.rating
+        playerRatingAfterRivals: rivalCareer.stats.rating,
+        youngRivalImproved: youngAfter[0].level > youngBefore[0],
+        cappedRivalStagnated: youngAfter[1].level === youngBefore[1],
+        olderRivalsDeclined: olderAfter.every((rival, index) => rival.level < olderBefore[index]),
+        rivalPotentialsPersisted: youngTrajectory.rivals.every(rival => typeof rival.potential === "number")
       };
     });
     const invalid = contract.cases.filter(item =>
@@ -100,8 +127,15 @@ const { chromium } = require("playwright");
       throw new Error("Les performances de saison doivent influencer l'indice de recrutement.");
     }
     if (contract.rivalCount !== 5 || !contract.rivalsHaveIndependentSeasonHistory ||
-        contract.playerRatingBeforeRivals !== contract.playerRatingAfterRivals) {
-      throw new Error("Les concurrents doivent évoluer dans leur propre historique, sans modifier les statistiques du joueur.");
+        contract.playerRatingBeforeRivals !== contract.playerRatingAfterRivals ||
+        !contract.youngRivalImproved || !contract.cappedRivalStagnated ||
+        !contract.olderRivalsDeclined || !contract.rivalPotentialsPersisted) {
+      throw new Error("Les concurrents doivent avoir des trajectoires individuelles : progression, stagnation au potentiel et déclin avec l'âge. " + JSON.stringify({
+        youngRivalImproved: contract.youngRivalImproved,
+        cappedRivalStagnated: contract.cappedRivalStagnated,
+        olderRivalsDeclined: contract.olderRivalsDeclined,
+        rivalPotentialsPersisted: contract.rivalPotentialsPersisted
+      }));
     }
     if (pageErrors.length) throw new Error("Erreurs JavaScript : " + pageErrors.join(" | "));
     console.log("Contrat Mathis1 : 24 profils âge/poste, deux décisions et quatre choix distincts : OK");
