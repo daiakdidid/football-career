@@ -3093,7 +3093,7 @@ function renderCareerOpportunityPanel(career, season) {
     rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Journée locale de football · découverte d’une opposition différente, sans détection professionnelle</td></tr>');
   }
   if (season.storyEvent?.id === "local-club-follow-up") {
-    rows.push('<tr><td>Club du secteur · identité à confirmer</td><td>Demande de suivi rapportée par l’éducateur · ni essai confirmé ni offre</td></tr>');
+    rows.push('<tr><td>'+escapeHtml(career.currentClub?.name || "Club actuel")+'</td><td>Piste de progression locale évoquée par l’éducateur · aucun club contacté</td></tr>');
   }
   [...history,...observations].sort((a,b)=>String(a.recordedAt||"").localeCompare(String(b.recordedAt||""))).forEach(item => {
     const status = labels[item.stage] || labels[item.result] || item.result || item.stage || "Contact enregistré";
@@ -3108,7 +3108,7 @@ function renderCareerOpportunityPanel(career, season) {
       : history.length
         ? "Chaque étape est affichée séparément : observation, invitation, essai, offre et engagement ne sont pas interchangeables."
         : season.storyEvent?.id === "local-club-follow-up"
-          ? "Ton éducateur rapporte un intérêt local à confirmer. Le nom du club et la suite doivent être vérifiés avant de parler d'une invitation."
+          ? "Ton éducateur estime qu'un niveau supérieur pourrait te convenir. Aucun club n'a encore pris contact : une démarche réelle reste nécessaire."
           : "Aucun contact officiel n’est enregistré pour cette saison. Une journée locale ou un match observé ne constitue pas à lui seul une détection professionnelle.";
   return '<section class="event-card career-opportunity-panel"><h3>3. Les premières opportunités</h3><p>'+escapeHtml(detail)+'</p>' +
     (uniqueRows.length ? '<div class="table-wrap"><table><thead><tr><th>Club</th><th>Situation</th></tr></thead><tbody>'+uniqueRows.join("")+'</tbody></table></div>' : '<p>Aucun intérêt confirmé pour le moment. Continue à jouer et à progresser dans ton environnement actuel.</p>')+
@@ -4557,7 +4557,7 @@ function getCareerStoryEventCandidates(career, previousSeason) {
   if (age >= 9 && age <= 13 && rating >= 58 && appearances >= 10 && participation >= 0.45 &&
       available("local-club-follow-up", 4)) {
     candidates.push({ id: "local-club-follow-up", title: "Un club du secteur souhaite te revoir",
-      text: "Après plusieurs prestations régulières, un club de ton secteur demande à suivre ton évolution et souhaite te revoir lors d'une prochaine rencontre. Il ne s'agit ni d'une offre ni d'une place garantie : tes parents et ton éducateur pourront d'abord échanger avec le club.",
+      text: "Après plusieurs prestations régulières, ton éducateur estime que tu pourrais te confronter à un niveau supérieur. Il te propose d'identifier avec tes parents un club adapté dans ton secteur. Aucun club ne t'a encore contacté : il s'agit d'une piste à explorer, pas d'une invitation ni d'une offre.",
       impact: { exposure: 2, confidence: 1, awareness: 1 } });
   }
 
@@ -4605,11 +4605,10 @@ window.getCareerStoryEventCandidates = getCareerStoryEventCandidates;
 function getCareerStoryEvent(career, previousSeason, randomValue = Math.random()) {
   const candidates = getCareerStoryEventCandidates(career, previousSeason);
   if (!candidates.length) return null;
-  const earlyLocalEvent = candidates.find(item =>
-    item.id === "local-youth-football-day" || item.id === "local-club-follow-up"
-  );
-  // Les premières opportunités locales doivent réellement apparaître pendant les années jeunes.
-  // Elles restent conditionnées par le temps de jeu, les performances et un délai de réapparition.
+  const standoutLocalEvent = candidates.find(item => item.id === "local-club-follow-up");
+  const earlyLocalEvent = candidates.find(item => item.id === "local-youth-football-day");
+  // Une saison remarquable ouvre une piste de progression plus exigeante avant l'événement générique.
+  if (standoutLocalEvent && randomValue <= 0.42) return standoutLocalEvent;
   if (earlyLocalEvent && randomValue <= 0.42) return earlyLocalEvent;
   const trajectoryEvent = candidates.some(item => item.id.startsWith("trajectory-"));
   const eventChance = trajectoryEvent ? 0.3 : 0.14;
@@ -4641,7 +4640,7 @@ function getCareerStoryChoices(eventId) {
       { id: "decline-local-football-day", title: "Privilégier les activités de ton club", description: "Tu déclines cette journée pour garder tes repères et ta récupération.", impact: { training: 0.5, recovery: 1, coachTrust: 0.5 } }
     ],
     "local-club-follow-up": [
-      { id: "accept-local-follow-up", title: "Accepter d'être revu", description: "Tes parents et ton éducateur organisent un nouvel échange avec le club. Tu peux être observé à nouveau, sans promesse de recrutement.", impact: { exposure: 2, confidence: 1, awareness: 1 } },
+      { id: "accept-local-follow-up", title: "Explorer un club du secteur", description: "Avec tes parents et ton éducateur, tu peux identifier un club réel adapté à ton âge et à ton niveau. Cela ne crée aucun contact automatique : une démarche devra être faite ensuite.", impact: { exposure: 1, confidence: 1, awareness: 2 } },
       { id: "stay-with-current-club", title: "Continuer dans ton club actuel", description: "Tu préfères consolider ton niveau et ton temps de jeu avant d'envisager un changement.", impact: { playingTime: 1, training: 1, recovery: 1 } }
     ],
     "competition-arrival": [
